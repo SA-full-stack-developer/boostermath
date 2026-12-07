@@ -1,11 +1,10 @@
 version: 1
 project:
   root: .
-  # Aún no hay manifiesto: stack decidido en la constitución (art. 3), no detectado.
   stacks: [angular, typescript]
   package_managers: [npm]
   monorepo: false
-  signals: [static-web-legacy, no-manifest, no-ci]
+  signals: [package.json, angular.json, vitest, playwright, eslint]
 sdd:
   artifact_store: 02-DOCS/wiki/sdd
   execution_mode: interactive
@@ -16,13 +15,11 @@ sdd:
   delivery_strategy:
     default: ask-on-risk
 testing:
-  # Sin runner instalado. Recalibrar cuando bootstrap cree package.json:
-  # entonces strict_tdd pasa a true (Vitest y Playwright, constitución art. 3).
-  strict_tdd: false
-  runners: []
+  strict_tdd: true
+  runners: [vitest, playwright]
   commands:
-    apply: []
-    verify: []
+    apply: [npm run lint, npm run build, npm test]
+    verify: [npm run check, npm audit]
 phase_rules:
   proposal: optional-on-ambiguity
   specify: requires intent or proposal
