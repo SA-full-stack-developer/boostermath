@@ -8,6 +8,10 @@ Te dice **cuánto pagas de verdad por cada sobre**: al precio de un producto le 
 
 Tus datos (hallazgos, ediciones, fotos, marcas 📦, umbrales y tipos de cambio) se guardan **solo en el navegador**, separados por expansión. Para llevarlos a otro dispositivo usa **Exportar** / **Exportar todo** e **Importar**.
 
+## Documentación
+
+La migración a Angular 22 está documentada en [`02-DOCS/wiki/`](02-DOCS/wiki/index.md): alcance, arquitectura, datos, SEO/GEO, harness y plan por fases.
+
 ## Estructura
 
 ```
