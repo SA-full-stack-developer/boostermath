@@ -22,6 +22,7 @@ const CHECKSUMS = {
   linux_arm64: 'e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080',
   linux_x64: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb',
 };
+const CONFIG = '[extend]\nuseDefault = true\n';
 const FLAGS = ['--no-banner', '--no-color', '--redact', '--verbose', '--ignore-gitleaks-allow'];
 
 const git = (...args) =>
@@ -70,8 +71,8 @@ const copyFiles = (target) => {
   }
 };
 
-const scan = (gitleaks, kind, directory) => {
-  const { status, error } = spawnSync(gitleaks, [kind, ...FLAGS, '.'], {
+const scan = (gitleaks, config, kind, directory) => {
+  const { status, error } = spawnSync(gitleaks, [kind, ...FLAGS, '--config', config, '.'], {
     cwd: directory,
     stdio: 'inherit',
   });
@@ -84,10 +85,12 @@ try {
   if (git('rev-parse', '--is-shallow-repository').trim() !== 'false')
     throw new Error('The full git history is required.');
   const gitleaks = await installGitleaks(workspace);
+  const config = join(workspace, 'gitleaks.toml');
+  writeFileSync(config, CONFIG);
   const files = join(workspace, 'files');
   mkdirSync(files);
   copyFiles(files);
-  const results = [scan(gitleaks, 'git', ROOT), scan(gitleaks, 'dir', files)];
+  const results = [scan(gitleaks, config, 'git', ROOT), scan(gitleaks, config, 'dir', files)];
   if (results.includes(false)) throw new Error('gitleaks found secrets or could not finish.');
 } catch (error) {
   console.error(error.message);
