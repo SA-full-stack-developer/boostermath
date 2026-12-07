@@ -42,7 +42,7 @@ actualizado: 2026-12-07
 - [x] `02-DOCS/wiki/product/arquitectura.md`
 - [x] `02-DOCS/wiki/product/app-actual.md`
 - [x] `02-DOCS/wiki/product/seo-geo.md`
-- [ ] `02-DOCS/wiki/sdd/config.yaml`
+- [x] `02-DOCS/wiki/sdd/config.yaml`
 - [x] `REVIEW.md` con el estado de la documentación
 - [ ] Mantener el vault como espejo, no como fuente
 

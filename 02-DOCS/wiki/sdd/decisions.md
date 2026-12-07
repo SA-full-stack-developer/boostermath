@@ -43,6 +43,8 @@ actualizado: 2026-12-07
 | ADR-023 | Documentación canónica en `02-DOCS` | aprobada |
 | ADR-024 | Alcance de `bootstrap` | aprobada |
 | ADR-025 | Metadatos y bloqueo de integración en `bootstrap` | aprobada |
+| ADR-026 | Licencia de PrimeNG 22 | abierta |
+| ADR-027 | Diseño técnico de `bootstrap` | propuesta |
 
 ---
 
@@ -321,6 +323,30 @@ actualizado: 2026-12-07
 **Decisión:** `/` y `/en/` nacen con idioma declarado, título, descripción, canonical y `hreflang` recíproco. JSON-LD, sitemap y robots esperan a `seo-geo-base`. Un fallo en una comprobación obligatoria bloquea la integración en `develop`.
 
 **Consecuencias:** la parte de JSON-LD del art. 7.6 y el art. 12.4 se cumplen en `seo-geo-base`, antes de publicar. El usuario activa la regla en GitHub. Detalle en la [spec](specs/bootstrap.md).
+
+---
+
+## ADR-026 — Licencia de PrimeNG 22
+
+**Estado:** abierta. Afecta a ADR-007 y al art. 3 de la constitución.
+
+**Contexto:** `primeng@22.1.6` es comercial y exige clave. La licencia gratuita admite particulares y organizaciones pequeñas, y pide renovarla cada año. Sin clave válida puede mostrar un aviso.
+
+**Opciones:** aceptar la licencia gratuita; usar otra biblioteca; crear los componentes necesarios.
+
+**Decisión:** pendiente. `bootstrap` no instala PrimeNG porque no lo usa.
+
+**Consecuencias:** debe cerrarse antes de la primera spec con componentes. Cambiar de biblioteca exige enmendar la constitución.
+
+---
+
+## ADR-027 — Diseño técnico de `bootstrap`
+
+**Estado:** propuesta; se aprueba con el [plan](plans/bootstrap.md).
+
+**Decisión:** la dirección determina el idioma y ambas portadas se prerenderizan. Los diccionarios se incluyen en la compilación, no se descargan (cambia Arquitectura §8). El CI usa nueve trabajos independientes. NgRx Signals se instala cuando haya estado que gestionar.
+
+**Consecuencias:** cambiar un texto exige recompilar; el CI repite trabajo a cambio de que ningún fallo quede oculto.
 
 ---
 
