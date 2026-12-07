@@ -12,7 +12,7 @@ actualizado: 2026-12-07
 # SEO y GEO — BoosterMath
 
 > [!abstract] Decisión
-> La fase 1 incluye **base técnica SEO/GEO**: rutas públicas prerenderizadas, metadatos únicos, canonical, JSON-LD, sitemap, robots y `noindex` en rutas privadas. El **contenido editorial** se produce después de la paridad funcional.
+> La fase 1 incluye **base técnica SEO/GEO**: rutas públicas prerenderizadas, metadatos únicos, canonical, `hreflang`, JSON-LD, sitemap, robots y `noindex` en rutas privadas. El **contenido editorial** se produce después de la paridad funcional.
 
 Documento principal: [Documentación](documentacion.md) · Arquitectura: [Arquitectura](arquitectura.md) · Inventario: [App actual](app-actual.md) · Decisiones: [Decisiones](../sdd/decisions.md) (ADR-021, ADR-022).
 
@@ -47,9 +47,12 @@ Detalle completo en [App actual](app-actual.md) §10.
 
 ```text
 /                              es · inicio + calculadora
+/en/                           en
 /calculadora                   es · herramienta principal
+/en/calculator                 en
 /juegos/:game                  es · hub de juego
 /juegos/:game/:expansion       es · ficha de expansión
+/en/games/:game/:expansion     en
 /glosario                      es
 /faq                           es
 /metodologia                   es
@@ -70,7 +73,7 @@ Detalle completo en [App actual](app-actual.md) §10.
 ### 3.3 Regla de oro
 
 - Cada intención de búsqueda tiene **una URL canónica**.
-- Solo se indexa el español; el inglés comparte URL y se elige en el navegador (ADR-029).
+- Español e inglés no compiten: `hreflang` recíproco y `x-default`.
 - Las vistas privadas no se enlazan desde el HTML público ni entran en el sitemap.
 - El contenido generado por el usuario nunca se prerenderiza ni se indexa.
 
@@ -83,6 +86,7 @@ Detalle completo en [App actual](app-actual.md) §10.
 | `<title>` | Único, <= 60 caracteres, con marca |
 | `meta description` | <= 160 caracteres, con propuesta de valor |
 | `link rel=canonical` | Absoluto, sin parámetros |
+| `hreflang` | `es`, `en`, `x-default` |
 | Open Graph | `og:title`, `og:description`, `og:type`, `og:url`, `og:image`, `og:locale` |
 | Twitter | `summary_large_image` |
 | `robots` | `index,follow` público; `noindex` privado |
@@ -211,7 +215,7 @@ Medidas:
 
 | Fase | Entregable |
 | --- | --- |
-| 1 | Prerender, rutas, metadatos, canonical, JSON-LD, sitemap, robots, noindex, CWV |
+| 1 | Prerender, rutas, metadatos, canonical, hreflang, JSON-LD, sitemap, robots, noindex, CWV |
 | 1 | Calculadora y fichas de juego/expansión indexables |
 | 2 | Glosario, FAQ y metodología ampliados |
 | 2 | Guías y comparativas con intención de búsqueda |
@@ -221,7 +225,7 @@ Medidas:
 ## 11. Checklist por release
 
 - [ ] La ruta pública está prerenderizada y tiene H1.
-- [ ] `title`, `description` y canonical son únicos y correctos.
+- [ ] `title`, `description`, canonical y `hreflang` son únicos y correctos.
 - [ ] Open Graph y Twitter funcionan.
 - [ ] El JSON-LD valida y coincide con el contenido visible.
 - [ ] La ruta privada lleva `noindex`.

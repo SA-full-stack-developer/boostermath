@@ -41,12 +41,6 @@ actualizado: 2026-12-07
 | ADR-021 | Prerender/SSG para rutas públicas | aprobada |
 | ADR-022 | Política de bots de IA | aprobada |
 | ADR-023 | Documentación canónica en `02-DOCS` | aprobada |
-| ADR-024 | Alcance de `bootstrap` | aprobada |
-| ADR-025 | Metadatos y bloqueo de integración en `bootstrap` | aprobada |
-| ADR-026 | Licencia de PrimeNG 22 | abierta |
-| ADR-027 | Diseño técnico de `bootstrap` | aprobada |
-| ADR-028 | OpenCode como terminal auxiliar de documentación | aprobada |
-| ADR-029 | Una sola URL para ambos idiomas | aprobada |
 
 ---
 
@@ -106,7 +100,7 @@ actualizado: 2026-12-07
 
 **Decisión:** `@ngx-translate/core`, ficheros `es.json` y `en.json` con claves idénticas, sin textos hardcodeados.
 
-**Consecuencias:** hay que mantener paridad de claves; se añade una revisión automática. Ambos idiomas comparten URL (ADR-029).
+**Consecuencias:** hay que mantener paridad de claves; se añade una revisión automática. Las URLs públicas tendrán versión es/en (ver ADR-021).
 
 ---
 
@@ -144,7 +138,7 @@ actualizado: 2026-12-07
 
 **Contexto:** se quiere un flujo SDD con agentes, skills, comandos y guards reales.
 
-**Decisión:** usar `ericrisco/rsc-harness` con target **`claude`** y extenderlo con dominio propio. OpenCode no forma parte del harness ni del stack de la app; se usa solo como terminal auxiliar de documentación, revisión y git (ADR-028).
+**Decisión:** usar `ericrisco/rsc-harness` con target **`claude`** y extenderlo con dominio propio. OpenCode no forma parte del stack oficial.
 
 **Consecuencias:** se obtienen hooks/guards (lane, `main` cerrado, comandos destructivos), agentes, comandos y memoria completa. Se pierde el remoto de OpenCode; queda fuera de fase 1 (ADR-017). Ver [RSC Harness](../product/rsc-harness.md).
 
@@ -214,7 +208,7 @@ actualizado: 2026-12-07
 
 **Contexto:** el remoto se cubría con `opencode pair --remote`; al elegir solo Claude Code, esa vía desaparece.
 
-**Decisión:** el trabajo remoto queda **fuera de la fase 1**. No se configura remoto. OpenCode no se instala como harness; se usa solo como terminal auxiliar de documentación y git (ADR-028).
+**Decisión:** el trabajo remoto queda **fuera de la fase 1**. No se instala OpenCode ni se configura remoto.
 
 **Consecuencias:** no hay requisito de acceso remoto en la fase 1. Si se retoma, se decidirá con una ADR nueva (SSH/tmux u otra opción).
 
@@ -267,7 +261,7 @@ actualizado: 2026-12-07
 **Decisión:** prerenderizar las rutas públicas con Angular en la build. La app sigue siendo SPA para los datos del usuario, pero el HTML inicial contiene el contenido principal, metadatos y JSON-LD.
 
 **Consecuencias:**
-- Rutas públicas: `/`, `/calculadora`, `/juegos/<game>`, `/juegos/<game>/<expansion>`, `/glosario`, `/faq`, `/metodologia`, `/sobre`.
+- Rutas públicas: `/`, `/en/`, `/calculadora`, `/juegos/<game>`, `/juegos/<game>/<expansion>`, `/glosario`, `/faq`, `/metodologia`, `/sobre`.
 - Rutas privadas con `noindex`: favoritos, wishlist, obtenidos, ajustes, import/export.
 - El catálogo se lee en build para generar las páginas; los datos de usuario no se prerenderizan.
 - El despliegue sirve HTML estático por ruta, no solo `index.html`.
@@ -299,84 +293,6 @@ actualizado: 2026-12-07
 **Decisión:** la fuente canónica vive en `02-DOCS/wiki/` del repo. El vault mantiene espejos de lectura.
 
 **Consecuencias:** el agente lee rutas del repo; el vault se sincroniza a mano o con script. La constitución canónica es `02-DOCS/wiki/sdd/constitution.md`.
-
----
-
-## ADR-024 — Alcance de `bootstrap`
-
-**Estado:** aprobada (2026-12-07). Aprueba el alcance, no la spec.
-
-**Contexto:** el TO-DO listaba la PWA en 1.1 y en 1.15, y la detección de secretos seguía pendiente de la fase 0.
-
-**Decisión:** primera spec, `bootstrap` sola. Incluye portada mínima es/en y detección de secretos en el CI. La preview y la PWA pasan a `pwa-release`.
-
-**Consecuencias:** la web pública no corre riesgo; `bootstrap` no entrega funciones al usuario final. Ver [spec](specs/bootstrap.md).
-
-**Alternativas:** unir `bootstrap` con la calculadora libre; descartada por el usuario.
-
----
-
-## ADR-025 — Metadatos y bloqueo de integración en `bootstrap`
-
-**Estado:** aprobada (2026-12-07). ADR-029 sustituye lo relativo a `/en/` y `hreflang`.
-
-**Contexto:** el borrador aplazaba los metadatos de la portada, contra el art. 12.2, y no impedía integrar un cambio fallido.
-
-**Decisión:** `/` y `/en/` nacen con idioma declarado, título, descripción, canonical y `hreflang` recíproco. JSON-LD, sitemap y robots esperan a `seo-geo-base`. También espera el contenido del art. 12.8 (respuesta amplia, fuentes y fecha): es obligatorio antes de publicar. Un fallo en una comprobación obligatoria bloquea la integración en `develop`.
-
-**Consecuencias:** la parte de JSON-LD del art. 7.6 y el art. 12.4 se cumplen en `seo-geo-base`, antes de publicar. El usuario activa la regla en GitHub. Detalle en la [spec](specs/bootstrap.md).
-
----
-
-## ADR-026 — Licencia de PrimeNG 22
-
-**Estado:** abierta. Afecta a ADR-007 y al art. 3 de la constitución.
-
-**Contexto:** `primeng@22.1.6` es comercial y exige clave. La licencia gratuita admite particulares y organizaciones pequeñas, y pide renovarla cada año. Sin clave válida puede mostrar un aviso.
-
-**Opciones:** aceptar la licencia gratuita; usar otra biblioteca; crear los componentes necesarios.
-
-**Decisión:** pendiente. `bootstrap` no instala PrimeNG porque no lo usa.
-
-**Consecuencias:** debe cerrarse antes de la primera spec con componentes. Cambiar de biblioteca exige enmendar la constitución.
-
----
-
-## ADR-027 — Diseño técnico de `bootstrap`
-
-**Estado:** aprobada (2026-12-07), con el [plan](plans/bootstrap.md). ADR-029 sustituye lo relativo al idioma por dirección.
-
-**Decisión:** la dirección determina el idioma y ambas portadas se prerenderizan. Los diccionarios se incluyen en la compilación, no se descargan (cambia Arquitectura §8). El CI usa nueve trabajos independientes. NgRx Signals se instala cuando haya estado que gestionar.
-
-**Consecuencias:** cambiar un texto exige recompilar; el CI repite trabajo a cambio de que ningún fallo quede oculto.
-
----
-
-## ADR-028 — OpenCode como terminal auxiliar de documentación
-
-**Estado:** aprobada (2026-12-07). Enmienda el art. 11.2 de la constitución.
-
-**Contexto:** Claude Code ejecuta el harness y las fases RSC. El usuario quiere usar OpenCode para documentar, revisar y llevar git sin gastar tokens de Claude.
-
-**Decisión:** OpenCode se usa solo como terminal auxiliar de documentación, revisión y git. No implementa código, no ejecuta fases RSC y no sustituye a Claude Code como harness. `/documentar` vive en OpenCode y sincroniza `02-DOCS` con el vault.
-
-**Consecuencias:** Claude Code sigue siendo la única vía de implementación y de hooks. El handoff entre terminales se hace con `02-DOCS/wiki/sdd/progress/<slug>.md` y git. No se editan los mismos archivos desde ambas terminales a la vez.
-
-**Alternativas:** mantener OpenCode fuera del flujo; instalar RSC también en OpenCode. Descartadas por coste y por duplicar hooks.
-
----
-
-## ADR-029 — Una sola URL para ambos idiomas
-
-**Estado:** aprobada (2026-12-07). Enmienda los arts. 12.2 y 12.3 de la constitución.
-
-**Contexto:** las rutas se repetían por idioma y el usuario no necesita `/en/` en la URL.
-
-**Decisión:** cada página tiene una URL, prerenderizada en español. El idioma se cambia con botones y se guarda en `boostermath.v2.language`. La primera visita es en español.
-
-**Consecuencias:** los buscadores solo ven el español; no hay enlaces directos en inglés ni `hreflang`; sin JavaScript se lee solo en español. Quien eligió inglés puede ver un instante el español al recargar.
-
-**Alternativas:** mantener `/en/` con una lista de páginas compartida. Descartada por el usuario, que acepta que el inglés no salga en Google.
 
 ---
 
