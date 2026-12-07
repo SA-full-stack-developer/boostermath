@@ -7,12 +7,13 @@ timestamp: 2026-12-07T21:30:00Z
 topic: sdd
 slug: harness-skills
 branch: feature/harness-skills
-status: draft
+status: approved
+approved: 2026-12-07
 ---
 
 # Spec — Skills del harness
 
-> Slug: `harness-skills` · Status: draft, pendiente de aprobación · Created: 2026-12-07
+> Slug: `harness-skills` · Status: approved · Created: 2026-12-07 · Approved: 2026-12-07
 > Inherits: [constitution](../constitution.md)
 
 ## Problem & why
