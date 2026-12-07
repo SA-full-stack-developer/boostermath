@@ -320,7 +320,7 @@ actualizado: 2026-12-07
 
 **Contexto:** el borrador aplazaba los metadatos de la portada, contra el art. 12.2, y no impedía integrar un cambio fallido.
 
-**Decisión:** `/` y `/en/` nacen con idioma declarado, título, descripción, canonical y `hreflang` recíproco. JSON-LD, sitemap y robots esperan a `seo-geo-base`. Un fallo en una comprobación obligatoria bloquea la integración en `develop`.
+**Decisión:** `/` y `/en/` nacen con idioma declarado, título, descripción, canonical y `hreflang` recíproco. JSON-LD, sitemap y robots esperan a `seo-geo-base`. También espera el contenido del art. 12.8 (respuesta amplia, fuentes y fecha): es obligatorio antes de publicar. Un fallo en una comprobación obligatoria bloquea la integración en `develop`.
 
 **Consecuencias:** la parte de JSON-LD del art. 7.6 y el art. 12.4 se cumplen en `seo-geo-base`, antes de publicar. El usuario activa la regla en GitHub. Detalle en la [spec](specs/bootstrap.md).
 

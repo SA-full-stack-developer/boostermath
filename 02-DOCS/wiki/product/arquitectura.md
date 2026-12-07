@@ -227,8 +227,8 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 ## 8. i18n
 
-- `@ngx-translate/core` + `http-loader`.
-- `public/i18n/es.json` y `en.json`; claves idénticas.
+- `@ngx-translate/core`, con los diccionarios incluidos en la compilación (ADR-027).
+- `src/app/core/i18n/es.json` y `en.json`; claves idénticas.
 - Bloques por feature: `<feature>.page`, `.form`, `.filter`, `.alerts`, `.errors`.
 - Comunes en `common.*`.
 - Nada de texto hardcodeado.

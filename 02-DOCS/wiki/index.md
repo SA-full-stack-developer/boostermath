@@ -29,6 +29,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [TO-DO](sdd/todo.md) | Plan por fases con tareas y dependencias |
 | [Spec: bootstrap](sdd/specs/bootstrap.md) | Base de la nueva app: portada es/en y comprobaciones (aprobada) |
 | [Plan: bootstrap](sdd/plans/bootstrap.md) | Diseño técnico de `bootstrap` (aprobado) |
+| [Análisis: bootstrap](sdd/analysis/bootstrap.md) | Contraste de spec, plan y tareas |
 
 ## Estado
 
