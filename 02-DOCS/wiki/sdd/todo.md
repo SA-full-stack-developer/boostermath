@@ -99,7 +99,8 @@ actualizado: 2026-12-07
 - [ ] Comando `/seo-audit` `[CREAR]`
 - [ ] Comando `/data-migrate` `[CREAR]`
 - [ ] Comando `/price-rule` `[CREAR]`
-- [ ] (Opcional) Alias `/change` y `/status` `[CREAR]`
+- [x] Comandos `/estado` y `/nueva-tarea` `[CREAR]`
+- [ ] (Opcional) Alias `/change` `[CREAR]` — `/status` lo cubre `/estado`
 
 ## Fase 1 — Migración Angular
 
