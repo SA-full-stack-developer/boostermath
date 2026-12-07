@@ -44,7 +44,7 @@ actualizado: 2026-12-07
 | ADR-024 | Alcance de `bootstrap` | aprobada |
 | ADR-025 | Metadatos y bloqueo de integración en `bootstrap` | aprobada |
 | ADR-026 | Licencia de PrimeNG 22 | abierta |
-| ADR-027 | Diseño técnico de `bootstrap` | propuesta |
+| ADR-027 | Diseño técnico de `bootstrap` | aprobada |
 
 ---
 
@@ -342,7 +342,7 @@ actualizado: 2026-12-07
 
 ## ADR-027 — Diseño técnico de `bootstrap`
 
-**Estado:** propuesta; se aprueba con el [plan](plans/bootstrap.md).
+**Estado:** aprobada (2026-12-07), con el [plan](plans/bootstrap.md).
 
 **Decisión:** la dirección determina el idioma y ambas portadas se prerenderizan. Los diccionarios se incluyen en la compilación, no se descargan (cambia Arquitectura §8). El CI usa nueve trabajos independientes. NgRx Signals se instala cuando haya estado que gestionar.
 
