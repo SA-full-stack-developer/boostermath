@@ -45,7 +45,6 @@ actualizado: 2026-12-07
 | ADR-025 | Metadatos y bloqueo de integración en `bootstrap` | aprobada |
 | ADR-026 | Licencia de PrimeNG 22 | abierta |
 | ADR-027 | Diseño técnico de `bootstrap` | aprobada |
-| ADR-028 | OpenCode como terminal auxiliar de documentación | aprobada |
 | ADR-029 | Una sola URL para ambos idiomas | aprobada |
 
 ---
@@ -144,7 +143,7 @@ actualizado: 2026-12-07
 
 **Contexto:** se quiere un flujo SDD con agentes, skills, comandos y guards reales.
 
-**Decisión:** usar `ericrisco/rsc-harness` con target **`claude`** y extenderlo con dominio propio. OpenCode no forma parte del harness ni del stack de la app; se usa solo como terminal auxiliar de documentación, revisión y git (ADR-028).
+**Decisión:** usar `ericrisco/rsc-harness` con target **`claude`** y extenderlo con dominio propio. OpenCode no forma parte del stack oficial.
 
 **Consecuencias:** se obtienen hooks/guards (lane, `main` cerrado, comandos destructivos), agentes, comandos y memoria completa. Se pierde el remoto de OpenCode; queda fuera de fase 1 (ADR-017). Ver [RSC Harness](../product/rsc-harness.md).
 
@@ -214,7 +213,7 @@ actualizado: 2026-12-07
 
 **Contexto:** el remoto se cubría con `opencode pair --remote`; al elegir solo Claude Code, esa vía desaparece.
 
-**Decisión:** el trabajo remoto queda **fuera de la fase 1**. No se configura remoto. OpenCode no se instala como harness; se usa solo como terminal auxiliar de documentación y git (ADR-028).
+**Decisión:** el trabajo remoto queda **fuera de la fase 1**. No se instala OpenCode ni se configura remoto.
 
 **Consecuencias:** no hay requisito de acceso remoto en la fase 1. Si se retoma, se decidirá con una ADR nueva (SSH/tmux u otra opción).
 
@@ -349,20 +348,6 @@ actualizado: 2026-12-07
 **Decisión:** la dirección determina el idioma y ambas portadas se prerenderizan. Los diccionarios se incluyen en la compilación, no se descargan (cambia Arquitectura §8). El CI usa nueve trabajos independientes. NgRx Signals se instala cuando haya estado que gestionar.
 
 **Consecuencias:** cambiar un texto exige recompilar; el CI repite trabajo a cambio de que ningún fallo quede oculto.
-
----
-
-## ADR-028 — OpenCode como terminal auxiliar de documentación
-
-**Estado:** aprobada (2026-12-07). Enmienda el art. 11.2 de la constitución.
-
-**Contexto:** Claude Code ejecuta el harness y las fases RSC. El usuario quiere usar OpenCode para documentar, revisar y llevar git sin gastar tokens de Claude.
-
-**Decisión:** OpenCode se usa solo como terminal auxiliar de documentación, revisión y git. No implementa código, no ejecuta fases RSC y no sustituye a Claude Code como harness. `/documentar` vive en OpenCode y sincroniza `02-DOCS` con el vault.
-
-**Consecuencias:** Claude Code sigue siendo la única vía de implementación y de hooks. El handoff entre terminales se hace con `02-DOCS/wiki/sdd/progress/<slug>.md` y git. No se editan los mismos archivos desde ambas terminales a la vez.
-
-**Alternativas:** mantener OpenCode fuera del flujo; instalar RSC también en OpenCode. Descartadas por coste y por duplicar hooks.
 
 ---
 
