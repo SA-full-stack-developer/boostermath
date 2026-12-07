@@ -14,7 +14,7 @@ fuente: ericrisco/rsc-harness + docs de Claude Code
 # RSC Harness — Análisis y uso en BoosterMath
 
 > [!info] Resumen
-> RSC Harness es un **arnés de agentes** (skills, agentes, comandos, SDD, hooks y memoria) que se instala en el proyecto. En BoosterMath el target oficial es **Claude Code**. OpenCode no forma parte del stack: solo aparece como anexo comparativo.
+> RSC Harness es un **arnés de agentes** (skills, agentes, comandos, SDD, hooks y memoria) que se instala en el proyecto. En BoosterMath el target oficial es **Claude Code**. OpenCode no es el harness: se usa solo como terminal auxiliar de documentación, revisión y git (ADR-028).
 
 Documento principal: [Documentación](documentacion.md) · Constitución: [Constitución](../sdd/constitution.md) · Arquitectura: [Arquitectura](arquitectura.md) · SEO: [SEO y GEO](seo-geo.md).
 
@@ -371,18 +371,19 @@ Chrome DevTools, Playwright, Context7, GitHub y Angular CLI. Supabase/Postgres s
 | Falta de agente Angular | Crear `angular-reviewer` |
 | SEO olvidado | Requisitos + `/seo-audit` |
 
-## 14. Comparación con OpenCode (anexo)
+## 14. OpenCode como terminal auxiliar
 
 | Capacidad | Claude Code | OpenCode |
 | --- | --- | --- |
-| Skills, agentes y comandos RSC | Sí | Sí |
-| Memoria | Completa | Completa |
+| Harness RSC | **Sí** | No |
 | Hooks/guards duros | **Sí** | No |
+| Documentación y vault | Sí, si se pide | **Sí, con `/documentar`** |
+| Git | Sí | **Sí** |
+| Implementación | **Sí** | No |
 | Remoto | Fuera de fase 1 | `pair --remote` (no usado) |
-| Modelo por sesión | Según Claude Code | Flexible |
-| Setup oficial aquí | **Sí** | No |
+| Setup oficial aquí | **Sí** | Terminal auxiliar |
 
-OpenCode no se instala como harness. Se usa solo como terminal auxiliar de documentación, revisión y git. Si en el futuro se retoma para implementar, se decidirá con una ADR nueva.
+OpenCode no se instala como harness. Se usa solo como terminal auxiliar de documentación, revisión y git (ADR-028). Si en el futuro se retoma para implementar, se decidirá con una ADR nueva.
 
 ## 15. Checklist de puesta en marcha
 

@@ -67,7 +67,7 @@ actualizado: 2026-12-07
 - [x] Crear `02-DOCS/wiki/sdd/config.yaml` `[RSC]`
 - [x] Configurar tiers de modelos sin fijar IDs en docs `[ADAPTAR]`
 - [x] Definir `models.enabled` (por defecto `false`) `[ADAPTAR]`
-- [ ] Configurar MCPs de fase 1 en `.mcp.json` `[CREAR]` — no se instalan MCPs en fase 1
+- [ ] Configurar MCPs de fase 1 en `.mcp.json` `[CREAR]` — pendiente; no bloquea `bootstrap`
 - [x] Probar `specify`/`plan` con una spec pequeña `[RSC]`
 - [x] Confirmar que `/ship` de Claude Code no colisiona con `/rsc-ship` `[RSC]`
 
@@ -222,7 +222,7 @@ actualizado: 2026-12-07
 - [x] `es.json` y `en.json` con paridad
 - [x] Cambio de idioma sin recargar
 - [ ] Persistencia del idioma
-- [x] Revisión de teclado, foco, contraste y ARIA — automática; la revisión manual es T019
+- [ ] Revisión de teclado, foco, contraste y ARIA — automática hecha; la revisión manual es T019 y sigue pendiente
 - [ ] Anuncios de carga/error/confirmación
 - [ ] Comando `/i18n-audit` en CI
 
@@ -231,7 +231,7 @@ actualizado: 2026-12-07
 > `bootstrap` entrega los metadatos mínimos de `/` y `/en/`. JSON-LD, sitemap, robots, rutas de catálogo y CWV van en `seo-geo-base` (ADR-025).
 
 - [ ] Configurar prerender/SSG de rutas públicas — hecho para `/` y `/en/`; el resto va en `seo-geo-base`
-- [x] `SeoService` con title, description, canonical, OG, Twitter, hreflang y noindex — metadatos básicos
+- [ ] `SeoService` con title, description, canonical, OG, Twitter, hreflang y noindex — title, description, canonical, OG, hreflang y noindex del 404 sí; Twitter queda fuera de `bootstrap`
 - [x] Rutas `/` y `/en/` con `hreflang` recíproco y `x-default`
 - [ ] Rutas privadas con `noindex` y fuera del sitemap
 - [ ] `sitemap.xml` generado desde rutas públicas
@@ -282,10 +282,10 @@ actualizado: 2026-12-07
 
 ## Transversal — Obsidian y documentación
 
-- [ ] Mantener `02-DOCS` como fuente canónica
-- [ ] Mantener este vault como espejo
-- [ ] Sincronizar cambios desde `02-DOCS`
-- [ ] Actualizar [Decisiones](decisions.md) por cada decisión
+- [x] Mantener `02-DOCS` como fuente canónica
+- [x] Mantener este vault como espejo
+- [x] Sincronizar cambios desde `02-DOCS`
+- [x] Actualizar [Decisiones](decisions.md) por cada decisión
 - [ ] Revisar `REVIEW.md` antes de cada entrega
 - [ ] Revisar la constitución al cerrar cada fase
 - [ ] Añadir lecciones aprendidas al final de cada fase
