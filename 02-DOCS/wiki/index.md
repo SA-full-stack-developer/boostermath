@@ -12,6 +12,14 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [SEO y GEO](product/seo-geo.md) | Estrategia de descubrimiento, JSON-LD, bots y checklist |
 | [RSC Harness](product/rsc-harness.md) | Harness, modelos, Claude Code, MCPs y comandos |
 
+## Harness
+
+| Documento | Contenido |
+| --- | --- |
+| [Perfil](harness/user-profile.md) | Nivel técnico, tipo de proyecto y objetivo |
+| [Plan aceptado](harness/installation-plan.md) | Componentes instalados y decisiones del harness |
+| [Decisiones del harness](harness/decisions.md) | Registro de cambios del harness |
+
 ## SDD
 
 | Documento | Contenido |
@@ -26,7 +34,10 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - ADR-018 y ADR-020 aprobadas.
 - Claude Code es el harness oficial; OpenCode y el remoto quedan fuera de fase 1.
 - Estrategia SEO/GEO definida.
-- Pendiente: instalar el harness, crear la primera spec e implementar.
+- RSC Harness 4.2.3 instalado: 44 skills, 6 agentes y hooks activos.
+- Plan aceptado: software complejo, ramas + PR, emoji desactivado.
+- `AGENTS.md` y `CLAUDE.md` creados en la raíz.
+- Pendiente: crear la primera spec e implementar.
 
 ## Orden de lectura para el agente
 

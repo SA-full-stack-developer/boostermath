@@ -1,0 +1,54 @@
+# BoosterMath — instrucciones para agentes
+
+## Proyecto
+
+- Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX, i18n y base técnica de SEO/GEO.
+- Fase 1 sin backend: cálculo y persistencia local.
+- `old/` contiene la app estática legada; es material de referencia, no código de producción.
+- El objetivo y el plan aceptados están en `02-DOCS/wiki/harness/`.
+
+## Fuente de verdad
+
+Leer en este orden antes de cambiar algo:
+
+1. `02-DOCS/wiki/index.md`
+2. `02-DOCS/wiki/sdd/constitution.md`
+3. `02-DOCS/wiki/product/documentacion.md`
+4. `02-DOCS/wiki/product/arquitectura.md`
+5. `02-DOCS/wiki/product/app-actual.md`
+6. `02-DOCS/wiki/product/seo-geo.md`
+7. `02-DOCS/wiki/sdd/decisions.md`
+8. `02-DOCS/wiki/sdd/specs/` y `02-DOCS/wiki/sdd/plans/`
+
+No inventar requisitos ni decisiones que no estén en esos documentos. Si falta información, preguntar o registrar una decisión.
+
+## Reglas no negociables
+
+- No editar `old/` salvo para extraer comportamiento o datos; no copiar su estructura directamente.
+- No introducir backend, cuentas, pagos ni servicios externos en fase 1.
+- No añadir dependencias sin justificarlo y aprobarlo.
+- Mantener `productId` estable y los contratos de datos existentes.
+- Soportar español e inglés; no hardcodear texto visible.
+- Mantener SEO técnico y GEO: rutas, metadatos, JSON-LD, sitemap, robots y contenido rastreable.
+- Accesibilidad y rendimiento son requisitos, no extras.
+- Añadir o actualizar tests con cada cambio de comportamiento.
+- No hacer commit ni push salvo petición explícita del usuario.
+- No escribir secretos en el repositorio; usar variables de entorno y `01-TOOLS/`.
+
+## Flujo de trabajo
+
+- Feature o cambio sustancial: `specify` → `clarify` → `plan` → `tasks` → `analyze` → `implement` → `verify` + `review` → `ship`.
+- Cambio pequeño ya autorizado: `ftd`.
+- Actualizar `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones.
+- El vault de Obsidian es espejo de la documentación; no es la fuente de verdad.
+
+## Terminales
+
+- OpenCode: documentación, planificación, revisión de código y git.
+- Claude Code: harness RSC, hooks, agentes, skills y comandos SDD.
+- No ejecutar comandos RSC desde OpenCode.
+- No editar los mismos archivos desde ambas terminales a la vez.
+
+## Comandos
+
+Pendiente de definir cuando exista `package.json` de Angular. Documentar aquí `install`, `dev`, `test`, `lint`, `build` y `e2e`.

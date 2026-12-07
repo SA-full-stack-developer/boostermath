@@ -40,7 +40,8 @@ Datos del harness (verificados en el manifiesto 4.2.3):
 - Repo: `ericrisco/rsc-harness`, licencia MIT.
 - Instalación: `npx @ericrisco/rsc@latest onboard`.
 - 19 asistentes soportados; el oficial aquí es **Claude Code**.
-- 273 skills, 34 agentes, 53 comandos, 20 comandos fijos.
+- Catálogo 4.2.3: 273 skills, 34 agentes y 53 comandos.
+- Instalado en BoosterMath: 44 skills, 6 agentes y 6 comandos; hooks y memoria activos.
 - En Claude Code crea `.claude/skills/`, `.claude/agents/`, `.claude/commands/` y `.claude/settings.json` con hooks.
 - Las skills reales viven una vez en `.rsc/skills/`; cada asistente enlaza a ellas.
 - Los hooks y guards duros solo se ejecutan en Claude Code. En otros asistentes las reglas viajan por skills, `AGENTS.md` y memoria, pero no hay bloqueo automático.
@@ -285,13 +286,14 @@ Ejemplo de estructura (los comandos exactos se validan al instalar):
 | `/review` | Revisión adversarial |
 | `/security-audit` | Auditoría de seguridad |
 | `/debug` | Root cause |
-| `/refactor-clean` | Simplificar |
-| `/test-coverage` | Cobertura |
 | `/typescript-review` | Revisión TS |
-| `/update-docs` | Actualizar conocimiento |
+| `/checkpoint` | Guardar checkpoint |
 | `/rsc-ship` | Entrega |
 | `/learn` | Guardar lección |
 | `/save-session` / `/resume-session` | Memoria |
+
+> [!note] Comandos instalados
+> Los comandos fijos son `checkpoint`, `learn`, `resume-session`, `rsc-ship`, `save-session` y `typescript-review`. Las fases SDD (`specify`, `plan`, `implement`, etc.) se invocan como skills.
 
 ## 10. Memoria, worktrees y knowledge sync
 
@@ -327,6 +329,9 @@ Ejemplo de estructura (los comandos exactos se validan al instalar):
 `harness`, `suggest`, `init`, `orient`, `ftd`, `asdd`, `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `implement`, `verify`, `review`, `debug`, `ship`, `simplify-code`, `security-audit`, `code-review`, `source-grounded-development`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget`, `worktrees`, `parallel`, `author-skill`.
 
 Stack: `angular`, `typescript`, `testing-web`, `e2e-testing`, `accessibility`, `performance`, `seo-geo`, `design`, `ux`, `translation-l10n`, `technical-writing`, `github-actions`, `deployment`.
+
+> [!note] Estado
+> Las skills de stack ya están instaladas. `code-review`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget` y `author-skill` siguen pendientes de valorar; se añaden con `npx @ericrisco/rsc add <id>`.
 
 Contenido (después de la paridad): `content-engine`, `article-writing`, `landing-copy`, `analytics`.
 
