@@ -161,6 +161,19 @@ slug: bootstrap
 - review: ronda 3, tres revisores, sin hallazgos
 - controls: `npm run check` y `npm audit` en 0
 
+## T017 — 2026-12-07
+- status: complete
+- evidence: PR #1 hacia `develop` abierta sobre `a394ef8`; O1 a O9 en verde en GitHub
+- decision: sin integrar
+
+## T018 — 2026-12-07
+- status: complete
+- evidence: leído por la API tras el cambio. Regla `Proteger develop` (id 28965468) activa: sin excepciones, sin borrado ni force push, PR obligatoria con 0 aprobaciones y los nueve estados con GitHub Actions como origen
+- evidence: Pages publica desde `main`; secret scanning y push protection ya estaban activos
+- decision: la aplicó el agente con permiso del usuario
+- nota: GitHub añadió por defecto `require_extra_approval_for_unattributed_changes: true`; la PR #1 sigue integrable
+- pendiente: el bloqueo real se prueba en T020
+
 ## Decision queue
 
 - **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.
