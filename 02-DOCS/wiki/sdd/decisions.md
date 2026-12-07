@@ -41,6 +41,7 @@ actualizado: 2026-12-07
 | ADR-021 | Prerender/SSG para rutas públicas | aprobada |
 | ADR-022 | Política de bots de IA | aprobada |
 | ADR-023 | Documentación canónica en `02-DOCS` | aprobada |
+| ADR-024 | Alcance de `bootstrap` | aprobada |
 
 ---
 
@@ -293,6 +294,20 @@ actualizado: 2026-12-07
 **Decisión:** la fuente canónica vive en `02-DOCS/wiki/` del repo. El vault mantiene espejos de lectura.
 
 **Consecuencias:** el agente lee rutas del repo; el vault se sincroniza a mano o con script. La constitución canónica es `02-DOCS/wiki/sdd/constitution.md`.
+
+---
+
+## ADR-024 — Alcance de `bootstrap`
+
+**Estado:** aprobada (2026-12-07). Aprueba el alcance, no la spec.
+
+**Contexto:** el TO-DO listaba la PWA en 1.1 y en 1.15, y la detección de secretos seguía pendiente de la fase 0.
+
+**Decisión:** primera spec, `bootstrap` sola. Incluye portada mínima es/en y detección de secretos en el CI. La preview y la PWA pasan a `pwa-release`.
+
+**Consecuencias:** la web pública no corre riesgo; `bootstrap` no entrega funciones al usuario final. Ver [spec](specs/bootstrap.md).
+
+**Alternativas:** unir `bootstrap` con la calculadora libre; descartada por el usuario.
 
 ---
 
