@@ -1,2 +1,20 @@
-<a routerLink="/">Español</a>
-<a routerLink="/en">English</a>
+<header>
+  <span class="brand">{{ 'common.brand' | translate }}</span>
+  <nav [attr.aria-label]="'common.languages' | translate">
+    @if (language() === 'es') {
+      <span aria-current="true">{{ 'common.currentLanguage' | translate }}</span>
+      <a [routerLink]="paths.en" lang="en" hreflang="en">{{
+        'common.otherLanguage' | translate
+      }}</a>
+    } @else {
+      <a [routerLink]="paths.es" lang="es" hreflang="es">{{
+        'common.otherLanguage' | translate
+      }}</a>
+      <span aria-current="true">{{ 'common.currentLanguage' | translate }}</span>
+    }
+  </nav>
+</header>
+<main>
+  <h1>{{ 'home.page.title' | translate }}</h1>
+  <p>{{ 'home.page.tagline' | translate }}</p>
+</main>

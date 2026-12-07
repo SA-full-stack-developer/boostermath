@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-medium);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-medium);
+}
+
+.brand {
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: var(--space-medium);
+}
+
+nav > * {
+  padding: var(--space-small);
+}
+
+nav [aria-current] {
+  font-weight: 700;
+}
+
+main {
+  padding-block: var(--space-large);
+}

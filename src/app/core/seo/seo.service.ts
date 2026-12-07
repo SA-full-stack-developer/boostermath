@@ -62,6 +62,6 @@ export class SeoService {
   private _addLink(attributes: Readonly<Record<string, string>>) {
     const link = this._document.createElement('link');
     Object.entries(attributes).forEach(([name, value]) => link.setAttribute(name, value));
-    this._document.head.append(link);
+    this._document.head.appendChild(link);
   }
 }
