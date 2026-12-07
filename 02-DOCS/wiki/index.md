@@ -19,6 +19,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Perfil](harness/user-profile.md) | Nivel técnico, tipo de proyecto y objetivo |
 | [Plan aceptado](harness/installation-plan.md) | Componentes instalados y decisiones del harness |
 | [Decisiones del harness](harness/decisions.md) | Registro de cambios del harness |
+| [Comandos y skills](harness/comandos.md) | Referencia de comandos instalados y qué hace cada uno |
 | [Flujo OpenCode + Claude Code](harness/flujo-opencode-claude.md) | Reparto de terminales, handoff y comando `/documentar` |
 
 ## SDD

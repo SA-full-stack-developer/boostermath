@@ -157,5 +157,5 @@ slug: bootstrap
 
 ## Decision queue
 
-- **blocking** — T013, tier 2. ¿Se admite `.gitleaksignore`? Opciones: cerrarlo o mantenerlo como excepción concreta. Recomendación: cerrarlo; hoy no hay falsos positivos. Evidencia: ronda 2 de T013.
+- **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.
 - **blocking** — T013 y T014, tier 2. Aprobación humana antes de integrar.

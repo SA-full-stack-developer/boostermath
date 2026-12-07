@@ -10,7 +10,7 @@
 
 ## 2026-12-07 — La detección de secretos no lee la configuración del repositorio (bootstrap, T013)
 
-- Contexto: un `.gitleaks.toml` añadido en una propuesta apagaba O9.
+- Contexto: un `.gitleaks.toml` o un `.gitleaksignore` añadido en una propuesta apagaba O9.
 - Opciones: fijar la configuración desde el comprobador; fallar si el fichero existe; dejarlo a la revisión humana.
-- Decisión: fijarla desde el comprobador. `.gitleaksignore` se mantiene.
-- Por qué: cierra la vía global y conserva la excepción concreta que admite el plan.
+- Decisión: la configuración se fija desde el comprobador, y O9 falla si existe `.gitleaksignore` (decisión del usuario).
+- Por qué: ninguna propuesta puede ocultar un secreto por esas vías; hoy no hay falsos positivos. Una excepción futura se haría en el comprobador.
