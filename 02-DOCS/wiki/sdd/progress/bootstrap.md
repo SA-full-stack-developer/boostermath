@@ -207,6 +207,11 @@ slug: bootstrap
 - controls: `npm run check` y `npm audit` en 0; trazabilidad CA-03 a CA-06 y CA-17
 - decision: el parpadeo en español al recargar en inglés queda recogido en ADR-029
 
+## T019 (resultado) — 2026-12-07
+- status: complete
+- owner: usuario
+- evidence: el usuario confirma como correctos los cinco puntos (teclado, foco visible, contraste, zoom al 200 % y lector de pantalla) en español e inglés, sobre `67ed316` (CA-18)
+
 ## Decision queue
 
 - **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.
