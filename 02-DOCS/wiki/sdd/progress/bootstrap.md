@@ -218,6 +218,13 @@ slug: bootstrap
 - evidence: subida directa de `76c8f58` a `develop` rechazada por GitHub (rule suite 5638512781: exige PR y los nueve estados); `develop` sigue en `0ee90e0` (CA-20)
 - nota: las subidas las lanzó el usuario, porque el control local exige spec por rama; ramas de prueba borradas
 
+## T021 — cierre, 2026-12-07
+- status: complete
+- evidence: [informe de verificación](../verifications/bootstrap-2026-12-07.md), PASS sobre `ba8ada1`
+- review: tres revisores (correctness, security, tests) sobre `67ed316`, pass; después solo hay documentación
+- nit: rama 301 de `preview-server.mjs` sin uso tras retirar `/en/`
+- pendiente: aprobación humana de T013 y T014 antes de integrar
+
 ## Decision queue
 
 - **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.

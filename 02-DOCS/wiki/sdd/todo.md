@@ -255,7 +255,7 @@ actualizado: 2026-12-07
 
 ### 1.16 Calidad y cierre
 
-> Estado de `bootstrap`: lint, build, unitarios, E2E, a11y automática, metadatos y secretos en verde; revisión adversarial hecha. El cierre formal T021 sigue pendiente.
+> Estado de `bootstrap`: lint, build, unitarios, E2E, a11y automática, metadatos y secretos en verde; revisión adversarial hecha. Cierre T021 verificado; falta integrar.
 
 - [ ] Tests unitarios de dominio y stores — todavía no hay dominio de producto
 - [x] E2E de flujos críticos — portada y 404 de `bootstrap`

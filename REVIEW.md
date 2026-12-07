@@ -54,7 +54,7 @@ Alcance: documentación canónica, harness y cierre de `bootstrap`.
 - [x] Revisión adversarial de las tareas tier 2 sin hallazgos abiertos.
 - [x] T019: revisión manual de accesibilidad por el usuario.
 - [x] T020: probar el bloqueo de `develop` con una propuesta rota y una subida directa.
-- [ ] T021: cierre formal con `verify` y las evidencias de CA-01 a CA-20.
+- [x] T021: cierre formal con `verify` y las evidencias de CA-01 a CA-20.
 
 ## Riesgos abiertos
 
@@ -68,4 +68,4 @@ Alcance: documentación canónica, harness y cierre de `bootstrap`.
 
 ## Próximo paso
 
-Cerrar `bootstrap`: `verify` final y aprobación humana de T013/T014 antes de integrar la PR #1.
+Cerrar `bootstrap`: aprobación humana de T013/T014 antes de integrar la PR #1.

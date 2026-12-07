@@ -67,7 +67,7 @@ Reescribir la app en **Angular 22** con:
 - La app antigua se conserva en `old/` como referencia, **fuera de la build** y sin publicar.
 - La base de datos de la fase 2 **no está decidida**.
 - El harness oficial es **Claude Code**; OpenCode queda como terminal auxiliar de documentación y git, y el remoto también queda fuera.
-- La fase 0 está completada; la fase 1 empieza con `bootstrap` (implementado, pendiente de cierre T021).
+- La fase 0 está completada; la fase 1 empieza con `bootstrap` (implementado, pendiente de integrar).
 - La documentación canónica vive en `02-DOCS`; el vault es espejo.
 
 ### 1.4 Entregable de esta fase
@@ -515,7 +515,7 @@ Detalle: [RSC Harness](rsc-harness.md).
 | 0 | Documentación, decisiones, constitución | Completado |
 | 0 | Documentación canónica en repo, REVIEW | Completado |
 | 0 | Harness, CI de seguridad, ramas | Completado |
-| 1 | Bootstrap Angular + arquitectura | En curso: solo falta el cierre (T021) |
+| 1 | Bootstrap Angular + arquitectura | Verificado; pendiente de integrar |
 | 1 | Dominio de precios + tests | Pendiente |
 | 1 | Catálogo, productos, extras | Pendiente |
 | 1 | Hallazgos y marcas | Pendiente |
