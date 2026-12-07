@@ -166,7 +166,8 @@ Sin DOM, sin `localStorage`, con parámetros explícitos. Test unitario obligato
 Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y privadas:
 
 ```text
-/                              público · inicio/calculadora
+/                              público · español · inicio/calculadora
+/en/                           público · inglés
 /calculadora                   público · calculadora de precio por sobre
 /juegos/:game                  público · hub de juego
 /juegos/:game/:expansion       público · ficha de expansión
@@ -187,7 +188,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 - `title` por ruta con i18n.
 - Lazy loading por feature.
 - Las rutas públicas se prerenderizan; las privadas no.
-- Cada página tiene una sola URL para ambos idiomas (ADR-029).
+- `/` y `/en/` tienen `hreflang` recíproco y `x-default`.
 - Las rutas privadas llevan `noindex` y no entran en el sitemap.
 - El catálogo se lee en build para generar `/juegos/...`; los datos de usuario no se prerenderizan.
 
@@ -226,8 +227,8 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 ## 8. i18n
 
-- `@ngx-translate/core`, con los diccionarios incluidos en la compilación (ADR-027).
-- `src/app/core/i18n/es.json` y `en.json`; claves idénticas.
+- `@ngx-translate/core` + `http-loader`.
+- `public/i18n/es.json` y `en.json`; claves idénticas.
 - Bloques por feature: `<feature>.page`, `.form`, `.filter`, `.alerts`, `.errors`.
 - Comunes en `common.*`.
 - Nada de texto hardcodeado.
@@ -346,7 +347,7 @@ flowchart TB
 
 ```text
 core/seo/
-  seo.service.ts             title, description, canonical, OG, Twitter, noindex
+  seo.service.ts             title, description, canonical, OG, Twitter, hreflang, noindex
   structured-data.service.ts JSON-LD por ruta
   seo.config.ts              tipos, plantillas y rutas públicas
 ```
@@ -365,11 +366,12 @@ core/seo/
 - La hidratación añade la interactividad; los datos del usuario se cargan después.
 - El service worker no debe servir HTML obsoleto de una ruta pública.
 
-### 14.3 i18n sin URL propia (ADR-029)
+### 14.3 i18n por URL
 
-- Una sola URL por página, prerenderizada en español, sin `hreflang`.
-- `LanguageService` cambia el idioma en el navegador y lo guarda en `boostermath.v2.language`.
-- El inglés no se indexa.
+- Español en `/`, inglés en `/en/`.
+- `hreflang` `es`, `en` y `x-default`.
+- Las claves i18n son las mismas; cambia la ruta y el contenido prerenderizado.
+- No se depende de un toggle cliente para que el contenido sea indexable.
 
 ### 14.4 Bots y archivos públicos
 
@@ -398,7 +400,7 @@ core/seo/
 - [ ] `shared/ui` no tiene lógica de dominio.
 - [ ] No hay `innerHTML` con datos de usuario.
 - [ ] Las rutas públicas se prerenderizan y tienen metadatos únicos.
-- [ ] `canonical` y JSON-LD son válidos.
+- [ ] `canonical`, `hreflang` y JSON-LD son válidos.
 - [ ] `sitemap.xml` y `robots.txt` existen y son coherentes.
 - [ ] Las rutas privadas llevan `noindex`.
 - [ ] `npm run lint`, `npm run build` y `npm test` en verde antes de cada PR.
