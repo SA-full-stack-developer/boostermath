@@ -83,12 +83,50 @@ describe('App', () => {
   });
 
   it('updates the texts and the metadata when the language changes', async () => {
+    const { documentElement, head } = TestBed.inject(DOCUMENT);
+    const state = () => [
+      text('main p'),
+      documentElement.lang,
+      TestBed.inject(DOCUMENT).title,
+      head.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+    ];
+    const spanish = [
+      'Descubre el precio real de cada sobre.',
+      'es',
+      'BoosterMath: precio real por sobre de productos TCG',
+      'https://boostermath.com.es/',
+    ];
+    const english = [
+      'Find out the real price of every booster pack.',
+      'en',
+      'BoosterMath: real price per TCG booster pack',
+      'https://boostermath.com.es/en/',
+    ];
     await open('/');
+    expect(state()).toEqual(spanish);
     await open('/en');
-    expect(text('main p')).toBe('Find out the real price of every booster pack.');
-    expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('en');
+    expect(state()).toEqual(english);
     await open('/');
-    expect(text('main p')).toBe('Descubre el precio real de cada sobre.');
-    expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('es');
+    expect(state()).toEqual(spanish);
+  });
+
+  it('updates the metadata between unknown addresses in different languages', async () => {
+    const { documentElement, head } = TestBed.inject(DOCUMENT);
+    const state = () => [
+      text('h1'),
+      documentElement.lang,
+      TestBed.inject(DOCUMENT).title,
+      head.querySelector('meta[name="robots"]')?.getAttribute('content'),
+    ];
+    await open('/nope');
+    await open('/en/nope');
+    expect(state()).toEqual(['Page not found', 'en', 'Page not found | BoosterMath', 'noindex']);
+    await open('/nope');
+    expect(state()).toEqual([
+      'Página no encontrada',
+      'es',
+      'Página no encontrada | BoosterMath',
+      'noindex',
+    ]);
   });
 });

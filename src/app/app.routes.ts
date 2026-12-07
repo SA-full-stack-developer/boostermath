@@ -12,7 +12,13 @@ export const routes: Routes = [
     runGuardsAndResolvers: 'always',
     children: [
       { path: '', pathMatch: 'full', loadComponent: loadHome },
-      { path: 'en', pathMatch: 'full', loadComponent: loadHome },
+      {
+        path: 'en',
+        children: [
+          { path: '', pathMatch: 'full', loadComponent: loadHome },
+          { path: '**', loadComponent: loadNotFound },
+        ],
+      },
       { path: '**', loadComponent: loadNotFound },
     ],
   },
