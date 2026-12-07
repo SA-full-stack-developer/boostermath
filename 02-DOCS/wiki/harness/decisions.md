@@ -29,5 +29,5 @@
 - Opciones: mantener la de RSC; convivir con las dos; sustituirla por la oficial.
 - Decisión: se retira `angular` y se instalan `angular-developer`, `vitest` y `ngrx-signals` (decisión del usuario).
 - Origen: `angular/skills` en `00efca744f89d9d3ccef94d1836ad77a50197ea8`; `antfu/skills` en `891e3274dce6202665d6ad8bf5c5e629c102f31f`; `danielsogl/skills` en `63095ae4bf894465f6c1279a07a5e226377f5502`.
-- Seguridad: búsqueda automática en todos los archivos, sin código malicioso encontrado. De `ngrx-signals` se excluyen `README.md` y `evals/`, que contiene un script.
+- Seguridad: búsqueda automática y lectura completa de los 72 archivos en la revisión, sin código malicioso encontrado. De `ngrx-signals` se excluyen `README.md` y `evals/`, que contiene un script.
 - Consecuencia: se versionan en `.claude/skills/` y RSC no las actualiza; una versión nueva exige otra revisión. Instalar `ngrx-signals` no añade la dependencia NgRx, que sigue aplazada.
