@@ -15,7 +15,7 @@ npm ci
 npm start
 ```
 
-Abre <http://localhost:4200> para verla en español, o <http://localhost:4200/en/> en inglés.
+Abre <http://localhost:4200>. El idioma se cambia con los botones de la cabecera.
 
 `npm ci` puede avisar de scripts de instalación bloqueados. No hace falta aprobarlos.
 

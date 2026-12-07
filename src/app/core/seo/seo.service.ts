@@ -1,11 +1,13 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
-import { LANGUAGE_PATHS, Language } from '@core/i18n/language';
+import { Language } from '@core/i18n/language';
 
 export type SeoPage = 'home' | 'not-found';
 
 export const SITE_ORIGIN = 'https://boostermath.com.es';
+
+const HOME_URL = `${SITE_ORIGIN}/`;
 
 const MANAGED_META = [
   'name="description"',
@@ -14,7 +16,7 @@ const MANAGED_META = [
   'property="og:description"',
   'property="og:url"',
 ];
-const MANAGED_LINKS = 'link[rel="canonical"], link[rel="alternate"][hreflang]';
+const CANONICAL_LINK = 'link[rel="canonical"]';
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -31,27 +33,19 @@ export class SeoService {
 
   private _clear() {
     MANAGED_META.forEach((selector) => this._meta.removeTag(selector));
-    this._document.head.querySelectorAll(MANAGED_LINKS).forEach((link) => link.remove());
+    this._document.head.querySelectorAll(CANONICAL_LINK).forEach((link) => link.remove());
   }
 
   private _describeHome(language: Language) {
     const { title, description } = DICTIONARIES[language].home.meta;
-    const url = SITE_ORIGIN + LANGUAGE_PATHS[language];
     this._title.setTitle(title);
     this._meta.addTags([
       { name: 'description', content: description },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
-      { property: 'og:url', content: url },
+      { property: 'og:url', content: HOME_URL },
     ]);
-    this._addLink({ rel: 'canonical', href: url });
-    this._addLink({ rel: 'alternate', hreflang: 'es', href: SITE_ORIGIN + LANGUAGE_PATHS.es });
-    this._addLink({ rel: 'alternate', hreflang: 'en', href: SITE_ORIGIN + LANGUAGE_PATHS.en });
-    this._addLink({
-      rel: 'alternate',
-      hreflang: 'x-default',
-      href: SITE_ORIGIN + LANGUAGE_PATHS.es,
-    });
+    this._addCanonical(HOME_URL);
   }
 
   private _hideNotFound(language: Language) {
@@ -59,9 +53,10 @@ export class SeoService {
     this._meta.addTag({ name: 'robots', content: 'noindex' });
   }
 
-  private _addLink(attributes: Readonly<Record<string, string>>) {
+  private _addCanonical(url: string) {
     const link = this._document.createElement('link');
-    Object.entries(attributes).forEach(([name, value]) => link.setAttribute(name, value));
+    link.setAttribute('rel', 'canonical');
+    link.setAttribute('href', url);
     this._document.head.appendChild(link);
   }
 }

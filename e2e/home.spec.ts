@@ -1,108 +1,141 @@
 import { Page, expect, test } from '@playwright/test';
 
 const SPANISH = {
-  path: '/',
   lang: 'es',
   tagline: 'Descubre el precio real de cada sobre.',
-  switchText: ['ES', 'English'],
-  otherLink: 'English',
+  options: ['ES', 'English'],
   title: 'BoosterMath: precio real por sobre de productos TCG',
-  canonical: 'https://boostermath.com.es/',
+  description:
+    'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.',
 };
 const ENGLISH = {
-  path: '/en/',
   lang: 'en',
   tagline: 'Find out the real price of every booster pack.',
-  switchText: ['Español', 'EN'],
-  otherLink: 'Español',
+  options: ['Español', 'EN'],
   title: 'BoosterMath: real price per TCG booster pack',
-  canonical: 'https://boostermath.com.es/en/',
+  description:
+    'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack.',
 };
-const HOMES = [SPANISH, ENGLISH];
 type Home = typeof SPANISH;
 
-const expectHome = async (page: Page, home: Home) => {
-  await expect(page).toHaveURL(new RegExp(`:\\d+${home.path}$`));
+const button = (page: Page, home: Home) => page.locator(`button[lang="${home.lang}"]`);
+
+const expectTexts = async (page: Page, home: Home) => {
+  await expect(page).toHaveURL('/');
   await expect(page.locator('html')).toHaveAttribute('lang', home.lang);
   await expect(page.getByRole('banner')).toContainText('BoosterMath');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('BoosterMath');
   await expect(page.getByRole('main').getByRole('paragraph')).toHaveText(home.tagline);
-  await expect(page.getByRole('navigation').locator('> *')).toHaveText(home.switchText);
+};
+
+const expectHome = async (page: Page, home: Home) => {
+  await expectTexts(page, home);
+  await expect(page.getByRole('group').getByRole('button')).toHaveText(home.options);
+  await expect(button(page, home)).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('[aria-current]')).toHaveCount(1);
 };
 
 const expectMetadata = async (page: Page, home: Home) => {
+  const url = 'https://boostermath.com.es/';
   await expect(page).toHaveTitle(home.title);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', home.canonical);
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', home.canonical);
-  await expect(page.locator('link[rel="alternate"]')).toHaveCount(3);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    home.description,
+  );
+  await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
 };
 
 const waitForApp = (page: Page) => expect(page.locator('app-root')).not.toHaveAttribute('ngh');
+
+const openIn = async (page: Page, home: Home) => {
+  await page.goto('/');
+  await waitForApp(page);
+  if (home === ENGLISH) await button(page, home).click();
+  await expectHome(page, home);
+};
+
+test('CA-03 shows the home in Spanish on the first visit', async ({ page }) => {
+  await page.goto('/');
+  await expectHome(page, SPANISH);
+});
+
+test('CA-04 keeps English after reloading', async ({ page }) => {
+  await openIn(page, ENGLISH);
+  await page.reload();
+  await waitForApp(page);
+  await expectHome(page, ENGLISH);
+  await expectMetadata(page, ENGLISH);
+});
+
+test('CA-05 keeps a choice made before the app starts', async ({ page }) => {
+  let release = (): void => undefined;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/main-*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'commit' });
+  await button(page, ENGLISH).click();
+  await expectTexts(page, SPANISH);
+  release();
+  await expectHome(page, ENGLISH);
+});
 
 for (const [home, other] of [
   [SPANISH, ENGLISH],
   [ENGLISH, SPANISH],
 ]) {
-  test(`${home.lang === 'es' ? 'CA-03' : 'CA-04'} shows the home in ${home.lang}`, async ({
-    page,
-  }) => {
-    await page.goto(home.path);
-    await expectHome(page, home);
-  });
-
   test(`CA-05 switches from ${home.lang} to ${other.lang} without reloading`, async ({ page }) => {
-    await page.goto(home.path);
+    await openIn(page, home);
     await page.evaluate(() => document.documentElement.setAttribute('data-kept', 'yes'));
-    await page.getByRole('link', { name: home.otherLink }).click();
+    await button(page, other).click();
     await expectHome(page, other);
     await expectMetadata(page, other);
     await expect(page.locator('html')).toHaveAttribute('data-kept', 'yes');
   });
 
   test(`CA-07 switches from ${home.lang} to ${other.lang} with the keyboard`, async ({ page }) => {
-    await page.goto(home.path);
-    const link = page.getByRole('link', { name: home.otherLink });
+    await openIn(page, home);
+    await page.reload();
+    await waitForApp(page);
+    const target = button(page, other);
     await page.keyboard.press('Tab');
-    await expect(link).toBeFocused();
-    await expect(link).toHaveCSS('outline-style', 'solid');
-    await expect(link).toHaveCSS('outline-width', '3px');
+    if (other === ENGLISH) await page.keyboard.press('Tab');
+    await expect(target).toBeFocused();
+    await expect(target).toHaveCSS('outline-style', 'solid');
+    await expect(target).toHaveCSS('outline-width', '3px');
     await page.keyboard.press('Enter');
     await expectHome(page, other);
+    await expect(target).toBeFocused();
   });
 }
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const [home, other] of [
-    [SPANISH, ENGLISH],
-    [ENGLISH, SPANISH],
-  ]) {
-    test(`CA-06 reads ${home.lang} and follows a plain link to ${other.lang}`, async ({ page }) => {
-      await page.goto(home.path);
-      await expectHome(page, home);
-      const loaded = page.waitForResponse(
-        (response) =>
-          response.request().isNavigationRequest() && response.url().endsWith(other.path),
-      );
-      await page.getByRole('link', { name: home.otherLink }).click();
-      expect((await loaded).status()).toBe(200);
-      await expectHome(page, other);
-      await expectMetadata(page, other);
-    });
-  }
+  test('CA-06 reads Spanish and offers no language switch', async ({ page }) => {
+    await page.goto('/');
+    await expectTexts(page, SPANISH);
+    await expectMetadata(page, SPANISH);
+    await expect(page.locator('.languages')).toBeHidden();
+  });
 });
 
-for (const home of HOMES) {
+for (const home of [SPANISH, ENGLISH]) {
   for (const width of [360, 1440]) {
-    test(`CA-09 fits ${home.path} in ${width} px without console errors`, async ({ page }) => {
+    test(`CA-09 fits ${home.lang} in ${width} px without console errors`, async ({ page }) => {
       const errors: string[] = [];
       page.on('console', (message) => {
         if (message.type() === 'error') errors.push(message.text());
       });
       page.on('pageerror', (error) => errors.push(error.message));
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(home.path);
+      await openIn(page, home);
+      await page.reload();
       await waitForApp(page);
       await expectHome(page, home);
       await page.waitForLoadState('networkidle');
@@ -111,17 +144,17 @@ for (const home of HOMES) {
       expect(errors).toEqual([]);
     });
   }
-
-  test(`CA-16 leaves nothing installable or offline at ${home.path}`, async ({ page, context }) => {
-    await page.goto(home.path);
-    await page.waitForLoadState('networkidle');
-    await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
-    const leftovers = await page.evaluate(async () => ({
-      workers: (await navigator.serviceWorker.getRegistrations()).length,
-      caches: (await caches.keys()).length,
-      stored: localStorage.length + sessionStorage.length,
-    }));
-    expect(leftovers).toEqual({ workers: 0, caches: 0, stored: 0 });
-    expect(await context.cookies()).toEqual([]);
-  });
 }
+
+test('CA-16 leaves nothing installable or offline', async ({ page, context }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
+  const leftovers = await page.evaluate(async () => ({
+    workers: (await navigator.serviceWorker.getRegistrations()).length,
+    caches: (await caches.keys()).length,
+    stored: localStorage.length + sessionStorage.length,
+  }));
+  expect(leftovers).toEqual({ workers: 0, caches: 0, stored: 0 });
+  expect(await context.cookies()).toEqual([]);
+});

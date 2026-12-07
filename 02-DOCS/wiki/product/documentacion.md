@@ -155,7 +155,7 @@ Paridad funcional + mejor UX, sin backend. Incluye:
 - Calendario, noticias, herramientas.
 - Export/import, reset, migración de `localStorage`.
 - Imágenes, PWA, i18n, accesibilidad.
-- **Base técnica SEO/GEO**: rutas prerenderizadas, metadatos, canonical, `hreflang`, sitemap, robots, JSON-LD y `noindex` en rutas privadas.
+- **Base técnica SEO/GEO**: rutas prerenderizadas, metadatos, canonical, sitemap, robots, JSON-LD y `noindex` en rutas privadas.
 - Tests unitarios y e2e.
 - Despliegue de preview.
 - El contenido SEO editorial se pospone a después de la paridad.
@@ -300,7 +300,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 ### 5.15 SEO, GEO y rutas públicas
 
 - **RF-140** El sistema deberá prerenderizar las rutas públicas con contenido principal, metadatos y datos estructurados.
-- **RF-141** El sistema deberá exponer URLs separadas y crawleables para español e inglés, con `hreflang`.
+- **RF-141** El sistema deberá usar una sola URL por página para ambos idiomas, prerenderizada en español (ADR-029).
 - **RF-142** Cada ruta pública deberá tener `title` único (<= 60 caracteres), `description` (<= 160), canonical, Open Graph y Twitter Cards.
 - **RF-143** El sistema deberá generar un `sitemap.xml` con las rutas públicas y referenciarlo desde `robots.txt`.
 - **RF-144** El sistema deberá incluir JSON-LD válido con tipos vivos: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList` y `Dataset`.
@@ -466,7 +466,7 @@ specify → clarify → plan → tasks → analyze → implement → verify → 
 - [ ] Lint, build y tests en verde.
 - [ ] i18n es/en completo.
 - [ ] Accesibilidad revisada.
-- [ ] Metadatos, canonical, `hreflang`, JSON-LD y sitemap revisados.
+- [ ] Metadatos, canonical, JSON-LD y sitemap revisados.
 - [ ] Rutas privadas con `noindex`.
 - [ ] Sin secretos ni datos personales.
 - [ ] Documentación y ADR actualizados.

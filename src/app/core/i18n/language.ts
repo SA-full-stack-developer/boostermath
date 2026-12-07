@@ -1,6 +1,5 @@
-export type Language = 'es' | 'en';
+export const LANGUAGES = ['es', 'en'] as const;
 
-export const LANGUAGE_PATHS: Readonly<Record<Language, string>> = { es: '/', en: '/en/' };
+export type Language = (typeof LANGUAGES)[number];
 
-export const languageFromPath = (path: string): Language =>
-  /^\/en(?:[/?#]|$)/.test(path) ? 'en' : 'es';
+export const DEFAULT_LANGUAGE: Language = 'es';

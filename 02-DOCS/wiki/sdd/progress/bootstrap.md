@@ -174,6 +174,16 @@ slug: bootstrap
 - nota: GitHub añadió por defecto `require_extra_approval_for_unattributed_changes: true`; la PR #1 sigue integrable
 - pendiente: el bloqueo real se prueba en T020
 
+## T022 — 2026-12-07
+- status: complete
+- motivo: petición del usuario; ADR-029 y arts. 12.2 y 12.3 de la constitución
+- red: 21 tests fallaron con el código anterior; después, el del aviso de guardado
+- green: 25 tests unitarios, 17 recorridos y 2 de axe
+- risk: tier 1, un revisor
+- review: ronda 1, 1 should-fix (el fallo al guardar no avisaba, art. 5.7; corregido); ronda 2, pass con 1 nit abierto (`language.service.ts`: sin aviso si `localStorage` es `null`)
+- controls: `npm run check` y `npm audit` en 0; trazabilidad CA-03 a CA-06 y CA-17
+- decision: el parpadeo en español al recargar en inglés queda recogido en ADR-029
+
 ## Decision queue
 
 - **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.

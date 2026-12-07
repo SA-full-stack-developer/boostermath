@@ -1,6 +1,6 @@
-import { Component, OnInit, inject, input } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LANGUAGE_PATHS, Language } from '@core/i18n/language';
+import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,13 +10,11 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './not-found-page.html',
   styleUrl: './not-found-page.scss',
 })
-export class NotFoundPage implements OnInit {
-  readonly language = input.required<Language>();
-
-  protected readonly paths = LANGUAGE_PATHS;
+export class NotFoundPage {
+  private readonly _language = inject(LanguageService).language;
   private readonly _seo = inject(SeoService);
 
-  ngOnInit(): void {
-    this._seo.apply('not-found', this.language());
+  constructor() {
+    effect(() => this._seo.apply('not-found', this._language()));
   }
 }

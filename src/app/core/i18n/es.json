@@ -3,7 +3,8 @@
     "brand": "BoosterMath",
     "languages": "Idioma",
     "currentLanguage": "ES",
-    "otherLanguage": "English"
+    "otherLanguage": "English",
+    "languageNotSaved": "No se ha podido guardar el idioma en este navegador."
   },
   "home": {
     "page": {

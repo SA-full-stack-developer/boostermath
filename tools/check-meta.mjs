@@ -3,35 +3,23 @@ import { isDeepStrictEqual } from 'node:util';
 import { JSDOM } from 'jsdom';
 
 const DIST = new URL('../dist/boostermath/browser/', import.meta.url);
-const SPANISH_URL = 'https://boostermath.com.es/';
-const ENGLISH_URL = 'https://boostermath.com.es/en/';
-const ALTERNATES = [`en ${ENGLISH_URL}`, `es ${SPANISH_URL}`, `x-default ${SPANISH_URL}`];
-
-const page = (lang, title, description, url) => ({
-  lang,
-  title: [title],
-  description: [description],
-  canonical: [url],
-  alternates: ALTERNATES,
-  'og:title': [title],
-  'og:description': [description],
-  'og:url': [url],
-  robots: [],
-});
+const HOME_URL = 'https://boostermath.com.es/';
+const HOME_TITLE = 'BoosterMath: precio real por sobre de productos TCG';
+const HOME_DESCRIPTION =
+  'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.';
 
 const EXPECTED = {
-  'index.html': page(
-    'es',
-    'BoosterMath: precio real por sobre de productos TCG',
-    'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.',
-    SPANISH_URL,
-  ),
-  'en/index.html': page(
-    'en',
-    'BoosterMath: real price per TCG booster pack',
-    'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack.',
-    ENGLISH_URL,
-  ),
+  'index.html': {
+    lang: 'es',
+    title: [HOME_TITLE],
+    description: [HOME_DESCRIPTION],
+    canonical: [HOME_URL],
+    alternates: [],
+    'og:title': [HOME_TITLE],
+    'og:description': [HOME_DESCRIPTION],
+    'og:url': [HOME_URL],
+    robots: [],
+  },
 };
 
 const readPage = (path) => {
@@ -67,4 +55,4 @@ if (problems.length > 0) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log('The metadata matches in both home pages.');
+console.log('The home metadata matches.');

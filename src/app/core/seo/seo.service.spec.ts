@@ -10,11 +10,6 @@ const ES_DESCRIPTION =
 const EN_TITLE = 'BoosterMath: real price per TCG booster pack';
 const EN_DESCRIPTION =
   'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack.';
-const ALTERNATES = [
-  ['es', 'https://boostermath.com.es/'],
-  ['en', 'https://boostermath.com.es/en/'],
-  ['x-default', 'https://boostermath.com.es/'],
-];
 const MANAGED = 'link[rel="canonical"], link[rel="alternate"], meta[name], meta[property]';
 
 describe('SeoService', () => {
@@ -45,7 +40,7 @@ describe('SeoService', () => {
     title: ES_TITLE,
     description: [ES_DESCRIPTION],
     canonical: ['https://boostermath.com.es/'],
-    alternates: ALTERNATES,
+    alternates: [],
     ogTitle: [ES_TITLE],
     ogDescription: [ES_DESCRIPTION],
     ogUrl: ['https://boostermath.com.es/'],
@@ -55,11 +50,11 @@ describe('SeoService', () => {
     lang: 'en',
     title: EN_TITLE,
     description: [EN_DESCRIPTION],
-    canonical: ['https://boostermath.com.es/en/'],
-    alternates: ALTERNATES,
+    canonical: ['https://boostermath.com.es/'],
+    alternates: [],
     ogTitle: [EN_TITLE],
     ogDescription: [EN_DESCRIPTION],
-    ogUrl: ['https://boostermath.com.es/en/'],
+    ogUrl: ['https://boostermath.com.es/'],
     robots: [],
   };
 

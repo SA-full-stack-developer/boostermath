@@ -17,17 +17,31 @@ header {
   font-weight: 700;
 }
 
-nav {
+.languages {
   display: flex;
   gap: var(--space-medium);
 }
 
-nav > * {
+button {
   padding: var(--space-small);
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
-nav [aria-current] {
+button[aria-current] {
+  color: inherit;
   font-weight: 700;
+  text-decoration: none;
+}
+
+@media (scripting: none) {
+  .languages {
+    display: none;
+  }
 }
 
 main {
