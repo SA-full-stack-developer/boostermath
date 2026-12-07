@@ -1,0 +1,49 @@
+name: Checks
+
+on:
+  pull_request:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: O1 Estilo, check: style, prepare: 'true', depth: 1 }
+          - { name: O2 Capas, check: layers, prepare: 'true', depth: 1 }
+          - { name: O3 Tipos y compilación, check: build, prepare: 'true', depth: 1 }
+          - { name: O4 Tests unitarios, check: unit, prepare: 'true', depth: 1 }
+          - { name: O5 Traducciones, check: i18n, prepare: 'true', depth: 1 }
+          - {
+              name: O6 Recorridos,
+              check: e2e,
+              prepare: npx playwright install --with-deps chromium,
+              depth: 1,
+            }
+          - {
+              name: O7 Accesibilidad,
+              check: a11y,
+              prepare: npx playwright install --with-deps chromium,
+              depth: 1,
+            }
+          - { name: O8 Metadatos, check: meta, prepare: 'true', depth: 1 }
+          - { name: O9 Secretos, check: secrets, prepare: 'true', depth: 0 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: ${{ matrix.depth }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - run: ${{ matrix.prepare }}
+      - run: npm run check:${{ matrix.check }}
