@@ -2,6 +2,8 @@ import { LocationStrategy, TrailingSlashPathLocationStrategy } from '@angular/co
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
+import { DictionaryLoader } from '@core/i18n/dictionary-loader';
+import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -9,6 +11,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideClientHydration(),
+    provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) }),
     { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
   ],
 };
