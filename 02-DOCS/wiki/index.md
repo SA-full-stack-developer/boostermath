@@ -33,6 +33,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: bootstrap](sdd/plans/bootstrap.md) | Diseño técnico de `bootstrap` (aprobado) |
 | [Análisis: bootstrap](sdd/analysis/bootstrap.md) | Contraste de spec, plan y tareas (GATE: PASS) |
 | [Progreso: bootstrap](sdd/progress/bootstrap.md) | Tareas, revisiones, evidencias y pendientes de cierre |
+| [Verificación: bootstrap](sdd/verifications/bootstrap-2026-12-07.md) | Cierre de CA-01 a CA-20 (PASS) |
 
 ## Estado
 
@@ -44,9 +45,9 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- `bootstrap` implementado: T001–T016 completas; T013 y T014 en *parked* con aprobación humana pendiente; T017 a T020 y T022 completas.
+- `bootstrap` implementado: T001–T016 completas; T013 y T014 en *parked* con aprobación humana pendiente; T017 a T022 completas.
 - PR #1 abierta hacia `develop`; los nueve estados O1–O9 están en verde en GitHub.
-- Pendiente de cierre: T021 (`verify` final y cierre).
+- Cierre verificado (T021). Pendiente: aprobación humana de T013 y T014, e integrar la PR #1.
 
 ## Orden de lectura para el agente
 
