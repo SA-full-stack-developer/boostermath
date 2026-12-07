@@ -1,0 +1,39 @@
+# BoosterMath — Documentación canónica
+
+Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base técnica de SEO/GEO, sin backend en fase 1, usando SDD con RSC Harness sobre Claude Code.
+
+## Producto
+
+| Documento | Contenido |
+| --- | --- |
+| [Documentación](product/documentacion.md) | Alcance, requisitos EARS, stack, flujo y roadmap |
+| [Arquitectura](product/arquitectura.md) | Capas, schemas, motores, rutas, UI y SEO |
+| [App actual](product/app-actual.md) | Funciones actuales, JSON, localStorage y gaps de SEO |
+| [SEO y GEO](product/seo-geo.md) | Estrategia de descubrimiento, JSON-LD, bots y checklist |
+| [RSC Harness](product/rsc-harness.md) | Harness, modelos, Claude Code, MCPs y comandos |
+
+## SDD
+
+| Documento | Contenido |
+| --- | --- |
+| [Constitución](sdd/constitution.md) | Reglas no negociables (aprobada 2026-12-07) |
+| [Decisiones](sdd/decisions.md) | ADR aprobadas, propuestas y abiertas |
+| [TO-DO](sdd/todo.md) | Plan por fases con tareas y dependencias |
+
+## Estado
+
+- Constitución aprobada.
+- ADR-018 y ADR-020 aprobadas.
+- Claude Code es el harness oficial; OpenCode y el remoto quedan fuera de fase 1.
+- Estrategia SEO/GEO definida.
+- Pendiente: instalar el harness, crear la primera spec e implementar.
+
+## Orden de lectura para el agente
+
+1. `sdd/constitution.md`
+2. `product/documentacion.md`
+3. `product/arquitectura.md`
+4. `product/app-actual.md`
+5. `product/seo-geo.md`
+6. `sdd/decisions.md`
+7. `sdd/specs/` y `sdd/plans/`

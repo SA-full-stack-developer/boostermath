@@ -1,0 +1,406 @@
+---
+tags:
+  - boostermath
+  - arquitectura
+  - angular
+  - sdd
+estado: aprobada
+actualizado: 2026-12-07
+basado_en:
+  - "Template Sanitas / Angular 22 Starter Kit"
+  - "ui-catalog-master (docs/arquitectura.md)"
+---
+
+# Arquitectura objetivo — BoosterMath Angular 22
+
+> [!info] Principio rector
+> Copiamos del kit de Sanitas y de `ui-catalog-master` **la forma**, no el dominio: capas `core / shared / features`, **schemas** que generan tipos y mapeos, **motores inyectables** para listas y formularios, **stores** por feature y **UI reutilizable** sobre PrimeNG. El dominio TCG (productos, precios, hallazgos, expansiones) es nuestro.
+
+Documento principal: [Documentación](documentacion.md) · Inventario actual: [App actual](app-actual.md) · SEO: [SEO y GEO](seo-geo.md) · Decisiones: [Decisiones](../sdd/decisions.md).
+
+## 1. Capas
+
+```text
+src/app/
+  core/         lógica transversal sin UI
+  shared/       reutilizable con UI
+  features/     un dominio por carpeta
+```
+
+| Capa | Contiene | Regla |
+| --- | --- | --- |
+| `core/` | utils, validators, guards, interceptors, config, schemas, motores `inject*` | No importa `features/`. Sin dependencias de UI. |
+| `shared/` | `ui/`, `pipes/`, `styles/`, `types/`, `constants/`, `services/` | Reutilizable por 2+ features. |
+| `features/<feature>/` | types+schemas, api, store, routes, páginas y UI propia | Una feature no importa otra. Si lo necesita, sube a `shared/` o `core/`. |
+
+## 2. Estructura de una feature
+
+```text
+features/<feature>/
+  <feature>.types.ts        FORM_SCHEMA, FILTER_SCHEMA, tipos inferidos, modelo de respuesta
+  <feature>.api.ts          servicio HttpClient (o repositorio)
+  <feature>.store.ts        signalStore
+  <feature>.routes.ts       rutas estáticas
+  feat/<feature>-page/      contenedor (usa injectFeatureList)
+  ui/<feature>-form/        formulario (usa injectFeatureForm)
+  ui/<feature>-filter/      filtros (usa FILTER_SCHEMA)
+```
+
+## 3. Motores reutilizables
+
+### 3.1 `injectFeatureList`
+
+Adaptación de `injectMasterList` de `ui-catalog-master`:
+
+```ts
+protected readonly list = injectFeatureList({
+  domain: DomainName.products,
+  i18nPrefix: 'products',
+  toParams: ({ criteria, page, sort }) => ({ ... }),
+  resource: (params) => this._store.listResource(params),
+  formModal: ProductFormModal,
+  modalInputs: (row) => ({ product: row, productId: row.id }),
+  deleteFn: (row) => this._api.delete(row.id),
+});
+```
+
+Devuelve: `page`, `resource`, `setPage`, `changeSort`, `openFormModal`, `deleteAction`, `clearFilters`.
+
+### 3.2 `injectFeatureForm`
+
+Adaptación de `injectMasterForm`:
+
+```ts
+protected readonly formStore = injectFeatureForm({
+  i18nPrefix: 'products',
+  schema: PRODUCT_FORM_SCHEMA,
+  id: this.productId,
+  fallback: this.product,
+  byId: (id) => this._store.byIdResource(id),
+  create: (body) => this._api.create(body),
+  update: (id, body) => this._api.update(id, body),
+  rules: (path) => {
+    required(path.name);
+    required(path.packs);
+  },
+});
+```
+
+Devuelve: `form`, `model`, `isUpdateMode`, `isLoading`, `initialData`.
+
+### 3.3 Schemas
+
+- `FORM_SCHEMA` y `FILTER_SCHEMA` son `as const satisfies`.
+- De ellos se derivan tipos (`FormValueFrom`, `FormRequestFrom`, `FilterValueFrom`) y mapeos (`formDefaults`, `formToRequest`, `filterToParams`).
+- **No** se duplican interfaces a mano.
+- Las reglas de validación van en `rules`, no en el schema.
+- Los schemas son ideales para **CRUD de productos, hallazgos, expansiones y juegos**. La lógica de precio y rachas no es un formulario: va en funciones puras de `core/domain/pricing`.
+
+## 4. Estado
+
+- Un `signalStore` por feature (`providedIn: 'root'` o a nivel de ruta si el ciclo de vida lo pide).
+- Estado derivado con `computed`; estado editable derivado con `linkedSignal`.
+- Lecturas con `rxResource` / `httpResource`.
+- `hasValue()` antes de `value()`.
+- Mutaciones con `rxMethod` o métodos async; tras éxito, `reload()` del resource.
+- Estado de UI efímero (modal abierto, pestaña) en signals del componente, no en el store.
+- Prohibido `BehaviorSubject`/`Subject` para estado. Suscripciones con `takeUntilDestroyed`.
+
+## 5. Datos: fase 1 sin backend
+
+La app actual mezcla catálogo (JSON remoto) y datos de usuario (`localStorage`). En Angular lo separamos en **dos puertos** y los unimos con una fachada por feature:
+
+```mermaid
+flowchart LR
+    UI[Componentes] --> STORE[signalStore]
+    STORE --> REPO[Repository]
+    REPO --> CAT[CatalogRepository]
+    REPO --> USER[UserDataRepository]
+    CAT --> JSON[assets/data/*.json]
+    USER --> LS[localStorage]
+    REPO -. fase 2 .-> API[Backend / Supabase]
+```
+
+### 5.1 Puertos
+
+| Puerto | Fase 1 | Fase 2 |
+| --- | --- | --- |
+| `CatalogRepository` | Lee `assets/data/*.json` con `HttpClient` | API de catálogo |
+| `UserDataRepository` | `localStorage` con versión y migraciones | API/Supabase con auth |
+| `ImageRepository` | URL + assets + data URL | Storage (Supabase/otro) |
+| `Clock` | Fecha local inyectable | Igual |
+
+### 5.2 Persistencia de usuario
+
+- Namespace nuevo versionado: `boostermath.v2.<expansionId>`.
+- Migración desde `boostermath.v1.*` al primer arranque; conservar datos y permitir exportar el formato antiguo.
+- Cada escritura pasa por un `StorageService` que:
+  - valida el schema;
+  - captura `QuotaExceededError`;
+  - informa al usuario;
+  - nunca borra datos sin confirmación.
+- Export/import con versión de formato y validación (Zod o validadores propios).
+
+### 5.3 Identidad de producto
+
+Problema actual: el cruce es por **nombre**. En Angular:
+
+- Añadir `productId` estable generado al importar/crear.
+- Mantener un `legacyName` para migrar hallazgos, marcas, fotos y observaciones.
+- Si el usuario renombra un producto, actualizar el `productId`, no las claves.
+
+### 5.4 Lógica de precio
+
+Funciones puras en `core/domain/pricing/`:
+
+```ts
+computeExtras(product, includeExtras): number
+pricePerPack(price, extras, packs): number | null
+verdict(pricePerPack, ideal, max): 'ok' | 'wa' | 'ko'
+```
+
+Sin DOM, sin `localStorage`, con parámetros explícitos. Test unitario obligatorio.
+
+## 6. Rutas
+
+Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y privadas:
+
+```text
+/                              público · español · inicio/calculadora
+/en/                           público · inglés
+/calculadora                   público · calculadora de precio por sobre
+/juegos/:game                  público · hub de juego
+/juegos/:game/:expansion       público · ficha de expansión
+/glosario                      público
+/faq                           público
+/metodologia                   público
+/sobre                         público
+
+/favorites                     privado · noindex
+/wishlist                      privado · noindex
+/obtained                      privado · noindex
+/calendar                      privado · noindex
+/news                          privado · noindex
+/settings                      privado · noindex
+```
+
+- Guards funcionales en `core/guards`.
+- `title` por ruta con i18n.
+- Lazy loading por feature.
+- Las rutas públicas se prerenderizan; las privadas no.
+- `/` y `/en/` tienen `hreflang` recíproco y `x-default`.
+- Las rutas privadas llevan `noindex` y no entran en el sitemap.
+- El catálogo se lee en build para generar `/juegos/...`; los datos de usuario no se prerenderizan.
+
+## 7. UI y PrimeNG
+
+### 7.1 Componentes `shared/ui`
+
+| Componente | Uso |
+| --- | --- |
+| `app-form-text-field` | Texto/número |
+| `app-form-select` | Selects |
+| `app-form-autocomplete` | Autocomplete (productos, tiendas) |
+| `app-form-checkbox` | Booleanos |
+| `app-form-date` | Fechas |
+| `app-form-modal` | Marco de modal |
+| `app-confirm-dialog` | Confirmaciones |
+| `app-page-header` | Cabecera de página |
+| `app-empty-state` | Vacío |
+| `app-loading-overlay` | Carga |
+| `app-filter-panel` | Panel de filtros |
+| `app-status-tag` | Veredicto verde/ámbar/rojo |
+| `app-price-badge` | Precio y €/sobre |
+| `app-product-card` | Tarjeta de producto |
+| `app-finding-row` | Fila de hallazgo |
+
+- Los campos implementan el contrato de Signal Forms (`FormValueControl`) para `[formField]`.
+- Un componente de feature no importa PrimeNG si ya existe en `shared/ui`.
+- Estilos solo con tokens de `shared/styles`; sin colores literales.
+
+### 7.2 Tema
+
+- Preset PrimeNG en `shared/styles/theme.ts`.
+- Tokens en `shared/styles/_tokens.scss`.
+- Estilos compartidos de página/lista/modal en `shared/styles/feature-*.scss`.
+- Cada componente conserva su `.scss` (aunque esté vacío).
+
+## 8. i18n
+
+- `@ngx-translate/core` + `http-loader`.
+- `public/i18n/es.json` y `en.json`; claves idénticas.
+- Bloques por feature: `<feature>.page`, `.form`, `.filter`, `.alerts`, `.errors`.
+- Comunes en `common.*`.
+- Nada de texto hardcodeado.
+- Una skill/comando de revisión comprueba claves huérfanas y faltantes.
+
+## 9. Convenciones de nombres
+
+| Elemento | Convención |
+| --- | --- |
+| Ficheros/carpetas | `kebab-case` |
+| Clases | `PascalCase` |
+| Miembros | `camelCase`; privados `_` |
+| Selectores | prefijo `app-` |
+| Schemas | `PRODUCT_FORM_SCHEMA`, `PRODUCT_FILTER_SCHEMA` |
+| Tipos derivados | `ProductForm`, `ProductRequest` |
+| Claves i18n | `<feature>.<bloque>.<clave>` en camelCase |
+| Booleanos | prefijo `is/has/can` |
+| Signals | sin sufijo `Signal` |
+
+## 10. Reglas de código
+
+1. `inject()` siempre; privados con `_`.
+2. `DestroyRef` como campo fuera del constructor; `takeUntilDestroyed()` sin args en constructor, con `this._destroyRef` fuera.
+3. Tipos inferidos siempre que se pueda; no anotar lo que TypeScript infiere; retornos de privados sin anotar.
+4. `signal`, `computed`, `linkedSignal`, `resource`/`rxResource`/`httpResource`, Signal Forms. Prohibido `FormGroup` y `BehaviorSubject` para estado.
+5. En HTML: `@let` para valores solo de plantilla; `ng-template` solo si se usa 2+ veces.
+6. Sin funciones que solo llamen a otra.
+7. Sin comentarios en el código.
+8. Reutilizar antes de crear: `shared/ui` → `shared/pipes` → `core/utils` → `core/validators` → `core/guards` → `shared/constants` → `shared/styles`. Si algo se repite 2 veces, extraer.
+9. `hasValue()` antes de `value()`.
+10. Código muerto fuera; reducir deuda en los ficheros que se tocan sin ampliar el alcance.
+
+## 11. Mapeo desde `ui-catalog-master`
+
+| Idea del proyecto de referencia | En BoosterMath |
+| --- | --- |
+| Un dominio = tabla + filtros + modal | Una feature = página + filtros + formulario/modal |
+| `DomainName` | `FeatureName` o rutas estáticas |
+| `FILTER_SCHEMA` / `FORM_SCHEMA` | Igual, para productos, hallazgos, expansiones y juegos |
+| `injectMasterList` | `injectFeatureList` |
+| `injectMasterForm` | `injectFeatureForm` |
+| `FilterPanel` | `FilterPanel` base |
+| `remoteOptions` / `localOptions` | Igual para autocompletes |
+| Stores generados desde OpenAPI | Repositorios JSON/localStorage; fase 2 API |
+| Permisos por dominio | **No** en fase 1; fase 2 si hay auth |
+| Gestión de menús dinámica | **No**; rutas estáticas |
+| Wizard de dominios | **No**; skills/plantillas |
+| Native Federation | **No**; app única |
+| i18n es/en/ca | es/en |
+| PrimeNG envuelto | Igual |
+| Vitest | Vitest + Playwright |
+
+## 12. Anti-patrones prohibidos
+
+- `innerHTML` con datos del usuario.
+- Estado global mutable fuera de un store.
+- Lógica de precio en la plantilla.
+- Duplicar tipos que se derivan del schema.
+- Hardcodear colores o textos.
+- `any`; usar `unknown` + narrowing.
+- Suscripciones manuales para cargar datos.
+- `ng-template` para un solo uso.
+- Comentarios innecesarios.
+- Mezclar catálogo (servidor) y datos de usuario (local) sin pasar por repositorios.
+
+## 13. Diagrama de dependencias
+
+```mermaid
+flowchart TB
+    subgraph Features
+        CARDS[cards]
+        FINDS[findings]
+        MARKS[marks]
+        CAL[calendar]
+        NEWS[news]
+        TOOLS[tools]
+        GIFTS[gifts]
+    end
+    subgraph Shared
+        UI[shared/ui]
+        PIPE[shared/pipes]
+        STY[shared/styles]
+        TYPES[shared/types]
+    end
+    subgraph Core
+        SCHEMA[core/schemas]
+        ENGINE[core/engines]
+        PRICE[core/domain/pricing]
+        REPO[core/data]
+        VAL[core/validators]
+        GUARD[core/guards]
+        SEO[core/seo]
+    end
+    CARDS --> UI
+    CARDS --> ENGINE
+    CARDS --> PRICE
+    CARDS --> REPO
+    CARDS --> SEO
+    TOOLS --> SEO
+    FINDS --> UI
+    FINDS --> ENGINE
+    FINDS --> REPO
+    MARKS --> REPO
+    CAL --> UI
+    NEWS --> UI
+    TOOLS --> PRICE
+    FEATURES --> SCHEMA
+    FEATURES --> VAL
+    REPO --> TYPES
+    UI --> STY
+```
+
+## 14. SEO, prerender y datos estructurados
+
+### 14.1 Servicios
+
+```text
+core/seo/
+  seo.service.ts             title, description, canonical, OG, Twitter, hreflang, noindex
+  structured-data.service.ts JSON-LD por ruta
+  seo.config.ts              tipos, plantillas y rutas públicas
+```
+
+- Los componentes no escriben metadatos directamente; usan `SeoService`.
+- El JSON-LD se construye con datos tipados y se serializa con `JSON.stringify`.
+- Los tipos permitidos: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList` y `Dataset`.
+- Prohibido inventar `Product`, `Offer`, valoraciones o reseñas.
+- Prohibido `FAQPage` para rich results; las preguntas van como texto visible.
+
+### 14.2 Prerender
+
+- Angular prerenderiza las rutas públicas en la build.
+- Las páginas de juego y expansión se generan desde el catálogo JSON.
+- El HTML inicial contiene H1, contenido principal, metadatos y JSON-LD.
+- La hidratación añade la interactividad; los datos del usuario se cargan después.
+- El service worker no debe servir HTML obsoleto de una ruta pública.
+
+### 14.3 i18n por URL
+
+- Español en `/`, inglés en `/en/`.
+- `hreflang` `es`, `en` y `x-default`.
+- Las claves i18n son las mismas; cambia la ruta y el contenido prerenderizado.
+- No se depende de un toggle cliente para que el contenido sea indexable.
+
+### 14.4 Bots y archivos públicos
+
+- `robots.txt` con `Sitemap:` y política explícita:
+  - permitir `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`;
+  - decidir aparte `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`.
+- `sitemap.xml` generado con rutas públicas y `lastmod`.
+- `llms.txt` opcional; no se considera factor de ranking ni se usa como sustituto del HTML.
+- `noindex` en rutas privadas.
+
+### 14.5 Contenido
+
+- Respuesta principal en las primeras 40–200 palabras.
+- Un solo H1 y jerarquía H2/H3 por intención.
+- Fuentes citadas, estadísticas verificables y fecha de actualización.
+- Enlaces internos con texto descriptivo.
+- Sin páginas thin duplicadas ni datos de usuario.
+
+## 15. Criterios de aceptación arquitectónicos
+
+- [ ] `core` no importa `features`.
+- [ ] Ninguna feature importa otra feature.
+- [ ] Todos los formularios y filtros se declaran con schema.
+- [ ] Toda lectura pasa por store/repositorio; no hay `HttpClient` en componentes.
+- [ ] Toda la lógica de precio está en funciones puras con tests.
+- [ ] `shared/ui` no tiene lógica de dominio.
+- [ ] No hay `innerHTML` con datos de usuario.
+- [ ] Las rutas públicas se prerenderizan y tienen metadatos únicos.
+- [ ] `canonical`, `hreflang` y JSON-LD son válidos.
+- [ ] `sitemap.xml` y `robots.txt` existen y son coherentes.
+- [ ] Las rutas privadas llevan `noindex`.
+- [ ] `npm run lint`, `npm run build` y `npm test` en verde antes de cada PR.

@@ -1,0 +1,313 @@
+---
+tags:
+  - boostermath
+  - adr
+  - decisiones
+estado: vivo
+actualizado: 2026-12-07
+---
+
+# Decisiones de arquitectura (ADR)
+
+> [!info] Cómo se usa
+> Toda decisión que afecte alcance, stack, datos, seguridad, SEO o entrega se registra aquí. Estados: **aprobada**, **propuesta**, **abierta**, **rechazada**, **sustituida**.
+>
+> La constitución manda: [Constitución](constitution.md). Contexto: [Documentación](../product/documentacion.md). Estrategia SEO: [SEO y GEO](../product/seo-geo.md).
+
+## Índice
+
+| ID | Título | Estado |
+| --- | --- | --- |
+| ADR-001 | Angular 22 en la raíz de `develop` | aprobada |
+| ADR-002 | Fase 1 sin backend (JSON + localStorage) | aprobada |
+| ADR-003 | `develop` nueva app; `main` intacta hasta el corte | aprobada |
+| ADR-004 | Conservar la app antigua en `old/` | aprobada |
+| ADR-005 | Código en inglés, UI en español | aprobada |
+| ADR-006 | i18n español + inglés | aprobada |
+| ADR-007 | PrimeNG con tema propio | aprobada |
+| ADR-008 | NgRx Signals para estado | aprobada |
+| ADR-009 | Vitest + Playwright + Chrome DevTools | aprobada |
+| ADR-010 | RSC Harness sobre Claude Code | aprobada |
+| ADR-011 | Claude Pro/Max directamente con Claude Code | aprobada |
+| ADR-012 | Política de modelos por tiers y temperatura | aprobada |
+| ADR-013 | MCPs de fase 1 y fase 2 | aprobada |
+| ADR-014 | Despliegue a GitHub Pages con Actions | aprobada |
+| ADR-015 | Vault Obsidian como espejo secundario | aprobada |
+| ADR-016 | Seguridad con gitleaks y secret scanning | aprobada |
+| ADR-017 | Trabajo remoto fuera de fase 1 | aprobada |
+| ADR-018 | `productId` estable en lugar de nombre como clave | aprobada |
+| ADR-019 | Base de datos de fase 2 | abierta |
+| ADR-020 | App antigua solo en `old/`, fuera de la build | aprobada |
+| ADR-021 | Prerender/SSG para rutas públicas | aprobada |
+| ADR-022 | Política de bots de IA | aprobada |
+| ADR-023 | Documentación canónica en `02-DOCS` | aprobada |
+
+---
+
+## ADR-001 — Angular 22 en la raíz de `develop`
+
+**Contexto:** la app actual es HTML/CSS/JS sin build. Se quiere una migración real a Angular 22.
+
+**Decisión:** la nueva app vive en la raíz de `develop`, con Angular CLI, TypeScript estricto y las convenciones del kit Sanitas.
+
+**Consecuencias:** se necesita Node y build; se gana tipado, tests y estructura. La app antigua deja de ser el código principal de `develop`.
+
+---
+
+## ADR-002 — Fase 1 sin backend (JSON + localStorage)
+
+**Contexto:** hoy no hay backend y el usuario no quiere bloquear la migración por la base de datos.
+
+**Decisión:** fase 1 con catálogo JSON y datos de usuario en `localStorage`, detrás de repositorios. La app debe funcionar sin red para datos ya cargados.
+
+**Consecuencias:** los datos no se sincronizan entre dispositivos; la fase 2 sustituye los repositorios sin reescribir la UI.
+
+---
+
+## ADR-003 — `develop` nueva app; `main` intacta hasta el corte
+
+**Contexto:** `main` publica la web actual; no se puede romper.
+
+**Decisión:** todo el trabajo va en `develop`. `main` solo cambia cuando la fase 1 esté verificada y aprobada.
+
+**Consecuencias:** dos líneas de código temporales; despliegue de preview desde `develop` si se necesita.
+
+---
+
+## ADR-004 — Conservar la app antigua en `old/`
+
+**Contexto:** la app actual sirve de referencia y de aprendizaje.
+
+**Decisión:** copiar la app antigua a `old/` en `develop`, sin publicarla.
+
+**Consecuencias:** se conserva el comportamiento para comparar; hay que excluirla del build y del lint.
+
+---
+
+## ADR-005 — Código en inglés, UI en español
+
+**Contexto:** mezclar idiomas en identificadores genera inconsistencia.
+
+**Decisión:** código, nombres de ficheros, tipos y claves técnicas en inglés; textos de interfaz en español (y su traducción).
+
+**Consecuencias:** las claves i18n son la frontera; el dominio puede tener nombres en inglés (`product`, `finding`, `expansion`).
+
+---
+
+## ADR-006 — i18n español + inglés
+
+**Contexto:** se quiere alcance internacional sin sobrecoste.
+
+**Decisión:** `@ngx-translate/core`, ficheros `es.json` y `en.json` con claves idénticas, sin textos hardcodeados.
+
+**Consecuencias:** hay que mantener paridad de claves; se añade una revisión automática. Las URLs públicas tendrán versión es/en (ver ADR-021).
+
+---
+
+## ADR-007 — PrimeNG con tema propio
+
+**Contexto:** se necesita una base de componentes accesible y consistente.
+
+**Decisión:** PrimeNG envuelto en `shared/ui`, con preset y tokens propios.
+
+**Consecuencias:** las features no usan PrimeNG directamente; el tema se cambia en un solo sitio.
+
+---
+
+## ADR-008 — NgRx Signals para estado
+
+**Contexto:** el estado global mutable actual es difícil de seguir.
+
+**Decisión:** `signalStore` por feature, `computed`/`linkedSignal` para derivados, `rxResource` para lecturas.
+
+**Consecuencias:** menos efectos secundarios; hay que respetar el ciclo de vida de los resources.
+
+---
+
+## ADR-009 — Vitest + Playwright + Chrome DevTools
+
+**Contexto:** hoy no hay tests.
+
+**Decisión:** Vitest para unitarios, Playwright para e2e, Chrome DevTools MCP para depuración.
+
+**Consecuencias:** la lógica de precio y los flujos críticos quedan cubiertos; se añade tiempo de CI.
+
+---
+
+## ADR-010 — RSC Harness sobre Claude Code
+
+**Contexto:** se quiere un flujo SDD con agentes, skills, comandos y guards reales.
+
+**Decisión:** usar `ericrisco/rsc-harness` con target **`claude`** y extenderlo con dominio propio. OpenCode no forma parte del stack oficial.
+
+**Consecuencias:** se obtienen hooks/guards (lane, `main` cerrado, comandos destructivos), agentes, comandos y memoria completa. Se pierde el remoto de OpenCode; queda fuera de fase 1 (ADR-017). Ver [RSC Harness](../product/rsc-harness.md).
+
+---
+
+## ADR-011 — Claude Pro/Max directamente con Claude Code
+
+**Contexto:** se dispone de Claude Pro/Max y se quiere usar sin pagar API aparte.
+
+**Decisión:** usar Claude Code directamente, con `claude auth login` y Claude Code >= 2.1.248.
+
+**Consecuencias:** no se usa el proveedor `Claude Agent` de OpenCode. El control de temperatura no aplica; si se necesita, se usa la API de Anthropic con clave.
+
+---
+
+## ADR-012 — Política de modelos por tiers y temperatura
+
+**Contexto:** no todos los pasos necesitan el modelo más caro.
+
+**Decisión:** tiers `heavy`/`balanced`/`light` en `config.yaml`; temperaturas por tipo de tarea.
+
+**Consecuencias:** se elige el ID al configurar; no se fijan nombres en la documentación.
+
+---
+
+## ADR-013 — MCPs de fase 1 y fase 2
+
+**Contexto:** el agente necesita contexto y herramientas.
+
+**Decisión:** fase 1: Chrome DevTools, Context7, GitHub, Angular CLI y Playwright MCP. Fase 2: Supabase/Postgres (si se elige) y monitorización/seguridad opcional.
+
+**Consecuencias:** tokens mínimos, MCPs no usados desactivados. Máximo recomendado en fase 1: 5–6 MCPs.
+
+---
+
+## ADR-014 — Despliegue a GitHub Pages con Actions
+
+**Contexto:** la app actual ya se publica en Pages.
+
+**Decisión:** workflow de Actions que construye y publica en `gh-pages`.
+
+**Consecuencias:** el despliegue depende de la rama; se necesita `base-href` correcto y servir el HTML prerenderizado.
+
+---
+
+## ADR-015 — Vault Obsidian como espejo secundario
+
+**Contexto:** hay documentación en el vault y en el repo.
+
+**Decisión:** la fuente principal es `02-DOCS` del repo; el vault es espejo de lectura.
+
+**Consecuencias:** hay que sincronizar a mano o con un script; no se edita solo en el vault.
+
+---
+
+## ADR-016 — Seguridad con gitleaks y secret scanning
+
+**Contexto:** se manejarán tokens de MCP y despliegue.
+
+**Decisión:** `.gitignore` para secretos, `gitleaks` en local/CI y secret scanning de GitHub.
+
+**Consecuencias:** un secreto detectado se rota; el CI falla si aparece.
+
+---
+
+## ADR-017 — Trabajo remoto fuera de fase 1
+
+**Contexto:** el remoto se cubría con `opencode pair --remote`; al elegir solo Claude Code, esa vía desaparece.
+
+**Decisión:** el trabajo remoto queda **fuera de la fase 1**. No se instala OpenCode ni se configura remoto.
+
+**Consecuencias:** no hay requisito de acceso remoto en la fase 1. Si se retoma, se decidirá con una ADR nueva (SSH/tmux u otra opción).
+
+---
+
+## ADR-018 — `productId` estable en lugar de nombre como clave
+
+**Estado:** aprobada.
+
+**Contexto:** hoy el cruce de hallazgos, marcas, fotos y observaciones usa el nombre del producto; renombrar rompe los datos.
+
+**Decisión:** añadir `productId` y migrar las claves actuales usando el nombre como `legacyName`.
+
+**Consecuencias:** migración de datos y compatibilidad con exports antiguos.
+
+---
+
+## ADR-019 — Base de datos de fase 2
+
+**Estado:** abierta.
+
+**Contexto:** no se ha decidido backend ni base de datos.
+
+**Opciones:** Supabase, Firebase, backend propio (Node/Nest + Postgres), PocketBase, etc.
+
+**Decisión:** se decide al final de la fase 1 con criterios de coste, auth, offline y esfuerzo.
+
+**Consecuencias:** la fase 1 no debe acoplarse a ninguna.
+
+---
+
+## ADR-020 — App antigua solo en `old/`, fuera de la build
+
+**Estado:** aprobada. Opción a.
+
+**Contexto:** conservar la app antigua ayuda a comparar, pero puede confundir y añadir peso.
+
+**Decisión:** la app antigua se conserva en `old/` solo como código de referencia. Queda fuera de la build, del lint, de los tests y de la publicación.
+
+**Consecuencias:** sirve para comparar paridad; no se publica. Se puede eliminar tras la paridad si deja de aportar.
+
+---
+
+## ADR-021 — Prerender/SSG para rutas públicas
+
+**Estado:** aprobada.
+
+**Contexto:** la app actual es una sola URL y depende de JavaScript; los buscadores y muchos agentes de IA no ven el contenido.
+
+**Decisión:** prerenderizar las rutas públicas con Angular en la build. La app sigue siendo SPA para los datos del usuario, pero el HTML inicial contiene el contenido principal, metadatos y JSON-LD.
+
+**Consecuencias:**
+- Rutas públicas: `/`, `/en/`, `/calculadora`, `/juegos/<game>`, `/juegos/<game>/<expansion>`, `/glosario`, `/faq`, `/metodologia`, `/sobre`.
+- Rutas privadas con `noindex`: favoritos, wishlist, obtenidos, ajustes, import/export.
+- El catálogo se lee en build para generar las páginas; los datos de usuario no se prerenderizan.
+- El despliegue sirve HTML estático por ruta, no solo `index.html`.
+
+---
+
+## ADR-022 — Política de bots de IA
+
+**Estado:** aprobada.
+
+**Contexto:** se quiere aparecer en respuestas de IA sin regalar necesariamente el corpus de entrenamiento.
+
+**Decisión:**
+- Permitir bots de búsqueda: `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`.
+- Decidir el entrenamiento aparte: `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`.
+- `Google-Extended` no controla AI Overviews; esas usan Googlebot.
+- `llms.txt` es opcional y no se considera factor de ranking.
+
+**Consecuencias:** `robots.txt` explícito y revisable; la decisión de entrenamiento se puede cambiar sin afectar a la búsqueda.
+
+---
+
+## ADR-023 — Documentación canónica en `02-DOCS`
+
+**Estado:** aprobada.
+
+**Contexto:** la constitución y el resto de documentos estaban solo en el vault.
+
+**Decisión:** la fuente canónica vive en `02-DOCS/wiki/` del repo. El vault mantiene espejos de lectura.
+
+**Consecuencias:** el agente lee rutas del repo; el vault se sincroniza a mano o con script. La constitución canónica es `02-DOCS/wiki/sdd/constitution.md`.
+
+---
+
+## Plantilla para nuevas decisiones
+
+```md
+## ADR-0XX — Título
+
+**Estado:** propuesta | aprobada | rechazada | sustituida
+
+**Contexto:** ...
+
+**Decisión:** ...
+
+**Consecuencias:** ...
+
+**Alternativas:** ...
+```

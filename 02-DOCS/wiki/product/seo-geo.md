@@ -1,0 +1,258 @@
+---
+tags:
+  - boostermath
+  - seo
+  - geo
+  - prerender
+  - json-ld
+estado: aprobada
+actualizado: 2026-12-07
+---
+
+# SEO y GEO — BoosterMath
+
+> [!abstract] Decisión
+> La fase 1 incluye **base técnica SEO/GEO**: rutas públicas prerenderizadas, metadatos únicos, canonical, `hreflang`, JSON-LD, sitemap, robots y `noindex` en rutas privadas. El **contenido editorial** se produce después de la paridad funcional.
+
+Documento principal: [Documentación](documentacion.md) · Arquitectura: [Arquitectura](arquitectura.md) · Inventario: [App actual](app-actual.md) · Decisiones: [Decisiones](../sdd/decisions.md) (ADR-021, ADR-022).
+
+## 1. Objetivo
+
+Que BoosterMath sea encontrable y citable:
+
+1. **SEO clásico**: Google, Bing y otros buscadores entienden e indexan cada página.
+2. **GEO** (Generative Engine Optimization): asistentes y motores generativos pueden leer, entender y citar el contenido.
+3. **Sin engaños**: nada de datos estructurados falsos, reseñas inventadas ni contenido cloaking.
+
+## 2. Situación actual
+
+| Elemento | Estado | Riesgo |
+| --- | --- | --- |
+| `title` / `description` | Globales, sin variación por vista | Bajo CTR y canibalización |
+| URLs por vista | No existen | No hay nada que indexar por producto |
+| Contenido en HTML inicial | No; se pinta con JS | Bots sin JS ven poco |
+| Canonical | No | Duplicados |
+| `hreflang` / inglés | No | Sin alcance internacional |
+| Open Graph / Twitter | No | Malas previsualizaciones |
+| JSON-LD | No | Sin entidades comprensibles |
+| `sitemap.xml` / `robots.txt` | No | Descubrimiento débil |
+| `noindex` privado | No | Vistas privadas indexables |
+| Core Web Vitals | Sin medir | Riesgo de rendimiento |
+
+Detalle completo en [App actual](app-actual.md) §10.
+
+## 3. Rutas y arquitectura de información
+
+### 3.1 Públicas
+
+```text
+/                              es · inicio + calculadora
+/en/                           en
+/calculadora                   es · herramienta principal
+/en/calculator                 en
+/juegos/:game                  es · hub de juego
+/juegos/:game/:expansion       es · ficha de expansión
+/en/games/:game/:expansion     en
+/glosario                      es
+/faq                           es
+/metodologia                   es
+/sobre                         es
+```
+
+### 3.2 Privadas (`noindex`)
+
+```text
+/favorites
+/wishlist
+/obtained
+/calendar
+/news
+/settings
+```
+
+### 3.3 Regla de oro
+
+- Cada intención de búsqueda tiene **una URL canónica**.
+- Español e inglés no compiten: `hreflang` recíproco y `x-default`.
+- Las vistas privadas no se enlazan desde el HTML público ni entran en el sitemap.
+- El contenido generado por el usuario nunca se prerenderiza ni se indexa.
+
+## 4. Metadatos
+
+### 4.1 Por página
+
+| Etiqueta | Regla |
+| --- | --- |
+| `<title>` | Único, <= 60 caracteres, con marca |
+| `meta description` | <= 160 caracteres, con propuesta de valor |
+| `link rel=canonical` | Absoluto, sin parámetros |
+| `hreflang` | `es`, `en`, `x-default` |
+| Open Graph | `og:title`, `og:description`, `og:type`, `og:url`, `og:image`, `og:locale` |
+| Twitter | `summary_large_image` |
+| `robots` | `index,follow` público; `noindex` privado |
+
+### 4.2 Implementación
+
+- `core/seo/seo.service.ts` centraliza la escritura.
+- En SSR/prerender se escribe en el HTML; en cliente se actualiza al navegar.
+- Los datos vienen de `seo.config.ts` y del catálogo, no de strings sueltos.
+- Tests: una ruta pública no puede quedar sin `title`, `description` ni canonical.
+
+## 5. JSON-LD
+
+Tipos permitidos y su uso:
+
+| Tipo | Dónde | Datos |
+| --- | --- | --- |
+| `WebApplication` | Inicio | Nombre, URL, categoría, idioma, funcionalidad |
+| `WebSite` | Inicio | Nombre, URL, idioma, buscador si existe |
+| `Organization` | Inicio/Sobre | Nombre, logo, URL, mismos perfiles reales |
+| `BreadcrumbList` | Juego/expansión | Ruta de navegación |
+| `ItemList` | Hub de juego | Lista de expansiones |
+| `Dataset` | Catálogo/metodología | Catálogo público, licencia y distribución JSON |
+
+Prohibido:
+
+- `Product`, `Offer`, `AggregateRating` o `Review` si no hay datos reales verificables.
+- `FAQPage` para rich results; la FAQ va como texto visible.
+- Datos de usuario en JSON-LD.
+- Marcar contenido que no está visible en la página.
+
+Validación: Rich Results Test, Schema Markup Validator y test unitario del JSON generado.
+
+## 6. Contenido y GEO
+
+### 6.1 Principios
+
+- **Answer-first**: la respuesta principal en las primeras 40–200 palabras.
+- Un H1 por página; H2/H3 por subintención.
+- Entidades consistentes: BoosterMath, juegos, expansiones y monedas con el mismo nombre.
+- Fechas de actualización visibles.
+- Fuentes y metodología citadas; estadísticas verificables.
+- Enlaces internos descriptivos entre calculadora, juegos y glosario.
+- Sin páginas thin, duplicadas o generadas en masa.
+
+### 6.2 Bloques que un motor generativo puede citar
+
+- Qué es el precio por sobre y cómo se calcula.
+- Qué incluye cada expansión y cuántos sobres trae.
+- Cómo se interpreta el veredicto verde/ámbar/rojo.
+- Limitaciones: precios manuales, tipos de cambio orientativos, sin asesoramiento financiero.
+
+### 6.3 Qué no hacer
+
+- No escribir artículos antes de cerrar la paridad.
+- No inventar comparativas, cifras ni reseñas.
+- No usar `llms.txt` como sustituto del HTML; es opcional y no es factor de ranking.
+- No bloquear a Googlebot creyendo que eso controla AI Overviews.
+
+## 7. Bots y archivos públicos
+
+### 7.1 `robots.txt`
+
+```text
+User-agent: *
+Allow: /
+Disallow: /favorites
+Disallow: /wishlist
+Disallow: /obtained
+Disallow: /calendar
+Disallow: /news
+Disallow: /settings
+
+Sitemap: https://boostermath.com.es/sitemap.xml
+```
+
+### 7.2 Bots de búsqueda de IA
+
+Permitidos explícitamente:
+
+- `Googlebot`
+- `OAI-SearchBot`
+- `PerplexityBot`
+- `Claude-SearchBot`
+- `Bingbot`
+
+### 7.3 Bots de entrenamiento
+
+Decisión separada (ADR-022). Candidatos: `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`.
+
+> [!important] `Google-Extended`
+> No controla AI Overviews ni la indexación de Google Search. Solo afecta al uso de contenido para entrenamiento/grounding de Gemini. Bloquearlo no mejora el SEO.
+
+### 7.4 `sitemap.xml`
+
+- Solo rutas públicas.
+- `lastmod` real.
+- Sin parámetros, sin sesiones, sin datos de usuario.
+- Referenciado desde `robots.txt`.
+
+## 8. Rendimiento y Core Web Vitals
+
+| Métrica | Objetivo p75 |
+| --- | --- |
+| LCP | <= 2,5 s |
+| INP | <= 200 ms |
+| CLS | <= 0,1 |
+
+Medidas:
+
+- Prerender + hidratación.
+- Imágenes con `width`/`height`, `loading="lazy"` salvo LCP, formatos modernos.
+- Fuentes con `font-display: swap` y precarga.
+- CSS crítico y presupuesto por ruta.
+- Evitar que el service worker sirva HTML obsoleto de rutas públicas.
+- Medir con Lighthouse, Chrome DevTools y datos de campo cuando existan.
+
+## 9. Medición
+
+- Search Console y Bing Webmaster Tools: indexación, consultas, CTR.
+- Analítica respetuosa con privacidad (sin cookies no esenciales).
+- Informe mensual: páginas indexadas, impresiones, clics, CWV y errores de datos estructurados.
+- Revisión tras cada release.
+
+## 10. Plan por fases
+
+| Fase | Entregable |
+| --- | --- |
+| 1 | Prerender, rutas, metadatos, canonical, hreflang, JSON-LD, sitemap, robots, noindex, CWV |
+| 1 | Calculadora y fichas de juego/expansión indexables |
+| 2 | Glosario, FAQ y metodología ampliados |
+| 2 | Guías y comparativas con intención de búsqueda |
+| 2 | Enlaces internos y actualización editorial |
+| 2 | Informe de rendimiento SEO |
+
+## 11. Checklist por release
+
+- [ ] La ruta pública está prerenderizada y tiene H1.
+- [ ] `title`, `description`, canonical y `hreflang` son únicos y correctos.
+- [ ] Open Graph y Twitter funcionan.
+- [ ] El JSON-LD valida y coincide con el contenido visible.
+- [ ] La ruta privada lleva `noindex`.
+- [ ] `sitemap.xml` incluye solo rutas públicas y `lastmod` correcto.
+- [ ] `robots.txt` permite búsqueda y referencia el sitemap.
+- [ ] No hay contenido duplicado ni thin.
+- [ ] Core Web Vitals dentro de presupuesto.
+- [ ] No hay datos de usuario en HTML público.
+- [ ] Search Console sin errores nuevos.
+
+## 12. Riesgos
+
+| Riesgo | Mitigación |
+| --- | --- |
+| Prerender incompleto | Build que falla si falta una ruta pública |
+| Metadatos duplicados | Test por ruta |
+| JSON-LD inválido | Validación en CI |
+| Bots bloqueados por error | Test de `robots.txt` |
+| Contenido thin | Matriz de intención y revisión |
+| Service worker con HTML viejo | Estrategia network-first para navegación |
+| Depender de `llms.txt` | Tratarlo como opcional |
+
+## 13. Referencias
+
+- Google Search Essentials y guías de datos estructurados.
+- Bing Webmaster Guidelines.
+- Schema.org: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList`, `Dataset`.
+- Documentación de Angular sobre prerender/SSG.
+- [Arquitectura](arquitectura.md) §14.
+- [Decisiones](../sdd/decisions.md) ADR-021 y ADR-022.
