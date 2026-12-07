@@ -174,6 +174,29 @@ slug: bootstrap
 - nota: GitHub añadió por defecto `require_extra_approval_for_unattributed_changes: true`; la PR #1 sigue integrable
 - pendiente: el bloqueo real se prueba en T020
 
+## T019 — 2026-12-07
+- status: pending
+- owner: usuario
+- evidence: falta la revisión manual de teclado, foco, contraste, zoom al 200 % y lector de pantalla, con fecha y persona
+- controls: no ejecutado
+
+## T020 — 2026-12-07
+- status: pending
+- owner: usuario
+- evidence: falta probar que una propuesta con un test roto no se integra y que una subida directa a `develop` se rechaza
+- controls: no ejecutado; depende de T018
+
+## T021 — 2026-12-07
+- status: pending
+- evidence: falta el cierre formal: todas las filas con evidencia, `npm run check` en 0, `verify.sh` en 0 e informe de `verify` con CA-01 a CA-20
+- controls: no ejecutado; depende de T019 y T020
+
+## Estado de rama — 2026-12-07
+
+- HEAD local: `f12b8b7 docs: record the develop protection`.
+- `origin/feature/bootstrap`: `a394ef8 docs: record the bootstrap progress`.
+- La rama local va 1 commit por delante. La PR #1 apunta a `a394ef8`; `f12b8b7` está pendiente de push.
+
 ## T022 — 2026-12-07
 - status: complete
 - motivo: petición del usuario; ADR-029 y arts. 12.2 y 12.3 de la constitución
@@ -183,6 +206,17 @@ slug: bootstrap
 - review: ronda 1, 1 should-fix (el fallo al guardar no avisaba, art. 5.7; corregido); ronda 2, pass con 1 nit abierto (`language.service.ts`: sin aviso si `localStorage` es `null`)
 - controls: `npm run check` y `npm audit` en 0; trazabilidad CA-03 a CA-06 y CA-17
 - decision: el parpadeo en español al recargar en inglés queda recogido en ADR-029
+
+## T019 (resultado) — 2026-12-07
+- status: complete
+- owner: usuario
+- evidence: el usuario confirma como correctos los cinco puntos (teclado, foco visible, contraste, zoom al 200 % y lector de pantalla) en español e inglés, sobre `67ed316` (CA-18)
+
+## T020 (resultado) — 2026-12-07
+- status: complete
+- evidence: PR #2, con un test roto: `BLOCKED` con las nueve pendientes y después con O4 en fallo; cerrada sin integrar (CA-19). No se pulsó integrar: se toma el estado que declara GitHub, y la regla no admite excepciones
+- evidence: subida directa de `76c8f58` a `develop` rechazada por GitHub (rule suite 5638512781: exige PR y los nueve estados); `develop` sigue en `0ee90e0` (CA-20)
+- nota: las subidas las lanzó el usuario, porque el control local exige spec por rama; ramas de prueba borradas
 
 ## Decision queue
 

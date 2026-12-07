@@ -7,12 +7,13 @@ timestamp: 2026-12-07T15:16:40Z
 topic: sdd
 slug: bootstrap
 branch: feature/bootstrap
-status: clarified
+status: approved
+approved: 2026-12-07
 ---
 
 # Spec — Bootstrap
 
-> Slug: `bootstrap` · Status: clarified · Created: 2026-12-07
+> Slug: `bootstrap` · Status: approved · Created: 2026-12-07 · Approved: 2026-12-07
 > Inherits: [constitution](../constitution.md)
 
 ## Problem & why

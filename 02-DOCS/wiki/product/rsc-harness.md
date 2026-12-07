@@ -14,7 +14,7 @@ fuente: ericrisco/rsc-harness + docs de Claude Code
 # RSC Harness — Análisis y uso en BoosterMath
 
 > [!info] Resumen
-> RSC Harness es un **arnés de agentes** (skills, agentes, comandos, SDD, hooks y memoria) que se instala en el proyecto. En BoosterMath el target oficial es **Claude Code**. OpenCode no forma parte del stack: solo aparece como anexo comparativo.
+> RSC Harness es un **arnés de agentes** (skills, agentes, comandos, SDD, hooks y memoria) que se instala en el proyecto. En BoosterMath el target oficial es **Claude Code**. OpenCode no es el harness: se usa solo como terminal auxiliar de documentación, revisión y git (ADR-028).
 
 Documento principal: [Documentación](documentacion.md) · Constitución: [Constitución](../sdd/constitution.md) · Arquitectura: [Arquitectura](arquitectura.md) · SEO: [SEO y GEO](seo-geo.md).
 
@@ -93,7 +93,7 @@ specify → clarify → plan → tasks → analyze → implement → verify → 
 | `review` | Revisión adversarial | `reviews/` |
 | `ship` | Entrega/despliegue | Release |
 
-Comandos de apoyo: `/debug`, `/security-audit`, `/refactor-clean`, `/test-coverage`, `/update-docs`, `/code-review`, `/rsc-ship`, `/learn`, `/save-session`, `/resume-session`.
+Comandos de apoyo instalados: `/debug`, `/security-audit`, `/simplify-code`, `/rsc-ship`, `/learn`, `/save-session`, `/resume-session`. No existen `/refactor-clean`, `/test-coverage` ni `/update-docs`; para documentar se usa `/documentar` desde OpenCode.
 
 > [!warning] `/ship` en Claude Code
 > Claude Code ya tiene un `/ship` propio. RSC instala su procedimiento como **`/rsc-ship`** para evitar el conflicto.
@@ -133,12 +133,15 @@ RSC trae el **cómo trabajar**, no el **qué construir**. Hay que crear:
 9. **Spec inicial de migración** (fase 1).
 10. **Mapeo de nombres curso → RSC** (tabla en §11).
 
-## 5. Instalación (fase 0, no ejecutada)
+> [!note] Estado a 2026-12-07
+> Hechos: constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad y spec `bootstrap`. Pendientes: skills, agentes y comandos de dominio; MCPs; y la política de modelos ya está definida pero desactivada (`models.enabled: false`).
 
-> [!warning] No instalar todavía
-> La fase actual es solo documentación. Estos pasos se ejecutan cuando el usuario lo autorice.
+## 5. Instalación (fase 0, ejecutada)
 
-1. Crear rama `chore/rsc-harness` desde `develop`.
+> [!success] Instalado el 2026-12-07
+> RSC 4.2.3 se instaló con target `claude` en la rama `feature/bootstrap`, plan complejo (`ae1e069…`). Quedan pendientes los MCPs y las herramientas de dominio.
+
+1. Crear rama `feature/bootstrap` desde `develop`.
 2. Ejecutar `npx @ericrisco/rsc@latest onboard`.
 3. Elegir target **Claude Code** (`claude`).
 4. Revisar el plan completo y aceptar el SHA-256 que imprime.
@@ -155,11 +158,11 @@ Instalación no interactiva (recoger respuestas primero):
 ```bash
 npx @ericrisco/rsc@latest onboard --technical-level technical \
   --project-kind software --goal "calculadora de precio por sobre TCG" \
-  --software-scope small --target claude
+  --software-scope complex --target claude
 # Tras aceptar el plan:
 npx @ericrisco/rsc@latest onboard --technical-level technical \
   --project-kind software --goal "calculadora de precio por sobre TCG" \
-  --software-scope small --target claude --accept-plan <SHA256>
+  --software-scope complex --target claude --accept-plan <SHA256>
 ```
 
 ## 6. Modelos y temperatura
@@ -213,8 +216,8 @@ Uso:
 4. RSC carga skills, agentes, comandos, hooks y memoria.
 5. `/model` para elegir modelo dentro de Claude Code.
 
-> [!note] Sin OpenCode
-> No se usa el proveedor `Claude Agent` de OpenCode. El flujo oficial es Claude Code directo, con sus hooks y settings.
+> [!note] OpenCode como terminal auxiliar
+> OpenCode no es el harness ni forma parte del stack de la app. Se usa solo para documentación, revisión y git; no implementa código ni ejecuta comandos RSC. El flujo oficial de implementación es Claude Code directo, con sus hooks y settings.
 
 ## 8. MCPs
 
@@ -368,32 +371,33 @@ Chrome DevTools, Playwright, Context7, GitHub y Angular CLI. Supabase/Postgres s
 | Falta de agente Angular | Crear `angular-reviewer` |
 | SEO olvidado | Requisitos + `/seo-audit` |
 
-## 14. Comparación con OpenCode (anexo)
+## 14. OpenCode como terminal auxiliar
 
 | Capacidad | Claude Code | OpenCode |
 | --- | --- | --- |
-| Skills, agentes y comandos RSC | Sí | Sí |
-| Memoria | Completa | Completa |
+| Harness RSC | **Sí** | No |
 | Hooks/guards duros | **Sí** | No |
+| Documentación y vault | Sí, si se pide | **Sí, con `/documentar`** |
+| Git | Sí | **Sí** |
+| Implementación | **Sí** | No |
 | Remoto | Fuera de fase 1 | `pair --remote` (no usado) |
-| Modelo por sesión | Según Claude Code | Flexible |
-| Setup oficial aquí | **Sí** | No |
+| Setup oficial aquí | **Sí** | Terminal auxiliar |
 
-OpenCode no se instala. Si en el futuro se retoma, se decidirá con una ADR nueva.
+OpenCode no se instala como harness. Se usa solo como terminal auxiliar de documentación, revisión y git (ADR-028). Si en el futuro se retoma para implementar, se decidirá con una ADR nueva.
 
 ## 15. Checklist de puesta en marcha
 
-- [ ] Aprobada [Constitución](../sdd/constitution.md).
-- [ ] Instalado RSC con target `claude`.
-- [ ] `AGENTS.md` / `CLAUDE.md` con reglas del proyecto.
-- [ ] `02-DOCS/wiki/sdd/constitution.md` creado.
-- [ ] `config.yaml` con rutas y tiers.
+- [x] Aprobada [Constitución](../sdd/constitution.md).
+- [x] Instalado RSC con target `claude`.
+- [x] `AGENTS.md` / `CLAUDE.md` con reglas del proyecto.
+- [x] `02-DOCS/wiki/sdd/constitution.md` creado.
+- [x] `config.yaml` con rutas y tiers.
 - [ ] Skills/agentes/comandos de dominio.
 - [ ] `angular-reviewer` y `seo-geo-reviewer`.
 - [ ] MCPs de fase 1 configurados.
-- [ ] `gitleaks` en CI.
-- [ ] Spec inicial de migración.
-- [ ] Prueba de flujo SDD completa con una spec pequeña.
+- [x] `gitleaks` en CI.
+- [x] Spec inicial de migración (`bootstrap`).
+- [x] Prueba de flujo SDD completa con una spec pequeña (`bootstrap`, cierre T021 pendiente).
 
 ## 16. Tutoriales
 

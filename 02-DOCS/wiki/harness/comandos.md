@@ -1,0 +1,117 @@
+---
+tags:
+  - boostermath
+  - harness
+  - comandos
+  - opencode
+  - claude-code
+estado: activo
+actualizado: 2026-12-07
+---
+
+# Comandos y skills instaladas
+
+> [!info] Dónde se ejecuta cada cosa
+> En **OpenCode** se usa `/documentar`. El resto de comandos y skills SDD se ejecutan en **Claude Code**. No ejecutes comandos RSC desde OpenCode.
+
+## Comandos propios de OpenCode
+
+| Comando | Qué hace | Cuándo usarlo |
+| --- | --- | --- |
+| `/documentar` | Deduce el slug de la rama y sincroniza documentación, progreso y vault. | Al cerrar una fase o sesión. |
+| `/documentar <slug>` | Documenta una feature concreta. | Cuando la rama no coincide con el slug. |
+| `/documentar list` | Lista slugs y qué falta, sin escribir. | Para saber qué tienes y qué falta. |
+| `/documentar all` o `/documentar todo` | Documenta todos los slugs con spec, priorizando progreso ausente o desactualizado. | Si has olvidado documentar varias fases. |
+
+El comando vive en `.opencode/command/documentar.md`. No toca código, specs, planes ni análisis, y no hace commit.
+
+## Comandos fijos de Claude Code
+
+| Comando | Qué hace |
+| --- | --- |
+| `/checkpoint` | Guarda un checkpoint del trabajo de la sesión. |
+| `/learn` | Guarda una lección aprendida. |
+| `/save-session` | Guarda la memoria de la sesión. |
+| `/resume-session` | Recupera la memoria de una sesión anterior. |
+| `/rsc-ship` | Cierra y entrega una rama verificada. Es el `/ship` de RSC. |
+| `/typescript-review` | Revisión específica de TypeScript. |
+
+## Skills SDD que se invocan como comando
+
+| Comando | Qué hace |
+| --- | --- |
+| `/specify` | Convierte una idea en spec de qué y por qué. |
+| `/clarify` | Resuelve ambigüedades de la spec antes de planificar. |
+| `/plan` | Diseña la solución técnica. |
+| `/tasks` | Divide el plan en tareas ordenadas y verificables. |
+| `/analyze` | Contrasta spec, plan y tareas antes de implementar. |
+| `/implement` | Implementa con TDD y revisiones por tarea. |
+| `/verify` | Comprueba tests, build, seguridad y trazabilidad. |
+| `/review` | Revisión adversarial del diff. |
+| `/security-audit` | Auditoría de seguridad. |
+| `/debug` | Reproduce y prueba la causa raíz de un fallo. |
+| `/simplify-code` | Simplifica código sin cambiar comportamiento. |
+| `/ftd` | Flujo corto para cambios pequeños ya autorizados. |
+| `/asdd` | Dispatcher del flujo SDD completo. |
+| `/constitution` | Crea o modifica las reglas no negociables. |
+| `/sdd-init` | Calibra el repo para la cadena SDD. |
+
+## Skills de stack instaladas
+
+| Skill | Qué hace |
+| --- | --- |
+| `angular` | Patrones de Angular 22: standalone, signals, rutas y capas. |
+| `typescript` | TypeScript estricto, tipos y errores. |
+| `testing-web` | Tests unitarios y de componentes. |
+| `e2e-testing` | Recorridos de navegador con Playwright. |
+| `accessibility` | WCAG, teclado, foco, contraste y ARIA. |
+| `performance` | Core Web Vitals y presupuestos de rendimiento. |
+| `seo-geo` | Metadatos, canonical, hreflang, JSON-LD, sitemap y robots. |
+| `design` | Dirección visual y revisión de interfaz. |
+| `ux` | Flujos, estados, formularios y usabilidad. |
+| `translation-l10n` | Español e inglés, claves y paridad de traducciones. |
+| `technical-writing` | Documentación clara y mantenible. |
+| `github-actions` | CI, workflows y permisos. |
+| `deployment` | Publicación y hosting estático. |
+
+## Skills de apoyo instaladas
+
+| Skill | Qué hace |
+| --- | --- |
+| `suggest` | Detecta skills que faltan y propone instalarlas. |
+| `orient` | Explica el estado y los conceptos con claridad. |
+| `harness` | Gobierna `01-TOOLS/`, `02-DOCS/` y la documentación raíz. |
+| `init` | Arranca un proyecto o workspace desde cero. |
+| `worktrees` | Aísla el trabajo en ramas o worktrees. |
+| `parallel` | Reparte trabajo independiente entre subagentes. |
+| `tidy` | Sincroniza y limpia repositorios y ramas. |
+| `unslop` | Reescribe textos para que suenen humanos. |
+| `fable-operator` | Razonamiento riguroso y calibrado. |
+| `idea-refinement` | Refina una idea antes de convertirla en spec. |
+| `decision-challenge` | Desafía una decisión de alto impacto antes de comprometerla. |
+| `deprecation` | Retira APIs, features o rutas sin romper consumidores. |
+| `connect-tool` | Conecta una herramienta externa con diagnóstico y prueba. |
+| `automation-strategy` | Decide si merece la pena automatizar un proceso. |
+| `source-grounded-development` | Verifica versiones y comportamiento en fuentes primarias. |
+
+## Comandos que no tienes instalados
+
+No están instalados y no debes asumirlos: `/refactor-clean`, `/test-coverage`, `/update-docs`. Si los necesitas, se crean o se instalan aparte.
+
+## Cómo ver lo que tienes
+
+```bash
+npx @ericrisco/rsc@latest list
+ls .claude/commands
+ls .claude/skills
+```
+
+En Claude Code, `/help` muestra los comandos disponibles. En OpenCode, `/help` muestra los comandos propios.
+
+## Añadir más
+
+- Skills o agentes de RSC: `npx @ericrisco/rsc@latest add <id>`.
+- Comandos propios de OpenCode: crear `.opencode/command/<nombre>.md`.
+- Comandos de Claude Code: crear `.claude/commands/<nombre>.md`.
+- Agentes: crear `.claude/agents/<nombre>.md` o usar los instalados.
+- Tras cambiar comandos o configuración, reinicia la terminal correspondiente.
