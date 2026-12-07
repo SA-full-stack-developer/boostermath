@@ -84,6 +84,8 @@ const workspace = mkdtempSync(join(tmpdir(), 'check-secrets-'));
 try {
   if (git('rev-parse', '--is-shallow-repository').trim() !== 'false')
     throw new Error('The full git history is required.');
+  if (lstatSync(join(ROOT, '.gitleaksignore'), { throwIfNoEntry: false }))
+    throw new Error('.gitleaksignore is not allowed: it can hide secrets.');
   const gitleaks = await installGitleaks(workspace);
   const config = join(workspace, 'gitleaks.toml');
   writeFileSync(config, CONFIG);
