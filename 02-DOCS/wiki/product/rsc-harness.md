@@ -273,7 +273,7 @@ Ejemplo de estructura (los comandos exactos se validan al instalar):
 - Otros stack reviewers (React, Python, Go, etc.) según skills instaladas.
 
 > [!important] No hay agente Angular específico
-> RSC no trae `angular-reviewer`. Hay que crearlo. Mientras tanto, usar `typescript-reviewer` + skill `angular` + revisión humana.
+> RSC no trae `angular-reviewer`. Hay que crearlo. Mientras tanto, usar `typescript-reviewer` + skill `angular-developer` + revisión humana.
 
 ### 9.2 Comandos útiles
 
@@ -331,7 +331,7 @@ Ejemplo de estructura (los comandos exactos se validan al instalar):
 
 `harness`, `suggest`, `init`, `orient`, `ftd`, `asdd`, `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `implement`, `verify`, `review`, `debug`, `ship`, `simplify-code`, `security-audit`, `code-review`, `source-grounded-development`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget`, `worktrees`, `parallel`, `author-skill`.
 
-Stack: `angular`, `typescript`, `testing-web`, `e2e-testing`, `accessibility`, `performance`, `seo-geo`, `design`, `ux`, `translation-l10n`, `technical-writing`, `github-actions`, `deployment`.
+Stack: `angular-developer`, `vitest`, `ngrx-signals` (externas, versionadas en `.claude/skills/`), `typescript`, `testing-web`, `e2e-testing`, `accessibility`, `performance`, `seo-geo`, `design`, `ux`, `translation-l10n`, `technical-writing`, `github-actions`, `deployment`.
 
 > [!note] Estado
 > Las skills de stack ya están instaladas. `code-review`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget` y `author-skill` siguen pendientes de valorar; se añaden con `npx @ericrisco/rsc add <id>`.
@@ -343,7 +343,7 @@ Fase 2: `supabase` o `postgresdb`, `db-migrations`, `backups`, `monitoring`, `ob
 ### 12.2 Añadir skills
 
 ```bash
-npx @ericrisco/rsc add angular typescript testing-web e2e-testing accessibility performance seo-geo
+npx @ericrisco/rsc add typescript testing-web e2e-testing accessibility performance seo-geo
 npx @ericrisco/rsc add design ux translation-l10n technical-writing github-actions deployment
 ```
 
