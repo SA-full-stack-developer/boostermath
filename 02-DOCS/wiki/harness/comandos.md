@@ -60,7 +60,9 @@ El comando vive en `.opencode/command/documentar.md`. No toca código, specs, pl
 
 | Skill | Qué hace |
 | --- | --- |
-| `angular` | Patrones de Angular 22: standalone, signals, rutas y capas. |
+| `angular-developer` | Guía oficial de Angular 22: componentes, signals, Signal Forms y rutas. |
+| `vitest` | Tests unitarios con Vitest 5. |
+| `ngrx-signals` | Estado con NgRx Signals, cuando se incorpore. |
 | `typescript` | TypeScript estricto, tipos y errores. |
 | `testing-web` | Tests unitarios y de componentes. |
 | `e2e-testing` | Recorridos de navegador con Playwright. |
