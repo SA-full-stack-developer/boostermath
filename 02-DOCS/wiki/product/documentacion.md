@@ -40,7 +40,7 @@ Antes de escribir código:
 4. Si detectas una contradicción, para y pregunta; no la resuelvas por tu cuenta.
 5. Sigue el flujo de §12 y registra el avance en `02-DOCS/wiki/sdd/`.
 6. No toques `main`. No introduzcas secretos. No borres datos del usuario sin confirmación.
-7. El agente oficial es **Claude Code** con RSC; OpenCode no forma parte del setup.
+7. El agente oficial es **Claude Code** con RSC; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git (ADR-028).
 
 ## 1. Resumen ejecutivo
 
@@ -66,13 +66,13 @@ Reescribir la app en **Angular 22** con:
 - `develop` es la rama de trabajo; `main` conserva la web actual hasta el corte.
 - La app antigua se conserva en `old/` como referencia, **fuera de la build** y sin publicar.
 - La base de datos de la fase 2 **no está decidida**.
-- El harness oficial es **Claude Code**; OpenCode queda fuera y el remoto también.
-- En esta fase **solo se documenta**; no se instala nada todavía.
+- El harness oficial es **Claude Code**; OpenCode queda como terminal auxiliar de documentación y git, y el remoto también queda fuera.
+- La fase 0 está completada; la fase 1 empieza con `bootstrap` (implementado, pendiente de cierre T019–T021).
 - La documentación canónica vive en `02-DOCS`; el vault es espejo.
 
 ### 1.4 Entregable de esta fase
 
-Documentación completa y un TO-DO por fases para que un agente SDD pueda empezar sin ambigüedades: alcance, requisitos, arquitectura, reglas, datos, harness, modelos, MCPs, seguridad, flujo y criterios de aceptación.
+Documentación completa y un TO-DO por fases para que un agente SDD pueda empezar sin ambigüedades: alcance, requisitos, arquitectura, reglas, datos, harness, modelos, MCPs, seguridad, flujo y criterios de aceptación. La fase 0 está completada; `bootstrap` está implementado y pendiente de cierre.
 
 ## 2. Decisiones aprobadas
 
@@ -171,7 +171,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 - Funciones sociales o comentarios.
 - Base de datos en fase 1.
 - Cambios en `main` antes del corte.
-- OpenCode, el proveedor `Claude Agent` y el trabajo remoto.
+- OpenCode como harness, el proveedor `Claude Agent` y el trabajo remoto. OpenCode solo se usa como terminal auxiliar de documentación y git.
 - Contenido SEO editorial extenso (guías, artículos); solo se prepara la base técnica.
 
 ## 5. Requisitos funcionales (EARS)
@@ -480,7 +480,7 @@ specify → clarify → plan → tasks → analyze → implement → verify → 
 - MCPs fase 1: Chrome DevTools, Context7, GitHub, Angular CLI, Playwright.
 - MCPs fase 2: Supabase/Postgres (si se elige), monitorización y seguridad opcionales.
 - Remoto: fuera de fase 1.
-- OpenCode y el proveedor `Claude Agent` no forman parte del stack.
+- OpenCode no forma parte del stack; se usa solo como terminal auxiliar de documentación y git (ADR-028). El proveedor `Claude Agent` queda fuera.
 - Seguridad: permisos mínimos, tokens por entorno y guards de Claude Code.
 
 Detalle: [RSC Harness](rsc-harness.md).
@@ -514,17 +514,17 @@ Detalle: [RSC Harness](rsc-harness.md).
 | --- | --- | --- |
 | 0 | Documentación, decisiones, constitución | Completado |
 | 0 | Documentación canónica en repo, REVIEW | Completado |
-| 0 | Harness, CI de seguridad, ramas | Pendiente de autorización |
-| 1 | Bootstrap Angular + arquitectura | Pendiente |
+| 0 | Harness, CI de seguridad, ramas | Completado |
+| 1 | Bootstrap Angular + arquitectura | En curso: T001–T018; T019–T021 pendientes |
 | 1 | Dominio de precios + tests | Pendiente |
 | 1 | Catálogo, productos, extras | Pendiente |
 | 1 | Hallazgos y marcas | Pendiente |
 | 1 | Búsqueda, filtros, orden | Pendiente |
 | 1 | Calendario, noticias, herramientas | Pendiente |
 | 1 | Datos, export/import, migración | Pendiente |
-| 1 | i18n, accesibilidad, PWA | Pendiente |
-| 1 | Base técnica SEO/GEO (prerender, metadatos, JSON-LD, sitemap, robots) | Pendiente |
-| 1 | E2E, revisión, preview | Pendiente |
+| 1 | i18n, accesibilidad, PWA | i18n y a11y básicas en `bootstrap`; resto pendiente |
+| 1 | Base técnica SEO/GEO (prerender, metadatos, JSON-LD, sitemap, robots) | Metadatos mínimos en `bootstrap`; resto pendiente |
+| 1 | E2E, revisión, preview | E2E y revisión por tarea en `bootstrap`; cierre y preview pendientes |
 | 2 | Contenido SEO editorial y enlaces | Futuro |
 | 2 | Backend, auth, sincronización | Futuro |
 
