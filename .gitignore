@@ -58,3 +58,17 @@
 .claude/agents/refuter-tests.md
 .claude/agents/typescript-reviewer.md
 .claude/commands/typescript-review.md
+
+# dependencies, build output and reports
+node_modules
+dist
+.angular
+coverage
+playwright-report
+test-results
+
+# local secrets
+.env
+.env.*
+!.env.example
+*.local
