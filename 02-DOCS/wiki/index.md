@@ -27,7 +27,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Constitución](sdd/constitution.md) | Reglas no negociables (aprobada 2026-12-07) |
 | [Decisiones](sdd/decisions.md) | ADR aprobadas, propuestas y abiertas |
 | [TO-DO](sdd/todo.md) | Plan por fases con tareas y dependencias |
-| [Spec: bootstrap](sdd/specs/bootstrap.md) | Base de la nueva app: portada es/en y comprobaciones (clarificada) |
+| [Spec: bootstrap](sdd/specs/bootstrap.md) | Base de la nueva app: portada es/en y comprobaciones (aprobada) |
+| [Plan: bootstrap](sdd/plans/bootstrap.md) | Diseño técnico de `bootstrap` (borrador) |
 
 ## Estado
 

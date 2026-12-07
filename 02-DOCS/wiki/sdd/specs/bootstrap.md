@@ -195,3 +195,4 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 ## Revisions
 
 - **2026-12-07** — El usuario aprobó el borrador («apruebo»). Después pidió en `clarify` los cambios anteriores, así que la versión actual requiere una nueva aprobación.
+- **2026-12-07** — El usuario aprobó la versión clarificada («si»), incluidas sus suposiciones.
