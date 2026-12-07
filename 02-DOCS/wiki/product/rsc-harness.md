@@ -330,6 +330,9 @@ Ejemplo de estructura (los comandos exactos se validan al instalar):
 
 Stack: `angular`, `typescript`, `testing-web`, `e2e-testing`, `accessibility`, `performance`, `seo-geo`, `design`, `ux`, `translation-l10n`, `technical-writing`, `github-actions`, `deployment`.
 
+> [!note] Estado
+> Las skills de stack ya están instaladas. `code-review`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget` y `author-skill` siguen pendientes de valorar; se añaden con `npx @ericrisco/rsc add <id>`.
+
 Contenido (después de la paridad): `content-engine`, `article-writing`, `landing-copy`, `analytics`.
 
 Fase 2: `supabase` o `postgresdb`, `db-migrations`, `backups`, `monitoring`, `observability`.
