@@ -191,6 +191,12 @@ slug: bootstrap
 - evidence: falta el cierre formal: todas las filas con evidencia, `npm run check` en 0, `verify.sh` en 0 e informe de `verify` con CA-01 a CA-20
 - controls: no ejecutado; depende de T019 y T020
 
+## Estado de rama — 2026-12-07
+
+- HEAD local: `f12b8b7 docs: record the develop protection`.
+- `origin/feature/bootstrap`: `a394ef8 docs: record the bootstrap progress`.
+- La rama local va 1 commit por delante. La PR #1 apunta a `a394ef8`; `f12b8b7` está pendiente de push.
+
 ## Decision queue
 
 - **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.

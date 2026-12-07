@@ -46,6 +46,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Spec, plan y análisis de `bootstrap` aprobados.
 - `bootstrap` implementado: T001–T016 completas; T013 y T014 en *parked* con aprobación humana pendiente; T017 y T018 completas.
 - PR #1 abierta hacia `develop`; los nueve estados O1–O9 están en verde en GitHub.
+- La rama local va 1 commit por delante de `origin/feature/bootstrap`; la PR #1 todavía no incluye `f12b8b7`.
 - Pendiente de cierre: T019 (revisión manual de accesibilidad), T020 (probar el bloqueo de `develop`) y T021 (`verify` final y cierre).
 
 ## Orden de lectura para el agente

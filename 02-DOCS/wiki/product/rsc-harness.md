@@ -93,7 +93,7 @@ specify → clarify → plan → tasks → analyze → implement → verify → 
 | `review` | Revisión adversarial | `reviews/` |
 | `ship` | Entrega/despliegue | Release |
 
-Comandos de apoyo: `/debug`, `/security-audit`, `/refactor-clean`, `/test-coverage`, `/update-docs`, `/code-review`, `/rsc-ship`, `/learn`, `/save-session`, `/resume-session`.
+Comandos de apoyo instalados: `/debug`, `/security-audit`, `/simplify-code`, `/rsc-ship`, `/learn`, `/save-session`, `/resume-session`. No existen `/refactor-clean`, `/test-coverage` ni `/update-docs`; para documentar se usa `/documentar` desde OpenCode.
 
 > [!warning] `/ship` en Claude Code
 > Claude Code ya tiene un `/ship` propio. RSC instala su procedimiento como **`/rsc-ship`** para evitar el conflicto.
@@ -133,12 +133,15 @@ RSC trae el **cómo trabajar**, no el **qué construir**. Hay que crear:
 9. **Spec inicial de migración** (fase 1).
 10. **Mapeo de nombres curso → RSC** (tabla en §11).
 
-## 5. Instalación (fase 0, no ejecutada)
+> [!note] Estado a 2026-12-07
+> Hechos: constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad y spec `bootstrap`. Pendientes: skills, agentes y comandos de dominio; MCPs; y la política de modelos ya está definida pero desactivada (`models.enabled: false`).
 
-> [!warning] No instalar todavía
-> La fase actual es solo documentación. Estos pasos se ejecutan cuando el usuario lo autorice.
+## 5. Instalación (fase 0, ejecutada)
 
-1. Crear rama `chore/rsc-harness` desde `develop`.
+> [!success] Instalado el 2026-12-07
+> RSC 4.2.3 se instaló con target `claude` en la rama `feature/bootstrap`, plan complejo (`ae1e069…`). Quedan pendientes los MCPs y las herramientas de dominio.
+
+1. Crear rama `feature/bootstrap` desde `develop`.
 2. Ejecutar `npx @ericrisco/rsc@latest onboard`.
 3. Elegir target **Claude Code** (`claude`).
 4. Revisar el plan completo y aceptar el SHA-256 que imprime.
@@ -155,11 +158,11 @@ Instalación no interactiva (recoger respuestas primero):
 ```bash
 npx @ericrisco/rsc@latest onboard --technical-level technical \
   --project-kind software --goal "calculadora de precio por sobre TCG" \
-  --software-scope small --target claude
+  --software-scope complex --target claude
 # Tras aceptar el plan:
 npx @ericrisco/rsc@latest onboard --technical-level technical \
   --project-kind software --goal "calculadora de precio por sobre TCG" \
-  --software-scope small --target claude --accept-plan <SHA256>
+  --software-scope complex --target claude --accept-plan <SHA256>
 ```
 
 ## 6. Modelos y temperatura
