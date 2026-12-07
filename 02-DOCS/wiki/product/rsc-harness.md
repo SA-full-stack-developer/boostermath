@@ -213,8 +213,8 @@ Uso:
 4. RSC carga skills, agentes, comandos, hooks y memoria.
 5. `/model` para elegir modelo dentro de Claude Code.
 
-> [!note] Sin OpenCode
-> No se usa el proveedor `Claude Agent` de OpenCode. El flujo oficial es Claude Code directo, con sus hooks y settings.
+> [!note] OpenCode como terminal auxiliar
+> OpenCode no es el harness ni forma parte del stack de la app. Se usa solo para documentación, revisión y git; no implementa código ni ejecuta comandos RSC. El flujo oficial de implementación es Claude Code directo, con sus hooks y settings.
 
 ## 8. MCPs
 
@@ -379,21 +379,21 @@ Chrome DevTools, Playwright, Context7, GitHub y Angular CLI. Supabase/Postgres s
 | Modelo por sesión | Según Claude Code | Flexible |
 | Setup oficial aquí | **Sí** | No |
 
-OpenCode no se instala. Si en el futuro se retoma, se decidirá con una ADR nueva.
+OpenCode no se instala como harness. Se usa solo como terminal auxiliar de documentación, revisión y git. Si en el futuro se retoma para implementar, se decidirá con una ADR nueva.
 
 ## 15. Checklist de puesta en marcha
 
-- [ ] Aprobada [Constitución](../sdd/constitution.md).
-- [ ] Instalado RSC con target `claude`.
-- [ ] `AGENTS.md` / `CLAUDE.md` con reglas del proyecto.
-- [ ] `02-DOCS/wiki/sdd/constitution.md` creado.
-- [ ] `config.yaml` con rutas y tiers.
+- [x] Aprobada [Constitución](../sdd/constitution.md).
+- [x] Instalado RSC con target `claude`.
+- [x] `AGENTS.md` / `CLAUDE.md` con reglas del proyecto.
+- [x] `02-DOCS/wiki/sdd/constitution.md` creado.
+- [x] `config.yaml` con rutas y tiers.
 - [ ] Skills/agentes/comandos de dominio.
 - [ ] `angular-reviewer` y `seo-geo-reviewer`.
 - [ ] MCPs de fase 1 configurados.
-- [ ] `gitleaks` en CI.
-- [ ] Spec inicial de migración.
-- [ ] Prueba de flujo SDD completa con una spec pequeña.
+- [x] `gitleaks` en CI.
+- [x] Spec inicial de migración (`bootstrap`).
+- [x] Prueba de flujo SDD completa con una spec pequeña (`bootstrap`, cierre T021 pendiente).
 
 ## 16. Tutoriales
 

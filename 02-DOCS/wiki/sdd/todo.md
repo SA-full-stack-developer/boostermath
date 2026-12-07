@@ -44,34 +44,36 @@ actualizado: 2026-12-07
 - [x] `02-DOCS/wiki/product/seo-geo.md`
 - [x] `02-DOCS/wiki/sdd/config.yaml`
 - [x] `REVIEW.md` con el estado de la documentación
-- [ ] Mantener el vault como espejo, no como fuente
+- [x] Mantener el vault como espejo, no como fuente (sincronizado el 2026-12-07)
 
 ### 0.3 Repositorio y seguridad
 
-- [ ] Crear `.gitignore` (`node_modules`, `dist`, `.angular`, `.env`, `*.local`, claves, `old/dist`)
-- [ ] Verificar que `main` sigue intacta
-- [ ] Crear rama `chore/fase-0` desde `develop`
-- [ ] Añadir `gitleaks` (config + pre-commit o CI)
-- [ ] Activar GitHub secret scanning y push protection
-- [ ] Revisar permisos de Actions
-- [ ] Documentar flujo de ramas en `CONTRIBUTING.md` `[CREAR]`
+- [x] Crear `.gitignore` (`node_modules`, `dist`, `.angular`, `.env`, `*.local`, claves, `old/dist`)
+- [x] Verificar que `main` sigue intacta
+- [x] Crear rama de trabajo desde `develop` (hecho como `feature/bootstrap`; ADR-024)
+- [x] Añadir `gitleaks` (config + pre-commit o CI)
+- [x] Activar GitHub secret scanning y push protection
+- [x] Revisar permisos de Actions
+- [x] Documentar flujo de ramas en `CONTRIBUTING.md` `[CREAR]`
 
 ### 0.4 Harness RSC sobre Claude Code
 
-- [ ] Autorizar instalación
-- [ ] `npx @ericrisco/rsc@latest onboard` con target `claude` `[RSC]`
-- [ ] Verificar `.claude/skills/`, `.claude/agents/`, `.claude/commands/` y `.claude/settings.json` `[RSC]`
-- [ ] Confirmar que los hooks y guards están activos en Claude Code `[RSC]`
-- [ ] Revisar el bloque de `AGENTS.md`/`CLAUDE.md` `[RSC]`
-- [ ] Fusionar `AGENTS.md`/`CLAUDE.md` con la constitución y las reglas Angular `[ADAPTAR]`
-- [ ] Crear `02-DOCS/wiki/sdd/config.yaml` `[RSC]`
-- [ ] Configurar tiers de modelos sin fijar IDs en docs `[ADAPTAR]`
-- [ ] Definir `models.enabled` (por defecto `false`) `[ADAPTAR]`
-- [ ] Configurar MCPs de fase 1 en `.mcp.json` `[CREAR]`
-- [ ] Probar `specify`/`plan` con una spec pequeña `[RSC]`
-- [ ] Confirmar que `/ship` de Claude Code no colisiona con `/rsc-ship` `[RSC]`
+- [x] Autorizar instalación
+- [x] `npx @ericrisco/rsc@latest onboard` con target `claude` `[RSC]`
+- [x] Verificar `.claude/skills/`, `.claude/agents/`, `.claude/commands/` y `.claude/settings.json` `[RSC]`
+- [x] Confirmar que los hooks y guards están activos en Claude Code `[RSC]`
+- [x] Revisar el bloque de `AGENTS.md`/`CLAUDE.md` `[RSC]`
+- [x] Fusionar `AGENTS.md`/`CLAUDE.md` con la constitución y las reglas Angular `[ADAPTAR]`
+- [x] Crear `02-DOCS/wiki/sdd/config.yaml` `[RSC]`
+- [x] Configurar tiers de modelos sin fijar IDs en docs `[ADAPTAR]`
+- [x] Definir `models.enabled` (por defecto `false`) `[ADAPTAR]`
+- [ ] Configurar MCPs de fase 1 en `.mcp.json` `[CREAR]` — no se instalan MCPs en fase 1
+- [x] Probar `specify`/`plan` con una spec pequeña `[RSC]`
+- [x] Confirmar que `/ship` de Claude Code no colisiona con `/rsc-ship` `[RSC]`
 
 ### 0.5 Skills, agentes y comandos de dominio
+
+> Planificados en este TO-DO. No bloquean `bootstrap`; se crean al empezar el dominio que los necesita. Las skills y agentes base de RSC sí están instalados.
 
 - [ ] Skill `add-product-feature` `[CREAR]`
 - [ ] Skill `add-finding` `[CREAR]`
@@ -103,16 +105,16 @@ actualizado: 2026-12-07
 
 ### 1.1 Bootstrap
 
-- [ ] Crear proyecto Angular 22 en la raíz de `develop`
-- [ ] TypeScript estricto; alias `@core`, `@shared`, `@features`, `@app`, `@environments`, `@styles`
-- [ ] Instalar PrimeNG, NgRx Signals, `@ngx-translate/core`, Vitest, Playwright
-- [ ] Configurar ESLint/Prettier
-- [ ] Configurar Vitest y Playwright
-- [ ] Crear `core/`, `shared/`, `features/`
-- [ ] Crear `shared/styles` con tokens y preset de PrimeNG
-- [ ] Mover la app antigua a `old/` y excluirla de lint/build `[ADAPTAR]`
-- [ ] Configurar PWA
-- [ ] Configurar GitHub Actions (lint, test, build)
+- [x] Crear proyecto Angular 22 en la raíz de `develop`
+- [x] TypeScript estricto; alias `@core`, `@shared`, `@features` (los demás alias se añadirán con sus capas)
+- [ ] Instalar PrimeNG, NgRx Signals, `@ngx-translate/core`, Vitest, Playwright — Angular, `@ngx-translate/core`, Vitest y Playwright sí; PrimeNG y NgRx quedan aplazados (ADR-024, ADR-026, ADR-027)
+- [x] Configurar ESLint/Prettier
+- [x] Configurar Vitest y Playwright
+- [x] Crear `core/`, `shared/`, `features/`
+- [x] Crear `shared/styles` con tokens (sin preset de PrimeNG)
+- [x] Mover la app antigua a `old/` y excluirla de lint/build `[ADAPTAR]`
+- [ ] Configurar PWA — aplazado a `pwa-release` (ADR-024)
+- [x] Configurar GitHub Actions (nueve comprobaciones O1–O9)
 
 ### 1.2 Arquitectura y contratos
 
@@ -215,27 +217,31 @@ actualizado: 2026-12-07
 
 ### 1.13 i18n y accesibilidad
 
-- [ ] `es.json` y `en.json` con paridad `[CREAR]`
-- [ ] Cambio de idioma sin recargar `[CREAR]`
-- [ ] Persistencia del idioma `[CREAR]`
-- [ ] Revisión de teclado, foco, contraste y ARIA `[CREAR]`
-- [ ] Anuncios de carga/error/confirmación `[CREAR]`
-- [ ] Comando `/i18n-audit` en CI `[CREAR]`
+> `bootstrap` cubre el mínimo: diccionarios es/en, cambio de idioma por URL y comprobaciones automáticas. La persistencia, los anuncios y la auditoría completa van en `i18n-a11y`.
+
+- [x] `es.json` y `en.json` con paridad
+- [x] Cambio de idioma sin recargar
+- [ ] Persistencia del idioma
+- [x] Revisión de teclado, foco, contraste y ARIA — automática; la revisión manual es T019
+- [ ] Anuncios de carga/error/confirmación
+- [ ] Comando `/i18n-audit` en CI
 
 ### 1.14 SEO/GEO base
 
-- [ ] Configurar prerender/SSG de rutas públicas `[CREAR]`
-- [ ] `SeoService` con title, description, canonical, OG, Twitter, hreflang y noindex `[CREAR]`
-- [ ] Rutas `/` y `/en/` con `hreflang` recíproco y `x-default` `[CREAR]`
-- [ ] Rutas privadas con `noindex` y fuera del sitemap `[CREAR]`
-- [ ] `sitemap.xml` generado desde rutas públicas `[CREAR]`
-- [ ] `robots.txt` con `Sitemap:` y política de bots `[CREAR]`
-- [ ] JSON-LD: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList`, `Dataset` `[CREAR]`
+> `bootstrap` entrega los metadatos mínimos de `/` y `/en/`. JSON-LD, sitemap, robots, rutas de catálogo y CWV van en `seo-geo-base` (ADR-025).
+
+- [ ] Configurar prerender/SSG de rutas públicas — hecho para `/` y `/en/`; el resto va en `seo-geo-base`
+- [x] `SeoService` con title, description, canonical, OG, Twitter, hreflang y noindex — metadatos básicos
+- [x] Rutas `/` y `/en/` con `hreflang` recíproco y `x-default`
+- [ ] Rutas privadas con `noindex` y fuera del sitemap
+- [ ] `sitemap.xml` generado desde rutas públicas
+- [ ] `robots.txt` con `Sitemap:` y política de bots
+- [ ] JSON-LD: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList`, `Dataset`
 - [ ] Sin `Product`, `Offer`, valoraciones inventadas ni `FAQPage` `[ADAPTAR]`
-- [ ] Páginas de juego y expansión prerenderizadas desde el catálogo `[CREAR]`
-- [ ] Presupuesto de Core Web Vitals y medición `[CREAR]`
-- [ ] Comando `/seo-audit` en CI `[CREAR]`
-- [ ] Verificar que el HTML inicial contiene H1 y contenido principal `[CREAR]`
+- [ ] Páginas de juego y expansión prerenderizadas desde el catálogo
+- [ ] Presupuesto de Core Web Vitals y medición
+- [ ] Comando `/seo-audit` en CI
+- [x] Verificar que el HTML inicial contiene H1 y contenido principal
 
 ### 1.15 PWA y entrega
 
@@ -249,15 +255,17 @@ actualizado: 2026-12-07
 
 ### 1.16 Calidad y cierre
 
-- [ ] Tests unitarios de dominio y stores `[CREAR]`
-- [ ] E2E de flujos críticos `[CREAR]`
-- [ ] Lint, build y tests en verde `[CREAR]`
-- [ ] SEO técnico en verde (metadatos, canonical, JSON-LD, sitemap, robots, noindex) `[CREAR]`
-- [ ] Revisión de seguridad `[RSC]`
-- [ ] Revisión adversarial `[RSC]`
-- [ ] Actualizar documentación y ADR `[ADAPTAR]`
-- [ ] Aprobación de paridad `[CREAR]`
-- [ ] Merge a `main` y corte `[CREAR]`
+> Estado de `bootstrap`: lint, build, unitarios, E2E, a11y automática, metadatos y secretos en verde; revisión adversarial hecha. El cierre formal T021 sigue pendiente.
+
+- [ ] Tests unitarios de dominio y stores — todavía no hay dominio de producto
+- [x] E2E de flujos críticos — portada y 404 de `bootstrap`
+- [x] Lint, build y tests en verde
+- [ ] SEO técnico en verde (metadatos, canonical, JSON-LD, sitemap, robots, noindex) — metadatos y canonical sí; el resto va en `seo-geo-base`
+- [x] Revisión de seguridad `[RSC]`
+- [x] Revisión adversarial `[RSC]`
+- [x] Actualizar documentación y ADR `[ADAPTAR]`
+- [ ] Aprobación de paridad — la paridad funcional empieza en las specs de producto
+- [ ] Merge a `main` y corte
 
 ## Fase 2 — Backend y contenido (futuro)
 
@@ -285,7 +293,7 @@ actualizado: 2026-12-07
 ## No hacer todavía
 
 - [ ] Instalar RSC o MCPs sin autorización.
-- [ ] Instalar OpenCode o usar el proveedor `Claude Agent`.
+- [ ] Usar OpenCode como harness, para implementar o para ejecutar comandos RSC.
 - [ ] Activar trabajo remoto.
 - [ ] Tocar `main`.
 - [ ] Elegir base de datos.

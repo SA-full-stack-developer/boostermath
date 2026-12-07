@@ -14,3 +14,11 @@
 - Opciones: fijar la configuración desde el comprobador; fallar si el fichero existe; dejarlo a la revisión humana.
 - Decisión: la configuración se fija desde el comprobador, y O9 falla si existe `.gitleaksignore` (decisión del usuario).
 - Por qué: ninguna propuesta puede ocultar un secreto por esas vías; hoy no hay falsos positivos. Una excepción futura se haría en el comprobador.
+
+## 2026-12-07 — OpenCode queda como terminal auxiliar de documentación
+
+- Contexto: Claude Code ejecuta el harness y las fases RSC; OpenCode se usa para documentar, revisar y llevar git sin gastar tokens de Claude.
+- Opciones: mantener OpenCode fuera del flujo; usarlo como terminal auxiliar; instalar RSC también en OpenCode.
+- Decisión: OpenCode solo documenta, revisa y lleva git. No implementa código ni ejecuta fases RSC.
+- Por qué: conserva los hooks y guards de Claude Code como única vía de implementación y evita editar los mismos archivos desde dos terminales.
+- Consecuencia: `/documentar` vive en OpenCode y sincroniza `02-DOCS` con el vault; el handoff es `progress/<slug>.md` más git.

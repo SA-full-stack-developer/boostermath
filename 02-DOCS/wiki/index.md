@@ -31,19 +31,22 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [TO-DO](sdd/todo.md) | Plan por fases con tareas y dependencias |
 | [Spec: bootstrap](sdd/specs/bootstrap.md) | Base de la nueva app: portada es/en y comprobaciones (aprobada) |
 | [Plan: bootstrap](sdd/plans/bootstrap.md) | Diseño técnico de `bootstrap` (aprobado) |
-| [Análisis: bootstrap](sdd/analysis/bootstrap.md) | Contraste de spec, plan y tareas |
+| [Análisis: bootstrap](sdd/analysis/bootstrap.md) | Contraste de spec, plan y tareas (GATE: PASS) |
+| [Progreso: bootstrap](sdd/progress/bootstrap.md) | Tareas, revisiones, evidencias y pendientes de cierre |
 
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas.
-- Claude Code es el harness oficial; OpenCode y el remoto quedan fuera de fase 1.
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-027 registran el alcance y el diseño de `bootstrap`.
+- Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
 - RSC Harness 4.2.3 instalado: 44 skills, 6 agentes y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
-- Spec `bootstrap` aprobada; plan y análisis listos.
-- Pendiente: implementar `bootstrap` y verificar.
+- Spec, plan y análisis de `bootstrap` aprobados.
+- `bootstrap` implementado: T001–T016 completas; T013 y T014 en *parked* con aprobación humana pendiente; T017 y T018 completas.
+- PR #1 abierta hacia `develop`; los nueve estados O1–O9 están en verde en GitHub.
+- Pendiente de cierre: T019 (revisión manual de accesibilidad), T020 (probar el bloqueo de `develop`) y T021 (`verify` final y cierre).
 
 ## Orden de lectura para el agente
 

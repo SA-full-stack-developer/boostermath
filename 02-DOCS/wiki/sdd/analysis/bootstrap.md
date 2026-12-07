@@ -10,7 +10,7 @@ slug: bootstrap
 
 # Análisis — Bootstrap
 
-**GATE: PASS** — 0 CRITICAL · 0 HIGH · 0 MEDIUM · 1 LOW (segunda pasada)
+**GATE: PASS** — 0 CRITICAL · 0 HIGH · 0 MEDIUM · 0 LOW (tercera pasada, 2026-12-07)
 
 [Constitución](../constitution.md) · [Spec](../specs/bootstrap.md) · [Plan y tareas](../plans/bootstrap.md)
 
@@ -39,7 +39,7 @@ Sin trabajo fuera de la spec (DRIFT): ninguno.
 
 | # | Severidad | Tipo | Artefacto A | Artefacto B | Conflicto | Resolver en |
 | --- | --- | --- | --- | --- | --- | --- |
-| A10 | LOW | Contradicción | Art. 11: OpenCode fuera; TO-DO 1.1 instala PrimeNG y PWA | `AGENTS.md` da tareas a OpenCode; la spec aplaza PrimeNG y PWA | Textos antiguos, ajenos a la construcción | `constitution` / `tasks` |
+| — | — | — | — | — | Sin hallazgos abiertos | — |
 
 ## Resueltos desde la primera pasada
 
@@ -48,3 +48,4 @@ Sin trabajo fuera de la spec (DRIFT): ninguno.
 - **A3:** ADR-025 y spec.
 - **A4, A5:** sin efecto; el usuario retiró la regla de revisar antes del commit.
 - **A9:** Arquitectura §8.
+- **A10:** resuelto el 2026-12-07. TO-DO 1.1 alineado con ADR-024/027 y `AGENTS.md` aclara que OpenCode solo documenta y lleva git; no implementa ni ejecuta RSC.

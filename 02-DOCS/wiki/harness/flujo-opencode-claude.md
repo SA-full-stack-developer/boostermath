@@ -194,6 +194,7 @@ Ruta: `/home/theblack/Descargas/Obsidian/Proyectos/Booster Math Angular 22/`
 | `02-DOCS/wiki/sdd/decisions.md` | `Decisiones (ADR).md` |
 | `02-DOCS/wiki/sdd/todo.md` | `TO-DO.md` |
 | `02-DOCS/wiki/harness/flujo-opencode-claude.md` | `Flujo OpenCode - Claude Code.md` |
+| `02-DOCS/wiki/harness/comandos.md` | `Comandos.md` |
 
 Al sincronizar, conserva el frontmatter y los `[[wikilinks]]` del vault. No copies rutas relativas del repo al vault.
 
