@@ -155,6 +155,12 @@ slug: bootstrap
 - review: ronda 1, sin defectos; una pregunta (ningún test fija la matriz del flujo)
 - controls: tests, build y seguridad correctos en local; ejecución en GitHub not run (T017)
 
+## T013 (ronda 3) — 2026-12-07
+- status: complete; falta la aprobación humana para integrar
+- commit: 4affca5
+- review: ronda 3, tres revisores, sin hallazgos
+- controls: `npm run check` y `npm audit` en 0
+
 ## Decision queue
 
 - **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.
