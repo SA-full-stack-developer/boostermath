@@ -1,0 +1,28 @@
+<header>
+  <span class="brand">{{ 'common.brand' | translate }}</span>
+  <div class="languages" role="group" [attr.aria-label]="'common.languages' | translate">
+    @for (option of languages; track option) {
+      <button
+        type="button"
+        [lang]="option"
+        [attr.aria-current]="option === languageService.language() ? 'true' : null"
+        (click)="languageService.use(option)"
+      >
+        @if (option === languageService.language()) {
+          {{ 'common.currentLanguage' | translate }}
+        } @else {
+          {{ 'common.otherLanguage' | translate }}
+        }
+      </button>
+    }
+  </div>
+</header>
+<div role="status">
+  @if (languageService.saveFailed()) {
+    {{ 'common.languageNotSaved' | translate }}
+  }
+</div>
+<main>
+  <h1>{{ 'home.page.title' | translate }}</h1>
+  <p>{{ 'home.page.tagline' | translate }}</p>
+</main>

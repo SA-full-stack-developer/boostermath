@@ -44,11 +44,20 @@ No inventar requisitos ni decisiones que no estén en esos documentos. Si falta 
 
 ## Terminales
 
-- OpenCode: documentación, planificación, revisión de código y git.
+- OpenCode: documentación, revisión y git; no implementa código ni ejecuta fases RSC.
 - Claude Code: harness RSC, hooks, agentes, skills y comandos SDD.
+- En OpenCode, `/documentar <slug>` sincroniza la documentación canónica y el vault de Obsidian; no toca código.
 - No ejecutar comandos RSC desde OpenCode.
 - No editar los mismos archivos desde ambas terminales a la vez.
 
 ## Comandos
 
-Pendiente de definir cuando exista `package.json` de Angular. Documentar aquí `install`, `dev`, `test`, `lint`, `build` y `e2e`.
+Requiere Node 26.
+
+- `npm ci`: instala las dependencias.
+- `npm start`: arranca la app en <http://localhost:4200>.
+- `npm test`: tests unitarios.
+- `npm run lint`: estilo y capas.
+- `npm run build`: tipos y compilación.
+- `npm run check:e2e`: recorridos en navegador (antes, una vez, `npx playwright install chromium`).
+- `npm run check`: las nueve comprobaciones obligatorias. Detalle en `CONTRIBUTING.md`.

@@ -1,0 +1,111 @@
+import { DOCUMENT } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { DictionaryLoader } from '@core/i18n/dictionary-loader';
+import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
+import { SeoService } from './seo.service';
+
+const ES_TITLE = 'BoosterMath: precio real por sobre de productos TCG';
+const ES_DESCRIPTION =
+  'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.';
+const EN_TITLE = 'BoosterMath: real price per TCG booster pack';
+const EN_DESCRIPTION =
+  'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack.';
+const MANAGED = 'link[rel="canonical"], link[rel="alternate"], meta[name], meta[property]';
+
+describe('SeoService', () => {
+  let document: Document;
+  let seo: SeoService;
+
+  const attributes = (selector: string, name: string) =>
+    [...document.head.querySelectorAll(selector)].map((element) => element.getAttribute(name));
+  const alternates = () =>
+    [...document.head.querySelectorAll('link[rel="alternate"]')].map((element) => [
+      element.getAttribute('hreflang'),
+      element.getAttribute('href'),
+    ]);
+  const snapshot = () => ({
+    lang: document.documentElement.lang,
+    title: document.title,
+    description: attributes('meta[name="description"]', 'content'),
+    canonical: attributes('link[rel="canonical"]', 'href'),
+    alternates: alternates(),
+    ogTitle: attributes('meta[property="og:title"]', 'content'),
+    ogDescription: attributes('meta[property="og:description"]', 'content'),
+    ogUrl: attributes('meta[property="og:url"]', 'content'),
+    robots: attributes('meta[name="robots"]', 'content'),
+  });
+
+  const SPANISH_HOME = {
+    lang: 'es',
+    title: ES_TITLE,
+    description: [ES_DESCRIPTION],
+    canonical: ['https://boostermath.com.es/'],
+    alternates: [],
+    ogTitle: [ES_TITLE],
+    ogDescription: [ES_DESCRIPTION],
+    ogUrl: ['https://boostermath.com.es/'],
+    robots: [],
+  };
+  const ENGLISH_HOME = {
+    lang: 'en',
+    title: EN_TITLE,
+    description: [EN_DESCRIPTION],
+    canonical: ['https://boostermath.com.es/'],
+    alternates: [],
+    ogTitle: [EN_TITLE],
+    ogDescription: [EN_DESCRIPTION],
+    ogUrl: ['https://boostermath.com.es/'],
+    robots: [],
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) })],
+    });
+    document = TestBed.inject(DOCUMENT);
+    document.head.querySelectorAll(MANAGED).forEach((element) => element.remove());
+    seo = TestBed.inject(SeoService);
+  });
+
+  it('describes the Spanish home', () => {
+    seo.apply('home', 'es');
+    expect(snapshot()).toEqual(SPANISH_HOME);
+  });
+
+  it('describes the English home', () => {
+    seo.apply('home', 'en');
+    expect(snapshot()).toEqual(ENGLISH_HOME);
+  });
+
+  it('replaces instead of duplicating when the language changes back and forth', () => {
+    seo.apply('home', 'es');
+    seo.apply('home', 'en');
+    seo.apply('home', 'es');
+    expect(snapshot()).toEqual(SPANISH_HOME);
+  });
+
+  it.each([
+    ['es', 'Página no encontrada | BoosterMath'],
+    ['en', 'Page not found | BoosterMath'],
+  ] as const)('hides the %s not-found page from search engines', (language, title) => {
+    seo.apply('home', language);
+    seo.apply('not-found', language);
+    expect(snapshot()).toEqual({
+      lang: language,
+      title,
+      description: [],
+      canonical: [],
+      alternates: [],
+      ogTitle: [],
+      ogDescription: [],
+      ogUrl: [],
+      robots: ['noindex'],
+    });
+  });
+
+  it('makes the home indexable again after a not-found page', () => {
+    seo.apply('not-found', 'es');
+    seo.apply('home', 'en');
+    expect(snapshot()).toEqual(ENGLISH_HOME);
+  });
+});

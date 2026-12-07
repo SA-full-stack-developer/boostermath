@@ -110,8 +110,8 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 
 ## Artículo 11 — Harness y modelos
 
-1. Se usa **RSC Harness sobre Claude Code** (target `claude`). OpenCode no forma parte del stack oficial.
-2. OpenCode queda solo como anexo comparativo; no se instala ni se configura para este proyecto.
+1. Se usa **RSC Harness sobre Claude Code** (target `claude`) como única vía de implementación y de hooks.
+2. OpenCode se usa solo como terminal auxiliar de documentación, revisión y git; no implementa ni ejecuta fases RSC (ADR-028).
 3. Política de modelos por capacidad: `heavy` para arquitectura y revisión; `balanced` para specs, código y tests; `light` para scaffolding y git.
 4. La configuración de modelos está en `02-DOCS/wiki/sdd/config.yaml`; `models.enabled` se activa solo si el usuario lo pide.
 5. Claude de pago se usa con la suscripción Claude Pro/Max directamente en Claude Code, con `claude auth login` y Claude Code >= 2.1.248.
@@ -121,8 +121,8 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 ## Artículo 12 — SEO, GEO y descubrimiento
 
 1. Las rutas públicas se sirven **prerenderizadas**; el contenido principal no depende de JavaScript.
-2. Cada ruta pública tiene `title`, `description`, canonical, Open Graph y `hreflang` cuando corresponda.
-3. Español e inglés tienen URLs propias y crawleables; no se depende de un toggle cliente para indexar.
+2. Cada ruta pública tiene `title`, `description`, canonical y Open Graph.
+3. Cada página tiene una sola URL para ambos idiomas, prerenderizada en español. El inglés se elige en el navegador y no se indexa (ADR-029).
 4. Se genera `sitemap.xml` y se mantiene `robots.txt` intencional.
 5. Los datos estructurados se limitan a tipos vivos y verificables: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList` y `Dataset`. No se inventan `Product`, `Offer` ni valoraciones.
 6. No se usa `FAQPage` para rich results; las preguntas frecuentes van como texto visible.
@@ -144,7 +144,7 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 - [x] El usuario aprueba el stack.
 - [x] El usuario aprueba las reglas de arquitectura y datos.
 - [x] El usuario aprueba el flujo SDD y la política de modelos.
-- [x] El usuario aprueba SEO/GEO y el uso exclusivo de Claude Code.
+- [x] El usuario aprueba SEO/GEO y el uso de Claude Code como harness; OpenCode queda como terminal auxiliar de documentación (ADR-028).
 - [x] Fecha de aprobación: 2026-12-07.
 
 ## Historial
@@ -153,3 +153,5 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 | --- | --- | --- |
 | 2026-12-07 | 0.1 | Borrador inicial |
 | 2026-12-07 | 1.0 | Aprobación; harness solo Claude Code; artículo SEO/GEO |
+| 2026-12-07 | 1.1 | ADR-028: OpenCode como terminal auxiliar de documentación, sin implementar |
+| 2026-12-07 | 1.2 | ADR-029: una sola URL para ambos idiomas (arts. 12.2 y 12.3) |

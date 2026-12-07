@@ -1,0 +1,51 @@
+# Contribuir
+
+Los cambios llegan a `develop` mediante una pull request. `main` conserva la web pública y no se toca.
+
+1. Crea una rama desde `develop`.
+2. Haz el cambio y lanza `npm run check`.
+3. Abre una pull request hacia `develop`.
+4. Intégrala cuando las nueve comprobaciones estén en verde.
+
+## Comprobaciones
+
+| Estado en GitHub | En local | Falla si… |
+| --- | --- | --- |
+| O1 Estilo | `npm run check:style` | Se incumple una regla de estilo |
+| O2 Capas | `npm run check:layers` | Una capa depende de otra que tiene prohibida |
+| O3 Tipos y compilación | `npm run check:build` | Hay un error de tipos o la app no se genera |
+| O4 Tests unitarios | `npm run check:unit` | Falla algún test |
+| O5 Traducciones | `npm run check:i18n` | Falta un texto en español o en inglés |
+| O6 Recorridos | `npm run check:e2e` | Falla un recorrido en el navegador |
+| O7 Accesibilidad | `npm run check:a11y` | axe detecta una incidencia WCAG 2.1 A o AA |
+| O8 Metadatos | `npm run check:meta` | Los metadatos de la portada no son los aprobados |
+| O9 Secretos | `npm run check:secrets` | Aparece un secreto en los ficheros o en el historial |
+
+`npx prettier --write .` corrige el formato. Para ver la app compilada: `npm run build` y `npm run preview`.
+
+Si O9 encuentra un secreto real, revócalo primero: borrarlo del código no basta.
+
+## Configurar GitHub
+
+Lo hace una vez quien administra el repositorio, en **Settings**.
+
+### Web pública
+
+En **Pages**, confirma que se publica desde `main`. Si no es así, no integres nada y avisa.
+
+### Regla de `develop`
+
+GitHub solo deja elegir los estados que ya se han ejecutado, así que abre antes una pull request.
+
+1. Entra en **Rules**, **Rulesets**, **New branch ruleset**.
+2. Ponle nombre y elige **Active** en *Enforcement status*.
+3. Deja vacía la *Bypass list*: la regla se aplica también a quien administra.
+4. En *Target branches*, añade `develop`.
+5. Marca **Restrict deletions** y **Block force pushes**.
+6. Marca **Require a pull request before merging**, con `0` aprobaciones.
+7. Marca **Require status checks to pass** y añade los nueve estados de la tabla, con *GitHub Actions* como origen.
+8. Guarda.
+
+### Secretos
+
+En **Advanced Security** (o **Code security**), activa **Secret scanning** y **Push protection**.

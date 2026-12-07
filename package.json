@@ -1,0 +1,57 @@
+{
+  "name": "boostermath",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "preview": "node tools/preview-server.mjs",
+    "build": "npm run check:build",
+    "lint": "npm run check:style && npm run check:layers",
+    "test": "npm run check:unit",
+    "check": "npm run check:style && npm run check:layers && npm run check:build && npm run check:unit && npm run check:i18n && npm run check:e2e && npm run check:a11y && npm run check:meta && npm run check:secrets",
+    "check:style": "eslint . --max-warnings 0 && prettier --check .",
+    "check:layers": "eslint src --config eslint.layers.config.mjs --max-warnings 0",
+    "check:build": "tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.e2e.json && ng build",
+    "check:unit": "ng test --watch=false",
+    "check:i18n": "node tools/check-i18n.mjs",
+    "check:e2e": "ng build && playwright test --project=e2e",
+    "check:a11y": "ng build && playwright test --project=a11y",
+    "check:meta": "ng build && node tools/check-meta.mjs",
+    "check:secrets": "node tools/check-secrets.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "~22.3.0",
+    "@angular/compiler": "~22.3.0",
+    "@angular/core": "~22.3.0",
+    "@angular/platform-browser": "~22.3.0",
+    "@angular/platform-server": "~22.3.0",
+    "@angular/router": "~22.3.0",
+    "@angular/ssr": "~22.3.0",
+    "@ngx-translate/core": "~18.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.8.0"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/compiler-cli": "~22.3.0",
+    "@axe-core/playwright": "~4.14.0",
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "~1.65.0",
+    "@types/node": "^26.0.0",
+    "angular-eslint": "~22.8.0",
+    "eslint": "^10.0.0",
+    "eslint-import-resolver-typescript": "^4.0.0",
+    "eslint-plugin-boundaries": "^7.4.0",
+    "jsdom": "^31.0.0",
+    "prettier": "~3.10.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.0"
+  }
+}

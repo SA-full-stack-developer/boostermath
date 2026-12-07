@@ -19,6 +19,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Perfil](harness/user-profile.md) | Nivel técnico, tipo de proyecto y objetivo |
 | [Plan aceptado](harness/installation-plan.md) | Componentes instalados y decisiones del harness |
 | [Decisiones del harness](harness/decisions.md) | Registro de cambios del harness |
+| [Comandos y skills](harness/comandos.md) | Referencia de comandos instalados y qué hace cada uno |
+| [Flujo OpenCode + Claude Code](harness/flujo-opencode-claude.md) | Reparto de terminales, handoff y comando `/documentar` |
 
 ## SDD
 
@@ -27,17 +29,25 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Constitución](sdd/constitution.md) | Reglas no negociables (aprobada 2026-12-07) |
 | [Decisiones](sdd/decisions.md) | ADR aprobadas, propuestas y abiertas |
 | [TO-DO](sdd/todo.md) | Plan por fases con tareas y dependencias |
+| [Spec: bootstrap](sdd/specs/bootstrap.md) | Base de la nueva app: portada es/en y comprobaciones (aprobada) |
+| [Plan: bootstrap](sdd/plans/bootstrap.md) | Diseño técnico de `bootstrap` (aprobado) |
+| [Análisis: bootstrap](sdd/analysis/bootstrap.md) | Contraste de spec, plan y tareas (GATE: PASS) |
+| [Progreso: bootstrap](sdd/progress/bootstrap.md) | Tareas, revisiones, evidencias y pendientes de cierre |
+| [Verificación: bootstrap](sdd/verifications/bootstrap-2026-12-07.md) | Cierre de CA-01 a CA-20 (PASS) |
 
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas.
-- Claude Code es el harness oficial; OpenCode y el remoto quedan fuera de fase 1.
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-029 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode y la URL única por página.
+- Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
 - RSC Harness 4.2.3 instalado: 44 skills, 6 agentes y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
-- Pendiente: crear la primera spec e implementar.
+- Spec, plan y análisis de `bootstrap` aprobados.
+- `bootstrap` implementado: T001–T016 completas; T013 y T014 en *parked* con aprobación humana pendiente; T017 a T022 completas.
+- PR #1 abierta hacia `develop`; los nueve estados O1–O9 están en verde en GitHub.
+- Cierre verificado (T021). Pendiente: aprobación humana de T013 y T014, e integrar la PR #1.
 
 ## Orden de lectura para el agente
 

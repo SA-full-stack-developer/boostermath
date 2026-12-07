@@ -1,0 +1,15 @@
+.angular
+.claude
+.opencode
+.rsc
+.rsc.json
+.worktrees
+01-TOOLS
+02-DOCS
+coverage
+dist
+old
+playwright-report
+test-results
+package-lock.json
+*.md

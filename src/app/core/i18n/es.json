@@ -1,0 +1,29 @@
+{
+  "common": {
+    "brand": "BoosterMath",
+    "languages": "Idioma",
+    "currentLanguage": "ES",
+    "otherLanguage": "English",
+    "languageNotSaved": "No se ha podido guardar el idioma en este navegador."
+  },
+  "home": {
+    "page": {
+      "title": "BoosterMath",
+      "tagline": "Descubre el precio real de cada sobre."
+    },
+    "meta": {
+      "title": "BoosterMath: precio real por sobre de productos TCG",
+      "description": "BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre."
+    }
+  },
+  "notFound": {
+    "page": {
+      "title": "Página no encontrada",
+      "message": "La dirección que buscas no existe.",
+      "homeLink": "Ir a la portada"
+    },
+    "meta": {
+      "title": "Página no encontrada | BoosterMath"
+    }
+  }
+}
