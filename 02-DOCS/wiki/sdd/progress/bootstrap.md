@@ -139,3 +139,23 @@ slug: bootstrap
 - capturas de ambas portadas a 360 y 1440 px, revisadas las cuatro: sin cortes ni desbordamiento
 - risk: tier 0, sin revisor
 - controls: trazabilidad correcta (CA-12, CA-14)
+
+## T013 — 2026-12-07
+- status: parked
+- commits: 9978f19, c5b4ca8
+- red/green: en clones sin remoto, con secretos ficticios, O9 falla con secretos en `src/`, `old/` o el historial y pasa sin ellos; nunca muestra el secreto
+- risk: tier 2 (secretos), tres revisores por ronda
+- review: ronda 1, `.gitleaks.toml` apagaba O9 (corregido); ronda 2, los tres señalan que `.gitleaksignore` aún oculta hallazgos (un bloqueante, un should-fix y uno sin calificar)
+- controls: tests, build y seguridad correctos (`npm run check` y `npm audit`, en 0); trazabilidad correcta (CA-12, CA-14)
+
+## T014 — 2026-12-07
+- status: parked
+- commit: 5f5ecc6
+- risk: tier 2 (CI), tres revisores
+- review: ronda 1, sin defectos; una pregunta (ningún test fija la matriz del flujo)
+- controls: tests, build y seguridad correctos en local; ejecución en GitHub not run (T017)
+
+## Decision queue
+
+- **blocking** — T013, tier 2. ¿Se admite `.gitleaksignore`? Opciones: cerrarlo o mantenerlo como excepción concreta. Recomendación: cerrarlo; hoy no hay falsos positivos. Evidencia: ronda 2 de T013.
+- **blocking** — T013 y T014, tier 2. Aprobación humana antes de integrar.
