@@ -30,15 +30,11 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.scss"
-            ],
+            "styles": ["src/styles.scss"],
             "server": "src/main.server.ts",
             "outputMode": "static",
             "stylePreprocessorOptions": {
-              "includePaths": [
-                "src/app/shared/styles"
-              ]
+              "includePaths": ["src/app/shared/styles"]
             }
           },
           "configurations": {
