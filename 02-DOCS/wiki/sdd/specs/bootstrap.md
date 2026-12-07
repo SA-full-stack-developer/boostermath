@@ -46,6 +46,7 @@ Otra opción era unir `bootstrap` con la calculadora libre, para entregar algo �
 - Leer, migrar o borrar datos guardados por el usuario; va en `data-layer`.
 - Recordar el idioma o detectarlo por el navegador; va en `i18n-a11y`.
 - Datos estructurados (JSON-LD), mapa del sitio, reglas para bots, Twitter Cards e imagen para compartir; va en `seo-geo-base`.
+- Contenido amplio, con fuentes y fecha, en la portada (art. 12.8); va en `seo-geo-base`, antes de publicar.
 - Exigir la aprobación de otra persona para integrar, o un mínimo de rendimiento o de cobertura.
 - Modo oscuro, logotipo nuevo, analítica o aviso de cookies: nadie lo ha pedido.
 
@@ -115,8 +116,8 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 - Stack y separación en capas aprobados (constitución, arts. 3 y 4).
 - Español e inglés con direcciones propias; contenido legible sin JavaScript (art. 12).
 - Teclado, foco y contraste (art. 6); WCAG 2.1 AA (RNF-008).
-- Metadatos en cada ruta pública (art. 12.2), comprobados (art. 7.6). JSON-LD, mapa del sitio y reglas para bots esperan a `seo-geo-base` (ADR-025).
-- Sin secretos en el repositorio (art. 8, ADR-016).
+- Metadatos en cada ruta pública (art. 12.2), comprobados (art. 7.6). JSON-LD, mapa del sitio y reglas para bots, y el contenido del art. 12.8, esperan a `seo-geo-base` (ADR-025).
+- Sin secretos en el repositorio: O9 y la detección propia de GitHub, que activa el usuario (art. 8.4, ADR-016).
 
 ## How it proves it
 
@@ -191,8 +192,10 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 - **¿Qué demuestra la accesibilidad?** → Cero incidencias detectadas por axe, más revisión manual. *Por qué:* un analizador no puede demostrar la conformidad AA. Se elige axe porque Lighthouse usa ese mismo motor.
 - **¿Cómo se comprueba que `main` no cambia?** → No recibe commits de esta spec. *Por qué:* fijar un commit fallaría por cambios ajenos.
 - **¿Un fallo bloquea la integración en `develop`?** → Sí, con comprobaciones obligatorias definidas: O1–O9. *Por qué:* decisión del usuario, que pidió concretar la lista.
+- **¿La portada debe cumplir ya el art. 12.8?** → No; se exige en `seo-geo-base`, antes de publicar. *Por qué:* hallazgo A3 de `analyze`; el usuario aceptó la corrección.
 
 ## Revisions
 
 - **2026-12-07** — El usuario aprobó el borrador («apruebo»). Después pidió en `clarify` los cambios anteriores, así que la versión actual requiere una nueva aprobación.
 - **2026-12-07** — El usuario aprobó la versión clarificada («si»), incluidas sus suposiciones.
+- **2026-12-07** — Correcciones de `analyze` (A2 y A3) aplicadas a petición del usuario («aplica las correcciones»).
