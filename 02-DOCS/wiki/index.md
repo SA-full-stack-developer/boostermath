@@ -37,17 +37,16 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-028 registran el alcance, el diseño de `bootstrap` y el papel de OpenCode.
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-029 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode y la URL única por página.
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
 - RSC Harness 4.2.3 instalado: 44 skills, 6 agentes y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- `bootstrap` implementado: T001–T016 completas; T013 y T014 en *parked* con aprobación humana pendiente; T017 y T018 completas.
+- `bootstrap` implementado: T001–T016 completas; T013 y T014 en *parked* con aprobación humana pendiente; T017 a T020 y T022 completas.
 - PR #1 abierta hacia `develop`; los nueve estados O1–O9 están en verde en GitHub.
-- La rama local va 1 commit por delante de `origin/feature/bootstrap`; la PR #1 todavía no incluye `f12b8b7`.
-- Pendiente de cierre: T019 (revisión manual de accesibilidad), T020 (probar el bloqueo de `develop`) y T021 (`verify` final y cierre).
+- Pendiente de cierre: T021 (`verify` final y cierre).
 
 ## Orden de lectura para el agente
 

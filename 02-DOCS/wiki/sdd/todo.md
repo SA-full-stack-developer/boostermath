@@ -222,7 +222,7 @@ actualizado: 2026-12-07
 - [x] `es.json` y `en.json` con paridad
 - [x] Cambio de idioma sin recargar
 - [x] Persistencia del idioma
-- [ ] Revisión de teclado, foco, contraste y ARIA — automática hecha; la revisión manual es T019 y sigue pendiente
+- [x] Revisión de teclado, foco, contraste y ARIA — automática y manual (T019)
 - [ ] Anuncios de carga/error/confirmación
 - [ ] Comando `/i18n-audit` en CI
 
