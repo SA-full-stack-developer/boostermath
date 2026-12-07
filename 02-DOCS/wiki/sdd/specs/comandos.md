@@ -7,12 +7,13 @@ timestamp: 2026-12-07T22:00:00Z
 topic: sdd
 slug: comandos
 branch: feature/comandos
-status: draft
+status: approved
+approved: 2026-12-07
 ---
 
 # Spec — Comandos propios
 
-> Slug: `comandos` · Status: draft, pendiente de aprobación · Created: 2026-12-07
+> Slug: `comandos` · Status: approved · Created: 2026-12-07 · Approved: 2026-12-07
 > Inherits: [constitution](../constitution.md)
 
 ## Problem & why
