@@ -42,6 +42,7 @@ actualizado: 2026-12-07
 | ADR-022 | Política de bots de IA | aprobada |
 | ADR-023 | Documentación canónica en `02-DOCS` | aprobada |
 | ADR-024 | Alcance de `bootstrap` | aprobada |
+| ADR-025 | Metadatos y bloqueo de integración en `bootstrap` | aprobada |
 
 ---
 
@@ -308,6 +309,18 @@ actualizado: 2026-12-07
 **Consecuencias:** la web pública no corre riesgo; `bootstrap` no entrega funciones al usuario final. Ver [spec](specs/bootstrap.md).
 
 **Alternativas:** unir `bootstrap` con la calculadora libre; descartada por el usuario.
+
+---
+
+## ADR-025 — Metadatos y bloqueo de integración en `bootstrap`
+
+**Estado:** aprobada (2026-12-07).
+
+**Contexto:** el borrador aplazaba los metadatos de la portada, contra el art. 12.2, y no impedía integrar un cambio fallido.
+
+**Decisión:** `/` y `/en/` nacen con idioma declarado, título, descripción, canonical y `hreflang` recíproco. JSON-LD, sitemap y robots esperan a `seo-geo-base`. Un fallo en una comprobación obligatoria bloquea la integración en `develop`.
+
+**Consecuencias:** la parte de JSON-LD del art. 7.6 y el art. 12.4 se cumplen en `seo-geo-base`, antes de publicar. El usuario activa la regla en GitHub. Detalle en la [spec](specs/bootstrap.md).
 
 ---
 

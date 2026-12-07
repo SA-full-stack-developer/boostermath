@@ -7,12 +7,12 @@ timestamp: 2026-12-07T15:16:40Z
 topic: sdd
 slug: bootstrap
 branch: feature/bootstrap
-status: draft
+status: clarified
 ---
 
 # Spec — Bootstrap
 
-> Slug: `bootstrap` · Status: draft · Created: 2026-12-07
+> Slug: `bootstrap` · Status: clarified · Created: 2026-12-07
 > Inherits: [constitution](../constitution.md)
 
 ## Problem & why
@@ -33,7 +33,8 @@ Otra opción era unir `bootstrap` con la calculadora libre, para entregar algo �
 
 - Una persona con un clon limpio abre la nueva app siguiendo solo la documentación.
 - La portada demuestra que el español y el inglés funcionan.
-- Un cambio defectuoso se detecta de forma automática antes de integrarse.
+- Un cambio que no supera las comprobaciones obligatorias no puede integrarse en `develop`.
+- La portada cumple desde el primer día los metadatos básicos en ambos idiomas.
 - La web antigua queda conservada como referencia, y la pública no cambia.
 
 ## Non-goals / out of scope
@@ -44,7 +45,8 @@ Otra opción era unir `bootstrap` con la calculadora libre, para entregar algo �
 - App instalable o uso sin conexión; va en `pwa-release`.
 - Leer, migrar o borrar datos guardados por el usuario; va en `data-layer`.
 - Recordar el idioma o detectarlo por el navegador; va en `i18n-a11y`.
-- Mapa del sitio, reglas para bots y datos estructurados; va en `seo-geo-base`.
+- Datos estructurados (JSON-LD), mapa del sitio, reglas para bots, Twitter Cards e imagen para compartir; va en `seo-geo-base`.
+- Exigir la aprobación de otra persona para integrar, o un mínimo de rendimiento o de cobertura.
 - Modo oscuro, logotipo nuevo, analítica o aviso de cookies: nadie lo ha pedido.
 
 ## Users & context
@@ -77,6 +79,33 @@ Español, en "/"                          Inglés, en "/en/"
 
 El dibujo fija contenido y orden; no fija colores ni tipografía.
 
+Metadatos de cada portada:
+
+| Dato | Español | Inglés |
+| --- | --- | --- |
+| Idioma declarado (`<html lang>`) | `es` | `en` |
+| Título | BoosterMath: precio real por sobre de productos TCG | BoosterMath: real price per TCG booster pack |
+| Descripción | BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre. | BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack. |
+| Canonical | `https://boostermath.com.es/` | `https://boostermath.com.es/en/` |
+| `hreflang` (idéntico en ambas) | `es` y `x-default` → `/`; `en` → `/en/` | `es` y `x-default` → `/`; `en` → `/en/` |
+| Open Graph | Título, descripción y dirección de esta columna | Título, descripción y dirección de esta columna |
+
+Comprobaciones **obligatorias** para integrar en `develop`:
+
+| ID | Comprobación | Falla si… |
+| --- | --- | --- |
+| O1 | Estilo | Se incumple una regla de estilo |
+| O2 | Capas | Una capa depende de otra que tiene prohibida |
+| O3 | Tipos y compilación | Hay un error de tipos o la app no se genera |
+| O4 | Tests unitarios | Falla algún test |
+| O5 | Traducciones | Falta un texto en alguno de los idiomas |
+| O6 | Recorridos en navegador | Falla algún recorrido de CA-03 a CA-07, CA-09 o CA-10 |
+| O7 | Accesibilidad automática | axe detecta alguna incidencia A o AA |
+| O8 | Metadatos | Falta o difiere un dato de la tabla anterior |
+| O9 | Secretos | Se detecta un secreto |
+
+Las nueve bloquean. Fallida, cancelada, pendiente o sin ejecutar significa «no se integra». La revisión manual de accesibilidad (CA-18) es condición de cierre de esta spec, no una comprobación automática.
+
 En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica qué comprobación no pasó.
 
 ## What it must respect
@@ -86,6 +115,7 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 - Stack y separación en capas aprobados (constitución, arts. 3 y 4).
 - Español e inglés con direcciones propias; contenido legible sin JavaScript (art. 12).
 - Teclado, foco y contraste (art. 6); WCAG 2.1 AA (RNF-008).
+- Metadatos en cada ruta pública (art. 12.2), comprobados (art. 7.6). JSON-LD, mapa del sitio y reglas para bots esperan a `seo-geo-base` (ADR-025).
 - Sin secretos en el repositorio (art. 8, ADR-016).
 
 ## How it proves it
@@ -93,13 +123,15 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 - Cada criterio se ejecuta y su salida queda en el informe de verificación de `bootstrap`.
 - La portada deja capturas en ambos idiomas, en móvil y escritorio, para que el usuario las compare con la referencia.
 - Cada comprobación demuestra que sabe fallar: se introduce un defecto a propósito, se guarda el fallo y se retira.
-- El secreto de prueba es ficticio y nunca se sube.
+- El secreto de prueba es ficticio y nunca se sube; O9 se demuestra en local.
+- El bloqueo se demuestra con una propuesta de prueba defectuosa, que se cierra sin integrar.
+- La revisión manual deja fecha, quién la hizo y resultado de cada punto.
 
 ## Behaviour
 
-- **Main path:** quien desarrolla sigue la documentación y abre la portada. Al proponer un cambio, las comprobaciones se ejecutan solas.
-- **Edge cases:** entrar directamente en la dirección inglesa muestra inglés. La dirección manda siempre sobre el idioma. Sin JavaScript se lee la portada y se puede pasar al otro idioma.
-- **Error paths:** una dirección inexistente muestra un aviso y un enlace a la portada. Si falla una comprobación, el resultado global es «fallo», aunque las demás pasen.
+- **Main path:** quien desarrolla sigue la documentación y abre la portada. Al proponer un cambio hacia `develop`, las nueve comprobaciones se ejecutan solas; si todas pasan, se puede integrar.
+- **Edge cases:** entrar en la dirección inglesa muestra inglés: la dirección manda sobre el idioma. Con JavaScript, el cambio de idioma no recarga la página; sin JavaScript, es un enlace normal que carga la otra. Un cambio que solo toca documentación pasa por las mismas comprobaciones.
+- **Error paths:** una dirección inexistente muestra un aviso y un enlace a la portada. Si una comprobación obligatoria no termina en «correcto», no se puede integrar.
 
 ## Acceptance criteria
 
@@ -112,30 +144,54 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 
 - **CA-03** — Given la app en marcha, When se abre `/`, Then se ven los textos españoles de la referencia y la página se declara en español.
 - **CA-04** — Given la app en marcha, When se abre `/en/`, Then se ven los textos ingleses de la referencia y la página se declara en inglés.
-- **CA-05** — Given la portada en un idioma, When se elige el otro, Then cambian textos y dirección sin recargar la página.
-- **CA-06** — Given un navegador sin JavaScript, When se abre la portada en cualquiera de los idiomas, Then se leen sus textos y se puede ir al otro idioma.
+- **CA-05** — Given la portada **con** JavaScript, When se elige el otro idioma, Then cambian textos, dirección y metadatos sin recargar la página.
+- **CA-06** — Given la portada **sin** JavaScript, When se abre en cualquiera de los idiomas, Then se leen sus textos; y When se elige el otro idioma, Then un enlace normal carga la portada en ese idioma.
 - **CA-07** — Given la portada, When se usa solo el teclado, Then se alcanza y activa el cambio de idioma con el foco visible.
-- **CA-08** — Given la portada en ambos idiomas, When se analiza con una herramienta automática de accesibilidad, Then hay cero incumplimientos de WCAG 2.1 A y AA.
+- **CA-08** — Given la portada en ambos idiomas, When se analiza con axe, Then detecta cero incidencias de WCAG 2.1 A y AA. Esto no demuestra por sí solo la conformidad AA; la completa CA-18.
 - **CA-09** — Given una ventana de 360 o 1440 píxeles de ancho, When se abre la portada, Then no hay desplazamiento horizontal ni errores en la consola.
 - **CA-10** — Given la app en marcha, When se navega a una dirección inexistente, Then se ve un aviso y un enlace que lleva a la portada.
 
 **Comprobaciones**
 
-- **CA-11** — Given un proyecto sin defectos, When se propone un cambio hacia `develop`, Then todas las comprobaciones se ejecutan solas y terminan en «correcto».
-- **CA-12** — Given un único defecto de esta lista, When se lanzan las comprobaciones, Then el resultado es «fallo» e identifica cuál no pasó: (a) regla de estilo, (b) error de tipos, (c) test unitario, (d) recorrido en navegador, (e) dependencia prohibida entre capas, (f) texto sin traducir en un idioma, (g) secreto ficticio.
+- **CA-11** — Given un proyecto sin defectos, When se propone un cambio hacia `develop`, Then O1–O9 se ejecutan solas, terminan en «correcto» y GitHub permite integrar.
+- **CA-12** — Given un único defecto propio de una de las comprobaciones O1–O9, When se lanzan, Then esa comprobación termina en «fallo» y se identifica por su nombre. Se prueba una vez por comprobación.
 
 **Lo que no cambia**
 
 - **CA-13** — Given la web antigua tal como está en `main`, When se compara con la copia de referencia, Then sus ficheros son idénticos.
 - **CA-14** — Given la copia de referencia, When se prepara la app nueva y se lanzan las comprobaciones de código, Then ningún fichero antiguo se entrega ni se analiza. La detección de secretos sí la revisa.
-- **CA-15** — Given el trabajo terminado, When se revisa el repositorio remoto, Then `main` sigue en `bb3710a` y nada de este cambio publica en internet.
+- **CA-15** — Given el trabajo terminado, When se revisa el repositorio remoto, Then `main` no ha recibido commits de esta spec y nada de este cambio publica en internet.
 - **CA-16** — Given la app nueva, When se abre en un navegador, Then no ofrece instalarse ni deja nada preparado para usarse sin conexión.
+
+**Añadidos en clarify**
+
+- **CA-17** — Given el HTML inicial de `/` y `/en/`, sin ejecutar JavaScript, When se inspecciona, Then cada página contiene exactamente los metadatos de su columna, y los `hreflang` son recíprocos.
+- **CA-18** — Given la portada en ambos idiomas, When una persona revisa orden de teclado, foco visible, contraste, ampliación al 200 % y lectura con lector de pantalla, Then los cinco puntos quedan registrados como correctos.
+- **CA-19** — Given una propuesta hacia `develop` con alguna de O1–O9 fallida, pendiente o sin ejecutar, When se intenta integrar, Then GitHub lo impide, también a quien administra el repositorio.
+- **CA-20** — Given la rama `develop`, When alguien intenta subir commits sin pasar por una propuesta, Then GitHub lo rechaza.
 
 ## Points to clarify
 
-- **pregunta abierta** — ¿Un «fallo» debe impedir técnicamente integrar en `develop`, o basta con que se vea? Impedirlo requiere que el usuario cambie los ajustes del repositorio. Recomendación: impedirlo.
-- **suposición tomada** — Los metadatos completos de la portada (art. 12.2) y su comprobación (art. 7.6) esperan a `seo-geo-base`. *Base:* nada se publica todavía y el TO-DO los sitúa allí. *Riesgo:* si la constitución se aplica desde la primera ruta, hay que añadirlos aquí.
-- **suposición tomada** — La web pública sale de `main`. *Base:* no existe rama `gh-pages`. *Riesgo:* si sale de `develop`, integrar este cambio alteraría la web; hay que confirmarlo antes de integrar.
+- **suposición tomada** — La web pública sale de `main`. *Base:* no existe rama `gh-pages`. *Riesgo:* si sale de `develop`, integrar este cambio alteraría la web; el usuario lo confirma en GitHub antes de integrar.
 - **suposición tomada** — Los datos del catálogo quedan con la copia de referencia hasta la spec `catalog`. *Base:* la portada no los usa. *Riesgo:* bajo; se recuperan de la copia.
+- **suposición tomada** — Open Graph básico entra aquí. *Base:* el art. 12.2 lo exige junto a los metadatos pedidos. *Riesgo:* bajo.
+- **suposición tomada** — La revisión manual (CA-18) la hace el usuario. *Base:* un agente no puede juzgar por sí solo un lector de pantalla. *Riesgo:* si no hay nadie disponible, la spec no se cierra.
+- **suposición tomada** — El bloqueo alcanza a administradores y a subidas directas. *Base:* sin ello, un cambio en rojo podría entrar igualmente. *Riesgo:* una urgencia exige cambiar la regla a mano.
+- **suposición tomada** — GitHub permite esta regla en el plan actual. *Base:* sin comprobar; en repositorios privados puede requerir un plan de pago. *Riesgo:* CA-19 y CA-20 no serían alcanzables.
+- **área no formulable** — Los commits automáticos de conocimiento llevan `[skip ci]`. Si uno encabeza una propuesta, sus comprobaciones podrían no ejecutarse y bloquearla; `plan` debe tratarlo.
 - **decisión diferida** — En el corte a `main` hay que conservar el dominio y sustituir la app instalada en los dispositivos actuales; va en `pwa-release`.
 - **decisión diferida** — Cobertura mínima de tests; se fija en `price-rule`.
+
+## Clarifications
+
+### 2026-12-07
+
+- **¿Pueden esperar los metadatos?** → No: idioma, título, descripción, canonical y `hreflang` recíproco entran ya. JSON-LD, mapa del sitio y reglas para bots esperan. *Por qué:* el art. 12.2 no admite `/` y `/en/` sin metadatos. La suposición del borrador no se sostuvo.
+- **¿Cómo cambia el idioma?** → Con JavaScript, sin recarga; sin él, enlace normal. *Por qué:* CA-05 y CA-06 se contradecían.
+- **¿Qué demuestra la accesibilidad?** → Cero incidencias detectadas por axe, más revisión manual. *Por qué:* un analizador no puede demostrar la conformidad AA. Se elige axe porque Lighthouse usa ese mismo motor.
+- **¿Cómo se comprueba que `main` no cambia?** → No recibe commits de esta spec. *Por qué:* fijar un commit fallaría por cambios ajenos.
+- **¿Un fallo bloquea la integración en `develop`?** → Sí, con comprobaciones obligatorias definidas: O1–O9. *Por qué:* decisión del usuario, que pidió concretar la lista.
+
+## Revisions
+
+- **2026-12-07** — El usuario aprobó el borrador («apruebo»). Después pidió en `clarify` los cambios anteriores, así que la versión actual requiere una nueva aprobación.
