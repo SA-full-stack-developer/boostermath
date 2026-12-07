@@ -212,6 +212,12 @@ slug: bootstrap
 - owner: usuario
 - evidence: el usuario confirma como correctos los cinco puntos (teclado, foco visible, contraste, zoom al 200 % y lector de pantalla) en español e inglés, sobre `67ed316` (CA-18)
 
+## T020 (resultado) — 2026-12-07
+- status: complete
+- evidence: PR #2, con un test roto: `BLOCKED` con las nueve pendientes y después con O4 en fallo; cerrada sin integrar (CA-19). No se pulsó integrar: se toma el estado que declara GitHub, y la regla no admite excepciones
+- evidence: subida directa de `76c8f58` a `develop` rechazada por GitHub (rule suite 5638512781: exige PR y los nueve estados); `develop` sigue en `0ee90e0` (CA-20)
+- nota: las subidas las lanzó el usuario, porque el control local exige spec por rama; ramas de prueba borradas
+
 ## Decision queue
 
 - **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.
