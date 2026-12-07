@@ -1,3 +1,8 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+const loadHome = () => import('@features/home/home-page').then((module) => module.HomePage);
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', loadComponent: loadHome },
+  { path: 'en', pathMatch: 'full', loadComponent: loadHome },
+];
