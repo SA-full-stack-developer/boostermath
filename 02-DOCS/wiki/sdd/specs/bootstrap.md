@@ -45,7 +45,7 @@ Otra opción era unir `bootstrap` con la calculadora libre, para entregar algo �
 - Publicar en internet, aunque sea una preview; va en `pwa-release`.
 - App instalable o uso sin conexión; va en `pwa-release`.
 - Leer, migrar o borrar datos guardados por el usuario; va en `data-layer`.
-- Recordar el idioma o detectarlo por el navegador; va en `i18n-a11y`.
+- Detectar el idioma por el navegador; va en `i18n-a11y`.
 - Datos estructurados (JSON-LD), mapa del sitio, reglas para bots, Twitter Cards e imagen para compartir; va en `seo-geo-base`.
 - Contenido amplio, con fuentes y fecha, en la portada (art. 12.8); va en `seo-geo-base`, antes de publicar.
 - Exigir la aprobación de otra persona para integrar, o un mínimo de rendimiento o de cobertura.
@@ -69,7 +69,7 @@ No hay público final en esta entrega.
 Referencia de la portada, que se aprueba junto con esta spec:
 
 ```text
-Español, en "/"                          Inglés, en "/en/"
+Español, en "/"                          Inglés, también en "/"
 +----------------------------------+     +----------------------------------+
 | BoosterMath      [ES]  English   |     | BoosterMath      Español  [EN]   |
 |                                  |     |                                  |
@@ -81,15 +81,15 @@ Español, en "/"                          Inglés, en "/en/"
 
 El dibujo fija contenido y orden; no fija colores ni tipografía.
 
-Metadatos de cada portada:
+Metadatos de la portada en cada idioma. El HTML inicial lleva los españoles; los ingleses se aplican al elegir inglés:
 
 | Dato | Español | Inglés |
 | --- | --- | --- |
 | Idioma declarado (`<html lang>`) | `es` | `en` |
 | Título | BoosterMath: precio real por sobre de productos TCG | BoosterMath: real price per TCG booster pack |
 | Descripción | BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre. | BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack. |
-| Canonical | `https://boostermath.com.es/` | `https://boostermath.com.es/en/` |
-| `hreflang` (idéntico en ambas) | `es` y `x-default` → `/`; `en` → `/en/` | `es` y `x-default` → `/`; `en` → `/en/` |
+| Canonical | `https://boostermath.com.es/` | `https://boostermath.com.es/` |
+| `hreflang` | Ninguno | Ninguno |
 | Open Graph | Título, descripción y dirección de esta columna | Título, descripción y dirección de esta columna |
 
 Comprobaciones **obligatorias** para integrar en `develop`:
@@ -115,7 +115,7 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 - `main` y la web pública no cambian (ADR-003).
 - La app antigua se conserva como referencia, fuera de la app nueva, de sus comprobaciones y de la publicación (ADR-004, ADR-020).
 - Stack y separación en capas aprobados (constitución, arts. 3 y 4).
-- Español e inglés con direcciones propias; contenido legible sin JavaScript (art. 12).
+- Una sola dirección para español e inglés; contenido en español legible sin JavaScript (art. 12, ADR-029).
 - Teclado, foco y contraste (art. 6); WCAG 2.1 AA (RNF-008).
 - Metadatos en cada ruta pública (art. 12.2), comprobados (art. 7.6). JSON-LD, mapa del sitio y reglas para bots, y el contenido del art. 12.8, esperan a `seo-geo-base` (ADR-025).
 - Sin secretos en el repositorio: O9 y la detección propia de GitHub, que activa el usuario (art. 8.4, ADR-016).
@@ -132,7 +132,7 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 ## Behaviour
 
 - **Main path:** quien desarrolla sigue la documentación y abre la portada. Al proponer un cambio hacia `develop`, las nueve comprobaciones se ejecutan solas; si todas pasan, se puede integrar.
-- **Edge cases:** entrar en la dirección inglesa muestra inglés: la dirección manda sobre el idioma. Con JavaScript, el cambio de idioma no recarga la página; sin JavaScript, es un enlace normal que carga la otra. Un cambio que solo toca documentación pasa por las mismas comprobaciones.
+- **Edge cases:** la primera visita es en español y después se recuerda el idioma elegido. Con JavaScript, el cambio de idioma no recarga la página; sin JavaScript, no se ofrece. `/en/` es una dirección inexistente. Un cambio que solo toca documentación pasa por las mismas comprobaciones.
 - **Error paths:** una dirección inexistente muestra un aviso y un enlace a la portada. Si una comprobación obligatoria no termina en «correcto», no se puede integrar.
 
 ## Acceptance criteria
@@ -144,10 +144,10 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 
 **Portada**
 
-- **CA-03** — Given la app en marcha, When se abre `/`, Then se ven los textos españoles de la referencia y la página se declara en español.
-- **CA-04** — Given la app en marcha, When se abre `/en/`, Then se ven los textos ingleses de la referencia y la página se declara en inglés.
-- **CA-05** — Given la portada **con** JavaScript, When se elige el otro idioma, Then cambian textos, dirección y metadatos sin recargar la página.
-- **CA-06** — Given la portada **sin** JavaScript, When se abre en cualquiera de los idiomas, Then se leen sus textos; y When se elige el otro idioma, Then un enlace normal carga la portada en ese idioma.
+- **CA-03** — Given una primera visita, When se abre `/`, Then se ven los textos españoles de la referencia y la página se declara en español.
+- **CA-04** — Given la portada, When se elige inglés, Then se ven los textos ingleses de la referencia y la página se declara en inglés; y When se recarga, Then sigue en inglés.
+- **CA-05** — Given la portada **con** JavaScript, When se elige el otro idioma, Then cambian textos y metadatos sin recargar la página ni cambiar la dirección.
+- **CA-06** — Given la portada **sin** JavaScript, When se abre, Then se leen sus textos en español y no se ofrece cambiar de idioma.
 - **CA-07** — Given la portada, When se usa solo el teclado, Then se alcanza y activa el cambio de idioma con el foco visible.
 - **CA-08** — Given la portada en ambos idiomas, When se analiza con axe, Then detecta cero incidencias de WCAG 2.1 A y AA. Esto no demuestra por sí solo la conformidad AA; la completa CA-18.
 - **CA-09** — Given una ventana de 360 o 1440 píxeles de ancho, When se abre la portada, Then no hay desplazamiento horizontal ni errores en la consola.
@@ -167,7 +167,7 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 
 **Añadidos en clarify**
 
-- **CA-17** — Given el HTML inicial de `/` y `/en/`, sin ejecutar JavaScript, When se inspecciona, Then cada página contiene exactamente los metadatos de su columna, y los `hreflang` son recíprocos.
+- **CA-17** — Given el HTML inicial de `/`, sin ejecutar JavaScript, When se inspecciona, Then contiene exactamente los metadatos de la columna española y ningún `hreflang`.
 - **CA-18** — Given la portada en ambos idiomas, When una persona revisa orden de teclado, foco visible, contraste, ampliación al 200 % y lectura con lector de pantalla, Then los cinco puntos quedan registrados como correctos.
 - **CA-19** — Given una propuesta hacia `develop` con alguna de O1–O9 fallida, pendiente o sin ejecutar, When se intenta integrar, Then GitHub lo impide, también a quien administra el repositorio.
 - **CA-20** — Given la rama `develop`, When alguien intenta subir commits sin pasar por una propuesta, Then GitHub lo rechaza.
@@ -200,3 +200,4 @@ En las comprobaciones, el resultado es «correcto» o «fallo». Un fallo indica
 - **2026-12-07** — El usuario aprobó el borrador («apruebo»). Después pidió en `clarify` los cambios anteriores, así que la versión actual requiere una nueva aprobación.
 - **2026-12-07** — El usuario aprobó la versión clarificada («si»), incluidas sus suposiciones.
 - **2026-12-07** — Correcciones de `analyze` (A2 y A3) aplicadas a petición del usuario («aplica las correcciones»).
+- **2026-12-07** — El usuario retira `/en/` (ADR-029). Cambian CA-03 a CA-06 y CA-17; las aclaraciones anteriores sobre `hreflang` y el enlace sin JavaScript quedan sustituidas.

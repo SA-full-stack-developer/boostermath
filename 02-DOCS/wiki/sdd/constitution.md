@@ -121,8 +121,8 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 ## Artículo 12 — SEO, GEO y descubrimiento
 
 1. Las rutas públicas se sirven **prerenderizadas**; el contenido principal no depende de JavaScript.
-2. Cada ruta pública tiene `title`, `description`, canonical, Open Graph y `hreflang` cuando corresponda.
-3. Español e inglés tienen URLs propias y crawleables; no se depende de un toggle cliente para indexar.
+2. Cada ruta pública tiene `title`, `description`, canonical y Open Graph.
+3. Cada página tiene una sola URL para ambos idiomas, prerenderizada en español. El inglés se elige en el navegador y no se indexa (ADR-029).
 4. Se genera `sitemap.xml` y se mantiene `robots.txt` intencional.
 5. Los datos estructurados se limitan a tipos vivos y verificables: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList` y `Dataset`. No se inventan `Product`, `Offer` ni valoraciones.
 6. No se usa `FAQPage` para rich results; las preguntas frecuentes van como texto visible.
@@ -154,3 +154,4 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 | 2026-12-07 | 0.1 | Borrador inicial |
 | 2026-12-07 | 1.0 | Aprobación; harness solo Claude Code; artículo SEO/GEO |
 | 2026-12-07 | 1.1 | ADR-028: OpenCode como terminal auxiliar de documentación, sin implementar |
+| 2026-12-07 | 1.2 | ADR-029: una sola URL para ambos idiomas (arts. 12.2 y 12.3) |

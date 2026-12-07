@@ -217,22 +217,22 @@ actualizado: 2026-12-07
 
 ### 1.13 i18n y accesibilidad
 
-> `bootstrap` cubre el mínimo: diccionarios es/en, cambio de idioma por URL y comprobaciones automáticas. La persistencia, los anuncios y la auditoría completa van en `i18n-a11y`.
+> `bootstrap` cubre el mínimo: diccionarios es/en, cambio de idioma con persistencia y comprobaciones automáticas. Los anuncios y la auditoría completa van en `i18n-a11y`.
 
 - [x] `es.json` y `en.json` con paridad
 - [x] Cambio de idioma sin recargar
-- [ ] Persistencia del idioma
+- [x] Persistencia del idioma
 - [ ] Revisión de teclado, foco, contraste y ARIA — automática hecha; la revisión manual es T019 y sigue pendiente
 - [ ] Anuncios de carga/error/confirmación
 - [ ] Comando `/i18n-audit` en CI
 
 ### 1.14 SEO/GEO base
 
-> `bootstrap` entrega los metadatos mínimos de `/` y `/en/`. JSON-LD, sitemap, robots, rutas de catálogo y CWV van en `seo-geo-base` (ADR-025).
+> `bootstrap` entrega los metadatos mínimos de `/`. JSON-LD, sitemap, robots, rutas de catálogo y CWV van en `seo-geo-base` (ADR-025).
 
-- [ ] Configurar prerender/SSG de rutas públicas — hecho para `/` y `/en/`; el resto va en `seo-geo-base`
-- [ ] `SeoService` con title, description, canonical, OG, Twitter, hreflang y noindex — title, description, canonical, OG, hreflang y noindex del 404 sí; Twitter queda fuera de `bootstrap`
-- [x] Rutas `/` y `/en/` con `hreflang` recíproco y `x-default`
+- [ ] Configurar prerender/SSG de rutas públicas — hecho para `/`; el resto va en `seo-geo-base`
+- [ ] `SeoService` con title, description, canonical, OG, Twitter y noindex — title, description, canonical, OG y noindex del 404 sí; Twitter queda fuera de `bootstrap`
+- [x] Una sola URL para ambos idiomas, sin `hreflang` (ADR-029)
 - [ ] Rutas privadas con `noindex` y fuera del sitemap
 - [ ] `sitemap.xml` generado desde rutas públicas
 - [ ] `robots.txt` con `Sitemap:` y política de bots

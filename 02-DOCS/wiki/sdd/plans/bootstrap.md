@@ -22,7 +22,7 @@ status: approved
 - **Componentes** standalone con signals, cada uno con su `.scss`. Colores solo mediante tokens.
 - **Textos visibles** solo desde los diccionarios `es` y `en`, con claves idénticas.
 - **Capas:** `core` no importa `shared` ni `features`; `shared` no importa `features`; una feature no importa otra. El shell raíz puede importar todas.
-- **Direcciones:** español `/`, inglés `/en/` (con barra final). Origen canónico: `https://boostermath.com.es`.
+- **Direcciones:** `/` para ambos idiomas (ADR-029). Origen canónico: `https://boostermath.com.es`.
 - **Textos y metadatos:** los literales de la spec, §*What result they get*.
 - **Nombres de las comprobaciones:** `O1 Estilo`, `O2 Capas`, `O3 Tipos y compilación`, `O4 Tests unitarios`, `O5 Traducciones`, `O6 Recorridos`, `O7 Accesibilidad`, `O8 Metadatos`, `O9 Secretos`.
 - **Comandos de la constitución (art. 7.4):** `npm run lint` (O1 y O2), `npm run build` (O3) y `npm test` (O4), además de los `check:*`.
@@ -35,7 +35,7 @@ status: approved
 ## 1. Context & constraints
 
 - La portada se lee sin JavaScript y trae sus metadatos en el HTML inicial (CA-06, CA-17): obliga a prerenderizar.
-- El cambio de idioma funciona con y sin JavaScript (CA-05, CA-06): obliga a usar un enlace real.
+- El cambio de idioma usa botones y necesita JavaScript (CA-05, CA-06).
 - Nueve comprobaciones identificables bloquean la integración (CA-11, CA-12, CA-19).
 - Constitución en juego: arts. 3, 4, 6, 7, 8, 9 y 12. No se incumple ninguno: PrimeNG y NgRx siguen siendo el stack, pero nada los usa todavía y `AGENTS.md` prohíbe dependencias sin justificar.
 - Fuera: funciones de producto, navegación, publicación, PWA, datos de usuario, JSON-LD, sitemap y robots.
@@ -51,21 +51,21 @@ status: approved
 ## 2. Architecture
 
 ```text
-  Navegador ──GET / o /en/──> [ salida estática prerenderizada ]
+  Navegador ──GET /────────> [ salida estática prerenderizada ]
                                         ^
                                         | genera
  [ shell + rutas ] ──> [ features/home ] ──> [ shared/styles ]
         |                     |
         v                     v
- [ core/i18n ] <───── idioma de la ruta ─────> [ core/seo ]
+ [ core/i18n ] <────── idioma elegido ───────> [ core/seo ]
 
  [ package.json: check:* ] <──mismos comandos── [ CI: 9 trabajos ] ──estado──> [ regla de develop ]
         |                                                                      EXTERNAL (GitHub)
         └── verifica ──> [ salida estática ]           [ old/ ] inerte, solo O9 la revisa
 ```
 
-- **Shell y rutas** (internal) — asocian cada dirección con un idioma y una página.
-- **`core/i18n`** (internal) — carga el diccionario del idioma de la ruta antes de pintar.
+- **Shell y rutas** (internal) — asocian cada dirección con una página.
+- **`core/i18n`** (internal) — guarda el idioma elegido y carga su diccionario antes de pintar.
 - **`core/seo`** (internal) — único escritor de idioma declarado, título y metadatos.
 - **`features/home`** (internal) — portada.
 - **`features/not-found`** (internal) — aviso de dirección inexistente.
@@ -74,7 +74,7 @@ status: approved
 - **`old/`** (internal) — copia del árbol de `main`.
 - **Regla de `develop`** (external) — la activa el usuario en GitHub.
 
-**Top architectural decision:** la dirección es la única fuente del idioma y las dos portadas se generan como HTML estático en la compilación. Es lo que cumple a la vez CA-05, CA-06 y CA-17, y funciona en un alojamiento estático. Se descarta un idioma guardado en el cliente: sin JavaScript no funcionaría.
+**Top architectural decision:** una dirección por página, generada en español como HTML estático; el idioma se elige y se recuerda en el navegador (ADR-029). Cumple CA-05, CA-06 y CA-17. Se renuncia a que el inglés se indexe o se lea sin JavaScript.
 
 **Otras decisiones** (ADR-027)
 
@@ -85,21 +85,21 @@ status: approved
 ## 3. Interfaces & contracts
 
 ```text
-LanguageRoute: "/" -> es | "/en/" -> en | "/en/<desconocida>" -> en + not-found | "<desconocida>" -> es + not-found
-  - invariante: la dirección decide; nada guardado ni del navegador la contradice
+Routes: "/" -> home | "<desconocida>" -> not-found
+  - invariante: el idioma no depende de la dirección; por defecto, es
 
 i18n.use(lang: es | en) -> listo | error
   - postcondición: los textos están disponibles antes de pintar, también al prerenderizar
   - invariante: es y en tienen las mismas claves, ninguna vacía
 
 seo.apply(page: home | not-found, lang: es | en) -> void
-  - home: lang, título, descripción, canonical, hreflang (es, en, x-default), Open Graph (título, descripción, dirección)
-  - not-found: lang, título y noindex; sin canonical ni hreflang
+  - home: lang, título, descripción, canonical, Open Graph (título, descripción, dirección)
+  - not-found: lang, título y noindex; sin canonical
   - idempotente: al navegar sustituye, nunca duplica
 
 LanguageSwitch
-  - enlace real a la otra portada; el idioma activo se marca como actual
-  - con JavaScript navega sin recargar; sin él, lo resuelve el navegador
+  - un botón por idioma; el activo se marca como actual
+  - cambia sin recargar y conserva el foco; sin JavaScript se oculta
 
 check:<nombre> -> 0 | distinto de 0
   - style | layers | build | unit | i18n | e2e | a11y | meta | secrets  (O1..O9)
@@ -107,7 +107,7 @@ check:<nombre> -> 0 | distinto de 0
   - lint = style + layers; build = check:build; test = check:unit
 
 preview server
-  - sirve la salida compilada: "/" y "/en/" con su HTML; lo desconocido, página de respaldo con estado 404
+  - sirve la salida compilada: "/" con su HTML; lo desconocido, página de respaldo con estado 404
   - solo local
 
 Regla de develop (manual, documentada en CONTRIBUTING.md)
@@ -119,19 +119,18 @@ Regla de develop (manual, documentada en CONTRIBUTING.md)
 
 **Entities**
 
-- **Language** — `es` (por defecto) o `en`; define prefijo de dirección.
+- **Language** — `es` (por defecto) o `en`; se guarda en `boostermath.v2.language`.
 - **Dictionary** — claves y textos; uno por idioma.
 - **PageMetadata** — título, descripción y canonical por página e idioma.
 
-**Primary flow** (abrir `/en/` y pasar a español)
+**Primary flow** (abrir `/` y pasar a inglés)
 
-1. El servidor estático entrega el HTML inglés, con textos y metadatos.
-2. Con JavaScript, la app se activa sobre ese HTML usando el mismo diccionario, sin parpadeo.
-3. El usuario elige «Español»: se carga el diccionario, se navega a `/` y `core/seo` sustituye los metadatos.
-4. Sin JavaScript, el paso 3 es una carga normal de `/`.
+1. El servidor estático entrega el HTML español, con textos y metadatos.
+2. La app se activa sobre ese HTML; si hay un idioma guardado, lo aplica.
+3. El usuario elige «English»: cambian el diccionario y los metadatos, y se guarda la elección.
 
-- **Consistencia:** texto, idioma declarado y metadatos cambian en la misma navegación.
-- **Persistencia:** ninguna; no se lee ni escribe almacenamiento del navegador.
+- **Consistencia:** texto, idioma declarado y metadatos cambian a la vez.
+- **Persistencia:** solo el idioma, y solo cuando el usuario lo elige.
 - **Movimiento de ficheros:** los ficheros de la web antigua pasan de la raíz a `old/`, incluido el README de `main` como `old/README.md`. El favicon se copia además a la app nueva: sin él, el navegador registra un error (CA-09).
 
 ## 5. Testing strategy
@@ -141,9 +140,9 @@ Regla de develop (manual, documentada en CONTRIBUTING.md)
 | CA-01 | manual guiada | En un clon temporal, los pasos del README abren la portada | Nada |
 | CA-02 | script | Git ignora dependencias, compilación, informes y `.env` | Ficheros vacíos |
 | CA-03, CA-04 | e2e (O6) | Textos e idioma de cada portada | Nada |
-| CA-05 | e2e (O6) | Cambian textos, dirección y metadatos; un marcador en la página sobrevive, luego no hubo recarga | Nada |
-| CA-06 | e2e sin JavaScript (O6) | Textos visibles; el enlace carga la otra portada | Nada |
-| CA-07 | e2e (O6) | Tabulador llega al enlace, Intro lo activa, el foco se ve | Nada |
+| CA-05 | e2e (O6) | Cambian textos y metadatos, no la dirección; un marcador en la página sobrevive, luego no hubo recarga | Nada |
+| CA-06 | e2e sin JavaScript (O6) | Textos visibles en español; botones ocultos | Nada |
+| CA-07 | e2e (O6) | Tabulador llega al botón, Intro lo activa, el foco se ve | Nada |
 | CA-08 | axe (O7) | Cero incidencias A/AA en ambas portadas | Nada |
 | CA-09 | e2e (O6) | 360 y 1440 px sin desbordar; consola sin errores | Nada |
 | CA-10 | e2e (O6) | Dirección inexistente muestra aviso y enlace | Nada |
@@ -157,7 +156,7 @@ Regla de develop (manual, documentada en CONTRIBUTING.md)
 | CA-18 | manual, usuario | Cinco puntos registrados | Nada |
 | CA-19, CA-20 | GitHub real | Propuesta defectuosa no integrable; subida directa rechazada | Nada |
 
-- **Unitarios (O4):** dirección → idioma; `core/seo` sustituye sin duplicar; portada usa el diccionario.
+- **Unitarios (O4):** idioma elegido y recordado; `core/seo` sustituye sin duplicar; portada usa el diccionario.
 - **O5:** compara claves entre idiomas, vacíos y claves usadas que no existen.
 - **Debe ser real:** la salida compilada y el navegador (Chromium). Firefox y Safari quedan para el cierre de la fase 1 (RNF-003).
 - **O8 no reutiliza las constantes de la app:** repite los literales de la spec; si no, se aprobaría a sí misma.
@@ -191,7 +190,6 @@ La regla se activa tras el primer CI porque GitHub debe conocer antes los nombre
 | --- | --- | --- | --- |
 | La web pública sale de `develop` | Pages no está como suponemos | Alto: integrar la rompería | Paso 14; no integrar sin confirmarlo |
 | GitHub no permite la regla | Repo privado en plan gratuito | CA-19 y CA-20 imposibles | Paso 14; volver a `clarify` |
-| El enrutador quita la barra de `/en/` | Comportamiento por defecto de Angular | CA-05 y canonical incoherentes | Spike, paso 3 |
 | Playwright falla en CachyOS | Distribución sin soporte oficial | O6 y O7 solo en CI | Probar al inicio del paso 8 |
 | Falsos positivos en secretos | Contenido antiguo o histórico | O9 en rojo | Revisar uno a uno; excepción concreta, nunca global |
 | Subidas automáticas de la wiki rechazadas | Trabajar directamente en `develop` | Conocimiento sin subir | Trabajar siempre en ramas |
@@ -229,7 +227,10 @@ Riesgo calculado con `rsc risk` sobre las rutas previstas; `implement` lo recalc
 | T018 |  | **Usuario:** confirmar Pages y activar la regla y la detección de secretos de GitHub | Captura o confirmación: Pages publica desde `main`; regla de `develop` con los nueve estados, propuesta obligatoria, cero aprobaciones y sin excepciones; *secret scanning* y *push protection* activados | T017 | CA-15, CA-19, CA-20 | — |
 | T019 | [P] | **Usuario:** revisar la accesibilidad a mano | Teclado, foco, contraste, zoom al 200 % y lector de pantalla registrados como correctos, con fecha y persona | T017 | CA-18 | — |
 | T020 |  | Probar el bloqueo (**con permiso del usuario**) | Una propuesta con un test roto no se puede integrar y se cierra; una subida directa de un commit vacío a `develop` se rechaza | T018 | CA-19, CA-20 | — |
-| T021 |  | Cerrar: todos los done-checks y `verify` | Todas las filas con evidencia; `npm run check` → 0; `bash .claude/skills/angular/scripts/verify.sh src` → 0; informe de `verify` con CA-01 a CA-20 | T001–T020 | CA-01 a CA-20 | — |
+| T021 |  | Cerrar: todos los done-checks y `verify` | Todas las filas con evidencia; `npm run check` → 0; `bash .claude/skills/angular/scripts/verify.sh src` → 0; informe de `verify` con CA-01 a CA-20 | T001–T020, T022 | CA-01 a CA-20 | — |
+| T022 |  | Retirar `/en/` y cambiar el idioma con botones (ADR-029) | Tests vistos rojos y luego `npm run check` → 0; `app.routes.ts` declara cada página una vez | T018 | CA-03, CA-04, CA-05, CA-06, CA-17 | 1 |
+
+**Cambio posterior (ADR-029):** T022 deja sin efecto lo que T003, T006, T008, T009, T011 y T012 dicen de `/en/`, `hreflang` y la barra final. Sus filas se conservan como historial.
 
 **T002 — Interfaces**
 

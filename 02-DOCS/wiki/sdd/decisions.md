@@ -46,6 +46,7 @@ actualizado: 2026-12-07
 | ADR-026 | Licencia de PrimeNG 22 | abierta |
 | ADR-027 | Diseño técnico de `bootstrap` | aprobada |
 | ADR-028 | OpenCode como terminal auxiliar de documentación | aprobada |
+| ADR-029 | Una sola URL para ambos idiomas | aprobada |
 
 ---
 
@@ -105,7 +106,7 @@ actualizado: 2026-12-07
 
 **Decisión:** `@ngx-translate/core`, ficheros `es.json` y `en.json` con claves idénticas, sin textos hardcodeados.
 
-**Consecuencias:** hay que mantener paridad de claves; se añade una revisión automática. Las URLs públicas tendrán versión es/en (ver ADR-021).
+**Consecuencias:** hay que mantener paridad de claves; se añade una revisión automática. Ambos idiomas comparten URL (ADR-029).
 
 ---
 
@@ -266,7 +267,7 @@ actualizado: 2026-12-07
 **Decisión:** prerenderizar las rutas públicas con Angular en la build. La app sigue siendo SPA para los datos del usuario, pero el HTML inicial contiene el contenido principal, metadatos y JSON-LD.
 
 **Consecuencias:**
-- Rutas públicas: `/`, `/en/`, `/calculadora`, `/juegos/<game>`, `/juegos/<game>/<expansion>`, `/glosario`, `/faq`, `/metodologia`, `/sobre`.
+- Rutas públicas: `/`, `/calculadora`, `/juegos/<game>`, `/juegos/<game>/<expansion>`, `/glosario`, `/faq`, `/metodologia`, `/sobre`.
 - Rutas privadas con `noindex`: favoritos, wishlist, obtenidos, ajustes, import/export.
 - El catálogo se lee en build para generar las páginas; los datos de usuario no se prerenderizan.
 - El despliegue sirve HTML estático por ruta, no solo `index.html`.
@@ -317,7 +318,7 @@ actualizado: 2026-12-07
 
 ## ADR-025 — Metadatos y bloqueo de integración en `bootstrap`
 
-**Estado:** aprobada (2026-12-07).
+**Estado:** aprobada (2026-12-07). ADR-029 sustituye lo relativo a `/en/` y `hreflang`.
 
 **Contexto:** el borrador aplazaba los metadatos de la portada, contra el art. 12.2, y no impedía integrar un cambio fallido.
 
@@ -343,7 +344,7 @@ actualizado: 2026-12-07
 
 ## ADR-027 — Diseño técnico de `bootstrap`
 
-**Estado:** aprobada (2026-12-07), con el [plan](plans/bootstrap.md).
+**Estado:** aprobada (2026-12-07), con el [plan](plans/bootstrap.md). ADR-029 sustituye lo relativo al idioma por dirección.
 
 **Decisión:** la dirección determina el idioma y ambas portadas se prerenderizan. Los diccionarios se incluyen en la compilación, no se descargan (cambia Arquitectura §8). El CI usa nueve trabajos independientes. NgRx Signals se instala cuando haya estado que gestionar.
 
@@ -362,6 +363,20 @@ actualizado: 2026-12-07
 **Consecuencias:** Claude Code sigue siendo la única vía de implementación y de hooks. El handoff entre terminales se hace con `02-DOCS/wiki/sdd/progress/<slug>.md` y git. No se editan los mismos archivos desde ambas terminales a la vez.
 
 **Alternativas:** mantener OpenCode fuera del flujo; instalar RSC también en OpenCode. Descartadas por coste y por duplicar hooks.
+
+---
+
+## ADR-029 — Una sola URL para ambos idiomas
+
+**Estado:** aprobada (2026-12-07). Enmienda los arts. 12.2 y 12.3 de la constitución.
+
+**Contexto:** las rutas se repetían por idioma y el usuario no necesita `/en/` en la URL.
+
+**Decisión:** cada página tiene una URL, prerenderizada en español. El idioma se cambia con botones y se guarda en `boostermath.v2.language`. La primera visita es en español.
+
+**Consecuencias:** los buscadores solo ven el español; no hay enlaces directos en inglés ni `hreflang`; sin JavaScript se lee solo en español. Quien eligió inglés puede ver un instante el español al recargar.
+
+**Alternativas:** mantener `/en/` con una lista de páginas compartida. Descartada por el usuario, que acepta que el inglés no salga en Google.
 
 ---
 
