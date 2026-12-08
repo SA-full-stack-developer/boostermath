@@ -123,9 +123,9 @@ actualizado: 2026-12-08
 - [ ] Schemas base y helpers de tipos `[CREAR]`
 - [ ] `injectFeatureList` adaptado `[ADAPTAR]`
 - [ ] `injectFeatureForm` adaptado `[ADAPTAR]`
-- [ ] Repositorios `CatalogRepository` y `UserDataRepository` `[CREAR]`
+- [x] Repositorios `CatalogRepository` y `UserDataRepository` `[CREAR]`
 - [x] `StorageService` con versión, cuota y errores `[CREAR]`
-- [ ] Migración `boostermath.v1.*` → v2 `[CREAR]`
+- [x] Migración `boostermath.v1.*` → v2 `[CREAR]`
 - [ ] `Clock` y utilidades de fecha `[CREAR]`
 - [ ] Wrappers de `shared/ui` (campos, modal, filtros, estados) `[ADAPTAR]`
 - [ ] Rutas estáticas por feature `[CREAR]`
@@ -142,7 +142,7 @@ actualizado: 2026-12-08
 
 ### 1.4 Catálogo y productos
 
-- [ ] Cargar `games.json`, `expansions.json` y expansiones `[CREAR]`
+- [x] Cargar `games.json` y sus expansiones `[CREAR]`
 - [ ] Selector de juego y expansión `[CREAR]`
 - [ ] Estado vacío de juego sin expansiones `[CREAR]`
 - [ ] Persistir última expansión por juego `[CREAR]`
@@ -207,7 +207,7 @@ actualizado: 2026-12-08
 - [ ] Exportar todo `[CREAR]`
 - [ ] Importar con validación y confirmación `[CREAR]`
 - [ ] Reset de expansión `[CREAR]`
-- [ ] Fusión de datos semilla por `rev` `[CREAR]`
+- [x] Fusión de datos semilla por `rev` `[CREAR]`
 - [ ] Manejo de cuota/errores `[CREAR]`
 - [ ] Tests de migración e import `[CREAR]`
 

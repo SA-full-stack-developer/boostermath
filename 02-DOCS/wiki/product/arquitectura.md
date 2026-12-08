@@ -132,7 +132,7 @@ flowchart LR
 
 ### 5.2 Persistencia de usuario
 
-- Namespace nuevo versionado: `boostermath.v2.<expansionId>`.
+- Namespace nuevo versionado: `boostermath.v2.expansion.<id>` y una clave por cada dato general.
 - Migración desde `boostermath.v1.*` al primer arranque; conservar datos y permitir exportar el formato antiguo.
 - Cada escritura pasa por un `StorageService` que:
   - valida el schema;

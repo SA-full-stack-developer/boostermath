@@ -50,6 +50,7 @@ actualizado: 2026-12-08
 | ADR-030 | MCPs instalados en fase 1 | aprobada |
 | ADR-031 | Reglas de `price-rule` que cambian la app antigua | aprobada |
 | ADR-032 | Alcance de `storage` | aprobada |
+| ADR-033 | Alcance de `data-layer` y limpieza al migrar | aprobada |
 
 ---
 
@@ -424,6 +425,20 @@ actualizado: 2026-12-08
 **Consecuencias:** migración y repositorios siguen pendientes en `data-layer`.
 
 **Alternativas:** hacer todo `data-layer`; apartar una copia del dato dañado; que gane la última pestaña. Descartadas por el usuario.
+
+---
+
+## ADR-033 — Alcance de `data-layer` y limpieza al migrar
+
+**Estado:** aprobada (2026-12-08), con la [spec](specs/data-layer.md).
+
+**Contexto:** la app antigua guarda una copia entera del catálogo y conserva hallazgos y marcas de productos que ya no existen.
+
+**Decisión:** `data-layer` incluye catálogo, `productId`, datos del usuario y migración. De un producto del catálogo se guarda solo lo editado. Los datos sin producto se unen a uno coincidente o no se migran.
+
+**Consecuencias:** es una excepción a «sin pérdida» (RF-096), elegida por el usuario. Los datos antiguos no se borran.
+
+**Alternativas:** dejar la migración para otra tarea; conservar sin mostrar los datos sin producto. Descartadas por el usuario.
 
 ---
 
