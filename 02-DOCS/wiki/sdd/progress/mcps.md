@@ -21,4 +21,9 @@ timestamp: 2026-12-08T00:00:00Z
 - [x] Recordatorio de los MCP futuros en `AGENTS.md` y en el TO-DO.
 - [x] Siete skills valoradas; instaladas `codebase-design` y `web-design-guidelines` ([decisión](../../harness/decisions.md)).
 - [ ] Aprobar los servidores en Claude Code: lo hace el usuario al reiniciar.
-- [ ] Commit y PR, cuando el usuario lo pida.
+- [x] Verificación (2026-12-08, antes del commit): instalación limpia, cuatro MCP en OK, `npm run check` en 0, y el comprobador de MCP falla cuando debe.
+- [x] Commit y PR, pedidos por el usuario.
+
+**Sin ejecutar:** revisión independiente.
+
+**Cómo deshacer:** revertir el merge de la PR. No afecta a la app.
