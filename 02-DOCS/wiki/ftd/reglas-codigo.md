@@ -15,17 +15,20 @@ Dentro: regla de ESLint para los tipos de retorno, `AGENTS.md`, `REVIEW.md` y co
 
 ## Checklist
 
-- [x] ESLint falla al anotar un tipo de retorno y admite los predicados de tipo.
+- [x] ESLint falla al anotar un tipo de retorno que TypeScript infiere y lo admite si no puede inferirlo (decisión del usuario: sin comentarios ni excepciones).
 - [x] El código existente cumple la regla.
 - [x] `AGENTS.md` obliga a leer entera la arquitectura y a llevar sus reglas al plan y al revisor.
 - [x] `REVIEW.md` incluye la lista del revisor.
-- [ ] `npm run check` termina con 0.
+- [x] `npm run check` termina con 0.
 - [ ] Revisión independiente.
 
 ## Evidence
 
 - Antes de corregir, ESLint dio cinco errores: cuatro en la app y uno en las pruebas.
+- 11 pruebas de la regla: rechaza los tipos inferibles y admite los necesarios (recursión, literales, predicados y abstractos).
+- `npm run check` termina con 0.
+- Revisión 1: `REVIEW.md` permitía comentarios para desactivar ESLint. Eliminado por decisión del usuario.
 
 ## Next
 
-Pasar las comprobaciones y la revisión.
+Segunda revisión y, con permiso del usuario, commit y PR.
