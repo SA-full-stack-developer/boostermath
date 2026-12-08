@@ -41,7 +41,7 @@ Datos del harness (verificados en el manifiesto 4.2.3):
 - Instalación: `npx @ericrisco/rsc@latest onboard`.
 - 19 asistentes soportados; el oficial aquí es **Claude Code**.
 - Catálogo 4.2.3: 273 skills, 34 agentes y 53 comandos.
-- Instalado en BoosterMath: 46 skills (43 de RSC y 3 externas), 6 agentes y 8 comandos (6 de RSC y 2 propios); hooks y memoria activos.
+- Instalado en BoosterMath: 48 skills (43 de RSC y 5 externas), 6 agentes y 8 comandos (6 de RSC y 2 propios); hooks y memoria activos.
 - En Claude Code crea `.claude/skills/`, `.claude/agents/`, `.claude/commands/` y `.claude/settings.json` con hooks.
 - Las skills reales viven una vez en `.rsc/skills/`; cada asistente enlaza a ellas.
 - Los hooks y guards duros solo se ejecutan en Claude Code. En otros asistentes las reglas viajan por skills, `AGENTS.md` y memoria, pero no hay bloqueo automático.
@@ -136,12 +136,12 @@ RSC trae el **cómo trabajar**, no el **qué construir**. Hay que crear:
 10. **Mapeo de nombres curso → RSC** (tabla en §11).
 
 > [!note] Estado a 2026-12-08
-> Hechos: constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad, `bootstrap` integrado y comandos `/estado` y `/nueva-tarea`. Pendientes: skills, agentes y comandos de dominio; MCPs; y la política de modelos ya está definida pero desactivada (`models.enabled: false`).
+> Hechos: MCPs de fase 1, constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad, `bootstrap` integrado y comandos `/estado` y `/nueva-tarea`. Pendientes: skills, agentes y comandos de dominio; y la política de modelos ya está definida pero desactivada (`models.enabled: false`).
 
 ## 5. Instalación (fase 0, ejecutada)
 
 > [!success] Instalado el 2026-12-07
-> RSC 4.2.3 se instaló con target `claude` en la rama `feature/bootstrap`, plan complejo (`ae1e069…`). Quedan pendientes los MCPs y las herramientas de dominio.
+> RSC 4.2.3 se instaló con target `claude` en la rama `feature/bootstrap`, plan complejo (`ae1e069…`). Quedan pendientes las herramientas de dominio.
 
 1. Crear rama `feature/bootstrap` desde `develop`.
 2. Ejecutar `npx @ericrisco/rsc@latest onboard`.
@@ -228,8 +228,8 @@ Uso:
 | Chrome DevTools | DOM, red, consola, rendimiento, depuración de PWA | 1 | Útil para CWV y PWA |
 | Playwright MCP | e2e, accesibilidad y automatización de navegador | 1 | Complementa Chrome DevTools |
 | Context7 | Documentación actualizada de Angular/PrimeNG/NgRx | 1 | Evita APIs obsoletas |
-| GitHub | Issues, PRs, checks, releases | 1 | Token con permisos mínimos |
-| Angular CLI | Workspace, builds, tests y docs oficiales | 1 | `npx -y @angular/cli mcp` |
+| GitHub | Issues, PRs, checks, releases | — | No se instala: lo cubre `gh` (ADR-030) |
+| Angular CLI | Workspace y docs oficiales | 1 | En solo lectura |
 | Supabase/Postgres | DB/auth/storage | 2 | Solo si se elige |
 | Sentry/Semgrep | Errores/seguridad | 2 | Opcional |
 
@@ -241,26 +241,8 @@ Reglas:
 - Un MCP que no se usa se desactiva.
 - Máximo recomendado en fase 1: 5–6 MCPs.
 
-Ejemplo de estructura (los comandos exactos se validan al instalar):
-
-```jsonc
-{
-  "mcpServers": {
-    "context7": { "command": "npx", "args": ["-y", "@upstash/context7-mcp"] },
-    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] },
-    "chrome-devtools": { "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest"] },
-    "angular-cli": { "command": "npx", "args": ["-y", "@angular/cli", "mcp"] },
-    "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" }
-    }
-  }
-}
-```
-
-> [!warning] Verificar
-> Los nombres de paquete y flags cambian. Confirmar en la documentación oficial de cada MCP antes de fijarlos. Para Angular CLI se puede empezar con `--read-only`.
+> [!success] Instalados el 2026-12-08
+> `angular-cli`, `playwright`, `chrome-devtools` y `context7`, declarados en `.mcp.json` (ADR-030). Uso: [Comandos y skills](../harness/comandos.md). Instalación: `01-TOOLS/MCP/README.md`.
 
 ## 9. Agentes y comandos
 
@@ -333,7 +315,7 @@ Ejemplo de estructura (los comandos exactos se validan al instalar):
 
 `harness`, `suggest`, `init`, `orient`, `ftd`, `asdd`, `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `implement`, `verify`, `review`, `debug`, `ship`, `simplify-code`, `security-audit`, `code-review`, `source-grounded-development`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget`, `worktrees`, `parallel`, `author-skill`.
 
-Stack: `angular-developer`, `vitest`, `ngrx-signals` (externas, versionadas en `.claude/skills/`), `typescript`, `testing-web`, `e2e-testing`, `accessibility`, `performance`, `seo-geo`, `design`, `ux`, `translation-l10n`, `technical-writing`, `github-actions`, `deployment`.
+Stack: `angular-developer`, `vitest`, `ngrx-signals`, `codebase-design`, `web-design-guidelines` (externas, versionadas en `.claude/skills/`), `typescript`, `testing-web`, `e2e-testing`, `accessibility`, `performance`, `seo-geo`, `design`, `ux`, `translation-l10n`, `technical-writing`, `github-actions`, `deployment`.
 
 > [!note] Estado
 > Las skills de stack ya están instaladas. `code-review`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget` y `author-skill` siguen pendientes de valorar; se añaden con `npx @ericrisco/rsc add <id>`.
@@ -357,7 +339,7 @@ npx @ericrisco/rsc consult "Angular 22 TCG price calculator with SEO"
 
 ### 12.3 MCPs prioritarios
 
-Chrome DevTools, Playwright, Context7, GitHub y Angular CLI. Supabase/Postgres solo en fase 2.
+Chrome DevTools, Playwright, Context7 y Angular CLI. Supabase/Postgres solo en fase 2.
 
 ## 13. Riesgos y mitigaciones
 
@@ -396,7 +378,7 @@ OpenCode no se instala como harness. Se usa solo como terminal auxiliar de docum
 - [x] `config.yaml` con rutas y tiers.
 - [ ] Skills/agentes/comandos de dominio.
 - [ ] `angular-reviewer` y `seo-geo-reviewer`.
-- [ ] MCPs de fase 1 configurados.
+- [x] MCPs de fase 1 configurados.
 - [x] `gitleaks` en CI.
 - [x] Spec inicial de migración (`bootstrap`).
 - [x] Prueba de flujo SDD completa con una spec pequeña (`bootstrap`, integrado).

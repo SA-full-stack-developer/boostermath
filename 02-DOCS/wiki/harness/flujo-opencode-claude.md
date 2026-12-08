@@ -170,7 +170,7 @@ Si ves un vídeo, un artículo o una idea que quieres aplicar:
 
 ## Cuándo ampliar skills, agentes y MCPs
 
-No se añaden a mitad de una implementación. El harness ya tiene 46 skills y 6 agentes; añadir más cambia el contexto y distrae.
+No se añaden a mitad de una implementación. El harness ya tiene 48 skills y 6 agentes; añadir más cambia el contexto y distrae.
 
 - **Skills:** al empezar una fase nueva, si falta una capacidad concreta. Si repites una tarea manual dos o tres veces, conviértela en skill o comando.
 - **Agentes:** cuando haya una revisión especializada que los actuales no cubren (`angular-reviewer`, `seo-geo-reviewer`, etc.).

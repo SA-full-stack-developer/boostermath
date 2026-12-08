@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-07
+actualizado: 2026-12-08
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -30,7 +30,7 @@ actualizado: 2026-12-07
 | ADR-010 | RSC Harness sobre Claude Code | aprobada |
 | ADR-011 | Claude Pro/Max directamente con Claude Code | aprobada |
 | ADR-012 | Política de modelos por tiers y temperatura | aprobada |
-| ADR-013 | MCPs de fase 1 y fase 2 | aprobada |
+| ADR-013 | MCPs de fase 1 y fase 2 | aprobada; fase 1 concretada en ADR-030 |
 | ADR-014 | Despliegue a GitHub Pages con Actions | aprobada |
 | ADR-015 | Vault Obsidian como espejo secundario | aprobada |
 | ADR-016 | Seguridad con gitleaks y secret scanning | aprobada |
@@ -47,6 +47,7 @@ actualizado: 2026-12-07
 | ADR-027 | Diseño técnico de `bootstrap` | aprobada |
 | ADR-028 | OpenCode como terminal auxiliar de documentación | aprobada |
 | ADR-029 | Una sola URL para ambos idiomas | aprobada |
+| ADR-030 | MCPs instalados en fase 1 | aprobada |
 
 ---
 
@@ -377,6 +378,22 @@ actualizado: 2026-12-07
 **Consecuencias:** los buscadores solo ven el español; no hay enlaces directos en inglés ni `hreflang`; sin JavaScript se lee solo en español. Quien eligió inglés puede ver un instante el español al recargar.
 
 **Alternativas:** mantener `/en/` con una lista de páginas compartida. Descartada por el usuario, que acepta que el inglés no salga en Google.
+
+---
+
+## ADR-030 — MCPs instalados en fase 1
+
+**Estado:** aprobada (2026-12-08). Concreta la fase 1 de ADR-013.
+
+**Contexto:** ADR-013 preveía cinco MCPs sin instalar. El paquete npm de GitHub que figuraba en la documentación está abandonado.
+
+**Decisión:** instalar `angular-cli`, `playwright`, `chrome-devtools` y `context7`. GitHub no se instala: `gh` ya cubre esa función. Las versiones se fijan con un `package-lock.json` en `01-TOOLS/MCP`, fuera de las dependencias de la app.
+
+**Auditoría (2026-12-08):** los 108 paquetes tienen firma de npm válida, sin vulnerabilidades conocidas ni scripts de instalación. Playwright y Chrome DevTools acreditan que se compilan en sus repositorios oficiales. Se buscó código ofuscado, ejecución de procesos, acceso a credenciales y destinos de red en los paquetes principales, sin indicios maliciosos; no se leyó línea a línea. `chrome-devtools` busca la pantalla (`DISPLAY`) en el entorno de otros procesos; solo toma ese valor.
+
+**Consecuencias:** cambiar una versión exige repetir la auditoría. Context7 no acredita su compilación y recibe las consultas, por lo que no deben llevar datos privados; se eligió una versión con más de una semana.
+
+**Alternativas:** `npx` con `@latest`, que ejecuta código nuevo sin revisar; Context7 alojado, cuyas instrucciones pueden cambiar a distancia. Descartadas.
 
 ---
 

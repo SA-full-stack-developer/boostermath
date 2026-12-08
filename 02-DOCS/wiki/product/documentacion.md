@@ -92,7 +92,7 @@ Documentación completa y un TO-DO por fases para que un agente SDD pueda empeza
 | Agente | RSC Harness sobre **Claude Code** (target `claude`) |
 | Claude | Suscripción Pro/Max directamente con Claude Code |
 | Modelos | Tiers heavy/balanced/light |
-| MCPs | Chrome DevTools, Context7, GitHub, Angular CLI, Playwright; Supabase/Postgres en fase 2 |
+| MCPs | Chrome DevTools, Context7, Angular CLI, Playwright; Supabase/Postgres en fase 2 |
 | SEO | Prerender/SSG, metadatos, JSON-LD, sitemap y robots |
 | Bots IA | Búsqueda permitida; entrenamiento se decide aparte |
 | Despliegue | GitHub Pages con Actions a `gh-pages` |
@@ -352,7 +352,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 | Render público | Prerender/SSG de Angular |
 | CI/CD | GitHub Actions → `gh-pages` |
 | Harness | RSC Harness + Claude Code (target `claude`) |
-| MCPs | Chrome DevTools, Context7, GitHub, Angular CLI, Playwright |
+| MCPs | Chrome DevTools, Context7, Angular CLI, Playwright |
 
 > [!note] Versiones concretas
 > Se fijan al crear el proyecto (`package.json`). No se documentan versiones menores que cambian rápido; la spec de bootstrap las registrará.
@@ -477,7 +477,7 @@ specify → clarify → plan → tasks → analyze → implement → verify → 
 - Harness: **RSC** sobre **Claude Code** (target `claude`); extender con dominio propio.
 - Claude de pago: suscripción Pro/Max directamente con Claude Code (`claude auth login`, Claude Code >= 2.1.248).
 - Modelos: tiers `heavy`/`balanced`/`light`; config en `02-DOCS/wiki/sdd/config.yaml`.
-- MCPs fase 1: Chrome DevTools, Context7, GitHub, Angular CLI, Playwright.
+- MCPs fase 1: Chrome DevTools, Context7, Angular CLI, Playwright (ADR-030).
 - MCPs fase 2: Supabase/Postgres (si se elige), monitorización y seguridad opcionales.
 - Remoto: fuera de fase 1.
 - OpenCode no forma parte del stack; se usa solo como terminal auxiliar de documentación y git (ADR-028). El proveedor `Claude Agent` queda fuera.
