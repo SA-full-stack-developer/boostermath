@@ -3,6 +3,8 @@ import ts from 'typescript';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const WRITTEN = '__WrittenReturn';
+const STRUCTURED = ts.TypeFlags.Object | ts.TypeFlags.Intersection;
+const MAX_DEPTH = 50;
 let service;
 let files;
 let version = 0;
@@ -52,39 +54,148 @@ const load = (file, text) => {
   return service.getProgram();
 };
 
-const countErrors = (file, text) => {
-  const program = load(file, text);
-  return program.getSemanticDiagnostics(program.getSourceFile(file)).length;
-};
+const countErrors = (program, file) =>
+  program.getSemanticDiagnostics(program.getSourceFile(file)).length;
 
-const withoutAnnotation = (node, sourceCode) => {
-  const { text } = sourceCode;
+const getRemoval = ({ returnType }) => ({
+  start: returnType.range[0],
+  end: returnType.range[1],
+  text: '',
+});
+
+const getAliasInsertions = (node, sourceCode) => {
   const { returnType, body } = node;
   const alias = `type ${WRITTEN} = ${sourceCode.getText(returnType.typeAnnotation)};`;
-  const before = text.slice(0, returnType.range[0]);
+  const insertAt = (position, text) => ({ start: position, end: position, text });
   if (body.type === 'BlockStatement') {
-    const start = body.range[0] + 1;
-    return `${before}${text.slice(returnType.range[1], start)}${alias}${text.slice(start)}`;
+    return [insertAt(body.range[0] + 1, alias)];
   }
   const arrow = sourceCode.getTokenAfter(returnType);
-  const value = text.slice(arrow.range[1], node.range[1]);
-  return `${before} => { ${alias} return (${value}\n); }${text.slice(node.range[1])}`;
+  return [insertAt(arrow.range[1], `{ ${alias} return (`), insertAt(node.range[1], '\n); }')];
 };
+
+const applyEdits = (text, edits) =>
+  edits
+    .toSorted((first, second) => second.start - first.start)
+    .reduce(
+      (result, { start, end, text: replacement }) =>
+        `${result.slice(0, start)}${replacement}${result.slice(end)}`,
+      text,
+    );
 
 const findWritten = (node) =>
   ts.isTypeAliasDeclaration(node) && node.name.text === WRITTEN
     ? node
     : ts.forEachChild(node, findWritten);
 
-const isSameType = (file, text) => {
-  const program = load(file, text);
+const isReadonly = (symbol) =>
+  Boolean(
+    ts.getCheckFlags(symbol) & ts.CheckFlags.Readonly ||
+    ts.getDeclarationModifierFlagsFromSymbol(symbol) & ts.ModifierFlags.Readonly,
+  );
+
+const isReference = ({ objectFlags }) => Boolean(objectFlags & ts.ObjectFlags.Reference);
+
+const createComparer = (checker) => {
+  const seen = new Map();
+  let depth = 0;
+
+  const isEquivalent = (first, second) =>
+    checker.isTypeAssignableTo(first, second) && checker.isTypeAssignableTo(second, first);
+
+  const isSameList = (first, second, isSame) =>
+    first.length === second.length && first.every((item, index) => isSame(item, second[index]));
+
+  const isSameProperty = (first, second) =>
+    second !== undefined &&
+    (first.flags & ts.SymbolFlags.Optional) === (second.flags & ts.SymbolFlags.Optional) &&
+    isReadonly(first) === isReadonly(second) &&
+    isIdentical(checker.getTypeOfSymbol(first), checker.getTypeOfSymbol(second));
+
+  const isSameSignature = (first, second) =>
+    isSameList(first.getParameters(), second.getParameters(), (one, other) =>
+      isIdentical(checker.getTypeOfSymbol(one), checker.getTypeOfSymbol(other)),
+    ) && isIdentical(first.getReturnType(), second.getReturnType());
+
+  const isSameIndex = (first, second) =>
+    first.isReadonly === second.isReadonly &&
+    isIdentical(first.keyType, second.keyType) &&
+    isIdentical(first.type, second.type);
+
+  const isSameStructure = (first, second) => {
+    const properties = checker.getPropertiesOfType(first);
+    return (
+      properties.length === checker.getPropertiesOfType(second).length &&
+      properties.every((property) =>
+        isSameProperty(property, checker.getPropertyOfType(second, property.name)),
+      ) &&
+      [ts.SignatureKind.Call, ts.SignatureKind.Construct].every((kind) =>
+        isSameList(
+          checker.getSignaturesOfType(first, kind),
+          checker.getSignaturesOfType(second, kind),
+          isSameSignature,
+        ),
+      ) &&
+      isSameList(
+        checker.getIndexInfosOfType(first),
+        checker.getIndexInfosOfType(second),
+        isSameIndex,
+      )
+    );
+  };
+
+  const isIdentical = (first, second) => {
+    if (first === second) {
+      return true;
+    }
+    if ((first.flags | second.flags) & ts.TypeFlags.Any) {
+      return false;
+    }
+    if (first.isUnion() || second.isUnion()) {
+      return (
+        first.isUnion() &&
+        second.isUnion() &&
+        first.types.length === second.types.length &&
+        first.types.every((type) =>
+          second.types.some((other) => isEquivalent(type, other) && isIdentical(type, other)),
+        )
+      );
+    }
+    if (!(first.flags & STRUCTURED && second.flags & STRUCTURED)) {
+      return true;
+    }
+    if (depth === MAX_DEPTH) {
+      return false;
+    }
+    const results = seen.get(first) ?? new Map();
+    seen.set(first, results);
+    if (!results.has(second)) {
+      results.set(second, true);
+      depth += 1;
+      results.set(
+        second,
+        isReference(first) && isReference(second) && first.target === second.target
+          ? isSameList(
+              checker.getTypeArguments(first),
+              checker.getTypeArguments(second),
+              isIdentical,
+            )
+          : isSameStructure(first, second),
+      );
+      depth -= 1;
+    }
+    return results.get(second);
+  };
+
+  return (first, second) => isEquivalent(first, second) && isIdentical(first, second);
+};
+
+const isSameType = (program, file) => {
   const checker = program.getTypeChecker();
   const alias = findWritten(program.getSourceFile(file));
   const written = checker.getTypeFromTypeNode(alias.type);
   const inferred = checker.getSignatureFromDeclaration(alias.parent.parent).getReturnType();
-  return (
-    checker.isTypeAssignableTo(written, inferred) && checker.isTypeAssignableTo(inferred, written)
-  );
+  return createComparer(checker)(written, inferred);
 };
 
 export default {
@@ -96,25 +207,36 @@ export default {
     },
   },
   create: (context) => {
-    const check = (node) => {
-      const { returnType } = node;
-      if (!returnType || returnType.typeAnnotation.type === 'TSTypePredicate') {
-        return;
-      }
-      const { sourceCode } = context;
-      const file = context.filename.replaceAll('\\', '/');
-      const edited = withoutAnnotation(node, sourceCode);
-      const isInferable =
-        isSameType(file, edited) && countErrors(file, edited) <= countErrors(file, sourceCode.text);
-      current = undefined;
-      if (isInferable) {
-        context.report({ node: returnType, messageId: 'inferable' });
+    const { sourceCode } = context;
+    const annotated = [];
+    const collect = (node) => {
+      if (node.returnType && node.returnType.typeAnnotation.type !== 'TSTypePredicate') {
+        annotated.push(node);
       }
     };
+    const checkAll = () => {
+      if (annotated.length === 0) {
+        return;
+      }
+      const file = context.filename.replaceAll('\\', '/');
+      const errors = countErrors(load(file, sourceCode.text), file);
+      const removals = [];
+      for (const node of annotated) {
+        const removal = getRemoval(node);
+        const edits = [...removals, removal, ...getAliasInsertions(node, sourceCode)];
+        const program = load(file, applyEdits(sourceCode.text, edits));
+        if (isSameType(program, file) && countErrors(program, file) <= errors) {
+          removals.push(removal);
+          context.report({ node: node.returnType, messageId: 'inferable' });
+        }
+      }
+      current = undefined;
+    };
     return {
-      FunctionDeclaration: check,
-      FunctionExpression: check,
-      ArrowFunctionExpression: check,
+      FunctionDeclaration: collect,
+      FunctionExpression: collect,
+      ArrowFunctionExpression: collect,
+      'Program:exit': checkAll,
     };
   },
 };
