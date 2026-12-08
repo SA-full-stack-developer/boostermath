@@ -42,7 +42,7 @@ Copiar la regla antigua al crear la primera pantalla. No basta: copiaría sus fa
 - Indicar el precio máximo al que conviene comprar (`catalog`).
 - Ordenar o filtrar por precio.
 - La skill `price-rule-change` y el comando `/price-rule`.
-- Dependencias nuevas.
+- Dependencias nuevas, salvo la necesaria para medir la cobertura, con aprobación del usuario.
 
 ## Users & context
 
@@ -111,15 +111,16 @@ Una prueba automática por cada criterio y por cada fila de la tabla. Para compr
 - AC7: al mostrar 17,9, 1234,5 y 1234567 se obtiene `17,90`, `1.234,50` y `1.234.567,00`, con la app en español o en inglés.
 - AC8: dados −1 o 1,5 sobres, no hay cálculo. Dado un umbral de 0 o negativo, hay precio por sobre y no hay veredicto.
 - AC9: al alterar cualquiera de los límites (punto medio, Máximo, +10 %, +30 % y mínimo 0), falla al menos una prueba.
-- AC10: `npm run check` termina con 0 y no hay dependencias nuevas.
+- AC10: `npm run check` termina con 0. Solo se añade la dependencia de cobertura aprobada.
+- AC11: las pruebas cubren al menos el 90 % de la regla de precios en líneas, ramas, funciones e instrucciones. Por debajo, `npm run check` falla.
 
 ## Points to clarify
 
 - **suposición tomada** — El formato de precios es igual en español e inglés. *Base:* el usuario pidió usar solo ese. *Riesgo:* quien escriba `17.99` en inglés verá un error; además, una [revisión anterior](../reviews/harness-skills.md) preveía un formato por idioma.
 - **suposición tomada** — «Automático» significa que la app pone los puntos de miles al mostrar el precio. *Base:* esta tarea no tiene pantallas. *Riesgo:* si deben aparecer mientras se escribe, lo resuelve la tarea que cree el campo.
-- **suposición tomada** — No se fija un porcentaje de cobertura; lo sustituye AC9. *Base:* medirlo exige instalar otro paquete. *Riesgo:* deja sin aplicar el 90 % propuesto en la documentación.
 - **decisión diferida** — Cómo se muestran los errores y la falta de veredicto; va con las pantallas.
 
 ## Revisions
 
 - 2026-12-08: el usuario eligió el formato de miles y decimales, que mande el Máximo, que el precio por sobre no baje de 0 y piloto automático para las fases posteriores a la spec.
+- 2026-12-08: el usuario confirmó las suposiciones sobre el inglés y los miles automáticos, y rechazó omitir la cobertura: exige al menos un 90 % (AC11).
