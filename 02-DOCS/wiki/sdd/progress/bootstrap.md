@@ -9,6 +9,15 @@ slug: bootstrap
 
 # Progreso — Bootstrap
 
+## Estado final — 2026-12-08
+
+- **`bootstrap` cerrado e integrado en `develop`** (PR #1, `cef104c`).
+- T001–T022 completadas; T019, T020 y T021 cerradas con evidencia.
+- `verify` PASS de CA-01 a CA-20 sobre `ba8ada1`; `npm run check` y `npm audit` en 0.
+- T013 y T014 aprobadas por el usuario antes de integrar.
+- El idioma usa una sola URL por página (ADR-029): no hay `/en/` ni `hreflang`.
+- Las entradas siguientes son el registro histórico. Donde una entrada antigua diga `pending` o `falta push`, vale este estado final y las entradas de resultado/integración del final.
+
 ## T001 — 2026-12-07
 - status: complete
 - commit: dbf403c
@@ -174,24 +183,24 @@ slug: bootstrap
 - nota: GitHub añadió por defecto `require_extra_approval_for_unattributed_changes: true`; la PR #1 sigue integrable
 - pendiente: el bloqueo real se prueba en T020
 
-## T019 — 2026-12-07
-- status: pending
+## T019 — plan inicial, 2026-12-07
+- status: pending (sustituido por el resultado final)
 - owner: usuario
 - evidence: falta la revisión manual de teclado, foco, contraste, zoom al 200 % y lector de pantalla, con fecha y persona
 - controls: no ejecutado
 
-## T020 — 2026-12-07
-- status: pending
+## T020 — plan inicial, 2026-12-07
+- status: pending (sustituido por el resultado final)
 - owner: usuario
 - evidence: falta probar que una propuesta con un test roto no se integra y que una subida directa a `develop` se rechaza
 - controls: no ejecutado; depende de T018
 
-## T021 — 2026-12-07
-- status: pending
+## T021 — plan inicial, 2026-12-07
+- status: pending (sustituido por el cierre final)
 - evidence: falta el cierre formal: todas las filas con evidencia, `npm run check` en 0, `verify.sh` en 0 e informe de `verify` con CA-01 a CA-20
 - controls: no ejecutado; depende de T019 y T020
 
-## Estado de rama — 2026-12-07
+## Estado de rama — histórico, 2026-12-07
 
 - HEAD local: `f12b8b7 docs: record the develop protection`.
 - `origin/feature/bootstrap`: `a394ef8 docs: record the bootstrap progress`.
