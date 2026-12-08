@@ -551,7 +551,7 @@ Detalle ejecutable: [TO-DO](../sdd/todo.md).
 
 1. **Base de datos de fase 2** (ADR-019).
 2. **Alcance exacto de las mejoras UX** (se concretará en specs).
-3. **Cobertura mínima de tests** (propuesta: 90 % en `core/domain/pricing`).
+3. **Cobertura mínima de tests en stores críticos**; en `core/domain/pricing` es del 90 % (ADR-031).
 4. **Política de entrenamiento de bots** (`GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`): se decide aparte de la búsqueda.
 5. **Contenido SEO editorial**: se define después de la paridad.
 6. **Remoto**: fuera de fase 1; si se retoma, nueva ADR.
