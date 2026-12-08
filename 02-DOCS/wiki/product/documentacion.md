@@ -197,7 +197,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 - **RF-014** El sistema deberá mostrar el veredicto con texto además de color.
 - **RF-015** Cuando el usuario cambie los umbrales, el sistema deberá recalcular todos los veredictos.
 - **RF-016** Si el precio no es válido, el sistema deberá mostrar un error y no calcular.
-- **RF-017** El sistema deberá aceptar coma y punto como separador decimal.
+- **RF-017** El sistema deberá aceptar el punto como separador de miles y la coma como separador decimal, en ambos idiomas (ADR-031).
 - **RF-018** El sistema deberá mostrar el detalle del producto: qué incluye, origen del PVP, foto y observaciones.
 
 ### 5.3 Extras

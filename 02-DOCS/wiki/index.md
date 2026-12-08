@@ -34,7 +34,9 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Análisis: bootstrap](sdd/analysis/bootstrap.md) | Contraste de spec, plan y tareas (GATE: PASS) |
 | [Progreso: bootstrap](sdd/progress/bootstrap.md) | Tareas, revisiones y evidencias (integrado) |
 | [Verificación: bootstrap](sdd/verifications/bootstrap-2026-12-07.md) | Cierre de CA-01 a CA-20 (PASS) |
-| [Spec: regla de precios](sdd/specs/price-rule.md) | Precio por sobre y veredicto (borrador) |
+| [Spec: regla de precios](sdd/specs/price-rule.md) | Precio por sobre y veredicto (aprobada) |
+| [Plan: regla de precios](sdd/plans/price-rule.md) | Diseño técnico y tareas (aprobado en piloto automático) |
+| [Análisis: regla de precios](sdd/analysis/price-rule.md) | Contraste de spec, plan y tareas (GATE: PASS) |
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
 | [Revisión: skills del harness](sdd/reviews/harness-skills.md) | Tres revisores, sin bloqueos |
 | [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (integrada) |
