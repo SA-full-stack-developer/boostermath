@@ -137,8 +137,11 @@ flowchart LR
 - Cada escritura pasa por un `StorageService` que:
   - valida el schema;
   - captura `QuotaExceededError`;
-  - informa al usuario;
-  - nunca borra datos sin confirmación.
+  - expone el fallo para que la pantalla avise al usuario;
+  - nunca borra datos sin confirmación;
+  - bloquea el dato dañado, más nuevo o sin leer hasta que se confirme (ADR-032);
+  - sincroniza las pestañas.
+- Cada clave la abre un solo servicio, con `StorageService.open()`.
 - Export/import con versión de formato y validación (Zod o validadores propios).
 
 ### 5.3 Identidad de producto

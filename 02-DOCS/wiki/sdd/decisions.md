@@ -49,6 +49,7 @@ actualizado: 2026-12-08
 | ADR-029 | Una sola URL para ambos idiomas | aprobada |
 | ADR-030 | MCPs instalados en fase 1 | aprobada |
 | ADR-031 | Reglas de `price-rule` que cambian la app antigua | aprobada |
+| ADR-032 | Alcance de `storage` | aprobada |
 
 ---
 
@@ -409,6 +410,20 @@ actualizado: 2026-12-08
 **Consecuencias:** `17.99` deja de ser un precio válido. Los productos cuyos extras superan el precio empatan a 0.
 
 **Alternativas:** copiar la app antigua; aceptar coma o punto como decimal. Descartadas por el usuario.
+
+---
+
+## ADR-032 — Alcance de `storage`
+
+**Estado:** aprobada (2026-12-08), con la [spec](specs/storage.md).
+
+**Contexto:** el TO-DO une guardado, migración y repositorios en `data-layer`. La migración depende del `productId`, que aún no existe. La app antigua puede sobrescribir datos ilegibles y pisar lo guardado en otra pestaña.
+
+**Decisión:** `storage` entrega solo el guardado. Un dato dañado o más nuevo se conserva y no se sobrescribe sin confirmación. Las pestañas se sincronizan.
+
+**Consecuencias:** migración y repositorios siguen pendientes en `data-layer`.
+
+**Alternativas:** hacer todo `data-layer`; apartar una copia del dato dañado; que gane la última pestaña. Descartadas por el usuario.
 
 ---
 
