@@ -32,11 +32,11 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: bootstrap](sdd/specs/bootstrap.md) | Base de la nueva app: portada es/en y comprobaciones (aprobada) |
 | [Plan: bootstrap](sdd/plans/bootstrap.md) | Diseño técnico de `bootstrap` (aprobado) |
 | [Análisis: bootstrap](sdd/analysis/bootstrap.md) | Contraste de spec, plan y tareas (GATE: PASS) |
-| [Progreso: bootstrap](sdd/progress/bootstrap.md) | Tareas, revisiones, evidencias y pendientes de cierre |
+| [Progreso: bootstrap](sdd/progress/bootstrap.md) | Tareas, revisiones y evidencias (integrado) |
 | [Verificación: bootstrap](sdd/verifications/bootstrap-2026-12-07.md) | Cierre de CA-01 a CA-20 (PASS) |
-| [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (aprobada) |
+| [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
 | [Revisión: skills del harness](sdd/reviews/harness-skills.md) | Tres revisores, sin bloqueos |
-| [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (aprobada) |
+| [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (integrada) |
 | [Revisión: comandos propios](sdd/reviews/comandos.md) | Dos rondas de tres revisores, sin bloqueos |
 
 ## Estado
@@ -49,9 +49,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- `bootstrap` implementado: T001–T016 completas; T013 y T014 en *parked* con aprobación humana pendiente; T017 a T022 completas.
-- PR #1 abierta hacia `develop`; los nueve estados O1–O9 están en verde en GitHub.
-- Cierre verificado (T021). Pendiente: aprobación humana de T013 y T014, e integrar la PR #1.
+- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3) y `comandos` (PR #4).
+- Siguiente tarea: `price-rule`, en espera de que el usuario la autorice.
 
 ## Orden de lectura para el agente
 

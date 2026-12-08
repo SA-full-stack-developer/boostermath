@@ -6,7 +6,7 @@ tags:
   - claude-code
   - flujo
 estado: activo
-actualizado: 2026-12-07
+actualizado: 2026-12-08
 ---
 
 # Flujo OpenCode + Claude Code
@@ -18,6 +18,8 @@ actualizado: 2026-12-07
 
 | Momento | Terminal | Qué lanzar |
 | --- | --- | --- |
+| Saber cómo va el proyecto | Claude Code | `/estado` |
+| Empezar una tarea | Claude Code | `/clear` y `/nueva-tarea <nombre>` |
 | Idea, spec, dudas | Claude Code | `/specify`, `/clarify` |
 | Plan y tareas | Claude Code | `/plan`, `/tasks` |
 | Coherencia con constitución/TO-DO | OpenCode | `/documentar` o prompt de revisión |
@@ -168,7 +170,7 @@ Si ves un vídeo, un artículo o una idea que quieres aplicar:
 
 ## Cuándo ampliar skills, agentes y MCPs
 
-No se añaden a mitad de una implementación. El harness ya tiene 44 skills y 6 agentes; añadir más cambia el contexto y distrae.
+No se añaden a mitad de una implementación. El harness ya tiene 46 skills y 6 agentes; añadir más cambia el contexto y distrae.
 
 - **Skills:** al empezar una fase nueva, si falta una capacidad concreta. Si repites una tarea manual dos o tres veces, conviértela en skill o comando.
 - **Agentes:** cuando haya una revisión especializada que los actuales no cubren (`angular-reviewer`, `seo-geo-reviewer`, etc.).

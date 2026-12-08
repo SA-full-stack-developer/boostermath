@@ -4,7 +4,7 @@ tags:
   - todo
   - plan
 estado: activo
-actualizado: 2026-12-07
+actualizado: 2026-12-08
 ---
 
 # TO-DO — BoosterMath Angular 22
@@ -256,7 +256,7 @@ actualizado: 2026-12-07
 
 ### 1.16 Calidad y cierre
 
-> Estado de `bootstrap`: lint, build, unitarios, E2E, a11y automática, metadatos y secretos en verde; revisión adversarial hecha. Cierre T021 verificado; falta integrar.
+> Estado de `bootstrap`: lint, build, unitarios, E2E, a11y automática, metadatos y secretos en verde; revisión adversarial hecha. Cierre T021 verificado e integrado en `develop` (PR #1).
 
 - [ ] Tests unitarios de dominio y stores — todavía no hay dominio de producto
 - [x] E2E de flujos críticos — portada y 404 de `bootstrap`

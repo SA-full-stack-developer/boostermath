@@ -6,7 +6,7 @@ tags:
   - angular
 estado: activo
 version: 1.1
-actualizado: 2026-12-07
+actualizado: 2026-12-08
 autor: preparado para el agente SDD
 ---
 
@@ -67,12 +67,12 @@ Reescribir la app en **Angular 22** con:
 - La app antigua se conserva en `old/` como referencia, **fuera de la build** y sin publicar.
 - La base de datos de la fase 2 **no está decidida**.
 - El harness oficial es **Claude Code**; OpenCode queda como terminal auxiliar de documentación y git, y el remoto también queda fuera.
-- La fase 0 está completada; la fase 1 empieza con `bootstrap` (implementado, pendiente de integrar).
+- La fase 0 está completada; la fase 1 ha empezado con `bootstrap`, ya integrado en `develop`.
 - La documentación canónica vive en `02-DOCS`; el vault es espejo.
 
 ### 1.4 Entregable de esta fase
 
-Documentación completa y un TO-DO por fases para que un agente SDD pueda empezar sin ambigüedades: alcance, requisitos, arquitectura, reglas, datos, harness, modelos, MCPs, seguridad, flujo y criterios de aceptación. La fase 0 está completada; `bootstrap` está implementado y pendiente de cierre.
+Documentación completa y un TO-DO por fases para que un agente SDD pueda empezar sin ambigüedades: alcance, requisitos, arquitectura, reglas, datos, harness, modelos, MCPs, seguridad, flujo y criterios de aceptación. La fase 0 está completada; `bootstrap` está integrado en `develop`.
 
 ## 2. Decisiones aprobadas
 
@@ -515,7 +515,7 @@ Detalle: [RSC Harness](rsc-harness.md).
 | 0 | Documentación, decisiones, constitución | Completado |
 | 0 | Documentación canónica en repo, REVIEW | Completado |
 | 0 | Harness, CI de seguridad, ramas | Completado |
-| 1 | Bootstrap Angular + arquitectura | Verificado; pendiente de integrar |
+| 1 | Bootstrap Angular + arquitectura | `bootstrap` integrado en `develop`; contratos de datos pendientes |
 | 1 | Dominio de precios + tests | Pendiente |
 | 1 | Catálogo, productos, extras | Pendiente |
 | 1 | Hallazgos y marcas | Pendiente |
@@ -524,7 +524,7 @@ Detalle: [RSC Harness](rsc-harness.md).
 | 1 | Datos, export/import, migración | Pendiente |
 | 1 | i18n, accesibilidad, PWA | i18n y a11y básicas en `bootstrap`; resto pendiente |
 | 1 | Base técnica SEO/GEO (prerender, metadatos, JSON-LD, sitemap, robots) | Metadatos mínimos en `bootstrap`; resto pendiente |
-| 1 | E2E, revisión, preview | E2E y revisión por tarea en `bootstrap`; cierre y preview pendientes |
+| 1 | E2E, revisión, preview | E2E y revisión hechos en `bootstrap`; preview pendiente |
 | 2 | Contenido SEO editorial y enlaces | Futuro |
 | 2 | Backend, auth, sincronización | Futuro |
 
