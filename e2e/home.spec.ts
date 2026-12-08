@@ -70,7 +70,7 @@ test('CA-04 keeps English after reloading', async ({ page }) => {
 });
 
 test('CA-05 keeps a choice made before the app starts', async ({ page }) => {
-  let release = (): void => undefined;
+  let release: () => void = () => undefined;
   const held = new Promise<void>((resolve) => {
     release = resolve;
   });

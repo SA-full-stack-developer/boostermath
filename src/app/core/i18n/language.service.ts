@@ -18,13 +18,13 @@ export class LanguageService {
     this._translate.use(this._language());
   }
 
-  use(language: Language): void {
+  use(language: Language) {
     this._translate.use(language);
     this._language.set(language);
     this._store(language);
   }
 
-  private _restore(): Language {
+  private _restore() {
     try {
       const stored = this._window?.localStorage?.getItem(STORAGE_KEY);
       return LANGUAGES.find((language) => language === stored) ?? DEFAULT_LANGUAGE;
