@@ -1,6 +1,8 @@
 {
   "v": 3,
   "id": "30-aniversario",
+  "logo": "assets/expansiones/30-aniversario.webp",
+  "photos": true,
   "name": "Celebración 30.º Aniversario (30th Celebration)",
   "q": "Pokemon 30th Celebration",
   "rel": [

@@ -100,6 +100,7 @@ describe('CatalogRepository', () => {
         date: '2026-01-01',
         image: 'https://img.test/a.png',
         hasExtras: true,
+        asset: '',
       },
       {
         id: 'a/deck',
@@ -112,7 +113,16 @@ describe('CatalogRepository', () => {
         date: '2026-02-02',
         image: '',
         hasExtras: false,
+        asset: '',
       },
+    ]);
+  });
+
+  it('offers the published photos of an expansion that has them', async () => {
+    const { expansions } = await load({ ...all, 'a.json': expansion('a', { photos: true }) });
+    expect(expansions[0].products.map(({ asset }) => asset)).toEqual([
+      'assets/productos/a/box.webp',
+      'assets/productos/a/deck.webp',
     ]);
   });
 
@@ -143,11 +153,22 @@ describe('CatalogRepository', () => {
     const catalog = await load({ ...all, 'b.json': file });
     expect(catalog.missing).toEqual(['b.json']);
     expect(catalog.expansions.map(({ id }) => id)).toEqual(['a']);
+    expect(catalog).toMatchObject({ hasGames: true, hasAllExpansions: false });
   });
 
   it('AC2 survives without any file', async () => {
     const catalog = await load({});
     expect(catalog.expansions).toEqual([]);
+    expect(catalog).toMatchObject({ hasGames: false, hasAllExpansions: true });
     expect([...catalog.missing].sort()).toEqual(['calendario.json', 'games.json', 'noticias.json']);
+  });
+
+  it('does not need the calendar nor the news', async () => {
+    const catalog = await load({
+      ...all,
+      'calendario.json': undefined,
+      'noticias.json': undefined,
+    });
+    expect(catalog).toMatchObject({ hasGames: true, hasAllExpansions: true });
   });
 });

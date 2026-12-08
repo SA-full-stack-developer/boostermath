@@ -1,0 +1,20 @@
+<label>
+  {{ label() }}
+  <input
+    #field
+    type="text"
+    inputmode="decimal"
+    autocomplete="off"
+    [value]="text()"
+    [readOnly]="isReadOnly()"
+    [attr.aria-invalid]="isInvalid()"
+    [attr.aria-describedby]="isInvalid() ? name() : null"
+    (input)="write(field.value)"
+  />
+  {{ 'common.euro' | translate }}
+</label>
+<div role="status" [id]="name()">
+  @if (isInvalid()) {
+    {{ 'catalog.limits.error' | translate }}
+  }
+</div>

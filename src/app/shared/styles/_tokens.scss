@@ -1,11 +1,23 @@
 :root {
   --color-background: #ffffff;
+  --color-surface: #f4f5fa;
   --color-text: #1a1a2e;
+  --color-muted: #5a5a6e;
+  --color-border: #dcdce6;
+  --color-control: #85859a;
   --color-link: #1d4ed8;
   --color-focus: #1d4ed8;
+  --color-ok: #14713c;
+  --color-ok-soft: #bfe6cd;
+  --color-wa: #8a5200;
+  --color-wa-soft: #fbdc9c;
+  --color-ko: #b42323;
+  --color-ko-soft: #f5bcbc;
   --font-family: system-ui, sans-serif;
   --space-small: 0.5rem;
   --space-medium: 1rem;
   --space-large: 2rem;
-  --content-width: 64rem;
+  --radius: 0.75rem;
+  --control-height: 2.75rem;
+  --content-width: 72rem;
 }

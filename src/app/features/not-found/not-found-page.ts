@@ -1,5 +1,6 @@
 import { Component, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -15,6 +16,9 @@ export class NotFoundPage {
   private readonly _seo = inject(SeoService);
 
   constructor() {
-    effect(() => this._seo.apply('not-found', this._language()));
+    effect(() => {
+      const language = this._language();
+      this._seo.hide({ texts: DICTIONARIES[language].notFound.meta, language });
+    });
   }
 }

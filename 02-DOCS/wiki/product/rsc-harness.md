@@ -105,7 +105,7 @@ Comandos de apoyo instalados: `/debug`, `/security-audit`, `/simplify-code`, `/r
 RSC trae el **cómo trabajar**, no el **qué construir**. Hay que crear:
 
 1. **Constitución concreta** → [Constitución](../sdd/constitution.md) (aprobada) y `02-DOCS/wiki/sdd/constitution.md`.
-2. **`AGENTS.md` / `CLAUDE.md`** con reglas Angular 22, PrimeNG, i18n, datos, rutas y SEO.
+2. **`AGENTS.md` / `CLAUDE.md`** con reglas Angular 22, componentes propios, i18n, datos, rutas y SEO.
 3. **Skills de dominio**:
    - `add-product-feature`
    - `add-finding`

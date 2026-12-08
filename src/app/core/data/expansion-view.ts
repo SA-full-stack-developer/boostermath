@@ -34,7 +34,7 @@ export const addSeeds = (expansion: CatalogExpansion, data: ExpansionData) => {
 export const viewExpansion = (expansion: CatalogExpansion, data: ExpansionData) => {
   const catalogIds = new Set(expansion.products.map(({ id }) => id));
   const own = Object.entries(data.products).flatMap(([id, { own: fields }]) =>
-    fields && !catalogIds.has(id) ? [{ ...fields, id, hasExtras: true }] : [],
+    fields && !catalogIds.has(id) ? [{ ...fields, id, hasExtras: true, asset: '' }] : [],
   );
   const products = [...expansion.products, ...own].map((product) =>
     applyData(product, data.products[product.id]),

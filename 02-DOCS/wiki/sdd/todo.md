@@ -108,8 +108,7 @@ actualizado: 2026-12-08
 
 - [x] Crear proyecto Angular 22 en la raíz de `develop`
 - [x] TypeScript estricto; alias `@core`, `@shared`, `@features` (los demás alias se añadirán con sus capas)
-- [ ] Instalar PrimeNG, NgRx Signals, `@ngx-translate/core`, Vitest, Playwright — Angular, `@ngx-translate/core`, Vitest y Playwright sí; PrimeNG y NgRx quedan aplazados (ADR-024, ADR-026, ADR-027)
-- [ ] Al incorporar PrimeNG: valorar el MCP `@primeng/mcp`
+- [ ] Instalar NgRx Signals, `@ngx-translate/core`, Vitest, Playwright — falta NgRx, aplazado (ADR-027); PrimeNG descartado (ADR-034)
 - [x] Configurar ESLint/Prettier
 - [x] Configurar Vitest y Playwright
 - [x] Crear `core/`, `shared/`, `features/`
@@ -245,6 +244,13 @@ actualizado: 2026-12-08
 - [ ] Comando `/seo-audit` en CI
 - [x] Verificar que el HTML inicial contiene H1 y contenido principal
 
+### 1.14 bis Aspecto visual
+
+> Para más adelante, a petición del usuario (2026-12-08).
+
+- [ ] Tema oscuro por defecto `[CREAR]`
+- [ ] Revisar los estilos finales en conjunto y sacar de ahí una o varias tareas de mejora visual `[CREAR]`
+
 ### 1.15 PWA y entrega
 
 - [ ] Manifest e iconos `[CREAR]`
@@ -313,13 +319,16 @@ actualizado: 2026-12-08
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.
 3. `data-layer` — repositorios y migración; `storage` se hizo aparte (ADR-032).
-4. `catalog` — juegos, expansiones, productos.
-5. `findings` — hallazgos e historial.
-6. `marks` — favoritos, wishlist, obtenidos.
-7. `search-filter-sort`.
-8. `calendar-news`.
-9. `tools`.
-10. `import-export`.
-11. `i18n-a11y`.
-12. `seo-geo-base`.
-13. `pwa-release`.
+4. `catalog` — consultar juegos, expansiones y productos, y calcular; después, `catalog-edit` para crear y editar (ADR-034).
+5. `css-bem` — nombrar las clases de todo el proyecto con BEM (`bloque__elemento--modificador`) y añadirlo a las reglas de código. Fuente: <https://en.bem.info/methodology/naming-convention/>.
+6. `findings` — hallazgos e historial.
+7. `marks` — favoritos, wishlist, obtenidos.
+8. `search-filter-sort`.
+9. `calendar-news`.
+10. `tools`.
+11. `import-export`.
+12. `i18n-a11y`.
+13. `seo-geo-base`.
+14. `dark-theme` — tema oscuro por defecto.
+15. `visual-review` — revisión visual final y sus tareas de mejora.
+16. `pwa-release`.

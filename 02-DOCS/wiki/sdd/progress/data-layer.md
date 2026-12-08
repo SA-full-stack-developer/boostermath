@@ -21,6 +21,7 @@ Rama `feature/data-layer`. [Spec](../specs/data-layer.md) · [Plan](../plans/dat
 
 - `/documentar data-layer` revisado: `index.md`, `arquitectura.md` (§5.2) y `decisions.md` (ADR-033) actualizados en la rama.
 - Vault de Obsidian sincronizado: índice, arquitectura y decisiones.
+- Integrada en `develop` vía PR #14 (commit de merge `707118c`), comprobado en la rama `feature/catalog`. `index.md` y el vault lo reflejan.
 
 ## Decidido
 

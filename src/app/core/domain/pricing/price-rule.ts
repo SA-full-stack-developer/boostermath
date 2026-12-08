@@ -19,7 +19,7 @@ export interface PriceInput {
   readonly max: number;
 }
 
-const isPositive = (value: number) => Number.isFinite(value) && value > 0;
+export const isPositive = (value: number) => Number.isFinite(value) && value > 0;
 
 const classify = (value: number, okLimit: number, maxLimit: number) => {
   if (value <= okLimit + TOLERANCE) {
@@ -28,12 +28,14 @@ const classify = (value: number, okLimit: number, maxLimit: number) => {
   return value <= maxLimit + TOLERANCE ? 'wa' : 'ko';
 };
 
-const extraValue = ({ values }: Extra, language: string) => {
+export const extraValue = ({ values }: Extra, language: string) => {
   const valid = values.filter(({ euros }) => Number.isFinite(euros) && euros >= 0);
   const inLanguage = (wanted: string) => valid.find((value) => value.language === wanted);
   const chosen = inLanguage(language) ?? inLanguage(FALLBACK_LANGUAGE) ?? valid.at(0);
   return chosen?.euros ?? 0;
 };
+
+export const okLimit = (ideal: number, max: number) => Math.min((ideal + max) / 2, max);
 
 export function computeExtras(extras: readonly Extra[], language: string, hasExtras: boolean) {
   return hasExtras ? extras.reduce((total, extra) => total + extraValue(extra, language), 0) : 0;
@@ -50,7 +52,7 @@ export function verdict(perPack: number, ideal: number, max: number) {
   if (!isPositive(ideal) || !isPositive(max)) {
     return null;
   }
-  return classify(perPack, Math.min((ideal + max) / 2, max), max);
+  return classify(perPack, okLimit(ideal, max), max);
 }
 
 export function evaluatePrice(input: PriceInput) {

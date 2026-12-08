@@ -1,0 +1,46 @@
+import { parsePrice } from './price-format';
+import { PriceInput, computeExtras, evaluatePrice, isPositive, okLimit } from './price-rule';
+
+const SCALE_END = 1.5;
+
+export interface PricedProduct extends Pick<
+  PriceInput,
+  'packs' | 'extras' | 'language' | 'hasExtras'
+> {
+  readonly pvp?: { readonly amount: number; readonly currency: string } | null;
+}
+
+export interface PriceSettings extends Pick<PriceInput, 'ideal' | 'max'> {
+  readonly rates: Readonly<Record<string, number>>;
+}
+
+export function pvpInEuros({ pvp }: PricedProduct, { rates }: PriceSettings) {
+  if (!pvp) return null;
+  const rate = pvp.currency === 'EUR' ? 1 : rates[pvp.currency];
+  return isPositive(rate) && isPositive(pvp.amount) ? pvp.amount / rate : null;
+}
+
+export function priceLimits(product: PricedProduct, { ideal, max }: PriceSettings) {
+  const { packs, extras, language, hasExtras } = product;
+  if (!isPositive(packs) || !isPositive(ideal) || !isPositive(max)) return null;
+  const extrasValue = computeExtras(extras, language, hasExtras);
+  return { ok: okLimit(ideal, max) * packs + extrasValue, max: max * packs + extrasValue };
+}
+
+export function scaleOf({ ideal, max }: PriceSettings, perPack: number | null) {
+  const toPercent = (value: number) => Math.min(100, (value / (max * SCALE_END)) * 100);
+  const ok = toPercent(okLimit(ideal, max));
+  return { ok, wa: toPercent(max) - ok, mark: perPack === null ? null : toPercent(perPack) };
+}
+
+export function evaluateProduct(product: PricedProduct, settings: PriceSettings, text: string) {
+  const pvp = pvpInEuros(product, settings);
+  const isWritten = text.trim() !== '';
+  const price = isWritten ? parsePrice(text) : pvp;
+  if (price === null) return { kind: isWritten ? 'invalid' : 'ask' } as const;
+  if (!isWritten && product.packs === 0) return { kind: 'only-pvp' } as const;
+  const result = evaluatePrice({ ...product, ...settings, price, pvp });
+  return result && result.kind !== 'no-pvp'
+    ? { ...result, source: isWritten ? ('shop' as const) : ('pvp' as const) }
+    : ({ kind: 'no-comparison' } as const);
+}

@@ -1,28 +1,19 @@
-<header>
-  <span class="brand">{{ 'common.brand' | translate }}</span>
-  <div class="languages" role="group" [attr.aria-label]="'common.languages' | translate">
-    @for (option of languages; track option) {
-      <button
-        type="button"
-        [lang]="option"
-        [attr.aria-current]="option === languageService.language() ? 'true' : null"
-        (click)="languageService.use(option)"
-      >
-        @if (option === languageService.language()) {
-          {{ 'common.currentLanguage' | translate }}
-        } @else {
-          {{ 'common.otherLanguage' | translate }}
-        }
-      </button>
-    }
-  </div>
-</header>
-<div role="status">
-  @if (languageService.hasSaveFailed()) {
-    {{ 'common.languageNotSaved' | translate }}
-  }
-</div>
 <main>
   <h1>{{ 'home.page.title' | translate }}</h1>
   <p>{{ 'home.page.tagline' | translate }}</p>
+  @if (last(); as expansion) {
+    <a class="continue" [routerLink]="['/juegos', expansion.gameId, expansion.id]">{{
+      'home.page.continue' | translate: { name: expansion.name }
+    }}</a>
+  }
+  @if (catalog.games().length) {
+    <h2>{{ 'home.page.games' | translate }}</h2>
+    <ul>
+      @for (game of catalog.games(); track game.id) {
+        <li>
+          <a [routerLink]="['/juegos', game.id]">{{ game.name }}</a>
+        </li>
+      }
+    </ul>
+  }
 </main>

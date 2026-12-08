@@ -1,19 +1,29 @@
 {
   "common": {
+    "euro": "€",
     "brand": "BoosterMath",
     "languages": "Language",
     "currentLanguage": "EN",
     "otherLanguage": "Español",
-    "languageNotSaved": "Your language could not be saved in this browser."
+    "languageNotSaved": "Your language could not be saved in this browser.",
+    "games": "Games",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "noImage": "No image",
+    "catalogFailed": "The catalog could not be loaded.",
+    "catalogPartial": "Some expansions could not be loaded.",
+    "migrationPostponed": "Your data from the previous version is safe, but it could not be moved to this one yet. It will be tried again the next time you open BoosterMath."
   },
   "home": {
     "page": {
       "title": "BoosterMath",
-      "tagline": "Find out the real price of every booster pack."
+      "tagline": "Find out the real price of every booster.",
+      "games": "Choose a game",
+      "continue": "Continue with {{name}}"
     },
     "meta": {
-      "title": "BoosterMath: real price per TCG booster pack",
-      "description": "BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack."
+      "title": "BoosterMath: real price per TCG booster",
+      "description": "BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster."
     }
   },
   "notFound": {
@@ -24,6 +34,71 @@
     },
     "meta": {
       "title": "Page not found | BoosterMath"
+    }
+  },
+  "catalog": {
+    "count": {
+      "one": "1 product",
+      "many": "{{count}} products"
+    },
+    "game": {
+      "back": "Home",
+      "expansionsOne": "1 expansion. Open it to see its products.",
+      "expansionsMany": "{{count}} expansions. Choose one to see its products.",
+      "empty": "This game has no expansions yet.",
+      "noDate": "No date",
+      "lastVisited": "Last visited"
+    },
+    "gameMeta": {
+      "title": "{{game}}: price per booster | BoosterMath",
+      "description": "{{game}} expansions with the price per booster of their products. Choose one and find out whether the shop price is worth it."
+    },
+    "expansion": {
+      "back": "All {{name}} expansions",
+      "release": "Release:",
+      "empty": "This expansion has no products yet.",
+      "notSaved": "Your changes to this expansion cannot be saved in this browser."
+    },
+    "expansionMeta": {
+      "title": "{{name}} | BoosterMath",
+      "description": "Price per booster of the {{count}} products of {{name}} ({{game}}), with their RRP and extras, to know whether they are worth it."
+    },
+    "unavailable": {
+      "title": "This page cannot be shown right now"
+    },
+    "limits": {
+      "intro": "Your limits per booster. They are saved for this expansion.",
+      "ideal": "Ideal",
+      "max": "Maximum",
+      "error": "Enter a price above zero, for example 7,50."
+    },
+    "product": {
+      "packsNone": "No boosters",
+      "packsOne": "1 booster",
+      "packsMany": "{{count}} boosters",
+      "pvp": "RRP {{price}} €",
+      "pvpUnknown": "Unknown RRP",
+      "price": "Shop price (€)",
+      "perPack": "{{price}} €/booster",
+      "atPvp": "at RRP",
+      "atShop": "at your price",
+      "percent": "{{percent}} %",
+      "overPvp": "over RRP",
+      "ok": "Buy",
+      "wa": "Acceptable",
+      "ko": "Expensive",
+      "ask": "Enter a price to calculate",
+      "invalid": "Invalid price. Example: 17,99",
+      "noComparison": "It cannot be compared",
+      "noPacks": "No boosters: compared with the RRP",
+      "buyUpTo": "Buy up to",
+      "maximum": "Maximum",
+      "details": "Details",
+      "detailsExtras": "Details · extras worth {{price}} €",
+      "onlyPacks": "It has no extras.",
+      "useExtras": "Subtract the extras from the price",
+      "origin": "RRP source: {{text}}",
+      "notes": "Your notes: {{text}}"
     }
   }
 }

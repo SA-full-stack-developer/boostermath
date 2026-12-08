@@ -10,11 +10,11 @@ const SPANISH = {
 };
 const ENGLISH = {
   lang: 'en',
-  tagline: 'Find out the real price of every booster pack.',
+  tagline: 'Find out the real price of every booster.',
   options: ['Español', 'EN'],
-  title: 'BoosterMath: real price per TCG booster pack',
+  title: 'BoosterMath: real price per TCG booster',
   description:
-    'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack.',
+    'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster.',
 };
 type Home = typeof SPANISH;
 
@@ -103,6 +103,10 @@ for (const [home, other] of [
     await page.reload();
     await waitForApp(page);
     const target = button(page, other);
+    for (const link of await page.getByRole('banner').getByRole('link').all()) {
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+    }
     await page.keyboard.press('Tab');
     if (other === ENGLISH) await page.keyboard.press('Tab');
     await expect(target).toBeFocused();

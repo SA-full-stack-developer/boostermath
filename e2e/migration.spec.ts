@@ -88,7 +88,7 @@ test('AC7 AC10 migrates the v17 backup once, also with two tabs', async ({ page,
 test('AC11 waits for the whole catalog and completes it on the next visit', async ({ page }) => {
   await prepare(page, V17);
   await page.route('**/data/gem-pack.json', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/nope');
   await page.waitForLoadState('networkidle');
   expect(await stored(page, 'boostermath.')).toEqual(V17);
   await page.unroute('**/data/gem-pack.json');

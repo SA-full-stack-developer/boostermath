@@ -12,7 +12,7 @@ import { LanguageService } from './language.service';
 const KEY = 'boostermath.v2.language';
 const TAGLINES = {
   es: 'Descubre el precio real de cada sobre.',
-  en: 'Find out the real price of every booster pack.',
+  en: 'Find out the real price of every booster.',
 };
 
 describe('LanguageService', () => {

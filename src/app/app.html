@@ -1,1 +1,55 @@
+<header>
+  <a class="brand" routerLink="/">{{ 'common.brand' | translate }}</a>
+  @if (catalog.games().length) {
+    <nav [attr.aria-label]="'common.games' | translate">
+      @for (game of catalog.games(); track game.id) {
+        <a
+          [routerLink]="['/juegos', game.id]"
+          routerLinkActive="active"
+          [ariaCurrentWhenActive]="true"
+          >{{ game.name }}</a
+        >
+      }
+    </nav>
+  }
+  <div class="languages" role="group" [attr.aria-label]="'common.languages' | translate">
+    @for (option of languages; track option) {
+      <button
+        type="button"
+        [lang]="option"
+        [attr.aria-current]="option === languageService.language() ? 'true' : null"
+        (click)="languageService.use(option)"
+      >
+        @if (option === languageService.language()) {
+          {{ 'common.currentLanguage' | translate }}
+        } @else {
+          {{ 'common.otherLanguage' | translate }}
+        }
+      </button>
+    }
+  </div>
+</header>
+<div class="notices" role="status">
+  @if (languageService.hasSaveFailed()) {
+    <p>{{ 'common.languageNotSaved' | translate }}</p>
+  }
+</div>
+<div class="notices" role="status">
+  @if (hasPostponed()) {
+    <p>{{ 'common.migrationPostponed' | translate }}</p>
+  }
+  @if (catalog.hasFailed() || catalog.isPartial()) {
+    <p>
+      @if (catalog.hasFailed()) {
+        {{ 'common.catalogFailed' | translate }}
+      } @else {
+        {{ 'common.catalogPartial' | translate }}
+      }
+      <button type="button" (click)="retry()">{{ 'common.retry' | translate }}</button>
+    </p>
+  }
+  @if (catalog.isLoading()) {
+    <p class="loading">{{ 'common.loading' | translate }}</p>
+  }
+</div>
 <router-outlet />

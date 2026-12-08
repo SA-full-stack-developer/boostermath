@@ -14,7 +14,7 @@ basado_en:
 # Arquitectura objetivo — BoosterMath Angular 22
 
 > [!info] Principio rector
-> Copiamos del kit de Sanitas y de `ui-catalog-master` **la forma**, no el dominio: capas `core / shared / features`, **schemas** que generan tipos y mapeos, **motores inyectables** para listas y formularios, **stores** por feature y **UI reutilizable** sobre PrimeNG. El dominio TCG (productos, precios, hallazgos, expansiones) es nuestro.
+> Copiamos del kit de Sanitas y de `ui-catalog-master` **la forma**, no el dominio: capas `core / shared / features`, **schemas** que generan tipos y mapeos, **motores inyectables** para listas y formularios, **stores** por feature y **UI reutilizable** propia (ADR-034). El dominio TCG (productos, precios, hallazgos, expansiones) es nuestro.
 
 Documento principal: [Documentación](documentacion.md) · Inventario actual: [App actual](app-actual.md) · SEO: [SEO y GEO](seo-geo.md) · Decisiones: [Decisiones](../sdd/decisions.md).
 
@@ -195,7 +195,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 - Las rutas privadas llevan `noindex` y no entran en el sitemap.
 - El catálogo se lee en build para generar `/juegos/...`; los datos de usuario no se prerenderizan.
 
-## 7. UI y PrimeNG
+## 7. UI
 
 ### 7.1 Componentes `shared/ui`
 
@@ -218,12 +218,11 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 | `app-finding-row` | Fila de hallazgo |
 
 - Los campos implementan el contrato de Signal Forms (`FormValueControl`) para `[formField]`.
-- Un componente de feature no importa PrimeNG si ya existe en `shared/ui`.
+- Componentes propios sobre HTML nativo; una feature no duplica los de `shared/ui` (ADR-034).
 - Estilos solo con tokens de `shared/styles`; sin colores literales.
 
 ### 7.2 Tema
 
-- Preset PrimeNG en `shared/styles/theme.ts`.
 - Tokens en `shared/styles/_tokens.scss`.
 - Estilos compartidos de página/lista/modal en `shared/styles/feature-*.scss`.
 - Cada componente conserva su `.scss` (aunque esté vacío).
@@ -281,7 +280,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 | Wizard de dominios | **No**; skills/plantillas |
 | Native Federation | **No**; app única |
 | i18n es/en/ca | es/en |
-| PrimeNG envuelto | Igual |
+| PrimeNG envuelto | **No**; componentes propios (ADR-034) |
 | Vitest | Vitest + Playwright |
 
 ## 12. Anti-patrones prohibidos

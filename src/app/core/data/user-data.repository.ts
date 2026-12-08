@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, untracked } from '@angular/core';
 import { StorageService } from '@core/storage/storage.service';
 import {
   CALENDAR,
@@ -23,7 +23,8 @@ export class UserDataRepository {
   readonly preferences = this._storage.open(PREFERENCES);
 
   expansion(id: string) {
-    const expansion = this._expansions.get(id) ?? this._storage.open(expansionDefinition(id));
+    const expansion =
+      this._expansions.get(id) ?? untracked(() => this._storage.open(expansionDefinition(id)));
     this._expansions.set(id, expansion);
     return expansion;
   }

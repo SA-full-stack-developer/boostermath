@@ -31,7 +31,7 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 
 1. Angular 22 con standalone components, signals y Signal Forms.
 2. TypeScript estricto. Prohibido `any`; usar `unknown` + narrowing.
-3. PrimeNG + tema propio basado en tokens.
+3. Componentes propios sobre HTML nativo, con tema basado en tokens (ADR-034).
 4. NgRx Signals (`signalStore`) para estado.
 5. Vitest para unitarios y Playwright para e2e.
 6. `@ngx-translate/core` con **español e inglés**.
@@ -47,7 +47,7 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 4. La lógica de precio vive en funciones puras de `core/domain/pricing`, no en componentes ni plantillas.
 5. Las lecturas de datos pasan por repositorios y stores; los componentes no llaman a `HttpClient`.
 6. Los repositorios separan catálogo (servidor/JSON) y datos de usuario (localStorage).
-7. Los componentes reutilizables viven en `shared/ui`; una feature no envuelve PrimeNG si ya existe el wrapper.
+7. Los componentes reutilizables viven en `shared/ui`; una feature no duplica uno que ya exista.
 8. Rutas estáticas con lazy loading; sin menús dinámicos ni microfrontends.
 9. El SEO y los datos estructurados viven en `core/seo/`; no se dispersan por componentes.
 
@@ -155,3 +155,4 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 | 2026-12-07 | 1.0 | Aprobación; harness solo Claude Code; artículo SEO/GEO |
 | 2026-12-07 | 1.1 | ADR-028: OpenCode como terminal auxiliar de documentación, sin implementar |
 | 2026-12-07 | 1.2 | ADR-029: una sola URL para ambos idiomas (arts. 12.2 y 12.3) |
+| 2026-12-08 | 1.3 | ADR-034: componentes propios en lugar de PrimeNG (arts. 3.3 y 4.7) |

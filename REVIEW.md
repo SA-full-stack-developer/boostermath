@@ -83,7 +83,7 @@ Alcance: documentación canónica, harness y cierre de `bootstrap`.
 | El contenido editorial se pospone | Aceptado; base técnica primero |
 | Política de bots de entrenamiento sin decidir | ADR-022 aprobada; queda aplicarla en `seo-geo-base` |
 | Base de datos de fase 2 sin decidir | ADR-019 abierta |
-| PrimeNG 22 es comercial | ADR-026 abierta; `bootstrap` no lo instala |
+| PrimeNG 22 es comercial | Descartado: componentes propios (ADR-034) |
 | Sin agente Angular nativo en RSC | Crear `angular-reviewer` antes de la primera spec de UI |
 
 ### Próximo paso
