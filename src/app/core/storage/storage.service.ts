@@ -1,0 +1,81 @@
+import { DOCUMENT, DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter, fromEvent } from 'rxjs';
+import { StoredDefinition, decode, encode } from './stored-data';
+
+@Injectable({ providedIn: 'root' })
+export class StorageService {
+  private readonly _window = inject(DOCUMENT).defaultView;
+  private readonly _destroyRef = inject(DestroyRef);
+
+  open<T>(definition: StoredDefinition<T>) {
+    const value = signal(definition.initial);
+    const block = signal<'damaged' | 'newer' | 'unread' | null>(null);
+    const hasSaveFailed = signal(false);
+    let hasRead = false;
+
+    const refresh = () => {
+      try {
+        const current = this._storage.getItem(definition.key);
+        const stored = decode(definition, current);
+        if (stored.status !== 'valid') {
+          block.set(stored.status);
+          return;
+        }
+        if (!hasSaveFailed()) {
+          value.set(stored.value);
+          hasRead = true;
+        }
+        block.set(current === null || hasRead ? null : 'unread');
+      } catch {
+        return;
+      }
+    };
+
+    const save = (next: T, isConfirmed = false) => {
+      const text = encode(definition, next);
+      if (text === null) return 'invalid';
+      try {
+        const current = this._storage.getItem(definition.key);
+        const { status } = decode(definition, current);
+        if (!isConfirmed && (status !== 'valid' || (current !== null && !hasRead))) {
+          block.set(status === 'valid' ? 'unread' : status);
+          return 'blocked';
+        }
+        this._storage.setItem(definition.key, text);
+      } catch {
+        value.set(next);
+        hasSaveFailed.set(true);
+        return 'failed';
+      }
+      hasRead = true;
+      value.set(next);
+      block.set(null);
+      hasSaveFailed.set(false);
+      return 'saved';
+    };
+
+    refresh();
+    if (this._window) {
+      fromEvent<StorageEvent>(this._window, 'storage')
+        .pipe(
+          filter(({ key }) => key === null || key === definition.key),
+          takeUntilDestroyed(this._destroyRef),
+        )
+        .subscribe(refresh);
+    }
+
+    return {
+      value: value.asReadonly(),
+      block: block.asReadonly(),
+      hasSaveFailed: hasSaveFailed.asReadonly(),
+      save,
+    };
+  }
+
+  private get _storage() {
+    const storage = this._window?.localStorage;
+    if (!storage) throw new Error('The browser storage is not available');
+    return storage;
+  }
+}

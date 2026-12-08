@@ -1,44 +1,33 @@
-import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
+import { Injectable, effect, inject, untracked } from '@angular/core';
+import { StorageService } from '@core/storage/storage.service';
+import { StoredDefinition } from '@core/storage/stored-data';
 import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_LANGUAGE, LANGUAGES, Language } from './language';
 
-const STORAGE_KEY = 'boostermath.v2.language';
+const STORED_LANGUAGE: StoredDefinition<Language> = {
+  key: 'boostermath.v2.language',
+  version: 1,
+  initial: DEFAULT_LANGUAGE,
+  isValid: (data): data is Language => LANGUAGES.some((language) => language === data),
+  readUnversioned: (text) => text,
+};
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
-  private readonly _window = inject(DOCUMENT).defaultView;
   private readonly _translate = inject(TranslateService);
-  private readonly _language = signal(this._restore());
-  private readonly _saveFailed = signal(false);
+  private readonly _stored = inject(StorageService).open(STORED_LANGUAGE);
 
-  readonly language = this._language.asReadonly();
-  readonly saveFailed = this._saveFailed.asReadonly();
+  readonly language = this._stored.value;
+  readonly hasSaveFailed = this._stored.hasSaveFailed;
 
   constructor() {
-    this._translate.use(this._language());
+    effect(() => {
+      const language = this.language();
+      untracked(() => this._translate.use(language));
+    });
   }
 
   use(language: Language) {
-    this._translate.use(language);
-    this._language.set(language);
-    this._store(language);
-  }
-
-  private _restore() {
-    try {
-      const stored = this._window?.localStorage?.getItem(STORAGE_KEY);
-      return LANGUAGES.find((language) => language === stored) ?? DEFAULT_LANGUAGE;
-    } catch {
-      return DEFAULT_LANGUAGE;
-    }
-  }
-
-  private _store(language: Language) {
-    try {
-      this._window?.localStorage?.setItem(STORAGE_KEY, language);
-      this._saveFailed.set(false);
-    } catch {
-      this._saveFailed.set(true);
-    }
+    this._stored.save(language, true);
   }
 }

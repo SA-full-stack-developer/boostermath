@@ -124,7 +124,7 @@ actualizado: 2026-12-08
 - [ ] `injectFeatureList` adaptado `[ADAPTAR]`
 - [ ] `injectFeatureForm` adaptado `[ADAPTAR]`
 - [ ] Repositorios `CatalogRepository` y `UserDataRepository` `[CREAR]`
-- [ ] `StorageService` con versión, cuota y errores `[CREAR]`
+- [x] `StorageService` con versión, cuota y errores `[CREAR]`
 - [ ] Migración `boostermath.v1.*` → v2 `[CREAR]`
 - [ ] `Clock` y utilidades de fecha `[CREAR]`
 - [ ] Wrappers de `shared/ui` (campos, modal, filtros, estados) `[ADAPTAR]`
@@ -312,7 +312,7 @@ actualizado: 2026-12-08
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.
-3. `data-layer` — repositorios, storage, migración.
+3. `data-layer` — repositorios y migración; `storage` se hizo aparte (ADR-032).
 4. `catalog` — juegos, expansiones, productos.
 5. `findings` — hallazgos e historial.
 6. `marks` — favoritos, wishlist, obtenidos.
