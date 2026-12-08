@@ -110,8 +110,8 @@ Se escriben en Claude Code.
 
 | Comando | Qué hace |
 | --- | --- |
-| `/estado` | Resume la rama, la PR, los documentos y el siguiente paso, sin cambiar nada. |
-| `/nueva-tarea <nombre>` | Abre la rama `feature/<nombre>` desde `develop` y empieza la spec. Se detiene si hay cambios sin guardar, si la rama ya existe o si los documentos no están en orden. |
+| `/estado` | Resume la rama, la PR y el siguiente paso, sin cambiar nada. |
+| `/nueva-tarea <nombre>` | Abre la rama `feature/<nombre>` desde `develop` y empieza la spec. Se detiene si hay cambios sin guardar, si la rama ya existe o si no queda idéntica a `develop`. |
 
 ## Comandos de RSC
 

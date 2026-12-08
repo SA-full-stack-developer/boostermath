@@ -44,6 +44,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Revisión: comandos propios](sdd/reviews/comandos.md) | Dos rondas de tres revisores, sin bloqueos |
 | [Spec: reglas de código](sdd/specs/reglas-codigo.md) | Qué se comprueba y qué no (aprobada) |
 | [Verificación: reglas de código](sdd/verifications/reglas-codigo-2026-12-08.md) | AC1 a AC6 (PASS) |
+| [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Reglas de código](ftd/reglas-codigo.md) | Comprobaciones para que se cumpla Arquitectura §10 |
 
 ## Estado

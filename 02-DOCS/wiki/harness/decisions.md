@@ -38,7 +38,7 @@
 - Opciones: marcar los commits antiguos como subidos; usar `develop` como referencia; vigilar sin cambiar nada.
 - Decisión: marcar `0ee90e0`, `4697221` y `d44d79c` como subidos en `.rsc/knowledge-sync.json` (decisión del usuario).
 - Por qué: la sincronización sigue activa y RSC sigue protegiendo `main`.
-- Consecuencia: el arreglo es local y se pierde si RSC reinicia ese archivo. `/nueva-tarea` lo comprueba con `tools/check-docs-sync.mjs`. No cubre la vuelta a ramas antiguas; `/estado` avisa si ocurre.
+- Consecuencia: el arreglo es local y se pierde si RSC reinicia ese archivo. `/nueva-tarea` lo comprueba con `tools/check-docs-sync.mjs` (retirado el 2026-12-08). No cubre la vuelta a ramas antiguas; `/estado` avisa si ocurre.
 
 ## 2026-12-08 — Skills externas codebase-design y web-design-guidelines
 
@@ -54,7 +54,7 @@
 - Contexto: RSC hacía commits y subidas automáticas de documentos, y mezcló los de `price-rule` en `feature/reglas-codigo`.
 - Decisión: apagarla con `rsc knowledge-sync off` (decisión del usuario). Sustituye a la decisión del 2026-12-07 de mantenerla activa.
 - Por qué: sirve para equipos y el proyecto lo lleva una sola persona.
-- Consecuencia: los documentos llegan a `develop` solo con las PR. La rama `rsc/knowledge` se conserva porque `tools/check-docs-sync.mjs` la necesita.
+- Consecuencia: los documentos llegan a `develop` solo con las PR. El apagado depende de `.rsc/.no-knowledge-sync`, que es local: en un clon o worktree nuevo hay que repetirlo.
 
 ## 2026-12-08 — La skill `angular` se retira de nuevo
 
@@ -62,3 +62,9 @@
 - Decisión: desinstalarla y mantener solo `angular-developer` (decisión del usuario).
 - Por qué: desaconseja Signal Forms y contradice la constitución.
 - Consecuencia: tras usar un comando de RSC que cambie la configuración, hay que comprobar que no ha vuelto.
+
+## 2026-12-08 — Se retira la comprobación de documentos
+
+- Contexto: `tools/check-docs-sync.mjs` comparaba `develop` con `rsc/knowledge`. Con la sincronización apagada, esa rama queda anticuada y `/nueva-tarea` fallaba siempre.
+- Decisión: retirar el script y sus pruebas (decisión del usuario). `/nueva-tarea` exige que la rama nueva sea idéntica a `origin/develop`; `/estado` deja de informar de los documentos.
+- Consecuencia: si se reactiva la sincronización, hay que recuperar el script del historial. La rama `rsc/knowledge` no se usa.

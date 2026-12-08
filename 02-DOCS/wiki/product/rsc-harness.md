@@ -289,7 +289,7 @@ Reglas:
 - Tamaño máximo: **4096 bytes**.
 - No guarda prompts, respuestas, salidas de herramientas, contenido de ficheros ni secretos.
 - Worktrees: si otra sesión trabaja en la misma carpeta, el trabajo va a `.worktrees/<branch>/` y no se commitea.
-- Knowledge sync: `01-TOOLS/`, `02-DOCS/wiki/` y adjuntos viajan por la rama `rsc/knowledge`.
+- Knowledge sync: apagada; los documentos llegan a `develop` con las PR.
 - No hace push a `main` ni trae código de otros.
 
 ## 11. Mapeo curso → RSC
