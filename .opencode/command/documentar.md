@@ -32,12 +32,14 @@ Ejemplo actual: rama `feature/bootstrap` → slug `bootstrap`.
 3. `02-DOCS/wiki/sdd/constitution.md`
 4. Para cada slug: `02-DOCS/wiki/sdd/specs/<slug>.md`, `plans/<slug>.md`, `analysis/<slug>.md` y `progress/<slug>.md` si existen
 5. `02-DOCS/inbox/` si existe
-6. `git status --short`, `git log --oneline -5` y `git diff --stat develop...HEAD`
+6. `git status --short`, `git log --oneline -5` y `git diff --stat $(git merge-base origin/develop HEAD)`, que incluye los cambios sin commit
 
 ## Haz
 
 - Resume el estado real: hecho, decidido, pendiente, archivos tocados y siguiente paso.
-- Crea o actualiza `02-DOCS/wiki/sdd/progress/<slug>.md` con ese resumen. No inventes; si falta información, escribe `pendiente de confirmar`.
+- Crea o actualiza `02-DOCS/wiki/sdd/progress/<slug>.md` con ese resumen, sin borrar ni reescribir las entradas que ya tenga. No inventes; si falta información, escribe `pendiente de confirmar`.
+- No des nada por aprobado, cerrado o integrado sin prueba. Solo la persona cierra las entradas de `## Decision queue`: cópialas intactas.
+- Se ejecuta antes de la PR: si la rama no está integrada, escribe «lista para integrar», sin número de PR.
 - En modo `all`, actualiza cada progreso y luego consolida el estado en `02-DOCS/wiki/index.md`.
 - Actualiza la documentación canónica solo si hay un cambio real: `02-DOCS/wiki/index.md`, `02-DOCS/wiki/sdd/decisions.md`, `02-DOCS/wiki/sdd/todo.md` y `02-DOCS/wiki/product/*.md`.
 - Sincroniza el vault de Obsidian en `/home/theblack/Descargas/Obsidian/Proyectos/Booster Math Angular 22/`:
@@ -52,6 +54,7 @@ Ejemplo actual: rama `feature/bootstrap` → slug `bootstrap`.
   - `02-DOCS/wiki/sdd/todo.md` → `TO-DO.md`
   - `02-DOCS/wiki/harness/flujo-opencode-claude.md` → `Flujo OpenCode - Claude Code.md`
   - `02-DOCS/wiki/harness/comandos.md` → `Comandos.md`
+- Sincroniza cada documento de esa lista que haya cambiado en la rama, con commit o sin él, aunque no lo hayas cambiado tú. Antes de terminar, comprueba que el vault recoge todos esos cambios.
 - Al sincronizar el vault, conserva su frontmatter y sus `[[wikilinks]]`. No copies rutas relativas del repo al vault.
 - Si hay ideas en `02-DOCS/inbox/`, menciónalas como pendientes. No las incorpores a la spec, al plan ni al TO-DO sin aprobación.
 - No modifiques `specs/`, `plans/` ni `analysis/`: son artefactos de Claude Code. Solo los lees.
