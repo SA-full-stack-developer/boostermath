@@ -9,6 +9,8 @@ const STATE = '.rsc/knowledge-sync.json';
 const DEVELOP = 'origin/develop';
 const MAIN = 'origin/main';
 const KNOWLEDGE = 'origin/rsc/knowledge';
+// Same subjects that the sync hook (.rsc/knowledge-sync.mjs) recognizes as its own.
+const SYNC_SUBJECT = /^(\u{1F4E5} )?docs\(auto\): sync desde rsc\/knowledge$/u;
 const FOLDERS = ['01-TOOLS/', '02-DOCS/wiki/', '02-DOCS/attachments/'];
 
 const git = (...args) =>
@@ -55,11 +57,18 @@ const wasOldVersion = (path, blob) =>
 
 const treeOfFile = (commit, path) => git('ls-tree', commit, '--', path).split(/\s/)[2];
 
+const deletedOnPurpose = (path) => {
+  if (git('ls-tree', 'HEAD', '--', path)) return false;
+  const range = `${DEVELOP}..HEAD`;
+  const subject = git('log', '-1', '--diff-filter=D', '--format=%s', range, '--', path).trim();
+  return subject !== '' && !SYNC_SUBJECT.test(subject);
+};
+
 const rolledBack = (current, develop, base) =>
   [...develop].flatMap(([path, latest]) => {
     const blob = current.get(path);
     if (blob === latest || blob === base.get(path)) return [];
-    if (!blob) return [`${path}: deleted`];
+    if (!blob) return deletedOnPurpose(path) ? [] : [`${path}: deleted`];
     return wasOldVersion(path, blob) ? [`${path}: old version`] : [];
   });
 
@@ -67,15 +76,17 @@ const staleUploads = () => {
   const uploaded = existsSync(`${ROOT}/${STATE}`)
     ? new Set(JSON.parse(readFileSync(`${ROOT}/${STATE}`, 'utf8')).ours)
     : new Set();
-  const known = [MAIN, KNOWLEDGE].filter(refExists).map((ref) => `^${ref}`);
-  const walk = ['rev-list', '--no-merges', '--first-parent', DEVELOP, ...known];
-  return lines(git(...walk, '--', ...FOLDERS)).filter((commit) => !uploaded.has(commit));
+  const walk = ['log', '--no-merges', '--first-parent', '--format=%H %s', DEVELOP];
+  return lines(git(...walk, `^${MAIN}`, `^${KNOWLEDGE}`, '--', ...FOLDERS))
+    .map((line) => ({ commit: line.slice(0, 40), subject: line.slice(41) }))
+    .filter(({ commit, subject }) => !uploaded.has(commit) && !SYNC_SUBJECT.test(subject))
+    .map(({ commit }) => commit);
 };
 
 const check = (options) => {
   const unknown = options.filter((option) => option !== '--new-branch');
   if (unknown.length > 0) throw new Error(`Unknown option: ${unknown.join(' ')}`);
-  for (const ref of [DEVELOP, MAIN])
+  for (const ref of [DEVELOP, MAIN, KNOWLEDGE])
     if (!refExists(ref)) throw new Error(`Missing ${ref}: run "git fetch".`);
 
   const develop = treeOf(DEVELOP);
@@ -83,12 +94,11 @@ const check = (options) => {
   const problems = rolledBack(workingTree([...develop.keys()]), develop, base).map(
     (problem) => `This branch: ${problem}`,
   );
-  if (refExists(KNOWLEDGE))
-    problems.push(
-      ...rolledBack(treeOf(KNOWLEDGE), develop, new Map()).map(
-        (problem) => `${KNOWLEDGE}: ${problem}`,
-      ),
-    );
+  problems.push(
+    ...rolledBack(treeOf(KNOWLEDGE), develop, new Map()).map(
+      (problem) => `${KNOWLEDGE}: ${problem}`,
+    ),
+  );
   if (options.includes('--new-branch'))
     problems.push(...staleUploads().map((commit) => `The sync would upload old commit ${commit}`));
   return problems;
