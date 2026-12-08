@@ -28,7 +28,7 @@ actualizado: 2026-12-08
 | Documentar decisiones | OpenCode | `/documentar` |
 | Git: commit, merge, ramas | OpenCode | comandos git |
 | Push | Tu terminal autenticada | `git push` |
-| Cierre | Claude + OpenCode | `/rsc-ship` + `/documentar` |
+| Cierre | Claude (lanza) → OpenCode | `/rsc-ship` y, tras el merge, `opencode run --command documentar <slug> --auto` |
 
 ## Flujo paso a paso
 
@@ -104,9 +104,12 @@ El push se lanza en la terminal que tenga credenciales de GitHub.
 
 ### 7. Cierre
 
-- Claude Code: `/rsc-ship`.
-- OpenCode: `/documentar <slug>`.
-- Git: commit de documentación.
+1. Claude Code: `/rsc-ship` (opción 1 o 2).
+2. Tras el merge, Claude lanza solo y espera (desde la raíz del repo):
+   `opencode run --command documentar <slug> --auto`.
+3. OpenCode documenta ese slug y sincroniza el vault; no hace commit ni push.
+4. Claude continúa el cierre: archivo SDD, `state.yaml` y `progress/<slug>.md`.
+5. Git: commit de documentación, como paso aparte.
 
 ## Handoff entre sesiones
 

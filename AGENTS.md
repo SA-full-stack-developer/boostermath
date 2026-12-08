@@ -50,6 +50,19 @@ Antes de escribir código o un plan, lee entero `02-DOCS/wiki/product/arquitectu
 - Actualizar `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones.
 - El vault de Obsidian es espejo de la documentación; no es la fuente de verdad.
 
+### Cierre tras merge (lo lanza Claude)
+
+Cuando `ship` mergea la rama (opción 1 o 2), Claude Code no archiva todavía. Antes de continuar, lanza la documentación en OpenCode de forma bloqueante y espera a que termine. Ejecutar desde la raíz del repo:
+
+```bash
+opencode run --command documentar <slug> --auto
+```
+
+- `<slug>` es el de la rama `feature/<slug>` que se acaba de mergear. Por slug, no `todo`.
+- La llamada es síncrona: al salir OpenCode, Claude sigue con el cierre (archivo SDD, `state.yaml`, `progress/<slug>.md`).
+- Si OpenCode falla (vault ausente, etc.), Claude anota el fallo y sigue; el merge ya está hecho.
+- OpenCode documenta, pero no hace commit ni push: el commit de docs es un paso aparte.
+
 ## MCP pendientes
 
 Avisa al usuario, sin esperar a que lo pida, cuando una tarea llegue a uno de estos momentos. Antes de instalar: su aprobación y la auditoría de `01-TOOLS/MCP/README.md`.

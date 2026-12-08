@@ -38,27 +38,35 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: regla de precios](sdd/plans/price-rule.md) | Diseño técnico y tareas (aprobado en piloto automático) |
 | [Análisis: regla de precios](sdd/analysis/price-rule.md) | Contraste de spec, plan y tareas (GATE: PASS) |
 | [Verificación: regla de precios](sdd/verifications/price-rule-2026-12-08.md) | Cierre de AC1 a AC11 (PASS) |
+| [Progreso: regla de precios](sdd/progress/price-rule.md) | T001–T004; integrada en `develop` (PR #9) |
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
 | [Revisión: skills del harness](sdd/reviews/harness-skills.md) | Tres revisores, sin bloqueos |
+| [Progreso: skills del harness](sdd/progress/harness-skills.md) | Integrada en `develop` (PR #3) |
 | [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (integrada) |
 | [Revisión: comandos propios](sdd/reviews/comandos.md) | Dos rondas de tres revisores, sin bloqueos |
+| [Progreso: comandos propios](sdd/progress/comandos.md) | Integrada (PR #4) y actualizada en `sin-knowledge-sync` (PR #10) |
 | [Spec: reglas de código](sdd/specs/reglas-codigo.md) | Qué se comprueba y qué no (aprobada) |
 | [Verificación: reglas de código](sdd/verifications/reglas-codigo-2026-12-08.md) | AC1 a AC6 (PASS) |
+| [Progreso: reglas de código](sdd/progress/reglas-codigo.md) | Integrada en `develop` (PR #8) |
+| [Progreso: MCPs](sdd/progress/mcps.md) | ADR-030; instalación y verificación (PR #7) |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Reglas de código](ftd/reglas-codigo.md) | Comprobaciones para que se cumpla Arquitectura §10 |
 
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-029 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode y la URL única por página.
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-031 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, los MCP de fase 1 y las reglas de `price-rule`.
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
 - RSC Harness 4.2.3 instalado: 48 skills (43 de RSC y 5 externas), 6 agentes y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3) y `comandos` (PR #4).
-- `price-rule` verificada, pendiente de integrar.
+- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9) y `sin-knowledge-sync` (PR #10).
+- `price-rule` integrada: verificación PASS de AC1 a AC11 y cobertura del 100 %.
+- `reglas-codigo` integrada: regla de ESLint de tipos inferidos y verificación PASS de AC1 a AC6.
+- `sin-knowledge-sync` integrada: retira el comprobador de documentos y ajusta `/nueva-tarea` a `origin/develop`.
+- `main` intacta: `develop` va 58 commits por delante; la fase 1 no se ha cortado a `main`.
 
 ## Orden de lectura para el agente
 
