@@ -1,7 +1,7 @@
 # REVIEW — Estado de la documentación y de `bootstrap`
 
-Fecha: 2026-12-07
-Rama: `feature/bootstrap`
+Fecha: 2026-12-08
+Rama: `develop`
 Alcance: documentación canónica, harness y cierre de `bootstrap`.
 
 ## Decisiones cerradas
@@ -68,4 +68,4 @@ Alcance: documentación canónica, harness y cierre de `bootstrap`.
 
 ## Próximo paso
 
-Cerrar `bootstrap`: aprobación humana de T013/T014 antes de integrar la PR #1.
+`bootstrap`, `harness-skills` y `comandos` están integrados en `develop`. La siguiente tarea es `price-rule`, en espera de que el usuario la autorice.

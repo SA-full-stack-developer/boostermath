@@ -225,7 +225,12 @@ slug: bootstrap
 - nit: rama 301 de `preview-server.mjs` sin uso tras retirar `/en/`
 - pendiente: aprobación humana de T013 y T014 antes de integrar
 
+## Integración — 2026-12-07
+- status: complete
+- evidence: PR #1 integrada en `develop` (`cef104c`), con T013 y T014 aprobadas por el usuario
+- nota: sustituye a los pendientes de las entradas anteriores
+
 ## Decision queue
 
 - **cerrada por el usuario el 2026-12-07** — T013: `.gitleaksignore` no se admite. Aplicado en 4affca5.
-- **blocking** — T013 y T014, tier 2. Aprobación humana antes de integrar.
+- **cerrada por el usuario el 2026-12-07** — T013 y T014, tier 2: aprobadas al integrar la PR #1.

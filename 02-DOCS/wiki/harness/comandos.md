@@ -6,7 +6,7 @@ tags:
   - opencode
   - claude-code
 estado: activo
-actualizado: 2026-12-07
+actualizado: 2026-12-08
 ---
 
 # Comandos y skills instaladas
@@ -24,39 +24,6 @@ actualizado: 2026-12-07
 | `/documentar all` o `/documentar todo` | Documenta todos los slugs con spec, priorizando progreso ausente o desactualizado. | Si has olvidado documentar varias fases. |
 
 El comando vive en `.opencode/command/documentar.md`. No toca código, specs, planes ni análisis, y no hace commit.
-
-## Comandos fijos de Claude Code
-
-| Comando | Qué hace |
-| --- | --- |
-| `/checkpoint` | Guarda un checkpoint del trabajo de la sesión. |
-| `/learn` | Guarda una lección aprendida. |
-| `/save-session` | Guarda la memoria de la sesión. |
-| `/resume-session` | Recupera la memoria de una sesión anterior. |
-| `/rsc-ship` | Cierra y entrega una rama verificada. Es el `/ship` de RSC. |
-| `/typescript-review` | Revisión específica de TypeScript. |
-| `/estado` | Propio. Resume rama, PR, documentos y siguiente paso, sin cambiar nada. |
-| `/nueva-tarea <nombre>` | Propio. Abre `feature/<nombre>` desde `develop` y empieza la spec. Solo lo lanza la persona. |
-
-## Skills SDD que se invocan como comando
-
-| Comando | Qué hace |
-| --- | --- |
-| `/specify` | Convierte una idea en spec de qué y por qué. |
-| `/clarify` | Resuelve ambigüedades de la spec antes de planificar. |
-| `/plan` | Diseña la solución técnica. |
-| `/tasks` | Divide el plan en tareas ordenadas y verificables. |
-| `/analyze` | Contrasta spec, plan y tareas antes de implementar. |
-| `/implement` | Implementa con TDD y revisiones por tarea. |
-| `/verify` | Comprueba tests, build, seguridad y trazabilidad. |
-| `/review` | Revisión adversarial del diff. |
-| `/security-audit` | Auditoría de seguridad. |
-| `/debug` | Reproduce y prueba la causa raíz de un fallo. |
-| `/simplify-code` | Simplifica código sin cambiar comportamiento. |
-| `/ftd` | Flujo corto para cambios pequeños ya autorizados. |
-| `/asdd` | Dispatcher del flujo SDD completo. |
-| `/constitution` | Crea o modifica las reglas no negociables. |
-| `/sdd-init` | Calibra el repo para la cadena SDD. |
 
 ## Skills de stack instaladas
 
@@ -119,3 +86,45 @@ En Claude Code, `/help` muestra los comandos disponibles. En OpenCode, `/help` m
 - Comandos de Claude Code: crear `.claude/commands/<nombre>.md`.
 - Agentes: crear `.claude/agents/<nombre>.md` o usar los instalados.
 - Tras cambiar comandos o configuración, reinicia la terminal correspondiente.
+
+# Claude
+
+Se escriben en Claude Code.
+
+## Comandos propios del proyecto
+
+| Comando | Qué hace |
+| --- | --- |
+| `/estado` | Resume la rama, la PR, los documentos y el siguiente paso, sin cambiar nada. |
+| `/nueva-tarea <nombre>` | Abre la rama `feature/<nombre>` desde `develop` y empieza la spec. Se detiene si hay cambios sin guardar, si la rama ya existe o si los documentos no están en orden. |
+
+## Comandos de RSC
+
+| Comando | Qué hace |
+| --- | --- |
+| `/checkpoint` | Congela el trabajo actual para revisarlo y lo sella solo cuando los revisores lo aprueban. |
+| `/learn` | Propone una lección aprendida y la guarda solo si la apruebas. |
+| `/save-session` | Guarda el punto en el que está la sesión: git y avance, no la conversación. |
+| `/resume-session` | Recupera ese punto para la rama actual. |
+| `/rsc-ship` | Cierra y entrega una rama verificada. Es el `/ship` de RSC. |
+| `/typescript-review` | Pide una revisión específica de TypeScript. |
+
+## Skills SDD que se invocan como comando
+
+| Comando | Qué hace |
+| --- | --- |
+| `/specify` | Convierte una idea en spec de qué y por qué. |
+| `/clarify` | Resuelve ambigüedades de la spec antes de planificar. |
+| `/plan` | Diseña la solución técnica. |
+| `/tasks` | Divide el plan en tareas ordenadas y verificables. |
+| `/analyze` | Contrasta spec, plan y tareas antes de implementar. |
+| `/implement` | Implementa con TDD y revisiones por tarea. |
+| `/verify` | Comprueba tests, build, seguridad y trazabilidad. |
+| `/review` | Revisión adversarial del diff. |
+| `/security-audit` | Auditoría de seguridad. |
+| `/debug` | Reproduce y prueba la causa raíz de un fallo. |
+| `/simplify-code` | Simplifica código sin cambiar comportamiento. |
+| `/ftd` | Flujo corto para cambios pequeños ya autorizados. |
+| `/asdd` | Dispatcher del flujo SDD completo. |
+| `/constitution` | Crea o modifica las reglas no negociables. |
+| `/sdd-init` | Calibra el repo para la cadena SDD. |

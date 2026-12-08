@@ -7,7 +7,7 @@ tags:
   - modelos
   - mcp
 estado: referencia
-actualizado: 2026-12-07
+actualizado: 2026-12-08
 fuente: ericrisco/rsc-harness + docs de Claude Code
 ---
 
@@ -41,7 +41,7 @@ Datos del harness (verificados en el manifiesto 4.2.3):
 - Instalación: `npx @ericrisco/rsc@latest onboard`.
 - 19 asistentes soportados; el oficial aquí es **Claude Code**.
 - Catálogo 4.2.3: 273 skills, 34 agentes y 53 comandos.
-- Instalado en BoosterMath: 44 skills, 6 agentes y 6 comandos; hooks y memoria activos.
+- Instalado en BoosterMath: 46 skills (43 de RSC y 3 externas), 6 agentes y 8 comandos (6 de RSC y 2 propios); hooks y memoria activos.
 - En Claude Code crea `.claude/skills/`, `.claude/agents/`, `.claude/commands/` y `.claude/settings.json` con hooks.
 - Las skills reales viven una vez en `.rsc/skills/`; cada asistente enlaza a ellas.
 - Los hooks y guards duros solo se ejecutan en Claude Code. En otros asistentes las reglas viajan por skills, `AGENTS.md` y memoria, pero no hay bloqueo automático.
@@ -93,6 +93,8 @@ specify → clarify → plan → tasks → analyze → implement → verify → 
 | `review` | Revisión adversarial | `reviews/` |
 | `ship` | Entrega/despliegue | Release |
 
+Comandos propios: `/estado` y `/nueva-tarea`. Lista completa en [Comandos y skills](../harness/comandos.md).
+
 Comandos de apoyo instalados: `/debug`, `/security-audit`, `/simplify-code`, `/rsc-ship`, `/learn`, `/save-session`, `/resume-session`. No existen `/refactor-clean`, `/test-coverage` ni `/update-docs`; para documentar se usa `/documentar` desde OpenCode.
 
 > [!warning] `/ship` en Claude Code
@@ -133,8 +135,8 @@ RSC trae el **cómo trabajar**, no el **qué construir**. Hay que crear:
 9. **Spec inicial de migración** (fase 1).
 10. **Mapeo de nombres curso → RSC** (tabla en §11).
 
-> [!note] Estado a 2026-12-07
-> Hechos: constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad y spec `bootstrap`. Pendientes: skills, agentes y comandos de dominio; MCPs; y la política de modelos ya está definida pero desactivada (`models.enabled: false`).
+> [!note] Estado a 2026-12-08
+> Hechos: constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad, `bootstrap` integrado y comandos `/estado` y `/nueva-tarea`. Pendientes: skills, agentes y comandos de dominio; MCPs; y la política de modelos ya está definida pero desactivada (`models.enabled: false`).
 
 ## 5. Instalación (fase 0, ejecutada)
 
@@ -397,7 +399,7 @@ OpenCode no se instala como harness. Se usa solo como terminal auxiliar de docum
 - [ ] MCPs de fase 1 configurados.
 - [x] `gitleaks` en CI.
 - [x] Spec inicial de migración (`bootstrap`).
-- [x] Prueba de flujo SDD completa con una spec pequeña (`bootstrap`, cierre T021 pendiente).
+- [x] Prueba de flujo SDD completa con una spec pequeña (`bootstrap`, integrado).
 
 ## 16. Tutoriales
 
