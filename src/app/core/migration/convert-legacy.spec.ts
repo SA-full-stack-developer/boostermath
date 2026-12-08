@@ -262,6 +262,7 @@ describe('convertLegacy', () => {
       hidden: ['https://h.test'],
     });
     expect(data.preferences).toEqual({ isHelpOpen: false, hasSeenNotice: true });
+    expect(convert({}).preferences).toEqual({ isHelpOpen: true, hasSeenNotice: false });
   });
 
   it('AC5 does not bring back seeds of a revision already added', () => {

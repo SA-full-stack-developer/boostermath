@@ -1,5 +1,5 @@
 import { ExpansionData, LIBRARY } from '@core/data/user-data';
-import { mergeExpansions, mergeLibraries } from './merge-data';
+import { mergeCalendars, mergeExpansions, mergeLibraries, mergeNews } from './merge-data';
 
 const data = (change: Partial<ExpansionData> = {}) => ({
   seedRevision: 0,
@@ -54,22 +54,70 @@ describe('mergeExpansions', () => {
 describe('mergeLibraries', () => {
   it('prefers what the user saved and completes it with the old data', () => {
     const game = (id: string, name: string) => ({ id, name, icon: '', image: '' });
-    expect(
-      mergeLibraries(
-        { ...LIBRARY.initial, game: 'saved', games: [game('a', 'Saved')], hiddenGames: ['x'] },
-        {
-          ...LIBRARY.initial,
-          game: 'old',
-          expansion: 'old',
-          games: [game('a', 'Old'), game('b', 'Old')],
-          hiddenGames: ['x', 'y'],
-        },
-      ),
-    ).toMatchObject({
-      game: 'saved',
-      expansion: 'old',
-      games: [game('a', 'Saved'), game('b', 'Old')],
-      hiddenGames: ['x', 'y'],
+    const expansion = (id: string, name: string) => ({
+      id,
+      gameId: 'g',
+      name,
+      query: '',
+      series: '',
+      logo: '',
+      releases: [],
+      ideal: 6,
+      max: 7,
+      rates: {},
     });
+    const library = (name: string, ids: string[]) => {
+      const record = <T>(value: T) => Object.fromEntries(ids.map((id) => [id, value]));
+      return {
+        games: ids.map((id) => game(id, name)),
+        gameEdits: record({ name, icon: '', image: '' }),
+        hiddenGames: ids,
+        expansions: ids.map((id) => expansion(id, name)),
+        expansionEdits: record({ name }),
+        game: name,
+        expansion: name,
+        lastExpansions: record(name),
+        recentExpansions: ids,
+      };
+    };
+    const both = <T>(saved: T, old: T) => ({ a: saved, b: old });
+    const saved = library('Saved', ['a']);
+    const old = library('Old', ['a', 'b']);
+    expect(mergeLibraries(saved, old)).toEqual({
+      games: [game('a', 'Saved'), game('b', 'Old')],
+      gameEdits: both(saved.gameEdits['a'], old.gameEdits['b']),
+      hiddenGames: ['a', 'b'],
+      expansions: [expansion('a', 'Saved'), expansion('b', 'Old')],
+      expansionEdits: both({ name: 'Saved' }, { name: 'Old' }),
+      game: 'Saved',
+      expansion: 'Saved',
+      lastExpansions: both('Saved', 'Old'),
+      recentExpansions: ['a', 'b'],
+    });
+    expect(mergeLibraries(LIBRARY.initial, old)).toEqual(old);
+  });
+});
+
+describe('mergeCalendars', () => {
+  it('joins both without repeating', () => {
+    const entry = (id: string, title: string) => ({ id, title, date: '', color: '' });
+    expect(
+      mergeCalendars(
+        { mine: [entry('a', 'Saved')], hidden: ['x', 'y'] },
+        { mine: [entry('a', 'Old'), entry('b', 'Old')], hidden: ['y', 'z'] },
+      ),
+    ).toEqual({ mine: [entry('a', 'Saved'), entry('b', 'Old')], hidden: ['x', 'y', 'z'] });
+  });
+});
+
+describe('mergeNews', () => {
+  it('joins both without repeating', () => {
+    const web = (url: string, name: string) => ({ url, name });
+    expect(
+      mergeNews(
+        { mine: [web('a', 'Saved')], hidden: ['x', 'y'] },
+        { mine: [web('a', 'Old'), web('b', 'Old')], hidden: ['y', 'z'] },
+      ),
+    ).toEqual({ mine: [web('a', 'Saved'), web('b', 'Old')], hidden: ['x', 'y', 'z'] });
   });
 });

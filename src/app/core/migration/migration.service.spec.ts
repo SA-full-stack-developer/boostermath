@@ -160,7 +160,8 @@ describe('MigrationService', () => {
 
   it('keeps what the user saved before a late migration', async () => {
     put(V1);
-    const { calendar } = userData();
+    const { calendar, preferences } = userData();
+    preferences.save({ isHelpOpen: false, hasSeenNotice: true });
     const open = userData().expansion('a');
     const mine = { id: 'new', date: '2026-03-03', title: 'New', color: '#000' };
     calendar.save({ mine: [mine], hidden: ['x'] });
@@ -189,5 +190,6 @@ describe('MigrationService', () => {
     expect(open.value().findings.map(({ shop }) => shop)).toEqual(['New', 'Shop']);
     expect(calendar.value().mine.map(({ id }) => id)).toEqual(['new', 'm']);
     expect(calendar.value().hidden).toEqual(['x']);
+    expect(preferences.value()).toEqual({ isHelpOpen: false, hasSeenNotice: true });
   });
 });

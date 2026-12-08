@@ -14,14 +14,13 @@ Rama `feature/data-layer`. [Spec](../specs/data-layer.md) · [Plan](../plans/dat
 ## T001 a T006 — 2026-12-08
 
 - Estado: completas, lista para integrar.
-- Rojo y verde: primero fallaron 8 pruebas (T001), 10 (T002) y 38 (T003 a T005); ahora pasan 275.
+- Rojo y verde: primero fallaron 8 pruebas (T001), 10 (T002) y 38 (T003 a T005); ahora pasan 277.
 - Riesgo 2 por la migración: tres revisores, sin bloqueos.
 
 ## Documentación — 2026-12-08
 
 - `/documentar data-layer` revisado: `index.md`, `arquitectura.md` (§5.2) y `decisions.md` (ADR-033) actualizados en la rama.
 - Vault de Obsidian sincronizado: índice, arquitectura y decisiones.
-- Sin commit, sin push y sin PR; la rama sigue lista para integrar.
 
 ## Decidido
 

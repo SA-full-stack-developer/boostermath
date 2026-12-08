@@ -6,14 +6,14 @@ tags: [sdd, verification]
 timestamp: 2026-12-08T21:30:00Z
 topic: sdd
 slug: data-layer
-source_state: eeeeb32 (dirty; todos los cambios van en el commit de data-layer)
+source_state: 6be69ff (dirty; solo faltaban las pruebas y los documentos del commit siguiente)
 ---
 
 # Verificación — Catálogo y datos del usuario
 
 **Veredicto: PASS** (2026-12-08). [Spec](../specs/data-layer.md) · [Plan](../plans/data-layer.md)
 
-`npm run check` termina con 0: 275 pruebas unitarias, 24 de navegador y 2 de accesibilidad. `npm audit`: 0 vulnerabilidades. Sin dependencias nuevas y `old/` sin cambios.
+`npm run check` termina con 0: 277 pruebas unitarias, 24 de navegador y 2 de accesibilidad. `npm audit`: 0 vulnerabilidades. Sin dependencias nuevas y `old/` sin cambios.
 
 | Criterio | Evidencia | Resultado |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ source_state: eeeeb32 (dirty; todos los cambios van en el commit de data-layer)
 | AC14 | Las tres protecciones, alteradas una a una, hacen fallar alguna prueba | PASS |
 | AC15 | `npm run check` | PASS |
 
-**Revisión:** riesgo 2, tres revisores, una ronda. Sin bloqueos; dos `should-fix` corregidos y comprobados con mutaciones. La corrección no tuvo segunda ronda.
+**Revisión:** riesgo 2, tres revisores por ronda, sin bloqueos. La primera pidió una prueba y una regla de estilo; la de cierre, más pruebas para datos guardados antes de migrar. Todo corregido y comprobado con mutaciones.
 
 **Tareas:** T001 a T006 cumplen su «hecho cuando».
 
