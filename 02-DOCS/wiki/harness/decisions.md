@@ -48,3 +48,17 @@
 - Seguridad: leídas enteras, sin instrucciones maliciosas, texto oculto ni scripts. De `codebase-design` se excluye `agents/openai.yaml`.
 - Prioridad: mandan la constitución y `AGENTS.md`. En concreto, no se aplica de `web-design-guidelines` la detección del idioma (ADR-029), los títulos con mayúsculas a la inglesa ni lo específico de React; de `codebase-design`, no se cambian los nombres propios de Angular (componente, servicio) ni se borran tests sin aprobación.
 - Consecuencia: se versionan en `.claude/skills/`; una versión nueva exige otra revisión.
+
+## 2026-12-08 — Sincronización de RSC apagada
+
+- Contexto: RSC hacía commits y subidas automáticas de documentos, y mezcló los de `price-rule` en `feature/reglas-codigo`.
+- Decisión: apagarla con `rsc knowledge-sync off` (decisión del usuario). Sustituye a la decisión del 2026-12-07 de mantenerla activa.
+- Por qué: sirve para equipos y el proyecto lo lleva una sola persona.
+- Consecuencia: los documentos llegan a `develop` solo con las PR. La rama `rsc/knowledge` se conserva porque `tools/check-docs-sync.mjs` la necesita.
+
+## 2026-12-08 — La skill `angular` se retira de nuevo
+
+- Contexto: `angular` reapareció al ejecutar `rsc knowledge-sync off`.
+- Decisión: desinstalarla y mantener solo `angular-developer` (decisión del usuario).
+- Por qué: desaconseja Signal Forms y contradice la constitución.
+- Consecuencia: tras usar un comando de RSC que cambie la configuración, hay que comprobar que no ha vuelto.

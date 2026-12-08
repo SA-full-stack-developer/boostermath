@@ -154,9 +154,10 @@ Problema actual: el cruce es por **nombre**. En Angular:
 Funciones puras en `core/domain/pricing/`:
 
 ```ts
-computeExtras(product, includeExtras): number
-pricePerPack(price, extras, packs): number | null
-verdict(pricePerPack, ideal, max): 'ok' | 'wa' | 'ko'
+computeExtras(extras, language, hasExtras)  // euros
+pricePerPack(price, extras, packs)          // euros o null
+verdict(pricePerPack, ideal, max)           // 'ok', 'wa', 'ko' o null
+evaluatePrice(input)                        // resultado completo o null
 ```
 
 Sin DOM, sin `localStorage`, con parámetros explícitos. Test unitario obligatorio.

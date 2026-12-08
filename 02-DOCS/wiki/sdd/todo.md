@@ -133,12 +133,12 @@ actualizado: 2026-12-08
 
 ### 1.3 Dominio de precios
 
-- [ ] `computeExtras` `[CREAR]`
-- [ ] `pricePerPack` `[CREAR]`
-- [ ] `verdict` (verde/ámbar/rojo) `[CREAR]`
-- [ ] Regla de 0 sobres vs PVP `[CREAR]`
-- [ ] Tests con casos límite (coma decimal, sin PVP, extras off) `[CREAR]`
-- [ ] Spec `price-rule` aprobada `[RSC]`
+- [x] `computeExtras` `[CREAR]`
+- [x] `pricePerPack` `[CREAR]`
+- [x] `verdict` (verde/ámbar/rojo) `[CREAR]`
+- [x] Regla de 0 sobres vs PVP `[CREAR]`
+- [x] Tests con casos límite (coma decimal, sin PVP, extras off) `[CREAR]`
+- [x] Spec `price-rule` aprobada `[RSC]`
 
 ### 1.4 Catálogo y productos
 

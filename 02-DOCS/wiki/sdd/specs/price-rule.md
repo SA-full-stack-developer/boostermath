@@ -7,12 +7,13 @@ timestamp: 2026-12-08T12:00:00Z
 topic: sdd
 slug: price-rule
 branch: feature/price-rule
-status: draft
+status: approved
+approved: 2026-12-08
 ---
 
 # Spec — Regla de precios
 
-> Slug: `price-rule` · Status: draft · Created: 2026-12-08
+> Slug: `price-rule` · Status: approved · Created: 2026-12-08 · Approved: 2026-12-08
 > Inherits: [constitution](../constitution.md)
 
 ## Problem & why
@@ -72,7 +73,7 @@ Referencia, con Ideal 6 € y Máximo 7,50 €:
 
 - RF-011 a RF-017, RF-021 y [App actual](../../product/app-actual.md) §6.1 y §6.2.
 - Art. 4.4: la regla no depende de ninguna pantalla. Art. 7.1: pruebas con casos límite.
-- **Cambia RF-017**, por decisión del usuario (2026-12-08): el punto separa miles y la coma, decimales. RF-017 se actualiza al aprobar esta spec.
+- **Cambia RF-017**, por decisión del usuario (2026-12-08): el punto separa miles y la coma, decimales. RF-017 ya recoge el cambio.
 
 ## How it proves it
 
@@ -124,3 +125,4 @@ Una prueba automática por cada criterio y por cada fila de la tabla. Para compr
 
 - 2026-12-08: el usuario eligió el formato de miles y decimales, que mande el Máximo, que el precio por sobre no baje de 0 y piloto automático para las fases posteriores a la spec.
 - 2026-12-08: el usuario confirmó las suposiciones sobre el inglés y los miles automáticos, y rechazó omitir la cobertura: exige al menos un 90 % (AC11).
+- 2026-12-08: el usuario aprobó la spec y `@vitest/coverage-v8` 5.1.2.

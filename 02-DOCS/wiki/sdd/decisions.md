@@ -48,6 +48,7 @@ actualizado: 2026-12-08
 | ADR-028 | OpenCode como terminal auxiliar de documentación | aprobada |
 | ADR-029 | Una sola URL para ambos idiomas | aprobada |
 | ADR-030 | MCPs instalados en fase 1 | aprobada |
+| ADR-031 | Reglas de `price-rule` que cambian la app antigua | aprobada |
 
 ---
 
@@ -399,11 +400,11 @@ actualizado: 2026-12-08
 
 ## ADR-031 — Reglas de `price-rule` que cambian la app antigua
 
-**Estado:** propuesta (2026-12-08). Se aprueba con la [spec](specs/price-rule.md). Cambia RF-017.
+**Estado:** aprobada (2026-12-08), con la [spec](specs/price-rule.md). Cambia RF-017.
 
 **Contexto:** la app antigua lee mal los precios con miles, da veredictos contradictorios si Ideal supera al Máximo y muestra precios por sobre negativos.
 
-**Decisión:** el punto separa miles y la coma, decimales. Si Ideal supera al Máximo, manda el Máximo. El precio por sobre no baja de 0.
+**Decisión:** el punto separa miles y la coma, decimales. Si Ideal supera al Máximo, manda el Máximo. El precio por sobre no baja de 0. La regla de precios exige al menos un 90 % de cobertura, medida con `@vitest/coverage-v8` 5.1.2.
 
 **Consecuencias:** `17.99` deja de ser un precio válido. Los productos cuyos extras superan el precio empatan a 0.
 
