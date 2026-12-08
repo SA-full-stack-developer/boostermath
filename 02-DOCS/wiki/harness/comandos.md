@@ -32,6 +32,8 @@ El comando vive en `.opencode/command/documentar.md`. No toca código, specs, pl
 | `angular-developer` | Guía oficial de Angular 22: componentes, signals, Signal Forms y rutas. |
 | `vitest` | Tests unitarios con Vitest 5. |
 | `ngrx-signals` | Estado con NgRx Signals, cuando se incorpore. |
+| `codebase-design` | Diseño de módulos sencillos por fuera y fáciles de probar. Nueva (2026-12-08). |
+| `web-design-guidelines` | Revisa la interfaz con una lista concreta: formularios, foco, animación y textos. Nueva (2026-12-08). |
 | `typescript` | TypeScript estricto, tipos y errores. |
 | `testing-web` | Tests unitarios y de componentes. |
 | `e2e-testing` | Recorridos de navegador con Playwright. |
@@ -64,6 +66,18 @@ El comando vive en `.opencode/command/documentar.md`. No toca código, specs, pl
 | `connect-tool` | Conecta una herramienta externa con diagnóstico y prueba. |
 | `automation-strategy` | Decide si merece la pena automatizar un proceso. |
 | `source-grounded-development` | Verifica versiones y comportamiento en fuentes primarias. |
+
+## Skills valoradas y descartadas
+
+Revisadas el 2026-12-08. No están instaladas.
+
+| Skill | Por qué no |
+| --- | --- |
+| `find-skills` | Ya lo hace `suggest`. Además, propone instalar sin pedir confirmación. |
+| `agent-browser` | Ya lo hacen los MCP `playwright` y `chrome-devtools`. Exige instalar otro programa en el equipo. |
+| `frontend-design` | Se solapa con `design`, que además comprueba el resultado en un navegador. |
+| `ui-taste` | Se solapa con `design` y ofrece un servicio de pago. |
+| `code-review` | Choca con el `/code-review` de Claude Code, y `/review` ya compara con la spec. |
 
 ## Comandos que no tienes instalados
 

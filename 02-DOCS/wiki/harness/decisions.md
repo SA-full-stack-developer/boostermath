@@ -39,3 +39,12 @@
 - Decisión: marcar `0ee90e0`, `4697221` y `d44d79c` como subidos en `.rsc/knowledge-sync.json` (decisión del usuario).
 - Por qué: la sincronización sigue activa y RSC sigue protegiendo `main`.
 - Consecuencia: el arreglo es local y se pierde si RSC reinicia ese archivo. `/nueva-tarea` lo comprueba con `tools/check-docs-sync.mjs`. No cubre la vuelta a ramas antiguas; `/estado` avisa si ocurre.
+
+## 2026-12-08 — Skills externas codebase-design y web-design-guidelines
+
+- Contexto: el usuario pidió valorar siete skills e instalar las interesantes.
+- Decisión: se instalan `codebase-design` y `web-design-guidelines`. Se descartan `find-skills`, `agent-browser`, `frontend-design`, `ui-taste` y `code-review`; los motivos están en [Comandos y skills](comandos.md).
+- Origen: `mattpocock/skills` en `9169c92c5e536f285f006f878095963b4afc675e`; `vercel-labs/agent-skills` en `5a37a6329fbad3666c3207392a6a7c0110e92efb`. Ambas con licencia MIT.
+- Seguridad: leídas enteras, sin instrucciones maliciosas, texto oculto ni scripts. De `codebase-design` se excluye `agents/openai.yaml`.
+- Prioridad: mandan la constitución y `AGENTS.md`. En concreto, no se aplica de `web-design-guidelines` la detección del idioma (ADR-029), los títulos con mayúsculas a la inglesa ni lo específico de React; de `codebase-design`, no se cambian los nombres propios de Angular (componente, servicio) ni se borran tests sin aprobación.
+- Consecuencia: se versionan en `.claude/skills/`; una versión nueva exige otra revisión.

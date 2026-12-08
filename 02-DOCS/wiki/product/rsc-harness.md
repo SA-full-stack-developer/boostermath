@@ -41,7 +41,7 @@ Datos del harness (verificados en el manifiesto 4.2.3):
 - Instalación: `npx @ericrisco/rsc@latest onboard`.
 - 19 asistentes soportados; el oficial aquí es **Claude Code**.
 - Catálogo 4.2.3: 273 skills, 34 agentes y 53 comandos.
-- Instalado en BoosterMath: 46 skills (43 de RSC y 3 externas), 6 agentes y 8 comandos (6 de RSC y 2 propios); hooks y memoria activos.
+- Instalado en BoosterMath: 48 skills (43 de RSC y 5 externas), 6 agentes y 8 comandos (6 de RSC y 2 propios); hooks y memoria activos.
 - En Claude Code crea `.claude/skills/`, `.claude/agents/`, `.claude/commands/` y `.claude/settings.json` con hooks.
 - Las skills reales viven una vez en `.rsc/skills/`; cada asistente enlaza a ellas.
 - Los hooks y guards duros solo se ejecutan en Claude Code. En otros asistentes las reglas viajan por skills, `AGENTS.md` y memoria, pero no hay bloqueo automático.
@@ -315,7 +315,7 @@ Reglas:
 
 `harness`, `suggest`, `init`, `orient`, `ftd`, `asdd`, `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `implement`, `verify`, `review`, `debug`, `ship`, `simplify-code`, `security-audit`, `code-review`, `source-grounded-development`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget`, `worktrees`, `parallel`, `author-skill`.
 
-Stack: `angular-developer`, `vitest`, `ngrx-signals` (externas, versionadas en `.claude/skills/`), `typescript`, `testing-web`, `e2e-testing`, `accessibility`, `performance`, `seo-geo`, `design`, `ux`, `translation-l10n`, `technical-writing`, `github-actions`, `deployment`.
+Stack: `angular-developer`, `vitest`, `ngrx-signals`, `codebase-design`, `web-design-guidelines` (externas, versionadas en `.claude/skills/`), `typescript`, `testing-web`, `e2e-testing`, `accessibility`, `performance`, `seo-geo`, `design`, `ux`, `translation-l10n`, `technical-writing`, `github-actions`, `deployment`.
 
 > [!note] Estado
 > Las skills de stack ya están instaladas. `code-review`, `decision-records`, `knowledge-ops`, `continuous-learning`, `context-budget` y `author-skill` siguen pendientes de valorar; se añaden con `npx @ericrisco/rsc add <id>`.
