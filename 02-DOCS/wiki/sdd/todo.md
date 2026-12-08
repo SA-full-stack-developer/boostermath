@@ -67,7 +67,7 @@ actualizado: 2026-12-08
 - [x] Crear `02-DOCS/wiki/sdd/config.yaml` `[RSC]`
 - [x] Configurar tiers de modelos sin fijar IDs en docs `[ADAPTAR]`
 - [x] Definir `models.enabled` (por defecto `false`) `[ADAPTAR]`
-- [ ] Configurar MCPs de fase 1 en `.mcp.json` `[CREAR]` — pendiente; no bloquea `bootstrap`
+- [x] Configurar MCPs de fase 1 en `.mcp.json` `[CREAR]` (ADR-030)
 - [x] Probar `specify`/`plan` con una spec pequeña `[RSC]`
 - [x] Confirmar que `/ship` de Claude Code no colisiona con `/rsc-ship` `[RSC]`
 
