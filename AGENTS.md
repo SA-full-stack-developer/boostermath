@@ -35,6 +35,14 @@ No inventar requisitos ni decisiones que no estén en esos documentos. Si falta 
 - No hacer commit ni push salvo petición explícita del usuario.
 - No escribir secretos en el repositorio; usar variables de entorno y `01-TOOLS/`.
 
+## Reglas de código
+
+Antes de escribir código o un plan, lee entero `02-DOCS/wiki/product/arquitectura.md` (§9, §10 y §12 son las reglas de código). Buscar palabras sueltas no vale.
+
+- Copia las reglas de §9, §10 y §12 que apliquen en las restricciones globales de cada plan.
+- Entrega `REVIEW.md` y esos apartados a cada revisor.
+- Si una regla no se puede cumplir, para y pregunta.
+
 ## Flujo de trabajo
 
 - Feature o cambio sustancial: `specify` → `clarify` → `plan` → `tasks` → `analyze` → `implement` → `verify` + `review` → `ship`.

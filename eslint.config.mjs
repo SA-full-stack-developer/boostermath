@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import angular from 'angular-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
+import noInferableReturn from './tools/eslint-inferable-return.mjs';
 
 export default defineConfig(
   globalIgnores([
@@ -41,6 +42,7 @@ export default defineConfig(
       angular.configs.tsRecommended,
     ],
     processor: angular.processInlineTemplates,
+    plugins: { local: { rules: { 'no-inferable-return': noInferableReturn } } },
     rules: {
       '@angular-eslint/component-selector': [
         'error',
@@ -50,6 +52,7 @@ export default defineConfig(
         'error',
         { type: 'attribute', prefix: 'app', style: 'camelCase' },
       ],
+      'local/no-inferable-return': 'error',
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
     },
   },
