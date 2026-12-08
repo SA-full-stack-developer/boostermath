@@ -259,4 +259,57 @@ describe('StorageService', () => {
     changeElsewhere(VALID);
     expect(notes.value()).toEqual(['start']);
   });
+
+  describe('saving several at once', () => {
+    const OTHER = 'boostermath.v2.other';
+    const NEW = '{"v":2,"data":["new"]}';
+    const texts = new Map([
+      [KEY, NEW],
+      [OTHER, NEW],
+    ]);
+    const saveAll = () => TestBed.inject(StorageService).saveAll(texts);
+    const failAt = (key: string) => {
+      const write = Storage.prototype.setItem;
+      return vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+        this: Storage,
+        name,
+        text,
+      ) {
+        if (name === key && text === NEW) throw new DOMException('full', 'QuotaExceededError');
+        write.call(this, name, text);
+      });
+    };
+
+    it('AC11 writes them all and shows them where they were open', () => {
+      const notes = open();
+      expect(saveAll()).toBe(true);
+      expect({ ...localStorage }).toEqual({ [KEY]: NEW, [OTHER]: NEW });
+      expect(notes.value()).toEqual(['new']);
+    });
+
+    it.each<Record<string, string>>([{}, { [KEY]: VALID }, { [KEY]: VALID, [OTHER]: VALID }])(
+      'AC11 leaves %o as it was when one fails',
+      (before) => {
+        for (const [key, text] of Object.entries(before)) localStorage.setItem(key, text);
+        const notes = open();
+        failAt(OTHER);
+        expect(saveAll()).toBe(false);
+        expect({ ...localStorage }).toEqual(before);
+        expect(notes.value()).toEqual(KEY in before ? ['kept'] : ['start']);
+      },
+    );
+
+    it('AC11 fails with a blocked storage', () => {
+      block();
+      expect(saveAll()).toBe(false);
+    });
+
+    it('lists and reads by prefix', () => {
+      localStorage.setItem(KEY, VALID);
+      localStorage.setItem('elsewhere', 'x');
+      const storage = TestBed.inject(StorageService);
+      expect(storage.keys('boostermath.')).toEqual([KEY]);
+      expect(storage.read(KEY)).toBe(VALID);
+    });
+  });
 });

@@ -1,12 +1,13 @@
 import { DOCUMENT, DestroyRef, Injectable, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { filter, fromEvent } from 'rxjs';
+import { Subject, filter, fromEvent, map, merge } from 'rxjs';
 import { StoredDefinition, decode, encode } from './stored-data';
 
 @Injectable({ providedIn: 'root' })
 export class StorageService {
   private readonly _window = inject(DOCUMENT).defaultView;
   private readonly _destroyRef = inject(DestroyRef);
+  private readonly _saved = new Subject<string>();
 
   open<T>(definition: StoredDefinition<T>) {
     const value = signal(definition.initial);
@@ -57,9 +58,10 @@ export class StorageService {
 
     refresh();
     if (this._window) {
-      fromEvent<StorageEvent>(this._window, 'storage')
+      const changes = fromEvent<StorageEvent>(this._window, 'storage').pipe(map(({ key }) => key));
+      merge(changes, this._saved)
         .pipe(
-          filter(({ key }) => key === null || key === definition.key),
+          filter((key) => key === null || key === definition.key),
           takeUntilDestroyed(this._destroyRef),
         )
         .subscribe(refresh);
@@ -71,6 +73,36 @@ export class StorageService {
       hasSaveFailed: hasSaveFailed.asReadonly(),
       save,
     };
+  }
+
+  read(key: string) {
+    return this._storage.getItem(key);
+  }
+
+  keys(prefix: string) {
+    return Object.keys(this._storage).filter((key) => key.startsWith(prefix));
+  }
+
+  saveAll(texts: ReadonlyMap<string, string>) {
+    const previous = new Map<string, string | null>();
+    try {
+      for (const [key, text] of texts) {
+        previous.set(key, this._storage.getItem(key));
+        this._storage.setItem(key, text);
+      }
+    } catch {
+      this._restore(previous);
+      return false;
+    }
+    for (const key of texts.keys()) this._saved.next(key);
+    return true;
+  }
+
+  private _restore(previous: ReadonlyMap<string, string | null>) {
+    for (const key of previous.keys()) this._storage.removeItem(key);
+    for (const [key, text] of previous) {
+      if (text !== null) this._storage.setItem(key, text);
+    }
   }
 
   private get _storage() {

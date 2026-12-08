@@ -1,0 +1,42 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
+import { readCalendar, readExpansion, readGames, readNews } from './catalog';
+
+@Injectable({ providedIn: 'root' })
+export class CatalogRepository {
+  private readonly _http = inject(HttpClient);
+
+  load() {
+    return forkJoin({
+      games: this._read('games.json', readGames),
+      calendar: this._read('calendario.json', readCalendar),
+      news: this._read('noticias.json', readNews),
+    }).pipe(
+      switchMap(({ games, calendar, news }) => {
+        const listed = games.value ?? [];
+        const reads = listed.flatMap(({ game, files }) =>
+          files.map((file) => this._read(file, (raw) => readExpansion(raw, game.id))),
+        );
+        return (reads.length ? forkJoin(reads) : of([])).pipe(
+          map((expansions) => ({
+            games: listed.map(({ game }) => game),
+            expansions: expansions.flatMap(({ value }) => value ?? []),
+            calendar: calendar.value ?? [],
+            news: news.value ?? [],
+            missing: [games, calendar, news, ...expansions]
+              .filter(({ value }) => value === null)
+              .map(({ file }) => file),
+          })),
+        );
+      }),
+    );
+  }
+
+  private _read<T>(file: string, read: (raw: unknown) => T | null) {
+    return this._http.get<unknown>(`data/${file}`).pipe(
+      map((raw) => ({ file, value: read(raw) })),
+      catchError(() => of({ file, value: null })),
+    );
+  }
+}

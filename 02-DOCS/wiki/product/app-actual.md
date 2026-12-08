@@ -173,6 +173,7 @@ Namespace actual: `boostermath.v1.`
 | `boostermath.v1.meta` | `{ cur, last, recent, custom, games, gameOv, hiddenGames, expOv, game }` |
 | `boostermath.v1.ui` | Estado de interfaz (vista activa, filtros, orden, etc.) |
 | `boostermath.v1.news` | `{ mine: [...], hidden: [...] }` |
+| `boostermath.v1.cal` | Calendario: `{ mine: [...], hidden: [...] }` |
 | `boostermath.v1.s.<expansionId>` | Estado completo de una expansión |
 
 ### 5.1 Estado de una expansión (`s.<expansionId>`)
@@ -190,7 +191,7 @@ Namespace actual: `boostermath.v1.`
   dates: {},             // producto -> fecha de salida
   sealed: {},            // producto -> true si está obtenido
   wish: {},              // producto -> true si está en wishlist
-  fav: {},               // producto -> true si es favorito
+  fav: {},               // producto -> true o número de prioridad si es favorito
   obs: {},               // producto -> observaciones
   fx: {}                 // tipos de cambio
 }
@@ -214,7 +215,7 @@ Namespace actual: `boostermath.v1.`
 
 ### 5.3 Marcas y estado global
 
-- `fav`, `wish`, `sealed` y `noex` son diccionarios `nombreProducto -> true`.
+- `fav`, `wish`, `sealed` y `noex` son diccionarios `nombreProducto -> true`; en `fav` el valor puede ser la prioridad.
 - Las vistas globales recorren todas las expansiones y cruzan por `nombreProducto`.
 - El nombre de producto es la **clave natural** actual. En Angular conviene introducir un `productId` estable y migrar por nombre.
 
