@@ -37,6 +37,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (aprobada) |
 | [Revisión: skills del harness](sdd/reviews/harness-skills.md) | Tres revisores, sin bloqueos |
 | [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (aprobada) |
+| [Revisión: comandos propios](sdd/reviews/comandos.md) | Dos rondas de tres revisores, sin bloqueos |
 
 ## Estado
 
