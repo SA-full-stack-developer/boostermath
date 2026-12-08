@@ -397,6 +397,20 @@ actualizado: 2026-12-08
 
 ---
 
+## ADR-031 — Reglas de `price-rule` que cambian la app antigua
+
+**Estado:** propuesta (2026-12-08). Se aprueba con la [spec](specs/price-rule.md). Cambia RF-017.
+
+**Contexto:** la app antigua lee mal los precios con miles, da veredictos contradictorios si Ideal supera al Máximo y muestra precios por sobre negativos.
+
+**Decisión:** el punto separa miles y la coma, decimales. Si Ideal supera al Máximo, manda el Máximo. El precio por sobre no baja de 0.
+
+**Consecuencias:** `17.99` deja de ser un precio válido. Los productos cuyos extras superan el precio empatan a 0.
+
+**Alternativas:** copiar la app antigua; aceptar coma o punto como decimal. Descartadas por el usuario.
+
+---
+
 ## Plantilla para nuevas decisiones
 
 ```md
