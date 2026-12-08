@@ -17,7 +17,7 @@
     "check:style": "eslint . --max-warnings 0 && prettier --check .",
     "check:layers": "eslint src --config eslint.layers.config.mjs --max-warnings 0",
     "check:build": "tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.e2e.json && ng build",
-    "check:unit": "node --test tools/check-docs-sync.test.mjs && ng test --watch=false",
+    "check:unit": "node --test tools/check-docs-sync.test.mjs tools/eslint-inferable-return.test.mjs && ng test --watch=false",
     "check:i18n": "node tools/check-i18n.mjs",
     "check:e2e": "ng build && playwright test --project=e2e",
     "check:a11y": "ng build && playwright test --project=a11y",

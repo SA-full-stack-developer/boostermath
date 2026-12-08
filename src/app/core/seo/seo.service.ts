@@ -24,7 +24,7 @@ export class SeoService {
   private readonly _meta = inject(Meta);
   private readonly _title = inject(Title);
 
-  apply(page: SeoPage, language: Language): void {
+  apply(page: SeoPage, language: Language) {
     this._document.documentElement.lang = language;
     this._clear();
     if (page === 'home') this._describeHome(language);

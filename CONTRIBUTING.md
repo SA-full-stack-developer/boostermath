@@ -21,6 +21,8 @@ Los cambios llegan a `develop` mediante una pull request. `main` conserva la web
 | O8 Metadatos | `npm run check:meta` | Los metadatos de la portada no son los aprobados |
 | O9 Secretos | `npm run check:secrets` | Aparece un secreto en los ficheros o en el historial |
 
+O1 también falla si se anota un tipo de retorno que TypeScript ya infiere (Arquitectura §10.3). Si no puede inferirlo, se escribe.
+
 `npx prettier --write .` corrige el formato. Para ver la app compilada: `npm run build` y `npm run preview`.
 
 Si O9 encuentra un secreto real, revócalo primero: borrarlo del código no basta.

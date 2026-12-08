@@ -251,7 +251,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 1. `inject()` siempre; privados con `_`.
 2. `DestroyRef` como campo fuera del constructor; `takeUntilDestroyed()` sin args en constructor, con `this._destroyRef` fuera.
-3. Tipos inferidos siempre que se pueda; no anotar lo que TypeScript infiere; retornos de privados sin anotar.
+3. Tipos inferidos siempre que se pueda; no anotar lo que TypeScript infiere, tampoco en los retornos de privados. Si no puede inferir el tipo, o infiere otro distinto, tipo explícito.
 4. `signal`, `computed`, `linkedSignal`, `resource`/`rxResource`/`httpResource`, Signal Forms. Prohibido `FormGroup` y `BehaviorSubject` para estado.
 5. En HTML: `@let` para valores solo de plantilla; `ng-template` solo si se usa 2+ veces.
 6. Sin funciones que solo llamen a otra.
