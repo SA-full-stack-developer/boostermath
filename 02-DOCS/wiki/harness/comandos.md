@@ -35,6 +35,8 @@ El comando vive en `.opencode/command/documentar.md`. No toca código, specs, pl
 | `/resume-session` | Recupera la memoria de una sesión anterior. |
 | `/rsc-ship` | Cierra y entrega una rama verificada. Es el `/ship` de RSC. |
 | `/typescript-review` | Revisión específica de TypeScript. |
+| `/estado` | Propio. Resume rama, PR, documentos y siguiente paso, sin cambiar nada. |
+| `/nueva-tarea <nombre>` | Propio. Abre `feature/<nombre>` desde `develop` y empieza la spec. Solo lo lanza la persona. |
 
 ## Skills SDD que se invocan como comando
 

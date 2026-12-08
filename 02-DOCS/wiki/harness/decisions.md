@@ -31,3 +31,11 @@
 - Origen: `angular/skills` en `00efca744f89d9d3ccef94d1836ad77a50197ea8`; `antfu/skills` en `891e3274dce6202665d6ad8bf5c5e629c102f31f`; `danielsogl/skills` en `63095ae4bf894465f6c1279a07a5e226377f5502`.
 - Seguridad: búsqueda automática y lectura completa de los 72 archivos en la revisión, sin código malicioso encontrado. De `ngrx-signals` se excluyen `README.md` y `evals/`, que contiene un script.
 - Consecuencia: se versionan en `.claude/skills/` y RSC no las actualiza; una versión nueva exige otra revisión. Instalar `ngrx-signals` no añade la dependencia NgRx, que sigue aplazada.
+
+## 2026-12-07 — Evitar que la sincronización retroceda documentos
+
+- Contexto: al cambiar de rama, RSC 4.2.3 comparó con `main`, muy por detrás de `develop`, y volvió a subir commits antiguos a `rsc/knowledge`.
+- Opciones: marcar los commits antiguos como subidos; usar `develop` como referencia; vigilar sin cambiar nada.
+- Decisión: marcar `0ee90e0`, `4697221` y `d44d79c` como subidos en `.rsc/knowledge-sync.json` (decisión del usuario).
+- Por qué: la sincronización sigue activa y RSC sigue protegiendo `main`.
+- Consecuencia: el arreglo es local y se pierde si RSC reinicia ese archivo. `/nueva-tarea` lo comprueba con `tools/check-docs-sync.mjs`. No cubre la vuelta a ramas antiguas; `/estado` avisa si ocurre.
