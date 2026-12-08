@@ -40,7 +40,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: regla de precios](sdd/verifications/price-rule-2026-12-08.md) | Cierre de AC1 a AC11 (PASS) |
 | [Spec: guardado local](sdd/specs/storage.md) | Guardar los datos del usuario sin pérdidas (aprobada) |
 | [Plan: guardado local](sdd/plans/storage.md) | Diseño técnico y tareas (aprobado en piloto automático) |
-| [Progreso: guardado local](sdd/progress/storage.md) | Tareas y decisiones por revisar |
+| [Progreso: guardado local](sdd/progress/storage.md) | Tareas completas e integrado en `develop` (PR #11) |
 | [Verificación: guardado local](sdd/verifications/storage-2026-12-08.md) | Cierre de AC1 a AC13 (PASS) |
 | [Análisis: guardado local](sdd/analysis/storage.md) | Contraste de spec, plan y tareas (GATE: PASS) |
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
@@ -62,8 +62,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3) y `comandos` (PR #4).
-- `price-rule` verificada, pendiente de integrar.
+- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10) y `storage` (PR #11).
+- `storage` implementada, verificada (AC1–AC13 PASS) e integrada; siguiente spec recomendada: `data-layer`.
 
 ## Orden de lectura para el agente
 
