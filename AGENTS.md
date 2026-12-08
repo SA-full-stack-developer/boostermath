@@ -50,6 +50,20 @@ Antes de escribir código o un plan, lee entero `02-DOCS/wiki/product/arquitectu
 - Actualizar `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones.
 - El vault de Obsidian es espejo de la documentación; no es la fuente de verdad.
 
+### Documentar antes de la PR (lo lanza Claude)
+
+1. Con el código verificado y antes del commit final, Claude ejecuta esto desde la raíz y espera a que termine:
+
+   ```bash
+   opencode run --command documentar <slug> --auto
+   ```
+
+   `<slug>` es el de la rama `feature/<slug>`; nunca `todo`.
+2. Claude revisa con `git diff` lo que ha escrito OpenCode, comprueba el vault y corrige lo que esté mal.
+3. Los documentos van en la misma PR que el código. Los textos dicen «lista para integrar»; si ya está integrada se consulta en GitHub.
+
+Tras el merge no se documenta otra vez. Si OpenCode falla, Claude avisa y pregunta antes de abrir la PR.
+
 ## MCP pendientes
 
 Avisa al usuario, sin esperar a que lo pida, cuando una tarea llegue a uno de estos momentos. Antes de instalar: su aprobación y la auditoría de `01-TOOLS/MCP/README.md`.

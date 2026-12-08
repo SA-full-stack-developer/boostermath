@@ -50,6 +50,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: reglas de código](sdd/specs/reglas-codigo.md) | Qué se comprueba y qué no (aprobada) |
 | [Verificación: reglas de código](sdd/verifications/reglas-codigo-2026-12-08.md) | AC1 a AC6 (PASS) |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
+| [Documentar antes de la PR](ftd/orden-documentar.md) | Una sola PR por tarea y riesgo frente a `develop` |
+| [Progreso: orden-documentar](sdd/progress/orden-documentar.md) | Documentar antes de la PR (lista para integrar) |
 | [Reglas de código](ftd/reglas-codigo.md) | Comprobaciones para que se cumpla Arquitectura §10 |
 
 ## Estado
@@ -64,6 +66,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Spec, plan y análisis de `bootstrap` aprobados.
 - Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10) y `storage` (PR #11).
 - `storage` implementada, verificada (AC1–AC13 PASS) e integrada; siguiente spec recomendada: `data-layer`.
+- FTD `orden-documentar`: documentar antes de la PR y riesgo frente a `origin/develop`; lista para integrar.
 
 ## Orden de lectura para el agente
 

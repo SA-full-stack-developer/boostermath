@@ -28,7 +28,7 @@ actualizado: 2026-12-08
 | Documentar decisiones | OpenCode | `/documentar` |
 | Git: commit, merge, ramas | OpenCode | comandos git |
 | Push | Tu terminal autenticada | `git push` |
-| Cierre | Claude + OpenCode | `/rsc-ship` + `/documentar` |
+| Cierre | Claude (lanza OpenCode) | `opencode run --command documentar <slug> --auto` y después `/rsc-ship` |
 
 ## Flujo paso a paso
 
@@ -104,9 +104,14 @@ El push se lanza en la terminal que tenga credenciales de GitHub.
 
 ### 7. Cierre
 
-- Claude Code: `/rsc-ship`.
-- OpenCode: `/documentar <slug>`.
-- Git: commit de documentación.
+1. Código verificado.
+2. Claude lanza `opencode run --command documentar <slug> --auto` y espera.
+3. Claude revisa lo que ha escrito OpenCode.
+4. Commit de código y documentos, con tu permiso.
+5. Revisores, si la protección los pide.
+6. `/rsc-ship`: subida, PR e integración, con tu permiso.
+
+Todo va en una sola PR. Tras el merge no se documenta otra vez.
 
 ## Handoff entre sesiones
 

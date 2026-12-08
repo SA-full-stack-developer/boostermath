@@ -68,3 +68,16 @@
 - Contexto: `tools/check-docs-sync.mjs` comparaba `develop` con `rsc/knowledge`. Con la sincronización apagada, esa rama queda anticuada y `/nueva-tarea` fallaba siempre.
 - Decisión: retirar el script y sus pruebas (decisión del usuario). `/nueva-tarea` exige que la rama nueva sea idéntica a `origin/develop`; `/estado` deja de informar de los documentos.
 - Consecuencia: si se reactiva la sincronización, hay que recuperar el script del historial. La rama `rsc/knowledge` no se usa.
+
+## 2026-12-08 — Documentar antes de la PR
+
+- Contexto: al documentar `storage` después de integrarla hizo falta otra rama y otra PR. Además, OpenCode cerró decisiones pendientes y dejó el vault a medias.
+- Decisión: documentar con el código verificado, antes de la PR, y que Claude revise el resultado (decisión del usuario).
+- Consecuencia: una sola PR por tarea. Los documentos dicen «lista para integrar», no el número de PR.
+
+## 2026-12-08 — La protección de RSC compara con `develop`
+
+- Contexto: RSC medía el riesgo de cada rama frente a `main`, que conserva la app antigua. Todo salía de nivel 2, incluso un cambio de dos documentos.
+- Decisión: poner `"trunk": "origin/develop"` en `.rsc/sello-config.json` (decisión del usuario).
+- Por qué: las PR van a `develop`. `main` sigue cerrada, porque eso no depende de este ajuste.
+- Consecuencia: el ajuste es local; en un clon o worktree nuevo hay que repetirlo. Al pasar a `main` tras la paridad, hay que revisarlo.
