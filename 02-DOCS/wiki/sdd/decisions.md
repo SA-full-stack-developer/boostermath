@@ -43,7 +43,7 @@ actualizado: 2026-12-08
 | ADR-023 | Documentación canónica en `02-DOCS` | aprobada |
 | ADR-024 | Alcance de `bootstrap` | aprobada |
 | ADR-025 | Metadatos y bloqueo de integración en `bootstrap` | aprobada |
-| ADR-026 | Licencia de PrimeNG 22 | abierta |
+| ADR-026 | Licencia de PrimeNG 22 | cerrada por ADR-034 |
 | ADR-027 | Diseño técnico de `bootstrap` | aprobada |
 | ADR-028 | OpenCode como terminal auxiliar de documentación | aprobada |
 | ADR-029 | Una sola URL para ambos idiomas | aprobada |
@@ -51,6 +51,7 @@ actualizado: 2026-12-08
 | ADR-031 | Reglas de `price-rule` que cambian la app antigua | aprobada |
 | ADR-032 | Alcance de `storage` | aprobada |
 | ADR-033 | Alcance de `data-layer` y limpieza al migrar | aprobada |
+| ADR-034 | Componentes propios y alcance de `catalog` | aprobada |
 
 ---
 
@@ -115,6 +116,8 @@ actualizado: 2026-12-08
 ---
 
 ## ADR-007 — PrimeNG con tema propio
+
+**Estado:** sustituida por ADR-034.
 
 **Contexto:** se necesita una base de componentes accesible y consistente.
 
@@ -334,13 +337,13 @@ actualizado: 2026-12-08
 
 ## ADR-026 — Licencia de PrimeNG 22
 
-**Estado:** abierta. Afecta a ADR-007 y al art. 3 de la constitución.
+**Estado:** cerrada por ADR-034 (2026-12-08).
 
 **Contexto:** `primeng@22.1.6` es comercial y exige clave. La licencia gratuita admite particulares y organizaciones pequeñas, y pide renovarla cada año. Sin clave válida puede mostrar un aviso.
 
 **Opciones:** aceptar la licencia gratuita; usar otra biblioteca; crear los componentes necesarios.
 
-**Decisión:** pendiente. `bootstrap` no instala PrimeNG porque no lo usa.
+**Decisión:** crear los componentes necesarios (ADR-034). `bootstrap` no instala PrimeNG porque no lo usa.
 
 **Consecuencias:** debe cerrarse antes de la primera spec con componentes. Cambiar de biblioteca exige enmendar la constitución.
 
@@ -439,6 +442,20 @@ actualizado: 2026-12-08
 **Consecuencias:** es una excepción a «sin pérdida» (RF-096), elegida por el usuario. Los datos antiguos no se borran.
 
 **Alternativas:** dejar la migración para otra tarea; conservar sin mostrar los datos sin producto. Descartadas por el usuario.
+
+---
+
+## ADR-034 — Componentes propios y alcance de `catalog`
+
+**Estado:** aprobada (2026-12-08). Aprueba el alcance, no la spec. Sustituye a ADR-007, cierra ADR-026 y enmienda los arts. 3.3 y 4.7 de la constitución.
+
+**Contexto:** PrimeNG 22 exige una clave que se renueva cada año. El TO-DO une consultar y editar el catálogo, y no asigna los extras ni los umbrales a ninguna spec.
+
+**Decisión:** componentes propios sobre HTML nativo, sin PrimeNG. `catalog` incluye consultar y calcular, con extras y umbrales; crear y editar pasa a `catalog-edit`.
+
+**Consecuencias:** sin licencia y con menos peso. La accesibilidad de los componentes corre de nuestra cuenta. Ya no procede el MCP de PrimeNG.
+
+**Alternativas:** licencia gratuita de PrimeNG; aplazar la decisión; hacer todo el catálogo junto. Descartadas por el usuario.
 
 ---
 

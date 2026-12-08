@@ -14,8 +14,37 @@ body {
   line-height: 1.5;
 }
 
+main {
+  display: block;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-large) var(--space-medium);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
 a {
   color: var(--color-link);
+}
+
+input[inputmode='decimal'] {
+  min-height: var(--control-height);
+  padding: 0 0.65rem;
+  border: 1px solid var(--color-control);
+  border-radius: var(--space-small);
+  background: var(--color-background);
+  color: inherit;
+  font: inherit;
+  text-align: right;
+
+  &[aria-invalid='true'] {
+    border: 2px solid var(--color-ko);
+  }
 }
 
 :focus-visible {

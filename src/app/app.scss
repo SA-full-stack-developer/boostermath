@@ -1,0 +1,91 @@
+header,
+.notices {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding-inline: var(--space-medium);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-medium);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  padding-block: var(--space-medium);
+  color: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-medium);
+
+  a {
+    padding-block: var(--space-medium);
+    border-bottom: 3px solid transparent;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .active {
+    border-color: var(--color-link);
+  }
+}
+
+.languages {
+  display: flex;
+  margin-left: auto;
+}
+
+button {
+  min-height: var(--control-height);
+  padding: var(--space-small);
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+button[aria-current] {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (scripting: none) {
+  .languages {
+    display: none;
+  }
+}
+
+.notices p {
+  margin: var(--space-medium) 0 0;
+  padding: var(--space-small) var(--space-medium);
+  border-radius: var(--radius);
+  background: var(--color-wa-soft);
+}
+
+.notices .loading {
+  position: fixed;
+  inset: 0 0 auto;
+  margin: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  text-align: center;
+  animation: appear 0s 0.4s both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}

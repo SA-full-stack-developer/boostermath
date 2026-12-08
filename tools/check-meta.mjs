@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { JSDOM } from 'jsdom';
 
@@ -41,7 +41,69 @@ const readPage = (path) => {
   };
 };
 
-const problems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
+const readData = (file) =>
+  JSON.parse(readFileSync(new URL(`../public/data/${file}`, import.meta.url), 'utf8'));
+const games = readData('games.json').map((game) => ({
+  ...game,
+  expansions: game.expansions.map(readData),
+}));
+const catalogPages = games.flatMap((game) => [
+  {
+    path: `juegos/${game.id}/`,
+    heading: game.name,
+    names: game.expansions.map(({ name }) => name),
+  },
+  ...game.expansions.map(({ id, name, csv }) => ({
+    path: `juegos/${game.id}/${id}/`,
+    heading: name,
+    names: csv
+      .split('\n')
+      .filter((line) => line.trim() && !line.startsWith('#'))
+      .map((line) => line.split(';')[0]),
+  })),
+]);
+
+const checkCatalogPage = ({ path, heading, names }) => {
+  const file = `${path}index.html`;
+  if (!existsSync(new URL(file, DIST))) return [`${file}: missing`];
+  const page = readPage(file);
+  const { document } = new JSDOM(readFileSync(new URL(file, DIST), 'utf8')).window;
+  const headings = [...document.querySelectorAll('h1')].map((item) => item.textContent.trim());
+  const listed = [...document.querySelectorAll('main li h2, main li a > b')].map((item) =>
+    item.textContent.trim(),
+  );
+  const [title = ''] = page.title;
+  const [description = ''] = page.description;
+  const url = HOME_URL + path;
+  return [
+    [page.lang === 'es', 'is not in Spanish'],
+    [isDeepStrictEqual(headings, [heading]), `has the headings ${JSON.stringify(headings)}`],
+    [isDeepStrictEqual([...listed].sort(), [...names].sort()), 'does not list its catalog'],
+    [page.title.length === 1 && title && title.length <= 60, `has the title "${title}"`],
+    [
+      page.description.length === 1 && description && description.length <= 160,
+      `has the description "${description}"`,
+    ],
+    [isDeepStrictEqual(page.canonical, [url]), `has the canonical ${page.canonical}`],
+    [isDeepStrictEqual(page['og:title'], [title]), 'has another og:title'],
+    [isDeepStrictEqual(page['og:description'], [description]), 'has another og:description'],
+    [isDeepStrictEqual(page['og:url'], [url]), 'has another og:url'],
+    [page.robots.length === 0, 'is hidden from search engines'],
+    [!/\{\{/.test(title + description), 'has a name without filling in'],
+    [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
+  ].flatMap(([isRight, problem]) => (isRight ? [] : [`${file}: ${problem}`]));
+};
+
+const findRepeated = (name) => {
+  const values = ['index.html', ...catalogPages.map(({ path }) => `${path}index.html`)]
+    .filter((file) => existsSync(new URL(file, DIST)))
+    .map((file) => readPage(file)[name][0]);
+  return values
+    .filter((value, index) => values.indexOf(value) !== index)
+    .map((value) => `repeated ${name}: "${value}"`);
+};
+
+const homeProblems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
   const actual = readPage(path);
   return Object.keys(expected)
     .filter((name) => !isDeepStrictEqual(actual[name], expected[name]))
@@ -51,8 +113,15 @@ const problems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
     );
 });
 
+const problems = [
+  ...homeProblems,
+  ...catalogPages.flatMap(checkCatalogPage),
+  ...findRepeated('title'),
+  ...findRepeated('description'),
+];
+
 if (problems.length > 0) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log('The home metadata matches.');
+console.log(`The metadata of ${catalogPages.length + 1} pages matches.`);

@@ -1,0 +1,38 @@
+<main>
+  @if (view(); as game) {
+    <a class="back" routerLink="/">{{ 'catalog.game.back' | translate }}</a>
+    <h1>{{ game.name }}</h1>
+    <p>
+      @switch (expansions().length) {
+        @case (0) {
+          {{ 'catalog.game.empty' | translate }}
+        }
+        @case (1) {
+          {{ 'catalog.game.expansionsOne' | translate }}
+        }
+        @default {
+          {{ 'catalog.game.expansionsMany' | translate: { count: expansions().length } }}
+        }
+      }
+    </p>
+    <ul>
+      @for (expansion of expansions(); track expansion.id) {
+        <li>
+          <a [routerLink]="['/juegos', game.id, expansion.id]" [class.last]="expansion.isLast">
+            <app-picture [sources]="[expansion.logo]" />
+            <b>{{ expansion.name }}</b>
+            <span>
+              {{ (expansion.date | appDay: language()) || ('catalog.game.noDate' | translate) }} ·
+              <app-product-count [count]="expansion.count" />
+            </span>
+            @if (expansion.isLast) {
+              <span>{{ 'catalog.game.lastVisited' | translate }}</span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <h1>{{ 'catalog.unavailable.title' | translate }}</h1>
+  }
+</main>

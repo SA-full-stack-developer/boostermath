@@ -86,7 +86,7 @@ Documentación completa y un TO-DO por fases para que un agente SDD pueda empeza
 | App antigua | `old/` en `develop` |
 | Idioma | Código en inglés, UI en español e inglés |
 | i18n | Español + inglés |
-| UI | PrimeNG + tema propio |
+| UI | Componentes propios (ADR-034) |
 | Estado | NgRx Signals |
 | Tests | Vitest + Playwright + Chrome DevTools |
 | Agente | RSC Harness sobre **Claude Code** (target `claude`) |
@@ -340,7 +340,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 | --- | --- |
 | Framework | Angular 22 |
 | Lenguaje | TypeScript estricto |
-| UI | PrimeNG + tema propio con tokens |
+| UI | Componentes propios + tokens (ADR-034) |
 | Estado | NgRx Signals |
 | Formularios | Signal Forms |
 | i18n | `@ngx-translate/core` |
@@ -374,7 +374,7 @@ Reglas clave:
 - Lógica de precio en funciones puras.
 - Lecturas por repositorios y stores; nada de `HttpClient` en componentes.
 - Catálogo y datos de usuario separados en repositorios.
-- Wrappers de PrimeNG en `shared/ui`.
+- Componentes propios en `shared/ui`.
 
 Detalle completo, diagramas y mapeo desde el kit de referencia: [Arquitectura](arquitectura.md).
 
@@ -572,7 +572,7 @@ Reglas:
 - No implementes sin spec aprobada y plan con criterios de aceptación.
 - Paridad funcional primero; mejoras UX solo si están en la spec.
 - Código en inglés, UI en español e inglés.
-- Angular 22, signals, PrimeNG, NgRx Signals, Vitest, Playwright.
+- Angular 22, signals, componentes propios (ADR-034), NgRx Signals, Vitest, Playwright.
 - SEO/GEO: prerender, metadatos, JSON-LD, sitemap y robots.
 - No toques main. No introduzcas secretos. No borres datos del usuario sin confirmación.
 - Si hay ambigüedad o contradicción, para y pregunta.

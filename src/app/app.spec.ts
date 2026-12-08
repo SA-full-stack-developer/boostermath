@@ -1,9 +1,20 @@
 import { DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { CatalogRepository } from '@core/data/catalog.repository';
+import { of } from 'rxjs';
 import { App } from './app';
 import { appConfig } from './app.config';
 
+const CATALOG = {
+  games: [],
+  expansions: [],
+  calendar: [],
+  news: [],
+  missing: [],
+  hasGames: true,
+  hasAllExpansions: true,
+};
 const STORAGE_KEY = 'boostermath.v2.language';
 const SPANISH = {
   language: 'es',
@@ -16,11 +27,11 @@ const SPANISH = {
 };
 const ENGLISH = {
   language: 'en',
-  tagline: 'Find out the real price of every booster pack.',
+  tagline: 'Find out the real price of every booster.',
   options: ['Español', 'EN'],
   current: ['EN'],
   group: 'Language',
-  title: 'BoosterMath: real price per TCG booster pack',
+  title: 'BoosterMath: real price per TCG booster',
   canonical: 'https://boostermath.com.es/',
 };
 
@@ -30,7 +41,12 @@ describe('App', () => {
 
   const start = async (path: string, stored?: string) => {
     if (stored) localStorage.setItem(STORAGE_KEY, stored);
-    TestBed.configureTestingModule({ providers: appConfig.providers });
+    TestBed.configureTestingModule({
+      providers: [
+        appConfig.providers,
+        { provide: CatalogRepository, useValue: { load: () => of(CATALOG) } },
+      ],
+    });
     fixture = TestBed.createComponent(App);
     element = fixture.nativeElement;
     await TestBed.inject(Router).navigateByUrl(path);

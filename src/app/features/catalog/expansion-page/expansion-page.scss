@@ -1,0 +1,43 @@
+.muted {
+  color: var(--color-muted);
+}
+
+.back::before {
+  content: '‹ ' / '';
+}
+
+.release + .release::before {
+  content: '\00a0· ';
+}
+
+.unsaved {
+  padding: var(--space-small) var(--space-medium);
+  border-radius: var(--radius);
+  background: var(--color-wa-soft);
+}
+
+.limits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem var(--space-medium);
+  padding: 0.75rem var(--space-medium);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+
+  p {
+    flex: 1 1 18rem;
+    margin: 0;
+  }
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}

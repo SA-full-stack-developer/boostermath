@@ -1,15 +1,17 @@
 import { DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { DictionaryLoader } from '@core/i18n/dictionary-loader';
+import { Language } from '@core/i18n/language';
 import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { SeoService } from './seo.service';
 
 const ES_TITLE = 'BoosterMath: precio real por sobre de productos TCG';
 const ES_DESCRIPTION =
   'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.';
-const EN_TITLE = 'BoosterMath: real price per TCG booster pack';
+const EN_TITLE = 'BoosterMath: real price per TCG booster';
 const EN_DESCRIPTION =
-  'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster pack.';
+  'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster.';
 const MANAGED = 'link[rel="canonical"], link[rel="alternate"], meta[name], meta[property]';
 
 describe('SeoService', () => {
@@ -58,6 +60,11 @@ describe('SeoService', () => {
     robots: [],
   };
 
+  const describeHome = (language: Language) =>
+    seo.describe('/', { texts: DICTIONARIES[language].home.meta, language });
+  const hideNotFound = (language: Language) =>
+    seo.hide({ texts: DICTIONARIES[language].notFound.meta, language });
+
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) })],
@@ -68,19 +75,19 @@ describe('SeoService', () => {
   });
 
   it('describes the Spanish home', () => {
-    seo.apply('home', 'es');
+    describeHome('es');
     expect(snapshot()).toEqual(SPANISH_HOME);
   });
 
   it('describes the English home', () => {
-    seo.apply('home', 'en');
+    describeHome('en');
     expect(snapshot()).toEqual(ENGLISH_HOME);
   });
 
   it('replaces instead of duplicating when the language changes back and forth', () => {
-    seo.apply('home', 'es');
-    seo.apply('home', 'en');
-    seo.apply('home', 'es');
+    describeHome('es');
+    describeHome('en');
+    describeHome('es');
     expect(snapshot()).toEqual(SPANISH_HOME);
   });
 
@@ -88,8 +95,8 @@ describe('SeoService', () => {
     ['es', 'Página no encontrada | BoosterMath'],
     ['en', 'Page not found | BoosterMath'],
   ] as const)('hides the %s not-found page from search engines', (language, title) => {
-    seo.apply('home', language);
-    seo.apply('not-found', language);
+    describeHome(language);
+    hideNotFound(language);
     expect(snapshot()).toEqual({
       lang: language,
       title,
@@ -104,8 +111,20 @@ describe('SeoService', () => {
   });
 
   it('makes the home indexable again after a not-found page', () => {
-    seo.apply('not-found', 'es');
-    seo.apply('home', 'en');
+    hideNotFound('es');
+    describeHome('en');
     expect(snapshot()).toEqual(ENGLISH_HOME);
+  });
+
+  it('AC11 fills in the names of a page', () => {
+    const texts = { title: '{{name}} | X', description: 'About {{name}}' };
+    seo.describe('/juegos/g/', { texts, params: { name: 'G' }, language: 'es' });
+    expect(snapshot()).toMatchObject({
+      title: 'G | X',
+      description: ['About G'],
+      canonical: ['https://boostermath.com.es/juegos/g/'],
+      ogTitle: ['G | X'],
+      ogUrl: ['https://boostermath.com.es/juegos/g/'],
+    });
   });
 });

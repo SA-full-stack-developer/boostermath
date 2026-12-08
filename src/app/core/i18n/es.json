@@ -1,15 +1,25 @@
 {
   "common": {
+    "euro": "€",
     "brand": "BoosterMath",
     "languages": "Idioma",
     "currentLanguage": "ES",
     "otherLanguage": "English",
-    "languageNotSaved": "No se ha podido guardar el idioma en este navegador."
+    "languageNotSaved": "No se ha podido guardar el idioma en este navegador.",
+    "games": "Juegos",
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "noImage": "Sin imagen",
+    "catalogFailed": "No se ha podido cargar el catálogo.",
+    "catalogPartial": "Alguna expansión no se ha podido cargar.",
+    "migrationPostponed": "Tus datos de la versión anterior siguen a salvo, pero todavía no se han podido pasar a esta. Se volverá a intentar la próxima vez que abras BoosterMath."
   },
   "home": {
     "page": {
       "title": "BoosterMath",
-      "tagline": "Descubre el precio real de cada sobre."
+      "tagline": "Descubre el precio real de cada sobre.",
+      "games": "Elige un juego",
+      "continue": "Seguir con {{name}}"
     },
     "meta": {
       "title": "BoosterMath: precio real por sobre de productos TCG",
@@ -24,6 +34,71 @@
     },
     "meta": {
       "title": "Página no encontrada | BoosterMath"
+    }
+  },
+  "catalog": {
+    "count": {
+      "one": "1 producto",
+      "many": "{{count}} productos"
+    },
+    "game": {
+      "back": "Inicio",
+      "expansionsOne": "1 expansión. Ábrela para ver sus productos.",
+      "expansionsMany": "{{count}} expansiones. Elige una para ver sus productos.",
+      "empty": "Este juego todavía no tiene expansiones.",
+      "noDate": "Sin fecha",
+      "lastVisited": "Última visitada"
+    },
+    "gameMeta": {
+      "title": "{{game}}: precio por sobre | BoosterMath",
+      "description": "Expansiones de {{game}} con el precio por sobre de sus productos. Elige una y descubre si lo que cuesta en tienda compensa."
+    },
+    "expansion": {
+      "back": "Todas las expansiones de {{name}}",
+      "release": "Salida:",
+      "empty": "Esta expansión todavía no tiene productos.",
+      "notSaved": "Tus cambios en esta expansión no se pueden guardar en este navegador."
+    },
+    "expansionMeta": {
+      "title": "{{name}} | BoosterMath",
+      "description": "Precio por sobre de los {{count}} productos de {{name}} ({{game}}), con su PVP y sus extras, para saber si compensan."
+    },
+    "unavailable": {
+      "title": "Ahora no se puede mostrar esta página"
+    },
+    "limits": {
+      "intro": "Tus límites por sobre. Se guardan para esta expansión.",
+      "ideal": "Ideal",
+      "max": "Máximo",
+      "error": "Escribe un precio mayor que cero, por ejemplo 7,50."
+    },
+    "product": {
+      "packsNone": "Sin sobres",
+      "packsOne": "1 sobre",
+      "packsMany": "{{count}} sobres",
+      "pvp": "PVP {{price}} €",
+      "pvpUnknown": "PVP desconocido",
+      "price": "Precio en tienda (€)",
+      "perPack": "{{price}} €/sobre",
+      "atPvp": "al PVP",
+      "atShop": "con tu precio",
+      "percent": "{{percent}} %",
+      "overPvp": "sobre el PVP",
+      "ok": "Compra",
+      "wa": "Aceptable",
+      "ko": "Caro",
+      "ask": "Escribe un precio para calcular",
+      "invalid": "Precio no válido. Ejemplo: 17,99",
+      "noComparison": "No se puede comparar",
+      "noPacks": "Sin sobres: se compara con el PVP",
+      "buyUpTo": "Compra hasta",
+      "maximum": "Máximo",
+      "details": "Detalles",
+      "detailsExtras": "Detalles · extras por {{price}} €",
+      "onlyPacks": "No trae extras.",
+      "useExtras": "Descontar los extras del precio",
+      "origin": "Origen del PVP: {{text}}",
+      "notes": "Tus observaciones: {{text}}"
     }
   }
 }

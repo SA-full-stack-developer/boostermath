@@ -294,7 +294,7 @@ precioPorSobre = (precio − extras) / sobres
 | Sin build | Sin typecheck ni tree-shaking | Angular CLI + TypeScript estricto |
 | CSS global | Difícil de aislar | SCSS por componente + tokens |
 | Sin i18n | Texto hardcodeado en español | ngx-translate es/en |
-| Sin accesibilidad sistemática | Uso limitado con teclado/lector | PrimeNG + ARIA + foco |
+| Sin accesibilidad sistemática | Uso limitado con teclado/lector | Componentes propios con ARIA + foco |
 
 ## 9. Qué NO se migra tal cual
 

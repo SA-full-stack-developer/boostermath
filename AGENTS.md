@@ -68,7 +68,6 @@ Tras el merge no se documenta otra vez. Si OpenCode falla, Claude avisa y pregun
 
 Avisa al usuario, sin esperar a que lo pida, cuando una tarea llegue a uno de estos momentos. Antes de instalar: su aprobación y la auditoría de `01-TOOLS/MCP/README.md`.
 
-- Se va a incorporar PrimeNG (ADR-026): proponer `@primeng/mcp`.
 - Se elige la base de datos de fase 2 (ADR-019): proponer el MCP de Supabase o Postgres.
 - Se prepara el despliegue de fase 2: valorar Sentry y Semgrep.
 

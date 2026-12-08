@@ -24,6 +24,8 @@ export class CatalogRepository {
             expansions: expansions.flatMap(({ value }) => value ?? []),
             calendar: calendar.value ?? [],
             news: news.value ?? [],
+            hasGames: games.value !== null,
+            hasAllExpansions: expansions.every(({ value }) => value !== null),
             missing: [games, calendar, news, ...expansions]
               .filter(({ value }) => value === null)
               .map(({ file }) => file),

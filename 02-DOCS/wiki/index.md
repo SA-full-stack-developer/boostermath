@@ -46,8 +46,13 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: catálogo y datos del usuario](sdd/specs/data-layer.md) | Catálogo, `productId` y migración (aprobada) |
 | [Plan: catálogo y datos del usuario](sdd/plans/data-layer.md) | Diseño técnico y tareas (aprobado en piloto automático) |
 | [Análisis: catálogo y datos del usuario](sdd/analysis/data-layer.md) | Contraste de spec, plan y tareas (GATE: PASS) |
-| [Progreso: catálogo y datos del usuario](sdd/progress/data-layer.md) | Tareas completas (lista para integrar) |
+| [Progreso: catálogo y datos del usuario](sdd/progress/data-layer.md) | Tareas completas, integrada en `develop` (PR #14) |
 | [Verificación: catálogo y datos del usuario](sdd/verifications/data-layer-2026-12-08.md) | Cierre de AC1 a AC15 (PASS) |
+| [Spec: consultar el catálogo](sdd/specs/catalog.md) | Juegos, expansiones, productos y veredicto (aprobada) |
+| [Plan: consultar el catálogo](sdd/plans/catalog.md) | Diseño técnico y tareas (aprobado en piloto automático) |
+| [Análisis: consultar el catálogo](sdd/analysis/catalog.md) | Contraste de spec, plan y tareas (GATE: PASS) |
+| [Progreso: consultar el catálogo](sdd/progress/catalog.md) | Código completo; lista para integrar |
+| [Verificación: consultar el catálogo](sdd/verifications/catalog-2026-12-08.md) | Cierre de AC1 a AC15 (PASS) |
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
 | [Revisión: skills del harness](sdd/reviews/harness-skills.md) | Tres revisores, sin bloqueos |
 | [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (integrada) |
@@ -62,16 +67,17 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-033 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página y el alcance de `storage` y `data-layer`.
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-034 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, el alcance de `storage` y `data-layer`, y los componentes propios de `catalog`.
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
 - RSC Harness 4.2.3 instalado: 48 skills (43 de RSC y 5 externas), 6 agentes y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10), `storage` (PR #11) y `orden-documentar` (PR #13).
+- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10), `storage` (PR #11), `orden-documentar` (PR #13) y `data-layer` (PR #14).
 - `storage` implementada, verificada (AC1–AC13 PASS) e integrada.
-- `data-layer` implementada y verificada (AC1–AC15 PASS); lista para integrar. Siguiente spec recomendada: `catalog`.
+- `data-layer` implementada y verificada (AC1–AC15 PASS) e integrada en `develop` (PR #14).
+- `catalog` implementada y verificada (AC1–AC15 PASS); lista para integrar.
 - FTD `orden-documentar`: documentar antes de la PR y riesgo frente a `origin/develop`; integrado en `develop` (PR #13).
 
 ## Orden de lectura para el agente

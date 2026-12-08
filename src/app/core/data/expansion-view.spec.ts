@@ -19,6 +19,7 @@ const product = (id: string, change: Partial<ProductFields> = {}) => ({
   ...fields(change),
   id,
   hasExtras: true,
+  asset: '',
 });
 const finding = (productId: string, change: Partial<Finding> = {}) => ({
   productId,
