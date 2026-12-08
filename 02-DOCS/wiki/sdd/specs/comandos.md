@@ -62,7 +62,7 @@ Con `/estado`, un resumen breve: rama, cambios, PR, documentos y siguiente paso.
 
 ## How it proves it
 
-Ejecutando el comprobador sobre el retroceso real `6ac3285` y sobre ramas sanas, y revisando los comandos.
+Ejecutando el comprobador sobre el retroceso real `6ac3285` y sobre ramas sanas, con pruebas automáticas dentro de `npm run check`, y revisando los comandos.
 
 ## Behaviour
 
@@ -72,9 +72,9 @@ El comprobador termina con 0 si no ve problemas, con 1 si los ve y con 2 si no p
 
 - AC1: en el estado de `6ac3285`, con `origin/develop` en `cef104c` como entonces, el comprobador termina con 1 y nombra los 10 documentos retrocedidos.
 - AC2: en `0628682` (retroceso deshecho) y en una rama recién creada desde `develop`, termina con 0.
-- AC3: una edición normal de un documento, o una rama que solo va por detrás de `develop`, termina con 0.
-- AC4: con `--new-branch`, termina con 1 si RSC volvería a subir commits antiguos, y con 0 cuando están marcados como subidos.
-- AC5: si falta `origin/develop` o un argumento no es válido, termina con 2.
+- AC3: una edición normal de un documento, una rama que solo va por detrás de `develop`, o un documento borrado o renombrado en un commit normal, termina con 0. Si el borrado lo hace la sincronización o está sin guardar, termina con 1 (precisado por el usuario el 2026-12-08).
+- AC4: con `--new-branch`, termina con 1 si RSC volvería a subir commits antiguos, y con 0 cuando están marcados como subidos. El arreglo es local: en un clon o worktree sin él, termina con 1.
+- AC5: si falta `origin/develop`, `origin/main` u `origin/rsc/knowledge`, o un argumento no es válido, termina con 2.
 - AC6: `/estado` no contiene pasos que cambien archivos del proyecto ni ramas.
 - AC7: `/nueva-tarea` rechaza nombres que no sean minúsculas, números y guiones, y se detiene si hay cambios sin guardar, si la rama existe o si el comprobador no termina con 0.
 - AC8: `npm run check` termina con 0.
