@@ -42,6 +42,16 @@ No inventar requisitos ni decisiones que no estén en esos documentos. Si falta 
 - Actualizar `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones.
 - El vault de Obsidian es espejo de la documentación; no es la fuente de verdad.
 
+## MCP pendientes
+
+Avisa al usuario, sin esperar a que lo pida, cuando una tarea llegue a uno de estos momentos. Antes de instalar: su aprobación y la auditoría de `01-TOOLS/MCP/README.md`.
+
+- Se va a incorporar PrimeNG (ADR-026): proponer `@primeng/mcp`.
+- Se elige la base de datos de fase 2 (ADR-019): proponer el MCP de Supabase o Postgres.
+- Se prepara el despliegue de fase 2: valorar Sentry y Semgrep.
+
+Al instalar o descartar uno, quítalo de esta lista.
+
 ## Terminales
 
 - OpenCode: documentación, revisión y git; no implementa código ni ejecuta fases RSC.

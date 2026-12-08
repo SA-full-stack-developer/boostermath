@@ -67,7 +67,7 @@ actualizado: 2026-12-08
 - [x] Crear `02-DOCS/wiki/sdd/config.yaml` `[RSC]`
 - [x] Configurar tiers de modelos sin fijar IDs en docs `[ADAPTAR]`
 - [x] Definir `models.enabled` (por defecto `false`) `[ADAPTAR]`
-- [ ] Configurar MCPs de fase 1 en `.mcp.json` `[CREAR]` — pendiente; no bloquea `bootstrap`
+- [x] Configurar MCPs de fase 1 en `.mcp.json` `[CREAR]` (ADR-030)
 - [x] Probar `specify`/`plan` con una spec pequeña `[RSC]`
 - [x] Confirmar que `/ship` de Claude Code no colisiona con `/rsc-ship` `[RSC]`
 
@@ -109,6 +109,7 @@ actualizado: 2026-12-08
 - [x] Crear proyecto Angular 22 en la raíz de `develop`
 - [x] TypeScript estricto; alias `@core`, `@shared`, `@features` (los demás alias se añadirán con sus capas)
 - [ ] Instalar PrimeNG, NgRx Signals, `@ngx-translate/core`, Vitest, Playwright — Angular, `@ngx-translate/core`, Vitest y Playwright sí; PrimeNG y NgRx quedan aplazados (ADR-024, ADR-026, ADR-027)
+- [ ] Al incorporar PrimeNG: valorar el MCP `@primeng/mcp`
 - [x] Configurar ESLint/Prettier
 - [x] Configurar Vitest y Playwright
 - [x] Crear `core/`, `shared/`, `features/`
@@ -271,12 +272,14 @@ actualizado: 2026-12-08
 ## Fase 2 — Backend y contenido (futuro)
 
 - [ ] Decidir base de datos (ADR-019)
+- [ ] Al elegir base de datos: valorar el MCP de Supabase o Postgres
 - [ ] Diseñar modelo y auth
 - [ ] Implementar API
 - [ ] Sustituir repositorios por API
 - [ ] Sincronización y offline
 - [ ] Migración de datos locales
 - [ ] Tests y despliegue
+- [ ] Al preparar el despliegue: valorar los MCP de Sentry y Semgrep
 - [ ] Contenido SEO editorial (guías, glosario, comparativas)
 - [ ] Matriz de intención de búsqueda y enlaces internos
 - [ ] Política de bots de entrenamiento (ADR-022)

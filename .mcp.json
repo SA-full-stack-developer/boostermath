@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "angular-cli": { "command": "node", "args": ["01-TOOLS/MCP/run.mjs", "angular-cli"] },
+    "playwright": { "command": "node", "args": ["01-TOOLS/MCP/run.mjs", "playwright"] },
+    "chrome-devtools": { "command": "node", "args": ["01-TOOLS/MCP/run.mjs", "chrome-devtools"] },
+    "context7": { "command": "node", "args": ["01-TOOLS/MCP/run.mjs", "context7"] }
+  }
+}

@@ -105,6 +105,9 @@
     "commit": "",
     "pr": ""
   },
+  "skillOverrides": {
+    "ship-local": "off"
+  },
   "permissions": {
     "allow": [
       "Bash(git commit *)",
