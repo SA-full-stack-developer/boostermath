@@ -34,6 +34,10 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Análisis: bootstrap](sdd/analysis/bootstrap.md) | Contraste de spec, plan y tareas (GATE: PASS) |
 | [Progreso: bootstrap](sdd/progress/bootstrap.md) | Tareas, revisiones y evidencias (integrado) |
 | [Verificación: bootstrap](sdd/verifications/bootstrap-2026-12-07.md) | Cierre de CA-01 a CA-20 (PASS) |
+| [Spec: regla de precios](sdd/specs/price-rule.md) | Precio por sobre y veredicto (aprobada) |
+| [Plan: regla de precios](sdd/plans/price-rule.md) | Diseño técnico y tareas (aprobado en piloto automático) |
+| [Análisis: regla de precios](sdd/analysis/price-rule.md) | Contraste de spec, plan y tareas (GATE: PASS) |
+| [Verificación: regla de precios](sdd/verifications/price-rule-2026-12-08.md) | Cierre de AC1 a AC11 (PASS) |
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
 | [Revisión: skills del harness](sdd/reviews/harness-skills.md) | Tres revisores, sin bloqueos |
 | [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (integrada) |
@@ -53,7 +57,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
 - Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3) y `comandos` (PR #4).
-- Siguiente tarea: `price-rule`, en espera de que el usuario la autorice.
+- `price-rule` verificada, pendiente de integrar.
 
 ## Orden de lectura para el agente
 

@@ -61,6 +61,7 @@
   "tier": null,
   "optOuts": [
     "emoji",
+    "knowledge-sync",
     "trunk-open"
   ],
   "gitPermissions": true,

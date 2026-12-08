@@ -197,7 +197,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 - **RF-014** El sistema deberá mostrar el veredicto con texto además de color.
 - **RF-015** Cuando el usuario cambie los umbrales, el sistema deberá recalcular todos los veredictos.
 - **RF-016** Si el precio no es válido, el sistema deberá mostrar un error y no calcular.
-- **RF-017** El sistema deberá aceptar coma y punto como separador decimal.
+- **RF-017** El sistema deberá aceptar el punto como separador de miles y la coma como separador decimal, en ambos idiomas (ADR-031).
 - **RF-018** El sistema deberá mostrar el detalle del producto: qué incluye, origen del PVP, foto y observaciones.
 
 ### 5.3 Extras
@@ -516,7 +516,7 @@ Detalle: [RSC Harness](rsc-harness.md).
 | 0 | Documentación canónica en repo, REVIEW | Completado |
 | 0 | Harness, CI de seguridad, ramas | Completado |
 | 1 | Bootstrap Angular + arquitectura | `bootstrap` integrado en `develop`; contratos de datos pendientes |
-| 1 | Dominio de precios + tests | Pendiente |
+| 1 | Dominio de precios + tests | Hecho en `price-rule`; pendiente de integrar |
 | 1 | Catálogo, productos, extras | Pendiente |
 | 1 | Hallazgos y marcas | Pendiente |
 | 1 | Búsqueda, filtros, orden | Pendiente |
@@ -551,7 +551,7 @@ Detalle ejecutable: [TO-DO](../sdd/todo.md).
 
 1. **Base de datos de fase 2** (ADR-019).
 2. **Alcance exacto de las mejoras UX** (se concretará en specs).
-3. **Cobertura mínima de tests** (propuesta: 90 % en `core/domain/pricing`).
+3. **Cobertura mínima de tests en stores críticos**; en `core/domain/pricing` es del 90 % (ADR-031).
 4. **Política de entrenamiento de bots** (`GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`): se decide aparte de la búsqueda.
 5. **Contenido SEO editorial**: se define después de la paridad.
 6. **Remoto**: fuera de fase 1; si se retoma, nueva ADR.
