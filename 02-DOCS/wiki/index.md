@@ -53,6 +53,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Análisis: consultar el catálogo](sdd/analysis/catalog.md) | Contraste de spec, plan y tareas (GATE: PASS) |
 | [Progreso: consultar el catálogo](sdd/progress/catalog.md) | Código completo; lista para integrar |
 | [Verificación: consultar el catálogo](sdd/verifications/catalog-2026-12-08.md) | Cierre de AC1 a AC15 (PASS) |
+| [Verificación 2: consultar el catálogo](sdd/verifications/catalog-2026-12-08-r2.md) | Arreglo a 360 px (PASS) |
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
 | [Revisión: skills del harness](sdd/reviews/harness-skills.md) | Tres revisores, sin bloqueos |
 | [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (integrada) |

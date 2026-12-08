@@ -32,6 +32,7 @@ details {
 
 .entry {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-medium);
@@ -49,6 +50,7 @@ label {
 }
 
 .result {
+  margin-left: auto;
   line-height: 1.2;
   text-align: right;
 

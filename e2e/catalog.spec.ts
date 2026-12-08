@@ -384,6 +384,7 @@ for (const path of ['/', GAME, EXPANSION]) {
     test(`AC13 fits and is accessible: ${path} in ${width} px`, async ({ page, errors }) => {
       await page.setViewportSize({ width, height: 800 });
       await open(page, path);
+      await page.addStyleTag({ content: '* { letter-spacing: 0.12em !important }' });
       for (const summary of await page.locator('summary').all()) await summary.click();
       for (const language of ['es', 'en']) {
         await page.locator(`button[lang="${language}"]`).click();
