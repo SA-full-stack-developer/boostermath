@@ -10,7 +10,7 @@ slug: product-edit
 
 # Revisión de cierre — Crear, editar y borrar productos
 
-**APPROVE** en la ronda 2. Riesgo 2 (por `core/migration/`): tres refutadores de contexto limpio en Opus (corrección, seguridad y pruebas) en la ronda 1, y uno de corrección sobre el diff nuevo en la ronda 2. Ronda 1: 12 hallazgos, 1 blocker, 4 should-fix, 5 nit y 2 preguntas. Ronda 2: ninguno.
+**APPROVE** en la ronda 3. Riesgo 2 (por `core/migration/`): tres refutadores de contexto limpio en Opus (corrección, seguridad y pruebas) en la ronda 1, y uno de corrección sobre el diff nuevo en la ronda 2. Ronda 1: 12 hallazgos, 1 blocker, 4 should-fix, 5 nit y 2 preguntas. Ronda 2: ninguno. Ronda 3, seguridad y pruebas sobre las correcciones: 2 should-fix y 1 nit de pruebas, corregidos.
 
 Seguridad, ronda 1: sin hallazgos (ni sinks de HTML, ni esquemas de enlace peligrosos, ni datos del usuario en el HTML publicado, ni secretos, ni dependencias nuevas).
 
@@ -28,5 +28,8 @@ Seguridad, ronda 1: sin hallazgos (ni sinks de HTML, ni esquemas de enlace pelig
 | L104 | nit: AC11 no cambia el idioma con el formulario abierto | Intencional. El diálogo modal bloquea el selector de idioma |
 | L105 | nit: la prueba de teclado usaba `.focus()` | Corregido. Llega con Tab |
 | L106 | pregunta: la spec decía que el id «no depende del nombre» | Corregido en la spec: se forma con el nombre al crear y no cambia al renombrar (ADR-041) |
+| L107 | should-fix: AC9 de observaciones no detectaba que el formulario volviera al valor original tras un fallo | Corregido. Tras el fallo se guarda otra vez y se comprueba el texto; detecta el mutante |
+| L108 | should-fix: lo mismo en AC9 de la foto | Corregido igual; detecta el mutante |
+| L109 | nit: AC12 solo comprobaba el id del botón «Editar» | Corregido. Comprueba que ningún id se repite con productos «Caja remove», «Caja label», etc.; detecta los mutantes |
 
 Revisiones por tarea: L69–L94 entre T001 y T005, todas cerradas. Detalle en el [progreso](../progress/product-edit.md). Verificación final: [r2](../verifications/product-edit-2026-12-09-r2.md).

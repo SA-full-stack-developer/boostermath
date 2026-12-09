@@ -353,12 +353,23 @@ test('AC12 names each button after its own product', async ({ page }) => {
       products: {
         '30-aniversario/own-caja': product('Caja'),
         '30-aniversario/own-caja-edit': product('Caja edit'),
+        '30-aniversario/own-caja-photo': product('Caja photo'),
+        '30-aniversario/own-caja-notes': product('Caja notes'),
+        '30-aniversario/own-caja-remove': product('Caja remove'),
+        '30-aniversario/own-caja-label': product('Caja label'),
+        '30-aniversario/own-caja-result': product('Caja result'),
       },
     },
   });
   await open(page, POKEMON_30);
-  await details(page, 'Caja');
-  await details(page, 'Caja edit');
+  for (const name of ['Caja', 'Caja edit', 'Caja photo', 'Caja notes', 'Caja remove']) {
+    await details(page, name);
+  }
+  const repeated = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map(({ id }) => id);
+    return ids.filter((id, index) => ids.indexOf(id) !== index);
+  });
+  expect(repeated).toEqual([]);
   await expect(
     item(page, 'Caja').getByRole('button', { name: 'Editar producto Caja', exact: true }),
   ).toHaveCount(1);

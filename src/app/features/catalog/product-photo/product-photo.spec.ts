@@ -109,10 +109,17 @@ describe('ProductPhoto', () => {
   });
 
   it('AC9 stays open with the link when it cannot save', async () => {
-    const { element, closed, link, write } = await render('failed');
+    const { element, editor, closed, link, write, send } = await render('failed');
     await write('https://img.test/otra.png');
     expect(closed).not.toHaveBeenCalled();
     expect(link.value).toBe('https://img.test/otra.png');
     expect(element.textContent).toContain('No se ha podido guardar.');
+    await send();
+    expect(editor.setPhoto).toHaveBeenNthCalledWith(
+      2,
+      EXPANSION,
+      'base/box',
+      'https://img.test/otra.png',
+    );
   });
 });

@@ -50,13 +50,16 @@ describe('ProductNotes', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
     const box = element.querySelector('textarea') as HTMLTextAreaElement;
-    const write = async (text: string) => {
-      box.value = text;
-      box.dispatchEvent(new Event('input'));
+    const send = async () => {
       element.querySelector('form')?.dispatchEvent(new Event('submit'));
       await fixture.whenStable();
     };
-    return { element, editor, closed, box, write };
+    const write = async (text: string) => {
+      box.value = text;
+      box.dispatchEvent(new Event('input'));
+      await send();
+    };
+    return { element, editor, closed, box, write, send };
   };
 
   it('AC8 saves the trimmed notes and closes', async () => {
@@ -81,10 +84,12 @@ describe('ProductNotes', () => {
   });
 
   it('AC9 stays open with the text when it cannot save', async () => {
-    const { element, closed, box, write } = await render('failed');
+    const { element, editor, closed, box, write, send } = await render('failed');
     await write('Nota');
     expect(closed).not.toHaveBeenCalled();
     expect(box.value).toBe('Nota');
     expect(element.textContent).toContain('No se ha podido guardar.');
+    await send();
+    expect(editor.setNotes).toHaveBeenNthCalledWith(2, EXPANSION, 'base/box', 'Nota');
   });
 });

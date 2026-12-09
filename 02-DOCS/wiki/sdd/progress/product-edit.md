@@ -109,7 +109,7 @@ Rama `feature/product-edit`. [Spec](../specs/product-edit.md) · [Plan](../plans
 ## Cierre — 2026-12-09
 - status: lista para integrar
 - verify: [verificación](../verifications/product-edit-2026-12-09.md) PASS; tras las correcciones del cierre, [verificación r2](../verifications/product-edit-2026-12-09-r2.md) PASS: `npm run check` con 0 (485 unitarias, 81 recorridos, 12 de accesibilidad, 153 claves), `npm audit` sin vulnerabilidades, `package.json` sin cambios.
-- review: [revisión de cierre](../reviews/product-edit.md). Ronda 1, tres refutadores en Opus: 12 hallazgos (L95–L106), 1 blocker (origen de más de 120 en 42 productos del catálogo), todos cerrados. Ronda 2: APPROVE sin hallazgos.
+- review: [revisión de cierre](../reviews/product-edit.md). Ronda 1, tres refutadores en Opus: 12 hallazgos (L95–L106), 1 blocker (origen de más de 120 en 42 productos del catálogo), todos cerrados. Ronda 2: APPROVE sin hallazgos. Ronda 3 (seguridad y pruebas sobre las correcciones): 3 hallazgos de pruebas (L107–L109), corregidos con sus mutantes; `npm run check` con 0.
 - decidido: origen del PVP hasta 300 caracteres (decisión del usuario); editar un producto propio quita sus `edits`; guardar no cambia el orden; sufijo `:` en los id de la tarjeta.
 - documentación: hecha a mano en lugar de `opencode run --command documentar product-edit` (sin tiempo en OpenCode); `/esquema` omitido por decisión del usuario. Actualizados `todo.md`, `decisions.md` (entradas movidas antes de la plantilla), `index.md` y el vault (`00 - Indice.md`, `Decisiones (ADR).md`, `TO-DO.md`).
 - pendiente: revisión humana de los `review-after`; la PR. El usuario aprobó el cambio de T001 en la migración y pidió commit y subida (2026-12-09).
