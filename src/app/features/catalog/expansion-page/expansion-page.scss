@@ -1,43 +1,33 @@
-.muted {
+@use 'mixins';
+@use 'variables';
+
+.expansion-page__note {
   color: var(--color-muted);
 }
 
-.back::before {
-  content: '‹ ' / '';
+.expansion-page__release {
+  @include mixins.separated;
 }
 
-.release + .release::before {
-  content: '\00a0· ';
-}
+.expansion-page__limits {
+  @include mixins.flex($gap: var(--space-compact) var(--space-medium), $align: center, $wrap: true);
 
-.unsaved {
-  padding: var(--space-small) var(--space-medium);
-  border-radius: var(--radius);
-  background: var(--color-wa-soft);
-}
-
-.limits {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem var(--space-medium);
-  padding: 0.75rem var(--space-medium);
+  padding: var(--space-compact) var(--space-medium);
   border-radius: var(--radius);
   background: var(--color-surface);
-
-  p {
-    flex: 1 1 18rem;
-    margin: 0;
-  }
 }
 
-ul {
+.expansion-page__intro {
+  flex: 1 1 18rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  color: var(--color-muted);
 }
 
-li {
+.expansion-page__products {
+  @include mixins.plain-list;
+}
+
+.expansion-page__product {
   padding-block: 1.25rem;
-  border-top: 1px solid var(--color-border);
+  border-top: variables.$border-line;
 }

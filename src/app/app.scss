@@ -1,19 +1,20 @@
-header,
-.notices {
+@use 'mixins';
+@use 'variables';
+
+.app__header,
+.app__notices {
   max-width: var(--content-width);
   margin: 0 auto;
   padding-inline: var(--space-medium);
 }
 
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-medium);
-  border-bottom: 1px solid var(--color-border);
+.app__header {
+  @include mixins.flex($gap: 0 var(--space-medium), $align: center, $wrap: true);
+
+  border-bottom: variables.$border-line;
 }
 
-.brand {
+.app__brand {
   padding-block: var(--space-medium);
   color: inherit;
   font-size: 1.15rem;
@@ -21,30 +22,29 @@ header {
   text-decoration: none;
 }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-medium);
-
-  a {
-    padding-block: var(--space-medium);
-    border-bottom: 3px solid transparent;
-    color: inherit;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .active {
-    border-color: var(--color-link);
-  }
+.app__nav {
+  @include mixins.flex($gap: var(--space-medium), $wrap: true);
 }
 
-.languages {
-  display: flex;
+.app__game-link {
+  padding-block: var(--space-medium);
+  border-bottom: 3px solid transparent;
+  color: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.app__game-link--active {
+  border-color: var(--color-link);
+}
+
+.app__languages {
+  @include mixins.flex;
+
   margin-left: auto;
 }
 
-button {
+.app__link-button {
   min-height: var(--control-height);
   padding: var(--space-small);
   border: 0;
@@ -53,32 +53,29 @@ button {
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
-}
 
-button[aria-current] {
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
+  &[aria-current] {
+    color: inherit;
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
 }
 
 @media (scripting: none) {
-  .languages {
+  .app__languages {
     display: none;
   }
 }
 
-.notices p {
+.app__notice {
   margin: var(--space-medium) 0 0;
-  padding: var(--space-small) var(--space-medium);
-  border-radius: var(--radius);
-  background: var(--color-wa-soft);
 }
 
-.notices .loading {
+.app__loading {
   position: fixed;
   inset: 0 0 auto;
   margin: 0;
-  border-radius: 0;
+  padding: var(--space-small) var(--space-medium);
   background: var(--color-surface);
   text-align: center;
   animation: appear 0s 0.4s both;

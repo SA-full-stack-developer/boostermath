@@ -1,5 +1,13 @@
 @if (source(); as url) {
-  <img #image [src]="url" alt="" loading="lazy" referrerpolicy="no-referrer" (error)="discard()" />
+  <img
+    #image
+    class="picture__image"
+    [src]="url"
+    alt=""
+    loading="lazy"
+    referrerpolicy="no-referrer"
+    (error)="discard()"
+  />
 } @else {
-  <span aria-hidden="true">{{ 'common.noImage' | translate }}</span>
+  <span class="picture__placeholder" aria-hidden="true">{{ 'common.noImage' | translate }}</span>
 }

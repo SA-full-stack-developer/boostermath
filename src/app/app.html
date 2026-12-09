@@ -1,20 +1,22 @@
-<header>
-  <a class="brand" routerLink="/">{{ 'common.brand' | translate }}</a>
+<header class="app__header">
+  <a class="app__brand" routerLink="/">{{ 'common.brand' | translate }}</a>
   @if (catalog.games().length) {
-    <nav [attr.aria-label]="'common.games' | translate">
+    <nav class="app__nav" [attr.aria-label]="'common.games' | translate">
       @for (game of catalog.games(); track game.id) {
         <a
+          class="app__game-link"
           [routerLink]="['/juegos', game.id]"
-          routerLinkActive="active"
+          routerLinkActive="app__game-link--active"
           [ariaCurrentWhenActive]="true"
           >{{ game.name }}</a
         >
       }
     </nav>
   }
-  <div class="languages" role="group" [attr.aria-label]="'common.languages' | translate">
+  <div class="app__languages" role="group" [attr.aria-label]="'common.languages' | translate">
     @for (option of languages; track option) {
       <button
+        class="app__link-button"
         type="button"
         [lang]="option"
         [attr.aria-current]="option === languageService.language() ? 'true' : null"
@@ -29,27 +31,29 @@
     }
   </div>
 </header>
-<div class="notices" role="status">
+<div class="app__notices" role="status">
   @if (languageService.hasSaveFailed()) {
-    <p>{{ 'common.languageNotSaved' | translate }}</p>
+    <p class="notice app__notice">{{ 'common.languageNotSaved' | translate }}</p>
   }
 </div>
-<div class="notices" role="status">
+<div class="app__notices" role="status">
   @if (hasPostponed()) {
-    <p>{{ 'common.migrationPostponed' | translate }}</p>
+    <p class="notice app__notice">{{ 'common.migrationPostponed' | translate }}</p>
   }
   @if (catalog.hasFailed() || catalog.isPartial()) {
-    <p>
+    <p class="notice app__notice">
       @if (catalog.hasFailed()) {
         {{ 'common.catalogFailed' | translate }}
       } @else {
         {{ 'common.catalogPartial' | translate }}
       }
-      <button type="button" (click)="retry()">{{ 'common.retry' | translate }}</button>
+      <button class="app__link-button" type="button" (click)="retry()">
+        {{ 'common.retry' | translate }}
+      </button>
     </p>
   }
   @if (catalog.isLoading()) {
-    <p class="loading">{{ 'common.loading' | translate }}</p>
+    <p class="app__loading">{{ 'common.loading' | translate }}</p>
   }
 </div>
 <router-outlet />

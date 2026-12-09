@@ -1,0 +1,29 @@
+@use 'variables';
+
+@mixin flex($gap: null, $align: null, $justify: null, $wrap: false) {
+  display: flex;
+  @if $wrap {
+    flex-wrap: wrap;
+  }
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+@mixin plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin separated($text: '\00a0· ') {
+  & + &::before {
+    content: $text;
+  }
+}
+
+@mixin from-medium {
+  @media (min-width: variables.$breakpoint-medium) {
+    @content;
+  }
+}

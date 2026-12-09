@@ -60,6 +60,10 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Revisión: comandos propios](sdd/reviews/comandos.md) | Dos rondas de tres revisores, sin bloqueos |
 | [Spec: reglas de código](sdd/specs/reglas-codigo.md) | Qué se comprueba y qué no (aprobada) |
 | [Verificación: reglas de código](sdd/verifications/reglas-codigo-2026-12-08.md) | AC1 a AC6 (PASS) |
+| [Spec: clases CSS con BEM](sdd/specs/css-bem.md) | BEM obligatorio en regla, revisión y `npm run check`; estilos transversales compartidos (aprobada) |
+| [Plan: clases CSS con BEM](sdd/plans/css-bem.md) | Tokens, mixins, bloques globales y dos comprobadores |
+| [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
+| [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Documentar antes de la PR](ftd/orden-documentar.md) | Una sola PR por tarea y riesgo frente a `develop` |
 | [Progreso: orden-documentar](sdd/progress/orden-documentar.md) | Documentar antes de la PR (integrado en `develop`, PR #13) |
@@ -72,7 +76,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-036 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, el alcance de `storage` y `data-layer`, los componentes propios de `catalog` y el orden de los límites.
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-037 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, el alcance de `storage` y `data-layer`, los componentes propios de `catalog`, el orden de los límites y el alcance de `css-bem`.
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
 - RSC Harness 4.2.4 instalado: 48 skills (43 de RSC y 5 externas), 6 agentes y hooks activos.
@@ -86,6 +90,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `orden-documentar`: documentar antes de la PR y riesgo frente a `origin/develop`; integrado en `develop` (PR #13).
 - FTD `catalog-limits`: error de límite al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido; lista para integrar.
 - FTD `rsc-4.2.4`: actualización de RSC 4.2.3 a 4.2.4, regla de actualización en `AGENTS.md` y `rsc-harness.md` §5.1, y tronco `origin/develop` versionado; lista para integrar.
+- `css-bem`: BEM aplicado a las clases de `src/`, lo transversal en tokens, `_variables.scss`, `_mixins.scss` y bloques globales; `stylelint` + `tools/check-bem.mjs` en `check:style`; verificación AC1–AC11 PASS; lista para integrar.
 
 ## Orden de lectura para el agente
 

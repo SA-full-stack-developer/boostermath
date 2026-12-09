@@ -2,16 +2,16 @@
   <h1>{{ 'home.page.title' | translate }}</h1>
   <p>{{ 'home.page.tagline' | translate }}</p>
   @if (last(); as expansion) {
-    <a class="continue" [routerLink]="['/juegos', expansion.gameId, expansion.id]">{{
+    <a class="home-page__continue" [routerLink]="['/juegos', expansion.gameId, expansion.id]">{{
       'home.page.continue' | translate: { name: expansion.name }
     }}</a>
   }
   @if (catalog.games().length) {
-    <h2>{{ 'home.page.games' | translate }}</h2>
-    <ul>
+    <h2 class="home-page__subtitle">{{ 'home.page.games' | translate }}</h2>
+    <ul class="home-page__games">
       @for (game of catalog.games(); track game.id) {
         <li>
-          <a [routerLink]="['/juegos', game.id]">{{ game.name }}</a>
+          <a class="home-page__game" [routerLink]="['/juegos', game.id]">{{ game.name }}</a>
         </li>
       }
     </ul>

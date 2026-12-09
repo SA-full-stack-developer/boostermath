@@ -52,6 +52,9 @@ actualizado: 2026-12-09
 | ADR-032 | Alcance de `storage` | aprobada |
 | ADR-033 | Alcance de `data-layer` y limpieza al migrar | aprobada |
 | ADR-034 | Componentes propios y alcance de `catalog` | aprobada |
+| ADR-035 | Orden de los límites y momento del error | aprobada |
+| ADR-036 | Expansión de un juego desconocido | aprobada |
+| ADR-037 | Alcance de `css-bem` | aprobada |
 
 ---
 
@@ -484,6 +487,20 @@ actualizado: 2026-12-09
 **Consecuencias:** el usuario no pierde de vista sus expansiones migradas. Puede verse una expansión en un juego que no es el suyo hasta que `catalog-edit` permita cambiarla de juego.
 
 **Alternativas:** ocultarla de la lista. Descartada: escondería datos del usuario.
+
+---
+
+## ADR-037 — Alcance de `css-bem`
+
+**Estado:** aprobada (2026-12-09), en piloto automático.
+
+**Contexto:** las clases CSS no siguen ninguna convención y Arquitectura §9 no las nombra. Una regla solo escrita no se cumplió en `reglas-codigo`.
+
+**Decisión:** aplicar BEM (`bloque__elemento--modificador`) a todas las clases existentes y hacerlo obligatorio en tres capas: regla en Arquitectura §9/§10, punto en `REVIEW.md` y comprobación automática dentro de `npm run check`. Las pruebas E2E no localizan por clase. Sin cambios visibles.
+
+**Consecuencias:** las tareas siguientes copian §10.11 en su plan y `npm run check` falla con una clase no BEM, de otro bloque o con un selector por etiqueta en un componente. Se añaden `stylelint` y `postcss-scss` como dependencias de desarrollo (aprobadas por el usuario) y un comprobador propio para las plantillas. Lo transversal pasa a tokens, `_variables.scss`, `_mixins.scss` y bloques globales (`back-link`, `notice`). La tarjeta de la última expansión visitada recupera su resaltado, que un fallo de especificidad ocultaba (confirmado por el usuario el 2026-12-09).
+
+**Alternativas:** solo escribir la regla. Descartada: el código actual seguiría siendo el ejemplo que se copia.
 
 ---
 

@@ -1,10 +1,10 @@
 @let item = product();
 @let offer = result();
-<app-picture [sources]="[item.photo, item.image, item.asset]" />
-<div class="about">
-  <h2 [id]="item.id">{{ item.name }}</h2>
-  <p>
-    <span>
+<app-picture class="product-item__picture" [sources]="[item.photo, item.image, item.asset]" />
+<div class="product-item__about">
+  <h2 class="product-item__name" [id]="item.id">{{ item.name }}</h2>
+  <p class="product-item__line">
+    <span class="product-item__fact">
       @switch (item.packs) {
         @case (0) {
           {{ 'catalog.product.packsNone' | translate }}
@@ -17,12 +17,12 @@
         }
       }
     </span>
-    <span>{{ item.language }}</span>
+    <span class="product-item__fact">{{ item.language }}</span>
     @if (item.date | appDay: interfaceLanguage(); as day) {
-      <span>{{ day }}</span>
+      <span class="product-item__fact">{{ day }}</span>
     }
   </p>
-  <p>
+  <p class="product-item__line">
     @if (pvp(); as euros) {
       {{ 'catalog.product.pvp' | translate: { price: euros | appAmount } }}
     } @else {
@@ -30,12 +30,13 @@
     }
   </p>
 </div>
-<div class="offer">
-  <div class="entry">
-    <label>
+<div class="product-item__offer">
+  <div class="product-item__entry">
+    <label class="product-item__label">
       <span [id]="item.id + '-label'">{{ 'catalog.product.price' | translate }}</span>
       <input
         #field
+        class="product-item__price-input"
         type="text"
         inputmode="decimal"
         autocomplete="off"
@@ -46,35 +47,43 @@
         (input)="text.set(field.value)"
       />
     </label>
-    <div class="result" role="status" [id]="item.id + '-result'">
+    <div class="product-item__result" role="status" [id]="item.id + '-result'">
       @if (offer.kind === 'per-pack' || offer.kind === 'reference') {
         @switch (offer.verdict) {
           @case ('ok') {
-            <span class="ok">{{ 'catalog.product.ok' | translate }}</span>
+            <span class="product-item__verdict product-item__verdict--ok">{{
+              'catalog.product.ok' | translate
+            }}</span>
           }
           @case ('wa') {
-            <span class="wa">{{ 'catalog.product.wa' | translate }}</span>
+            <span class="product-item__verdict product-item__verdict--wa">{{
+              'catalog.product.wa' | translate
+            }}</span>
           }
           @case ('ko') {
-            <span class="ko">{{ 'catalog.product.ko' | translate }}</span>
+            <span class="product-item__verdict product-item__verdict--ko">{{
+              'catalog.product.ko' | translate
+            }}</span>
           }
         }
       }
       @switch (offer.kind) {
         @case ('invalid') {
-          <span class="ko">{{ 'catalog.product.invalid' | translate }}</span>
+          <span class="product-item__verdict product-item__verdict--ko">{{
+            'catalog.product.invalid' | translate
+          }}</span>
         }
         @case ('ask') {
-          <small>{{ 'catalog.product.ask' | translate }}</small>
+          <small class="product-item__hint">{{ 'catalog.product.ask' | translate }}</small>
         }
         @case ('no-comparison') {
-          <small>{{ 'catalog.product.noComparison' | translate }}</small>
+          <small class="product-item__hint">{{ 'catalog.product.noComparison' | translate }}</small>
         }
         @case ('per-pack') {
-          <b>{{
+          <b class="product-item__amount">{{
             'catalog.product.perPack' | translate: { price: offer.pricePerPack | appAmount }
           }}</b>
-          <small>
+          <small class="product-item__hint">
             @if (offer.source === 'pvp') {
               {{ 'catalog.product.atPvp' | translate }}
             } @else {
@@ -83,39 +92,43 @@
           </small>
         }
         @case ('reference') {
-          <b>{{
+          <b class="product-item__amount">{{
             'catalog.product.percent' | translate: { percent: offer.percentOverPvp | appPercent }
           }}</b>
-          <small>{{ 'catalog.product.overPvp' | translate }}</small>
+          <small class="product-item__hint">{{ 'catalog.product.overPvp' | translate }}</small>
         }
       }
     </div>
   </div>
   @if (limits(); as prices) {
     @let bar = scale();
-    <div class="scale" aria-hidden="true">
-      <i [style.width.%]="bar.ok"></i>
-      <i [style.width.%]="bar.wa"></i>
+    <div class="product-item__scale" aria-hidden="true">
+      <i class="product-item__band product-item__band--ok" [style.width.%]="bar.ok"></i>
+      <i class="product-item__band" [style.width.%]="bar.wa"></i>
       @if (bar.mark !== null) {
-        <em [style.left.%]="bar.mark"></em>
+        <em class="product-item__mark" [style.left.%]="bar.mark"></em>
       }
     </div>
-    <p class="limits">
+    <p class="product-item__limits">
       <span
         >{{ 'catalog.product.buyUpTo' | translate }}
-        <b class="ok">{{ prices.ok | appAmount }} {{ 'common.euro' | translate }}</b></span
+        <b class="product-item__limit-value product-item__limit-value--ok"
+          >{{ prices.ok | appAmount }} {{ 'common.euro' | translate }}</b
+        ></span
       >
       <span
         >{{ 'catalog.product.maximum' | translate }}
-        <b class="ko">{{ prices.max | appAmount }} {{ 'common.euro' | translate }}</b></span
+        <b class="product-item__limit-value product-item__limit-value--ko"
+          >{{ prices.max | appAmount }} {{ 'common.euro' | translate }}</b
+        ></span
       >
     </p>
   } @else if (item.packs === 0 && pvp() !== null) {
-    <p class="limits">{{ 'catalog.product.noPacks' | translate }}</p>
+    <p class="product-item__limits">{{ 'catalog.product.noPacks' | translate }}</p>
   }
 </div>
-<details>
-  <summary>
+<details class="product-item__details">
+  <summary class="product-item__summary">
     @if (extrasTotal() > 0 && item.packs > 0) {
       {{ 'catalog.product.detailsExtras' | translate: { price: extrasTotal() | appAmount } }}
     } @else {
@@ -123,9 +136,9 @@
     }
   </summary>
   @if (extras().length) {
-    <ul>
+    <ul class="product-item__extras">
       @for (extra of extras(); track $index) {
-        <li>
+        <li class="product-item__extra">
           <span>{{ extra.description }}</span>
           @if (item.packs > 0) {
             <span>{{ extra.euros | appAmount }} {{ 'common.euro' | translate }}</span>
@@ -134,18 +147,28 @@
       }
     </ul>
     @if (item.packs > 0) {
-      <label class="use">
-        <input #box type="checkbox" [checked]="item.hasExtras" (change)="toggleExtras(box)" />
+      <label class="product-item__use">
+        <input
+          #box
+          class="product-item__checkbox"
+          type="checkbox"
+          [checked]="item.hasExtras"
+          (change)="toggleExtras(box)"
+        />
         {{ 'catalog.product.useExtras' | translate }}
       </label>
     }
   } @else {
-    <p class="text">{{ 'catalog.product.onlyPacks' | translate }}</p>
+    <p class="product-item__text">{{ 'catalog.product.onlyPacks' | translate }}</p>
   }
   @if (item.origin) {
-    <p class="text">{{ 'catalog.product.origin' | translate: { text: item.origin } }}</p>
+    <p class="product-item__text">
+      {{ 'catalog.product.origin' | translate: { text: item.origin } }}
+    </p>
   }
   @if (item.notes) {
-    <p class="text">{{ 'catalog.product.notes' | translate: { text: item.notes } }}</p>
+    <p class="product-item__text">
+      {{ 'catalog.product.notes' | translate: { text: item.notes } }}
+    </p>
   }
 </details>
