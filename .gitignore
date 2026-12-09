@@ -1,5 +1,7 @@
 # rsc local state (hooks, seals, logs) and managed skill links — machine-local
-.rsc/
+.rsc/*
+# except the trunk choice: this project works against develop, not main
+!.rsc/sello-config.json
 .worktrees/
 .claude/skills/analyze
 .claude/skills/asdd

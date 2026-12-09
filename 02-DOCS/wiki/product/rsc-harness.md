@@ -7,7 +7,7 @@ tags:
   - modelos
   - mcp
 estado: referencia
-actualizado: 2026-12-08
+actualizado: 2026-12-09
 fuente: ericrisco/rsc-harness + docs de Claude Code
 ---
 
@@ -166,6 +166,24 @@ npx @ericrisco/rsc@latest onboard --technical-level technical \
   --project-kind software --goal "calculadora de precio por sobre TCG" \
   --software-scope complex --target claude --accept-plan <SHA256>
 ```
+
+### 5.1 Actualizar RSC sin perder lo nuestro
+
+Una actualización reescribe las skills, los hooks, los agentes y los comandos de RSC, y puede volver a instalar skills que quitamos. Antes de actualizar, siempre:
+
+1. **Comparar.** Descargar con `npm pack` el paquete de la versión instalada (`catalogVersion` en `.rsc.json`) y el de la nueva en el scratchpad. Comparar `.rsc/skills/`, `.rsc/*.mjs`, `.claude/agents/` y `.claude/commands/` con la versión instalada. Lo que difiera es nuestro.
+2. **Copiar.** Copiar `.claude/`, `.rsc/`, `.rsc.json`, `AGENTS.md`, `CLAUDE.md` y `REVIEW.md` a `/home/theblack/Proyectos/.rsc-backups/boostermath-<versión>-<fecha>/`. `.rsc/` no está en git, salvo `sello-config.json`: sin esta copia no se recupera.
+3. **Actualizar** con `npx @ericrisco/rsc@<versión>`, fijando la versión.
+4. **Reaplicar y comprobar** lo que es nuestro:
+   - El tronco es `develop`, no `main`: `.rsc/sello-config.json` dice `"trunk": "origin/develop"` y `npx @ericrisco/rsc risk` muestra `base: origin/develop`. Es el único fichero de `.rsc/` que está en git (excepción en `.gitignore`); si la actualización lo cambia, `git diff` lo muestra.
+   - La skill `angular` de RSC no está instalada (spec `harness-skills`, AC1): ni en `.claude/skills/` ni en la lista `skills` de `.rsc.json`. Si vuelve, `npx @ericrisco/rsc uninstall angular`.
+   - Siguen las skills externas `angular-developer`, `vitest`, `ngrx-signals` y `web-design-guidelines`.
+   - Siguen los comandos propios `estado` y `nueva-tarea`, que comparan con `develop`.
+   - `optOuts` de `.rsc.json` mantiene `emoji`, `knowledge-sync` y `trunk-open`.
+   - `git diff` solo muestra cambios esperados y `npx @ericrisco/rsc doctor` da `"healthy": true`.
+5. **Guardar** el cambio en una rama corta con PR a `develop`, y actualizar la versión en este documento y en el índice.
+
+En la actualización de 4.2.3 a 4.2.4 (2026-12-09) volvió a instalarse `angular`; el resto se conservó.
 
 ## 6. Modelos y temperatura
 
