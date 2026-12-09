@@ -63,6 +63,12 @@ Rama `feature/token-savings`. [FTD](../../ftd/token-savings.md). Sin spec, plan 
 - `harness/decisions.md` no tiene espejo en el vault (sigue pendiente de confirmar desde `orden-documentar`); no se creó.
 - No se tocó `sdd/todo.md`, `specs/`, `plans/`, `analysis/`, `old/`, código ni configuración.
 
+## Después de documentar — 2026-12-09
+
+- Comprobado en una sesión nueva: ninguna skill apagada aparece y arrancan `angular-cli` y `context7`. Marcado en el FTD.
+- Quitado el enlace `~/.claude/skills/caveman`, que seguía cargando la skill. Fuera del repo.
+- OpenCode no está disponible hasta el 2026-12-10. Este cambio no pasó por `/documentar`. Si el FTD tiene espejo en el vault, se sincroniza en una PR aparte.
+
 ## Pendiente de confirmar
 
 - Medir con ccusage la próxima spec y compararla con product-edit.

@@ -122,3 +122,9 @@
   - Comando `/actualizar-rsc <versión>` con `tools/rsc-upgrade.mjs` (`backup` y `check`), y un hook `PreToolUse` que bloquea la actualización si no hay copia de menos de dos horas.
 - Por qué: `check` compara con la copia en vez de con una lista fija, así que cualquier personalización nueva queda protegida sin tocar el script.
 - Consecuencia: `.rsc/.no-auto-update` es local, así que hay que crearlo en cada clon. Los avisos de RSC sobre versiones nuevas siguen apareciendo, pero ya no se instalan solos.
+
+## 2026-12-09 — Las PR van contra `develop`, no contra `main`
+
+- Contexto: GitHub tiene `main` como rama por defecto (`origin/HEAD`). Por eso Claude propuso abrir una PR contra `main`. Todas las PR hechas hasta ahora, de la #1 a la #22, van contra `develop`.
+- Decisión (del usuario): por ahora se trabaja contra `develop`. Las ramas salen de `develop` y las PR van contra `develop`. No se abre ninguna PR contra `main`.
+- Consecuencia: la regla está en `AGENTS.md`, en «Flujo de trabajo». Se revisará cuando se decida cómo pasar de `develop` a `main`.

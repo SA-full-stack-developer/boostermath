@@ -45,6 +45,7 @@ Antes de escribir código o un plan, lee entero `02-DOCS/wiki/product/arquitectu
 
 ## Flujo de trabajo
 
+- Las ramas salen de `develop` y todas las PR van contra `develop`. De momento no se abren PR contra `main`, aunque GitHub la tenga como rama por defecto.
 - Feature o cambio sustancial: `specify` → `clarify` → `plan` → `tasks` → `analyze` → `implement` → `verify` + `review` → `ship`.
 - Cambio pequeño ya autorizado: `ftd`.
 - Actualizar `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones.

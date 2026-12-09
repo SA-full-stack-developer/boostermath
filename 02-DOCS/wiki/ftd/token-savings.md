@@ -22,7 +22,7 @@ branch: feature/token-savings
 - [x] Aviso de versión nueva de RSC con los pasos en orden (`tools/rsc-upgrade.mjs notice`, hook `SessionStart`).
 - [x] Pirámide de tests ligera: constitución 1.4, art. 7, ADR-042 y `REVIEW.md`.
 - [x] `progress/token-savings.md` con lo que `/documentar` tiene que llevar al vault.
-- [ ] Comprobar en una sesión nueva que las skills apagadas no aparecen y que los MCP activos arrancan.
+- [x] Comprobado en una sesión nueva (2026-12-09): ninguna skill apagada aparece y arrancan `angular-cli` y `context7`. Quitado el enlace sobrante `~/.claude/skills/caveman`, de usuario.
 - [ ] Medir con ccusage la próxima spec y compararla con product-edit.
 
 Evidencia: análisis de ccusage y de las sesiones del 2026-12-07 al 2026-12-09, en `harness/decisions.md` (2026-12-09, «Ahorro de tokens en el flujo»).
