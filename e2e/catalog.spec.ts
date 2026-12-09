@@ -134,11 +134,19 @@ test('AC6 keeps the limits and rejects a wrong one', async ({ page }) => {
   const max = page.getByRole('textbox', { name: 'Máximo' });
   const can = 'Minilata 2 sobres';
   await expect(result(page, can)).toContainText('Compra');
+  const ideal = page.getByRole('textbox', { name: 'Ideal' });
   await max.fill('x');
+  await expect(page.getByText('Escribe un precio mayor que cero')).toBeHidden();
+  await max.blur();
   await expect(page.getByText('Escribe un precio mayor que cero')).toBeVisible();
   await expect(max).toHaveAttribute('aria-invalid', 'true');
   await expect(result(page, can)).toContainText('Compra');
+  await ideal.fill('9');
+  await ideal.blur();
+  await expect(page.getByText('El Ideal no puede ser mayor que el Máximo')).toBeVisible();
+  await expect(result(page, can)).toContainText('Compra');
   await max.fill('6');
+  await expect(ideal).toHaveValue('6,00');
   for (const isReloaded of [false, true]) {
     if (isReloaded) await page.reload();
     await expect(result(page, ETB)).toContainText('Compra');

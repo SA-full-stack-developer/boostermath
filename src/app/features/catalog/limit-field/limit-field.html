@@ -7,14 +7,17 @@
     autocomplete="off"
     [value]="text()"
     [readOnly]="isReadOnly()"
-    [attr.aria-invalid]="isInvalid()"
-    [attr.aria-describedby]="isInvalid() ? name() : null"
+    [attr.aria-invalid]="error() !== null"
+    [attr.aria-describedby]="error() ? name() : null"
     (input)="write(field.value)"
+    (blur)="isLeft.set(true)"
   />
   {{ 'common.euro' | translate }}
 </label>
 <div role="status" [id]="name()">
-  @if (isInvalid()) {
+  @if (error() === 'order') {
+    {{ 'catalog.limits.order' | translate }}
+  } @else if (error()) {
     {{ 'catalog.limits.error' | translate }}
   }
 </div>

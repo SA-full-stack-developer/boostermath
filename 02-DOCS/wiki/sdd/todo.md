@@ -142,15 +142,15 @@ actualizado: 2026-12-08
 ### 1.4 Catálogo y productos
 
 - [x] Cargar `games.json` y sus expansiones `[CREAR]`
-- [ ] Selector de juego y expansión `[CREAR]`
-- [ ] Estado vacío de juego sin expansiones `[CREAR]`
-- [ ] Persistir última expansión por juego `[CREAR]`
-- [ ] Lista y tarjeta de producto `[CREAR]`
-- [ ] Detalle de producto `[CREAR]`
-- [ ] Ficha con veredicto, precio y extras `[CREAR]`
-- [ ] Alta/edición de juego `[CREAR]`
-- [ ] Alta/edición de expansión `[CREAR]`
-- [ ] Restaurar expansión `[CREAR]`
+- [x] Selector de juego y expansión `[CREAR]` — `catalog`, AC1
+- [x] Estado vacío de juego sin expansiones `[CREAR]` — `catalog`, AC10
+- [x] Persistir última expansión por juego `[CREAR]` — `catalog`, AC2
+- [x] Lista y tarjeta de producto `[CREAR]` — `catalog`, AC1 y AC3
+- [ ] Detalle de producto `[CREAR]` — parcial: desplegable en la tarjeta (`catalog`); cambiar fotos y observaciones, en `catalog-edit`
+- [x] Ficha con veredicto, precio y extras `[CREAR]` — `catalog`, AC3–AC8
+- [ ] Alta/edición de juego `[CREAR]` — pendiente de `catalog-edit`
+- [ ] Alta/edición de expansión `[CREAR]` — pendiente de `catalog-edit`
+- [ ] Restaurar expansión `[CREAR]` — pendiente de `catalog-edit`
 
 ### 1.5 Extras
 

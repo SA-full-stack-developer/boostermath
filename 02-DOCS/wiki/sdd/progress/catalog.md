@@ -41,8 +41,8 @@ Rama `feature/catalog`. [Spec](../specs/catalog.md) (aprobada el 2026-12-08) · 
 
 ## Decision queue
 
-Pendiente de que el usuario la revise; no bloquea el trabajo.
+Revisada por el usuario el 2026-12-09, en `feature/catalog-limits`:
 
-- `review-after` — Al escribir un límite a medias, como `6,`, se ve el error hasta completarlo.
-- `review-after` — Se acepta un Ideal mayor que el Máximo.
-- `review-after` — Una expansión de un juego desconocido se muestra en el primer juego; la spec no lo detalla.
+- Límite a medias, como `6,`: el error se ve al salir del campo (ADR-035).
+- Ideal mayor que el Máximo: límite no válido (ADR-035).
+- Expansión de un juego desconocido: se mantiene la paridad con la app antigua (ADR-036).

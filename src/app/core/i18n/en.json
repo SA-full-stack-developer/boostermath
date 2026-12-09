@@ -70,7 +70,8 @@
       "intro": "Your limits per booster. They are saved for this expansion.",
       "ideal": "Ideal",
       "max": "Maximum",
-      "error": "Enter a price above zero, for example 7,50."
+      "error": "Enter a price above zero, for example 7,50.",
+      "order": "The Ideal cannot be above the Maximum."
     },
     "product": {
       "packsNone": "No boosters",

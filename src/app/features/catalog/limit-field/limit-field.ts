@@ -1,4 +1,4 @@
-import { Component, computed, input, linkedSignal, output } from '@angular/core';
+import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { formatAmount, parsePrice } from '@core/domain/pricing/price-format';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -12,19 +12,33 @@ export class LimitField {
   readonly name = input.required<string>();
   readonly label = input.required<string>();
   readonly value = input.required<number>();
+  readonly floor = input(0);
+  readonly ceiling = input(Infinity);
   readonly isReadOnly = input(false);
   readonly valueChange = output<number>();
 
-  protected readonly text = linkedSignal<{ value: number; isReadOnly: boolean }, string>({
-    source: () => ({ value: this.value(), isReadOnly: this.isReadOnly() }),
-    computation: ({ value }, previous) =>
+  protected readonly text = linkedSignal({
+    source: () => ({
+      value: this.value(),
+      floor: this.floor(),
+      ceiling: this.ceiling(),
+      isReadOnly: this.isReadOnly(),
+    }),
+    computation: ({ value }, previous?: { value: string }) =>
       previous && parsePrice(previous.value) === value ? previous.value : formatAmount(value),
   });
-  protected readonly isInvalid = computed(() => parsePrice(this.text()) === null);
+  private readonly _error = computed(() => {
+    const value = parsePrice(this.text());
+    if (value === null) return 'format';
+    return value < this.floor() || value > this.ceiling() ? 'order' : null;
+  });
+  protected readonly isLeft = signal(false);
+  protected readonly error = computed(() => (this.isLeft() ? this._error() : null));
 
   protected write(text: string) {
     this.text.set(text);
+    this.isLeft.set(false);
     const value = parsePrice(text);
-    if (value !== null) this.valueChange.emit(value);
+    if (value !== null && this._error() === null) this.valueChange.emit(value);
   }
 }
