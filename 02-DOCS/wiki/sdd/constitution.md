@@ -6,7 +6,7 @@ tags:
 estado: aprobada
 requiere_aprobacion: false
 aprobada: 2026-12-07
-actualizado: 2026-12-07
+actualizado: 2026-12-09
 ---
 
 # Constitución del proyecto — BoosterMath
@@ -75,11 +75,13 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 ## Artículo 7 — Testing
 
 1. Toda función de precio tiene tests unitarios con casos límite.
-2. Toda feature nueva incluye tests de store y de componente crítico.
-3. Los flujos clave tienen e2e: calcular precio, añadir hallazgo, marcar favorito/wishlist/obtenido, exportar/importar.
-4. `npm run lint`, `npm run build` y `npm test` deben pasar antes de un PR.
-5. Un bug se corrige con un test que falla antes y pasa después.
-6. Las rutas públicas tienen una comprobación de metadatos, canonical y JSON-LD.
+2. Los tests unitarios cubren solo lógica pura y datos: precios, migración, almacenamiento, validaciones y stores. No se testea lo que ya garantiza Angular (enlaces de plantilla, que un componente se pinta, inyección), ni se repite la misma aserción en varios niveles (ADR-042).
+3. Cada feature nueva tiene un recorrido e2e de su camino principal y su comprobación de accesibilidad. Las pantallas se cubren ahí. Un test de componente solo se escribe si el componente tiene lógica propia que el e2e no alcanza.
+4. Los tests existentes no se borran en bloque. Se recortan cuando se toca su archivo.
+5. Los flujos clave tienen e2e: calcular precio, añadir hallazgo, marcar favorito/wishlist/obtenido, exportar/importar.
+6. `npm run lint`, `npm run build` y `npm test` deben pasar antes de un PR.
+7. Un bug se corrige con un test que falla antes y pasa después.
+8. Las rutas públicas tienen una comprobación de metadatos, canonical y JSON-LD.
 
 ## Artículo 8 — Seguridad
 
@@ -156,3 +158,4 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 | 2026-12-07 | 1.1 | ADR-028: OpenCode como terminal auxiliar de documentación, sin implementar |
 | 2026-12-07 | 1.2 | ADR-029: una sola URL para ambos idiomas (arts. 12.2 y 12.3) |
 | 2026-12-08 | 1.3 | ADR-034: componentes propios en lugar de PrimeNG (arts. 3.3 y 4.7) |
+| 2026-12-09 | 1.4 | ADR-042: pirámide de tests ligera (art. 7) |

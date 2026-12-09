@@ -169,7 +169,12 @@ npx @ericrisco/rsc@latest onboard --technical-level technical \
 
 ### 5.1 Actualizar RSC sin perder lo nuestro
 
-Una actualización reescribe las skills, los hooks, los agentes y los comandos de RSC, y puede volver a instalar skills que quitamos. Antes de actualizar, siempre:
+Una actualización reescribe las skills, los hooks, los agentes y los comandos de RSC, y puede volver a instalar skills que quitamos.
+
+> [!important] Automatizado desde el 2026-12-09
+> Se actualiza con `/actualizar-rsc <versión>` (`.claude/commands/actualizar-rsc.md`). `tools/rsc-upgrade.mjs backup` hace la copia del paso 2, y `check` compara con ella todo lo nuestro: hooks, `skillOverrides`, permisos, `optOuts`, comandos, agentes, skills externas, `AGENTS.md`, `CLAUDE.md`, `REVIEW.md` y `.mcp.json`. Un hook bloquea la actualización si no hay copia reciente. La actualización automática de RSC está apagada con `.rsc/.no-auto-update`. Los pasos de abajo quedan como referencia de lo que el script no comprueba (`risk`, `doctor` y `.gitignore`).
+
+Antes de actualizar, siempre:
 
 1. **Comparar.** Descargar con `npm pack`, en el scratchpad, el paquete de la versión instalada (`catalogVersion` en `.rsc.json`) y el de la nueva. Comparar el paquete instalado con lo que hay en disco: `.rsc/skills/`, todo `.rsc/` salvo `memory/` y `backups/`, `.claude/agents/` y `.claude/commands/`. Lo que difiera es nuestro y hay que conservarlo. Anotar también las carpetas reales (no enlaces) de `.claude/skills/`: son skills externas.
 2. **Copiar.** Copiar `.claude/`, `.rsc/`, `.rsc.json`, `AGENTS.md`, `CLAUDE.md` y `REVIEW.md` a una carpeta hermana del proyecto, `../.rsc-backups/boostermath-<versión>-<fecha>/`. `.rsc/` no está en git, salvo `sello-config.json`: sin esta copia no se recupera.
@@ -266,7 +271,7 @@ Reglas:
 - Máximo recomendado en fase 1: 5–6 MCPs.
 
 > [!success] Instalados el 2026-12-08
-> `angular-cli`, `playwright`, `chrome-devtools` y `context7`, declarados en `.mcp.json` (ADR-030). Uso: [Comandos y skills](../harness/comandos.md). Instalación: `01-TOOLS/MCP/README.md`.
+> `angular-cli` y `context7`, declarados en `.mcp.json` (ADR-030). `playwright` y `chrome-devtools` se retiraron el 2026-12-09 (ver `harness/decisions.md`). Uso: [Comandos y skills](../harness/comandos.md). Instalación: `01-TOOLS/MCP/README.md`.
 
 ## 9. Agentes y comandos
 

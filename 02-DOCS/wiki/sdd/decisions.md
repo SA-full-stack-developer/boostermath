@@ -660,6 +660,20 @@ actualizado: 2026-12-09
 
 ---
 
+## ADR-042 — Pirámide de tests ligera
+
+**Estado:** aprobada por el usuario (2026-12-09).
+
+**Contexto:** a 2026-12-09 hay 4.719 líneas de tests unitarios y 1.822 de e2e, frente a 3.831 líneas de código de la app: 1,7 líneas de test por línea de código. Escribir y releer esos tests es buena parte de los tokens de cada spec.
+
+**Decisión:** los tests unitarios se limitan a la lógica pura y a los datos (precios, migración, almacenamiento, validaciones y stores). Las pantallas se cubren con un recorrido e2e del camino principal de cada feature, más su comprobación de accesibilidad. Solo se escribe un test de componente si el componente tiene lógica propia que el e2e no alcanza. No se testea lo que ya garantiza Angular, ni se repite la misma aserción en varios niveles. Los tests existentes se recortan cuando se toca su archivo, no en bloque. Constitución 1.4, art. 7.
+
+**Consecuencias:** menos tests nuevos y revisiones más cortas. Un fallo de pantalla se localiza por el e2e, que es más lento de depurar. Los revisores (`refuter-tests` y `REVIEW.md`) no piden tests de componente que el e2e ya cubre.
+
+**Alternativas:** mantener la regla anterior; usar solo e2e para la interfaz y borrar los tests de componente actuales. La segunda se descartó porque borra evidencia que ya funciona.
+
+---
+
 ## 2026-12-09 — Datos antiguos que las reglas del formulario rechazan  (feature: product-edit, task: T003)
 
 **Contexto:** un producto migrado puede traer un PVP 0, importes con más de dos decimales o sobres con decimales. La spec exige sobres enteros y PVP mayor que 0.

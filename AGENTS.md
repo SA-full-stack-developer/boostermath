@@ -31,7 +31,7 @@ No inventar requisitos ni decisiones que no estén en esos documentos. Si falta 
 - Soportar español e inglés; no hardcodear texto visible.
 - Mantener SEO técnico y GEO: rutas, metadatos, JSON-LD, sitemap, robots y contenido rastreable.
 - Accesibilidad y rendimiento son requisitos, no extras.
-- Añadir o actualizar tests con cada cambio de comportamiento.
+- Añadir o actualizar tests con cada cambio de comportamiento, según la pirámide ligera de la constitución, art. 7 (ADR-042).
 - No hacer commit ni push salvo petición explícita del usuario.
 - No escribir secretos en el repositorio; usar variables de entorno y `01-TOOLS/`.
 
@@ -59,17 +59,37 @@ Antes de escribir código o un plan, lee entero `02-DOCS/wiki/product/arquitectu
    ```
 
    `<slug>` es el de la rama `feature/<slug>`; nunca `todo`.
-2. Si la rama tocó `src/`, Claude ejecuta después y espera:
+2. Claude revisa con `git diff` lo que ha escrito OpenCode, comprueba el vault y corrige lo que esté mal.
+3. Los documentos van en la misma PR que el código. Los textos dicen «lista para integrar»; si ya está integrada se consulta en GitHub.
 
-   ```bash
-   opencode run --command esquema --auto
-   ```
+`/esquema` no forma parte del flujo. Solo se lanza si el usuario lo pide.
 
-   `/esquema` genera la guía de código y los canvas en `Guia de codigo/` del vault. Va después de `/documentar` porque es derivado del código. No escribe `00 - Indice.md`.
-3. Claude revisa con `git diff` lo que ha escrito OpenCode, comprueba el vault y corrige lo que esté mal.
-4. Los documentos van en la misma PR que el código. Los textos dicen «lista para integrar»; si ya está integrada se consulta en GitHub. La carpeta `Guia de codigo/` vive solo en el vault y no se commitea.
+Tras el merge no se documenta otra vez, salvo una excepción. Si OpenCode falla o no tiene cuota, Claude no documenta a mano: abre la PR sin docs, lo apunta en `progress/<slug>.md` y se documenta en una PR aparte cuando OpenCode vuelva.
 
-Tras el merge no se documenta otra vez. Si OpenCode falla, Claude avisa y pregunta antes de abrir la PR.
+## Sesiones y modelos (ahorro de tokens)
+
+Cada llamada al modelo relee toda la conversación. Por eso las sesiones se mantienen cortas.
+
+- Sesión de diseño, en Opus: `specify`, `clarify`, `plan`, `tasks` y `analyze`.
+- Avisos de `/clear` (Claude no puede ejecutarlo por sí mismo). En estos momentos, Claude ejecuta `/save-session`, comprueba que lo pendiente está en `progress/<slug>.md`, envía un aviso al móvil y escribe en una línea qué hacer:
+  - Al terminar `analyze`: «Escribe `/clear`, después `/model sonnet` y `/resume-session`».
+  - Cuando el hook `tools/context-guard.mjs` avisa de que el contexto pasa de 150 k tokens: «Escribe `/clear` y después `/resume-session`».
+  - Tras integrar la PR: «Escribe `/clear` y después `/nueva-tarea <nombre>`».
+- `implement`: la sesión principal solo coordina. Cada tarea la escribe un subagente `developer` (Sonnet) con contexto limpio, y devuelve un resumen de 15 líneas como máximo. La sesión principal no lee el diff entero.
+- Dentro de cada tarea se verifica con `npm run check`. La skill `verify` completa solo se carga en el cierre de la rama.
+- Revisión de cierre: los tres refutadores en Sonnet y un único revisor final en Opus que consolida.
+- Leer solo lo necesario: `sed -n` o `grep` en vez de `cat` de archivos enteros, y no volver a leer lo que ya está en la conversación.
+
+## Skills pendientes
+
+Están instaladas pero apagadas con `skillOverrides` en `.claude/settings.json`. Avisa al usuario, sin esperar a que lo pida, cuando una tarea llegue a su momento, y propón reactivarla cambiando `"off"` por `"on"`.
+
+- 1.11 Importar datos y 1.16 Cierre: `security-audit`.
+- 1.15 PWA y entrega y 1.16 Cierre: `performance`, `deployment` y `github-actions`.
+- Si se retoma NgRx (ADR-027): `ngrx-signals`.
+- Cambios en el propio harness: `harness`, `constitution` y `sdd-init`.
+
+El resto de las apagadas no tiene uso previsto. La lista está en `02-DOCS/wiki/harness/comandos.md`.
 
 ## MCP pendientes
 
@@ -82,18 +102,17 @@ Al instalar o descartar uno, quítalo de esta lista.
 
 ## Actualizar RSC
 
-Antes de cualquier actualización de RSC (`npx @ericrisco/rsc@<versión>`, `upgrade`, `sync`), sigue entero el procedimiento de `02-DOCS/wiki/product/rsc-harness.md` §5.1:
+Solo con `/actualizar-rsc <versión>`: hace la copia en `../.rsc-backups/`, actualiza fijando la versión, ejecuta `node tools/rsc-upgrade.mjs check` y pregunta qué reaplicar. Lo que el script no comprueba está en `02-DOCS/wiki/product/rsc-harness.md` §5.1.
 
-1. Compara lo instalado con el paquete de la versión actual y anota lo que es nuestro.
-2. Copia `.claude/`, `.rsc/`, `.rsc.json`, `AGENTS.md`, `CLAUDE.md` y `REVIEW.md` fuera del repo.
-3. Actualiza fijando la versión, nunca con `@latest`.
-4. Vuelve a aplicar lo nuestro y comprueba la lista de §5.1, sobre todo que el tronco siga siendo `develop` y que `.claude/settings.json` no haya cambiado.
+- La actualización automática de RSC está apagada con `.rsc/.no-auto-update` (local, no está en git). En un clon nuevo hay que crearlo.
+- Un hook bloquea `npx @ericrisco/rsc@<versión>`, `sync`, `upgrade`, `onboard` y `repair` si no hay una copia de menos de dos horas.
+- Al arrancar, el hook `tools/rsc-upgrade.mjs notice` comprueba si hay versión nueva. Si la hay, enseña al usuario los pasos en orden, con la versión exacta, en cada sesión hasta que se actualice. No ejecutes el `npx @ericrisco/rsc@latest` que propone el aviso de RSC.
 
 ## Terminales
 
 - OpenCode: documentación, revisión y git; no implementa código ni ejecuta fases RSC.
 - Claude Code: harness RSC, hooks, agentes, skills y comandos SDD.
-- En OpenCode, `/documentar <slug>` sincroniza la documentación canónica y el vault; `/esquema` genera la guía de código y los canvas del vault. Ninguno toca código.
+- En OpenCode, `/documentar <slug>` sincroniza la documentación canónica y el vault; `/esquema` (solo a petición del usuario) genera la guía de código y los canvas del vault. Ninguno toca código.
 - No ejecutar comandos RSC desde OpenCode.
 - No editar los mismos archivos desde ambas terminales a la vez.
 

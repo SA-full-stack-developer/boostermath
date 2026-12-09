@@ -26,10 +26,10 @@ actualizado: 2026-12-09
 | Código y tests | Claude Code | `/implement` |
 | Verificación y review | Claude Code | `/verify`, `/review` |
 | Documentar decisiones | OpenCode | `/documentar` |
-| Documentar el código | OpenCode | `/esquema` (si la rama tocó `src/`) |
+| Documentar el código | OpenCode | `/esquema`, solo si el usuario lo pide |
 | Git: commit, merge, ramas         | OpenCode                  | comandos git                                                                    |
 | Push                              | Tu terminal autenticada   | `git push`                                                                      |
-| Cierre                            | Claude (lanza OpenCode)   | `opencode run --command documentar <slug> --auto`, `opencode run --command esquema --auto` si cambió `src/`, y después `/rsc-ship` |
+| Cierre                            | Claude (lanza OpenCode)   | `opencode run --command documentar <slug> --auto` y después `/rsc-ship` |
 
 ## Flujo paso a paso
 
@@ -107,20 +107,19 @@ El push se lanza en la terminal que tenga credenciales de GitHub.
 
 1. Código verificado.
 2. Claude lanza `opencode run --command documentar <slug> --auto` y espera.
-3. Si la rama tocó `src/`, Claude lanza `opencode run --command esquema --auto` y espera.
-4. Claude revisa lo que ha escrito OpenCode.
-5. Commit de código y documentos, con tu permiso.
-6. Revisores, si la protección los pide.
-7. `/rsc-ship`: subida, PR e integración, con tu permiso.
+3. Claude revisa lo que ha escrito OpenCode.
+4. Commit de código y documentos, con tu permiso.
+5. Revisores, si la protección los pide.
+6. `/rsc-ship`: subida, PR e integración, con tu permiso.
 
-Todo va en una sola PR. Tras el merge no se documenta otra vez.
+Todo va en una sola PR. Tras el merge no se documenta otra vez, salvo que OpenCode haya fallado: entonces se documenta en una PR aparte cuando vuelva (ver `AGENTS.md`).
 
 ## Handoff entre sesiones
 
 No dependas del chat. Al final de cada sesión:
 
 - Claude Code: `/save-session` y resumen en `02-DOCS/wiki/sdd/progress/<slug>.md`.
-- OpenCode: `/documentar <slug>` y, si tocó `src/`, `/esquema`; después, commit de docs.
+- OpenCode: `/documentar <slug>`; después, commit de docs.
 
 Al empezar una sesión nueva:
 
@@ -144,7 +143,7 @@ El comando vive en `.opencode/command/documentar.md`.
 
 ## Comando `/esquema`
 
-El comando vive en `.opencode/command/esquema.md` y se apoya en `tools/code-map.mjs`.
+El comando vive en `.opencode/command/esquema.md` y se apoya en `tools/code-map.mjs`. No forma parte del cierre de rama: solo se lanza si el usuario lo pide.
 
 - Sin argumento: incremental; actualiza solo notas cuya huella cambió, faltan o están en borrador.
 - `/esquema all`: regenera todas las notas de `src/app`, los canvas y las notas de referencia.
