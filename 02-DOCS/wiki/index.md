@@ -66,6 +66,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Límites del catálogo](ftd/catalog-limits.md) | Error al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido |
 | [Progreso: límites del catálogo](sdd/progress/catalog-limits.md) | Lista para integrar |
 | [Reglas de código](ftd/reglas-codigo.md) | Comprobaciones para que se cumpla Arquitectura §10 |
+| [RSC 4.2.4](ftd/rsc-4.2.4.md) | Actualización de RSC 4.2.3 a 4.2.4 y regla para actualizar |
+| [Progreso: RSC 4.2.4](sdd/progress/rsc-4.2.4.md) | Lista para integrar |
 
 ## Estado
 
@@ -73,7 +75,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-036 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, el alcance de `storage` y `data-layer`, los componentes propios de `catalog` y el orden de los límites.
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
-- RSC Harness 4.2.3 instalado: 48 skills (43 de RSC y 5 externas), 6 agentes y hooks activos.
+- RSC Harness 4.2.4 instalado: 48 skills (43 de RSC y 5 externas), 6 agentes y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
@@ -83,6 +85,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `catalog` implementada y verificada (AC1–AC15 PASS) e integrada en `develop` (PR #15).
 - FTD `orden-documentar`: documentar antes de la PR y riesgo frente a `origin/develop`; integrado en `develop` (PR #13).
 - FTD `catalog-limits`: error de límite al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido; lista para integrar.
+- FTD `rsc-4.2.4`: actualización de RSC 4.2.3 a 4.2.4, regla de actualización en `AGENTS.md` y `rsc-harness.md` §5.1, y tronco `origin/develop` versionado; lista para integrar.
 
 ## Orden de lectura para el agente
 
