@@ -15,6 +15,8 @@ import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { Picture } from '@shared/ui/picture/picture';
 
+export type ProductAction = 'edit' | 'restore' | 'remove' | 'photo' | 'notes';
+
 @Component({
   selector: 'app-product-item',
   imports: [AmountPipe, DayPipe, PercentPipe, Picture, TranslatePipe],
@@ -24,7 +26,10 @@ import { Picture } from '@shared/ui/picture/picture';
 export class ProductItem {
   readonly product = input.required<ReturnType<CatalogStore['view']>['products'][number]>();
   readonly settings = input.required<PriceSettings>();
+  readonly isEdited = input(false);
+  readonly isOwn = input(false);
   readonly extrasChange = output<boolean>();
+  readonly action = output<ProductAction>();
 
   protected readonly interfaceLanguage = inject(LanguageService).language;
   protected readonly text = signal('');

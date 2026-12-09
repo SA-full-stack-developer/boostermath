@@ -1,0 +1,45 @@
+<fieldset class="extras-field">
+  <legend class="extras-field__legend">{{ 'catalog.edit.product.extras' | translate }}</legend>
+  @for (extra of field(); track extra; let index = $index) {
+    @let number = index + 1;
+    <fieldset class="extras-field__extra">
+      <legend class="extras-field__legend">
+        {{ 'catalog.edit.product.extra' | translate: { number } }}
+      </legend>
+      <app-text-field
+        [label]="'catalog.edit.product.description' | translate: { number }"
+        [formField]="extra.description"
+      />
+      @for (value of extra.values; track value; let position = $index) {
+        @let params = { number, value: position + 1 };
+        <div class="extras-field__value">
+          <app-select-field
+            [label]="'catalog.edit.product.valueLanguage' | translate: params"
+            [emptyLabel]="'catalog.edit.product.anyLanguage' | translate"
+            [options]="languages"
+            [formField]="value.language"
+          />
+          <app-text-field
+            [label]="'catalog.edit.product.euros' | translate: params"
+            [formField]="value.euros"
+          />
+          <button type="button" class="button" (click)="removeValue(index, position)">
+            {{ 'catalog.edit.product.removeValue' | translate: params }}
+          </button>
+        </div>
+      }
+      <app-field-error [errorId]="null" [messages]="messagesOf(extra.values())" />
+      <div class="extras-field__actions">
+        <button #valueButton type="button" class="button" (click)="addValue(index)">
+          {{ 'catalog.edit.product.addValue' | translate: { number } }}
+        </button>
+        <button type="button" class="button" (click)="removeExtra(index)">
+          {{ 'catalog.edit.product.removeExtra' | translate: { number } }}
+        </button>
+      </div>
+    </fieldset>
+  }
+  <button #addButton type="button" class="button" (click)="addExtra()">
+    {{ 'catalog.edit.product.addExtra' | translate }}
+  </button>
+</fieldset>

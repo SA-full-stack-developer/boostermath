@@ -1,0 +1,66 @@
+import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
+import { FormField, form, submit } from '@angular/forms/signals';
+import { CatalogExpansion } from '@core/data/catalog';
+import { CatalogStore } from '@core/data/catalog.store';
+import { TranslatePipe } from '@ngx-translate/core';
+import { FormModal } from '@shared/ui/form-modal/form-modal';
+import { SaveNotice } from '@shared/ui/save-notice/save-notice';
+import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
+import { SelectField } from '@shared/ui/select-field/select-field';
+import { TextField } from '@shared/ui/text-field/text-field';
+import { ExtrasField } from '../extras-field/extras-field';
+import {
+  PRODUCT_FORM_SCHEMA,
+  PRODUCT_LANGUAGES,
+  PVP_CURRENCIES,
+  ProductForm,
+  productRules,
+  toProductFields,
+  toProductForm,
+} from '../product-edit.types';
+import { ProductEditor } from '../product-editor';
+
+type Product = ReturnType<CatalogStore['view']>['products'][number];
+
+@Component({
+  selector: 'app-product-edit-form',
+  imports: [ExtrasField, FormField, FormModal, SaveNotice, SelectField, TextField, TranslatePipe],
+  templateUrl: './product-edit-form.html',
+  styleUrl: './product-edit-form.scss',
+})
+export class ProductEditForm {
+  readonly expansion = input.required<CatalogExpansion>();
+  readonly product = input<Product | null>(null);
+  readonly closed = output();
+
+  private readonly _editor = inject(ProductEditor);
+  private readonly _catalog = inject(CatalogStore);
+
+  protected readonly languages = PRODUCT_LANGUAGES;
+  protected readonly currencies = PVP_CURRENCIES;
+  protected readonly model = linkedSignal<ProductForm>(() => {
+    const product = this.product();
+    return product ? toProductForm(product) : { ...PRODUCT_FORM_SCHEMA, extras: [] };
+  });
+  private readonly _taken = computed(() => {
+    const id = this.product()?.id;
+    return this._catalog
+      .view(this.expansion())
+      .products.filter((product) => product.id !== id)
+      .map(({ name }) => name);
+  });
+  protected readonly outcome = new SaveOutcome();
+  protected readonly entry = form(this.model, (path) => productRules(path, this._taken));
+
+  protected async save(event: Event) {
+    event.preventDefault();
+    await submit(this.entry, async () => {
+      const product = this.product();
+      const fields = toProductFields(this.model(), product?.image ?? '');
+      const result = product
+        ? this._editor.editProduct(this.expansion(), product.id, fields)
+        : this._editor.createProduct(this.expansion(), fields).result;
+      if (this.outcome.settle(result)) this.closed.emit();
+    });
+  }
+}

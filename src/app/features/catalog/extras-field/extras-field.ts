@@ -1,0 +1,63 @@
+import { Component, ElementRef, input, viewChild, viewChildren } from '@angular/core';
+import { FieldState, FieldTree, FormField } from '@angular/forms/signals';
+import { TranslatePipe } from '@ngx-translate/core';
+import { FieldError } from '@shared/ui/field-error/field-error';
+import { SelectField } from '@shared/ui/select-field/select-field';
+import { TextField } from '@shared/ui/text-field/text-field';
+import { ExtraForm, PRODUCT_LANGUAGES } from '../product-edit.types';
+
+@Component({
+  selector: 'app-extras-field',
+  imports: [FieldError, FormField, SelectField, TextField, TranslatePipe],
+  templateUrl: './extras-field.html',
+  styleUrl: './extras-field.scss',
+})
+export class ExtrasField {
+  readonly field = input.required<FieldTree<ExtraForm[]>>();
+
+  protected readonly languages = PRODUCT_LANGUAGES;
+
+  private readonly _addButton = viewChild.required<ElementRef<HTMLButtonElement>>('addButton');
+  private readonly _addValueButtons = viewChildren<ElementRef<HTMLButtonElement>>('valueButton');
+
+  protected messagesOf(state: FieldState<ExtraForm['values']>) {
+    return state.errors().map(({ message }) => message ?? '');
+  }
+
+  protected addExtra() {
+    this._update((extras) => [
+      ...extras,
+      { description: '', values: [{ language: '', euros: '' }] },
+    ]);
+  }
+
+  protected removeExtra(index: number) {
+    this._update((extras) => extras.filter((_, position) => position !== index));
+    this._addButton().nativeElement.focus();
+  }
+
+  protected addValue(index: number) {
+    this._update((extras) =>
+      extras.map((extra, position) =>
+        position === index
+          ? { ...extra, values: [...extra.values, { language: '', euros: '' }] }
+          : extra,
+      ),
+    );
+  }
+
+  protected removeValue(index: number, value: number) {
+    this._update((extras) =>
+      extras.map((extra, position) =>
+        position === index
+          ? { ...extra, values: extra.values.filter((_, other) => other !== value) }
+          : extra,
+      ),
+    );
+    this._addValueButtons()[index]?.nativeElement.focus();
+  }
+
+  private _update(change: (extras: ExtraForm[]) => ExtraForm[]) {
+    this.field()().value.update(change);
+  }
+}

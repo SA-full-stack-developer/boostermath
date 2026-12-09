@@ -57,6 +57,8 @@ actualizado: 2026-12-09
 | ADR-037 | Alcance de `css-bem` | aprobada |
 | ADR-038 | Alcance de `catalog-edit` y `product-edit` | aprobada |
 | ADR-039 | `@angular/forms` para Signal Forms | aprobada |
+| ADR-040 | Alcance de `product-edit` | aprobada |
+| ADR-041 | Foto, enlace e id de los productos de `product-edit` | aprobada |
 
 ---
 
@@ -627,6 +629,102 @@ actualizado: 2026-12-09
 **Decisión:** pide confirmación. El mensaje nombra la expansión, dice qué vuelve al catálogo y aclara que los límites y los datos de productos no cambian.
 
 **Por qué:** se cumple la constitución y no hay forma de deshacer. Es un paso más, pero solo en una acción poco frecuente.
+
+---
+
+## ADR-040 — Alcance de `product-edit`
+
+**Estado:** aprobada por el usuario (2026-12-09), en piloto automático, con la [spec](specs/product-edit.md).
+
+**Contexto:** la app antigua borraba cualquier producto, también los del catálogo, quitando su línea del CSV. Los datos guardados de `data-layer` tienen sitio para productos propios, ediciones, foto y notas, pero no para marcar como borrado un producto del catálogo. Los extras del catálogo pueden tener un valor por idioma.
+
+**Decisión:** `product-edit` crea productos propios en cualquier expansión, edita cualquier producto (también extras con su valor por idioma), restaura los del catálogo, borra solo los propios y cambia foto y observaciones. Los productos del catálogo no se borran ni se ocultan. Va en una sola spec; si el plan supera el presupuesto de revisión, se parte en tareas.
+
+**Consecuencias:** el contrato de datos no cambia. Se pierde paridad: un producto del catálogo que sobra no se puede quitar de la vista.
+
+**Alternativas:** borrar también los del catálogo, con un campo nuevo en los datos; extras con un solo valor o fuera de esta tarea; partir en dos specs. Descartadas por el usuario.
+
+---
+
+## ADR-041 — Foto, enlace e id de los productos de `product-edit`
+
+**Estado:** aprobada en piloto automático (2026-12-09), con el [plan](plans/product-edit.md).
+
+**Contexto:** cada producto tiene dos sitios para su imagen: `photo` (dato del usuario) y el campo `image` (enlace, del catálogo o editado). La migración ya pone las fotos subidas en `photo` y los enlaces del usuario en `edits.image`. Los productos propios necesitan un id que no dependa del nombre.
+
+**Decisión:** una foto subida va a `photo`; un enlace va al campo `image`. «Quitar» quita `photo` si existe y, si no, vacía `image`: baja un escalón de RF-100. El enlace se edita solo en el diálogo de foto. Un producto propio nuevo recibe el id `<expansión>/own-<nombre normalizado>`, con sufijo si choca, y no cambia al renombrarlo.
+
+**Consecuencias:** sin formatos nuevos; lo migrado y lo nuevo se leen igual. «Restaurar» devuelve el enlace del catálogo, pero no quita la foto.
+
+**Alternativas:** guardar también los enlaces en `photo`; id aleatorio. Descartadas: la primera rompe lo que ya escribe la migración; la segunda da direcciones ilegibles y no aporta nada en fase 1.
+
+---
+
+## 2026-12-09 — Datos antiguos que las reglas del formulario rechazan  (feature: product-edit, task: T003)
+
+**Contexto:** un producto migrado puede traer un PVP 0, importes con más de dos decimales o sobres con decimales. La spec exige sobres enteros y PVP mayor que 0.
+
+**Opciones:** normalizar en silencio al abrir el formulario; aceptar el valor guardado aunque no cumpla; mostrarlo tal cual y pedir que se corrija al guardar.
+
+**Decisión:** se muestra tal cual. El formulario no guarda hasta que el usuario lo corrige, con el error junto al campo (AC5). Un idioma o una moneda fuera de la lista se conservan en el selector (plan §4).
+
+**Por qué:** no cambia datos que el usuario no ha tocado y cumple las reglas de la spec. El catálogo actual no trae ninguno de esos casos.
+
+---
+
+## 2026-12-09 — Nombre del formulario de producto  (feature: product-edit, task: T004)
+
+**Contexto:** el plan llama `product-form` al formulario. El tipo derivado del esquema ya se llama `ProductForm` en `product-edit.types.ts`.
+
+**Opciones:** renombrar el tipo; llamar `ProductEditForm` al componente.
+
+**Decisión:** el componente es `ProductEditForm`, en `features/catalog/product-edit-form/`, con selector `app-product-edit-form`.
+
+**Por qué:** el tipo sigue el patrón de `catalog-edit.types.ts`, y un componente y un tipo con el mismo nombre no pueden importarse juntos.
+
+---
+
+## 2026-12-09 — Foto y observaciones sin cambios  (feature: product-edit, task: T005)
+
+**Contexto:** si el usuario guarda el diálogo de foto u observaciones sin cambiar nada, `ProductEditor` responde `blocked` (no hay cambio). `blocked` también es la respuesta cuando el almacenamiento está bloqueado.
+
+**Decisión:** el diálogo compara con el valor que mostraba al abrirse. Si es igual, se cierra sin llamar al editor. Si no, guarda y muestra el resultado real.
+
+**Por qué:** así «no hay cambio» no se confunde con un aviso de almacenamiento bloqueado.
+
+---
+
+## 2026-12-09 — Observaciones en un diálogo  (feature: product-edit, task: T005)
+
+**Contexto:** el plan (§2, `product-item`) ponía el campo de observaciones con «Guardar» dentro del detalle. La spec solo pide que se editen desde el detalle y se guarden al pulsar «Guardar».
+
+**Opciones:** campo dentro de la tarjeta, que emite el texto a la página; botón «Editar observaciones» en el detalle que abre un diálogo, como la foto.
+
+**Decisión:** diálogo `ProductNotes`, abierto desde «Editar observaciones» en el detalle.
+
+**Por qué:** la tarjeta sigue sin guardar (solo emite eventos), y un fallo al guardar (AC9) se ve y se resuelve igual que en la foto y el formulario: el diálogo sigue abierto con el texto.
+
+---
+
+## 2026-12-09 — Límite del origen del PVP  (feature: product-edit, revisión de cierre)
+
+**Contexto:** la spec limitaba el origen a 120 caracteres. La revisión de cierre encontró que 42 de los 171 productos del catálogo traen un origen más largo (hasta 258). Con esa regla no se podían editar sin recortar el texto del catálogo. La entrada de T003 («el catálogo actual no trae ninguno de esos casos») era falsa para el origen.
+
+**Opciones:** aceptar el origen guardado aunque supere el límite; subir el límite; dejarlo y obligar a recortar.
+
+**Decisión:** el usuario eligió subir el límite a 300 caracteres, con su propio mensaje («Máximo 300 caracteres.»).
+
+**Por qué:** cubre todo el catálogo actual con margen y deja una sola regla para propios y del catálogo.
+
+---
+
+## 2026-12-09 — Productos propios con ediciones  (feature: product-edit, revisión de cierre)
+
+**Contexto:** la migración puede dejar un producto propio con `own` y también `edits`, y la vista aplica `edits` encima de `own`. Editar ese producto solo cambiaba `own`, así que el cambio no se veía.
+
+**Decisión:** al editar un producto propio, sus campos se guardan enteros en `own` y se quitan sus `edits`. La foto parte de `own` con las ediciones aplicadas, igual que lo que se ve. Guardar un producto ya no lo mueve al final de la lista.
+
+**Por qué:** lo que el usuario ve y edita es siempre lo que queda guardado. No cambia el formato de los datos.
 
 ---
 

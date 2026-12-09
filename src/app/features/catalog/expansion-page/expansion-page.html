@@ -27,6 +27,9 @@
           {{ 'catalog.edit.expansion.delete' | translate }}
         </button>
       }
+      <button type="button" class="button" (click)="productDialog.set({ kind: 'new', id: '' })">
+        {{ 'catalog.edit.product.add' | translate }}
+      </button>
     </div>
     <app-save-notice [result]="outcome.result()" />
     @switch (dialog()) {
@@ -52,6 +55,64 @@
           (confirmed)="remove(expansion.id)"
           (closed)="dialog.set(null)"
         />
+      }
+    }
+    @if (found(); as source) {
+      @let target = productDialog();
+      @let editing = target && expansion.products.find((product) => product.id === target.id);
+      @switch (target?.kind) {
+        @case ('new') {
+          <app-product-edit-form [expansion]="source" (closed)="productDialog.set(null)" />
+        }
+        @case ('edit') {
+          @if (editing) {
+            <app-product-edit-form
+              [expansion]="source"
+              [product]="editing"
+              (closed)="productDialog.set(null)"
+            />
+          }
+        }
+        @case ('restore') {
+          @if (editing) {
+            <app-confirm-dialog
+              [heading]="'catalog.edit.product.restore' | translate"
+              [message]="'catalog.edit.product.restoreMessage' | translate: { name: editing.name }"
+              [confirmLabel]="'catalog.edit.expansion.restore' | translate"
+              (confirmed)="restoreProduct(source, editing.id)"
+              (closed)="productDialog.set(null)"
+            />
+          }
+        }
+        @case ('remove') {
+          @if (editing) {
+            <app-confirm-dialog
+              [heading]="'catalog.edit.product.delete' | translate"
+              [message]="'catalog.edit.product.deleteMessage' | translate: { name: editing.name }"
+              [confirmLabel]="'catalog.edit.delete' | translate"
+              (confirmed)="removeProduct(source, editing.id)"
+              (closed)="productDialog.set(null)"
+            />
+          }
+        }
+        @case ('photo') {
+          @if (editing) {
+            <app-product-photo
+              [expansion]="source"
+              [product]="editing"
+              (closed)="productDialog.set(null)"
+            />
+          }
+        }
+        @case ('notes') {
+          @if (editing) {
+            <app-product-notes
+              [expansion]="source"
+              [product]="editing"
+              (closed)="productDialog.set(null)"
+            />
+          }
+        }
       }
     }
     @if (expansion.releases.length) {
@@ -96,7 +157,10 @@
             <app-product-item
               [product]="product"
               [settings]="expansion"
+              [isEdited]="editedIds().has(product.id)"
+              [isOwn]="ownIds().has(product.id)"
               (extrasChange)="saveExtras(product.id, $event)"
+              (action)="productDialog.set({ kind: $event, id: product.id })"
             />
           </li>
         }

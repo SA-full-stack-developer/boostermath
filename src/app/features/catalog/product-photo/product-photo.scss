@@ -1,0 +1,7 @@
+@use 'mixins';
+
+.product-photo {
+  @include mixins.flex($gap: var(--space-medium));
+
+  flex-direction: column;
+}

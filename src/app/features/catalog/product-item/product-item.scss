@@ -201,3 +201,9 @@ $scale-radius: 0.45rem;
 .product-item__text {
   overflow-wrap: anywhere;
 }
+
+.product-item__actions {
+  @include mixins.flex($gap: var(--space-small), $wrap: true);
+
+  margin-block-start: var(--space-small);
+}

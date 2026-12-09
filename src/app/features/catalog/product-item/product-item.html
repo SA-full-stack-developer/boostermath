@@ -33,7 +33,7 @@
 <div class="product-item__offer">
   <div class="product-item__entry">
     <label class="product-item__label">
-      <span [id]="item.id + '-label'">{{ 'catalog.product.price' | translate }}</span>
+      <span [id]="item.id + ':label'">{{ 'catalog.product.price' | translate }}</span>
       <input
         #field
         class="product-item__price-input"
@@ -41,13 +41,13 @@
         inputmode="decimal"
         autocomplete="off"
         [value]="text()"
-        [attr.aria-labelledby]="item.id + '-label ' + item.id"
-        [attr.aria-describedby]="item.id + '-result'"
+        [attr.aria-labelledby]="item.id + ':label ' + item.id"
+        [attr.aria-describedby]="item.id + ':result'"
         [attr.aria-invalid]="offer.kind === 'invalid'"
         (input)="text.set(field.value)"
       />
     </label>
-    <div class="product-item__result" role="status" [id]="item.id + '-result'">
+    <div class="product-item__result" role="status" [id]="item.id + ':result'">
       @if (offer.kind === 'per-pack' || offer.kind === 'reference') {
         @switch (offer.verdict) {
           @case ('ok') {
@@ -171,4 +171,55 @@
       {{ 'catalog.product.notes' | translate: { text: item.notes } }}
     </p>
   }
+  <div class="product-item__actions">
+    <button
+      type="button"
+      class="button"
+      [id]="item.id + ':edit'"
+      [attr.aria-labelledby]="item.id + ':edit ' + item.id"
+      (click)="action.emit('edit')"
+    >
+      {{ 'catalog.edit.product.edit' | translate }}
+    </button>
+    <button
+      type="button"
+      class="button"
+      [id]="item.id + ':photo'"
+      [attr.aria-labelledby]="item.id + ':photo ' + item.id"
+      (click)="action.emit('photo')"
+    >
+      {{ 'catalog.edit.product.photo' | translate }}
+    </button>
+    <button
+      type="button"
+      class="button"
+      [id]="item.id + ':notes'"
+      [attr.aria-labelledby]="item.id + ':notes ' + item.id"
+      (click)="action.emit('notes')"
+    >
+      {{ 'catalog.edit.product.editNotes' | translate }}
+    </button>
+    @if (isEdited()) {
+      <button
+        type="button"
+        class="button"
+        [id]="item.id + ':restore'"
+        [attr.aria-labelledby]="item.id + ':restore ' + item.id"
+        (click)="action.emit('restore')"
+      >
+        {{ 'catalog.edit.product.restore' | translate }}
+      </button>
+    }
+    @if (isOwn()) {
+      <button
+        type="button"
+        class="button"
+        [id]="item.id + ':remove'"
+        [attr.aria-labelledby]="item.id + ':remove ' + item.id"
+        (click)="action.emit('remove')"
+      >
+        {{ 'catalog.edit.product.delete' | translate }}
+      </button>
+    }
+  </div>
 </details>

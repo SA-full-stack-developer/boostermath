@@ -1,0 +1,15 @@
+@use 'mixins';
+
+.select-field {
+  @include mixins.flex($gap: var(--space-small));
+
+  flex-direction: column;
+}
+
+.select-field__label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.select-field__select {
+  min-height: var(--control-height);
+}
