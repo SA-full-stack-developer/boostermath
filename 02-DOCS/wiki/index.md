@@ -82,6 +82,10 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: crear, editar y borrar productos](sdd/verifications/product-edit-2026-12-09.md) | AC1 a AC14 (PASS) |
 | [Revisión de cierre: crear, editar y borrar productos](sdd/reviews/product-edit.md) | APPROVE en la ronda 2; 12 hallazgos de la ronda 1 cerrados |
 | [Verificación r2: crear, editar y borrar productos](sdd/verifications/product-edit-2026-12-09-r2.md) | PASS tras las correcciones del cierre |
+| [Spec: hallazgos e historial de precios](sdd/specs/findings.md) | Ver, añadir, editar, borrar y marcar hallazgos por producto, con historial (aprobada en piloto automático) |
+| [Plan: hallazgos e historial de precios](sdd/plans/findings.md) | Acciones puras sobre la lista mezclada con el catálogo, lista y formulario en la tarjeta, seis tareas |
+| [Análisis: hallazgos e historial de precios](sdd/analysis/findings.md) | Contraste de spec, plan y tareas (GATE: PASS en la segunda pasada) |
+| [Progreso: hallazgos e historial de precios](sdd/progress/findings.md) | Registro de la tarea `findings` |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |

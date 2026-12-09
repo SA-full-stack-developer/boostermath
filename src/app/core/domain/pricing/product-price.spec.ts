@@ -1,4 +1,11 @@
-import { PricedProduct, evaluateProduct, priceLimits, pvpInEuros, scaleOf } from './product-price';
+import {
+  PricedProduct,
+  evaluateProduct,
+  evaluateWrittenPrice,
+  priceLimits,
+  pvpInEuros,
+  scaleOf,
+} from './product-price';
 
 const SETTINGS = { ideal: 6, max: 8, rates: { JPY: 180, BAD: 0 } };
 const product = (change: Partial<PricedProduct> = {}) => ({
@@ -113,5 +120,18 @@ describe('scaleOf', () => {
 
   it('keeps the price inside', () => {
     expect(scaleOf(SETTINGS, 100)).toMatchObject({ mark: 100 });
+  });
+});
+
+describe('evaluateWrittenPrice', () => {
+  it('AC2 matches evaluateProduct for the same written price', () => {
+    expect(evaluateWrittenPrice(product(), SETTINGS, 80)).toEqual(evaluate({}, '80'));
+    expect(evaluateWrittenPrice(product(), SETTINGS, 40)).toEqual(evaluate({}, '40'));
+  });
+
+  it('AC2 reports no comparison without sensible data', () => {
+    expect(evaluateWrittenPrice(product({ packs: 0 }), SETTINGS, 10)).toEqual(
+      evaluate({ packs: 0 }, '10'),
+    );
   });
 });

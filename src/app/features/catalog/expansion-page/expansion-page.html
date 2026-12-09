@@ -62,7 +62,11 @@
       @let editing = target && expansion.products.find((product) => product.id === target.id);
       @switch (target?.kind) {
         @case ('new') {
-          <app-product-edit-form [expansion]="source" (closed)="productDialog.set(null)" />
+          <app-product-edit-form
+            [expansion]="source"
+            (created)="createdId.set($event)"
+            (closed)="productDialog.set(null)"
+          />
         }
         @case ('edit') {
           @if (editing) {
@@ -115,6 +119,41 @@
         }
       }
     }
+    @if (found(); as source) {
+      @if (findingForm(); as editing) {
+        <app-finding-form
+          [expansion]="source"
+          [productId]="editing.productId"
+          [language]="editing.language"
+          [target]="editing.target"
+          (closed)="findingForm.set(null)"
+        />
+      }
+      @let createdProduct = expansion.products.find((product) => product.id === createdId());
+      @if (createdProduct) {
+        <app-confirm-dialog
+          [heading]="'catalog.edit.product.firstFinding' | translate"
+          [message]="
+            'catalog.edit.product.firstFindingMessage' | translate: { name: createdProduct.name }
+          "
+          [confirmLabel]="'catalog.edit.product.firstFinding' | translate"
+          (confirmed)="addFirstFinding(createdProduct)"
+          (closed)="createdId.set(null)"
+        />
+      }
+      @if (findingDialog(); as target) {
+        <app-confirm-dialog
+          [heading]="'catalog.finding.delete' | translate"
+          [message]="
+            'catalog.finding.deleteMessage'
+              | translate: { shop: target.finding.shop, price: target.finding.price | appAmount }
+          "
+          [confirmLabel]="'catalog.edit.delete' | translate"
+          (confirmed)="removeFinding(source, target)"
+          (closed)="findingDialog.set(null)"
+        />
+      }
+    }
     @if (expansion.releases.length) {
       <p class="expansion-page__note">
         {{ 'catalog.expansion.release' | translate }}
@@ -159,8 +198,10 @@
               [settings]="expansion"
               [isEdited]="editedIds().has(product.id)"
               [isOwn]="ownIds().has(product.id)"
+              [findings]="findingsByProduct().get(product.id) ?? []"
               (extrasChange)="saveExtras(product.id, $event)"
               (action)="productDialog.set({ kind: $event, id: product.id })"
+              (findingAction)="changeFinding($event, product)"
             />
           </li>
         }

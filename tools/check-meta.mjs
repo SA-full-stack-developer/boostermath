@@ -67,7 +67,8 @@ const checkCatalogPage = ({ path, heading, names }) => {
   const file = `${path}index.html`;
   if (!existsSync(new URL(file, DIST))) return [`${file}: missing`];
   const page = readPage(file);
-  const { document } = new JSDOM(readFileSync(new URL(file, DIST), 'utf8')).window;
+  const html = readFileSync(new URL(file, DIST), 'utf8');
+  const { document } = new JSDOM(html).window;
   const headings = [...document.querySelectorAll('h1')].map((item) => item.textContent.trim());
   const listed = [...document.querySelectorAll('main li h2, main li a > b')].map((item) =>
     item.textContent.trim(),
@@ -91,6 +92,7 @@ const checkCatalogPage = ({ path, heading, names }) => {
     [page.robots.length === 0, 'is hidden from search engines'],
     [!/\{\{/.test(title + description), 'has a name without filling in'],
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
+    [!html.includes('class="finding-list__item"'), 'publishes findings'],
   ].flatMap(([isRight, problem]) => (isRight ? [] : [`${file}: ${problem}`]));
 };
 

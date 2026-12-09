@@ -106,6 +106,7 @@ test('AC12 a product with an extra is created with the keyboard only', async ({ 
   await tabTo(page, dialog(page).getByRole('textbox', { name: 'Euros del valor 1 del extra 1' }));
   await page.keyboard.type('1');
   await page.keyboard.press('Enter');
+  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
   await expect(dialog(page)).toHaveCount(0);
   await expect(opener).toBeFocused();
   await expect(item(page, 'Caja teclado')).toContainText('4 sobres');

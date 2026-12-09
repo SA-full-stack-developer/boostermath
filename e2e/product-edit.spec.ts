@@ -110,6 +110,7 @@ test('AC1 AC1b creates a product in an empty expansion and keeps it', async ({ p
   await field(page, 'Descripción del extra 1').fill('Carta promo');
   await field(page, 'Euros del valor 1 del extra 1').fill('2');
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
+  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
   await expect(dialog(page)).toHaveCount(0);
   await expect(page.getByText('1 producto', { exact: true })).toBeVisible();
   await price(page, 'Caja de sobres').fill('110');

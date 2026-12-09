@@ -14,12 +14,13 @@ import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { Picture } from '@shared/ui/picture/picture';
+import { FindingAction, FindingEntry, FindingList } from '../finding-list/finding-list';
 
 export type ProductAction = 'edit' | 'restore' | 'remove' | 'photo' | 'notes';
 
 @Component({
   selector: 'app-product-item',
-  imports: [AmountPipe, DayPipe, PercentPipe, Picture, TranslatePipe],
+  imports: [AmountPipe, DayPipe, FindingList, PercentPipe, Picture, TranslatePipe],
   templateUrl: './product-item.html',
   styleUrl: './product-item.scss',
 })
@@ -28,8 +29,10 @@ export class ProductItem {
   readonly settings = input.required<PriceSettings>();
   readonly isEdited = input(false);
   readonly isOwn = input(false);
+  readonly findings = input<readonly FindingEntry[]>([]);
   readonly extrasChange = output<boolean>();
   readonly action = output<ProductAction>();
+  readonly findingAction = output<FindingAction>();
 
   protected readonly interfaceLanguage = inject(LanguageService).language;
   protected readonly text = signal('');

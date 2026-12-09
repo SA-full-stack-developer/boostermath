@@ -223,3 +223,10 @@
     }
   </div>
 </details>
+<app-finding-list
+  class="product-item__findings"
+  [product]="item"
+  [settings]="settings()"
+  [findings]="findings()"
+  (findingAction)="findingAction.emit($event)"
+/>

@@ -18,10 +18,15 @@ import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SaveNotice } from '@shared/ui/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
+import { sortFindings, FindingTarget } from '@core/data/finding-edit';
+import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
 import { Picture } from '@shared/ui/picture/picture';
 import { CatalogEditor } from '../catalog-editor';
+import { FindingAction, FindingEntry } from '../finding-list/finding-list';
+import { FindingEditor } from '../finding-editor';
+import { FindingForm } from '../finding-form/finding-form';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
 import { ProductCount } from '../product-count/product-count';
@@ -36,9 +41,11 @@ const SUBTITLE = /\s*[(·].*$/;
 @Component({
   selector: 'app-expansion-page',
   imports: [
+    AmountPipe,
     ConfirmDialog,
     DayPipe,
     ExpansionForm,
+    FindingForm,
     LimitField,
     Picture,
     ProductCount,
@@ -64,11 +71,19 @@ export class ExpansionPage {
   private readonly _router = inject(Router);
   protected readonly editor = inject(CatalogEditor);
   private readonly _productEditor = inject(ProductEditor);
+  private readonly _findingEditor = inject(FindingEditor);
 
   protected readonly dialog = signal<'edit' | 'restore' | 'remove' | null>(null);
   protected readonly productDialog = signal<{
     kind: ProductAction | 'new';
     id: string;
+  } | null>(null);
+  protected readonly createdId = signal<string | null>(null);
+  protected readonly findingDialog = signal<FindingTarget | null>(null);
+  protected readonly findingForm = signal<{
+    productId: string;
+    language: string;
+    target: FindingTarget | null;
   } | null>(null);
   protected readonly outcome = new SaveOutcome();
 
@@ -95,6 +110,17 @@ export class ExpansionPage {
         ?.products.filter(({ id }) => found && this._productEditor.isOwn(found, id))
         .map(({ id }) => id),
     );
+  });
+  protected readonly findingsByProduct = computed(() => {
+    const found = this.found();
+    const grouped = new Map<string, FindingEntry[]>();
+    for (const entry of found ? this._findingEditor.entries(found) : []) {
+      grouped.set(entry.finding.productId, [
+        ...(grouped.get(entry.finding.productId) ?? []),
+        entry,
+      ]);
+    }
+    return new Map([...grouped].map(([id, entries]) => [id, sortFindings(entries)]));
   });
   private readonly _data = computed(() => this._userData.expansion(this.expansion()));
   protected readonly isBlocked = computed(() => this._data().block() !== null);
@@ -141,6 +167,32 @@ export class ExpansionPage {
   protected removeProduct(expansion: CatalogExpansion, id: string) {
     this.productDialog.set(null);
     this.outcome.settle(this._productEditor.deleteProduct(expansion, id));
+  }
+
+  protected changeFinding(action: FindingAction, product: { id: string; language: string }) {
+    const found = this.found();
+    if (!found) return;
+    if (action.kind === 'available')
+      this.outcome.settle(
+        this._findingEditor.setAvailable(found, action.target, action.isAvailable),
+      );
+    else if (action.kind === 'delete') this.findingDialog.set(action.target);
+    else
+      this.findingForm.set({
+        productId: product.id,
+        language: product.language,
+        target: action.kind === 'edit' ? action.target : null,
+      });
+  }
+
+  protected addFirstFinding(product: { id: string; language: string }) {
+    this.createdId.set(null);
+    this.findingForm.set({ productId: product.id, language: product.language, target: null });
+  }
+
+  protected removeFinding(expansion: CatalogExpansion, target: FindingTarget) {
+    this.findingDialog.set(null);
+    this.outcome.settle(this._findingEditor.remove(expansion, target));
   }
 
   private _describe() {

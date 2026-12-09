@@ -122,6 +122,24 @@
       "origin": "Origen del PVP: {{text}}",
       "notes": "Tus observaciones: {{text}}"
     },
+    "finding": {
+      "title": "Hallazgos ({{count}})",
+      "empty": "Este producto todavía no tiene hallazgos.",
+      "add": "Añadir hallazgo",
+      "edit": "Editar",
+      "delete": "Borrar hallazgo",
+      "deleteMessage": "Se borrará el hallazgo de «{{shop}}» a {{price}} €. No se puede deshacer.",
+      "unavailable": "No disponible",
+      "markAvailable": "Marcar disponible",
+      "markUnavailable": "Marcar no disponible",
+      "trendDown": "Antes {{price}} €, ha bajado",
+      "trendUp": "Antes {{price}} €, ha subido",
+      "trendSame": "Antes {{price}} €",
+      "history": "Historial de precios",
+      "unknownDate": "fecha desconocida",
+      "showAll": "Ver todos ({{count}})",
+      "showLess": "Ver menos"
+    },
     "edit": {
       "delete": "Borrar",
       "hide": "Ocultar",
@@ -165,6 +183,8 @@
         "invalidEuros": "Escribe un importe en euros, 0 o más.",
         "repeatedLanguage": "Este idioma ya tiene valor en este extra.",
         "add": "Añadir producto",
+        "firstFinding": "Añadir su primer hallazgo",
+        "firstFindingMessage": "«{{name}}» se ha creado. ¿Quieres añadir ahora su primer hallazgo?",
         "new": "Nuevo producto",
         "edit": "Editar producto",
         "name": "Nombre",
@@ -195,6 +215,18 @@
         "tooLongNotes": "Máximo 1000 caracteres.",
         "editNotes": "Editar observaciones",
         "tooLongOrigin": "Máximo 300 caracteres."
+      },
+      "finding": {
+        "new": "Nuevo hallazgo",
+        "edit": "Editar hallazgo",
+        "shop": "Tienda",
+        "price": "Precio (€)",
+        "language": "Idioma",
+        "url": "Enlace (opcional)",
+        "notes": "Observaciones (opcional)",
+        "tooLongShop": "Máximo 80 caracteres.",
+        "invalidLanguage": "Elige un idioma de la lista.",
+        "invalidUrl": "Escribe un enlace http o https válido, o déjalo vacío."
       }
     }
   }
