@@ -1,0 +1,60 @@
+<app-form-modal
+  [heading]="
+    expansion()
+      ? ('catalog.edit.expansion.edit' | translate)
+      : ('catalog.edit.expansion.new' | translate)
+  "
+  (closed)="closed.emit()"
+>
+  <form class="expansion-form" novalidate (submit)="save($event)">
+    <app-text-field [label]="'catalog.edit.expansion.name' | translate" [formField]="entry.name" />
+    @if (expansion()) {
+      <app-text-field
+        [label]="'catalog.edit.expansion.series' | translate"
+        [formField]="entry.series"
+      />
+      @if (isMovable()) {
+        <label class="expansion-form__game">
+          <span>{{ 'catalog.edit.expansion.game' | translate }}</span>
+          <select [formField]="entry.gameId">
+            @for (game of games(); track game.id) {
+              <option [value]="game.id">{{ game.name }}</option>
+            }
+          </select>
+        </label>
+      }
+      <fieldset class="expansion-form__releases">
+        <legend>{{ 'catalog.edit.expansion.releases' | translate }}</legend>
+        @for (release of entry.releases; track release; let index = $index) {
+          <div class="expansion-form__release">
+            <app-text-field
+              [label]="'catalog.edit.expansion.region' | translate: { number: index + 1 }"
+              [formField]="release.region"
+            />
+            <app-text-field
+              type="date"
+              [label]="'catalog.edit.expansion.date' | translate: { number: index + 1 }"
+              [formField]="release.date"
+            />
+            <button type="button" class="button" (click)="removeRelease(index)">
+              {{ 'catalog.edit.expansion.removeRelease' | translate: { number: index + 1 } }}
+            </button>
+          </div>
+        }
+        <button type="button" class="button" (click)="addRelease()">
+          {{ 'catalog.edit.expansion.addRelease' | translate }}
+        </button>
+      </fieldset>
+    }
+    <app-image-field [label]="'catalog.edit.expansion.logo' | translate" [formField]="entry.logo" />
+    <app-save-notice [result]="outcome.result()" />
+    <div class="form-actions">
+      <button type="button" class="button" (click)="closed.emit()">
+        {{ 'common.form.cancel' | translate }}
+      </button>
+      <button type="submit" class="button button--primary">
+        {{ 'common.form.save' | translate }}
+      </button>
+    </div>
+  </form>
+</app-form-modal>

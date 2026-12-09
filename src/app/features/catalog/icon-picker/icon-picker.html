@@ -1,0 +1,19 @@
+<fieldset #fieldset class="icon-picker">
+  <legend class="icon-picker__legend">{{ label() }}</legend>
+  <div class="icon-picker__options">
+    @for (icon of icons(); track icon) {
+      <label class="icon-picker__option">
+        <input
+          class="icon-picker__radio"
+          type="radio"
+          [name]="group()"
+          [value]="icon"
+          [checked]="icon === value()"
+          (change)="value.set(icon)"
+          (blur)="touch.emit()"
+        />
+        <span class="icon-picker__icon">{{ icon }}</span>
+      </label>
+    }
+  </div>
+</fieldset>

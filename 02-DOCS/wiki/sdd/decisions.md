@@ -55,6 +55,8 @@ actualizado: 2026-12-09
 | ADR-035 | Orden de los límites y momento del error | aprobada |
 | ADR-036 | Expansión de un juego desconocido | aprobada |
 | ADR-037 | Alcance de `css-bem` | aprobada |
+| ADR-038 | Alcance de `catalog-edit` y `product-edit` | aprobada |
+| ADR-039 | `@angular/forms` para Signal Forms | aprobada |
 
 ---
 
@@ -501,6 +503,130 @@ actualizado: 2026-12-09
 **Consecuencias:** las tareas siguientes copian §10.11 en su plan y `npm run check` falla con una clase no BEM, de otro bloque o con un selector por etiqueta en un componente. Se añaden `stylelint` y `postcss-scss` como dependencias de desarrollo (aprobadas por el usuario) y un comprobador propio para las plantillas. Lo transversal pasa a tokens, `_variables.scss`, `_mixins.scss` y bloques globales (`back-link`, `notice`). La tarjeta de la última expansión visitada recupera su resaltado, que un fallo de especificidad ocultaba (confirmado por el usuario el 2026-12-09).
 
 **Alternativas:** solo escribir la regla. Descartada: el código actual seguiría siendo el ejemplo que se copia.
+
+---
+
+## ADR-038 — Alcance de `catalog-edit` y `product-edit`
+
+**Estado:** aprobada (2026-12-09), en piloto automático, con la [spec](specs/catalog-edit.md).
+
+**Contexto:** el TO-DO asigna a `catalog-edit` crear y editar juegos, expansiones y productos, restaurar expansiones y cambiar fotos y observaciones. En la app antigua son cuatro diálogos, más un editor del CSV en bruto y copiar/mover productos. Todo junto supera el presupuesto de revisión (400 líneas, 12 archivos).
+
+**Decisión:** se divide en dos specs. `catalog-edit`: crear, editar, borrar u ocultar juegos y expansiones, restaurar expansiones del catálogo y cambiar de juego las propias. `product-edit`: crear, editar y borrar productos, foto y observaciones. Las imágenes se ponen por enlace o subiendo un archivo desde `catalog-edit` (adelanta RF-101 y RF-102 para juegos y expansiones). El editor del CSV en bruto no se migra: lo sustituyen los formularios. Copiar y mover productos queda como tarea aparte.
+
+**Consecuencias:** una expansión propia nueva empieza vacía hasta que llegue `product-edit`. §1.12 del TO-DO conserva solo la foto de producto. Se pierde paridad con el CSV en bruto.
+
+**Alternativas:** una sola spec; tres specs; solo enlaces para las imágenes; incluir copiar/mover o el CSV. Descartadas por el usuario.
+
+---
+
+## ADR-039 — `@angular/forms` para Signal Forms
+
+**Estado:** aprobada por el usuario (2026-12-09), con el [plan](plans/catalog-edit.md) de `catalog-edit`.
+
+**Contexto:** Arquitectura §3.2, §7.1 y §10.4 piden Signal Forms para los formularios. Ese API vive en `@angular/forms/signals`, y el paquete no estaba instalado porque hasta `catalog-edit` no había formularios.
+
+**Decisión:** instalar `@angular/forms` `~22.3.0`, la misma versión que el resto de Angular.
+
+**Consecuencias:** los formularios siguen la arquitectura tal cual. Paquete oficial de Angular, sin licencia ni servicio externo. AC15 de `catalog-edit` lo admite como única dependencia nueva. Trae dos dependencias transitivas: `@standard-schema/spec` (nueva, solo tipos) y `zod`, que ya estaba en el lockfile y pasa de desarrollo a producción.
+
+**Alternativas:** campos nativos con signals y validación propia, enmendando la arquitectura. Descartada por el usuario.
+
+---
+
+## 2026-12-09 — Edición de un juego del catálogo guarda sus tres campos  (feature: catalog-edit, task: T002)
+
+**Contexto:** la spec dice que de lo del catálogo solo se guarda lo que cambia. El formato de `gameEdits` (de `data-layer`) exige nombre, icono e imagen a la vez, y la tarea no puede cambiar formatos.
+
+**Opciones:** guardar los tres campos cuando alguno cambia; cambiar el formato con una versión nueva.
+
+**Decisión:** guardar los tres campos si alguno difiere del original y quitar la edición si todos coinciden.
+
+**Por qué:** no cambia el formato guardado. Lo que se pierde es poco: si el catálogo cambia después un campo del juego que el usuario no tocó, en ese navegador se sigue viendo el valor antiguo. Las expansiones sí guardan solo lo que cambia.
+
+---
+
+## 2026-12-09 — La portada pasa a la feature `catalog`  (feature: catalog-edit, task: T005)
+
+**Contexto:** la spec pone «crear juego» y «mostrar juegos ocultos» en la portada. La portada vivía en `features/home`, y la regla de capas (Arquitectura §1, `check:layers`) prohíbe que una feature importe otra. El formulario de juego es de `catalog`.
+
+**Opciones:** mover la portada a `features/catalog/home-page`; subir el formulario y el editor a `shared`; poner esas acciones en otra página.
+
+**Decisión:** mover la portada a `features/catalog/home-page`. Las claves i18n `home.*` no cambian.
+
+**Por qué:** la portada ya es la entrada al catálogo: lista los juegos y ofrece la última expansión. `shared` no puede tener lógica de dominio, y otra página cambiaría la spec.
+
+---
+
+## 2026-12-09 — Dónde se ve el icono o la imagen de un juego  (feature: catalog-edit, task: T005)
+
+**Contexto:** la spec dice que la imagen de un juego se muestra en lugar de su icono, pero no dice dónde. Hasta ahora no se mostraba ninguno de los dos.
+
+**Opciones:** cabecera, portada y título de la página del juego; solo portada y título.
+
+**Decisión:** portada y título de la página del juego, con el componente compartido `game-mark`. La cabecera no cambia.
+
+**Por qué:** la cabecera es la zona más estrecha en móvil, y sus capturas se aprobaron en `catalog`. Los iconos se eligen con botones de opción nativos; el lector de pantalla lee el nombre del propio emoji, así que no se traducen 40 nombres.
+
+---
+
+## 2026-12-09 — Los errores de los campos se traducen con el diccionario  (feature: catalog-edit, task: T005)
+
+**Contexto:** `check:i18n` exige claves literales en el pipe `translate`, y los errores de Signal Forms llegan como claves en una variable.
+
+**Opciones:** traducir con `TranslateService.instant`; leer el diccionario incluido en la compilación según el idioma activo.
+
+**Decisión:** `translateKey(idioma, clave)` en `core/i18n` lee el diccionario. `field-error` lo usa de forma reactiva al idioma. Las claves de error siguen escritas como literales en las reglas, así que `check:i18n` las comprueba.
+
+**Por qué:** `instant` depende del orden en que se aplica el cambio de idioma y podría mostrar el texto anterior.
+
+---
+
+## 2026-12-09 — Resultado «bloqueado» y aviso común al guardar  (feature: catalog-edit, task: T005)
+
+**Contexto:** la revisión de T005 vio que ocultar el último juego visible, o editar algo borrado en otra pestaña, no cambiaba nada y aun así la pantalla actuaba como si hubiera guardado. Además, el aviso de fallo se repetía en cada pantalla.
+
+**Opciones:** comprobar antes de abrir el diálogo; devolver `'blocked'` cuando la acción no cambia nada; ignorarlo.
+
+**Decisión:** `CatalogEditor` devuelve `'saved' | 'failed' | 'blocked'`, como pedía el plan §3. Con `'blocked'` no guarda, no cierra ni navega, y el componente compartido `save-notice` lo anuncia. Las claves `saveFailed` y `blocked` pasan a `common.form`.
+
+**Por qué:** la otra pestaña puede cambiar los datos con el diálogo abierto (ADR-032). Solo la comprobación al confirmar es fiable.
+
+---
+
+## 2026-12-09 — Qué imagen acepta un formulario  (feature: catalog-edit, task: T005)
+
+**Contexto:** las imágenes del catálogo son rutas `assets/…`, que no son enlaces `http`. Al editar una expansión del catálogo sin tocar su logo, el formulario lo rechazaba.
+
+**Opciones:** aceptar cualquier ruta `assets/`; aceptar solo la imagen que ya tenía.
+
+**Decisión:** se aceptan un enlace `http`/`https`, una subida (`data:image/` PNG, JPEG, WebP o GIF en base64) o la imagen que ya tenía. Las comprobaciones viven en `core/utils/safe-url`.
+
+**Por qué:** cumple la spec (solo enlaces `http`/`https`, nunca SVG) sin obligar a cambiar el logo para editar otro campo.
+
+---
+
+## 2026-12-09 — Las fechas de salida van dentro del formulario de expansión  (feature: catalog-edit, task: T006)
+
+**Contexto:** el plan nombraba un componente `release-field`.
+
+**Opciones:** un componente para cada fila; filas dentro de `expansion-form` que reutilizan `text-field`.
+
+**Decisión:** las filas viven en `expansion-form`, con `text-field` de texto y de fecha, y las reglas en `releaseRules`.
+
+**Por qué:** solo se usan en un sitio. Un componente más solo reenviaría dos campos.
+
+---
+
+## 2026-12-09 — «Restaurar» pide confirmación  (feature: catalog-edit, task: T006)
+
+**Contexto:** la revisión de T006 preguntó si «Restaurar» debe confirmarse. La tabla de la spec solo lista borrar y ocultar, pero la constitución dice que nada se borra sin confirmación, y restaurar borra las ediciones del usuario.
+
+**Opciones:** restaurar con un clic; pedir confirmación.
+
+**Decisión:** pide confirmación. El mensaje nombra la expansión, dice qué vuelve al catálogo y aclara que los límites y los datos de productos no cambian.
+
+**Por qué:** se cumple la constitución y no hay forma de deshacer. Es un paso más, pero solo en una acción poco frecuente.
 
 ---
 

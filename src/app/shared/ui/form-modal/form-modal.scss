@@ -1,0 +1,19 @@
+.form-modal {
+  width: min(32rem, calc(100vw - 2 * var(--space-medium)));
+  max-height: calc(100dvh - 2 * var(--space-medium));
+  padding: var(--space-medium);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow-y: auto;
+}
+
+.form-modal::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.form-modal__heading {
+  margin-top: 0;
+  font-size: var(--font-size-subtitle);
+}

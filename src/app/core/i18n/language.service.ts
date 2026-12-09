@@ -28,6 +28,6 @@ export class LanguageService {
   }
 
   use(language: Language) {
-    this._stored.save(language, true);
+    this._stored.save(language, { isConfirmed: true });
   }
 }

@@ -81,3 +81,11 @@
 - Decisión: poner `"trunk": "origin/develop"` en `.rsc/sello-config.json` (decisión del usuario).
 - Por qué: las PR van a `develop`. `main` sigue cerrada, porque eso no depende de este ajuste.
 - Consecuencia: el ajuste es local; en un clon o worktree nuevo hay que repetirlo. Al pasar a `main` tras la paridad, hay que revisarlo.
+
+## 2026-12-09 — Guía de código generada en el vault
+
+- Contexto: hacía falta documentación a nivel de código para agentes y personas, con una nota por unidad y un mapa de dependencias real.
+- Opciones: notas a mano en `02-DOCS`; notas por unidad en el vault con generador; solo comentarios en el código.
+- Decisión: generar `Guia de codigo/` en el vault con `/esquema` y `tools/code-map.mjs` (decisión del usuario). Una nota por unidad TypeScript no-spec, los `.spec.ts` resumidos en `## Tests`, y dos canvas (proyecto y dependencias).
+- Por qué: el vault es donde se lee la documentación, pero el generador y el comando deben versionarse con el código. El script usa solo módulos de Node y no añade dependencias.
+- Consecuencia: `/esquema` va después de `/documentar` y solo si la rama tocó `src/`. La carpeta vive solo en el vault y no se commitea; los canvas se regeneran, no se editan a mano.

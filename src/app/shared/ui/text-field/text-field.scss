@@ -1,0 +1,15 @@
+@use 'mixins';
+
+.text-field {
+  @include mixins.flex($gap: var(--space-small));
+
+  flex-direction: column;
+}
+
+.text-field__label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-field__input {
+  min-height: var(--control-height);
+}

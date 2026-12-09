@@ -1,0 +1,10 @@
+<p class="form-error" role="status">
+  @switch (result()) {
+    @case ('failed') {
+      {{ 'common.form.saveFailed' | translate }}
+    }
+    @case ('blocked') {
+      {{ 'common.form.blocked' | translate }}
+    }
+  }
+</p>

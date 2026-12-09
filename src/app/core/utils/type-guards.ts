@@ -7,7 +7,7 @@ export const isString = (data: unknown) => typeof data === 'string';
 export const isBoolean = (data: unknown) => typeof data === 'boolean';
 export const isNumber = (data: unknown): data is number => Number.isFinite(data);
 
-const isRecord = (data: unknown): data is Record<string, unknown> =>
+export const isRecord = (data: unknown): data is Record<string, unknown> =>
   typeof data === 'object' && data !== null && !Array.isArray(data);
 
 export const isOptional =

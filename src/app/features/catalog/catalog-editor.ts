@@ -1,0 +1,130 @@
+import { Injectable, computed, inject } from '@angular/core';
+import { CatalogStore } from '@core/data/catalog.store';
+import {
+  CatalogSource,
+  canRemoveGame,
+  ExpansionFields,
+  GameFields,
+  createExpansion,
+  createGame,
+  deleteExpansion,
+  deleteGame,
+  editExpansion,
+  editGame,
+  hideGame,
+  restoreExpansion,
+  showHiddenGames,
+} from '@core/data/library-edit';
+import { Library, expansionDefinition } from '@core/data/user-data';
+import { UserDataRepository } from '@core/data/user-data.repository';
+import { StorageService } from '@core/storage/storage.service';
+
+const EXPANSION_PREFIX = expansionDefinition('').key;
+
+@Injectable({ providedIn: 'root' })
+export class CatalogEditor {
+  private readonly _library = inject(UserDataRepository).library;
+  private readonly _storage = inject(StorageService);
+  private readonly _catalog = inject(CatalogStore);
+
+  readonly canRemoveGame = computed(() =>
+    canRemoveGame(this._library.value(), this._catalog.source()),
+  );
+  readonly hiddenGames = computed(() =>
+    this._catalog.source().games.filter(({ id }) => this._library.value().hiddenGames.includes(id)),
+  );
+
+  isEdited(id: string) {
+    return Object.hasOwn(this._library.value().expansionEdits, id);
+  }
+
+  expansionsLostWith(gameId: string) {
+    const library = this._library.value();
+    const { removed } = deleteGame(library, this._catalog.source(), gameId);
+    return library.expansions.filter(({ id }) => removed.includes(id)).map(({ name }) => name);
+  }
+
+  createGame(fields: GameFields) {
+    const { library, id } = createGame(this._library.value(), this._catalog.source(), fields);
+    return { result: this._save(library), id };
+  }
+
+  editGame(id: string, fields: GameFields) {
+    if (!this._catalog.findGame(id)) return 'blocked';
+    return this._save(editGame(this._library.value(), this._catalog.source(), id, fields));
+  }
+
+  deleteGame(id: string) {
+    const current = this._library.value();
+    const { library, removed } = deleteGame(current, this._catalog.source(), id);
+    if (library === current) return 'blocked';
+    const result = this._save(library);
+    if (result === 'saved') this._forget(removed);
+    return result;
+  }
+
+  hideGame(id: string) {
+    return this._apply((library, catalog) => hideGame(library, catalog, id));
+  }
+
+  showHiddenGames() {
+    if (!this.hiddenGames().length) return 'blocked';
+    return this._save(showHiddenGames(this._library.value()));
+  }
+
+  createExpansion(gameId: string, fields: Pick<ExpansionFields, 'name' | 'logo'>) {
+    if (!this._catalog.findGame(gameId)) return { result: 'blocked' as const, id: '' };
+    const stored = this._storage
+      .keys(EXPANSION_PREFIX)
+      .map((key) => key.slice(EXPANSION_PREFIX.length));
+    const { library, id } = createExpansion(
+      this._library.value(),
+      this._catalog.source(),
+      gameId,
+      fields,
+      stored,
+    );
+    return { result: this._save(library), id };
+  }
+
+  editExpansion(id: string, fields: ExpansionFields) {
+    const isVisible = this._catalog
+      .games()
+      .some(({ expansions }) => expansions.some((expansion) => expansion.id === id));
+    if (!isVisible) return 'blocked';
+    if (fields.gameId !== undefined && !this._catalog.findGame(fields.gameId)) return 'blocked';
+    const current = this._library.value();
+    const library = editExpansion(current, this._catalog.source(), id, fields);
+    return library === current ? 'blocked' : this._save(library);
+  }
+
+  restoreExpansion(id: string) {
+    if (!this.isEdited(id)) return 'blocked';
+    return this._save(restoreExpansion(this._library.value(), id));
+  }
+
+  deleteExpansion(id: string) {
+    const current = this._library.value();
+    const library = deleteExpansion(current, this._catalog.source(), id);
+    if (library === current) return 'blocked';
+    const result = this._save(library);
+    if (result === 'saved') this._forget([id]);
+    return result;
+  }
+
+  private _apply(change: (library: Library, catalog: CatalogSource) => Library) {
+    const current = this._library.value();
+    const library = change(current, this._catalog.source());
+    return library === current ? 'blocked' : this._save(library);
+  }
+
+  private _save(library: Library) {
+    return this._library.save(library, { isAtomic: true }) === 'saved'
+      ? ('saved' as const)
+      : ('failed' as const);
+  }
+
+  private _forget(expansionIds: readonly string[]) {
+    for (const id of expansionIds) this._storage.remove(expansionDefinition(id).key);
+  }
+}

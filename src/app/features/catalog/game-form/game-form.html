@@ -1,0 +1,21 @@
+<app-form-modal
+  [heading]="
+    game() ? ('catalog.edit.game.edit' | translate) : ('catalog.edit.game.new' | translate)
+  "
+  (closed)="closed.emit()"
+>
+  <form class="game-form" novalidate (submit)="save($event)">
+    <app-text-field [label]="'catalog.edit.game.name' | translate" [formField]="entry.name" />
+    <app-icon-picker [label]="'catalog.edit.game.icon' | translate" [formField]="entry.icon" />
+    <app-image-field [label]="'catalog.edit.game.image' | translate" [formField]="entry.image" />
+    <app-save-notice [result]="outcome.result()" />
+    <div class="form-actions">
+      <button type="button" class="button" (click)="closed.emit()">
+        {{ 'common.form.cancel' | translate }}
+      </button>
+      <button type="submit" class="button button--primary">
+        {{ 'common.form.save' | translate }}
+      </button>
+    </div>
+  </form>
+</app-form-modal>

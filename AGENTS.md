@@ -59,8 +59,15 @@ Antes de escribir código o un plan, lee entero `02-DOCS/wiki/product/arquitectu
    ```
 
    `<slug>` es el de la rama `feature/<slug>`; nunca `todo`.
-2. Claude revisa con `git diff` lo que ha escrito OpenCode, comprueba el vault y corrige lo que esté mal.
-3. Los documentos van en la misma PR que el código. Los textos dicen «lista para integrar»; si ya está integrada se consulta en GitHub.
+2. Si la rama tocó `src/`, Claude ejecuta después y espera:
+
+   ```bash
+   opencode run --command esquema --auto
+   ```
+
+   `/esquema` genera la guía de código y los canvas en `Guia de codigo/` del vault. Va después de `/documentar` porque es derivado del código. No escribe `00 - Indice.md`.
+3. Claude revisa con `git diff` lo que ha escrito OpenCode, comprueba el vault y corrige lo que esté mal.
+4. Los documentos van en la misma PR que el código. Los textos dicen «lista para integrar»; si ya está integrada se consulta en GitHub. La carpeta `Guia de codigo/` vive solo en el vault y no se commitea.
 
 Tras el merge no se documenta otra vez. Si OpenCode falla, Claude avisa y pregunta antes de abrir la PR.
 
@@ -86,7 +93,7 @@ Antes de cualquier actualización de RSC (`npx @ericrisco/rsc@<versión>`, `upgr
 
 - OpenCode: documentación, revisión y git; no implementa código ni ejecuta fases RSC.
 - Claude Code: harness RSC, hooks, agentes, skills y comandos SDD.
-- En OpenCode, `/documentar <slug>` sincroniza la documentación canónica y el vault de Obsidian; no toca código.
+- En OpenCode, `/documentar <slug>` sincroniza la documentación canónica y el vault; `/esquema` genera la guía de código y los canvas del vault. Ninguno toca código.
 - No ejecutar comandos RSC desde OpenCode.
 - No editar los mismos archivos desde ambas terminales a la vez.
 

@@ -1,0 +1,49 @@
+<fieldset class="image-field">
+  <legend class="image-field__legend">{{ label() }}</legend>
+  @if (value()) {
+    <app-picture class="image-field__preview" [sources]="[value()]" />
+  }
+  <label class="image-field__link">
+    {{ 'common.image.link' | translate }}
+    <input
+      #linkInput
+      class="image-field__input"
+      type="url"
+      inputmode="url"
+      autocomplete="off"
+      [name]="name()"
+      [value]="link()"
+      [disabled]="isReading()"
+      [attr.aria-required]="required()"
+      [attr.aria-invalid]="isFlagged()"
+      [attr.aria-describedby]="isFlagged() ? errorId() : null"
+      (input)="write(linkInput.value)"
+      (blur)="touch.emit()"
+    />
+  </label>
+  <div class="form-actions">
+    <input
+      #picker
+      class="image-field__picker"
+      type="file"
+      tabindex="-1"
+      aria-hidden="true"
+      [accept]="accept"
+      (change)="upload(picker)"
+    />
+    <button type="button" class="button" [disabled]="isReading()" (click)="picker.click()">
+      {{ 'common.image.upload' | translate }}
+    </button>
+    @if (value()) {
+      <button type="button" class="button" [disabled]="isReading()" (click)="remove()">
+        {{ 'common.image.remove' | translate }}
+      </button>
+    }
+  </div>
+  @if (isReading()) {
+    <p class="image-field__note">{{ 'common.image.reading' | translate }}</p>
+  } @else if (isUploaded()) {
+    <p class="image-field__note">{{ 'common.image.uploaded' | translate }}</p>
+  }
+  <app-field-error [errorId]="errorId()" [messages]="shown()" />
+</fieldset>

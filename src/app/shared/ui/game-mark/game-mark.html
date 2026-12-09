@@ -1,0 +1,5 @@
+@if (image()) {
+  <app-picture class="game-mark__image" [sources]="[image()]" />
+} @else if (icon()) {
+  <span class="game-mark__icon" aria-hidden="true">{{ icon() }}</span>
+}

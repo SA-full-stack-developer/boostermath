@@ -1,0 +1,23 @@
+@use 'mixins';
+
+.expansion-form,
+.expansion-form__game,
+.expansion-form__releases {
+  @include mixins.flex($gap: var(--space-small));
+
+  flex-direction: column;
+}
+
+.expansion-form {
+  gap: var(--space-medium);
+}
+
+.expansion-form__releases {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.expansion-form__release {
+  @include mixins.flex($gap: var(--space-small), $wrap: true, $align: end);
+}

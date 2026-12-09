@@ -6,13 +6,13 @@ tags:
   - opencode
   - claude-code
 estado: activo
-actualizado: 2026-12-08
+actualizado: 2026-12-09
 ---
 
 # Comandos y skills instaladas
 
 > [!info] Dónde se ejecuta cada cosa
-> En **OpenCode** se usa `/documentar`. El resto de comandos y skills SDD se ejecutan en **Claude Code**. No ejecutes comandos RSC desde OpenCode.
+> En **OpenCode** se usan `/documentar` y `/esquema`. El resto de comandos y skills SDD se ejecutan en **Claude Code**. No ejecutes comandos RSC desde OpenCode.
 
 ## Comandos propios de OpenCode
 
@@ -22,8 +22,23 @@ actualizado: 2026-12-08
 | `/documentar <slug>` | Documenta una feature concreta. | Cuando la rama no coincide con el slug. |
 | `/documentar list` | Lista slugs y qué falta, sin escribir. | Para saber qué tienes y qué falta. |
 | `/documentar all` o `/documentar todo` | Documenta todos los slugs con spec, priorizando progreso ausente o desactualizado. | Si has olvidado documentar varias fases. |
+| `/esquema` | Documenta el código en el vault y actualiza los canvas; incremental por huella del archivo. | Al cerrar una rama que tocó `src/`. |
+| `/esquema all` | Regenera todas las notas de `src/app`, los canvas y las notas de referencia. | Tras cambios grandes o si el vault está incompleto. |
+| `/esquema <area>` | Actualiza solo un área (`core/data`, `features/catalog`, `shared/ui`…). | Tras tocar un área concreta. |
+| `/esquema list` | Muestra cobertura y notas obsoletas, sin escribir. | Para revisar el estado de la guía. |
+| `/esquema canvas` | Solo regenera el mapa y los canvas. | Tras añadir o mover archivos. |
 
-El comando vive en `.opencode/command/documentar.md`. No toca código, specs, planes ni análisis, y no hace commit.
+`/documentar` vive en `.opencode/command/documentar.md` y no toca código, specs, planes ni análisis. `/esquema` vive en `.opencode/command/esquema.md` y usa `tools/code-map.mjs`: escribe solo en `Guia de codigo/` del vault de Obsidian y no toca código. Ninguno hace commit ni push.
+
+## Cierre de rama (orden)
+
+1. Código verificado (`/verify`, `/review`).
+2. Claude lanza `opencode run --command documentar <slug> --auto`.
+3. Si la rama tocó `src/`, Claude lanza `opencode run --command esquema --auto`.
+4. Claude revisa con `git diff` y comprueba el vault.
+5. Commit de código y docs canónicas, revisores y `/rsc-ship`.
+
+`/esquema` va después de `/documentar` porque es derivado del código y debe reflejar exactamente lo que se commitea. No escribe `00 - Indice.md`: solo su `00 - Guia de codigo.md`.
 
 ## Skills de stack instaladas
 

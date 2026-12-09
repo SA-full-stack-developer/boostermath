@@ -12,7 +12,7 @@ import { safeImage, safeLink } from '@core/utils/safe-url';
 import { Finding, isRawFinding, readFinding } from './finding';
 import { ProductFields, parseProducts } from './product';
 
-const DEFAULT_RATES = { CNY: 7.5, JPY: 177.5, KRW: 1499, TWD: 36.8, HKD: 8.83 };
+export const DEFAULT_RATES = { CNY: 7.5, JPY: 177.5, KRW: 1499, TWD: 36.8, HKD: 8.83 };
 
 export const isRawRelease = (data: unknown): data is [string, string] =>
   isArrayOf(isString)(data) && data.length >= 2;
