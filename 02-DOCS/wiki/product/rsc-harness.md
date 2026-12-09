@@ -35,12 +35,12 @@ Documento principal: [Documentación](documentacion.md) · Constitución: [Const
 | Model routing | Asignación por capacidad | Sí, configurar |
 | Constitución | Reglas del proyecto | Sí, la nuestra manda |
 
-Datos del harness (verificados en el manifiesto 4.2.3):
+Datos del harness (recuentos verificados en el manifiesto 4.2.4, 2026-12-09):
 
 - Repo: `ericrisco/rsc-harness`, licencia MIT.
 - Instalación: `npx @ericrisco/rsc@latest onboard`.
-- 19 asistentes soportados; el oficial aquí es **Claude Code**.
-- Catálogo 4.2.3: 273 skills, 34 agentes y 53 comandos.
+- 19 asistentes soportados (dato de 4.2.3, sin volver a comprobar); el oficial aquí es **Claude Code**.
+- Catálogo 4.2.4: 273 skills, 34 agentes y 53 comandos, igual que en 4.2.3.
 - Instalado en BoosterMath: 48 skills (43 de RSC y 5 externas), 6 agentes y 8 comandos (6 de RSC y 2 propios); hooks y memoria activos.
 - En Claude Code crea `.claude/skills/`, `.claude/agents/`, `.claude/commands/` y `.claude/settings.json` con hooks.
 - Las skills reales viven una vez en `.rsc/skills/`; cada asistente enlaza a ellas.
@@ -171,15 +171,21 @@ npx @ericrisco/rsc@latest onboard --technical-level technical \
 
 Una actualización reescribe las skills, los hooks, los agentes y los comandos de RSC, y puede volver a instalar skills que quitamos. Antes de actualizar, siempre:
 
-1. **Comparar.** Descargar con `npm pack` el paquete de la versión instalada (`catalogVersion` en `.rsc.json`) y el de la nueva en el scratchpad. Comparar `.rsc/skills/`, `.rsc/*.mjs`, `.claude/agents/` y `.claude/commands/` con la versión instalada. Lo que difiera es nuestro.
-2. **Copiar.** Copiar `.claude/`, `.rsc/`, `.rsc.json`, `AGENTS.md`, `CLAUDE.md` y `REVIEW.md` a `/home/theblack/Proyectos/.rsc-backups/boostermath-<versión>-<fecha>/`. `.rsc/` no está en git, salvo `sello-config.json`: sin esta copia no se recupera.
-3. **Actualizar** con `npx @ericrisco/rsc@<versión>`, fijando la versión.
+1. **Comparar.** Descargar con `npm pack`, en el scratchpad, el paquete de la versión instalada (`catalogVersion` en `.rsc.json`) y el de la nueva. Comparar el paquete instalado con lo que hay en disco: `.rsc/skills/`, todo `.rsc/` salvo `memory/` y `backups/`, `.claude/agents/` y `.claude/commands/`. Lo que difiera es nuestro y hay que conservarlo. Anotar también las carpetas reales (no enlaces) de `.claude/skills/`: son skills externas.
+2. **Copiar.** Copiar `.claude/`, `.rsc/`, `.rsc.json`, `AGENTS.md`, `CLAUDE.md` y `REVIEW.md` a una carpeta hermana del proyecto, `../.rsc-backups/boostermath-<versión>-<fecha>/`. `.rsc/` no está en git, salvo `sello-config.json`: sin esta copia no se recupera.
+3. **Actualizar** con `npx @ericrisco/rsc@<versión>`, fijando la versión; nunca `@latest`.
 4. **Reaplicar y comprobar** lo que es nuestro:
    - El tronco es `develop`, no `main`: `.rsc/sello-config.json` dice `"trunk": "origin/develop"` y `npx @ericrisco/rsc risk` muestra `base: origin/develop`. Es el único fichero de `.rsc/` que está en git (excepción en `.gitignore`); si la actualización lo cambia, `git diff` lo muestra.
    - La skill `angular` de RSC no está instalada (spec `harness-skills`, AC1): ni en `.claude/skills/` ni en la lista `skills` de `.rsc.json`. Si vuelve, `npx @ericrisco/rsc uninstall angular`.
-   - Siguen las skills externas `angular-developer`, `vitest`, `ngrx-signals` y `web-design-guidelines`.
+   - Siguen las 5 skills externas versionadas en `.claude/skills/`: `angular-developer`, `codebase-design`, `ngrx-signals`, `vitest` y `web-design-guidelines`.
    - Siguen los comandos propios `estado` y `nueva-tarea`, que comparan con `develop`.
-   - `optOuts` de `.rsc.json` mantiene `emoji`, `knowledge-sync` y `trunk-open`.
+   - `.claude/settings.json` conserva:
+     - los cuatro hooks `PreToolUse` de guarda (`ship-guard`, `branch-guard`, `gitmoji-guard` y `danger-guard`) y los demás hooks de `rsc-bootstrap.mjs`;
+     - `"skillOverrides": {"ship-local": "off"}`;
+     - `attribution` con `commit` y `pr` vacíos;
+     - los permisos `allow` de `git commit`, `git push` y `gh pr create`, y `ask` para `git push --force`.
+   - `.rsc.json` mantiene `optOuts` (`emoji`, `knowledge-sync` y `trunk-open`), `gitPermissions: true` y el bloque `onboarding` con el plan aceptado.
+   - `git status` no muestra enlaces nuevos de skills sin ignorar; si aparecen, añadirlos a la lista de `.gitignore`.
    - `git diff` solo muestra cambios esperados y `npx @ericrisco/rsc doctor` da `"healthy": true`.
 5. **Guardar** el cambio en una rama corta con PR a `develop`, y actualizar la versión en este documento y en el índice.
 

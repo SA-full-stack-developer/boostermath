@@ -23,6 +23,7 @@ Fuera: cambiar skills, hooks o agentes.
 - [x] El tronco sigue siendo `develop`: `sello-config.json` y `rsc risk` lo muestran.
 - [x] Regla en `AGENTS.md` y procedimiento en `rsc-harness.md` §5.1.
 - [x] `.rsc/sello-config.json` en git; el resto de `.rsc/` sigue ignorado.
+- [x] Revisión y sus arreglos.
 - [x] `npm run check` termina con 0: 339 unitarias, 54 de navegador y 2 de accesibilidad.
 
 ## Evidence
@@ -31,6 +32,11 @@ Fuera: cambiar skills, hooks o agentes.
 - `npx @ericrisco/rsc doctor`: `"healthy": true`.
 - `npx @ericrisco/rsc risk`: `base: origin/develop`.
 - `git check-ignore`: `.rsc/sello-config.json` entra en git; `.rsc/skills/` y `.rsc/memory/` siguen fuera.
+- `rsc risk`: riesgo 1. Revisión (un revisor, lente de corrección): sin bloqueos; la excepción de `.gitignore` y `.rsc.json`, correctas.
+  - Arreglado: §5.1 no comprobaba `.claude/settings.json` (hooks de guarda, `ship-local` desactivada, `attribution` vacía y permisos de git); ahora sí.
+  - Arreglado: faltaba `codebase-design` entre las skills externas; ahora están las 5.
+  - Arreglados los menores: `AGENTS.md` decía `@latest`; el paso 1 no decía qué comparar; faltaban `git status` para enlaces nuevos, `gitPermissions` y `onboarding`; la ruta de copia era de una máquina.
+- Recuentos de §2 de `rsc-harness.md` comprobados en el manifiesto 4.2.4: 273 skills, 34 agentes y 53 comandos, igual que en 4.2.3.
 
 ## Next
 

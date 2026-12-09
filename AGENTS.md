@@ -75,12 +75,12 @@ Al instalar o descartar uno, quítalo de esta lista.
 
 ## Actualizar RSC
 
-Antes de cualquier actualización de RSC (`npx @ericrisco/rsc@latest`, `upgrade`, `sync`), sigue entero el procedimiento de `02-DOCS/wiki/product/rsc-harness.md` §5.1:
+Antes de cualquier actualización de RSC (`npx @ericrisco/rsc@<versión>`, `upgrade`, `sync`), sigue entero el procedimiento de `02-DOCS/wiki/product/rsc-harness.md` §5.1:
 
 1. Compara lo instalado con el paquete de la versión actual y anota lo que es nuestro.
 2. Copia `.claude/`, `.rsc/`, `.rsc.json`, `AGENTS.md`, `CLAUDE.md` y `REVIEW.md` fuera del repo.
-3. Actualiza.
-4. Vuelve a aplicar lo nuestro y comprueba la lista de §5.1, sobre todo que el tronco siga siendo `develop`.
+3. Actualiza fijando la versión, nunca con `@latest`.
+4. Vuelve a aplicar lo nuestro y comprueba la lista de §5.1, sobre todo que el tronco siga siendo `develop` y que `.claude/settings.json` no haya cambiado.
 
 ## Terminales
 
