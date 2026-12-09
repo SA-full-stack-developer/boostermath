@@ -413,13 +413,9 @@ export function edgeSides(from, to) {
   const dx = toX - fromX;
   const dy = toY - fromY;
   if (Math.abs(dx) >= Math.abs(dy)) {
-    return dx >= 0
-      ? { fromSide: 'right', toSide: 'left' }
-      : { fromSide: 'left', toSide: 'right' };
+    return dx >= 0 ? { fromSide: 'right', toSide: 'left' } : { fromSide: 'left', toSide: 'right' };
   }
-  return dy >= 0
-    ? { fromSide: 'bottom', toSide: 'top' }
-    : { fromSide: 'top', toSide: 'bottom' };
+  return dy >= 0 ? { fromSide: 'bottom', toSide: 'top' } : { fromSide: 'top', toSide: 'bottom' };
 }
 
 function orderedAreas(units) {
