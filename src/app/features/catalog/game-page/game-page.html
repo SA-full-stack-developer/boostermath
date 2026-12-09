@@ -1,8 +1,8 @@
 <main>
   @if (view(); as game) {
-    <a class="back" routerLink="/">{{ 'catalog.game.back' | translate }}</a>
+    <a class="back-link" routerLink="/">{{ 'catalog.game.back' | translate }}</a>
     <h1>{{ game.name }}</h1>
-    <p>
+    <p class="game-page__summary">
       @switch (expansions().length) {
         @case (0) {
           {{ 'catalog.game.empty' | translate }}
@@ -15,18 +15,22 @@
         }
       }
     </p>
-    <ul>
+    <ul class="game-page__list">
       @for (expansion of expansions(); track expansion.id) {
         <li>
-          <a [routerLink]="['/juegos', game.id, expansion.id]" [class.last]="expansion.isLast">
-            <app-picture [sources]="[expansion.logo]" />
-            <b>{{ expansion.name }}</b>
-            <span>
+          <a
+            class="game-page__card"
+            [routerLink]="['/juegos', game.id, expansion.id]"
+            [class.game-page__card--last]="expansion.isLast"
+          >
+            <app-picture class="game-page__picture" [sources]="[expansion.logo]" />
+            <b class="game-page__name">{{ expansion.name }}</b>
+            <span class="game-page__meta">
               {{ (expansion.date | appDay: language()) || ('catalog.game.noDate' | translate) }} ·
               <app-product-count [count]="expansion.count" />
             </span>
             @if (expansion.isLast) {
-              <span>{{ 'catalog.game.lastVisited' | translate }}</span>
+              <span class="game-page__meta">{{ 'catalog.game.lastVisited' | translate }}</span>
             }
           </a>
         </li>

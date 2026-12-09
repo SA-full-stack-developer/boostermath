@@ -1,25 +1,24 @@
-h2 {
-  font-size: 1.1rem;
+@use 'mixins';
+@use 'variables';
+
+.home-page__subtitle {
+  font-size: var(--font-size-subtitle);
 }
 
-ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-medium);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.home-page__games {
+  @include mixins.plain-list;
+  @include mixins.flex($gap: var(--space-medium), $wrap: true);
 }
 
-li a {
+.home-page__game {
   display: block;
   padding: var(--space-medium) var(--space-large);
-  border: 1px solid var(--color-border);
+  border: variables.$border-line;
   border-radius: var(--radius);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
-.continue {
+.home-page__continue {
   display: inline-block;
   padding-block: var(--space-small);
 }

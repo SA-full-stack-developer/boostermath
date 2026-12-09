@@ -1,16 +1,17 @@
-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-small);
-  font-weight: 600;
+@use 'mixins';
+
+.limit-field__label {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
+  font-weight: var(--font-weight-semibold);
 }
 
-input {
+.limit-field__input {
   width: 4.5rem;
 }
 
-div {
+.limit-field__error {
   max-width: 14rem;
   color: var(--color-ko);
-  font-size: 0.9rem;
+  font-size: var(--font-size-small);
 }

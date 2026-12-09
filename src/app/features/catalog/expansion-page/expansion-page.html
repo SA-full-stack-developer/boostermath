@@ -1,25 +1,27 @@
 <main>
   @if (view(); as expansion) {
-    <a class="back" [routerLink]="['/juegos', game()]">{{
+    <a class="back-link" [routerLink]="['/juegos', game()]">{{
       'catalog.expansion.back' | translate: { name: gameName() }
     }}</a>
     <h1>{{ expansion.name }}</h1>
     @if (expansion.releases.length) {
-      <p class="muted">
+      <p class="expansion-page__note">
         {{ 'catalog.expansion.release' | translate }}
         @for (release of expansion.releases; track $index) {
-          <span class="release">{{ release.region }} {{ release.date | appDay: language() }}</span>
+          <span class="expansion-page__release"
+            >{{ release.region }} {{ release.date | appDay: language() }}</span
+          >
         }
       </p>
     }
     <div role="status">
       @if (isUnsaved()) {
-        <p class="unsaved">{{ 'catalog.expansion.notSaved' | translate }}</p>
+        <p class="notice">{{ 'catalog.expansion.notSaved' | translate }}</p>
       }
     </div>
     @if (expansion.products.length) {
-      <div class="limits">
-        <p class="muted">{{ 'catalog.limits.intro' | translate }}</p>
+      <div class="expansion-page__limits">
+        <p class="expansion-page__intro">{{ 'catalog.limits.intro' | translate }}</p>
         <app-limit-field
           name="limit-ideal"
           [label]="'catalog.limits.ideal' | translate"
@@ -37,10 +39,10 @@
           (valueChange)="saveLimits({ max: $event })"
         />
       </div>
-      <p class="muted"><app-product-count [count]="expansion.products.length" /></p>
-      <ul>
+      <p class="expansion-page__note"><app-product-count [count]="expansion.products.length" /></p>
+      <ul class="expansion-page__products">
         @for (product of expansion.products; track product.id) {
-          <li>
+          <li class="expansion-page__product">
             <app-product-item
               [product]="product"
               [settings]="expansion"

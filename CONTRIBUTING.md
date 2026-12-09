@@ -23,6 +23,8 @@ Los cambios llegan a `develop` mediante una pull request. `main` conserva la web
 
 O1 también falla si se anota un tipo de retorno que TypeScript ya infiere (Arquitectura §10.3). Si no puede inferirlo, se escribe.
 
+O1 también falla si una clase CSS no sigue BEM o no es del bloque de su componente ni de un bloque global, o si el estilo de un componente usa un selector por etiqueta (Arquitectura §10.11). Lo comprueban Stylelint y `tools/check-bem.mjs`.
+
 `npx prettier --write .` corrige el formato. Para ver la app compilada: `npm run build` y `npm run preview`.
 
 Si O9 encuentra un secreto real, revócalo primero: borrarlo del código no basta.

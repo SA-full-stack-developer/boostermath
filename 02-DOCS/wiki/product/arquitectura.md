@@ -5,7 +5,7 @@ tags:
   - angular
   - sdd
 estado: aprobada
-actualizado: 2026-12-07
+actualizado: 2026-12-09
 basado_en:
   - "Template Sanitas / Angular 22 Starter Kit"
   - "ui-catalog-master (docs/arquitectura.md)"
@@ -223,9 +223,14 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 ### 7.2 Tema
 
-- Tokens en `shared/styles/_tokens.scss`.
+- Tokens en `shared/styles/_tokens.scss`: propiedades CSS de tema (colores, tamaños y pesos de letra, espacios, radios). Lo que cambie con el tema vive aquí.
+- Variables de compilación en `shared/styles/_variables.scss`: lo que no puede ser propiedad CSS, como el punto de corte de las media queries, y los valores compuestos que usan un token de color (`$border-line`), para que `var()` se resuelva en cada elemento y siga al tema. Se importan con `@use 'variables';`.
+- Mixins en `shared/styles/_mixins.scss`: `flex`, `plain-list`, `separated` y `from-medium`. Se importan con `@use 'mixins';`.
+- Bloques BEM globales en `src/styles.scss` para piezas con el mismo papel en varias páginas (`back-link`, `notice`), junto a la base global por etiqueta.
 - Estilos compartidos de página/lista/modal en `shared/styles/feature-*.scss`.
 - Cada componente conserva su `.scss` (aunque esté vacío).
+- Lo transversal no se repite en los componentes: un valor o patrón que aparece dos veces o más pasa a token, variable, mixin o bloque global (§10.8). Un valor propio de un solo componente se queda en él; si se repite dentro del componente, como variable SCSS local.
+- Nada de clases de utilidad del tipo «una clase, una propiedad»; lo transversal se comparte con mixins.
 
 ## 8. i18n
 
@@ -246,6 +251,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 | Selectores | prefijo `app-` |
 | Schemas | `PRODUCT_FORM_SCHEMA`, `PRODUCT_FILTER_SCHEMA` |
 | Tipos derivados | `ProductForm`, `ProductRequest` |
+| Clases CSS | BEM: `bloque`, `bloque__elemento`, `bloque--modificador`, `bloque__elemento--modificador`, en minúsculas con guiones ([convención](https://en.bem.info/methodology/naming-convention/)) |
 | Claves i18n | `<feature>.<bloque>.<clave>` en camelCase |
 | Booleanos | prefijo `is/has/can` |
 | Signals | sin sufijo `Signal` |
@@ -262,6 +268,14 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 8. Reutilizar antes de crear: `shared/ui` → `shared/pipes` → `core/utils` → `core/validators` → `core/guards` → `shared/constants` → `shared/styles`. Si algo se repite 2 veces, extraer.
 9. `hasValue()` antes de `value()`.
 10. Código muerto fuera; reducir deuda en los ficheros que se tocan sin ampliar el alcance.
+11. CSS con BEM (§9):
+    - El bloque es el componente y se llama como su fichero, que es el selector sin `app-` (`product-item__price--ok`). El componente raíz es `app`.
+    - Un componente solo usa clases de su bloque o de un bloque global de `src/styles.scss`.
+    - Modificadores de una palabra (`--ok`, `--active`); clave-valor solo si hay ambigüedad. Un estado accesible que pone el propio componente (`aria-current`, `aria-invalid`) se estiliza por su atributo y no se duplica en una clase. Excepción: `routerLinkActive` necesita un modificador BEM (`app__game-link--active`).
+    - Sin selectores por etiqueta en los estilos de un componente; solo en la base global y en `:host`. Un hijo como `app-picture` se estiliza con una clase del padre puesta en su etiqueta.
+    - Clases escritas literalmente o con `[class.bloque__elemento--modificador]`; nada de `[class]`, `[ngClass]` ni interpolación en `class`, tampoco en `host`. En SCSS, sin `&--` ni `&__` ni selectores `[class…=]`: cada clase se escribe entera.
+    - Las pruebas E2E y unitarias no localizan por clase: usan rol, nombre, texto o atributos.
+    - `npm run check:style` lo comprueba con Stylelint y `tools/check-bem.mjs`, que lee plantillas, estilos, `host` y plantillas y estilos en línea. No ve clases puestas desde TypeScript con el DOM ni plantillas que no sean un literal, que no se usan; tampoco distingue el texto `class="x"` escrito como contenido.
 
 ## 11. Mapeo desde `ui-catalog-master`
 

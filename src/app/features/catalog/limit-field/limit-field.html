@@ -1,7 +1,8 @@
-<label>
+<label class="limit-field__label">
   {{ label() }}
   <input
     #field
+    class="limit-field__input"
     type="text"
     inputmode="decimal"
     autocomplete="off"
@@ -14,7 +15,7 @@
   />
   {{ 'common.euro' | translate }}
 </label>
-<div role="status" [id]="name()">
+<div class="limit-field__error" role="status" [id]="name()">
   @if (error() === 'order') {
     {{ 'catalog.limits.order' | translate }}
   } @else if (error()) {

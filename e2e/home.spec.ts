@@ -125,7 +125,9 @@ test.describe('without JavaScript', () => {
     await page.goto('/');
     await expectTexts(page, SPANISH);
     await expectMetadata(page, SPANISH);
-    await expect(page.locator('.languages')).toBeHidden();
+    const languages = page.getByRole('group', { name: 'Idioma', includeHidden: true });
+    await expect(languages).toHaveCount(1);
+    await expect(languages).toBeHidden();
   });
 });
 

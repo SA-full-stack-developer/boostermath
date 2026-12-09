@@ -47,6 +47,16 @@ input[inputmode='decimal'] {
   }
 }
 
+.back-link::before {
+  content: '‹ ' / '';
+}
+
+.notice {
+  padding: var(--space-small) var(--space-medium);
+  border-radius: var(--radius);
+  background: var(--color-wa-soft);
+}
+
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
