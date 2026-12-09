@@ -404,6 +404,24 @@ function existingPositions(canvas, relayout) {
   return positions;
 }
 
+export function edgeSides(from, to) {
+  if (!from || !to) return { fromSide: 'right', toSide: 'left' };
+  const fromX = from.x + from.width / 2;
+  const fromY = from.y + from.height / 2;
+  const toX = to.x + to.width / 2;
+  const toY = to.y + to.height / 2;
+  const dx = toX - fromX;
+  const dy = toY - fromY;
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    return dx >= 0
+      ? { fromSide: 'right', toSide: 'left' }
+      : { fromSide: 'left', toSide: 'right' };
+  }
+  return dy >= 0
+    ? { fromSide: 'bottom', toSide: 'top' }
+    : { fromSide: 'top', toSide: 'bottom' };
+}
+
 function orderedAreas(units) {
   const found = new Set(units.map((unit) => unit.area));
   const ordered = AREA_ORDER.filter((area) => found.has(area));
@@ -479,18 +497,17 @@ export function buildDependencyCanvas(
     }
   });
 
-  const nodeIds = new Set(nodes.map((node) => node.id));
+  const nodeById = new Map(nodes.map((node) => [node.id, node]));
   const edges = [];
   for (const edge of map.edges) {
     const from = map.units.find((unit) => unit.path === edge.from)?.id;
     const to = map.units.find((unit) => unit.path === edge.to)?.id;
-    if (!from || !to || !nodeIds.has(from) || !nodeIds.has(to)) continue;
+    if (!from || !to || !nodeById.has(from) || !nodeById.has(to)) continue;
     edges.push({
       id: `e_${hashOf(`${from}>${to}:${edge.kind}`).slice(0, 16)}`,
       fromNode: from,
       toNode: to,
-      fromSide: 'right',
-      toSide: 'left',
+      ...edgeSides(nodeById.get(from), nodeById.get(to)),
       color: EDGE_COLORS[edge.kind],
       label: edge.kind,
     });
@@ -579,7 +596,7 @@ export function buildOverviewCanvas(map, existing = null, { relayout = false, pr
       height: kept?.height ?? NODE_HEIGHT,
     });
   }
-  const ids = new Set(nodes.map((node) => node.id));
+  const nodeById = new Map(nodes.map((node) => [node.id, node]));
   const edges = [];
   for (const [fromName, toName, kind] of OVERVIEW_EDGES) {
     const fromUnit = fromName.endsWith('.md')
@@ -588,13 +605,12 @@ export function buildOverviewCanvas(map, existing = null, { relayout = false, pr
     const toUnit = toName.endsWith('.md')
       ? { id: `ov_${hashOf(toName).slice(0, 16)}` }
       : unitsByName.get(toName.replace(/\.ts$/, ''));
-    if (!fromUnit || !toUnit || !ids.has(fromUnit.id) || !ids.has(toUnit.id)) continue;
+    if (!fromUnit || !toUnit || !nodeById.has(fromUnit.id) || !nodeById.has(toUnit.id)) continue;
     edges.push({
       id: `e_${hashOf(`${fromUnit.id}>${toUnit.id}:${kind}`).slice(0, 16)}`,
       fromNode: fromUnit.id,
       toNode: toUnit.id,
-      fromSide: 'right',
-      toSide: 'left',
+      ...edgeSides(nodeById.get(fromUnit.id), nodeById.get(toUnit.id)),
       color: EDGE_COLORS[kind],
       label: kind,
     });
@@ -696,8 +712,10 @@ export function writeMap(map, vaultPath) {
 
 export function writeCanvas(vaultPath, name, canvas) {
   const target = join(vaultPath, CODE_DIR, name);
+  const content = `${JSON.stringify(canvas, null, 2)}\n`;
   mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, `${JSON.stringify(canvas, null, 2)}\n`);
+  if (existsSync(target) && readFileSync(target, 'utf8') === content) return target;
+  writeFileSync(target, content);
   return target;
 }
 
