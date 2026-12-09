@@ -78,7 +78,7 @@ describe('StorageService', () => {
       expect(notes.save(['new'])).toBe('blocked');
       expect(notes.value()).toEqual(['start']);
       expect(stored()).toBe(text);
-      expect(notes.save(['new'], true)).toBe('saved');
+      expect(notes.save(['new'], { isConfirmed: true })).toBe('saved');
       expect(notes.block()).toBeNull();
       expect(stored()).toBe('{"v":2,"data":["new"]}');
       expect(notes.save(['newer'])).toBe('saved');
@@ -150,7 +150,7 @@ describe('StorageService', () => {
     expect(notes.block()).toBe('unread');
     expect(notes.value()).toEqual(['first']);
     expect(stored()).toBe(VALID);
-    expect(notes.save(['second'], true)).toBe('saved');
+    expect(notes.save(['second'], { isConfirmed: true })).toBe('saved');
     expect(notes.block()).toBeNull();
     expect(notes.save(['third'])).toBe('saved');
   });
@@ -258,6 +258,40 @@ describe('StorageService', () => {
     TestBed.resetTestingModule();
     changeElsewhere(VALID);
     expect(notes.value()).toEqual(['start']);
+  });
+
+  it('catalog-edit AC10 keeps the previous value when an atomic save fails', () => {
+    localStorage.setItem(KEY, VALID);
+    const notes = open();
+    fill();
+    expect(notes.save(['new'], { isAtomic: true })).toBe('failed');
+    expect(notes.value()).toEqual(['kept']);
+    expect(notes.hasSaveFailed()).toBe(false);
+  });
+
+  it('catalog-edit AC6 removes stored data and tells where it was open', () => {
+    localStorage.setItem(KEY, VALID);
+    const notes = open();
+    expect(TestBed.inject(StorageService).remove(KEY)).toBe(true);
+    expect(localStorage.getItem(KEY)).toBeNull();
+    expect(notes.value()).toEqual(['start']);
+  });
+
+  it('catalog-edit AC8 forgets a failed save when its data is removed', () => {
+    localStorage.setItem(KEY, VALID);
+    const notes = open();
+    const spy = fill();
+    expect(notes.save(['unsaved'])).toBe('failed');
+    expect(notes.hasSaveFailed()).toBe(true);
+    spy.mockRestore();
+    expect(TestBed.inject(StorageService).remove(KEY)).toBe(true);
+    expect(notes.value()).toEqual(['start']);
+    expect(notes.hasSaveFailed()).toBe(false);
+  });
+
+  it('catalog-edit AC10 reports a removal it could not do', () => {
+    block();
+    expect(TestBed.inject(StorageService).remove(KEY)).toBe(false);
   });
 
   describe('saving several at once', () => {

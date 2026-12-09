@@ -20,7 +20,13 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan aceptado](harness/installation-plan.md) | Componentes instalados y decisiones del harness |
 | [Decisiones del harness](harness/decisions.md) | Registro de cambios del harness |
 | [Comandos y skills](harness/comandos.md) | Referencia de comandos instalados y qué hace cada uno |
-| [Flujo OpenCode + Claude Code](harness/flujo-opencode-claude.md) | Reparto de terminales, handoff y comando `/documentar` |
+| [Flujo OpenCode + Claude Code](harness/flujo-opencode-claude.md) | Reparto de terminales, handoff y comandos `/documentar` y `/esquema` |
+
+## Código
+
+| Documento | Contenido |
+| --- | --- |
+| [[00 - Guia de codigo]] | Guía de código del vault: una nota por unidad de `src/app`, dependencias, flujos y canvas. Se genera con `/esquema`. |
 
 ## SDD
 
@@ -62,6 +68,13 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: reglas de código](sdd/verifications/reglas-codigo-2026-12-08.md) | AC1 a AC6 (PASS) |
 | [Spec: clases CSS con BEM](sdd/specs/css-bem.md) | BEM obligatorio en regla, revisión y `npm run check`; estilos transversales compartidos (aprobada) |
 | [Plan: clases CSS con BEM](sdd/plans/css-bem.md) | Tokens, mixins, bloques globales y dos comprobadores |
+| [Spec: crear y editar juegos y expansiones](sdd/specs/catalog-edit.md) | Alta, edición, borrado u ocultación y restauración, con imágenes (aprobada en piloto automático) |
+| [Plan: crear y editar juegos y expansiones](sdd/plans/catalog-edit.md) | Acciones puras sobre la biblioteca, formularios con Signal Forms y siete tareas |
+| [Análisis: crear y editar juegos y expansiones](sdd/analysis/catalog-edit.md) | Contraste de spec, plan y tareas (GATE: PASS) |
+| [Progreso: crear y editar juegos y expansiones](sdd/progress/catalog-edit.md) | Implementación, verificación y revisión de cierre hechas; documentación hecha; lista para integrar |
+| [Verificación: crear y editar juegos y expansiones](sdd/verifications/catalog-edit-2026-12-09.md) | PASS el 2026-12-09: control completo y AC1–AC15 con evidencia |
+| [Verificación r2: crear y editar juegos y expansiones](sdd/verifications/catalog-edit-2026-12-09-r2.md) | PASS tras las correcciones del cierre |
+| [Revisión de cierre: crear y editar juegos y expansiones](sdd/reviews/catalog-edit.md) | APPROVE WITH NITS; 1 should-fix y 4 nits corregidos, 4 preguntas en la cola |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
@@ -91,6 +104,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `catalog-limits`: error de límite al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido; lista para integrar.
 - FTD `rsc-4.2.4`: actualización de RSC 4.2.3 a 4.2.4, regla de actualización en `AGENTS.md` y `rsc-harness.md` §5.1, y tronco `origin/develop` versionado; lista para integrar.
 - `css-bem`: BEM aplicado a las clases de `src/`, lo transversal en tokens, `_variables.scss`, `_mixins.scss` y bloques globales; `stylelint` + `tools/check-bem.mjs` en `check:style`; verificación AC1–AC11 PASS; lista para integrar.
+- `catalog-edit`: crear, editar, borrar u ocultar juegos y expansiones con imágenes, restaurar expansiones del catálogo y cambiar de juego las propias; verificación AC1–AC15 PASS (r2), revisión de cierre APPROVE WITH NITS con correcciones; `@angular/forms` como única dependencia nueva (ADR-039); lista para integrar.
 
 ## Orden de lectura para el agente
 

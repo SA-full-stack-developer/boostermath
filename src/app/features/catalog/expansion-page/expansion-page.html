@@ -3,7 +3,57 @@
     <a class="back-link" [routerLink]="['/juegos', game()]">{{
       'catalog.expansion.back' | translate: { name: gameName() }
     }}</a>
-    <h1>{{ expansion.name }}</h1>
+    <div class="expansion-page__heading">
+      @if (expansion.logo) {
+        <app-picture class="expansion-page__logo" [sources]="[expansion.logo]" />
+      }
+      <h1>{{ expansion.name }}</h1>
+    </div>
+    @if (expansion.series) {
+      <p class="expansion-page__note">{{ expansion.series }}</p>
+    }
+    @let isOwn = found()?.isOwn;
+    <div class="expansion-page__actions">
+      <button type="button" class="button" (click)="dialog.set('edit')">
+        {{ 'catalog.edit.expansion.edit' | translate }}
+      </button>
+      @if (!isOwn && editor.isEdited(expansion.id)) {
+        <button type="button" class="button" (click)="dialog.set('restore')">
+          {{ 'catalog.edit.expansion.restore' | translate }}
+        </button>
+      }
+      @if (isOwn) {
+        <button type="button" class="button" (click)="dialog.set('remove')">
+          {{ 'catalog.edit.expansion.delete' | translate }}
+        </button>
+      }
+    </div>
+    <app-save-notice [result]="outcome.result()" />
+    @switch (dialog()) {
+      @case ('edit') {
+        @if (found(); as editing) {
+          <app-expansion-form [gameId]="game()" [expansion]="editing" (closed)="dialog.set(null)" />
+        }
+      }
+      @case ('restore') {
+        <app-confirm-dialog
+          [heading]="'catalog.edit.expansion.restore' | translate"
+          [message]="'catalog.edit.expansion.restoreMessage' | translate: { name: expansion.name }"
+          [confirmLabel]="'catalog.edit.expansion.restore' | translate"
+          (confirmed)="restore(expansion.id)"
+          (closed)="dialog.set(null)"
+        />
+      }
+      @case ('remove') {
+        <app-confirm-dialog
+          [heading]="'catalog.edit.expansion.delete' | translate"
+          [message]="'catalog.edit.expansion.deleteMessage' | translate: { name: expansion.name }"
+          [confirmLabel]="'catalog.edit.delete' | translate"
+          (confirmed)="remove(expansion.id)"
+          (closed)="dialog.set(null)"
+        />
+      }
+    }
     @if (expansion.releases.length) {
       <p class="expansion-page__note">
         {{ 'catalog.expansion.release' | translate }}

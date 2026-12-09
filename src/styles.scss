@@ -32,7 +32,10 @@ a {
   color: var(--color-link);
 }
 
-input[inputmode='decimal'] {
+input[type='text'],
+input[type='url'],
+input[type='date'],
+select {
   min-height: var(--control-height);
   padding: 0 0.65rem;
   border: 1px solid var(--color-control);
@@ -40,15 +43,53 @@ input[inputmode='decimal'] {
   background: var(--color-background);
   color: inherit;
   font: inherit;
-  text-align: right;
 
   &[aria-invalid='true'] {
     border: 2px solid var(--color-ko);
   }
 }
 
+input[inputmode='decimal'] {
+  text-align: right;
+}
+
 .back-link::before {
   content: '‹ ' / '';
+}
+
+.button {
+  min-height: var(--control-height);
+  padding: 0 var(--space-medium);
+  border: 1px solid var(--color-control);
+  border-radius: var(--space-small);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button--primary {
+  border-color: var(--color-link);
+  background: var(--color-link);
+  color: var(--color-background);
+}
+
+.button--danger {
+  border-color: var(--color-ko);
+  background: var(--color-ko);
+  color: var(--color-background);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-small);
+}
+
+.form-error {
+  color: var(--color-ko);
+  font-size: var(--font-size-small);
 }
 
 .notice {

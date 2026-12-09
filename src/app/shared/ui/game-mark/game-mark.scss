@@ -1,0 +1,15 @@
+:host {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.game-mark__image {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.game-mark__icon {
+  font-size: 1.2em;
+  line-height: 1;
+}

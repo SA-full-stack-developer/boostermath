@@ -1,5 +1,5 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog.store';
 import { releaseDay } from '@core/data/library-view';
 import { UserDataRepository } from '@core/data/user-data.repository';
@@ -7,13 +7,31 @@ import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SaveNotice, SaveResult } from '@shared/ui/save-notice/save-notice';
+import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
+import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
+import { GameMark } from '@shared/ui/game-mark/game-mark';
 import { Picture } from '@shared/ui/picture/picture';
+import { CatalogEditor } from '../catalog-editor';
+import { ExpansionForm } from '../expansion-form/expansion-form';
+import { GameForm } from '../game-form/game-form';
 import { ProductCount } from '../product-count/product-count';
 
 @Component({
   selector: 'app-game-page',
-  imports: [DayPipe, Picture, ProductCount, RouterLink, TranslatePipe],
+  imports: [
+    ConfirmDialog,
+    DayPipe,
+    ExpansionForm,
+    GameForm,
+    GameMark,
+    Picture,
+    ProductCount,
+    RouterLink,
+    TranslatePipe,
+    SaveNotice,
+  ],
   templateUrl: './game-page.html',
   styleUrl: './game-page.scss',
 })
@@ -24,6 +42,11 @@ export class GamePage {
   private readonly _catalog = inject(CatalogStore);
   private readonly _library = inject(UserDataRepository).library.value;
   private readonly _seo = inject(SeoService);
+  private readonly _router = inject(Router);
+  protected readonly editor = inject(CatalogEditor);
+
+  protected readonly dialog = signal<'edit' | 'remove' | 'expansion' | null>(null);
+  protected readonly outcome = new SaveOutcome();
 
   protected readonly view = computed(() => this._catalog.findGame(this.game()));
   protected readonly expansions = computed(() =>
@@ -33,6 +56,10 @@ export class GamePage {
       count: this._catalog.view(expansion).products.length,
       isLast: this._library().lastExpansions[this.game()] === expansion.id,
     })),
+  );
+
+  protected readonly ownExpansions = computed(() =>
+    this.editor.expansionsLostWith(this.game()).join(', '),
   );
 
   constructor() {
@@ -46,5 +73,18 @@ export class GamePage {
         language,
       });
     });
+  }
+
+  protected async hide(id: string) {
+    await this._finish(this.editor.hideGame(id));
+  }
+
+  protected async delete(id: string) {
+    await this._finish(this.editor.deleteGame(id));
+  }
+
+  private async _finish(result: SaveResult) {
+    this.dialog.set(null);
+    if (this.outcome.settle(result)) await this._router.navigate(['/']);
   }
 }

@@ -6,7 +6,7 @@ tags:
   - claude-code
   - flujo
 estado: activo
-actualizado: 2026-12-08
+actualizado: 2026-12-09
 ---
 
 # Flujo OpenCode + Claude Code
@@ -26,9 +26,10 @@ actualizado: 2026-12-08
 | Código y tests | Claude Code | `/implement` |
 | Verificación y review | Claude Code | `/verify`, `/review` |
 | Documentar decisiones | OpenCode | `/documentar` |
-| Git: commit, merge, ramas | OpenCode | comandos git |
-| Push | Tu terminal autenticada | `git push` |
-| Cierre | Claude (lanza OpenCode) | `opencode run --command documentar <slug> --auto` y después `/rsc-ship` |
+| Documentar el código | OpenCode | `/esquema` (si la rama tocó `src/`) |
+| Git: commit, merge, ramas         | OpenCode                  | comandos git                                                                    |
+| Push                              | Tu terminal autenticada   | `git push`                                                                      |
+| Cierre                            | Claude (lanza OpenCode)   | `opencode run --command documentar <slug> --auto`, `opencode run --command esquema --auto` si cambió `src/`, y después `/rsc-ship` |
 
 ## Flujo paso a paso
 
@@ -106,10 +107,11 @@ El push se lanza en la terminal que tenga credenciales de GitHub.
 
 1. Código verificado.
 2. Claude lanza `opencode run --command documentar <slug> --auto` y espera.
-3. Claude revisa lo que ha escrito OpenCode.
-4. Commit de código y documentos, con tu permiso.
-5. Revisores, si la protección los pide.
-6. `/rsc-ship`: subida, PR e integración, con tu permiso.
+3. Si la rama tocó `src/`, Claude lanza `opencode run --command esquema --auto` y espera.
+4. Claude revisa lo que ha escrito OpenCode.
+5. Commit de código y documentos, con tu permiso.
+6. Revisores, si la protección los pide.
+7. `/rsc-ship`: subida, PR e integración, con tu permiso.
 
 Todo va en una sola PR. Tras el merge no se documenta otra vez.
 
@@ -118,7 +120,7 @@ Todo va en una sola PR. Tras el merge no se documenta otra vez.
 No dependas del chat. Al final de cada sesión:
 
 - Claude Code: `/save-session` y resumen en `02-DOCS/wiki/sdd/progress/<slug>.md`.
-- OpenCode: `/documentar <slug>` y commit de docs.
+- OpenCode: `/documentar <slug>` y, si tocó `src/`, `/esquema`; después, commit de docs.
 
 Al empezar una sesión nueva:
 
@@ -139,6 +141,28 @@ El comando vive en `.opencode/command/documentar.md`.
 - No modifica `specs/`, `plans/` ni `analysis/`: esos son de Claude Code.
 - No toca código, `old/`, dependencias ni configuración.
 - No hace commit ni push.
+
+## Comando `/esquema`
+
+El comando vive en `.opencode/command/esquema.md` y se apoya en `tools/code-map.mjs`.
+
+- Sin argumento: incremental; actualiza solo notas cuya huella cambió, faltan o están en borrador.
+- `/esquema all`: regenera todas las notas de `src/app`, los canvas y las notas de referencia.
+- `/esquema <area>`: un área concreta (`core`, `core/data`, `features/catalog`, `shared/ui`…).
+- `/esquema list`: cobertura y obsolescencia, sin escribir.
+- `/esquema canvas`: solo mapa y canvas.
+
+Qué produce en el vault:
+
+- `Guia de codigo/00 - Guia de codigo.md`: índice y rutas de lectura.
+- `Guia de codigo/Mapa del proyecto.canvas`: capas, arranque y flujos.
+- `Guia de codigo/Mapa de dependencias.canvas`: unidades y aristas reales.
+- `Guia de codigo/Unidades/**`: una nota por unidad TypeScript no-spec.
+- `Guia de codigo/Flujos/**`, `Configuracion y build.md` y `Pruebas.md`.
+
+No toca `src/`, `old/`, specs, planes, análisis ni git. Los canvas se regeneran con el script; no se editan a mano. Cada nota conserva su sección `## Notas manuales` y su frontmatter. El script detecta la raíz real del vault (la carpeta con `.obsidian`) y escribe las rutas `file:` de los canvas relativas a esa raíz.
+
+Se lanza después de `/documentar` y solo si la rama tocó `src/`, para que la guía refleje el código final. No escribe `00 - Indice.md`.
 
 ## Cómo saber qué slug toca
 
@@ -205,11 +229,13 @@ Ruta: `/home/theblack/Descargas/Obsidian/Proyectos/Booster Math Angular 22/`
 
 Al sincronizar, conserva el frontmatter y los `[[wikilinks]]` del vault. No copies rutas relativas del repo al vault.
 
+`Guia de codigo/` no se espeja desde el repo: se genera directamente en el vault con `/esquema`. El generador y el comando sí viven en el repo (`tools/code-map.mjs` y `.opencode/command/esquema.md`).
+
 ## Reglas para no liarla
 
 - No editar los mismos archivos desde las dos terminales a la vez.
 - Cambiar de terminal solo al cerrar una fase.
 - Claude Code: spec, plan, código, tests.
-- OpenCode: leer, revisar, documentar, git.
+- OpenCode: leer, revisar, documentar (incluida la guía de código), git.
 - No pegar transcripts largos; pasar rutas de archivos.
 - Para review crítico de código, usa `/review` en Claude; para coherencia documental, OpenCode.

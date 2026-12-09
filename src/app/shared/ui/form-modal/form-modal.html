@@ -1,0 +1,4 @@
+<dialog #dialog class="form-modal" [attr.aria-label]="heading()" (cancel)="cancel($event)">
+  <h2 class="form-modal__heading">{{ heading() }}</h2>
+  <ng-content />
+</dialog>

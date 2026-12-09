@@ -8,6 +8,7 @@ export class StorageService {
   private readonly _window = inject(DOCUMENT).defaultView;
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _saved = new Subject<string>();
+  private readonly _removed = new Subject<string>();
 
   open<T>(definition: StoredDefinition<T>) {
     const value = signal(definition.initial);
@@ -33,7 +34,7 @@ export class StorageService {
       }
     };
 
-    const save = (next: T, isConfirmed = false) => {
+    const save = (next: T, { isConfirmed = false, isAtomic = false } = {}) => {
       const text = encode(definition, next);
       if (text === null) return 'invalid';
       try {
@@ -45,6 +46,7 @@ export class StorageService {
         }
         this._storage.setItem(definition.key, text);
       } catch {
+        if (isAtomic) return 'failed';
         value.set(next);
         hasSaveFailed.set(true);
         return 'failed';
@@ -57,6 +59,12 @@ export class StorageService {
     };
 
     refresh();
+    this._removed
+      .pipe(
+        filter((key) => key === definition.key),
+        takeUntilDestroyed(this._destroyRef),
+      )
+      .subscribe(() => hasSaveFailed.set(false));
     if (this._window) {
       const changes = fromEvent<StorageEvent>(this._window, 'storage').pipe(map(({ key }) => key));
       merge(changes, this._saved)
@@ -73,6 +81,17 @@ export class StorageService {
       hasSaveFailed: hasSaveFailed.asReadonly(),
       save,
     };
+  }
+
+  remove(key: string) {
+    try {
+      this._storage.removeItem(key);
+    } catch {
+      return false;
+    }
+    this._removed.next(key);
+    this._saved.next(key);
+    return true;
   }
 
   read(key: string) {

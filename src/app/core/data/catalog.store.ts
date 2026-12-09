@@ -16,6 +16,10 @@ export class CatalogStore {
     this._resource.hasValue() ? this._resource.value() : null,
   );
 
+  readonly source = computed(() => ({
+    games: this._catalog()?.games ?? [],
+    expansions: this._catalog()?.expansions ?? [],
+  }));
   readonly isLoading = this._resource.isLoading;
   readonly hasFailed = computed(() => this._catalog()?.hasGames === false);
   readonly isPartial = computed(() => this._catalog()?.hasAllExpansions === false);

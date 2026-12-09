@@ -1,7 +1,59 @@
 <main>
   @if (view(); as game) {
     <a class="back-link" routerLink="/">{{ 'catalog.game.back' | translate }}</a>
-    <h1>{{ game.name }}</h1>
+    <h1 class="game-page__title">
+      <app-game-mark [icon]="game.icon" [image]="game.image" />{{ game.name }}
+    </h1>
+    <div class="game-page__actions">
+      <button type="button" class="button" (click)="dialog.set('expansion')">
+        {{ 'catalog.edit.expansion.new' | translate }}
+      </button>
+      <button type="button" class="button" (click)="dialog.set('edit')">
+        {{ 'catalog.edit.game.edit' | translate }}
+      </button>
+      @if (editor.canRemoveGame()) {
+        <button type="button" class="button" (click)="dialog.set('remove')">
+          @if (game.isOwn) {
+            {{ 'catalog.edit.game.delete' | translate }}
+          } @else {
+            {{ 'catalog.edit.game.hide' | translate }}
+          }
+        </button>
+      }
+    </div>
+    <app-save-notice [result]="outcome.result()" />
+    @switch (dialog()) {
+      @case ('edit') {
+        <app-game-form [game]="game" (closed)="dialog.set(null)" />
+      }
+      @case ('expansion') {
+        <app-expansion-form [gameId]="game.id" (closed)="dialog.set(null)" />
+      }
+      @case ('remove') {
+        @if (game.isOwn) {
+          <app-confirm-dialog
+            [heading]="'catalog.edit.game.delete' | translate"
+            [message]="
+              ownExpansions()
+                ? ('catalog.edit.game.deleteMessage'
+                  | translate: { name: game.name, expansions: ownExpansions() })
+                : ('catalog.edit.game.deleteMessageEmpty' | translate: { name: game.name })
+            "
+            [confirmLabel]="'catalog.edit.delete' | translate"
+            (confirmed)="delete(game.id)"
+            (closed)="dialog.set(null)"
+          />
+        } @else {
+          <app-confirm-dialog
+            [heading]="'catalog.edit.game.hide' | translate"
+            [message]="'catalog.edit.game.hideMessage' | translate: { name: game.name }"
+            [confirmLabel]="'catalog.edit.hide' | translate"
+            (confirmed)="hide(game.id)"
+            (closed)="dialog.set(null)"
+          />
+        }
+      }
+    }
     <p class="game-page__summary">
       @switch (expansions().length) {
         @case (0) {

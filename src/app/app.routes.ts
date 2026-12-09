@@ -5,7 +5,8 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    loadComponent: () => import('@features/home/home-page').then((module) => module.HomePage),
+    loadComponent: () =>
+      import('@features/catalog/home-page/home-page').then((module) => module.HomePage),
   },
   {
     path: 'juegos/:game',

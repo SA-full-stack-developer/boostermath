@@ -12,7 +12,28 @@
     "noImage": "No image",
     "catalogFailed": "The catalog could not be loaded.",
     "catalogPartial": "Some expansions could not be loaded.",
-    "migrationPostponed": "Your data from the previous version is safe, but it could not be moved to this one yet. It will be tried again the next time you open BoosterMath."
+    "migrationPostponed": "Your data from the previous version is safe, but it could not be moved to this one yet. It will be tried again the next time you open BoosterMath.",
+    "form": {
+      "cancel": "Cancel",
+      "save": "Save",
+      "required": "This field is required.",
+      "tooLong": "120 characters at most.",
+      "saveFailed": "It could not be saved. Check the browser storage and try again.",
+      "blocked": "This action is no longer possible. You may have changed it in another tab."
+    },
+    "image": {
+      "link": "Image link (http or https)",
+      "upload": "Upload image",
+      "remove": "Remove image",
+      "reading": "Reading the image…",
+      "uploaded": "Uploaded image: it is only kept in this browser.",
+      "invalidLink": "The link must start with http:// or https://.",
+      "errors": {
+        "type": "Only PNG, JPEG, WebP or GIF images are accepted.",
+        "size": "The image is larger than 5 MB.",
+        "unreadable": "The image could not be read."
+      }
+    }
   },
   "home": {
     "page": {
@@ -100,6 +121,42 @@
       "useExtras": "Subtract the extras from the price",
       "origin": "RRP source: {{text}}",
       "notes": "Your notes: {{text}}"
+    },
+    "edit": {
+      "delete": "Delete",
+      "hide": "Hide",
+      "game": {
+        "new": "New game",
+        "edit": "Edit game",
+        "name": "Name",
+        "icon": "Icon",
+        "image": "Image (replaces the icon)",
+        "taken": "There is already a game with that name.",
+        "showHidden": "Show hidden games ({{count}})",
+        "hide": "Hide game",
+        "delete": "Delete game",
+        "hideMessage": "“{{name}}” will no longer show in this browser. Its data is kept and you can show it again from the home page.",
+        "deleteMessage": "“{{name}}” and its own expansions will be deleted with all their data: {{expansions}}. This cannot be undone.",
+        "deleteMessageEmpty": "“{{name}}” will be deleted from this browser. This cannot be undone."
+      },
+      "expansion": {
+        "new": "New expansion",
+        "edit": "Edit expansion",
+        "name": "Name",
+        "series": "Series (optional)",
+        "game": "Game",
+        "releases": "Release dates",
+        "region": "Region {{number}}",
+        "date": "Date {{number}}",
+        "addRelease": "Add date",
+        "removeRelease": "Remove date {{number}}",
+        "invalidDate": "Enter a valid date.",
+        "logo": "Logo",
+        "restore": "Restore",
+        "delete": "Delete expansion",
+        "deleteMessage": "“{{name}}” will be deleted with all its data: limits, findings, marks and photos. This cannot be undone.",
+        "restoreMessage": "Your changes to “{{name}}” will be removed: the name, series, dates and logo go back to the catalog ones. Your limits and product data do not change."
+      }
     }
   }
 }

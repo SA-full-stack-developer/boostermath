@@ -1,0 +1,11 @@
+<app-form-modal [heading]="heading()" (closed)="closed.emit()">
+  <p class="confirm-dialog__message">{{ message() }}</p>
+  <div class="form-actions">
+    <button type="button" class="button" (click)="closed.emit()">
+      {{ 'common.form.cancel' | translate }}
+    </button>
+    <button type="button" class="button button--danger" (click)="confirmed.emit()">
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</app-form-modal>

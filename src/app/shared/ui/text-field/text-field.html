@@ -1,0 +1,17 @@
+<label class="text-field">
+  <span class="text-field__label">{{ label() }}</span>
+  <input
+    #field
+    class="text-field__input"
+    autocomplete="off"
+    [type]="type()"
+    [name]="name()"
+    [value]="value()"
+    [attr.aria-required]="required()"
+    [attr.aria-invalid]="isShowingErrors()"
+    [attr.aria-describedby]="isShowingErrors() ? errorId() : null"
+    (input)="value.set(field.value)"
+    (blur)="touch.emit()"
+  />
+</label>
+<app-field-error [errorId]="errorId()" [messages]="messages()" />

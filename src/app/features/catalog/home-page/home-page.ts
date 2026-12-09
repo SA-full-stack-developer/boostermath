@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog.store';
 import { UserDataRepository } from '@core/data/user-data.repository';
@@ -6,19 +6,27 @@ import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SaveNotice } from '@shared/ui/save-notice/save-notice';
+import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
+import { GameMark } from '@shared/ui/game-mark/game-mark';
+import { CatalogEditor } from '../catalog-editor';
+import { GameForm } from '../game-form/game-form';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, TranslatePipe],
+  imports: [GameForm, GameMark, RouterLink, TranslatePipe, SaveNotice],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
 export class HomePage {
   protected readonly catalog = inject(CatalogStore);
+  protected readonly editor = inject(CatalogEditor);
   private readonly _library = inject(UserDataRepository).library.value;
   private readonly _language = inject(LanguageService).language;
   private readonly _seo = inject(SeoService);
 
+  protected readonly isCreating = signal(false);
+  protected readonly outcome = new SaveOutcome();
   protected readonly last = computed(() => {
     const { expansion } = this._library();
     return this.catalog
@@ -32,5 +40,9 @@ export class HomePage {
       const language = this._language();
       this._seo.describe('/', { texts: DICTIONARIES[language].home.meta, language });
     });
+  }
+
+  protected showHidden() {
+    this.outcome.settle(this.editor.showHiddenGames());
   }
 }

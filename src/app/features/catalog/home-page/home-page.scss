@@ -11,7 +11,8 @@
 }
 
 .home-page__game {
-  display: block;
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
   padding: var(--space-medium) var(--space-large);
   border: variables.$border-line;
   border-radius: var(--radius);
@@ -21,4 +22,10 @@
 .home-page__continue {
   display: inline-block;
   padding-block: var(--space-small);
+}
+
+.home-page__actions {
+  @include mixins.flex($gap: var(--space-small), $wrap: true);
+
+  margin-top: var(--space-large);
 }

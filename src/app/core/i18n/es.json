@@ -12,7 +12,28 @@
     "noImage": "Sin imagen",
     "catalogFailed": "No se ha podido cargar el catálogo.",
     "catalogPartial": "Alguna expansión no se ha podido cargar.",
-    "migrationPostponed": "Tus datos de la versión anterior siguen a salvo, pero todavía no se han podido pasar a esta. Se volverá a intentar la próxima vez que abras BoosterMath."
+    "migrationPostponed": "Tus datos de la versión anterior siguen a salvo, pero todavía no se han podido pasar a esta. Se volverá a intentar la próxima vez que abras BoosterMath.",
+    "form": {
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "required": "Este campo es obligatorio.",
+      "tooLong": "Máximo 120 caracteres.",
+      "saveFailed": "No se ha podido guardar. Revisa el espacio del navegador e inténtalo de nuevo.",
+      "blocked": "Esta acción ya no es posible. Puede que la hayas cambiado en otra pestaña."
+    },
+    "image": {
+      "link": "Enlace de la imagen (http o https)",
+      "upload": "Subir imagen",
+      "remove": "Quitar imagen",
+      "reading": "Leyendo la imagen…",
+      "uploaded": "Imagen subida: solo se guarda en este navegador.",
+      "invalidLink": "El enlace debe empezar por http:// o https://.",
+      "errors": {
+        "type": "Solo se admiten imágenes PNG, JPEG, WebP o GIF.",
+        "size": "La imagen supera los 5 MB.",
+        "unreadable": "No se ha podido leer la imagen."
+      }
+    }
   },
   "home": {
     "page": {
@@ -100,6 +121,42 @@
       "useExtras": "Descontar los extras del precio",
       "origin": "Origen del PVP: {{text}}",
       "notes": "Tus observaciones: {{text}}"
+    },
+    "edit": {
+      "delete": "Borrar",
+      "hide": "Ocultar",
+      "game": {
+        "new": "Nuevo juego",
+        "edit": "Editar juego",
+        "name": "Nombre",
+        "icon": "Icono",
+        "image": "Imagen (sustituye al icono)",
+        "taken": "Ya hay un juego con ese nombre.",
+        "showHidden": "Mostrar juegos ocultos ({{count}})",
+        "hide": "Ocultar juego",
+        "delete": "Borrar juego",
+        "hideMessage": "«{{name}}» dejará de verse en este navegador. Sus datos se conservan y puedes volver a mostrarlo desde la portada.",
+        "deleteMessage": "Se borrarán «{{name}}» y sus expansiones propias, con todos sus datos: {{expansions}}. No se puede deshacer.",
+        "deleteMessageEmpty": "Se borrará «{{name}}» de este navegador. No se puede deshacer."
+      },
+      "expansion": {
+        "new": "Nueva expansión",
+        "edit": "Editar expansión",
+        "name": "Nombre",
+        "series": "Serie (opcional)",
+        "game": "Juego",
+        "releases": "Fechas de salida",
+        "region": "Región {{number}}",
+        "date": "Fecha {{number}}",
+        "addRelease": "Añadir fecha",
+        "removeRelease": "Quitar fecha {{number}}",
+        "invalidDate": "Escribe una fecha válida.",
+        "logo": "Logo",
+        "restore": "Restaurar",
+        "delete": "Borrar expansión",
+        "deleteMessage": "Se borrará «{{name}}» con todos sus datos: límites, hallazgos, marcas y fotos. No se puede deshacer.",
+        "restoreMessage": "Se quitarán tus cambios en «{{name}}»: el nombre, la serie, las fechas y el logo vuelven a los del catálogo. Tus límites y los datos de los productos no cambian."
+      }
     }
   }
 }

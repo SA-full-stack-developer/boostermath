@@ -31,3 +31,18 @@
   padding-block: 1.25rem;
   border-top: variables.$border-line;
 }
+
+.expansion-page__heading {
+  @include mixins.flex($gap: var(--space-medium), $align: center);
+}
+
+.expansion-page__logo {
+  width: 4rem;
+  flex: none;
+}
+
+.expansion-page__actions {
+  @include mixins.flex($gap: var(--space-small), $wrap: true);
+
+  margin-block: var(--space-medium);
+}

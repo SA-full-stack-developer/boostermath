@@ -5,16 +5,23 @@ import {
   effect,
   inject,
   input,
+  signal,
   untracked,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog.store';
 import { UserDataRepository } from '@core/data/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SaveNotice } from '@shared/ui/save-notice/save-notice';
+import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
+import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
+import { Picture } from '@shared/ui/picture/picture';
+import { CatalogEditor } from '../catalog-editor';
+import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
 import { ProductCount } from '../product-count/product-count';
 import { ProductItem } from '../product-item/product-item';
@@ -23,7 +30,18 @@ const SUBTITLE = /\s*[(·].*$/;
 
 @Component({
   selector: 'app-expansion-page',
-  imports: [DayPipe, LimitField, ProductCount, ProductItem, RouterLink, TranslatePipe],
+  imports: [
+    ConfirmDialog,
+    DayPipe,
+    ExpansionForm,
+    LimitField,
+    Picture,
+    ProductCount,
+    ProductItem,
+    RouterLink,
+    TranslatePipe,
+    SaveNotice,
+  ],
   templateUrl: './expansion-page.html',
   styleUrl: './expansion-page.scss',
 })
@@ -35,13 +53,18 @@ export class ExpansionPage {
   private readonly _catalog = inject(CatalogStore);
   private readonly _userData = inject(UserDataRepository);
   private readonly _seo = inject(SeoService);
+  private readonly _router = inject(Router);
+  protected readonly editor = inject(CatalogEditor);
+
+  protected readonly dialog = signal<'edit' | 'restore' | 'remove' | null>(null);
+  protected readonly outcome = new SaveOutcome();
 
   protected readonly gameName = computed(() => this._catalog.findGame(this.game())?.name ?? '');
-  private readonly _found = computed(() =>
+  protected readonly found = computed(() =>
     this._catalog.findExpansion(this.game(), this.expansion()),
   );
   protected readonly view = computed(() => {
-    const found = this._found();
+    const found = this.found();
     return found && this._catalog.view(found);
   });
   private readonly _data = computed(() => this._userData.expansion(this.expansion()));
@@ -51,7 +74,7 @@ export class ExpansionPage {
   constructor() {
     effect(() => this._describe());
     afterRenderEffect(() => {
-      const found = this._found();
+      const found = this.found();
       if (found) untracked(() => this._remember(found.gameId, found.id));
     });
   }
@@ -70,8 +93,19 @@ export class ExpansionPage {
     });
   }
 
+  protected restore(id: string) {
+    this.dialog.set(null);
+    this.outcome.settle(this.editor.restoreExpansion(id));
+  }
+
+  protected async remove(id: string) {
+    this.dialog.set(null);
+    if (this.outcome.settle(this.editor.deleteExpansion(id)))
+      await this._router.navigate(['/juegos', this.game()]);
+  }
+
   private _describe() {
-    const found = this._found();
+    const found = this.found();
     if (!found) return;
     const language = this.language();
     this._seo.describeEntry(`/juegos/${found.gameId}/${found.id}/`, found.isOwn, {

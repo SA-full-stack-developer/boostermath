@@ -1,0 +1,41 @@
+@use 'mixins';
+
+.image-field {
+  @include mixins.flex($gap: var(--space-small));
+
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.image-field__legend {
+  margin-bottom: var(--space-small);
+  padding: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.image-field__preview {
+  width: 6rem;
+  height: 6rem;
+}
+
+.image-field__link {
+  @include mixins.flex($gap: var(--space-small));
+
+  flex-direction: column;
+}
+
+.image-field__input {
+  min-height: var(--control-height);
+}
+
+.image-field__picker {
+  display: none;
+}
+
+.image-field__note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
