@@ -1,0 +1,120 @@
+import { SchemaPathTree, applyEach, validate } from '@angular/forms/signals';
+import { ProductFields } from '@core/data/product';
+import { parsePrice } from '@core/domain/pricing/price-format';
+import { isDay } from '@core/utils/day';
+import { nameRules } from './catalog-edit.types';
+
+export const ORIGIN_LIMIT = 300;
+
+export const PRODUCT_LANGUAGES = ['ES', 'EN', 'JP', 'KO', 'ZH'] as const;
+export const PVP_CURRENCIES = ['EUR', 'CNY', 'JPY', 'KRW', 'TWD', 'HKD'] as const;
+
+export interface ExtraForm {
+  description: string;
+  values: { language: string; euros: string }[];
+}
+
+export const PRODUCT_FORM_SCHEMA = {
+  name: '',
+  packs: '',
+  pvpAmount: '',
+  pvpCurrency: 'EUR',
+  origin: '',
+  language: 'ES',
+  date: '',
+  extras: [],
+} as const satisfies Record<string, string | readonly ExtraForm[]>;
+
+export type ProductForm = {
+  -readonly [
+    Key in keyof typeof PRODUCT_FORM_SCHEMA
+  ]: (typeof PRODUCT_FORM_SCHEMA)[Key] extends string ? string : ExtraForm[];
+};
+
+const PACKS = /^\d+$/;
+const ZERO = /^0+(?:,0{1,2})?$/;
+
+const parseEuros = (text: string) => (ZERO.test(text.trim()) ? 0 : parsePrice(text));
+const amountText = (amount: number) => String(amount).replace('.', ',');
+
+export const toProductForm = (fields: ProductFields) => ({
+  name: fields.name,
+  packs: String(fields.packs),
+  pvpAmount: fields.pvp ? amountText(fields.pvp.amount) : '',
+  pvpCurrency: fields.pvp?.currency ?? PRODUCT_FORM_SCHEMA.pvpCurrency,
+  origin: fields.origin,
+  language: fields.language,
+  date: fields.date,
+  extras: fields.extras.map(({ description, values }) => ({
+    description,
+    values: values.map(({ language = '', euros }) => ({ language, euros: amountText(euros) })),
+  })),
+});
+
+export const toProductFields = (entry: ProductForm, image: string) => {
+  const amount = entry.pvpAmount.trim() ? parsePrice(entry.pvpAmount) : null;
+  return {
+    name: entry.name.trim(),
+    packs: Number(entry.packs.trim()),
+    pvp: amount === null ? null : { amount, currency: entry.pvpCurrency },
+    extras: entry.extras.map(({ description, values }) => ({
+      description: description.trim(),
+      values: values.map(({ language, euros }) => {
+        const value = parseEuros(euros) ?? 0;
+        return language ? { language, euros: value } : { euros: value };
+      }),
+    })),
+    origin: entry.origin.trim(),
+    language: entry.language,
+    date: entry.date,
+    image,
+  } satisfies ProductFields;
+};
+
+export const productRules = (
+  path: SchemaPathTree<ProductForm>,
+  taken: () => readonly string[] = () => [],
+) => {
+  nameRules(path.name, taken, 'catalog.edit.product.taken');
+  validate(path.packs, ({ value }) =>
+    PACKS.test(value().trim()) && Number.isSafeInteger(Number(value().trim()))
+      ? null
+      : { kind: 'packs', message: 'catalog.edit.product.invalidPacks' },
+  );
+  validate(path.pvpAmount, ({ value }) =>
+    !value().trim() || parsePrice(value()) !== null
+      ? null
+      : { kind: 'pvp', message: 'catalog.edit.product.invalidPvp' },
+  );
+  validate(path.origin, ({ value }) =>
+    value().trim().length > ORIGIN_LIMIT
+      ? { kind: 'maxLength', message: 'catalog.edit.product.tooLongOrigin' }
+      : null,
+  );
+  validate(path.date, ({ value }) =>
+    !value() || isDay(value())
+      ? null
+      : { kind: 'day', message: 'catalog.edit.expansion.invalidDate' },
+  );
+  applyEach(path.extras, (extra) => {
+    validate(extra.description, ({ value }) =>
+      value().trim() ? null : { kind: 'required', message: 'common.form.required' },
+    );
+    validate(extra.values, ({ value }) => {
+      if (!value().length) return { kind: 'values', message: 'catalog.edit.product.noValues' };
+      const languages = value()
+        .map(({ language }) => language)
+        .filter(Boolean);
+      return new Set(languages).size < languages.length
+        ? { kind: 'language', message: 'catalog.edit.product.repeatedLanguage' }
+        : null;
+    });
+    applyEach(extra.values, (entry) =>
+      validate(entry.euros, ({ value }) =>
+        parseEuros(value()) === null
+          ? { kind: 'euros', message: 'catalog.edit.product.invalidEuros' }
+          : null,
+      ),
+    );
+  });
+};

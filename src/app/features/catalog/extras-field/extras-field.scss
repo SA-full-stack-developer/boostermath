@@ -1,0 +1,28 @@
+@use 'mixins';
+
+.extras-field,
+.extras-field__extra {
+  @include mixins.flex($gap: var(--space-small));
+
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+}
+
+.extras-field {
+  border: 0;
+}
+
+.extras-field__extra {
+  border: 0;
+  padding-block: var(--space-small);
+}
+
+.extras-field__legend {
+  font-weight: var(--font-weight-semibold);
+}
+
+.extras-field__value,
+.extras-field__actions {
+  @include mixins.flex($gap: var(--space-small), $wrap: true, $align: end);
+}

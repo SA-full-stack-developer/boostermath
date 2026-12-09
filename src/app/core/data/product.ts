@@ -31,6 +31,14 @@ export const isProductFields = isObjectOf(PRODUCT_SHAPE, {});
 export const isProductEdits = isObjectOf({}, PRODUCT_SHAPE);
 export type ProductFields = Guarded<typeof isProductFields>;
 
+export const changedFields = (fields: ProductFields, original: ProductFields) =>
+  Object.fromEntries(
+    Object.entries(fields).filter(
+      ([key, value]) =>
+        JSON.stringify(value) !== JSON.stringify(original[key as keyof ProductFields]),
+    ),
+  ) as Partial<ProductFields>;
+
 export const parseNumber = (text: string) => {
   const value = parseFloat(text.replace(',', '.'));
   return Number.isFinite(value) ? value : null;

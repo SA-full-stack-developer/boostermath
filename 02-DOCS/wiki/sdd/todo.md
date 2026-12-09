@@ -146,12 +146,12 @@ actualizado: 2026-12-09
 - [x] Estado vacío de juego sin expansiones `[CREAR]` — `catalog`, AC10
 - [x] Persistir última expansión por juego `[CREAR]` — `catalog`, AC2
 - [x] Lista y tarjeta de producto `[CREAR]` — `catalog`, AC1 y AC3
-- [ ] Detalle de producto `[CREAR]` — parcial: desplegable en la tarjeta (`catalog`); cambiar fotos y observaciones, en `product-edit` (ADR-038)
+- [ ] Detalle de producto `[CREAR]` — desplegable en la tarjeta (`catalog`); foto y observaciones en `product-edit`, AC7 y AC8, lista para integrar (ADR-038)
 - [x] Ficha con veredicto, precio y extras `[CREAR]` — `catalog`, AC3–AC8
 - [ ] Alta/edición de juego `[CREAR]` — pendiente de `catalog-edit`
 - [ ] Alta/edición de expansión `[CREAR]` — pendiente de `catalog-edit`
 - [ ] Restaurar expansión `[CREAR]` — pendiente de `catalog-edit`
-- [ ] Alta, edición y borrado de producto `[CREAR]` — pendiente de `product-edit` (ADR-038)
+- [ ] Alta, edición y borrado de producto `[CREAR]` — `product-edit`, AC1–AC6, lista para integrar; borrar solo los propios (ADR-038, ADR-040)
 - [ ] Copiar y mover producto a otra expansión `[CREAR]` — tarea aparte (ADR-038)
 
 ### 1.5 Extras
@@ -215,7 +215,7 @@ actualizado: 2026-12-09
 ### 1.12 Imágenes
 
 - [ ] Prioridad subida > URL > asset > defecto `[CREAR]`
-- [ ] Subida con validación de tipo/tamaño `[CREAR]` — juegos y expansiones en `catalog-edit`; productos en `product-edit` (ADR-038)
+- [ ] Subida con validación de tipo/tamaño `[CREAR]` — juegos y expansiones en `catalog-edit`; productos en `product-edit`, AC7, lista para integrar (ADR-038, ADR-041)
 - [ ] Cambiar/quitar imagen `[CREAR]`
 
 ### 1.13 i18n y accesibilidad

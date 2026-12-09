@@ -1,0 +1,21 @@
+<label class="select-field">
+  <span class="select-field__label">{{ label() }}</span>
+  <select
+    #field
+    class="select-field__select"
+    [name]="name()"
+    [attr.aria-required]="required()"
+    [attr.aria-invalid]="isShowingErrors()"
+    [attr.aria-describedby]="isShowingErrors() ? errorId() : null"
+    (change)="value.set(field.value)"
+    (blur)="touch.emit()"
+  >
+    @if (emptyLabel()) {
+      <option value="" [selected]="!value()">{{ emptyLabel() }}</option>
+    }
+    @for (choice of choices(); track choice) {
+      <option [value]="choice" [selected]="choice === value()">{{ choice }}</option>
+    }
+  </select>
+</label>
+<app-field-error [errorId]="errorId()" [messages]="messages()" />

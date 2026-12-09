@@ -75,6 +75,13 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: crear y editar juegos y expansiones](sdd/verifications/catalog-edit-2026-12-09.md) | PASS el 2026-12-09: control completo y AC1–AC15 con evidencia |
 | [Verificación r2: crear y editar juegos y expansiones](sdd/verifications/catalog-edit-2026-12-09-r2.md) | PASS tras las correcciones del cierre |
 | [Revisión de cierre: crear y editar juegos y expansiones](sdd/reviews/catalog-edit.md) | APPROVE WITH NITS; 1 should-fix y 4 nits corregidos, 4 preguntas en la cola |
+| [Spec: crear, editar y borrar productos](sdd/specs/product-edit.md) | Productos propios, edición y restauración de los del catálogo, foto y observaciones (aprobada en piloto automático) |
+| [Plan: crear, editar y borrar productos](sdd/plans/product-edit.md) | Acciones puras sobre los datos de la expansión, formulario con extras por idioma y seis tareas |
+| [Análisis: crear, editar y borrar productos](sdd/analysis/product-edit.md) | Contraste de spec, plan y tareas (GATE: PASS) |
+| [Progreso: crear, editar y borrar productos](sdd/progress/product-edit.md) | Registro de la tarea `product-edit` |
+| [Verificación: crear, editar y borrar productos](sdd/verifications/product-edit-2026-12-09.md) | AC1 a AC14 (PASS) |
+| [Revisión de cierre: crear, editar y borrar productos](sdd/reviews/product-edit.md) | APPROVE en la ronda 2; 12 hallazgos de la ronda 1 cerrados |
+| [Verificación r2: crear, editar y borrar productos](sdd/verifications/product-edit-2026-12-09-r2.md) | PASS tras las correcciones del cierre |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |

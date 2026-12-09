@@ -1,6 +1,6 @@
 import { CatalogExpansion, readInfo, readReleases } from '@core/data/catalog';
 import { findingKey, readFinding } from '@core/data/finding';
-import { ProductFields, parseProducts } from '@core/data/product';
+import { ProductFields, changedFields, parseProducts } from '@core/data/product';
 import { ExpansionData, ProductData } from '@core/data/user-data';
 import { nameKey } from '@core/utils/name-key';
 import { safeImage, safeLink } from '@core/utils/safe-url';
@@ -12,21 +12,12 @@ interface Catalog {
 }
 type Source = ReturnType<typeof readSource>;
 
-const isSame = (one: unknown, other: unknown) => JSON.stringify(one) === JSON.stringify(other);
-
 const compact = <T>(record: Record<string, T | null | undefined> | null | undefined) =>
   Object.fromEntries(
     Object.entries(record ?? {}).flatMap(([key, value]) =>
       value === null || value === undefined ? [] : [[key, value]],
     ),
   ) as Record<string, T>;
-
-const changedFields = (fields: ProductFields, original: ProductFields) =>
-  Object.fromEntries(
-    Object.entries(fields).filter(
-      ([key, value]) => !isSame(value, original[key as keyof ProductFields]),
-    ),
-  ) as Partial<ProductFields>;
 
 const readSource = (expansion: CatalogExpansion, state: LegacyState, csv: string) => {
   const links = compact(state.imgUrl);

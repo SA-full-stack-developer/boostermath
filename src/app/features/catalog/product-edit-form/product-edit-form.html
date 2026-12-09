@@ -1,0 +1,48 @@
+<app-form-modal
+  [heading]="
+    product() ? ('catalog.edit.product.edit' | translate) : ('catalog.edit.product.new' | translate)
+  "
+  (closed)="closed.emit()"
+>
+  <form class="product-edit-form" novalidate (submit)="save($event)">
+    <app-text-field [label]="'catalog.edit.product.name' | translate" [formField]="entry.name" />
+    <app-text-field [label]="'catalog.edit.product.packs' | translate" [formField]="entry.packs" />
+    <div class="product-edit-form__row">
+      <app-text-field
+        [label]="'catalog.edit.product.pvpAmount' | translate"
+        [formField]="entry.pvpAmount"
+      />
+      <app-select-field
+        [label]="'catalog.edit.product.pvpCurrency' | translate"
+        [options]="currencies"
+        [formField]="entry.pvpCurrency"
+      />
+    </div>
+    <app-text-field
+      [label]="'catalog.edit.product.origin' | translate"
+      [formField]="entry.origin"
+    />
+    <div class="product-edit-form__row">
+      <app-select-field
+        [label]="'catalog.edit.product.language' | translate"
+        [options]="languages"
+        [formField]="entry.language"
+      />
+      <app-text-field
+        type="date"
+        [label]="'catalog.edit.product.date' | translate"
+        [formField]="entry.date"
+      />
+    </div>
+    <app-extras-field [field]="entry.extras" />
+    <app-save-notice [result]="outcome.result()" />
+    <div class="form-actions">
+      <button type="button" class="button" (click)="closed.emit()">
+        {{ 'common.form.cancel' | translate }}
+      </button>
+      <button type="submit" class="button button--primary">
+        {{ 'common.form.save' | translate }}
+      </button>
+    </div>
+  </form>
+</app-form-modal>

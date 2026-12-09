@@ -9,6 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { CatalogExpansion } from '@core/data/catalog';
 import { CatalogStore } from '@core/data/catalog.store';
 import { UserDataRepository } from '@core/data/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
@@ -24,7 +25,11 @@ import { CatalogEditor } from '../catalog-editor';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
 import { ProductCount } from '../product-count/product-count';
-import { ProductItem } from '../product-item/product-item';
+import { ProductEditForm } from '../product-edit-form/product-edit-form';
+import { ProductEditor } from '../product-editor';
+import { ProductNotes } from '../product-notes/product-notes';
+import { ProductPhoto } from '../product-photo/product-photo';
+import { ProductAction, ProductItem } from '../product-item/product-item';
 
 const SUBTITLE = /\s*[(·].*$/;
 
@@ -37,7 +42,10 @@ const SUBTITLE = /\s*[(·].*$/;
     LimitField,
     Picture,
     ProductCount,
+    ProductEditForm,
     ProductItem,
+    ProductNotes,
+    ProductPhoto,
     RouterLink,
     TranslatePipe,
     SaveNotice,
@@ -55,8 +63,13 @@ export class ExpansionPage {
   private readonly _seo = inject(SeoService);
   private readonly _router = inject(Router);
   protected readonly editor = inject(CatalogEditor);
+  private readonly _productEditor = inject(ProductEditor);
 
   protected readonly dialog = signal<'edit' | 'restore' | 'remove' | null>(null);
+  protected readonly productDialog = signal<{
+    kind: ProductAction | 'new';
+    id: string;
+  } | null>(null);
   protected readonly outcome = new SaveOutcome();
 
   protected readonly gameName = computed(() => this._catalog.findGame(this.game())?.name ?? '');
@@ -66,6 +79,22 @@ export class ExpansionPage {
   protected readonly view = computed(() => {
     const found = this.found();
     return found && this._catalog.view(found);
+  });
+  protected readonly editedIds = computed(() => {
+    const found = this.found();
+    return new Set(
+      found?.products
+        .filter(({ id }) => this._productEditor.isEdited(found, id))
+        .map(({ id }) => id),
+    );
+  });
+  protected readonly ownIds = computed(() => {
+    const found = this.found();
+    return new Set(
+      this.view()
+        ?.products.filter(({ id }) => found && this._productEditor.isOwn(found, id))
+        .map(({ id }) => id),
+    );
   });
   private readonly _data = computed(() => this._userData.expansion(this.expansion()));
   protected readonly isBlocked = computed(() => this._data().block() !== null);
@@ -102,6 +131,16 @@ export class ExpansionPage {
     this.dialog.set(null);
     if (this.outcome.settle(this.editor.deleteExpansion(id)))
       await this._router.navigate(['/juegos', this.game()]);
+  }
+
+  protected restoreProduct(expansion: CatalogExpansion, id: string) {
+    this.productDialog.set(null);
+    this.outcome.settle(this._productEditor.restoreProduct(expansion, id));
+  }
+
+  protected removeProduct(expansion: CatalogExpansion, id: string) {
+    this.productDialog.set(null);
+    this.outcome.settle(this._productEditor.deleteProduct(expansion, id));
   }
 
   private _describe() {

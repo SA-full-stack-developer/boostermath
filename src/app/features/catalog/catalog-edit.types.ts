@@ -54,14 +54,18 @@ export const GAME_FORM_SCHEMA = {
   image: '',
 } as const satisfies GameFields;
 
-export const nameRules = (path: SchemaPath<string>, taken: () => readonly string[] = () => []) =>
+export const nameRules = (
+  path: SchemaPath<string>,
+  taken: () => readonly string[] = () => [],
+  takenMessage = 'catalog.edit.game.taken',
+) =>
   validate(path, ({ value }) => {
     const name = value().trim();
     if (!name) return { kind: 'required', message: 'common.form.required' };
     if (name.length > NAME_LIMIT) return { kind: 'maxLength', message: 'common.form.tooLong' };
     const key = name.toLocaleLowerCase();
     return taken().some((other) => other.trim().toLocaleLowerCase() === key)
-      ? { kind: 'taken', message: 'catalog.edit.game.taken' }
+      ? { kind: 'taken', message: takenMessage }
       : null;
   });
 

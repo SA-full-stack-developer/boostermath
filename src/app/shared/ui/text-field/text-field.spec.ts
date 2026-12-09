@@ -15,6 +15,17 @@ class Host {
   );
 }
 
+@Component({
+  imports: [FormField, TextField],
+  template: `<app-text-field label="Notas" type="multiline" [formField]="entry.notes" />`,
+})
+class Notes {
+  readonly model = signal({ notes: '' });
+  readonly entry = form(this.model, (path) =>
+    required(path.notes, { message: 'common.form.required' }),
+  );
+}
+
 describe('TextField', () => {
   const render = async () => {
     TestBed.configureTestingModule({ providers: [provideTranslateService()] });
@@ -58,5 +69,26 @@ describe('TextField', () => {
     expect(await submit(host.entry, async () => undefined)).toBe(false);
     await fixture.whenStable();
     expect(error()).toBe('Este campo es obligatorio.');
+  });
+
+  it('AC8 takes several lines when it is multiline', async () => {
+    TestBed.configureTestingModule({ providers: [provideTranslateService()] });
+    const fixture = TestBed.createComponent(Notes);
+    await fixture.whenStable();
+    const area = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+    expect(area.labels?.[0]?.textContent).toContain('Notas');
+    area.value = 'Uno\nDos';
+    area.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(fixture.componentInstance.model().notes).toBe('Uno\nDos');
+    fixture.debugElement.children[0].componentInstance.focus();
+    expect(document.activeElement).toBe(area);
+    area.value = '';
+    area.dispatchEvent(new Event('input'));
+    area.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    const status = fixture.nativeElement.querySelector('[role="status"]') as HTMLElement;
+    expect(area.getAttribute('aria-invalid')).toBe('true');
+    expect(area.getAttribute('aria-describedby')).toBe(status.id);
   });
 });
