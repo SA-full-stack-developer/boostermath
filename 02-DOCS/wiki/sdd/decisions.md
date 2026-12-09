@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-08
+actualizado: 2026-12-09
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -456,6 +456,34 @@ actualizado: 2026-12-08
 **Consecuencias:** sin licencia y con menos peso. La accesibilidad de los componentes corre de nuestra cuenta. Ya no procede el MCP de PrimeNG.
 
 **Alternativas:** licencia gratuita de PrimeNG; aplazar la decisión; hacer todo el catálogo junto. Descartadas por el usuario.
+
+---
+
+## ADR-035 — Orden de los límites y momento del error
+
+**Estado:** aprobada (2026-12-09). Resuelve dos puntos de la cola de decisiones de `catalog`.
+
+**Contexto:** el veredicto marca «Compra» hasta el punto medio entre Ideal y Máximo. Con un Ideal mayor que el Máximo, ese punto queda por encima del Máximo y desaparece «Aceptable». Además, el error de un límite salía mientras se escribía, como en `6,`.
+
+**Decisión:** un Ideal mayor que el Máximo es un límite no válido: no se guarda y se ve un error propio. Ideal igual a Máximo es válido. Como hasta ahora, cada valor válido se guarda al escribirlo, así que queda el último válido: al teclear `7,5` con Máximo 7, queda guardado 7. El error de un límite se ve al salir del campo y se oculta mientras se escribe.
+
+**Consecuencias:** al cambiar un límite, el otro campo vuelve a mostrar su valor guardado. Los límites ya guardados con Ideal > Máximo no se corrigen solos.
+
+**Alternativas:** aceptar cualquier orden; intercambiar los valores en silencio; mostrar el error tras una pausa al escribir. Descartadas.
+
+---
+
+## ADR-036 — Expansión de un juego desconocido
+
+**Estado:** aprobada (2026-12-09). Resuelve el tercer punto de la cola de decisiones de `catalog`.
+
+**Contexto:** una expansión puede apuntar a un juego que no está en el catálogo ni entre los del usuario, por ejemplo tras migrar datos antiguos. La spec de `catalog` no lo detalla.
+
+**Decisión:** se mantiene la paridad con la app antigua (`gameOf` en `old/app.js`): la expansión se muestra en el primer juego visible. No se oculta ni se borra.
+
+**Consecuencias:** el usuario no pierde de vista sus expansiones migradas. Puede verse una expansión en un juego que no es el suyo hasta que `catalog-edit` permita cambiarla de juego.
+
+**Alternativas:** ocultarla de la lista. Descartada: escondería datos del usuario.
 
 ---
 

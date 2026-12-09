@@ -24,6 +24,7 @@
           name="limit-ideal"
           [label]="'catalog.limits.ideal' | translate"
           [value]="expansion.ideal"
+          [ceiling]="expansion.max"
           [isReadOnly]="isBlocked()"
           (valueChange)="saveLimits({ ideal: $event })"
         />
@@ -31,6 +32,7 @@
           name="limit-max"
           [label]="'catalog.limits.max' | translate"
           [value]="expansion.max"
+          [floor]="expansion.ideal"
           [isReadOnly]="isBlocked()"
           (valueChange)="saveLimits({ max: $event })"
         />

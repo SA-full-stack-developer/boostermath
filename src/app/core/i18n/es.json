@@ -70,7 +70,8 @@
       "intro": "Tus límites por sobre. Se guardan para esta expansión.",
       "ideal": "Ideal",
       "max": "Máximo",
-      "error": "Escribe un precio mayor que cero, por ejemplo 7,50."
+      "error": "Escribe un precio mayor que cero, por ejemplo 7,50.",
+      "order": "El Ideal no puede ser mayor que el Máximo."
     },
     "product": {
       "packsNone": "Sin sobres",
