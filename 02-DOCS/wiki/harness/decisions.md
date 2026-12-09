@@ -89,3 +89,42 @@
 - Decisión: generar `Guia de codigo/` en el vault con `/esquema` y `tools/code-map.mjs` (decisión del usuario). Una nota por unidad TypeScript no-spec, los `.spec.ts` resumidos en `## Tests`, y dos canvas (proyecto y dependencias).
 - Por qué: el vault es donde se lee la documentación, pero el generador y el comando deben versionarse con el código. El script usa solo módulos de Node y no añade dependencias.
 - Consecuencia: `/esquema` va después de `/documentar` y solo si la rama tocó `src/`. La carpeta vive solo en el vault y no se commitea; los canvas se regeneran, no se editan a mano.
+
+## 2026-12-09 — `/esquema` sale del cierre de rama
+
+- Contexto: el flujo completo agota la cuota de Claude en dos specs. Cada paso del cierre suma trabajo de revisión en la sesión de Claude.
+- Decisión: quitar `/esquema` del cierre de rama (decisión del usuario). El comando y `tools/code-map.mjs` se quedan, y se lanzan solo si el usuario lo pide.
+- Consecuencia: `Guia de codigo/` del vault puede quedar desfasada respecto a `src/`. Se regenera con `/esquema all` cuando el usuario quiera.
+
+## 2026-12-09 — Ahorro de tokens en el flujo
+
+- Contexto: dos specs agotaban la cuota de Claude. Según ccusage, Opus en la sesión principal era casi el 90 % del gasto. La sesión de product-edit hizo 726 llamadas con 220 k tokens de contexto de media, y la mayor parte del coste era releer ese contexto.
+- Decisión (del usuario, una por una):
+  - Sesiones cortas: una de diseño en Opus y, después, `implement` con un subagente `developer` en Sonnet por tarea. La sesión principal solo coordina.
+  - Opus piensa (specify, clarify, plan) y Sonnet ejecuta (tasks, implement, verify, ship).
+  - Revisión de cierre: tres refutadores en Sonnet y un revisor final en Opus.
+  - Si OpenCode falla, no se documenta a mano: PR sin docs y PR de docs aparte.
+  - `npm run check` por tarea; la skill `verify` completa, solo en el cierre.
+  - 26 skills apagadas con `skillOverrides`. `AGENTS.md` dice cuándo avisar para reactivarlas.
+  - MCP `playwright` y `chrome-devtools` retirados de `.mcp.json`, sin usar en 18 sesiones.
+  - Desinstalados ponytail, karpathy-skills y caveman. La única capa de estilo es `orient`.
+  - Se mantiene rtk: ahorra poco, pero no estorba.
+  - Las skills SDD propias y recortadas (`bm-*`) irán en una spec aparte.
+- Consecuencia: queda un paso manual por spec, `/clear` tras la sesión de diseño, porque Claude no puede vaciar su propio contexto. Una actualización de RSC puede reescribir `.claude/settings.json`: hay que comprobar `skillOverrides` (§5.1 de `rsc-harness.md`).
+
+## 2026-12-09 — Avisos de `/clear` y actualizaciones de RSC protegidas
+
+- Contexto: el usuario quiere que se le avise de `/clear` y `/resume-session` sin tener que recordarlo. Además, cada actualización de RSC puede borrar nuestras personalizaciones. RSC se actualizaba solo en segundo plano al arrancar la sesión (`.rsc/auto-update.mjs`).
+- Decisión (del usuario):
+  - Hook `UserPromptSubmit` con `tools/context-guard.mjs`: a partir de 150 k tokens de contexto, Claude avisa de que hay que guardar, escribir `/clear` y después `/resume-session`.
+  - `AGENTS.md` fija los demás avisos: al terminar `analyze` y tras integrar la PR.
+  - Actualización automática de RSC apagada con `.rsc/.no-auto-update`.
+  - Comando `/actualizar-rsc <versión>` con `tools/rsc-upgrade.mjs` (`backup` y `check`), y un hook `PreToolUse` que bloquea la actualización si no hay copia de menos de dos horas.
+- Por qué: `check` compara con la copia en vez de con una lista fija, así que cualquier personalización nueva queda protegida sin tocar el script.
+- Consecuencia: `.rsc/.no-auto-update` es local, así que hay que crearlo en cada clon. Los avisos de RSC sobre versiones nuevas siguen apareciendo, pero ya no se instalan solos.
+
+## 2026-12-09 — Las PR van contra `develop`, no contra `main`
+
+- Contexto: GitHub tiene `main` como rama por defecto (`origin/HEAD`). Por eso Claude propuso abrir una PR contra `main`. Todas las PR hechas hasta ahora, de la #1 a la #22, van contra `develop`.
+- Decisión (del usuario): por ahora se trabaja contra `develop`. Las ramas salen de `develop` y las PR van contra `develop`. No se abre ninguna PR contra `main`.
+- Consecuencia: la regla está en `AGENTS.md`, en «Flujo de trabajo». Se revisará cuando se decida cómo pasar de `develop` a `main`.

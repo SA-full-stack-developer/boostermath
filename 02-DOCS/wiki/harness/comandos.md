@@ -22,7 +22,7 @@ actualizado: 2026-12-09
 | `/documentar <slug>` | Documenta una feature concreta. | Cuando la rama no coincide con el slug. |
 | `/documentar list` | Lista slugs y qué falta, sin escribir. | Para saber qué tienes y qué falta. |
 | `/documentar all` o `/documentar todo` | Documenta todos los slugs con spec, priorizando progreso ausente o desactualizado. | Si has olvidado documentar varias fases. |
-| `/esquema` | Documenta el código en el vault y actualiza los canvas; incremental por huella del archivo. | Al cerrar una rama que tocó `src/`. |
+| `/esquema` | Documenta el código en el vault y actualiza los canvas; incremental por huella del archivo. | Solo si el usuario lo pide; no forma parte del cierre. |
 | `/esquema all` | Regenera todas las notas de `src/app`, los canvas y las notas de referencia. | Tras cambios grandes o si el vault está incompleto. |
 | `/esquema <area>` | Actualiza solo un área (`core/data`, `features/catalog`, `shared/ui`…). | Tras tocar un área concreta. |
 | `/esquema list` | Muestra cobertura y notas obsoletas, sin escribir. | Para revisar el estado de la guía. |
@@ -34,33 +34,34 @@ actualizado: 2026-12-09
 
 1. Código verificado (`/verify`, `/review`).
 2. Claude lanza `opencode run --command documentar <slug> --auto`.
-3. Si la rama tocó `src/`, Claude lanza `opencode run --command esquema --auto`.
-4. Claude revisa con `git diff` y comprueba el vault.
-5. Commit de código y docs canónicas, revisores y `/rsc-ship`.
+3. Claude revisa con `git diff` y comprueba el vault.
+4. Commit de código y docs canónicas, revisores y `/rsc-ship`.
 
-`/esquema` va después de `/documentar` porque es derivado del código y debe reflejar exactamente lo que se commitea. No escribe `00 - Indice.md`: solo su `00 - Guia de codigo.md`.
+`/esquema` no está en el cierre: solo se lanza si el usuario lo pide. No escribe `00 - Indice.md`: solo su `00 - Guia de codigo.md`.
 
 ## Skills de stack instaladas
+
+Las marcadas como «Apagada» siguen instaladas, pero desactivadas con `skillOverrides` en `.claude/settings.json` para ahorrar tokens. Cuándo se reactivan: `AGENTS.md`, sección «Skills pendientes».
 
 | Skill | Qué hace |
 | --- | --- |
 | `angular-developer` | Guía oficial de Angular, de Google: componentes, signals, Signal Forms y rutas. Es la única de Angular: sustituye a `angular`, de RSC. |
 | `vitest` | Tests unitarios con Vitest 5. |
-| `ngrx-signals` | Estado con NgRx Signals, cuando se incorpore. |
-| `codebase-design` | Diseño de módulos sencillos por fuera y fáciles de probar. Nueva (2026-12-08). |
-| `web-design-guidelines` | Revisa la interfaz con una lista concreta: formularios, foco, animación y textos. Nueva (2026-12-08). |
-| `typescript` | TypeScript estricto, tipos y errores. |
-| `testing-web` | Tests unitarios y de componentes. |
+| `ngrx-signals` | Estado con NgRx Signals, cuando se incorpore. Apagada (2026-12-09). |
+| `codebase-design` | Diseño de módulos sencillos por fuera y fáciles de probar. Nueva (2026-12-08). Apagada (2026-12-09). |
+| `web-design-guidelines` | Revisa la interfaz con una lista concreta: formularios, foco, animación y textos. Nueva (2026-12-08). Apagada (2026-12-09). |
+| `typescript` | TypeScript estricto, tipos y errores. Apagada (2026-12-09). |
+| `testing-web` | Tests unitarios y de componentes. Apagada (2026-12-09). |
 | `e2e-testing` | Recorridos de navegador con Playwright. |
 | `accessibility` | WCAG, teclado, foco, contraste y ARIA. |
-| `performance` | Core Web Vitals y presupuestos de rendimiento. |
+| `performance` | Core Web Vitals y presupuestos de rendimiento. Apagada (2026-12-09). |
 | `seo-geo` | Metadatos, canonical, hreflang, JSON-LD, sitemap y robots. |
 | `design` | Dirección visual y revisión de interfaz. |
 | `ux` | Flujos, estados, formularios y usabilidad. |
 | `translation-l10n` | Español e inglés, claves y paridad de traducciones. |
-| `technical-writing` | Documentación clara y mantenible. |
-| `github-actions` | CI, workflows y permisos. |
-| `deployment` | Publicación y hosting estático. |
+| `technical-writing` | Documentación clara y mantenible. Apagada (2026-12-09). |
+| `github-actions` | CI, workflows y permisos. Apagada (2026-12-09). |
+| `deployment` | Publicación y hosting estático. Apagada (2026-12-09). |
 
 ## Skills de apoyo instaladas
 
@@ -68,19 +69,19 @@ actualizado: 2026-12-09
 | --- | --- |
 | `suggest` | Detecta skills que faltan y propone instalarlas. |
 | `orient` | Explica el estado y los conceptos con claridad. |
-| `harness` | Gobierna `01-TOOLS/`, `02-DOCS/` y la documentación raíz. |
-| `init` | Arranca un proyecto o workspace desde cero. |
-| `worktrees` | Aísla el trabajo en ramas o worktrees. |
-| `parallel` | Reparte trabajo independiente entre subagentes. |
-| `tidy` | Sincroniza y limpia repositorios y ramas. |
-| `unslop` | Reescribe textos para que suenen humanos. |
-| `fable-operator` | Razonamiento riguroso y calibrado. |
-| `idea-refinement` | Refina una idea antes de convertirla en spec. |
-| `decision-challenge` | Desafía una decisión de alto impacto antes de comprometerla. |
-| `deprecation` | Retira APIs, features o rutas sin romper consumidores. |
-| `connect-tool` | Conecta una herramienta externa con diagnóstico y prueba. |
-| `automation-strategy` | Decide si merece la pena automatizar un proceso. |
-| `source-grounded-development` | Verifica versiones y comportamiento en fuentes primarias. |
+| `harness` | Gobierna `01-TOOLS/`, `02-DOCS/` y la documentación raíz. Apagada (2026-12-09). |
+| `init` | Arranca un proyecto o workspace desde cero. Apagada (2026-12-09). |
+| `worktrees` | Aísla el trabajo en ramas o worktrees. Apagada (2026-12-09). |
+| `parallel` | Reparte trabajo independiente entre subagentes. Apagada (2026-12-09). |
+| `tidy` | Sincroniza y limpia repositorios y ramas. Apagada (2026-12-09). |
+| `unslop` | Reescribe textos para que suenen humanos. Apagada (2026-12-09). |
+| `fable-operator` | Razonamiento riguroso y calibrado. Apagada (2026-12-09). |
+| `idea-refinement` | Refina una idea antes de convertirla en spec. Apagada (2026-12-09). |
+| `decision-challenge` | Desafía una decisión de alto impacto antes de comprometerla. Apagada (2026-12-09). |
+| `deprecation` | Retira APIs, features o rutas sin romper consumidores. Apagada (2026-12-09). |
+| `connect-tool` | Conecta una herramienta externa con diagnóstico y prueba. Apagada (2026-12-09). |
+| `automation-strategy` | Decide si merece la pena automatizar un proceso. Apagada (2026-12-09). |
+| `source-grounded-development` | Verifica versiones y comportamiento en fuentes primarias. Apagada (2026-12-09). |
 
 ## Skills valoradas y descartadas
 
@@ -127,6 +128,7 @@ Se escriben en Claude Code.
 | --- | --- |
 | `/estado` | Resume la rama, la PR y el siguiente paso, sin cambiar nada. |
 | `/nueva-tarea <nombre>` | Abre la rama `feature/<nombre>` desde `develop` y empieza la spec. Se detiene si hay cambios sin guardar, si la rama ya existe o si no queda idéntica a `develop`. |
+| `/actualizar-rsc <versión>` | Actualiza RSC sin perder lo nuestro: copia en `../.rsc-backups/`, actualiza fijando la versión, compara con `tools/rsc-upgrade.mjs check` y pregunta qué reaplicar. |
 
 ## Comandos de RSC
 
@@ -161,7 +163,7 @@ Se escriben en Claude Code.
 
 # MCP
 
-Un MCP es un programa que da herramientas extra a Claude Code. Se usan solos cuando hacen falta, o pidiéndolo: «usa playwright para abrir la portada».
+Un MCP es un programa que da herramientas extra a Claude Code. Se usan solos cuando hacen falta, o pidiéndolo: «usa angular-cli para buscar en la documentación». Activos: `angular-cli` y `context7`. Para volver a activar `playwright` o `chrome-devtools`, se añaden a `.mcp.json`; sus paquetes siguen en `01-TOOLS/MCP`.
 
 ## Instalados antes del 2026-12-08
 
@@ -172,8 +174,8 @@ Ninguno en el proyecto. Los conectores personales de cada cuenta de Claude no fo
 | MCP | Versión | Qué hace | Seguridad |
 | --- | --- | --- | --- |
 | `angular-cli` | la del proyecto | Documentación y buenas prácticas de Angular, y datos del proyecto. | Modo de solo lectura. |
-| `playwright` | 0.0.86 | Abre la app en un navegador, pulsa, escribe y hace capturas. | Navegador oculto y sin perfil. |
-| `chrome-devtools` | 1.15.0 | Rendimiento, Lighthouse, consola y red. | Igual, con la telemetría de Google apagada. |
+| `playwright` | 0.0.86 | Abre la app en un navegador, pulsa, escribe y hace capturas. Retirado de `.mcp.json` (2026-12-09). | Navegador oculto y sin perfil. |
+| `chrome-devtools` | 1.15.0 | Rendimiento, Lighthouse, consola y red. Retirado de `.mcp.json` (2026-12-09). | Igual, con la telemetría de Google apagada. |
 | `context7` | 4.9.1 | Documentación actualizada de librerías. | Envía las consultas a `context7.com`: no incluir datos privados. |
 
 Auditados antes de instalar: sin indicios de código malicioso, firmas de npm válidas y sin vulnerabilidades conocidas en la versión instalada. No usan contraseñas ni tokens. Detalle: [ADR-030](../sdd/decisions.md) y [instalación](../../../01-TOOLS/MCP/README.md).

@@ -12,7 +12,7 @@ npm ci --prefix 01-TOOLS/MCP --ignore-scripts
 npx playwright install chromium
 ```
 
-Después, reinicia Claude Code y aprueba los cuatro servidores. `/mcp` muestra su estado.
+Después, reinicia Claude Code y aprueba los servidores de `.mcp.json`. `playwright` y `chrome-devtools` siguen instalados aquí, pero se retiraron de `.mcp.json` el 2026-12-09 para ahorrar tokens. Chromium sigue haciendo falta para `npm run check:e2e`. `/mcp` muestra su estado.
 
 ## Comprobar
 

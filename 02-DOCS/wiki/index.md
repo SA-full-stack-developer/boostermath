@@ -26,7 +26,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 
 | Documento | Contenido |
 | --- | --- |
-| [[00 - Guia de codigo]] | Guía de código del vault: una nota por unidad de `src/app`, dependencias, flujos y canvas. Se genera con `/esquema`. |
+| [[00 - Guia de codigo]] | Guía de código del vault: una nota por unidad de `src/app`, dependencias, flujos y canvas. Se genera con `/esquema`, solo a petición del usuario. |
 
 ## SDD
 
@@ -86,6 +86,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Documentar antes de la PR](ftd/orden-documentar.md) | Una sola PR por tarea y riesgo frente a `develop` |
+| [Ahorro de tokens en el flujo](ftd/token-savings.md) | Sesiones cortas, modelo por fase, skills y MCP mínimos |
 | [Progreso: orden-documentar](sdd/progress/orden-documentar.md) | Documentar antes de la PR (integrado en `develop`, PR #13) |
 | [Límites del catálogo](ftd/catalog-limits.md) | Error al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido |
 | [Progreso: límites del catálogo](sdd/progress/catalog-limits.md) | Lista para integrar |
@@ -112,6 +113,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `rsc-4.2.4`: actualización de RSC 4.2.3 a 4.2.4, regla de actualización en `AGENTS.md` y `rsc-harness.md` §5.1, y tronco `origin/develop` versionado; lista para integrar.
 - `css-bem`: BEM aplicado a las clases de `src/`, lo transversal en tokens, `_variables.scss`, `_mixins.scss` y bloques globales; `stylelint` + `tools/check-bem.mjs` en `check:style`; verificación AC1–AC11 PASS; lista para integrar.
 - `catalog-edit`: crear, editar, borrar u ocultar juegos y expansiones con imágenes, restaurar expansiones del catálogo y cambiar de juego las propias; verificación AC1–AC15 PASS (r2), revisión de cierre APPROVE WITH NITS con correcciones; `@angular/forms` como única dependencia nueva (ADR-039); lista para integrar.
+- FTD `token-savings`: ahorro de tokens del flujo (sesiones cortas, modelo por fase, skills y MCP mínimos, avisos de `/clear` y RSC protegido con `/actualizar-rsc`); documentado; lista para integrar.
 
 ## Orden de lectura para el agente
 

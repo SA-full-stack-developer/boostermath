@@ -8,6 +8,15 @@
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/rsc-bootstrap.mjs\" \"announce\" \"${CLAUDE_PROJECT_DIR}\" \"${CLAUDE_PROJECT_DIR}/.rsc/session-start.mjs\" \"${CLAUDE_PROJECT_DIR}/.claude/skills/suggest/SKILL.md\" \"${CLAUDE_PROJECT_DIR}\""
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/tools/rsc-upgrade.mjs\" notice",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PreCompact": [
@@ -36,6 +45,15 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/rsc-bootstrap.mjs\" \"quiet\" \"${CLAUDE_PROJECT_DIR}\" \"${CLAUDE_PROJECT_DIR}/.rsc/userprompt-gate.mjs\" \"${CLAUDE_PROJECT_DIR}\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/tools/context-guard.mjs\"",
+            "timeout": 5
           }
         ]
       }
@@ -98,6 +116,16 @@
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/rsc-bootstrap.mjs\" \"guard\" \"${CLAUDE_PROJECT_DIR}\" \"${CLAUDE_PROJECT_DIR}/.rsc/danger-guard.mjs\" \"${CLAUDE_PROJECT_DIR}\""
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/tools/rsc-upgrade.mjs\" guard",
+            "timeout": 5
+          }
+        ]
       }
     ]
   },
@@ -106,7 +134,33 @@
     "pr": ""
   },
   "skillOverrides": {
-    "ship-local": "off"
+    "ship-local": "off",
+    "performance": "off",
+    "security-audit": "off",
+    "deployment": "off",
+    "github-actions": "off",
+    "ngrx-signals": "off",
+    "harness": "off",
+    "constitution": "off",
+    "sdd-init": "off",
+    "automation-strategy": "off",
+    "connect-tool": "off",
+    "deprecation": "off",
+    "fable-operator": "off",
+    "idea-refinement": "off",
+    "init": "off",
+    "codebase-design": "off",
+    "decision-challenge": "off",
+    "parallel": "off",
+    "simplify-code": "off",
+    "source-grounded-development": "off",
+    "technical-writing": "off",
+    "tidy": "off",
+    "unslop": "off",
+    "web-design-guidelines": "off",
+    "worktrees": "off",
+    "typescript": "off",
+    "testing-web": "off"
   },
   "permissions": {
     "allow": [
