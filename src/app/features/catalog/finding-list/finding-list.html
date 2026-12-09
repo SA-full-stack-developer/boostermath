@@ -1,0 +1,175 @@
+@let entries = findings();
+<details class="finding-list__section">
+  <summary class="finding-list__summary">
+    {{ 'catalog.finding.title' | translate: { count: entries.length } }}
+  </summary>
+  @if (!entries.length) {
+    <p class="finding-list__empty">{{ 'catalog.finding.empty' | translate }}</p>
+  }
+  <ul class="finding-list__items">
+    @for (row of rows(); track row.index) {
+      @let found = row.finding;
+      @let offer = row.result;
+      <li class="finding-list__item">
+        <div class="finding-list__main">
+          <p class="finding-list__line">
+            @if (row.url) {
+              <a
+                class="finding-list__shop"
+                target="_blank"
+                rel="noopener noreferrer"
+                [id]="row.id + ':shop'"
+                [href]="row.url"
+                >{{ found.shop }}</a
+              >
+            } @else {
+              <span class="finding-list__shop" [id]="row.id + ':shop'">{{ found.shop }}</span>
+            }
+            <span class="finding-list__fact">{{ found.language }}</span>
+            @if (!found.isAvailable) {
+              <span class="finding-list__fact finding-list__fact--unavailable">{{
+                'catalog.finding.unavailable' | translate
+              }}</span>
+            }
+          </p>
+          @if (row.previous !== null) {
+            <p class="finding-list__trend">
+              @switch (row.direction) {
+                @case ('down') {
+                  {{ 'catalog.finding.trendDown' | translate: { price: row.previous | appAmount } }}
+                }
+                @case ('up') {
+                  {{ 'catalog.finding.trendUp' | translate: { price: row.previous | appAmount } }}
+                }
+                @default {
+                  {{ 'catalog.finding.trendSame' | translate: { price: row.previous | appAmount } }}
+                }
+              }
+            </p>
+          }
+          @if (found.notes) {
+            <p class="finding-list__notes">{{ found.notes }}</p>
+          }
+        </div>
+        <p class="finding-list__offer">
+          <b class="finding-list__price"
+            >{{ found.price | appAmount }} {{ 'common.euro' | translate }}</b
+          >
+          @if (offer.kind === 'per-pack' || offer.kind === 'reference') {
+            @switch (offer.verdict) {
+              @case ('ok') {
+                <span class="finding-list__verdict finding-list__verdict--ok">{{
+                  'catalog.product.ok' | translate
+                }}</span>
+              }
+              @case ('wa') {
+                <span class="finding-list__verdict finding-list__verdict--wa">{{
+                  'catalog.product.wa' | translate
+                }}</span>
+              }
+              @case ('ko') {
+                <span class="finding-list__verdict finding-list__verdict--ko">{{
+                  'catalog.product.ko' | translate
+                }}</span>
+              }
+            }
+          }
+          @if (offer.kind === 'per-pack') {
+            <small class="finding-list__hint">{{
+              'catalog.product.perPack' | translate: { price: offer.pricePerPack | appAmount }
+            }}</small>
+          } @else if (offer.kind === 'reference') {
+            <small class="finding-list__hint"
+              >{{
+                'catalog.product.percent'
+                  | translate: { percent: offer.percentOverPvp | appPercent }
+              }}
+              {{ 'catalog.product.overPvp' | translate }}</small
+            >
+          }
+        </p>
+        @if (row.past.length) {
+          <details class="finding-list__history">
+            <summary class="finding-list__history-summary">
+              {{ 'catalog.finding.history' | translate }}
+            </summary>
+            <ul class="finding-list__past">
+              @for (past of row.past; track $index) {
+                <li class="finding-list__past-item">
+                  {{ past.price | appAmount }} {{ 'common.euro' | translate }} ·
+                  @if (past.day) {
+                    {{ past.day | appDay: interfaceLanguage() }}
+                  } @else {
+                    {{ 'catalog.finding.unknownDate' | translate }}
+                  }
+                </li>
+              }
+            </ul>
+          </details>
+        }
+        <div class="finding-list__actions">
+          <button
+            type="button"
+            class="button"
+            [id]="row.id + ':available'"
+            [attr.aria-labelledby]="row.id + ':available ' + row.id + ':shop'"
+            (click)="
+              findingAction.emit({
+                kind: 'available',
+                target: { index: row.index, finding: found },
+                isAvailable: !found.isAvailable,
+              })
+            "
+          >
+            @if (found.isAvailable) {
+              {{ 'catalog.finding.markUnavailable' | translate }}
+            } @else {
+              {{ 'catalog.finding.markAvailable' | translate }}
+            }
+          </button>
+          <button
+            type="button"
+            class="button"
+            [id]="row.id + ':edit'"
+            [attr.aria-labelledby]="row.id + ':edit ' + row.id + ':shop'"
+            (click)="
+              findingAction.emit({ kind: 'edit', target: { index: row.index, finding: found } })
+            "
+          >
+            {{ 'catalog.finding.edit' | translate }}
+          </button>
+          <button
+            type="button"
+            class="button"
+            [id]="row.id + ':delete'"
+            [attr.aria-labelledby]="row.id + ':delete ' + row.id + ':shop'"
+            (click)="
+              findingAction.emit({ kind: 'delete', target: { index: row.index, finding: found } })
+            "
+          >
+            {{ 'catalog.finding.delete' | translate }}
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+  <div class="finding-list__footer">
+    @if (isTruncated()) {
+      <button
+        type="button"
+        class="button"
+        [attr.aria-expanded]="isAll()"
+        (click)="isAll.set(!isAll())"
+      >
+        @if (isAll()) {
+          {{ 'catalog.finding.showLess' | translate }}
+        } @else {
+          {{ 'catalog.finding.showAll' | translate: { count: entries.length } }}
+        }
+      </button>
+    }
+    <button type="button" class="button" (click)="findingAction.emit({ kind: 'add' })">
+      {{ 'catalog.finding.add' | translate }}
+    </button>
+  </div>
+</details>

@@ -122,6 +122,24 @@
       "origin": "RRP source: {{text}}",
       "notes": "Your notes: {{text}}"
     },
+    "finding": {
+      "title": "Findings ({{count}})",
+      "empty": "This product has no findings yet.",
+      "add": "Add finding",
+      "edit": "Edit",
+      "delete": "Delete finding",
+      "deleteMessage": "The finding from “{{shop}}” at {{price}} € will be deleted. This cannot be undone.",
+      "unavailable": "Unavailable",
+      "markAvailable": "Mark as available",
+      "markUnavailable": "Mark as unavailable",
+      "trendDown": "Before {{price}} €, it went down",
+      "trendUp": "Before {{price}} €, it went up",
+      "trendSame": "Before {{price}} €",
+      "history": "Price history",
+      "unknownDate": "date unknown",
+      "showAll": "Show all ({{count}})",
+      "showLess": "Show less"
+    },
     "edit": {
       "delete": "Delete",
       "hide": "Hide",
@@ -165,6 +183,8 @@
         "invalidEuros": "Enter an amount in euros, 0 or more.",
         "repeatedLanguage": "This language already has a value in this extra.",
         "add": "Add product",
+        "firstFinding": "Add its first finding",
+        "firstFindingMessage": "“{{name}}” was created. Do you want to add its first finding now?",
         "new": "New product",
         "edit": "Edit product",
         "name": "Name",
@@ -195,6 +215,18 @@
         "tooLongNotes": "1000 characters at most.",
         "editNotes": "Edit notes",
         "tooLongOrigin": "300 characters at most."
+      },
+      "finding": {
+        "new": "New finding",
+        "edit": "Edit finding",
+        "shop": "Shop",
+        "price": "Price (€)",
+        "language": "Language",
+        "url": "Link (optional)",
+        "notes": "Notes (optional)",
+        "tooLongShop": "80 characters at most.",
+        "invalidUrl": "Enter a valid http or https link, or leave it empty.",
+        "invalidLanguage": "Choose a language from the list."
       }
     }
   }

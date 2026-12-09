@@ -33,14 +33,35 @@ export function scaleOf({ ideal, max }: PriceSettings, perPack: number | null) {
   return { ok, wa: toPercent(max) - ok, mark: perPack === null ? null : toPercent(perPack) };
 }
 
+function evaluateAt(
+  product: PricedProduct,
+  settings: PriceSettings,
+  price: number,
+  source: 'shop' | 'pvp',
+) {
+  const result = evaluatePrice({
+    ...product,
+    ...settings,
+    price,
+    pvp: pvpInEuros(product, settings),
+  });
+  return result && result.kind !== 'no-pvp'
+    ? { ...result, source }
+    : ({ kind: 'no-comparison' } as const);
+}
+
+export function evaluateWrittenPrice(
+  product: PricedProduct,
+  settings: PriceSettings,
+  price: number,
+) {
+  return evaluateAt(product, settings, price, 'shop');
+}
+
 export function evaluateProduct(product: PricedProduct, settings: PriceSettings, text: string) {
-  const pvp = pvpInEuros(product, settings);
   const isWritten = text.trim() !== '';
-  const price = isWritten ? parsePrice(text) : pvp;
+  const price = isWritten ? parsePrice(text) : pvpInEuros(product, settings);
   if (price === null) return { kind: isWritten ? 'invalid' : 'ask' } as const;
   if (!isWritten && product.packs === 0) return { kind: 'only-pvp' } as const;
-  const result = evaluatePrice({ ...product, ...settings, price, pvp });
-  return result && result.kind !== 'no-pvp'
-    ? { ...result, source: isWritten ? ('shop' as const) : ('pvp' as const) }
-    : ({ kind: 'no-comparison' } as const);
+  return evaluateAt(product, settings, price, isWritten ? 'shop' : 'pvp');
 }

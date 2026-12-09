@@ -1,0 +1,43 @@
+<app-form-modal
+  [heading]="
+    target() ? ('catalog.edit.finding.edit' | translate) : ('catalog.edit.finding.new' | translate)
+  "
+  (closed)="closed.emit()"
+>
+  <form class="finding-form" novalidate (submit)="save($event)">
+    <app-text-field [label]="'catalog.edit.finding.shop' | translate" [formField]="entry.shop" />
+    <div class="finding-form__row">
+      <app-text-field
+        [label]="'catalog.edit.finding.price' | translate"
+        [formField]="entry.price"
+      />
+      <app-select-field
+        [label]="'catalog.edit.finding.language' | translate"
+        [options]="languages"
+        [emptyLabel]="
+          target()?.finding?.language === '' ? ('catalog.edit.product.anyLanguage' | translate) : ''
+        "
+        [formField]="entry.language"
+      />
+    </div>
+    <app-text-field
+      type="url"
+      [label]="'catalog.edit.finding.url' | translate"
+      [formField]="entry.url"
+    />
+    <app-text-field
+      type="multiline"
+      [label]="'catalog.edit.finding.notes' | translate"
+      [formField]="entry.notes"
+    />
+    <app-save-notice [result]="outcome.result()" />
+    <div class="form-actions">
+      <button type="button" class="button" (click)="closed.emit()">
+        {{ 'common.form.cancel' | translate }}
+      </button>
+      <button type="submit" class="button button--primary">
+        {{ 'common.form.save' | translate }}
+      </button>
+    </div>
+  </form>
+</app-form-modal>

@@ -31,6 +31,7 @@ type Product = ReturnType<CatalogStore['view']>['products'][number];
 export class ProductEditForm {
   readonly expansion = input.required<CatalogExpansion>();
   readonly product = input<Product | null>(null);
+  readonly created = output<string>();
   readonly closed = output();
 
   private readonly _editor = inject(ProductEditor);
@@ -57,10 +58,12 @@ export class ProductEditForm {
     await submit(this.entry, async () => {
       const product = this.product();
       const fields = toProductFields(this.model(), product?.image ?? '');
-      const result = product
-        ? this._editor.editProduct(this.expansion(), product.id, fields)
-        : this._editor.createProduct(this.expansion(), fields).result;
-      if (this.outcome.settle(result)) this.closed.emit();
+      const { result, id } = product
+        ? { result: this._editor.editProduct(this.expansion(), product.id, fields), id: null }
+        : this._editor.createProduct(this.expansion(), fields);
+      if (!this.outcome.settle(result)) return;
+      if (id) this.created.emit(id);
+      this.closed.emit();
     });
   }
 }

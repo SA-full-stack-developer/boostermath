@@ -742,6 +742,34 @@ actualizado: 2026-12-09
 
 ---
 
+## ADR-043 — Alcance de `findings`
+
+**Estado:** aprobada por el usuario (2026-12-09), en piloto automático, con la [spec](specs/findings.md).
+
+**Contexto:** RF-030 a RF-037 piden siete funciones de hallazgos más crear un producto desde un hallazgo (RF-036), que repite el alta de `product-edit`. La app antigua tenía un formulario global de alta con selector de producto, marcas y producto nuevo. El formato guardado de los hallazgos ya existe (`data-layer`).
+
+**Decisión:** una sola spec. El alta está en la tarjeta de cada producto. RF-036 se cumple encadenando: tras crear un producto propio se ofrece añadir su primer hallazgo. El historial se ve como tendencia en la fila y como lista completa bajo demanda. Marcas, orden por mejor precio, enlaces de tiendas y monedas quedan fuera.
+
+**Consecuencias:** el contrato de datos no cambia. Se pierde paridad con el formulario global de la app antigua. Si el plan supera el presupuesto de revisión, se parte en tareas.
+
+**Alternativas:** formulario global o ambos; formulario mixto con producto nuevo o diferir RF-036; solo tendencia o solo lista; dos specs. Descartadas por el usuario.
+
+---
+
+## ADR-044 — Identidad de un hallazgo y dónde vive su interfaz
+
+**Estado:** aprobada en piloto automático (2026-12-09), con el [plan](plans/findings.md).
+
+**Contexto:** el formato guardado de un hallazgo no tiene id, y se permiten repetidos. Los hallazgos del catálogo se mezclan al calcular la vista, pero esa mezcla no se guarda. Una feature no puede importar otra, y la tarjeta de producto está en `features/catalog`.
+
+**Decisión:** cada acción recibe la posición en la lista ya mezclada con el catálogo y el hallazgo que la pantalla tenía. Si no coinciden, no se cambia nada. Las acciones se aplican sobre la lista mezclada y se guarda el resultado, con las claves de los hallazgos del catálogo. La interfaz de hallazgos va en `features/catalog`.
+
+**Consecuencias:** el contrato de datos no cambia. Si otra pestaña cambia la lista, la acción se rechaza y hay que repetirla. Cuando `marks` o las vistas globales necesiten las filas, subirán a `shared`.
+
+**Alternativas:** añadir un id a cada hallazgo (cambia el formato y la migración); identificar por `findingKey` (no es único); feature `findings` aparte (no puede usarla la tarjeta). Descartadas.
+
+---
+
 ## Plantilla para nuevas decisiones
 
 ```md
