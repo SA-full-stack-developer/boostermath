@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-08
+actualizado: 2026-12-09
 ---
 
 # Decisiones de arquitectura (ADR)

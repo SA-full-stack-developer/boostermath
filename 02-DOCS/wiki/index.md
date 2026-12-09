@@ -51,7 +51,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: consultar el catálogo](sdd/specs/catalog.md) | Juegos, expansiones, productos y veredicto (aprobada) |
 | [Plan: consultar el catálogo](sdd/plans/catalog.md) | Diseño técnico y tareas (aprobado en piloto automático) |
 | [Análisis: consultar el catálogo](sdd/analysis/catalog.md) | Contraste de spec, plan y tareas (GATE: PASS) |
-| [Progreso: consultar el catálogo](sdd/progress/catalog.md) | Código completo; lista para integrar |
+| [Progreso: consultar el catálogo](sdd/progress/catalog.md) | Integrado en `develop` (PR #15) |
 | [Verificación: consultar el catálogo](sdd/verifications/catalog-2026-12-08.md) | Cierre de AC1 a AC15 (PASS) |
 | [Verificación 2: consultar el catálogo](sdd/verifications/catalog-2026-12-08-r2.md) | Arreglo a 360 px (PASS) |
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
@@ -63,23 +63,26 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Documentar antes de la PR](ftd/orden-documentar.md) | Una sola PR por tarea y riesgo frente a `develop` |
 | [Progreso: orden-documentar](sdd/progress/orden-documentar.md) | Documentar antes de la PR (integrado en `develop`, PR #13) |
+| [Límites del catálogo](ftd/catalog-limits.md) | Error al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido |
+| [Progreso: límites del catálogo](sdd/progress/catalog-limits.md) | Lista para integrar |
 | [Reglas de código](ftd/reglas-codigo.md) | Comprobaciones para que se cumpla Arquitectura §10 |
 
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-034 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, el alcance de `storage` y `data-layer`, y los componentes propios de `catalog`.
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-036 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, el alcance de `storage` y `data-layer`, los componentes propios de `catalog` y el orden de los límites.
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
 - RSC Harness 4.2.3 instalado: 48 skills (43 de RSC y 5 externas), 6 agentes y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10), `storage` (PR #11), `orden-documentar` (PR #13) y `data-layer` (PR #14).
+- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10), `storage` (PR #11), `orden-documentar` (PR #13), `data-layer` (PR #14) y `catalog` (PR #15).
 - `storage` implementada, verificada (AC1–AC13 PASS) e integrada.
 - `data-layer` implementada y verificada (AC1–AC15 PASS) e integrada en `develop` (PR #14).
-- `catalog` implementada y verificada (AC1–AC15 PASS); lista para integrar.
+- `catalog` implementada y verificada (AC1–AC15 PASS) e integrada en `develop` (PR #15).
 - FTD `orden-documentar`: documentar antes de la PR y riesgo frente a `origin/develop`; integrado en `develop` (PR #13).
+- FTD `catalog-limits`: error de límite al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido; lista para integrar.
 
 ## Orden de lectura para el agente
 

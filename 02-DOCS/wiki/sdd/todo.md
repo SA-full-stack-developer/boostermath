@@ -4,7 +4,7 @@ tags:
   - todo
   - plan
 estado: activo
-actualizado: 2026-12-08
+actualizado: 2026-12-09
 ---
 
 # TO-DO — BoosterMath Angular 22
