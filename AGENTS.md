@@ -52,7 +52,7 @@ Antes de escribir código o un plan, lee enteros `02-DOCS/wiki/product/arquitect
 Con el código verificado y antes del commit final, desde la raíz:
 
 ```bash
-opencode run --command documentar <slug> --auto
+opencode run "Sigue las instrucciones de .opencode/command/documentar.md. Su argumento es: <slug>. No hagas commit ni push." --auto
 ```
 
 `<slug>` es el de la rama `feature/<slug>`, nunca `todo`. Claude revisa el `git diff`, comprueba el vault y corrige. Los documentos van en la misma PR y dicen «lista para integrar». Si OpenCode falla o no tiene cuota, la PR se abre sin docs, se apunta en `progress/<slug>.md` y se documenta en otra PR. `/esquema` solo si el usuario lo pide.

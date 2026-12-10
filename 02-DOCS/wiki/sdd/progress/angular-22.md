@@ -115,7 +115,7 @@ Seis commits de trabajo más los del cierre (`e83fb18` y el de documentación) s
 
 ## Pendiente (2026-12-10)
 
-- Merge de la PR #29 contra `develop`: lo hace el usuario. El control ASDD de RSC se apagó solo para los push: marcaba riesgo de migración por el cambio de decorador en `migration.service.ts`.
+- Integrada: PR #29, merge `bd23215`. El control ASDD de RSC se apagó solo para los push: marcaba riesgo de migración por el cambio de decorador en `migration.service.ts`.
 - La casilla de accesibilidad de `todo.md` §1.0 sigue abierta: el foco acaba en `body` tras crear o borrar un juego o una expansión desde un diálogo. El cierre corrigió la causa del fundido (`kept-while-navigating.ts`) y añadió `inert`, pero `pendiente de confirmar` si eso cierra también ese foco.
 - Firefox, Safari y la revisión visual a ojo no se han hecho; queda anotado en la verificación.
 - Al borrar una expansión con productos propios, la página que se va muestra «todavía no tiene productos» hasta llegar al destino. Aceptado en el cierre.
@@ -127,4 +127,4 @@ Seis commits de trabajo más los del cierre (`e83fb18` y el de documentación) s
 
 ## Siguiente paso
 
-Verificada y lista para integrar. PR #29 abierta contra `develop`; falta el merge.
+Ninguno: integrada en `develop` (PR #29, merge `bd23215`). Queda la casilla de foco en `todo.md` §1.0.
