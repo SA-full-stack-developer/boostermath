@@ -59,6 +59,12 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - Además de §3, la directiva trata el foco en el `h1` como perdido: `app-form-modal` lo pone ahí cuando se destruye con la tarjeta (editar nombre, borrar hallazgo).
 - RED: 17 recorridos fallando (AC10, AC12, AC14, AC15, AC16 y `marks` AC9); GREEN: 85 en `search-filter-sort` y `marks`. La misma aserción cambia en `marks.a11y` AC20a. `npm run check` en verde: 645 unitarios, 181 E2E, 36 de accesibilidad.
 
+### Ronda 2 — revisión de T005
+
+- `shownRows` de la ficha pasa a privado `_shownRows` (arquitectura §10.1); el resto de miembros tocados los usa su plantilla.
+- Nit reproducido con un E2E en rojo (dos pestañas): `appListFocus` olvida el id cuando el foco sale del contenedor y la tarjeta sigue en la página; si la tarjeta se destruye (`app-form-modal`) lo conserva.
+- `npm run check` en verde.
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.

@@ -1,13 +1,14 @@
-import { DOCUMENT, Directive, afterRenderEffect, inject, input } from '@angular/core';
+import { DOCUMENT, Directive, ElementRef, afterRenderEffect, inject, input } from '@angular/core';
 
 @Directive({
   selector: '[appListFocus]',
-  host: { '(focusin)': 'remember($event)' },
+  host: { '(focusin)': 'remember($event)', '(focusout)': 'forget($event)' },
 })
 export class ListFocus {
   readonly appListFocus = input.required<readonly string[]>();
 
   private readonly _document = inject(DOCUMENT);
+  private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
   private _productId: string | null = null;
 
   constructor() {
@@ -25,5 +26,12 @@ export class ListFocus {
   protected remember({ target }: Event) {
     const card = (target as Element).closest('[data-product-id]');
     this._productId = card?.getAttribute('data-product-id') ?? null;
+  }
+
+  protected forget({ target }: Event) {
+    queueMicrotask(() => {
+      const isStillInside = this._host.nativeElement.contains(this._document.activeElement);
+      if ((target as Element).isConnected && !isStillInside) this._productId = null;
+    });
   }
 }

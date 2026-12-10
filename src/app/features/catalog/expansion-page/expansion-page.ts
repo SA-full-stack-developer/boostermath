@@ -101,12 +101,12 @@ export class ExpansionPage {
     () => this._rows().map(({ facts }) => facts),
     () => this.expansion(),
   );
-  protected readonly shownRows = computed(() =>
+  private readonly _shownRows = computed(() =>
     this.query.refine(this._rows(), ({ facts }) => facts),
   );
-  protected readonly shownIds = computed(() => this.shownRows().map(({ product }) => product.id));
+  protected readonly shownIds = computed(() => this._shownRows().map(({ product }) => product.id));
   protected readonly blocks = computed(() => {
-    const { pending, obtained } = splitObtained(this.shownRows());
+    const { pending, obtained } = splitObtained(this._shownRows());
     return [
       { isObtained: false, rows: pending },
       { isObtained: true, rows: obtained },
@@ -130,7 +130,7 @@ export class ExpansionPage {
 
   protected showCreated(id: string) {
     this.createdId.set(id);
-    if (!this.shownRows().some(({ product }) => product.id === id))
+    if (!this._shownRows().some(({ product }) => product.id === id))
       this.outcome.settle(this.query.clear());
   }
 

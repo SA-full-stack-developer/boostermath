@@ -676,6 +676,29 @@ test('AC15 moves the focus to the title when the expansion is left empty', async
   await expect(title(page)).toBeFocused();
 });
 
+test('AC15 does not move the focus when the card that leaves had already lost it', async ({
+  page,
+}) => {
+  await seed(page, {
+    products: [
+      [ELITE, { isFavorite: true }],
+      [SINGLE, { isFavorite: true }],
+    ],
+  });
+  await open(page, '/favorites');
+  const mark = main(page).getByRole('button', { name: `Favorito ${ELITE.name}`, exact: true });
+  await mark.focus();
+  await mark.blur();
+  const other = await page.context().newPage();
+  await other.goto('/favorites');
+  await main(other)
+    .getByRole('button', { name: `Favorito ${ELITE.name}`, exact: true })
+    .click();
+  await expect(card(page, ELITE.name)).toHaveCount(0);
+  await expect(count(page)).toHaveText('1 producto');
+  await expect(page.locator('body')).toBeFocused();
+});
+
 test('AC15 leaves the focus on the search when typing hides the last used card', async ({
   page,
 }) => {
