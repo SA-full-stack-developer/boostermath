@@ -20,7 +20,10 @@
       "required": "This field is required.",
       "tooLong": "120 characters at most.",
       "saveFailed": "It could not be saved. Check the browser storage and try again.",
-      "blocked": "This action is no longer possible. You may have changed it in another tab."
+      "blocked": "This action is no longer possible. You may have changed it in another tab.",
+      "close": "Close",
+      "loadFailed": "The form could not be loaded",
+      "reload": "Reload the page to try again."
     },
     "image": {
       "link": "Image link (http or https)",

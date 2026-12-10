@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { DOCUMENT, inject, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Language } from '@core/i18n/language';
 import { InterpolationParameters, TranslateParser } from '@ngx-translate/core';
@@ -20,7 +20,7 @@ interface Page {
   language: Language;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class SeoService {
   private readonly _document = inject(DOCUMENT);
   private readonly _meta = inject(Meta);

@@ -15,6 +15,7 @@ import { Mark } from '@core/data/marks';
 import { UserDataRepository } from '@core/data/user-data.repository';
 import { PriceSettings } from '@core/domain/pricing/product-price';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
 import { InputModality } from '@shared/ui/input-modality';
@@ -33,6 +34,7 @@ import { ProductRow } from '../product-rows';
 @Component({
   selector: 'app-product-panel',
   imports: [
+    LoadErrorDialog,
     AmountPipe,
     ConfirmDialog,
     FindingForm,

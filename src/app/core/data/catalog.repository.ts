@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { readCalendar, readExpansion, readGames, readNews } from './catalog';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class CatalogRepository {
   private readonly _http = inject(HttpClient);
 

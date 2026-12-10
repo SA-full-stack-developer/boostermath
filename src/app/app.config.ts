@@ -6,7 +6,13 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import {
+  Router,
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withViewTransitions,
+} from '@angular/router';
 import { DictionaryLoader } from '@core/i18n/dictionary-loader';
 import { LanguageService } from '@core/i18n/language.service';
 import { StartupService } from '@core/startup/startup.service';
@@ -21,6 +27,13 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated: ({ transition }) => {
+          const navigation = inject(Router).currentNavigation();
+          if (navigation?.extras.onSameUrlNavigation === 'reload') transition.skipTransition();
+        },
+      }),
     ),
     provideClientHydration(),
     provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) }),

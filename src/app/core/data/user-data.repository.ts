@@ -1,4 +1,4 @@
-import { Injectable, inject, untracked } from '@angular/core';
+import { inject, untracked, Service } from '@angular/core';
 import { StorageService } from '@core/storage/storage.service';
 import {
   CALENDAR,
@@ -10,7 +10,7 @@ import {
 } from './user-data';
 import { LIST_FILTERS } from './product-filter';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class UserDataRepository {
   private readonly _storage = inject(StorageService);
   private readonly _expansions = new Map<

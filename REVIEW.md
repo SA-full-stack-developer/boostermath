@@ -21,6 +21,7 @@ Incumplir una de esas reglas es, como mínimo, un `should-fix`, aunque el códig
 - [ ] §10.9: `hasValue()` antes de `value()`.
 - [ ] §10.10: sin código muerto.
 - [ ] §10.11 y §7.2: clases BEM del bloque del componente o de un bloque global; sin selectores por etiqueta en componentes; lo transversal en tokens, variables, mixins o bloques globales, no repetido; pruebas sin localizar por clase. `check:style` vigila nombres y etiquetas; la repetición se revisa a mano.
+- [ ] §10.12: última forma estable de Angular (`@Service()`, sin valores por defecto escritos); nada en versión preliminar o experimental.
 - [ ] §12: ningún antipatrón prohibido.
 - [ ] Tests según la constitución, art. 7 (ADR-042): unitarios solo para lógica y datos, y un e2e por camino principal. No pedir tests de componente que el e2e ya cubre.
 

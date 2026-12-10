@@ -124,6 +124,10 @@ input[inputmode='decimal'] {
   gap: var(--space-small);
 }
 
+.form-message {
+  margin-top: 0;
+}
+
 .form-error {
   color: var(--color-ko);
   font-size: var(--font-size-small);
@@ -133,6 +137,14 @@ input[inputmode='decimal'] {
   padding: var(--space-small) var(--space-medium);
   border-radius: var(--radius);
   background: var(--color-wa-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
 }
 
 :focus-visible {

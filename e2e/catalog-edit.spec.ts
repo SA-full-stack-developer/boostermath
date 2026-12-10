@@ -404,3 +404,41 @@ test.describe('expansions', () => {
     await expect(page.getByRole('link', { name: /Perdida/ })).toHaveCount(0);
   });
 });
+
+test('a form is downloaded before it is asked for and opens clean every time', async ({ page }) => {
+  await open(page, '/');
+  await page.route('**/*.js', (route) => route.abort());
+  const opener = page.getByRole('button', { name: 'Nuevo juego' });
+  const dialog = page.getByRole('dialog', { name: 'Nuevo juego' });
+  await opener.click();
+  await dialog.getByLabel('Nombre').fill('Lorcana');
+  await dialog.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await expect(dialog.getByLabel('Nombre')).toHaveValue('');
+});
+
+test('a form that cannot be downloaded says so every time it is asked for', async ({
+  page,
+  errors,
+}) => {
+  await page.route('**/*.js', async (route) => {
+    const response = await route.fetch();
+    const isForm = /\[\[.app-game-form.\]\]/.test(await response.text());
+    await (isForm ? route.abort() : route.fulfill({ response }));
+  });
+  await open(page, '/');
+  const opener = page.getByRole('button', { name: 'Nuevo juego' });
+  const dialog = page.getByRole('dialog', { name: 'No se ha podido cargar el formulario' });
+  for (const attempt of [1, 2]) {
+    await opener.click();
+    await expect(dialog, `attempt ${attempt}`).toContainText(
+      'Recarga la página para volver a intentarlo.',
+    );
+    await dialog.getByRole('button', { name: 'Cerrar' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+  }
+  expect(errors.splice(0)).toEqual(['Failed to load resource: net::ERR_FAILED']);
+});

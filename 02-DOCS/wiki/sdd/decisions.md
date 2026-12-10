@@ -68,6 +68,7 @@ actualizado: 2026-12-10
 | ADR-048 | Guardar la prioridad sin mover la tarjeta bajo el puntero | aprobada |
 | ADR-049 | Alcance de `search-filter-sort` | aprobada |
 | ADR-050 | Filtros guardados en una clave propia y lógica pura en `core` | aprobada |
+| ADR-051 | Trabajar siempre con lo último estable de Angular | aprobada |
 
 ---
 
@@ -858,6 +859,20 @@ actualizado: 2026-12-10
 **Consecuencias:** un contrato de datos nuevo, sin migración (la app antigua no guardaba filtros). Se documenta en arquitectura §5.2. El schema no está en `features/catalog/*.types.ts` (§2) por la regla de capas.
 
 **Alternativas:** subir `preferences` a versión 2 (mezcla datos de distinta vida y obliga a migrar); una clave por lista (cuatro claves para un mismo dato); guardar en la URL (descartado por ADR-049).
+
+---
+
+## ADR-051 — Trabajar siempre con lo último estable de Angular
+
+**Estado:** aprobada (2026-12-10)
+
+**Contexto:** el proyecto va en Angular 22.3, pero conserva formas antiguas, como `@Injectable({ providedIn: 'root' })` en vez de `@Service()`. Nada obligaba a revisar lo nuevo.
+
+**Decisión:** se usa la última mejora estable de la versión instalada. Lo preliminar y lo experimental no entra; se apunta y se revisa al subir de versión. La regla vive en arquitectura §10.12. La puesta al día es la tarea `angular-22`, que va antes que las demás y aplica las mejoras de una en una.
+
+**Consecuencias:** cada subida de versión incluye leer el registro de cambios y actualizar las reglas.
+
+**Alternativas:** usar también lo preliminar (puede cambiar sin aviso); actualizar solo al tocar cada fichero (deja dos formas conviviendo).
 
 ---
 

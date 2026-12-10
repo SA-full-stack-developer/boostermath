@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog';
 import { CatalogStore } from '@core/data/catalog.store';
 import { sortFindings } from '@core/data/finding-edit';
@@ -7,7 +7,7 @@ import { ProductEditor } from './product-editor';
 
 export type ProductRow = ReturnType<ProductRows['of']>[number];
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ProductRows {
   private readonly _catalog = inject(CatalogStore);
   private readonly _productEditor = inject(ProductEditor);

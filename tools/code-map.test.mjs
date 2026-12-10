@@ -54,6 +54,8 @@ test('notePathOf coloca la nota junto a la ruta de código', () => {
 test('detectKind reconoce decoradores y tipos', () => {
   assert.equal(detectKind('@Component({}) export class A {}'), 'componente');
   assert.equal(detectKind('@Injectable({}) export class A {}'), 'servicio');
+  assert.equal(detectKind('@Service() export class A {}'), 'servicio');
+  assert.equal(detectKind('@Service({ autoProvided: false }) export class A {}'), 'servicio');
   assert.equal(detectKind("@Pipe({ name: 'a' }) export class A {}"), 'pipe');
   assert.equal(detectKind('export interface A { x: string }'), 'tipo');
   assert.equal(detectKind('export const routes = [];', 'src/app/app.routes.ts'), 'rutas');

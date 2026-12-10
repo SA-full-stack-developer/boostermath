@@ -6,6 +6,7 @@ import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';
 import { SaveNotice } from '@shared/ui/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { GameMark } from '@shared/ui/game-mark/game-mark';
@@ -14,7 +15,7 @@ import { GameForm } from '../game-form/game-form';
 
 @Component({
   selector: 'app-home-page',
-  imports: [GameForm, GameMark, RouterLink, TranslatePipe, SaveNotice],
+  imports: [LoadErrorDialog, GameForm, GameMark, RouterLink, TranslatePipe, SaveNotice],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })

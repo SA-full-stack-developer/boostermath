@@ -17,6 +17,7 @@ import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';
 import { SaveNotice } from '@shared/ui/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
@@ -24,6 +25,7 @@ import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
 import { Picture } from '@shared/ui/picture/picture';
 import { CatalogEditor } from '../catalog-editor';
 import { FindingForm } from '../finding-form/finding-form';
+import { injectKeptWhileNavigating } from '../kept-while-navigating';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
 import { ListFocus } from '../list-focus';
@@ -39,6 +41,7 @@ const SUBTITLE = /\s*[(·].*$/;
 @Component({
   selector: 'app-expansion-page',
   imports: [
+    LoadErrorDialog,
     ConfirmDialog,
     DayPipe,
     ExpansionForm,
@@ -76,9 +79,11 @@ export class ExpansionPage {
   protected readonly outcome = new SaveOutcome();
 
   protected readonly gameName = computed(() => this._catalog.findGame(this.game())?.name ?? '');
-  protected readonly found = computed(() =>
+  private readonly _entry = injectKeptWhileNavigating(() =>
     this._catalog.findExpansion(this.game(), this.expansion()),
   );
+  protected readonly found = this._entry.value;
+  protected readonly isLeaving = this._entry.isKept;
   protected readonly view = computed(() => {
     const found = this.found();
     return found && this._catalog.view(found);

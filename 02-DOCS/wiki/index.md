@@ -104,6 +104,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: búsqueda, filtros y orden](sdd/verifications/search-filter-sort-2026-12-10.md) | AC1 a AC23 (FAIL: falta una prueba de AC16b) |
 | [Verificación: búsqueda, filtros y orden, segunda pasada](sdd/verifications/search-filter-sort-2026-12-10-r2.md) | AC1 a AC23 (PASS sobre `c231468`), capturas finales y CLS |
 | [Verificación: búsqueda, filtros y orden, tercera pasada](sdd/verifications/search-filter-sort-2026-12-10-r3.md) | Puerta automática en verde; FAIL en AC15b (L132, L133), aceptado por el usuario para la PR |
+| [Verificación: Angular al día](sdd/verifications/angular-22-2026-12-10.md) | PASS; sin mirar Firefox, Safari ni a ojo |
 | [Revisión de cierre: búsqueda, filtros y orden](sdd/reviews/search-filter-sort.md) | Tres rondas, 12 hallazgos (L122 a L133); L132 y L133 abiertos y aparcados por el usuario |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Integrado en `develop` (PR #18) |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
@@ -119,11 +120,12 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Modelos y fases sin pasos manuales](ftd/auto-modelos.md) | Coordinador en Sonnet, subagente `architect` en Opus, piloto automático y compactación automática |
 | [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Integrado en `develop` (PR #25) |
 | [Progreso: coste fijo por petición y reglas de los agentes](sdd/progress/harness-tokens.md) | Integrado en `develop` (PR #27); medición y pendientes |
+| [Progreso: Angular al día](sdd/progress/angular-22.md) | Lista para integrar (PR #29) |
 
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-037 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, el alcance de `storage` y `data-layer`, los componentes propios de `catalog`, el orden de los límites y el alcance de `css-bem`.
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-051 registran el alcance y el diseño de las features de la fase 1, el papel de OpenCode, la URL única por página, los componentes propios de `catalog`, la pirámide de tests, BEM y la regla de trabajar con la última versión estable de Angular (ADR-051).
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
 - RSC Harness 4.2.4 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
@@ -146,6 +148,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `auto-modelos`: coordinador siempre en Sonnet, subagente `architect` en Opus para `specify`/`clarify`/`plan`/`tasks`/`analyze`, piloto automático (rama, commit, push y PR contra `develop`; el merge lo hace la persona) y compactación automática en sustitución del hook `context-guard`; `npm run check` en verde; integrado en `develop` (PR #25). Queda validar `architect` y la compactación en una sesión nueva.
 - `search-filter-sort`: búsqueda, filtros y orden en la ficha de expansión y en Favoritos, Wishlist y Obtenidos; 16 commits sobre `431380d`; puerta automática de `verify` r3 en verde, AC15b en FAIL por L132 y L133 aceptado por el usuario; integrado en `develop` (PR #26), con L132 y L133 aparcados en la revisión de cierre.
 - `harness-tokens`: constitución 1.5 (lectura por artículo, una fase por subagente, una sesión por rama, el coordinador no ejecuta `npm`), `models.enabled: true`, `architect` en Sonnet salvo `plan`, `check:fast` con tipos y build, `REVIEW.md` de 484 tokens, 11 skills `anthropic-skills` apagadas y `context7` retirado; `npm run check:fast` en verde (646 tests); integrado en `develop` (PR #27, merge `5eb79d1`).
+- `angular-22`: regla de la última versión estable de Angular (ADR-051, arquitectura §10.12, `REVIEW.md`), `@Service()` en los servicios, `strictUnclaimedEventNames` y `strictUnknownElements` activadas, `injectAsync` medido y descartado, `@defer` con precarga en los formularios de edición y fundido entre páginas con `withViewTransitions`; verificación PASS (sin mirar Firefox, Safari ni a ojo). Lista para integrar: PR #29 abierta contra `develop`.
 
 ## Orden de lectura para el agente
 
