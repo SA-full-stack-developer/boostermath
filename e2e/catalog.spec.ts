@@ -237,7 +237,7 @@ test('AC9 hides the hidden games', async ({ page }) => {
   await seed(page, { 'boostermath.v2.library': { ...LIBRARY, hiddenGames: ['pokemon'] } });
   await page.goto(GAME);
   await expect(heading(page)).toHaveText('Página no encontrada');
-  await expect(page.getByRole('navigation')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Juegos' })).toHaveCount(0);
 });
 
 test('AC10 tells which part is missing and recovers', async ({ page }) => {

@@ -2,6 +2,7 @@ import { SchemaPathTree, applyEach, validate } from '@angular/forms/signals';
 import { ProductFields } from '@core/data/product';
 import { parsePrice } from '@core/domain/pricing/price-format';
 import { isDay } from '@core/utils/day';
+import { parseWholeNumber } from '@core/utils/whole-number';
 import { nameRules } from './catalog-edit.types';
 
 export const ORIGIN_LIMIT = 300;
@@ -31,7 +32,6 @@ export type ProductForm = {
   ]: (typeof PRODUCT_FORM_SCHEMA)[Key] extends string ? string : ExtraForm[];
 };
 
-const PACKS = /^\d+$/;
 const ZERO = /^0+(?:,0{1,2})?$/;
 
 const parseEuros = (text: string) => (ZERO.test(text.trim()) ? 0 : parsePrice(text));
@@ -77,9 +77,9 @@ export const productRules = (
 ) => {
   nameRules(path.name, taken, 'catalog.edit.product.taken');
   validate(path.packs, ({ value }) =>
-    PACKS.test(value().trim()) && Number.isSafeInteger(Number(value().trim()))
-      ? null
-      : { kind: 'packs', message: 'catalog.edit.product.invalidPacks' },
+    parseWholeNumber(value()) === null
+      ? { kind: 'packs', message: 'catalog.edit.product.invalidPacks' }
+      : null,
   );
   validate(path.pvpAmount, ({ value }) =>
     !value().trim() || parsePrice(value()) !== null

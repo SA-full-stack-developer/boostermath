@@ -2,7 +2,18 @@
 @let offer = result();
 <app-picture class="product-item__picture" [sources]="[item.photo, item.image, item.asset]" />
 <div class="product-item__about">
-  <h2 class="product-item__name" [id]="item.id">{{ item.name }}</h2>
+  @if (headingLevel() === 3) {
+    <h3 class="product-item__name" [id]="item.id">{{ item.name }}</h3>
+  } @else {
+    <h2 class="product-item__name" [id]="item.id">{{ item.name }}</h2>
+  }
+  @if (origin(); as from) {
+    <p class="product-item__line">
+      <a class="product-item__source" [routerLink]="['/juegos', from.gameId, from.expansionId]"
+        >{{ from.gameName }} · {{ from.expansionName }}</a
+      >
+    </p>
+  }
   <p class="product-item__line">
     <span class="product-item__fact">
       @switch (item.packs) {
@@ -223,6 +234,29 @@
     }
   </div>
 </details>
+<div class="product-item__marks">
+  @for (toggle of marks(); track toggle.mark) {
+    @let toggleId = item.id + ':' + toggle.mark;
+    <button
+      type="button"
+      class="button product-item__toggle"
+      [id]="toggleId"
+      [attr.aria-labelledby]="toggleId + ' ' + item.id"
+      [attr.aria-pressed]="toggle.isOn"
+      (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
+    >
+      {{ toggle.label }}
+    </button>
+  }
+  @if (item.isFavorite) {
+    <app-priority-field
+      [productId]="item.id"
+      [value]="item.priority"
+      [label]="'catalog.marks.priority.label' | translate"
+      (valueChange)="priorityChange.emit($event)"
+    />
+  }
+</div>
 <app-finding-list
   class="product-item__findings"
   [product]="item"

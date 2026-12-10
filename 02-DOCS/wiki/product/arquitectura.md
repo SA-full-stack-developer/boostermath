@@ -5,7 +5,7 @@ tags:
   - angular
   - sdd
 estado: aprobada
-actualizado: 2026-12-09
+actualizado: 2026-12-10
 basado_en:
   - "Template Sanitas / Angular 22 Starter Kit"
   - "ui-catalog-master (docs/arquitectura.md)"
@@ -312,12 +312,13 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 ## 13. Diagrama de dependencias
 
+Las marcas (favoritos, wishlist y obtenidos) no son una feature aparte: sus vistas viven en `features/catalog` (ADR-046).
+
 ```mermaid
 flowchart TB
     subgraph Features
         CARDS[cards]
         FINDS[findings]
-        MARKS[marks]
         CAL[calendar]
         NEWS[news]
         TOOLS[tools]
@@ -347,7 +348,6 @@ flowchart TB
     FINDS --> UI
     FINDS --> ENGINE
     FINDS --> REPO
-    MARKS --> REPO
     CAL --> UI
     NEWS --> UI
     TOOLS --> PRICE

@@ -40,10 +40,15 @@ $scale-radius: 0.45rem;
   color: var(--color-muted);
 }
 
+.product-item__source {
+  overflow-wrap: anywhere;
+}
+
 .product-item__fact {
   @include mixins.separated;
 }
 
+.product-item__marks,
 .product-item__offer,
 .product-item__details,
 .product-item__findings {
@@ -57,10 +62,24 @@ $scale-radius: 0.45rem;
   }
 }
 
+.product-item__marks,
 .product-item__details,
 .product-item__findings {
   @include mixins.from-medium {
     grid-column: 2;
+  }
+}
+
+.product-item__marks {
+  @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
+}
+
+.product-item__toggle[aria-pressed='true'] {
+  border-color: var(--color-link);
+  font-weight: var(--font-weight-bold);
+
+  &::before {
+    content: '✓ ' / '';
   }
 }
 

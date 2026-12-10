@@ -1,4 +1,6 @@
+@use 'mixins';
 @use 'tokens';
+@use 'variables';
 
 *,
 *::before,
@@ -78,6 +80,31 @@ input[inputmode='decimal'] {
   border-color: var(--color-ko);
   background: var(--color-ko);
   color: var(--color-background);
+}
+
+.product-list {
+  @include mixins.plain-list;
+}
+
+.product-list__item {
+  padding-block: 1.25rem;
+  border-top: variables.$border-line;
+}
+
+.product-list__title {
+  font-size: var(--font-size-subtitle);
+  overflow-wrap: anywhere;
+}
+
+.short-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.short-field__input {
+  width: 4.5rem;
 }
 
 .form-actions {

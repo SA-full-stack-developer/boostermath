@@ -1,5 +1,7 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog.store';
+import { Mark, isMarked } from '@core/data/marks';
 import { computeExtras, extraValue } from '@core/domain/pricing/price-rule';
 import {
   PriceSettings,
@@ -9,18 +11,35 @@ import {
   scaleOf,
 } from '@core/domain/pricing/product-price';
 import { LanguageService } from '@core/i18n/language.service';
+import { translateKey } from '@core/i18n/translate-key';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { Picture } from '@shared/ui/picture/picture';
 import { FindingAction, FindingEntry, FindingList } from '../finding-list/finding-list';
+import { PriorityChange, PriorityField } from '../priority-field/priority-field';
 
 export type ProductAction = 'edit' | 'restore' | 'remove' | 'photo' | 'notes';
 
+const MARKS = [
+  { mark: 'favorite', labelKey: 'catalog.marks.button.favorite' },
+  { mark: 'wished', labelKey: 'catalog.marks.button.wished' },
+  { mark: 'obtained', labelKey: 'catalog.marks.button.obtained' },
+] as const;
+
 @Component({
   selector: 'app-product-item',
-  imports: [AmountPipe, DayPipe, FindingList, PercentPipe, Picture, TranslatePipe],
+  imports: [
+    AmountPipe,
+    DayPipe,
+    FindingList,
+    PercentPipe,
+    Picture,
+    PriorityField,
+    RouterLink,
+    TranslatePipe,
+  ],
   templateUrl: './product-item.html',
   styleUrl: './product-item.scss',
 })
@@ -30,9 +49,18 @@ export class ProductItem {
   readonly isEdited = input(false);
   readonly isOwn = input(false);
   readonly findings = input<readonly FindingEntry[]>([]);
+  readonly origin = input<{
+    gameId: string;
+    gameName: string;
+    expansionId: string;
+    expansionName: string;
+  } | null>(null);
+  readonly headingLevel = input<2 | 3>(2);
   readonly extrasChange = output<boolean>();
   readonly action = output<ProductAction>();
   readonly findingAction = output<FindingAction>();
+  readonly markChange = output<{ mark: Mark; isOn: boolean }>();
+  readonly priorityChange = output<PriorityChange>();
 
   protected readonly interfaceLanguage = inject(LanguageService).language;
   protected readonly text = signal('');
@@ -44,6 +72,15 @@ export class ProductItem {
   protected readonly scale = computed(() => {
     const result = this.result();
     return scaleOf(this.settings(), result.kind === 'per-pack' ? result.pricePerPack : null);
+  });
+  protected readonly marks = computed(() => {
+    const product = this.product();
+    const language = this.interfaceLanguage();
+    return MARKS.map(({ mark, labelKey }) => ({
+      mark,
+      label: translateKey(language, labelKey),
+      isOn: isMarked(product, mark),
+    }));
   });
   protected readonly extras = computed(() => {
     const { extras, language } = this.product();

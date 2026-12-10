@@ -23,15 +23,6 @@
   color: var(--color-muted);
 }
 
-.expansion-page__products {
-  @include mixins.plain-list;
-}
-
-.expansion-page__product {
-  padding-block: 1.25rem;
-  border-top: variables.$border-line;
-}
-
 .expansion-page__heading {
   @include mixins.flex($gap: var(--space-medium), $align: center);
 }

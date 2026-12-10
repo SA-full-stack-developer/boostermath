@@ -1,15 +1,3 @@
-@use 'mixins';
-
-.limit-field__label {
-  @include mixins.flex($gap: var(--space-small), $align: center);
-
-  font-weight: var(--font-weight-semibold);
-}
-
-.limit-field__input {
-  width: 4.5rem;
-}
-
 .limit-field__error {
   max-width: 14rem;
   color: var(--color-ko);

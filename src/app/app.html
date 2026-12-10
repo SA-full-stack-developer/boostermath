@@ -13,6 +13,17 @@
       }
     </nav>
   }
+  <nav class="app__nav" [attr.aria-label]="'common.marks' | translate">
+    @for (link of markLinks(); track link.path) {
+      <a
+        class="app__mark-link"
+        [routerLink]="link.path"
+        routerLinkActive="app__mark-link--active"
+        ariaCurrentWhenActive="page"
+        >{{ link.label }}</a
+      >
+    }
+  </nav>
   <div class="app__languages" role="group" [attr.aria-label]="'common.languages' | translate">
     @for (option of languages; track option) {
       <button

@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-09
+actualizado: 2026-12-10
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -59,6 +59,13 @@ actualizado: 2026-12-09
 | ADR-039 | `@angular/forms` para Signal Forms | aprobada |
 | ADR-040 | Alcance de `product-edit` | aprobada |
 | ADR-041 | Foto, enlace e id de los productos de `product-edit` | aprobada |
+| ADR-042 | Pirámide de tests ligera | aprobada |
+| ADR-043 | Alcance de `findings` | aprobada |
+| ADR-044 | Identidad de un hallazgo y dónde vive su interfaz | aprobada |
+| ADR-045 | Alcance de `marks` | aprobada |
+| ADR-046 | Las vistas de marcas viven en `catalog`, con `product-panel` | aprobada |
+| ADR-047 | Dónde van las marcas en la tarjeta | aprobada |
+| ADR-048 | Guardar la prioridad sin mover la tarjeta bajo el puntero | aprobada |
 
 ---
 
@@ -767,6 +774,60 @@ actualizado: 2026-12-09
 **Consecuencias:** el contrato de datos no cambia. Si otra pestaña cambia la lista, la acción se rechaza y hay que repetirla. Cuando `marks` o las vistas globales necesiten las filas, subirán a `shared`.
 
 **Alternativas:** añadir un id a cada hallazgo (cambia el formato y la migración); identificar por `findingKey` (no es único); feature `findings` aparte (no puede usarla la tarjeta). Descartadas.
+
+---
+
+## ADR-045 — Alcance de `marks`
+
+**Estado:** aprobada por el usuario (2026-12-09), en piloto automático, con la [spec](specs/marks.md).
+
+**Contexto:** RF-040 a RF-045 piden marcar favorito, wishlist y obtenido, y verlos en vistas globales. En la app antigua cada vista era un filtro global con su propio orden, y eso se mezcla con `search-filter-sort` (F13). El formato guardado de las marcas ya existe (`data-layer`).
+
+**Decisión:** marcas en la tarjeta de cada producto; tres vistas privadas (`/favorites`, `/wishlist`, `/obtained`) con la misma tarjeta, su juego y su expansión. Favoritos en lista única por prioridad; Wishlist y Obtenidos agrupados por juego y expansión. En la ficha, los obtenidos bajan al final bajo «Obtenidos». Sin filtros ni orden elegible: van en `search-filter-sort`.
+
+**Consecuencias:** el contrato de datos no cambia. La tarjeta tiene que poder usarse fuera de la ficha de expansión (ADR-044 ya lo preveía). `search-filter-sort` parte de vistas con orden fijo.
+
+**Alternativas:** fila compacta en las vistas (sin calcular ni añadir hallazgos); todo agrupado; lista única para todo (no cumple RF-044); obtenidos en su sitio dentro de la ficha. Descartadas por el usuario.
+
+---
+
+## ADR-046 — Las vistas de marcas viven en `catalog`, con `product-panel`
+
+**Estado:** aprobada por el usuario (2026-12-09), con el [plan](plans/marks.md). Sustituye la consecuencia de ADR-044 «cuando `marks` necesite las filas, subirán a `shared`».
+
+**Contexto:** las vistas de `marks` usan la tarjeta completa (ADR-045). La tarjeta vive en `features/catalog` y sus diálogos los abre la ficha de expansión. Una feature no importa otra (arquitectura §1) y `shared/ui` no tiene lógica de dominio (§15). El §13 dibuja `marks` como feature propia.
+
+**Decisión:** `/favorites`, `/wishlist` y `/obtained` son una página de `features/catalog`. Se saca `product-panel`, la tarjeta con todos sus diálogos y acciones, y `ProductRows`, las filas de una expansión; los usan la ficha y las vistas. No se crea `features/marks`.
+
+**Consecuencias:** se cumple §1 sin mover dominio a `shared`. `features/catalog` crece. El §13 de arquitectura deja de tener `marks` como feature separada; se corrige con la documentación de la rama.
+
+**Alternativas:** `features/marks` y subir tarjeta, hallazgos, formularios y editores a una carpeta de `shared` con dominio (cambia §15 y mueve unos 15 ficheros); `features/marks` con fila compacta (deshace ADR-045). Descartadas por el usuario.
+
+---
+
+## ADR-047 — Dónde van las marcas en la tarjeta
+
+**Estado:** aprobada (tarea `marks` T004, 2026-12-10).
+
+**Contexto:** la spec de `marks` no fija el sitio de los botones. El E2E de teclado de `catalog` (AC13) recorre precio, «Detalles» y sus controles seguidos.
+
+**Decisión:** las marcas y la prioridad van después de «Detalles» y antes de «Hallazgos», con el mismo orden visual y de tabulación.
+
+**Consecuencias:** el recorrido de teclado anterior no cambia. Al abrir «Detalles», las marcas bajan. Al pasar un producto a «Obtenidos» su tarjeta se crea de nuevo: se pierde el precio escrito y se cierran sus desplegables.
+
+**Alternativas:** marcas junto al nombre o junto al precio; rompen el E2E existente.
+
+---
+
+## ADR-048 — Guardar la prioridad sin mover la tarjeta bajo el puntero
+
+**Estado:** aprobada (tarea `marks` T005, 2026-12-10).
+
+**Contexto:** al guardar la prioridad al salir del campo, Favoritos se reordena entre pulsar y soltar: se perdían clics y el foco volvía al campo.
+
+**Decisión:** si el puntero está pulsado al salir del campo, se guarda al soltar. El foco queda en lo pulsado; al salir con teclado queda en el campo (AC5b). `valueChange` y `priorityChange` emiten `{ value, keepFocus }`.
+
+**Consecuencias:** cambia la interfaz prevista en el plan. En pantalla táctil solo está probado en Chromium emulado.
 
 ---
 

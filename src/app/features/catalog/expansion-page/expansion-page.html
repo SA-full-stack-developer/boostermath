@@ -27,7 +27,7 @@
           {{ 'catalog.edit.expansion.delete' | translate }}
         </button>
       }
-      <button type="button" class="button" (click)="productDialog.set({ kind: 'new', id: '' })">
+      <button type="button" class="button" (click)="isAdding.set(true)">
         {{ 'catalog.edit.product.add' | translate }}
       </button>
     </div>
@@ -58,75 +58,20 @@
       }
     }
     @if (found(); as source) {
-      @let target = productDialog();
-      @let editing = target && expansion.products.find((product) => product.id === target.id);
-      @switch (target?.kind) {
-        @case ('new') {
-          <app-product-edit-form
-            [expansion]="source"
-            (created)="createdId.set($event)"
-            (closed)="productDialog.set(null)"
-          />
-        }
-        @case ('edit') {
-          @if (editing) {
-            <app-product-edit-form
-              [expansion]="source"
-              [product]="editing"
-              (closed)="productDialog.set(null)"
-            />
-          }
-        }
-        @case ('restore') {
-          @if (editing) {
-            <app-confirm-dialog
-              [heading]="'catalog.edit.product.restore' | translate"
-              [message]="'catalog.edit.product.restoreMessage' | translate: { name: editing.name }"
-              [confirmLabel]="'catalog.edit.expansion.restore' | translate"
-              (confirmed)="restoreProduct(source, editing.id)"
-              (closed)="productDialog.set(null)"
-            />
-          }
-        }
-        @case ('remove') {
-          @if (editing) {
-            <app-confirm-dialog
-              [heading]="'catalog.edit.product.delete' | translate"
-              [message]="'catalog.edit.product.deleteMessage' | translate: { name: editing.name }"
-              [confirmLabel]="'catalog.edit.delete' | translate"
-              (confirmed)="removeProduct(source, editing.id)"
-              (closed)="productDialog.set(null)"
-            />
-          }
-        }
-        @case ('photo') {
-          @if (editing) {
-            <app-product-photo
-              [expansion]="source"
-              [product]="editing"
-              (closed)="productDialog.set(null)"
-            />
-          }
-        }
-        @case ('notes') {
-          @if (editing) {
-            <app-product-notes
-              [expansion]="source"
-              [product]="editing"
-              (closed)="productDialog.set(null)"
-            />
-          }
-        }
+      @if (isAdding()) {
+        <app-product-edit-form
+          [expansion]="source"
+          (created)="createdId.set($event)"
+          (closed)="isAdding.set(false)"
+        />
       }
-    }
-    @if (found(); as source) {
-      @if (findingForm(); as editing) {
+      @let firstProduct = expansion.products.find((product) => product.id === firstFindingId());
+      @if (firstProduct) {
         <app-finding-form
           [expansion]="source"
-          [productId]="editing.productId"
-          [language]="editing.language"
-          [target]="editing.target"
-          (closed)="findingForm.set(null)"
+          [productId]="firstProduct.id"
+          [language]="firstProduct.language"
+          (closed)="firstFindingId.set(null)"
         />
       }
       @let createdProduct = expansion.products.find((product) => product.id === createdId());
@@ -137,20 +82,8 @@
             'catalog.edit.product.firstFindingMessage' | translate: { name: createdProduct.name }
           "
           [confirmLabel]="'catalog.edit.product.firstFinding' | translate"
-          (confirmed)="addFirstFinding(createdProduct)"
+          (confirmed)="createdId.set(null); firstFindingId.set(createdProduct.id)"
           (closed)="createdId.set(null)"
-        />
-      }
-      @if (findingDialog(); as target) {
-        <app-confirm-dialog
-          [heading]="'catalog.finding.delete' | translate"
-          [message]="
-            'catalog.finding.deleteMessage'
-              | translate: { shop: target.finding.shop, price: target.finding.price | appAmount }
-          "
-          [confirmLabel]="'catalog.edit.delete' | translate"
-          (confirmed)="removeFinding(source, target)"
-          (closed)="findingDialog.set(null)"
         />
       }
     }
@@ -164,11 +97,9 @@
         }
       </p>
     }
-    <div role="status">
-      @if (isUnsaved()) {
-        <p class="notice">{{ 'catalog.expansion.notSaved' | translate }}</p>
-      }
-    </div>
+    <app-unsaved-notice [expansionIds]="[expansion.id]">
+      {{ 'catalog.expansion.notSaved' | translate }}
+    </app-unsaved-notice>
     @if (expansion.products.length) {
       <div class="expansion-page__limits">
         <p class="expansion-page__intro">{{ 'catalog.limits.intro' | translate }}</p>
@@ -190,22 +121,28 @@
         />
       </div>
       <p class="expansion-page__note"><app-product-count [count]="expansion.products.length" /></p>
-      <ul class="expansion-page__products">
-        @for (product of expansion.products; track product.id) {
-          <li class="expansion-page__product">
-            <app-product-item
-              [product]="product"
-              [settings]="expansion"
-              [isEdited]="editedIds().has(product.id)"
-              [isOwn]="ownIds().has(product.id)"
-              [findings]="findingsByProduct().get(product.id) ?? []"
-              (extrasChange)="saveExtras(product.id, $event)"
-              (action)="productDialog.set({ kind: $event, id: product.id })"
-              (findingAction)="changeFinding($event, product)"
-            />
-          </li>
+      @if (found(); as source) {
+        @for (block of blocks(); track block.isObtained) {
+          @if (block.isObtained) {
+            <h2 class="product-list__title">
+              {{ 'catalog.marks.obtained.title' | translate }}
+            </h2>
+          }
+          <ul class="product-list">
+            @for (row of block.rows; track row.product.id) {
+              <li class="product-list__item">
+                <app-product-panel
+                  [expansion]="source"
+                  [row]="row"
+                  [settings]="expansion"
+                  [outcome]="outcome"
+                  [headingLevel]="block.isObtained ? 3 : 2"
+                />
+              </li>
+            }
+          </ul>
         }
-      </ul>
+      }
     } @else {
       <p>{{ 'catalog.expansion.empty' | translate }}</p>
     }

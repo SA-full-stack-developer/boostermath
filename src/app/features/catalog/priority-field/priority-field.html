@@ -1,0 +1,23 @@
+@let id = productId();
+<label class="short-field">
+  <span [id]="id + ':priority-label'">{{ label() }}</span>
+  <input
+    #field
+    class="short-field__input"
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    [id]="id + ':priority'"
+    [value]="value() ?? ''"
+    [attr.aria-labelledby]="id + ':priority-label ' + id"
+    [attr.aria-invalid]="isInvalid()"
+    [attr.aria-describedby]="isInvalid() ? id + ':priority-error' : null"
+    (input)="isInvalid.set(false)"
+    (blur)="leave(field, $event.relatedTarget)"
+    (keydown.enter)="commit(field, field)"
+  />
+</label>
+<app-field-error
+  [errorId]="id + ':priority-error'"
+  [messages]="isInvalid() ? ['catalog.marks.priority.error'] : []"
+/>

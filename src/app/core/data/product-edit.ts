@@ -5,7 +5,7 @@ import { ExpansionData, ProductData } from './user-data';
 
 export const NOTES_LIMIT = 1000;
 
-const withProduct = (data: ExpansionData, id: string, product: ProductData) => {
+export const withProduct = (data: ExpansionData, id: string, product: ProductData) => {
   const kept: ProductData = Object.fromEntries(
     Object.entries(product).filter(([, value]) => value !== undefined),
   );

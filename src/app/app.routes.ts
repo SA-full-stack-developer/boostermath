@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { MARK_VIEWS } from '@core/data/marks';
 import { catalogGuard } from '@core/guards/catalog.guard';
 
 export const routes: Routes = [
@@ -24,6 +25,12 @@ export const routes: Routes = [
         (module) => module.ExpansionPage,
       ),
   },
+  ...MARK_VIEWS.map(({ path, kind }) => ({
+    path,
+    data: { kind },
+    loadComponent: () =>
+      import('@features/catalog/marks-page/marks-page').then((module) => module.MarksPage),
+  })),
   {
     path: '**',
     loadComponent: () =>
