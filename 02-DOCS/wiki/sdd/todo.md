@@ -104,9 +104,9 @@ actualizado: 2026-12-10
 
 ## Fase 1 — Migración Angular
 
-### 1.0 Angular al día (`angular-22`) — verificada, lista para integrar; va antes que las demás
+### 1.0 Angular al día (`angular-22`) — verificada, lista para integrar (PR #29); va antes que las demás
 
-> Pedida el 2026-12-10. Se aplica de una en una; detalle en [progreso](progress/angular-22.md). Regla: arquitectura §10.12 (ADR-051).
+> Pedida el 2026-12-10. Se aplica de una en una; detalle en [progreso](progress/angular-22.md). Regla: arquitectura §10.12 (ADR-051). Verificación PASS el 2026-12-10 sobre `feature/angular-22` (commit del cierre `e83fb18`), sin mirar Firefox, Safari ni a ojo.
 
 - [x] Regla escrita: trabajar siempre con lo último estable de Angular
 - [x] `@Service()` en los servicios

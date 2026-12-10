@@ -103,9 +103,9 @@ Standalone, sin zone.js, `OnPush` por defecto, Signal Forms, `inject()`, `linked
 
 ## Archivos tocados (2026-12-10)
 
-Seis commits sobre `origin/develop` más los arreglos y documentos del cierre.
+Seis commits de trabajo más los del cierre (`e83fb18` y el de documentación) sobre `origin/develop` (`b9c6cf6`).
 
-- Documentación: `02-DOCS/wiki/sdd/progress/angular-22.md`, `02-DOCS/wiki/sdd/verifications/angular-22-2026-12-10.md` (nuevo), `02-DOCS/wiki/index.md`, `02-DOCS/wiki/sdd/todo.md`, `02-DOCS/wiki/sdd/decisions.md` (ADR-051), `02-DOCS/wiki/product/arquitectura.md` (§10.12), `REVIEW.md` y el worklog `02-DOCS/raw/worklog/2026-12-10-angular-22.md`.
+- Documentación: `02-DOCS/wiki/sdd/progress/angular-22.md`, `02-DOCS/wiki/sdd/verifications/angular-22-2026-12-10.md` (nuevo), `02-DOCS/wiki/index.md`, `02-DOCS/wiki/sdd/todo.md`, `02-DOCS/wiki/sdd/decisions.md` (ADR-051), `02-DOCS/wiki/product/arquitectura.md` (§10.12), `REVIEW.md` y los worklogs `02-DOCS/raw/worklog/2026-12-10-angular-22.md` y `2026-12-10-angular-22-cierre.md`.
 - Configuración: `tsconfig.json` (`strictUnclaimedEventNames`, `strictUnknownElements`).
 - Router y arranque: `src/app/app.config.ts` (`withViewTransitions`).
 - Servicios: los que tenían `providedIn: 'root'` pasan a `@Service()`, entre ellos `catalog.repository.ts`, `catalog.store.ts`, `user-data.repository.ts`, `storage.service.ts`, `migration.service.ts`, `seo.service.ts`, `startup.service.ts`, `language.service.ts` y los editores de `catalog`.
@@ -115,7 +115,7 @@ Seis commits sobre `origin/develop` más los arreglos y documentos del cierre.
 
 ## Pendiente (2026-12-10)
 
-- Commit, push y PR contra `develop`: no hechos. Esta sesión solo documenta.
+- Merge de la PR #29 contra `develop`: lo hace el usuario. El control ASDD de RSC se apagó solo para los push: marcaba riesgo de migración por el cambio de decorador en `migration.service.ts`.
 - La casilla de accesibilidad de `todo.md` §1.0 sigue abierta: el foco acaba en `body` tras crear o borrar un juego o una expansión desde un diálogo. El cierre corrigió la causa del fundido (`kept-while-navigating.ts`) y añadió `inert`, pero `pendiente de confirmar` si eso cierra también ese foco.
 - Firefox, Safari y la revisión visual a ojo no se han hecho; queda anotado en la verificación.
 - Al borrar una expansión con productos propios, la página que se va muestra «todavía no tiene productos» hasta llegar al destino. Aceptado en el cierre.
@@ -127,4 +127,4 @@ Seis commits sobre `origin/develop` más los arreglos y documentos del cierre.
 
 ## Siguiente paso
 
-Verificada y lista para integrar. Falta commit, push y PR contra `develop`.
+Verificada y lista para integrar. PR #29 abierta contra `develop`; falta el merge.

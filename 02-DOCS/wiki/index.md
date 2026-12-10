@@ -120,7 +120,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Modelos y fases sin pasos manuales](ftd/auto-modelos.md) | Coordinador en Sonnet, subagente `architect` en Opus, piloto automático y compactación automática |
 | [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Integrado en `develop` (PR #25) |
 | [Progreso: coste fijo por petición y reglas de los agentes](sdd/progress/harness-tokens.md) | Integrado en `develop` (PR #27); medición y pendientes |
-| [Progreso: Angular al día](sdd/progress/angular-22.md) | Lista para integrar |
+| [Progreso: Angular al día](sdd/progress/angular-22.md) | Lista para integrar (PR #29) |
 
 ## Estado
 
@@ -148,7 +148,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `auto-modelos`: coordinador siempre en Sonnet, subagente `architect` en Opus para `specify`/`clarify`/`plan`/`tasks`/`analyze`, piloto automático (rama, commit, push y PR contra `develop`; el merge lo hace la persona) y compactación automática en sustitución del hook `context-guard`; `npm run check` en verde; integrado en `develop` (PR #25). Queda validar `architect` y la compactación en una sesión nueva.
 - `search-filter-sort`: búsqueda, filtros y orden en la ficha de expansión y en Favoritos, Wishlist y Obtenidos; 16 commits sobre `431380d`; puerta automática de `verify` r3 en verde, AC15b en FAIL por L132 y L133 aceptado por el usuario; integrado en `develop` (PR #26), con L132 y L133 aparcados en la revisión de cierre.
 - `harness-tokens`: constitución 1.5 (lectura por artículo, una fase por subagente, una sesión por rama, el coordinador no ejecuta `npm`), `models.enabled: true`, `architect` en Sonnet salvo `plan`, `check:fast` con tipos y build, `REVIEW.md` de 484 tokens, 11 skills `anthropic-skills` apagadas y `context7` retirado; `npm run check:fast` en verde (646 tests); integrado en `develop` (PR #27, merge `5eb79d1`).
-- `angular-22`: regla de la última versión estable de Angular (ADR-051, arquitectura §10.12, `REVIEW.md`), `@Service()` en los servicios, `strictUnclaimedEventNames` y `strictUnknownElements` activadas, `injectAsync` medido y descartado, `@defer` con precarga en los formularios de edición y fundido entre páginas con `withViewTransitions`; verificación PASS (sin mirar Firefox, Safari ni a ojo). No integrada: lista para commit, push y PR contra `develop`.
+- `angular-22`: regla de la última versión estable de Angular (ADR-051, arquitectura §10.12, `REVIEW.md`), `@Service()` en los servicios, `strictUnclaimedEventNames` y `strictUnknownElements` activadas, `injectAsync` medido y descartado, `@defer` con precarga en los formularios de edición y fundido entre páginas con `withViewTransitions`; verificación PASS (sin mirar Firefox, Safari ni a ojo). Lista para integrar: PR #29 abierta contra `develop`.
 
 ## Orden de lectura para el agente
 
