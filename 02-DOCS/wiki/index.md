@@ -101,7 +101,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: búsqueda, filtros y orden](sdd/progress/search-filter-sort.md) | Implementación, verificación y revisión de cierre hechas; integrado en `develop` (PR #26) |
 | [Spec: calendario y noticias](sdd/specs/calendar-news.md) | Calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto (aprobada) |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | Lógica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
-| [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementación, verificación y revisión de cierre hechas; lista para integrar |
+| [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementación, verificación y revisión de cierre hechas; integrada en `develop` (PR #31) |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
 | [Verificación: favoritos, wishlist y obtenidos](sdd/verifications/marks-2026-12-10.md) | AC1 a AC21 (PASS) |
 | [Verificación: búsqueda, filtros y orden](sdd/verifications/search-filter-sort-2026-12-10.md) | AC1 a AC23 (FAIL: falta una prueba de AC16b) |
@@ -126,6 +126,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Integrado en `develop` (PR #25) |
 | [Progreso: coste fijo por petición y reglas de los agentes](sdd/progress/harness-tokens.md) | Integrado en `develop` (PR #27); medición y pendientes |
 | [Progreso: Angular al día](sdd/progress/angular-22.md) | Integrado en `develop` (PR #29) |
+| [Progreso: lista de tareas al día](sdd/progress/todo-al-dia.md) | Puesta al día de `todo.md`; solo documentos |
 
 ## Estado
 
@@ -153,7 +154,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `auto-modelos`: coordinador siempre en Sonnet, subagente `architect` en Opus para `specify`/`clarify`/`plan`/`tasks`/`analyze`, piloto automático (rama, commit, push y PR contra `develop`; el merge lo hace la persona) y compactación automática en sustitución del hook `context-guard`; `npm run check` en verde; integrado en `develop` (PR #25). Queda validar `architect` y la compactación en una sesión nueva.
 - `search-filter-sort`: búsqueda, filtros y orden en la ficha de expansión y en Favoritos, Wishlist y Obtenidos; 16 commits sobre `431380d`; puerta automática de `verify` r3 en verde, AC15b en FAIL por L132 y L133 aceptado por el usuario; integrado en `develop` (PR #26), con L132 y L133 aparcados en la revisión de cierre.
 - `harness-tokens`: constitución 1.5 (lectura por artículo, una fase por subagente, una sesión por rama, el coordinador no ejecuta `npm`), `models.enabled: true`, `architect` en Sonnet salvo `plan`, `check:fast` con tipos y build, `REVIEW.md` de 484 tokens, 11 skills `anthropic-skills` apagadas y `context7` retirado; `npm run check:fast` en verde (646 tests); integrado en `develop` (PR #27, merge `5eb79d1`).
-- `calendar-news`: calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto; verificación AC1–AC20 PASS sobre `aa8fe10`, panel de tres refutadores sin hallazgos y segunda ronda con un verificador; `npm run check` en verde (720 unitarios, 234 recorridos y 57 de accesibilidad); con `develop` (`e5d6905`) ya traído; lista para integrar.
+- `calendar-news`: calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto; verificación AC1–AC20 PASS sobre `aa8fe10`, panel de tres refutadores sin hallazgos y segunda ronda con un verificador; `npm run check` en verde (720 unitarios, 234 recorridos y 57 de accesibilidad); con `develop` (`e5d6905`) ya traído; integrada en `develop` (PR #31).
 - `angular-22`: regla de la última versión estable de Angular (ADR-051, arquitectura §10.12, `REVIEW.md`), `@Service()` en los servicios, `strictUnclaimedEventNames` y `strictUnknownElements` activadas, `injectAsync` medido y descartado, `@defer` con precarga en los formularios de edición y fundido entre páginas con `withViewTransitions`; verificación PASS (sin mirar Firefox, Safari ni a ojo). Integrado en `develop` (PR #29, merge `bd23215`).
 
 ## Orden de lectura para el agente

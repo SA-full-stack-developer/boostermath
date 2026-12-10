@@ -4,7 +4,7 @@ tags:
   - todo
   - plan
 estado: activo
-actualizado: 2026-12-10
+actualizado: 2026-12-11
 ---
 
 # TO-DO — BoosterMath Angular 22
@@ -73,6 +73,8 @@ actualizado: 2026-12-10
 
 ### 0.5 Skills, agentes y comandos de dominio
 
+> Revisado el 2026-12-11: no han hecho falta hasta ahora; son opcionales.
+
 > Planificados en este TO-DO. No bloquean `bootstrap`; se crean al empezar el dominio que los necesita. Las skills y agentes base de RSC sí están instalados.
 
 - [ ] Skill `add-product-feature` `[CREAR]`
@@ -115,7 +117,7 @@ actualizado: 2026-12-10
 - [x] `@defer` con precarga en los formularios
 - [x] `httpResource`: evaluado y descartado para el catálogo
 - [x] Router: fundido entre páginas; `focusReset` y `scroll` no se aplican
-- [ ] Accesibilidad, previo: el foco acaba en `body` tras crear o borrar un juego o una expansión desde un diálogo
+- [ ] Accesibilidad, previo: el foco acaba en `body` tras crear o borrar un juego o una expansión desde un diálogo — sin confirmar si el cierre de `angular-22` lo arregló; se revisa en `i18n-a11y`
 
 ### 1.1 Bootstrap
 
@@ -132,16 +134,16 @@ actualizado: 2026-12-10
 
 ### 1.2 Arquitectura y contratos
 
-- [ ] Schemas base y helpers de tipos `[CREAR]`
-- [ ] `injectFeatureList` adaptado `[ADAPTAR]`
-- [ ] `injectFeatureForm` adaptado `[ADAPTAR]`
+- [ ] Schemas base y helpers de tipos `[CREAR]` — hay esquemas sueltos (por ejemplo `PRODUCT_FILTER_SCHEMA`), sin base común; pendiente de decidir
+- [ ] `injectFeatureList` adaptado `[ADAPTAR]` — no existe; las pantallas se hicieron sin él; pendiente de decidir si se descarta
+- [ ] `injectFeatureForm` adaptado `[ADAPTAR]` — no existe; los formularios se hicieron sin él; pendiente de decidir si se descarta
 - [x] Repositorios `CatalogRepository` y `UserDataRepository` `[CREAR]`
 - [x] `StorageService` con versión, cuota y errores `[CREAR]`
 - [x] Migración `boostermath.v1.*` → v2 `[CREAR]`
-- [ ] `Clock` y utilidades de fecha `[CREAR]`
-- [ ] Wrappers de `shared/ui` (campos, modal, filtros, estados) `[ADAPTAR]`
-- [ ] Rutas estáticas por feature `[CREAR]`
-- [ ] Guard/redirect de arranque `[CREAR]`
+- [ ] `Clock` y utilidades de fecha `[CREAR]` — utilidades hechas (`core/utils/day.ts`, `month.ts`); `Clock` no existe
+- [x] Wrappers de `shared/ui` (campos, modal, filtros, estados) `[ADAPTAR]`
+- [x] Rutas estáticas por feature `[CREAR]` — `app.routes.ts` y `app.routes.server.ts`
+- [ ] Guard/redirect de arranque `[CREAR]` — `catalogGuard` espera al arranque; no hay redirección; pendiente de decidir
 
 ### 1.3 Dominio de precios
 
@@ -159,55 +161,65 @@ actualizado: 2026-12-10
 - [x] Estado vacío de juego sin expansiones `[CREAR]` — `catalog`, AC10
 - [x] Persistir última expansión por juego `[CREAR]` — `catalog`, AC2
 - [x] Lista y tarjeta de producto `[CREAR]` — `catalog`, AC1 y AC3
-- [ ] Detalle de producto `[CREAR]` — desplegable en la tarjeta (`catalog`); foto y observaciones en `product-edit`, AC7 y AC8, lista para integrar (ADR-038)
+- [x] Detalle de producto `[CREAR]` — desplegable en la tarjeta (`catalog`); foto y observaciones en `product-edit` (PR #21)
 - [x] Ficha con veredicto, precio y extras `[CREAR]` — `catalog`, AC3–AC8
-- [ ] Alta/edición de juego `[CREAR]` — pendiente de `catalog-edit`
-- [ ] Alta/edición de expansión `[CREAR]` — pendiente de `catalog-edit`
-- [ ] Restaurar expansión `[CREAR]` — pendiente de `catalog-edit`
-- [ ] Alta, edición y borrado de producto `[CREAR]` — `product-edit`, AC1–AC6, lista para integrar; borrar solo los propios (ADR-038, ADR-040)
+- [x] Alta/edición de juego `[CREAR]` — `catalog-edit` (PR #19)
+- [x] Alta/edición de expansión `[CREAR]` — `catalog-edit` (PR #19)
+- [x] Restaurar expansión `[CREAR]` — `catalog-edit` (PR #19)
+- [x] Alta, edición y borrado de producto `[CREAR]` — `product-edit` (PR #21); borrar solo los propios (ADR-038, ADR-040)
 - [ ] Copiar y mover producto a otra expansión `[CREAR]` — tarea aparte (ADR-038)
 
 ### 1.5 Extras
 
-- [ ] Listar extras `[CREAR]`
-- [ ] Activar/desactivar cómputo por producto `[CREAR]`
-- [ ] Reflejar en cálculo e interfaz `[CREAR]`
+> Hecho en `catalog` (PR #15).
+
+- [x] Listar extras `[CREAR]`
+- [x] Activar/desactivar cómputo por producto `[CREAR]`
+- [x] Reflejar en cálculo e interfaz `[CREAR]`
 
 ### 1.6 Hallazgos
 
-- [ ] Lista ordenada por disponibilidad y precio `[CREAR]`
-- [ ] Alta de hallazgo (producto existente/nuevo) `[CREAR]`
-- [ ] Edición y borrado `[CREAR]`
-- [ ] Validación de enlace `[CREAR]`
-- [ ] Historial de precios (máx. 10) `[CREAR]`
-- [ ] Marcar disponible/no disponible `[CREAR]`
-- [ ] Observaciones `[CREAR]`
+> Hecho en `findings` (PR #23).
+
+- [x] Lista ordenada por disponibilidad y precio `[CREAR]`
+- [x] Alta de hallazgo (producto existente/nuevo) `[CREAR]`
+- [x] Edición y borrado `[CREAR]`
+- [x] Validación de enlace `[CREAR]`
+- [x] Historial de precios (máx. 10) `[CREAR]`
+- [x] Marcar disponible/no disponible `[CREAR]`
+- [x] Observaciones `[CREAR]`
 
 ### 1.7 Marcas y vistas globales
 
-- [ ] Favoritos `[CREAR]`
-- [ ] Wishlist `[CREAR]`
-- [ ] Obtenidos agrupados por colección `[CREAR]`
-- [ ] Desmarcar desde cualquier vista `[CREAR]`
-- [ ] Cruce entre expansiones `[CREAR]`
+> Hecho en `marks` (PR #24).
+
+- [x] Favoritos `[CREAR]`
+- [x] Wishlist `[CREAR]`
+- [x] Obtenidos agrupados por colección `[CREAR]`
+- [x] Desmarcar desde cualquier vista `[CREAR]`
+- [x] Cruce entre expansiones `[CREAR]`
 
 ### 1.8 Búsqueda, filtros y orden
 
-- [ ] Buscador `[CREAR]`
-- [ ] Filtros por estado, idioma, extras y disponibilidad `[CREAR]`
-- [ ] Orden por precio, €/sobre, nombre, fecha y prioridad `[CREAR]`
-- [ ] Combinación y contador `[CREAR]`
-- [ ] Limpiar filtros y estado vacío `[CREAR]`
-- [ ] Persistir filtros/vista `[CREAR]`
+> Hecho en `search-filter-sort` (PR #26).
+
+- [x] Buscador `[CREAR]`
+- [x] Filtros por estado, idioma, extras y disponibilidad `[CREAR]`
+- [x] Orden por precio, €/sobre, nombre, fecha y prioridad `[CREAR]`
+- [x] Combinación y contador `[CREAR]`
+- [x] Limpiar filtros y estado vacío `[CREAR]`
+- [x] Persistir filtros/vista `[CREAR]`
 
 ### 1.9 Calendario y noticias
 
-- [ ] Calendario mensual `[CREAR]`
-- [ ] Entradas del catálogo y del usuario `[CREAR]`
-- [ ] Añadir/ocultar entradas `[CREAR]`
-- [ ] Noticias del catálogo `[CREAR]`
-- [ ] Añadir/ocultar noticias `[CREAR]`
-- [ ] Apertura segura en pestaña nueva `[CREAR]`
+> Hecho en `calendar-news` (PR #31). Falta mirar a ojo las dos páginas con el fundido entre pantallas.
+
+- [x] Calendario mensual `[CREAR]`
+- [x] Entradas del catálogo y del usuario `[CREAR]`
+- [x] Añadir/ocultar entradas `[CREAR]`
+- [x] Noticias del catálogo `[CREAR]`
+- [x] Añadir/ocultar noticias `[CREAR]`
+- [x] Apertura segura en pestaña nueva `[CREAR]`
 
 ### 1.10 Herramientas
 
@@ -222,14 +234,14 @@ actualizado: 2026-12-10
 - [ ] Importar con validación y confirmación `[CREAR]`
 - [ ] Reset de expansión `[CREAR]`
 - [x] Fusión de datos semilla por `rev` `[CREAR]`
-- [ ] Manejo de cuota/errores `[CREAR]`
-- [ ] Tests de migración e import `[CREAR]`
+- [x] Manejo de cuota/errores `[CREAR]` — errores al guardar controlados y avisados
+- [ ] Tests de migración e import `[CREAR]` — migración hecha; importar va en `import-export`
 
 ### 1.12 Imágenes
 
-- [ ] Prioridad subida > URL > asset > defecto `[CREAR]`
-- [ ] Subida con validación de tipo/tamaño `[CREAR]` — juegos y expansiones en `catalog-edit`; productos en `product-edit`, AC7, lista para integrar (ADR-038, ADR-041)
-- [ ] Cambiar/quitar imagen `[CREAR]`
+- [x] Prioridad subida > URL > asset > defecto `[CREAR]`
+- [x] Subida con validación de tipo/tamaño `[CREAR]` — `catalog-edit` (PR #19) y `product-edit` (PR #21)
+- [x] Cambiar/quitar imagen `[CREAR]`
 
 ### 1.13 i18n y accesibilidad
 
@@ -239,22 +251,22 @@ actualizado: 2026-12-10
 - [x] Cambio de idioma sin recargar
 - [x] Persistencia del idioma
 - [x] Revisión de teclado, foco, contraste y ARIA — automática y manual (T019)
-- [ ] Anuncios de carga/error/confirmación
+- [ ] Anuncios de carga/error/confirmación — hay anuncios en varias pantallas; la revisión completa va en `i18n-a11y`
 - [ ] Comando `/i18n-audit` en CI
 
 ### 1.14 SEO/GEO base
 
 > `bootstrap` entrega los metadatos mínimos de `/`. JSON-LD, sitemap, robots, rutas de catálogo y CWV van en `seo-geo-base` (ADR-025).
 
-- [ ] Configurar prerender/SSG de rutas públicas — hecho para `/`; el resto va en `seo-geo-base`
+- [x] Configurar prerender/SSG de rutas públicas — portada, juegos y expansiones; marcas, calendario y noticias se pintan en el navegador
 - [ ] `SeoService` con title, description, canonical, OG, Twitter y noindex — title, description, canonical, OG y noindex del 404 sí; Twitter queda fuera de `bootstrap`
 - [x] Una sola URL para ambos idiomas, sin `hreflang` (ADR-029)
-- [ ] Rutas privadas con `noindex` y fuera del sitemap
+- [ ] Rutas privadas con `noindex` y fuera del sitemap — `noindex` en marcas, calendario y noticias; falta el sitemap
 - [ ] `sitemap.xml` generado desde rutas públicas
 - [ ] `robots.txt` con `Sitemap:` y política de bots
 - [ ] JSON-LD: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList`, `Dataset`
 - [ ] Sin `Product`, `Offer`, valoraciones inventadas ni `FAQPage` `[ADAPTAR]`
-- [ ] Páginas de juego y expansión prerenderizadas desde el catálogo
+- [x] Páginas de juego y expansión prerenderizadas desde el catálogo
 - [ ] Presupuesto de Core Web Vitals y medición
 - [ ] Comando `/seo-audit` en CI
 - [x] Verificar que el HTML inicial contiene H1 y contenido principal
@@ -280,8 +292,8 @@ actualizado: 2026-12-10
 
 > Estado de `bootstrap`: lint, build, unitarios, E2E, a11y automática, metadatos y secretos en verde; revisión adversarial hecha. Cierre T021 verificado e integrado en `develop` (PR #1).
 
-- [ ] Tests unitarios de dominio y stores — todavía no hay dominio de producto
-- [x] E2E de flujos críticos — portada y 404 de `bootstrap`
+- [x] Tests unitarios de dominio y stores
+- [x] E2E de flujos críticos — catálogo, hallazgos, marcas, filtros, calendario y noticias
 - [x] Lint, build y tests en verde
 - [ ] SEO técnico en verde (metadatos, canonical, JSON-LD, sitemap, robots, noindex) — metadatos y canonical sí; el resto va en `seo-geo-base`
 - [x] Revisión de seguridad `[RSC]`
@@ -331,7 +343,7 @@ actualizado: 2026-12-10
 
 ## Orden recomendado de las primeras specs
 
-> `angular-22` (§1.0) está integrada. `calendar-news` está hecha en `feature/calendar-news` y falta integrarla.
+> `angular-22` (§1.0) está integrada. Del 1 al 9 están integradas en `develop`; la siguiente es `tools`.
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.
@@ -343,9 +355,10 @@ actualizado: 2026-12-10
 8. `search-filter-sort`.
 9. `calendar-news`.
 10. `tools`.
-11. `import-export`.
-12. `i18n-a11y`.
-13. `seo-geo-base`.
-14. `dark-theme` — tema oscuro por defecto.
-15. `visual-review` — revisión visual final y sus tareas de mejora.
-16. `pwa-release`.
+11. `product-copy-move` — copiar y mover un producto a otra expansión (ADR-038).
+12. `import-export`.
+13. `i18n-a11y`.
+14. `seo-geo-base`.
+15. `dark-theme` — tema oscuro por defecto.
+16. `visual-review` — revisión visual final y sus tareas de mejora.
+17. `pwa-release`.

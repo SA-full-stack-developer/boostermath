@@ -114,4 +114,4 @@ Decisiones no obvias:
 - Traído `develop` en `e5d6905` (con `angular-22`). Choques resueltos en el índice, las decisiones y `catalog.repository.ts`.
 - Las decisiones de esta feature pasan a ADR-052, ADR-053 y ADR-054; ADR-051 es la de Angular.
 - Un revisor sobre la resolución: sin hallazgos. [Verificación](../verifications/calendar-news-2026-12-11.md).
-- Siguiente paso: PR contra `develop`; el merge es del usuario.
+- PR #31 integrada en `develop` (`1fe8539`).
