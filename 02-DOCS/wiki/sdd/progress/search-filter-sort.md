@@ -101,3 +101,27 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - `review-after` — «Dentro del ideal» de un producto sin sobres ni hallazgos: la spec evalúa el PVP como si se escribiera, así que cuenta como dentro del ideal (0 % sobre el PVP). Se sigue la spec; el usuario puede pedir excluirlos.
 - `review-after` — El E2E de `marks` AC9 pasa a esperar el foco en el contador mientras quedan tarjetas (AC15 de esta spec); era una elección del plan de `marks`, no de su spec.
 - `review-after` — `PRODUCT_LANGUAGES` se mueve de `features/catalog/product-edit.types.ts` a `core/data/product.ts` para ordenar los idiomas en `core` sin duplicar la lista.
+- `review-after` — Decisión del usuario (2026-12-10): al añadir un producto que no cumple la búsqueda o los filtros, se borran también los filtros guardados que la ficha no ofrece (L123).
+- `review-after` — Decisión del usuario (2026-12-10): si una tarjeta cambia de puesto, el foco se queda en el mismo botón; si ya no existe, va al contador (AC15b).
+- `review-after` — Decisión del usuario (2026-12-10): con ratón o táctil la página no salta detrás de la tarjeta; con teclado la sigue (AC15b).
+- `parked` — L132 y L133: si la tarjeta baja un solo puesto y el botón no pierde el foco, con teclado la página no lo sigue y con ratón salta. AC15b en FAIL en ese caso. El usuario acepta llevarlo a la PR (2026-12-10, «PR con el fallo anotado»).
+
+## Pausa por limite de uso, 2026-12-10 (resuelta)
+
+Resuelta: `verify` y la revisión de cierre se completaron. Ver «Cierre».
+
+## Cierre — 2026-12-10
+
+- Revisión de cierre en tres rondas: L122 y L124 a L129 arreglados en `cbc8ceb`, L123 intencionado, L130 y L131 arreglados en `69f9b2a`, L132 y L133 aparcados.
+- `verify` r3 sobre `69f9b2a`: puerta automática en verde (646 unitarios, 208 E2E, 49 de accesibilidad, 0 vulnerabilidades); veredicto FAIL por AC15b, aceptado por el usuario.
+- Queda: `opencode run --command documentar search-filter-sort --auto`, commit, push y PR contra `develop` con el fallo anotado.
+
+## Documentación — 2026-12-10
+
+- Estado: implementación T001–T007 hecha; revisión de cierre en tres rondas con L132 y L133 aparcados; `verify` r3 con la puerta automática en verde y AC15b en FAIL, aceptado por el usuario. Rama `feature/search-filter-sort` con 16 commits sobre `431380d`; sin PR abierta, **lista para integrar**.
+- Decidido: ADR-049 (alcance) y ADR-050 (clave `boostermath.v2.list-filters`, lógica pura en `core`, panel genérico en `shared/ui`), aprobadas. Decisiones del usuario del 2026-12-10 sobre AC15b (foco y desplazamiento), AC16b y AC23 (el quitado borra también los filtros guardados no ofrecidos).
+- Archivos tocados en la rama: `02-DOCS/wiki/` (índice, arquitectura §5.2, ADR-049 y ADR-050, spec, plan, análisis, progreso, revisión y tres verificaciones con capturas); `src/` (filtros y orden puros, precio, repositorio, panel, consulta de lista, foco, páginas de ficha y marcas, textos es/en, estilos); `e2e/` (recorridos funcionales y de accesibilidad); `tools/check-meta.mjs`.
+- Pendiente: abrir la PR contra `develop` (no se ha hecho commit ni push en esta pasada de documentación, como manda su comando); cerrar en la cola los `review-after` y los `parked` L132 y L133.
+- Vault sincronizado: índice, arquitectura y decisiones, los documentos canónicos de la lista tocados en la rama.
+- Siguiente paso: revisar estos documentos, hacer commit y push, y abrir la PR contra `develop` con AC15b anotado.
+- Nota: OpenCode 2.5.1 ya no admite `opencode run --command`. Se ejecutó `opencode run --agent build --auto` con el texto de `.opencode/command/documentar.md`. Falta actualizar `AGENTS.md` en un cambio aparte.
