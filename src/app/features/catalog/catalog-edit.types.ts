@@ -1,9 +1,8 @@
 import { SchemaPath, SchemaPathTree, validate } from '@angular/forms/signals';
+import { NAME_LIMIT } from '@core/data/catalog';
 import { GameFields } from '@core/data/library-edit';
 import { isDay } from '@core/utils/day';
 import { isUploadedImage, isWebLink } from '@core/utils/safe-url';
-
-export const NAME_LIMIT = 120;
 
 export const GAME_ICONS = [
   '⚡',

@@ -1,0 +1,54 @@
+import { grid, longDay, monthLabel, monthOf, shift, weekdays } from './month';
+
+describe('month', () => {
+  it('AC2 reads the month of a day', () => {
+    expect(monthOf('2026-11-06')).toEqual({ year: 2026, month: 11 });
+  });
+
+  it('AC3 moves across years', () => {
+    expect(shift({ year: 2026, month: 12 }, 1)).toEqual({ year: 2027, month: 1 });
+    expect(shift({ year: 2026, month: 1 }, -1)).toEqual({ year: 2025, month: 12 });
+    expect(shift({ year: 2026, month: 5 }, 0)).toEqual({ year: 2026, month: 5 });
+  });
+
+  it('AC2 builds weeks that start on Monday', () => {
+    const weeks = grid({ year: 2026, month: 11 });
+    expect(weeks.every((week) => week.length === 7)).toBe(true);
+    expect(weeks[0]).toEqual([null, null, null, null, null, null, '2026-11-01']);
+    expect(weeks.at(-1)).toEqual(['2026-11-30', null, null, null, null, null, null]);
+    expect(weeks.flat().filter(Boolean)).toHaveLength(30);
+  });
+
+  it.each([
+    [{ year: 2027, month: 2 }, 28, 4],
+    [{ year: 2028, month: 2 }, 29, 5],
+    [{ year: 2026, month: 12 }, 31, 5],
+  ])('AC2 holds every day of %j', (month, days, weeks) => {
+    expect(grid(month).flat().filter(Boolean)).toHaveLength(days);
+    expect(grid(month)).toHaveLength(weeks);
+  });
+
+  it('AC17 names the month in each language', () => {
+    expect(monthLabel({ year: 2026, month: 11 }, 'es')).toBe('noviembre de 2026');
+    expect(monthLabel({ year: 2026, month: 11 }, 'en')).toBe('November 2026');
+  });
+
+  it('AC17 names the days from Monday to Sunday in each language', () => {
+    expect(weekdays('es').map(({ long }) => long)).toEqual([
+      'lunes',
+      'martes',
+      'miércoles',
+      'jueves',
+      'viernes',
+      'sábado',
+      'domingo',
+    ]);
+    expect(weekdays('en')[0]).toEqual({ short: 'Mon', long: 'Monday' });
+    expect(weekdays('en')[6]).toEqual({ short: 'Sun', long: 'Sunday' });
+  });
+
+  it('AC4 writes the long date without moving the day', () => {
+    expect(longDay('2026-11-06', 'es')).toBe('viernes, 6 de noviembre de 2026');
+    expect(longDay('2026-11-06', 'en')).toMatch(/^Friday,? 6 November 2026$/);
+  });
+});

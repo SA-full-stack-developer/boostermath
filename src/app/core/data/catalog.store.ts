@@ -2,7 +2,7 @@ import { Injectable, computed, inject } from '@angular/core';
 import { rxResource, toObservable } from '@angular/core/rxjs-interop';
 import { filter, firstValueFrom } from 'rxjs';
 import { CatalogExpansion } from './catalog';
-import { CatalogRepository } from './catalog.repository';
+import { CALENDAR_FILE, CatalogRepository, NEWS_FILE } from './catalog.repository';
 import { viewExpansion } from './expansion-view';
 import { viewGames } from './library-view';
 import { UserDataRepository } from './user-data.repository';
@@ -20,6 +20,10 @@ export class CatalogStore {
     games: this._catalog()?.games ?? [],
     expansions: this._catalog()?.expansions ?? [],
   }));
+  readonly calendar = computed(() => this._catalog()?.calendar ?? []);
+  readonly news = computed(() => this._catalog()?.news ?? []);
+  readonly hasCalendarFailed = computed(() => !!this._catalog()?.missing.includes(CALENDAR_FILE));
+  readonly hasNewsFailed = computed(() => !!this._catalog()?.missing.includes(NEWS_FILE));
   readonly isLoading = this._resource.isLoading;
   readonly hasFailed = computed(() => this._catalog()?.hasGames === false);
   readonly isPartial = computed(() => this._catalog()?.hasAllExpansions === false);

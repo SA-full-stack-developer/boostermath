@@ -1,4 +1,4 @@
-import { CatalogExpansion, readInfo, readReleases } from '@core/data/catalog';
+import { CatalogExpansion, readInfo, readReleases, DEFAULT_ENTRY_COLOR } from '@core/data/catalog';
 import { findingKey, readFinding } from '@core/data/finding';
 import { ProductFields, changedFields, parseProducts } from '@core/data/product';
 import { ExpansionData, ProductData } from '@core/data/user-data';
@@ -262,7 +262,7 @@ export const convertLegacy = (legacy: Legacy, catalog: Catalog) => {
         id,
         date: d,
         title: t,
-        color: c ?? '#2563eb',
+        color: c ?? DEFAULT_ENTRY_COLOR,
       })),
       hidden: cal.hidden ?? [],
     },

@@ -12,6 +12,8 @@ import { safeImage, safeLink } from '@core/utils/safe-url';
 import { Finding, isRawFinding, readFinding } from './finding';
 import { ProductFields, parseProducts } from './product';
 
+export const NAME_LIMIT = 120;
+export const DEFAULT_ENTRY_COLOR = '#2563eb';
 export const DEFAULT_RATES = { CNY: 7.5, JPY: 177.5, KRW: 1499, TWD: 36.8, HKD: 8.83 };
 
 export const isRawRelease = (data: unknown): data is [string, string] =>
@@ -122,7 +124,7 @@ export const readGames = (raw: unknown) =>
 
 export const readCalendar = (raw: unknown) =>
   isRawCalendar(raw)
-    ? raw.map(({ d, t, c = '#2563eb' }) => ({ date: d, title: t, color: c }))
+    ? raw.map(({ d, t, c = DEFAULT_ENTRY_COLOR }) => ({ date: d, title: t, color: c }))
     : null;
 
 export const readNews = (raw: unknown) =>

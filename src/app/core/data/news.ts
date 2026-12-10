@@ -1,0 +1,44 @@
+import { parseWebLink } from '@core/utils/safe-url';
+import { NAME_LIMIT, readNews } from './catalog';
+import { removeOwn } from './own-list';
+import { NEWS } from './user-data';
+
+export { hideKey as hideSite, restoreHidden as restoreAll } from './own-list';
+
+export type News = typeof NEWS.initial;
+export type Site = News['mine'][number];
+export type NewsItem = ReturnType<typeof visibleSites>[number];
+
+type CatalogSites = NonNullable<ReturnType<typeof readNews>>;
+
+const domain = (href: string) => new URL(href).hostname.replace(/^www\./, '');
+
+const toItems = (sites: readonly Site[], isOwn: boolean) =>
+  sites.flatMap(({ name, url }) => {
+    const href = parseWebLink(url);
+    return href ? [{ key: url, name: name.trim() || domain(href), url, isOwn }] : [];
+  });
+
+export const visibleSites = (catalog: CatalogSites, saved: News) => [
+  ...toItems(
+    catalog.filter(({ url }) => !saved.hidden.includes(url)),
+    false,
+  ),
+  ...toItems(saved.mine, true),
+];
+
+export const hiddenCount = (catalog: CatalogSites, saved: News) =>
+  catalog.filter(({ url }) => saved.hidden.includes(url)).length;
+
+export const addSite = (saved: News, catalog: CatalogSites, fields: Site) => {
+  const href = parseWebLink(fields.url);
+  const name = fields.name.trim();
+  if (!href || name.length > NAME_LIMIT) return 'invalid';
+  if (visibleSites(catalog, saved).some(({ url }) => parseWebLink(url) === href)) {
+    return 'duplicate';
+  }
+  return { ...saved, mine: [...saved.mine, { name: name || domain(href), url: href }] };
+};
+
+export const removeSite = (saved: News, url: string) =>
+  removeOwn(saved, (site: Site) => site.url === url);
