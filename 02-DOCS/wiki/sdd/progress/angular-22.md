@@ -22,7 +22,7 @@ Poner el proyecto al día con Angular 22.0 a 22.3 y dejar escrito cómo seguir a
 | 1 | Regla escrita (arquitectura §10.12, ADR-051, `REVIEW.md`) | hecho | Texto en los tres documentos |
 | 2 | `@Service()` en los servicios | hecho | `check:fast` y `build` en verde; 646 unitarios y 80 de `tools`; sin `providedIn` en `src/` |
 | 3 | Comprobaciones del compilador (`strictUnclaimedEventNames`, `strictUnknownElements`) | hecho | `check:fast` y `build` en verde; con un error a propósito fallan con NG8030 y NG8001, y sin la opción compilan |
-| 4 | `injectAsync` para los editores | pendiente | |
+| 4 | `injectAsync` para los editores | descartado | Ahorro neto de unos 0,9 kB transferidos en la primera visita; ver la medida |
 | 5 | `@defer` | pendiente | |
 | 6 | `httpResource` | pendiente | |
 | 7 | Router: transiciones, `focusReset`, `scroll` | pendiente, preguntar antes | |
@@ -42,6 +42,17 @@ Poner el proyecto al día con Angular 22.0 a 22.3 y dejar escrito cómo seguir a
 - Seguridad: solo opciones de compilación; no cambia entrada, permisos ni dependencias.
 - Trazabilidad: sin comportamiento nuevo; ADR-051.
 - No ejecutados: formato de los documentos retocados después, e2e y `check` completo; van al cierre.
+
+## Medida de `injectAsync` (2026-12-10)
+
+Prototipo con `CatalogEditor`, el que más podía ganar, revertido después. Cifras transferidas estimadas.
+
+- Paquete inicial: de 110,94 a 111,64 kB (el soporte de `injectAsync` entra en él).
+- Portada, juego y expansión: unos 1,6 kB menos cada una. Neto en la primera visita: unos 0,9 kB, y es un máximo.
+- Coste: 21 llamadas pasarían a ser asíncronas, espera en el primer clic, error de carga con texto es/en y protección contra doble envío.
+- `@angular/forms` no sale del paquete de la ruta: lo usan los formularios.
+
+Se revisa si los editores crecen mucho.
 
 ## Apartado por no ser estable
 
@@ -63,4 +74,4 @@ Standalone, sin zone.js, `OnPush` por defecto, Signal Forms, `inject()`, `linked
 
 ## Siguiente paso
 
-Punto 4: medir `injectAsync`. Falta el `npm run check` completo, al cerrar.
+Punto 5: evaluar `@defer`. Falta el `npm run check` completo, al cerrar.
