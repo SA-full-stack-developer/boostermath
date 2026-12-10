@@ -2,6 +2,7 @@ import { Component, inject, input, linkedSignal, output } from '@angular/core';
 import { FormField, form, submit } from '@angular/forms/signals';
 import { CatalogExpansion } from '@core/data/catalog';
 import { FindingTarget } from '@core/data/finding-edit';
+import { PRODUCT_LANGUAGES } from '@core/data/product';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormModal } from '@shared/ui/form-modal/form-modal';
 import { SaveNotice } from '@shared/ui/save-notice/save-notice';
@@ -16,7 +17,6 @@ import {
   toFindingForm,
 } from '../finding-edit.types';
 import { FindingEditor } from '../finding-editor';
-import { PRODUCT_LANGUAGES } from '../product-edit.types';
 
 @Component({
   selector: 'app-finding-form',

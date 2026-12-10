@@ -18,3 +18,7 @@
   min-height: calc(var(--control-height) * 3);
   resize: vertical;
 }
+
+.text-field__input::-webkit-search-cancel-button {
+  appearance: none;
+}

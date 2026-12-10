@@ -38,4 +38,15 @@ describe('UserDataRepository', () => {
     expect(again.news.value().mine).toEqual([web]);
     expect(again.preferences.value()).toEqual({ isHelpOpen: false, hasSeenNotice: true });
   });
+
+  it('AC16 keeps the filters of the lists under their own key', () => {
+    const { listFilters } = TestBed.inject(UserDataRepository);
+    const chosen = { ...listFilters.value().favorite, sort: 'name' as const };
+    expect(localStorage.length).toBe(0);
+    expect(listFilters.save({ ...listFilters.value(), favorite: chosen })).toBe('saved');
+    expect(Object.keys(localStorage)).toEqual(['boostermath.v2.list-filters']);
+    TestBed.resetTestingModule();
+    const again = TestBed.inject(UserDataRepository).listFilters.value();
+    expect([again.favorite.sort, again.wished.sort]).toEqual(['name', 'list']);
+  });
 });

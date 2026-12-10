@@ -1,0 +1,27 @@
+@use 'mixins';
+
+.product-filter {
+  @include mixins.flex($gap: var(--space-small));
+
+  flex-direction: column;
+  margin-block: var(--space-medium);
+}
+
+.product-filter__row {
+  @include mixins.flex($gap: var(--space-small));
+
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.product-filter__search {
+  flex: 1 1 14rem;
+}
+
+.product-filter__empty {
+  margin: 0;
+}
+
+.product-filter__clear {
+  align-self: flex-start;
+}

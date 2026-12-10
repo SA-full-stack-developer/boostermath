@@ -1,10 +1,11 @@
 import { Component, ElementRef, input, viewChild, viewChildren } from '@angular/core';
 import { FieldState, FieldTree, FormField } from '@angular/forms/signals';
+import { PRODUCT_LANGUAGES } from '@core/data/product';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FieldError } from '@shared/ui/field-error/field-error';
 import { SelectField } from '@shared/ui/select-field/select-field';
 import { TextField } from '@shared/ui/text-field/text-field';
-import { ExtraForm, PRODUCT_LANGUAGES } from '../product-edit.types';
+import { ExtraForm } from '../product-edit.types';
 
 @Component({
   selector: 'app-extras-field',

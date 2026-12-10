@@ -35,6 +35,7 @@ a {
 }
 
 input[type='text'],
+input[type='search'],
 input[type='url'],
 input[type='date'],
 select {
@@ -80,6 +81,15 @@ input[inputmode='decimal'] {
   border-color: var(--color-ko);
   background: var(--color-ko);
   color: var(--color-background);
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--color-link);
+  font-weight: var(--font-weight-bold);
+
+  &::before {
+    content: '✓ ' / '';
+  }
 }
 
 .product-list {

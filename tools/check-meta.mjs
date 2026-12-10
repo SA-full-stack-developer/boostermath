@@ -56,6 +56,7 @@ const catalogPages = games.flatMap((game) => [
   ...game.expansions.map(({ id, name, csv }) => ({
     path: `juegos/${game.id}/${id}/`,
     heading: name,
+    isExpansion: true,
     names: csv
       .split('\n')
       .filter((line) => line.trim() && !line.startsWith('#'))
@@ -63,7 +64,7 @@ const catalogPages = games.flatMap((game) => [
   })),
 ]);
 
-const checkCatalogPage = ({ path, heading, names }) => {
+const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
   const file = `${path}index.html`;
   if (!existsSync(new URL(file, DIST))) return [`${file}: missing`];
   const page = readPage(file);
@@ -76,6 +77,8 @@ const checkCatalogPage = ({ path, heading, names }) => {
   const [title = ''] = page.title;
   const [description = ''] = page.description;
   const url = HOME_URL + path;
+  const count = document.getElementById('product-count')?.textContent.trim();
+  const expectedCount = names.length === 1 ? '1 producto' : `${names.length} productos`;
   return [
     [page.lang === 'es', 'is not in Spanish'],
     [isDeepStrictEqual(headings, [heading]), `has the headings ${JSON.stringify(headings)}`],
@@ -94,6 +97,8 @@ const checkCatalogPage = ({ path, heading, names }) => {
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
     [!html.includes('class="finding-list__item"'), 'publishes findings'],
     [!document.querySelector('main [aria-pressed="true"]'), 'publishes marks'],
+    [!isExpansion || isDeepStrictEqual(listed, names), 'does not follow the catalog order'],
+    [!isExpansion || !names.length || count === expectedCount, `has the count "${count}"`],
   ].flatMap(([isRight, problem]) => (isRight ? [] : [`${file}: ${problem}`]));
 };
 

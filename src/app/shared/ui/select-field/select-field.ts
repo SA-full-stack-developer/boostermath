@@ -11,6 +11,7 @@ import { FieldControl } from '../field-control';
 export class SelectField extends FieldControl {
   readonly options = input.required<readonly string[]>();
   readonly emptyLabel = input('');
+  readonly labels = input<Readonly<Record<string, string>>>({});
 
   protected readonly choices = computed(() => {
     const options = this.options();

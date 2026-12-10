@@ -1,7 +1,6 @@
+import { foldText } from './fold-text';
+
 export const nameKey = (name: string) =>
-  name
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
+  foldText(name)
     .match(/[\p{L}\p{N}]+/gu)
     ?.join('-') ?? '';
