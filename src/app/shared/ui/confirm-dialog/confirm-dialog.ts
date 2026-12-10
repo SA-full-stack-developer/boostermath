@@ -6,7 +6,6 @@ import { FormModal } from '../form-modal/form-modal';
   selector: 'app-confirm-dialog',
   imports: [FormModal, TranslatePipe],
   templateUrl: './confirm-dialog.html',
-  styleUrl: './confirm-dialog.scss',
 })
 export class ConfirmDialog {
   readonly heading = input.required<string>();

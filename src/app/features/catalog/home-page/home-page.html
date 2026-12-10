@@ -29,7 +29,13 @@
     }
   </div>
   <app-save-notice [result]="outcome.result()" />
-  @if (isCreating()) {
-    <app-game-form (closed)="isCreating.set(false)" />
+  @defer (when isCreating(); prefetch on idle) {
+    @if (isCreating()) {
+      <app-game-form (closed)="isCreating.set(false)" />
+    }
+  } @error {
+    @if (isCreating()) {
+      <app-load-error-dialog (closed)="isCreating.set(false)" />
+    }
   }
 </main>

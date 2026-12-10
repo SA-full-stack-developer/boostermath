@@ -23,7 +23,7 @@ Poner el proyecto al día con Angular 22.0 a 22.3 y dejar escrito cómo seguir a
 | 2 | `@Service()` en los servicios | hecho | `check:fast` y `build` en verde; 646 unitarios y 80 de `tools`; sin `providedIn` en `src/` |
 | 3 | Comprobaciones del compilador (`strictUnclaimedEventNames`, `strictUnknownElements`) | hecho | `check:fast` y `build` en verde; con un error a propósito fallan con NG8030 y NG8001, y sin la opción compilan |
 | 4 | `injectAsync` para los editores | descartado | Ahorro neto de unos 0,9 kB transferidos en la primera visita; ver la medida |
-| 5 | `@defer` | pendiente | |
+| 5 | `@defer` en los formularios de edición, con precarga | hecho | `check:fast`, `check:e2e` (210), `check:a11y` (49), `check:i18n`, `check:secrets`, `build` y formato en verde; revisado. `npm audit` sin completar por un fallo de red (dependencias sin cambios): repetir al cerrar |
 | 6 | `httpResource` | pendiente | |
 | 7 | Router: transiciones, `focusReset`, `scroll` | pendiente, preguntar antes | |
 
@@ -54,6 +54,17 @@ Prototipo con `CatalogEditor`, el que más podía ganar, revertido después. Cif
 
 Se revisa si los editores crecen mucho.
 
+## `@defer` en los formularios (2026-12-10)
+
+Elegido por el usuario: con precarga (`prefetch on idle`). Diez usos de seis formularios; `confirm-dialog` no.
+
+- JS del primer render, kB sin comprimir: portada de 483,6 a 424,7; juego de 495,9 a 432,3; expansión de 562,9 a 493,3; favoritos de 542,3 a 476,6.
+- `@angular/forms` ya no entra en el primer render; se baja en reposo. El paquete inicial del build sube de 403,45 a 410,57 kB.
+- Nuevo `app-load-error-dialog` (es/en) y bloque global `.form-message`.
+- Revisión: un `should-fix` corregido (estilo duplicado).
+- Aceptado: si se abre antes de acabar la precarga y se pulsa fuera mientras carga, el foco queda en `body`; en ese mismo hueco, dos botones distintos pueden abrir dos diálogos apilados.
+- Cambio de conducta: tras «Añadir su primer hallazgo» y Cancelar, el foco va a «Añadir producto», no al título.
+
 ## Apartado por no ser estable
 
 - `@boundary` y recursos de ruta (22.2 y 22.3): versión preliminar según fuentes de terceros; confirmar al revisarlo.
@@ -74,4 +85,4 @@ Standalone, sin zone.js, `OnPush` por defecto, Signal Forms, `inject()`, `linked
 
 ## Siguiente paso
 
-Punto 5: evaluar `@defer`. Falta el `npm run check` completo, al cerrar.
+Punto 6: evaluar `httpResource`. Falta el `npm run check` completo, al cerrar.

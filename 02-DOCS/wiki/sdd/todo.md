@@ -112,7 +112,7 @@ actualizado: 2026-12-10
 - [x] `@Service()` en los servicios
 - [x] Comprobaciones nuevas del compilador
 - [x] `injectAsync` para los editores: medido y descartado
-- [ ] Evaluar `@defer`
+- [x] `@defer` con precarga en los formularios
 - [ ] Evaluar `httpResource`
 - [ ] Router: transiciones, `focusReset` y `scroll` (preguntar antes)
 

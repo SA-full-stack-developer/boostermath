@@ -22,13 +22,27 @@
       }
     </div>
     <app-save-notice [result]="outcome.result()" />
-    @switch (dialog()) {
-      @case ('edit') {
+    @let isEditing = dialog() === 'edit';
+    @defer (when isEditing; prefetch on idle) {
+      @if (isEditing) {
         <app-game-form [game]="game" (closed)="dialog.set(null)" />
       }
-      @case ('expansion') {
+    } @error {
+      @if (isEditing) {
+        <app-load-error-dialog (closed)="dialog.set(null)" />
+      }
+    }
+    @let isAddingExpansion = dialog() === 'expansion';
+    @defer (when isAddingExpansion; prefetch on idle) {
+      @if (isAddingExpansion) {
         <app-expansion-form [gameId]="game.id" (closed)="dialog.set(null)" />
       }
+    } @error {
+      @if (isAddingExpansion) {
+        <app-load-error-dialog (closed)="dialog.set(null)" />
+      }
+    }
+    @switch (dialog()) {
       @case ('remove') {
         @if (game.isOwn) {
           <app-confirm-dialog

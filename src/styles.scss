@@ -124,6 +124,10 @@ input[inputmode='decimal'] {
   gap: var(--space-small);
 }
 
+.form-message {
+  margin-top: 0;
+}
+
 .form-error {
   color: var(--color-ko);
   font-size: var(--font-size-small);

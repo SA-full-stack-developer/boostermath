@@ -7,6 +7,7 @@ import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';
 import { SaveNotice, SaveResult } from '@shared/ui/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
@@ -21,6 +22,7 @@ import { ProductCount } from '../product-count/product-count';
 @Component({
   selector: 'app-game-page',
   imports: [
+    LoadErrorDialog,
     ConfirmDialog,
     DayPipe,
     ExpansionForm,

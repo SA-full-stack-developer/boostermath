@@ -1,0 +1,8 @@
+<app-form-modal [heading]="'common.form.loadFailed' | translate" (closed)="closed.emit()">
+  <p class="form-message">{{ 'common.form.reload' | translate }}</p>
+  <div class="form-actions">
+    <button type="button" class="button" (click)="closed.emit()">
+      {{ 'common.form.close' | translate }}
+    </button>
+  </div>
+</app-form-modal>
