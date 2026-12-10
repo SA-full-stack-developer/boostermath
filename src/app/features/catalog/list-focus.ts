@@ -1,4 +1,5 @@
-import { DOCUMENT, Directive, ElementRef, afterRenderEffect, inject, input } from '@angular/core';
+import { DOCUMENT, Directive, ElementRef, afterEveryRender, inject, input } from '@angular/core';
+import { InputModality } from '@shared/ui/input-modality';
 
 @Directive({
   selector: '[appListFocus]',
@@ -8,23 +9,26 @@ export class ListFocus {
   readonly appListFocus = input.required<readonly string[]>();
 
   private readonly _document = inject(DOCUMENT);
+  private readonly _modality = inject(InputModality);
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
   private _focused: { productId: string; element: HTMLElement; position: number } | null = null;
+  private _shown: readonly string[] = [];
 
   constructor() {
-    afterRenderEffect(() => {
-      const shown = this.appListFocus();
+    afterEveryRender(() => {
+      this._shown = this.appListFocus();
       const focused = this._focused;
       if (!focused) return;
-      const position = shown.indexOf(focused.productId);
-      if (position === focused.position) return;
+      const position = this._shown.indexOf(focused.productId);
+      const hasMoved = position !== focused.position;
       focused.position = position;
-      if (position < 0) this._focused = null;
       const { activeElement, body } = this._document;
+      if (activeElement === focused.element) return;
+      this._focused = null;
       const title = this._document.querySelector('h1');
-      if (activeElement && activeElement !== body && activeElement !== title) return;
-      if (position >= 0 && focused.element.isConnected) focused.element.focus();
-      else (this._document.getElementById('product-count') ?? title)?.focus();
+      if (!hasMoved || (activeElement && activeElement !== body && activeElement !== title)) return;
+      if (position >= 0 && focused.element.isConnected) this._modality.focus(focused.element);
+      else this._modality.focus(this._document.getElementById('product-count') ?? title);
     });
   }
 
@@ -32,7 +36,7 @@ export class ListFocus {
     const element = target as HTMLElement;
     const productId = element.closest('[data-product-id]')?.getAttribute('data-product-id');
     this._focused = productId
-      ? { productId, element, position: this.appListFocus().indexOf(productId) }
+      ? { productId, element, position: this._shown.indexOf(productId) }
       : null;
   }
 

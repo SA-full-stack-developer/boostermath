@@ -1,6 +1,7 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, inject, input, linkedSignal, output } from '@angular/core';
 import { readPriority } from '@core/data/marks';
 import { FieldError } from '@shared/ui/field-error/field-error';
+import { InputModality } from '@shared/ui/input-modality';
 
 export interface PriorityChange {
   value: number | null;
@@ -16,7 +17,6 @@ export interface PriorityChange {
     '(document:pointerdown)': 'press()',
     '(document:pointerup)': 'release()',
     '(document:pointercancel)': 'release()',
-    '(document:keydown)': 'useKeyboard()',
   },
 })
 export class PriorityField {
@@ -26,24 +26,19 @@ export class PriorityField {
   readonly valueChange = output<PriorityChange>();
 
   protected readonly isInvalid = linkedSignal({ source: this.value, computation: () => false });
-  private _isByPointer = false;
+  private readonly _modality = inject(InputModality);
   private _isPressed = false;
   private _pending: (() => void) | null = null;
 
   protected leave(field: HTMLInputElement, next: EventTarget | null) {
     const target = next instanceof HTMLElement ? next : null;
-    const keepFocus = this._isByPointer ? target : field;
+    const keepFocus = this._modality.isByPointer ? target : field;
     if (this._isPressed) this._pending = () => this.commit(field, keepFocus);
     else this.commit(field, keepFocus);
   }
 
   protected press() {
-    this._isByPointer = true;
     this._isPressed = true;
-  }
-
-  protected useKeyboard() {
-    this._isByPointer = false;
   }
 
   protected release() {

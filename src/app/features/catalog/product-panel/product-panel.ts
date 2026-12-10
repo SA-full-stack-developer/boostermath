@@ -17,6 +17,7 @@ import { PriceSettings } from '@core/domain/pricing/product-price';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
+import { InputModality } from '@shared/ui/input-modality';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { FindingEditor } from '../finding-editor';
 import { FindingForm } from '../finding-form/finding-form';
@@ -57,6 +58,7 @@ export class ProductPanel {
   private readonly _productEditor = inject(ProductEditor);
   private readonly _findingEditor = inject(FindingEditor);
   private readonly _document = inject(DOCUMENT);
+  private readonly _modality = inject(InputModality);
   private readonly _injector = inject(EnvironmentInjector);
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -83,7 +85,7 @@ export class ProductPanel {
     const { id } = this.row().product;
     const result = this._productEditor.setMark(this.expansion(), id, mark, isOn);
     if (this.outcome().settle(result))
-      this._afterRender(() => this._document.getElementById(`${id}:${mark}`)?.focus());
+      this._afterRender(() => this._modality.focus(this._document.getElementById(`${id}:${mark}`)));
   }
 
   protected changePriority({ value, keepFocus }: PriorityChange) {
@@ -91,7 +93,7 @@ export class ProductPanel {
     const result = this._productEditor.setPriority(this.expansion(), this.row().product.id, value);
     if (this.outcome().settle(result))
       this._afterRender(() => {
-        if (this._position() !== position) keepFocus?.focus();
+        if (this._position() !== position) this._modality.focus(keepFocus);
       });
   }
 

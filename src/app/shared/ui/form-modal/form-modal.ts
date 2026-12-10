@@ -9,6 +9,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { InputModality } from '../input-modality';
 
 @Component({
   selector: 'app-form-modal',
@@ -23,12 +24,13 @@ export class FormModal {
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _document = inject(DOCUMENT);
   private readonly _opener = this._document.activeElement;
+  private readonly _modality = inject(InputModality);
 
   constructor() {
     afterNextRender(() => this._dialog().nativeElement.showModal());
     this._destroyRef.onDestroy(() => {
       if (this._opener instanceof HTMLElement && this._opener.isConnected) {
-        this._opener.focus();
+        this._modality.focus(this._opener);
         return;
       }
       const title = this._document.querySelector('h1');

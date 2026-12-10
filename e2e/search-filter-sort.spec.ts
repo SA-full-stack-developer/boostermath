@@ -1,4 +1,4 @@
-import { Page, expect, test as base } from '@playwright/test';
+import { Locator, Page, expect, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -889,6 +889,164 @@ test('AC15b returns the focus to the button that opened the form of a moved card
   await dialog.getByRole('button', { name: 'Guardar' }).click();
   await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
   await expect(edit).toBeFocused();
+});
+
+const elevenFindings = () => [
+  finding(ELITE, 36),
+  ...Array.from({ length: 10 }, (_, index) => finding(ELITE, 360 + index)),
+];
+
+test('AC15b moves the focus to the count when saving a form removes the button', async ({
+  page,
+}) => {
+  await seed(page, {
+    products: [ELITE, SINGLE, BOOSTER],
+    findings: [
+      ...elevenFindings().map((found) => ({ ...found, language: 'ES' })),
+      finding(SINGLE, 8),
+      finding(BOOSTER, 9),
+    ],
+    filter: sortedByPrice,
+  });
+  await open(page);
+  await showFindings(page, ELITE.name, 11);
+  await pressWithKeyboard(page, 'Editar Tienda 36');
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Precio').fill('999');
+  await dialog.getByRole('button', { name: 'Guardar' }).press('Enter');
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
+  await expect(count(page)).toBeFocused();
+});
+
+test('AC15b moves the focus to the count when confirming removes the button', async ({ page }) => {
+  const box = product('Caja sin precio', { packs: 36 });
+  await seed(page, {
+    products: [box, SINGLE, BOOSTER],
+    findings: [finding(box, 36), finding(SINGLE, 8), finding(BOOSTER, 9)],
+    filter: sortedByPrice,
+  });
+  await open(page);
+  await showFindings(page, box.name, 1);
+  await card(page, box.name)
+    .getByRole('button', { name: /^Borrar hallazgo/ })
+    .press('Enter');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Borrar', exact: true })
+    .press('Enter');
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, box.name]);
+  await expect(count(page)).toBeFocused();
+});
+
+test('AC15b forgets a removed button before its card moves for another reason', async ({
+  page,
+}) => {
+  await seed(page, {
+    products: [ELITE, SINGLE],
+    findings: elevenFindings(),
+    filter: { sort: 'name' },
+  });
+  await open(page);
+  await showFindings(page, ELITE.name, 11);
+  await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
+  await expect(page.locator('body')).toBeFocused();
+  const other = await page.context().newPage();
+  await open(other);
+  await addProduct(other, 'Alfa');
+  await expect(headings(page)).toHaveText(['Alfa', ELITE.name, SINGLE.name]);
+  await expect(page.locator('body')).toBeFocused();
+});
+
+const scrollOf = (page: Page) => page.evaluate(() => scrollY);
+const nextFrames = (page: Page) =>
+  page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+
+async function openMovingCard(page: Page) {
+  await page.setViewportSize({ width: 1280, height: 300 });
+  await seed(page, {
+    products: [ELITE, SINGLE, BOOSTER],
+    findings: [
+      { ...finding(ELITE, 36), language: 'ES' },
+      finding(ELITE, 360),
+      finding(SINGLE, 8),
+      finding(BOOSTER, 9),
+    ],
+    filter: sortedByPrice,
+  });
+  await open(page);
+  await showFindings(page, ELITE.name, 2);
+}
+
+async function expectStillScreen(page: Page, act: () => Promise<void>, focused: Locator) {
+  const before = await scrollOf(page);
+  await act();
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
+  await expect(focused).toBeFocused();
+  await nextFrames(page);
+  expect(await scrollOf(page)).toBe(before);
+}
+
+const unavailable = (page: Page) =>
+  main(page).getByRole('button', { name: 'Marcar no disponible Tienda 36', exact: true });
+const available = (page: Page) =>
+  main(page).getByRole('button', { name: 'Marcar disponible Tienda 36', exact: true });
+
+test('AC15b does not scroll after a card moved with the mouse', async ({ page }) => {
+  await openMovingCard(page);
+  await unavailable(page).scrollIntoViewIfNeeded();
+  await expectStillScreen(page, () => unavailable(page).click(), available(page));
+});
+
+test('AC15b scrolls to a card moved with the keyboard', async ({ page }) => {
+  await openMovingCard(page);
+  await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
+  await expect(available(page)).toBeFocused();
+  await expect(available(page)).toBeInViewport();
+});
+
+test('AC15b does not scroll after a form saved with the mouse moves a card', async ({ page }) => {
+  await openMovingCard(page);
+  const edit = main(page).getByRole('button', { name: 'Editar Tienda 36', exact: true });
+  await edit.click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Precio').fill('999');
+  await expectStillScreen(
+    page,
+    () => dialog.getByRole('button', { name: 'Guardar' }).click(),
+    edit,
+  );
+});
+
+test('AC15b does not scroll after a priority left with the mouse moves a card', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 300 });
+  await seed(page, {
+    products: [ELITE, SINGLE, BOOSTER].map((own, index): Entry => [
+      own,
+      { isFavorite: true, priority: index + 1 },
+    ]),
+  });
+  await open(page, '/favorites');
+  const summary = card(page, ELITE.name).locator('summary').first();
+  await card(page, ELITE.name)
+    .getByRole('textbox', { name: /^Prioridad/ })
+    .fill('9');
+  await summary.scrollIntoViewIfNeeded();
+  await expectStillScreen(page, () => summary.click(), summary);
+});
+
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true });
+
+  test('AC15b does not scroll after a card moved with a tap', async ({ page }) => {
+    await openMovingCard(page);
+    await unavailable(page).scrollIntoViewIfNeeded();
+    await expectStillScreen(page, () => unavailable(page).tap(), available(page));
+  });
 });
 
 test('AC16 remembers sort and filters of each view apart', async ({ page }) => {
