@@ -2,6 +2,7 @@ import {
   PricedProduct,
   evaluateProduct,
   evaluateWrittenPrice,
+  priceFacts,
   priceLimits,
   pvpInEuros,
   scaleOf,
@@ -133,5 +134,68 @@ describe('evaluateWrittenPrice', () => {
     expect(evaluateWrittenPrice(product({ packs: 0 }), SETTINGS, 10)).toEqual(
       evaluate({ packs: 0 }, '10'),
     );
+  });
+});
+
+describe('priceFacts', () => {
+  const facts = (change: Partial<PricedProduct>, prices: number[]) =>
+    priceFacts(product(change), prices, SETTINGS);
+
+  it('AC6 takes the first finding price even if a later one is lower', () => {
+    expect(facts({}, [80, 40])).toEqual({
+      perPack: expect.closeTo(7.389),
+      pvpPerPack: expect.closeTo(5.161),
+      pvp: 59.95,
+      isIdeal: false,
+    });
+    expect(facts({}, [40, 80])).toMatchObject({
+      perPack: expect.closeTo(2.944),
+      isIdeal: true,
+    });
+  });
+
+  it('AC7 takes the recommended price without findings', () => {
+    expect(facts({}, [])).toEqual({
+      perPack: expect.closeTo(5.161),
+      pvpPerPack: expect.closeTo(5.161),
+      pvp: 59.95,
+      isIdeal: true,
+    });
+  });
+
+  it('AC7 judges a product without packs against its recommended price', () => {
+    const change = { packs: 0, pvp: { amount: 7200, currency: 'JPY' } };
+    expect(facts(change, [])).toEqual({
+      perPack: null,
+      pvpPerPack: null,
+      pvp: 40,
+      isIdeal: true,
+    });
+    expect(facts(change, [80])).toMatchObject({ perPack: null, isIdeal: false });
+  });
+
+  it('AC7 is never ideal without recommended price nor findings', () => {
+    expect(facts({ pvp: null }, [])).toEqual({
+      perPack: null,
+      pvpPerPack: null,
+      pvp: null,
+      isIdeal: false,
+    });
+  });
+
+  it('AC6 prices a finding without a recommended price', () => {
+    expect(facts({ pvp: null }, [40])).toEqual({
+      perPack: expect.closeTo(2.944),
+      pvpPerPack: null,
+      pvp: null,
+      isIdeal: true,
+    });
+  });
+
+  it('AC7 is not ideal when there is nothing to compare with', () => {
+    expect(facts({ packs: 0, pvp: null }, [10])).toMatchObject({
+      perPack: null,
+      isIdeal: false,
+    });
   });
 });

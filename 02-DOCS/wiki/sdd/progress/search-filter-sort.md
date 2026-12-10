@@ -22,6 +22,12 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - `analyze` hecho: [análisis](../analysis/search-filter-sort.md), GATE: PASS (1 MEDIUM corregido en el plan, 4 LOW aceptados).
 - Siguiente: `implement`, T001 y T003 en paralelo.
 
+## T001 — 2026-12-10
+
+- `foldText` (`core/utils/fold-text.ts`) y `priceFacts` (`core/domain/pricing/product-price.ts`) añadidos; `nameKey` usa `foldText` con la misma salida.
+- Rojo por aserción: 6 casos de `foldText` y 4 de `priceFacts` contra stubs; verde después. `npm run check` pasa.
+- El done-check `npx vitest run ...` necesita `--globals` y deja 2 fallos de `price-format.spec.ts` sin DOM (`document is not defined`); esas pruebas pasan con `npm test`.
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.
