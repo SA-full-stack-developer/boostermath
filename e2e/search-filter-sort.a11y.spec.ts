@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { Page, expect, test } from '@playwright/test';
+import { Locator, Page, expect, test } from '@playwright/test';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -41,6 +41,14 @@ const count = (page: Page) =>
     .getByRole('status')
     .filter({ hasText: /producto/ });
 
+const tabTo = async (page: Page, target: Locator) => {
+  for (let step = 0; step < 60; step++) {
+    await page.keyboard.press('Tab');
+    if (await target.evaluate((element) => element === document.activeElement)) break;
+  }
+  await expect(target).toBeFocused();
+};
+
 for (const width of [360, 1280]) {
   for (const path of LISTS) {
     test(`AC21 ${path} with the filters open passes the audit at ${width} px`, async ({ page }) => {
@@ -65,7 +73,7 @@ for (const path of LISTS) {
   }) => {
     await open(page, path);
     const total = (await count(page).innerText()).trim();
-    await search(page).focus();
+    await tabTo(page, search(page));
     await page.keyboard.type('etb 9');
     await expect(count(page)).toHaveText(/^\s*1 de /);
     await expect(search(page)).toBeFocused();
@@ -95,7 +103,7 @@ for (const path of LISTS) {
     await expect(count(page)).toHaveText(/ de /);
     await expect(favorites).toBeFocused();
     const clear = main(page).getByRole('button', { name: 'Quitar filtros' });
-    await clear.focus();
+    await tabTo(page, clear);
     await page.keyboard.press('Enter');
     await expect(search(page)).toBeFocused();
     await expect(count(page)).toHaveText(total);

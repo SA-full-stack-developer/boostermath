@@ -778,6 +778,9 @@ test('AC18 changes language without reloading and keeps search and filters', asy
   await expect(page.locator('body[data-same-page]')).toBeAttached();
   const englishSearch = main(page).getByRole('searchbox', { name: 'Search product' });
   const englishSort = main(page).getByRole('combobox', { name: 'Sort' });
+  const englishCount = main(page)
+    .getByRole('status')
+    .filter({ hasText: /product/ });
   await expect(englishSearch).toHaveValue('nada');
   await expect(englishSort).toHaveValue('name');
   await expect(englishSort.getByRole('option')).toHaveText([
@@ -811,19 +814,11 @@ test('AC18 changes language without reloading and keeps search and filters', asy
     '36 boosters',
   ]);
   await expect(optionNames(page, 'Extras')).toHaveText(['Coin', 'Playmat', 'Tin / box / display']);
-  await expect(
-    main(page)
-      .getByRole('status')
-      .filter({ hasText: /product/ }),
-  ).toHaveText('0 of 3 products');
+  await expect(englishCount).toHaveText('0 of 3 products');
   await expect(page.getByText('No product matches the search or the filters')).toBeVisible();
   await expect(main(page).getByRole('button', { name: 'Clear search' })).toBeVisible();
   await main(page).getByRole('button', { name: 'Remove filters' }).click();
-  await expect(
-    main(page)
-      .getByRole('status')
-      .filter({ hasText: /product/ }),
-  ).toHaveText('3 products');
+  await expect(englishCount).toHaveText('3 products');
   await expect(headings(page)).toHaveText([ELITE.name, TIN.name, SINGLE.name]);
 });
 
