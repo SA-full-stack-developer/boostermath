@@ -25,3 +25,11 @@ Decisiones no obvias:
 - `visibleSites` descarta cualquier enlace guardado que no sea `http`/`https`.
 - `Day` y `Hex` del plan son `string`; no se crean alias.
 - Para T002: si se añade como propia una web del catálogo oculta y luego se restaura, dos filas comparten `key`; la lista debe distinguirlas por `isOwn` y `key`.
+
+### Correcciones de la revisión de T001 — 2026-12-10
+
+- F1: la regla de ocultas del catálogo (visibles y contador) vive en `splitHidden` de `core/data/own-list.ts`. Las ocultas de juegos de la biblioteca son otro código, anterior a la feature, y no se tocan.
+- F3: `month.ts` construye las fechas con `setUTCFullYear`; los años 0-99 ya no saltan a 19xx.
+- F2: las pruebas de `localDay` y `longDay` fijan su zona horaria; las dos mutaciones fallan también con `TZ=UTC`.
+- Controles: `check:fast` pasa; `check:secrets` sin fugas; `check:e2e`, `check:i18n`, `check:a11y`, `check:meta` y `npm audit` no ejecutados en esta ronda (sin pantalla, textos, editores ni dependencias tocados).
+- rsc risk: tier 2 (ruta migrations, 2 líneas); un revisor por tarea según AGENTS.md, panel de tres refutadores en el cierre; aprobación humana en la integración de la PR.

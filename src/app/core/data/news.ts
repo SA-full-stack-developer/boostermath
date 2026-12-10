@@ -1,6 +1,6 @@
 import { parseWebLink } from '@core/utils/safe-url';
 import { NAME_LIMIT, readNews } from './catalog';
-import { removeOwn } from './own-list';
+import { removeOwn, splitHidden } from './own-list';
 import { NEWS } from './user-data';
 
 export { hideKey as hideSite, restoreHidden as restoreAll } from './own-list';
@@ -11,6 +11,8 @@ export type NewsItem = ReturnType<typeof visibleSites>[number];
 
 type CatalogSites = NonNullable<ReturnType<typeof readNews>>;
 
+const siteKey = ({ url }: Site) => url;
+
 const domain = (href: string) => new URL(href).hostname.replace(/^www\./, '');
 
 const toItems = (sites: readonly Site[], isOwn: boolean) =>
@@ -20,15 +22,12 @@ const toItems = (sites: readonly Site[], isOwn: boolean) =>
   });
 
 export const visibleSites = (catalog: CatalogSites, saved: News) => [
-  ...toItems(
-    catalog.filter(({ url }) => !saved.hidden.includes(url)),
-    false,
-  ),
+  ...toItems(splitHidden(catalog, saved.hidden, siteKey).visible, false),
   ...toItems(saved.mine, true),
 ];
 
 export const hiddenCount = (catalog: CatalogSites, saved: News) =>
-  catalog.filter(({ url }) => saved.hidden.includes(url)).length;
+  splitHidden(catalog, saved.hidden, siteKey).hiddenCount;
 
 export const addSite = (saved: News, catalog: CatalogSites, fields: Site) => {
   const href = parseWebLink(fields.url);

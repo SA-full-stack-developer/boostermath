@@ -1,6 +1,8 @@
 import { grid, longDay, monthLabel, monthOf, shift, weekdays } from './month';
 
 describe('month', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it('AC2 reads the month of a day', () => {
     expect(monthOf('2026-11-06')).toEqual({ year: 2026, month: 11 });
   });
@@ -28,6 +30,13 @@ describe('month', () => {
     expect(grid(month)).toHaveLength(weeks);
   });
 
+  it('AC7 keeps the years below 100 as they are', () => {
+    const days = grid({ year: 26, month: 11 }).flat().filter(Boolean);
+    expect([days[0], days.at(-1)]).toEqual(['0026-11-01', '0026-11-30']);
+    expect(grid({ year: 26, month: 11 })[0].indexOf('0026-11-01')).toBe(6);
+    expect(monthLabel({ year: 26, month: 11 }, 'en')).toBe('November 26');
+  });
+
   it('AC17 names the month in each language', () => {
     expect(monthLabel({ year: 2026, month: 11 }, 'es')).toBe('noviembre de 2026');
     expect(monthLabel({ year: 2026, month: 11 }, 'en')).toBe('November 2026');
@@ -48,6 +57,7 @@ describe('month', () => {
   });
 
   it('AC4 writes the long date without moving the day', () => {
+    vi.stubEnv('TZ', 'Pacific/Pago_Pago');
     expect(longDay('2026-11-06', 'es')).toBe('viernes, 6 de noviembre de 2026');
     expect(longDay('2026-11-06', 'en')).toMatch(/^Friday,? 6 November 2026$/);
   });

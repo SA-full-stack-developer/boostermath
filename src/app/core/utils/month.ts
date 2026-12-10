@@ -7,6 +7,12 @@ const WEEK = Array.from({ length: 7 }, (_, index) => index);
 const format = (date: number | Date, language: Language, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(LOCALES[language], { ...options, timeZone: 'UTC' }).format(date);
 
+const utcDate = (year: number, month: number, day: number) => {
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
+  return date;
+};
+
 export const monthOf = (day: string) => {
   const [year, month] = day.split('-').map(Number);
   return { year, month };
@@ -18,18 +24,20 @@ export const shift = ({ year, month }: Month, delta: number) => {
 };
 
 export const grid = ({ year, month }: Month) => {
-  const gap = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7;
-  const length = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const gap = (utcDate(year, month, 1).getUTCDay() + 6) % 7;
+  const length = utcDate(year, month + 1, 0).getUTCDate();
   const cells = Array.from({ length: Math.ceil((gap + length) / 7) * 7 }, (_, index) =>
     index < gap || index >= gap + length
       ? null
-      : new Date(Date.UTC(year, month - 1, index - gap + 1)).toISOString().slice(0, 10),
+      : utcDate(year, month, index - gap + 1)
+          .toISOString()
+          .slice(0, 10),
   );
   return Array.from({ length: cells.length / 7 }, (_, week) => cells.slice(week * 7, week * 7 + 7));
 };
 
 export const monthLabel = ({ year, month }: Month, language: Language) =>
-  format(Date.UTC(year, month - 1, 1), language, { month: 'long', year: 'numeric' });
+  format(utcDate(year, month, 1), language, { month: 'long', year: 'numeric' });
 
 export const weekdays = (language: Language) =>
   WEEK.map((index) => {

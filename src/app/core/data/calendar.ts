@@ -1,7 +1,7 @@
 import { isDay } from '@core/utils/day';
 import { Month, monthOf } from '@core/utils/month';
 import { DEFAULT_ENTRY_COLOR, NAME_LIMIT, readCalendar } from './catalog';
-import { removeOwn } from './own-list';
+import { removeOwn, splitHidden } from './own-list';
 import { CALENDAR } from './user-data';
 
 export { hideKey as hideEntry, restoreHidden as restoreAll } from './own-list';
@@ -27,14 +27,14 @@ const toItem = ({ date, title, color }: CatalogEntry, key: string, isOwn: boolea
 
 export const visibleEntries = (catalog: readonly CatalogEntry[], saved: Calendar) =>
   [
-    ...catalog
-      .filter((entry) => !saved.hidden.includes(catalogKey(entry)))
-      .map((entry) => toItem(entry, catalogKey(entry), false)),
+    ...splitHidden(catalog, saved.hidden, catalogKey).visible.map((entry) =>
+      toItem(entry, catalogKey(entry), false),
+    ),
     ...saved.mine.map((entry) => toItem(entry, entry.id, true)),
   ].sort((first, second) => first.date.localeCompare(second.date));
 
 export const hiddenCount = (catalog: readonly CatalogEntry[], saved: Calendar) =>
-  catalog.filter((entry) => saved.hidden.includes(catalogKey(entry))).length;
+  splitHidden(catalog, saved.hidden, catalogKey).hiddenCount;
 
 const freeId = (mine: readonly OwnEntry[], base: string) => {
   let id = base;
