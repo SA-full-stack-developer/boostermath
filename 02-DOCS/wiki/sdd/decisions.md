@@ -68,6 +68,8 @@ actualizado: 2026-12-10
 | ADR-048 | Guardar la prioridad sin mover la tarjeta bajo el puntero | aprobada |
 | ADR-049 | Alcance de `search-filter-sort` | aprobada |
 | ADR-050 | Filtros guardados en una clave propia y lógica pura en `core` | aprobada |
+| ADR-051 | Alcance de `calendar-news` | aprobada |
+| ADR-052 | Calendario y noticias como dos features, con la lógica pura en `core` | aprobada |
 
 ---
 
@@ -858,6 +860,34 @@ actualizado: 2026-12-10
 **Consecuencias:** un contrato de datos nuevo, sin migración (la app antigua no guardaba filtros). Se documenta en arquitectura §5.2. El schema no está en `features/catalog/*.types.ts` (§2) por la regla de capas.
 
 **Alternativas:** subir `preferences` a versión 2 (mezcla datos de distinta vida y obliga a migrar); una clave por lista (cuatro claves para un mismo dato); guardar en la URL (descartado por ADR-049).
+
+---
+
+## ADR-051 — Alcance de `calendar-news`
+
+**Estado:** aprobada por el usuario (2026-12-10), en piloto automático, con la [spec](specs/calendar-news.md).
+
+**Contexto:** RF-060 a RF-063 y RF-070 a RF-072 piden un calendario mensual y una lista de webs de noticias, con añadidos propios y ocultación del catálogo (F17 y F18). La capa de datos ya lee `calendario.json` y `noticias.json` y ya migra `cal` y `news` de la app antigua a `boostermath.v2.calendar` y `boostermath.v2.news`.
+
+**Decisión:** dos páginas privadas, `/calendar` y `/news`, con enlace en la cabecera. El calendario muestra solo el archivo de calendario del catálogo y las entradas propias; las expansiones y productos con fecha no aparecen (P1). Bajo la rejilla se listan las entradas del mes visible y, al elegir un día, solo las de ese día (P2). Las entradas y webs propias se añaden y se quitan, sin edición; las del catálogo se ocultan y se restauran todas a la vez. Sin exportar, importar ni modo sin conexión.
+
+**Consecuencias:** el contrato de datos no cambia. Lo ocultado en la app antigua sigue oculto porque se conservan sus claves (`s|fecha|título` y el enlace). Una entrada del catálogo que cambia de fecha o título vuelve a verse.
+
+**Alternativas:** sumar las fechas de expansiones y productos propios, o calcularlo todo desde ellos (rompe lo ya ocultado); listar solo el día elegido, como la app antigua; listar las próximas salidas. Descartadas por el usuario.
+
+---
+
+## ADR-052 — Calendario y noticias como dos features, con la lógica pura en `core`
+
+**Estado:** aprobada (2026-12-10), en piloto automático, con el [plan](plans/calendar-news.md).
+
+**Contexto:** el §13 de arquitectura dibuja `calendar` y `news` como features. Las dos solo comparten patrones (ocultar, restaurar, añadir y quitar), no pantallas. El catálogo de fechas y webs ya se carga en `CatalogRepository`, pero `CatalogStore` no lo expone. Las definiciones guardadas viven en `core/data/user-data.ts`, y la lógica pura de datos del proyecto vive en `core/data` (ADR-050).
+
+**Decisión:** `features/calendar` y `features/news`, cada una con su página, su editor inyectable y su formulario. La mezcla, ocultación, alta y baja son funciones puras en `core/data/calendar.ts` y `core/data/news.ts`; la rejilla del mes y los nombres de mes y día, en `core/utils/month.ts`. `CatalogStore` expone las fechas, las webs y si se han podido cargar. El guardado atómico que repiten los editores pasa a `core/storage`.
+
+**Consecuencias:** se cumple §1 sin tocar `features/catalog`, salvo para usar el guardado común. La cabecera gana un grupo de enlaces. `check-meta` comprueba que las dos rutas no se prerenderizan.
+
+**Alternativas:** una sola feature `calendar-news` (mezcla dos dominios); la lógica dentro de cada feature (rompe la costumbre de `core/data` y deja la migración y la lógica en capas distintas).
 
 ---
 
