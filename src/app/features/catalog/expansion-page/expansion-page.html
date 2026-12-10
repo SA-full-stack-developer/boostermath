@@ -61,7 +61,7 @@
       @if (isAdding()) {
         <app-product-edit-form
           [expansion]="source"
-          (created)="createdId.set($event)"
+          (created)="showCreated($event)"
           (closed)="isAdding.set(false)"
         />
       }

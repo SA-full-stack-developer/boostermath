@@ -18,6 +18,7 @@ import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { Picture } from '@shared/ui/picture/picture';
 import { FindingAction, FindingEntry, FindingList } from '../finding-list/finding-list';
+import { injectPacksLabel } from '../packs-key';
 import { PriorityChange, PriorityField } from '../priority-field/priority-field';
 
 export type ProductAction = 'edit' | 'restore' | 'remove' | 'photo' | 'notes';
@@ -64,6 +65,8 @@ export class ProductItem {
 
   protected readonly interfaceLanguage = inject(LanguageService).language;
   protected readonly text = signal('');
+  private readonly _packsText = injectPacksLabel();
+  protected readonly packsLabel = computed(() => this._packsText(this.product().packs));
   protected readonly pvp = computed(() => pvpInEuros(this.product(), this.settings()));
   protected readonly limits = computed(() => priceLimits(this.product(), this.settings()));
   protected readonly result = computed(() =>

@@ -125,6 +125,12 @@ export class ExpansionPage {
     data.save({ ...data.value(), ...limits });
   }
 
+  protected showCreated(id: string) {
+    this.createdId.set(id);
+    if (!this.shownRows().some(({ product }) => product.id === id))
+      this.outcome.settle(this.query.clear());
+  }
+
   protected restore(id: string) {
     this.dialog.set(null);
     this.outcome.settle(this.editor.restoreExpansion(id));

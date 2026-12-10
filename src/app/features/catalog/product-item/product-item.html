@@ -16,17 +16,7 @@
   }
   <p class="product-item__line">
     <span class="product-item__fact">
-      @switch (item.packs) {
-        @case (0) {
-          {{ 'catalog.product.packsNone' | translate }}
-        }
-        @case (1) {
-          {{ 'catalog.product.packsOne' | translate }}
-        }
-        @default {
-          {{ 'catalog.product.packsMany' | translate: { count: item.packs } }}
-        }
-      }
+      {{ packsLabel() }}
     </span>
     <span class="product-item__fact">{{ item.language }}</span>
     @if (item.date | appDay: interfaceLanguage(); as day) {

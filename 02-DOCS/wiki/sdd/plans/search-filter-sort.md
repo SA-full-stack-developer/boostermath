@@ -190,16 +190,17 @@ app-product-filter (catalog)
   - buscador (app-text-field type search, nombre «Buscar producto») y botón de vaciar
   - selector «Ordenar» (app-select-field con labels traducidos)
   - filter-panel con los cuatro grupos; texto «Filtros» o «Filtros (n)»
-  - app-product-count [count]=total [shown]=shown
+  - app-product-count [count]=total [shown]=shown [isNarrowed]=query.isActive()
   - «Quitar filtros» si query.isActive(); al pulsarlo, clear() y foco al buscador
   - con shown = 0 y total > 0: «Ningún producto coincide con la búsqueda o los filtros»
     y «Quitar filtros»
   - cada guardado pasa por outcome.settle(result)
 
 product-count
-  in:  count: number; shown: number | null = null
-  - sin shown o shown = count: «N productos» / «1 producto»
-  - con shown < count: «X de N productos» / «X de 1 producto»
+  in:  count: number; shown: number | null = null; isNarrowed: boolean = false
+  - sin isNarrowed: «N productos» / «1 producto»
+  - con isNarrowed (búsqueda o filtros activos): «X de N productos» / «X de 1 producto»,
+    también cuando X = N
   - host role="status", tabindex="-1", id 'product-count'
 
 appListFocus (directiva sobre el contenedor de las listas)

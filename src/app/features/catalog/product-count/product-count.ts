@@ -11,7 +11,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   },
   template: `
     @let visible = shown() ?? count();
-    @if (visible < count()) {
+    @if (isNarrowed()) {
       @if (count() === 1) {
         {{ 'catalog.count.shownOfOne' | translate: { shown: visible } }}
       } @else {
@@ -27,4 +27,5 @@ import { TranslatePipe } from '@ngx-translate/core';
 export class ProductCount {
   readonly count = input.required<number>();
   readonly shown = input<number | null>(null);
+  readonly isNarrowed = input(false);
 }

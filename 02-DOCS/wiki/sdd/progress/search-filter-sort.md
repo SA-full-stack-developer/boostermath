@@ -51,6 +51,7 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - El aspa nativa de `input type="search"` queda oculta en `text-field`; solo existe «Vaciar búsqueda».
 - `e2e/catalog.spec.ts` (AC13 teclado) recorre ahora buscador, orden y filtros antes del primer precio.
 - `npm run check` en verde: 644 unitarios, 163 E2E, 36 de accesibilidad.
+- 2026-12-10: correcciones: contador «X de N» con búsqueda o filtros, `packsKey` compartido, AC23 (quitar filtros al añadir un producto que no los cumple) y nota de AC16b.
 
 ## Decision queue
 

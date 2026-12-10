@@ -131,6 +131,8 @@ Reglas comunes: los productos sin el valor del orden (sin sobres, sin PVP, sin f
 
 **Cambios en una tarjeta.** Si marcar, desmarcar, añadir un hallazgo o editar un producto hace que deje de cumplir los filtros o cambie de puesto, la lista se actualiza al momento, como en las vistas de `marks` (AC9). Si la tarjeta con el foco sale de la lista, el foco va al contador.
 
+**Añadir un producto.** (Decisión del usuario, 2026-12-10.) En la ficha, si hay búsqueda o filtros activos y se añade un producto que no los cumple, se quitan la búsqueda y los filtros para que se vea; el orden se conserva. Si el producto nuevo los cumple, no cambia nada.
+
 **Recordar.** El orden y los filtros se guardan en este navegador (P4). Hay un juego común a todas las fichas de expansión y uno por cada vista (Favoritos, Wishlist y Obtenidos). Al recargar, o al volver a una lista del mismo tipo, se aplica lo guardado. La búsqueda no se guarda: al recargar o cambiar de página empieza vacía. Un filtro guardado cuya opción no ofrece la lista abierta (por ejemplo, japonés en una expansión sin productos japoneses) no se aplica ni se cuenta en esa lista, pero sigue guardado y vuelve a aplicarse en una lista que sí la ofrezca. Lo guardado vive solo en el navegador y no sale de él.
 
 **Idioma.** Al cambiar de idioma cambian los textos de los controles, las opciones y el contador, y el orden por nombre se rehace con el alfabeto nuevo, sin recargar y sin perder la búsqueda ni los filtros.
@@ -158,6 +160,7 @@ Reglas comunes: los productos sin el valor del orden (sin sobres, sin PVP, sin f
 - AC15: con el filtro Favoritos activo, al desmarcar un favorito sale de la lista al momento, el contador baja y el foco va al contador.
 - AC16: con un orden y un filtro elegidos en una ficha y una búsqueda escrita, al recargar y al abrir otra expansión se mantienen el orden y el filtro y la búsqueda está vacía. Lo elegido en Favoritos no cambia lo de Wishlist, Obtenidos ni las fichas.
 - AC16b: con el filtro de idioma japonés guardado, en una expansión sin productos japoneses ese filtro no se ofrece, no acota la lista y no cuenta como activo; en una expansión con japoneses vuelve a estar activo.
+  - Decisión del usuario (2026-12-10): «Quitar filtros» borra también los filtros guardados que la lista abierta no ofrece.
 - AC16c: dados productos con tapete en un extra y con moneda en otro, el filtro de extras ofrece Tapete y Moneda; al activar los dos solo quedan los que tienen ambos.
 - AC17: dado un fallo al guardar, al cambiar un filtro o el orden se avisa y la lista sigue acotada y ordenada como se eligió.
 - AC18: al pasar a inglés, controles, opciones, contador y estado vacío cambian sin recargar y se conservan búsqueda y filtros; los nombres de productos no cambian.
@@ -165,6 +168,7 @@ Reglas comunes: los productos sin el valor del orden (sin sobres, sin PVP, sin f
 - AC20: buscador, filtros, orden y «Quitar filtros» se usan solo con teclado; cada filtro anuncia su nombre y si está pulsado; el contador se anuncia sin mover el foco.
 - AC21: el análisis automático WCAG 2.1 AA de una expansión y de las tres vistas, con el panel de filtros abierto, no da errores, en móvil y escritorio.
 - AC22: los criterios de `catalog`, `findings` y `marks` siguen pasando.
+- AC23 (decisión del usuario, 2026-12-10): en una ficha con búsqueda o filtros activos, al añadir un producto que no los cumple se quitan la búsqueda y los filtros, el orden se conserva y el producto se ve; si los cumple, búsqueda y filtros siguen como estaban.
 
 ## Points to clarify
 

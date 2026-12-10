@@ -7,6 +7,7 @@ import { FilterPanel } from '@shared/ui/filter-panel/filter-panel';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { SelectField } from '@shared/ui/select-field/select-field';
 import { TextField } from '@shared/ui/text-field/text-field';
+import { injectPacksLabel } from '../packs-key';
 import { ProductCount } from '../product-count/product-count';
 import { FilterGroupName, ProductQuery } from '../product-query';
 
@@ -25,6 +26,7 @@ export class ProductFilter {
   private readonly _language = inject(LanguageService).language;
   private readonly _parser = inject(TranslateParser);
   private readonly _search = viewChild.required(TextField);
+  private readonly _packsText = injectPacksLabel();
 
   protected readonly sorts = PRODUCT_FILTER_SCHEMA.sorts;
   protected readonly texts = computed(() => DICTIONARIES[this._language()].catalog.filter);
@@ -43,7 +45,7 @@ export class ProductFilter {
         (status) => this.texts().statuses[status],
       ),
       this._group('languages', languages, (language) => names[language] ?? language),
-      this._group('packs', packs, (count) => this._packsLabel(count)),
+      this._group('packs', packs, this._packsText),
       this._group('extras', extras, (kind) => this.texts().extras[kind]),
     ].filter(({ options }) => options.length > 0);
   });
@@ -82,12 +84,5 @@ export class ProductFilter {
         isPressed: pressed.includes(value),
       })),
     };
-  }
-
-  private _packsLabel(count: number) {
-    const { packsNone, packsOne, packsMany } = DICTIONARIES[this._language()].catalog.product;
-    if (count === 0) return packsNone;
-    if (count === 1) return packsOne;
-    return this._parser.interpolate(packsMany, { count }) ?? packsMany;
   }
 }

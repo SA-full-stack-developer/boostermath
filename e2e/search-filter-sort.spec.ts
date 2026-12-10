@@ -174,6 +174,15 @@ const option = (page: Page, groupName: string, name: string) =>
   group(page, groupName).getByRole('button', { name, exact: true });
 const optionNames = (page: Page, groupName: string) => group(page, groupName).getByRole('button');
 const clearAll = (page: Page) => main(page).getByRole('button', { name: 'Quitar filtros' });
+const addProduct = async (page: Page, name: string) => {
+  await main(page).getByRole('button', { name: 'Añadir producto' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Nombre', { exact: true }).fill(name);
+  await dialog.getByLabel('Sobres', { exact: true }).fill('1');
+  await dialog.getByRole('button', { name: 'Guardar' }).click();
+  await dialog.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(dialog).toHaveCount(0);
+};
 
 test('AC1 AC2 searches by name without accents and empties the search', async ({ page }) => {
   await seed(page, { products: [ELITE, SINGLE] });
@@ -205,6 +214,7 @@ test('AC3 offers only the languages of the list and takes any of them', async ({
   await option(page, 'Idioma', 'Español').click();
   await option(page, 'Idioma', 'Japonés').click();
   await expect(headings(page)).toHaveText([SINGLE.name, TIN.name]);
+  await expect(count(page)).toHaveText('2 de 2 productos');
   await option(page, 'Idioma', 'Español').click();
   await expect(option(page, 'Idioma', 'Español')).toHaveAttribute('aria-pressed', 'false');
   await expect(option(page, 'Idioma', 'Japonés')).toHaveAttribute('aria-pressed', 'true');
@@ -456,4 +466,35 @@ test('AC17 warns when it cannot save and keeps what was chosen', async ({ page }
   await sort(page).selectOption({ label: 'Nombre A-Z' });
   await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
   await expect(option(page, 'Idioma', 'Español')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('AC23 removes search and filters, not the sort, to show an added product', async ({
+  page,
+}) => {
+  await seed(page, { products: [SINGLE, TIN] });
+  await open(page);
+  await sort(page).selectOption({ label: 'Nombre A-Z' });
+  await panel(page).click();
+  await option(page, 'Idioma', 'Japonés').click();
+  await search(page).fill('japonesa');
+  await addProduct(page, 'Alfa');
+  await expect(search(page)).toHaveValue('');
+  await expect(panel(page)).toHaveText('Filtros');
+  await expect(sort(page)).toHaveValue('name');
+  await expect(headings(page)).toHaveText(['Alfa', TIN.name, SINGLE.name]);
+  await expect(count(page)).toHaveText('3 productos');
+  expect((await stored(page)).expansion).toEqual({ ...NO_FILTER, sort: 'name' });
+});
+
+test('AC23 keeps search and filters when the added product meets them', async ({ page }) => {
+  await seed(page, { products: [SINGLE, TIN] });
+  await open(page);
+  await panel(page).click();
+  await option(page, 'Idioma', 'Español').click();
+  await search(page).fill('sobre');
+  await addProduct(page, 'Sobre nuevo');
+  await expect(search(page)).toHaveValue('sobre');
+  await expect(panel(page)).toHaveText('Filtros (1)');
+  await expect(headings(page)).toHaveText([SINGLE.name, 'Sobre nuevo']);
+  await expect(count(page)).toHaveText('2 de 3 productos');
 });

@@ -28,7 +28,7 @@
     [groups]="groups()"
     (toggled)="toggle($event)"
   />
-  <app-product-count [count]="total()" [shown]="shown()" />
+  <app-product-count [count]="total()" [shown]="shown()" [isNarrowed]="query().isActive()" />
   @if (query().isActive()) {
     @if (!shown()) {
       <p class="product-filter__empty">{{ 'catalog.filter.noResults' | translate }}</p>
