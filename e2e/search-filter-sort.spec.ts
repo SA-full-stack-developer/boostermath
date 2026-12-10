@@ -195,6 +195,9 @@ test('AC1 AC2 searches by name without accents and empties the search', async ({
   await search(page).fill('  ÉLITE ');
   await expect(headings(page)).toHaveText([ELITE.name]);
   await expect(count(page)).toHaveText('1 de 2 productos');
+  await search(page).fill('   ');
+  await expect(count(page)).toHaveText('2 productos');
+  await expect(clearAll(page)).toHaveCount(0);
   await clearSearch.click();
   await expect(search(page)).toHaveValue('');
   await expect(search(page)).toBeFocused();
@@ -443,6 +446,8 @@ test('AC16b removes the saved options that the list does not offer too', async (
   await panel(page).click();
   await option(page, 'Sobres', '1 sobre').click();
   expect((await stored(page)).expansion).toMatchObject({ languages: ['JP'], packs: [1] });
+  await option(page, 'Idioma', 'Español').click();
+  expect((await stored(page)).expansion).toMatchObject({ languages: ['JP', 'ES'] });
   await clearAll(page).click();
   await expect(count(page)).toHaveText('2 productos');
   expect((await stored(page)).expansion).toEqual(NO_FILTER);
@@ -524,6 +529,25 @@ test('AC17 warns when it cannot save and keeps what was chosen', async ({ page }
   await expect(option(page, 'Idioma', 'Español')).toHaveAttribute('aria-pressed', 'true');
 });
 
+for (const [action, act] of [
+  ['the sort', (page: Page) => sort(page).selectOption({ label: 'Nombre A-Z' })],
+  ['removing the filters', (page: Page) => clearAll(page).click()],
+] as const) {
+  test(`AC17 warns when ${action} is the first thing that cannot be saved`, async ({ page }) => {
+    await seed(page, { products: [SINGLE, TIN], filter: { languages: ['ES'] } });
+    await open(page);
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('full', 'QuotaExceededError');
+      };
+    });
+    const warning = page.getByText('No se ha podido guardar.', { exact: false });
+    await expect(warning).toHaveCount(0);
+    await act(page);
+    await expect(warning).toBeVisible();
+  });
+}
+
 test('AC23 removes search and filters, not the sort, to show an added product', async ({
   page,
 }) => {
@@ -540,6 +564,15 @@ test('AC23 removes search and filters, not the sort, to show an added product', 
   await expect(headings(page)).toHaveText(['Alfa', TIN.name, SINGLE.name]);
   await expect(count(page)).toHaveText('3 productos');
   expect((await stored(page)).expansion).toEqual({ ...NO_FILTER, sort: 'name' });
+});
+
+test('AC23 removes the saved options that the list does not offer too', async ({ page }) => {
+  await seed(page, { products: [ELITE, SINGLE], filter: { languages: ['JP'] } });
+  await open(page);
+  await search(page).fill('caja');
+  await addProduct(page, 'Sobre nuevo');
+  await expect(search(page)).toHaveValue('');
+  expect((await stored(page)).expansion).toEqual(NO_FILTER);
 });
 
 test('AC23 keeps search and filters when the added product meets them', async ({ page }) => {
@@ -629,10 +662,28 @@ for (const { path, flag } of VIEWS.slice(1)) {
     await search(page).fill('nada');
     await expect(headings(page)).toHaveCount(0);
     await expect(page.getByText(NO_RESULTS)).toBeVisible();
+    await expect(main(page).getByText(/^(No tienes|Todavía no)/)).toHaveCount(0);
     await clearAll(page).click();
     await expect(count(page)).toHaveText('4 productos');
   });
 }
+
+test('AC12 filters and sorts a view with the findings of each expansion', async ({ page }) => {
+  const wished = { isWished: true };
+  await seed(page, {
+    products: [
+      [ELITE, wished],
+      [SINGLE, wished],
+      [TIN, wished],
+    ],
+    findings: [finding(ELITE, 360), finding(SINGLE, 1)],
+  });
+  await open(page, '/wishlist');
+  await panel(page).click();
+  await option(page, 'Estado', 'Disponible').click();
+  await sort(page).selectOption({ label: 'Mejor €/sobre primero' });
+  await expect(headings(page)).toHaveText([MINE_GROUP, SINGLE.name, ELITE.name]);
+});
 
 for (const { path } of VIEWS) {
   test(`AC14 shows no controls on an empty ${path}`, async ({ page }) => {
@@ -764,6 +815,80 @@ test('AC15 leaves the focus on the search when typing hides the last used card',
   await search(page).fill('sobre');
   await expect(card(page, ELITE.name)).toHaveCount(0);
   await expect(search(page)).toBeFocused();
+});
+
+const BOOSTER = product('Sobre intermedio');
+const sortedByPrice = { sort: 'bestPerPack' };
+const showFindings = (page: Page, name: string, total: number) =>
+  card(page, name).getByText(`Hallazgos (${total})`).click();
+
+test('AC15b keeps the focus on the button that moves its card', async ({ page }) => {
+  await seed(page, {
+    products: [ELITE, SINGLE, BOOSTER],
+    findings: [finding(ELITE, 36), finding(ELITE, 360), finding(SINGLE, 8), finding(BOOSTER, 9)],
+    filter: sortedByPrice,
+  });
+  await open(page);
+  await showFindings(page, ELITE.name, 2);
+  await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
+  await expect(
+    main(page).getByRole('button', { name: 'Marcar disponible Tienda 36', exact: true }),
+  ).toBeFocused();
+});
+
+test('AC15b keeps the focus on the extras box that moves its card', async ({ page }) => {
+  const gift = product('Caja con regalo', {
+    extras: [{ description: 'Regalo', values: [{ euros: 15 }] }],
+  });
+  await seed(page, {
+    products: [gift, SINGLE, BOOSTER],
+    findings: [finding(gift, 20), finding(SINGLE, 8), finding(BOOSTER, 9)],
+    filter: sortedByPrice,
+  });
+  await open(page);
+  await expect(headings(page)).toHaveText([gift.name, SINGLE.name, BOOSTER.name]);
+  await card(page, gift.name).getByText('Detalles').click();
+  const box = card(page, gift.name).getByRole('checkbox');
+  await box.focus();
+  await page.keyboard.press('Space');
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, gift.name]);
+  await expect(box).toBeFocused();
+});
+
+test('AC15b moves the focus to the count when the button of a moved card is gone', async ({
+  page,
+}) => {
+  const others = Array.from({ length: 10 }, (_, index) => finding(ELITE, 360 + index));
+  await seed(page, {
+    products: [ELITE, SINGLE, BOOSTER],
+    findings: [finding(ELITE, 36), ...others, finding(SINGLE, 8), finding(BOOSTER, 9)],
+    filter: sortedByPrice,
+  });
+  await open(page);
+  await showFindings(page, ELITE.name, 11);
+  await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
+  await expect(count(page)).toBeFocused();
+});
+
+test('AC15b returns the focus to the button that opened the form of a moved card', async ({
+  page,
+}) => {
+  await seed(page, {
+    products: [ELITE, SINGLE, BOOSTER],
+    findings: [{ ...finding(ELITE, 36), language: 'ES' }, finding(SINGLE, 8), finding(BOOSTER, 9)],
+    filter: sortedByPrice,
+  });
+  await open(page);
+  await showFindings(page, ELITE.name, 1);
+  const edit = main(page).getByRole('button', { name: 'Editar Tienda 36', exact: true });
+  await edit.click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Precio').fill('360');
+  await dialog.getByRole('button', { name: 'Guardar' }).click();
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
+  await expect(edit).toBeFocused();
 });
 
 test('AC16 remembers sort and filters of each view apart', async ({ page }) => {

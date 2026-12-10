@@ -230,6 +230,10 @@ describe('filterOptions', () => {
     });
   });
 
+  it('AC4 orders the pack counts as numbers', () => {
+    expect(filterOptions([facts({ packs: 10 }), facts({ packs: 2 })]).packs).toEqual([2, 10]);
+  });
+
   it('AC4 AC16 offers only pack counts that can be stored', () => {
     expect(filterOptions([facts({ packs: 1.5 }), facts({ packs: 2 })]).packs).toEqual([2]);
   });

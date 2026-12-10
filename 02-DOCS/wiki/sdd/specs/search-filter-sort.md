@@ -131,6 +131,8 @@ Reglas comunes: los productos sin el valor del orden (sin sobres, sin PVP, sin f
 
 **Cambios en una tarjeta.** Si marcar, desmarcar, añadir un hallazgo o editar un producto hace que deje de cumplir los filtros o cambie de puesto, la lista se actualiza al momento, como en las vistas de `marks` (AC9). Si la tarjeta con el foco sale de la lista, el foco va al contador.
 
+(Decisión del usuario, 2026-12-10.) Si un cambio hecho en una tarjeta (por ejemplo, marcar un hallazgo como no disponible o contar sus extras con un orden por precio) la cambia de puesto, el foco se queda en el mismo botón o casilla. Si ese control ya no existe, el foco va al contador.
+
 **Añadir un producto.** (Decisión del usuario, 2026-12-10.) En la ficha, si hay búsqueda o filtros activos y se añade un producto que no los cumple, se quitan la búsqueda y los filtros para que se vea; el orden se conserva. Si el producto nuevo los cumple, no cambia nada.
 
 **Recordar.** El orden y los filtros se guardan en este navegador (P4). Hay un juego común a todas las fichas de expansión y uno por cada vista (Favoritos, Wishlist y Obtenidos). Al recargar, o al volver a una lista del mismo tipo, se aplica lo guardado. La búsqueda no se guarda: al recargar o cambiar de página empieza vacía. Un filtro guardado cuya opción no ofrece la lista abierta (por ejemplo, japonés en una expansión sin productos japoneses) no se aplica ni se cuenta en esa lista, pero sigue guardado y vuelve a aplicarse en una lista que sí la ofrezca. Lo guardado vive solo en el navegador y no sale de él.
@@ -158,6 +160,7 @@ Reglas comunes: los productos sin el valor del orden (sin sobres, sin PVP, sin f
 - AC13: el panel dice cuántos filtros hay activos; «Quitar filtros» los desactiva todos, vacía la búsqueda, no cambia el orden y deja el foco en el buscador.
 - AC14: con búsqueda o filtros que no dejan ningún producto, se lee «Ningún producto coincide con la búsqueda o los filtros» con «Quitar filtros»; una vista de marcas sin productos sigue mostrando su estado vacío de `marks`.
 - AC15: con el filtro Favoritos activo, al desmarcar un favorito sale de la lista al momento, el contador baja y el foco va al contador.
+- AC15b (decisión del usuario, 2026-12-10): con un orden por precio, al marcar un hallazgo como no disponible o al contar o dejar de contar los extras, la tarjeta cambia de puesto y el foco se queda en el mismo control; si el control ya no existe, va al contador.
 - AC16: con un orden y un filtro elegidos en una ficha y una búsqueda escrita, al recargar y al abrir otra expansión se mantienen el orden y el filtro y la búsqueda está vacía. Lo elegido en Favoritos no cambia lo de Wishlist, Obtenidos ni las fichas.
 - AC16b: con el filtro de idioma japonés guardado, en una expansión sin productos japoneses ese filtro no se ofrece, no acota la lista y no cuenta como activo; en una expansión con japoneses vuelve a estar activo.
   - Decisión del usuario (2026-12-10): «Quitar filtros» borra también los filtros guardados que la lista abierta no ofrece.
@@ -169,6 +172,7 @@ Reglas comunes: los productos sin el valor del orden (sin sobres, sin PVP, sin f
 - AC21: el análisis automático WCAG 2.1 AA de una expansión y de las tres vistas, con el panel de filtros abierto, no da errores, en móvil y escritorio.
 - AC22: los criterios de `catalog`, `findings` y `marks` siguen pasando.
 - AC23 (decisión del usuario, 2026-12-10): en una ficha con búsqueda o filtros activos, al añadir un producto que no los cumple se quitan la búsqueda y los filtros, el orden se conserva y el producto se ve; si los cumple, búsqueda y filtros siguen como estaban.
+  - Decisión del usuario (2026-12-10): como «Quitar filtros» (AC16b), este quitado borra todo, también los filtros guardados que la ficha no ofrece.
 
 ## Points to clarify
 
@@ -209,3 +213,4 @@ Pasada de `clarify` del 2026-12-10, sin piloto automático para las preguntas: l
 
 - 2026-12-10: borrador de `specify` y pasada de `clarify`. Objeción de `specify`: la app antigua usaba las vistas de marcas como filtros globales; aquí las vistas ya existen (ADR-045), así que los filtros por marca en una vista solo acotan dentro de ella.
 - 2026-12-10: el usuario aprobó la spec («Aprobar»), con P1 a P4 en la opción (a). Queda aprobada en piloto automático, no punto por punto.
+- 2026-12-10: tras la revisión de cierre, el usuario decidió dos puntos que la spec no resolvía: el quitado automático de AC23 borra también los filtros guardados no ofrecidos, y el foco sigue al control de una tarjeta que cambia de puesto (AC15b).

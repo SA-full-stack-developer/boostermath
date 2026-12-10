@@ -9,29 +9,37 @@ export class ListFocus {
 
   private readonly _document = inject(DOCUMENT);
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private _productId: string | null = null;
+  private _focused: { productId: string; element: HTMLElement; position: number } | null = null;
 
   constructor() {
     afterRenderEffect(() => {
       const shown = this.appListFocus();
-      if (this._productId === null || shown.includes(this._productId)) return;
-      this._productId = null;
+      const focused = this._focused;
+      if (!focused) return;
+      const position = shown.indexOf(focused.productId);
+      if (position === focused.position) return;
+      focused.position = position;
+      if (position < 0) this._focused = null;
       const { activeElement, body } = this._document;
       const title = this._document.querySelector('h1');
       if (activeElement && activeElement !== body && activeElement !== title) return;
-      (this._document.getElementById('product-count') ?? title)?.focus();
+      if (position >= 0 && focused.element.isConnected) focused.element.focus();
+      else (this._document.getElementById('product-count') ?? title)?.focus();
     });
   }
 
   protected remember({ target }: Event) {
-    const card = (target as Element).closest('[data-product-id]');
-    this._productId = card?.getAttribute('data-product-id') ?? null;
+    const element = target as HTMLElement;
+    const productId = element.closest('[data-product-id]')?.getAttribute('data-product-id');
+    this._focused = productId
+      ? { productId, element, position: this.appListFocus().indexOf(productId) }
+      : null;
   }
 
   protected forget({ target }: Event) {
     queueMicrotask(() => {
       const isStillInside = this._host.nativeElement.contains(this._document.activeElement);
-      if ((target as Element).isConnected && !isStillInside) this._productId = null;
+      if ((target as Element).isConnected && !isStillInside) this._focused = null;
     });
   }
 }
