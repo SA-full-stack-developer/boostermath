@@ -128,3 +128,13 @@
 - Contexto: GitHub tiene `main` como rama por defecto (`origin/HEAD`). Por eso Claude propuso abrir una PR contra `main`. Todas las PR hechas hasta ahora, de la #1 a la #22, van contra `develop`.
 - Decisión (del usuario): por ahora se trabaja contra `develop`. Las ramas salen de `develop` y las PR van contra `develop`. No se abre ninguna PR contra `main`.
 - Consecuencia: la regla está en `AGENTS.md`, en «Flujo de trabajo». Se revisará cuando se decida cómo pasar de `develop` a `main`.
+
+## 2026-12-10 — Coordinador en Sonnet y piloto automático sin pasos manuales
+
+- Contexto: el usuario tenía que cambiar de modelo y escribir `/clear` entre fases. Quiere que Claude solo pare para preguntar lo que de verdad le toca decidir.
+- Decisión (del usuario):
+  - La sesión principal va siempre en Sonnet y coordina. El diseño pasa a un subagente `architect` en Opus; el código y las revisiones, a Sonnet; la revisión final, a Opus; los recados, a Haiku.
+  - La compactación automática (`autoCompactWindow: 180000`) sustituye al hook `tools/context-guard.mjs`, que se borra.
+  - En piloto automático, Claude crea la rama, hace commit, push y abre la PR contra `develop` sin preguntar. El merge sigue siendo del usuario.
+- Descartado: Opus como coordinador (unas dos veces el coste), Haiku como coordinador (riesgo con reglas y git) y `opusplan` (solo cambia con el modo plan).
+- Consecuencia: sustituye a la «sesión de diseño en Opus» y a los avisos de `/clear` del 2026-12-09. Las preguntas de diseño pasan por un intermediario y pueden perder matices. Si el coordinador deja pasar cosas, se sube a Opus cambiando `model`.

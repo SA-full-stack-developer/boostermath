@@ -32,7 +32,7 @@ No inventar requisitos ni decisiones que no estén en esos documentos. Si falta 
 - Mantener SEO técnico y GEO: rutas, metadatos, JSON-LD, sitemap, robots y contenido rastreable.
 - Accesibilidad y rendimiento son requisitos, no extras.
 - Añadir o actualizar tests con cada cambio de comportamiento, según la pirámide ligera de la constitución, art. 7 (ADR-042).
-- No hacer commit ni push salvo petición explícita del usuario.
+- No hacer commit ni push salvo petición explícita del usuario o la cadena en piloto automático («Sesiones y modelos»). Nunca merge, push forzado ni nada contra `main`.
 - No escribir secretos en el repositorio; usar variables de entorno y `01-TOOLS/`.
 
 ## Reglas de código
@@ -69,17 +69,33 @@ Tras el merge no se documenta otra vez, salvo una excepción. Si OpenCode falla 
 
 ## Sesiones y modelos (ahorro de tokens)
 
-Cada llamada al modelo relee toda la conversación. Por eso las sesiones se mantienen cortas.
+La sesión principal corre siempre en Sonnet y solo coordina. El usuario no cambia de modelo: cada trabajo va a un subagente con el suyo. Estas reglas autorizan a lanzar esos subagentes.
 
-- Sesión de diseño, en Opus: `specify`, `clarify`, `plan`, `tasks` y `analyze`.
-- Avisos de `/clear` (Claude no puede ejecutarlo por sí mismo). En estos momentos, Claude ejecuta `/save-session`, comprueba que lo pendiente está en `progress/<slug>.md`, envía un aviso al móvil y escribe en una línea qué hacer:
-  - Al terminar `analyze`: «Escribe `/clear`, después `/model sonnet` y `/resume-session`».
-  - Cuando el hook `tools/context-guard.mjs` avisa de que el contexto pasa de 150 k tokens: «Escribe `/clear` y después `/resume-session`».
-  - Tras integrar la PR: «Escribe `/clear` y después `/nueva-tarea <nombre>`».
-- `implement`: la sesión principal solo coordina. Cada tarea la escribe un subagente `developer` (Sonnet) con contexto limpio, y devuelve un resumen de 15 líneas como máximo. La sesión principal no lee el diff entero.
+| Trabajo | Quién | Modelo |
+| --- | --- | --- |
+| `specify`, `clarify`, `plan`, `tasks`, `analyze` | subagente `architect` | Opus |
+| Cada tarea de `implement` | subagente `developer`, contexto limpio, resumen de 15 líneas como máximo | Sonnet |
+| Revisión por tarea y los tres refutadores del cierre | subagentes revisores | Sonnet |
+| Revisión final que consolida | un subagente | Opus |
+| Recados sin juicio: buscar archivos o resumir salidas largas | subagente | Haiku |
+
+- Dudas del diseño: `architect` las devuelve, el coordinador las pregunta con `AskUserQuestion` y le contesta con `SendMessage`. El coordinador no las responde por su cuenta.
+- La sesión principal no lee el diff entero.
 - Dentro de cada tarea se verifica con `npm run check`. La skill `verify` completa solo se carga en el cierre de la rama.
-- Revisión de cierre: los tres refutadores en Sonnet y un único revisor final en Opus que consolida.
 - Leer solo lo necesario: `sed -n` o `grep` en vez de `cat` de archivos enteros, y no volver a leer lo que ya está en la conversación.
+- El contexto se compacta solo (`autoCompactWindow` en `.claude/settings.json`). No pidas `/clear` a mitad de una tarea. Mantén `progress/<slug>.md` al día en cada cambio de fase.
+- Tras integrar la PR se puede sugerir `/clear` antes de la siguiente tarea. Es opcional.
+
+### Piloto automático
+
+La cadena SDD va siempre en piloto automático: no preguntes si es manual o automático, ni pidas permiso para pasar de fase. Autoriza a crear `feature/<slug>` desde `develop` (en un worktree si hay otra sesión), hacer commit, push y abrir la PR contra `develop`.
+
+Solo se para, con un aviso al móvil, para:
+
+1. Dudas de producto o diseño, y la aprobación de la spec.
+2. Un fallo que no se pueda resolver, o una regla que no se pueda cumplir.
+3. Lo que otra regla de este archivo obliga a aprobar (dependencias, MCP, skills apagadas).
+4. Integrar la PR: lo hace el usuario.
 
 ## Skills pendientes
 

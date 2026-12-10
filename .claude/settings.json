@@ -1,4 +1,6 @@
 {
+  "model": "sonnet",
+  "autoCompactWindow": 180000,
   "hooks": {
     "SessionStart": [
       {
@@ -45,15 +47,6 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/rsc-bootstrap.mjs\" \"quiet\" \"${CLAUDE_PROJECT_DIR}\" \"${CLAUDE_PROJECT_DIR}/.rsc/userprompt-gate.mjs\" \"${CLAUDE_PROJECT_DIR}\""
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/tools/context-guard.mjs\"",
-            "timeout": 5
           }
         ]
       }
