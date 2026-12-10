@@ -6,7 +6,7 @@ tags:
 estado: aprobada
 requiere_aprobacion: false
 aprobada: 2026-12-07
-actualizado: 2026-12-09
+actualizado: 2026-12-10
 ---
 
 # Constitución del proyecto — BoosterMath
@@ -108,17 +108,19 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 3. No se implementa sin spec aprobada y plan con criterios de aceptación.
 4. Toda decisión relevante se registra en `02-DOCS/wiki/sdd/decisions.md` y en [Decisiones](decisions.md).
 5. Los artefactos SDD viven en `02-DOCS/wiki/sdd/` con la estructura de RSC.
-6. El agente debe leer `02-DOCS/wiki/sdd/constitution.md`, `02-DOCS/wiki/product/documentacion.md`, `02-DOCS/wiki/product/arquitectura.md`, `02-DOCS/wiki/product/app-actual.md`, `02-DOCS/wiki/product/seo-geo.md` y `02-DOCS/wiki/sdd/decisions.md` al arrancar.
+6. El agente lee el artículo de `02-DOCS/wiki/` que corresponde a su área antes de trabajar en ella. La lista completa de documentos se lee solo cuando el cambio afecta al alcance, a la arquitectura o a una decisión. De `decisions.md` se lee el índice y el ADR que aplique, no el archivo entero.
 
 ## Artículo 11 — Harness y modelos
 
 1. Se usa **RSC Harness sobre Claude Code** (target `claude`) como única vía de implementación y de hooks.
 2. OpenCode se usa solo como terminal auxiliar de documentación, revisión y git; no implementa ni ejecuta fases RSC (ADR-028).
-3. Política de modelos por capacidad: `heavy` para arquitectura y revisión; `balanced` para specs, código y tests; `light` para scaffolding y git.
-4. La configuración de modelos está en `02-DOCS/wiki/sdd/config.yaml`; `models.enabled` se activa solo si el usuario lo pide.
+3. La política de modelos vive en `02-DOCS/wiki/sdd/config.yaml` (`models.phases`), que es la única fuente: `plan` y `debug` en `heavy`; el resto en `balanced`; `ship`, `worktrees` y `sdd-init` en `light`. La revisión de cierre en tier 2 la hacen los tres refutadores en `balanced`, una sola vez.
+4. `models.enabled` está activo. Cambiar la tabla exige una decisión registrada; la constitución no la duplica.
 5. Claude de pago se usa con la suscripción Claude Pro/Max directamente en Claude Code, con `claude auth login` y Claude Code >= 2.1.248.
 6. El trabajo remoto no es requisito de fase 1 y queda fuera de alcance.
 7. Los MCPs permitidos se documentan en [RSC Harness](../product/rsc-harness.md).
+8. Una sola sesión principal por rama. Si hay otra sesión en la carpeta, se trabaja en un worktree. Cada fase SDD va en su propio subagente, con contexto limpio: no se encadenan `specify`, `plan` y `analyze` en el mismo contexto.
+9. El coordinador no ejecuta `npm`, `npx`, `ng` ni `playwright`: cada tarea se implementa y se verifica en un subagente. Dentro de la tarea se usa `npm run check:fast`; `npm run check` completo se ejecuta una vez, al cerrar la rama.
 
 ## Artículo 12 — SEO, GEO y descubrimiento
 
@@ -159,3 +161,4 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 | 2026-12-07 | 1.2 | ADR-029: una sola URL para ambos idiomas (arts. 12.2 y 12.3) |
 | 2026-12-08 | 1.3 | ADR-034: componentes propios en lugar de PrimeNG (arts. 3.3 y 4.7) |
 | 2026-12-09 | 1.4 | ADR-042: pirámide de tests ligera (art. 7) |
+| 2026-12-10 | 1.5 | Política de modelos en `config.yaml` (art. 11.3-11.4), lectura por artículo (art. 10.6) y reglas de sesión, fases y verificación (arts. 11.8-11.9) |

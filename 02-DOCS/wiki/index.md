@@ -21,6 +21,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Decisiones del harness](harness/decisions.md) | Registro de cambios del harness |
 | [Comandos y skills](harness/comandos.md) | Referencia de comandos instalados y qué hace cada uno |
 | [Flujo OpenCode + Claude Code](harness/flujo-opencode-claude.md) | Reparto de terminales, handoff y comandos `/documentar` y `/esquema` |
+| [Estado al 2026-12-08](harness/estado-2026-12-08.md) | Cierre de `bootstrap`: decisiones, documentos, comprobaciones, riesgos y siguiente tarea |
 
 ## Código
 

@@ -34,7 +34,7 @@ Este es el documento de entrada. Orden recomendado de lectura:
 
 Antes de escribir código:
 
-1. Lee `02-DOCS/wiki/sdd/constitution.md`, `02-DOCS/wiki/product/documentacion.md`, `02-DOCS/wiki/product/arquitectura.md`, `02-DOCS/wiki/product/app-actual.md`, `02-DOCS/wiki/product/seo-geo.md` y `02-DOCS/wiki/sdd/decisions.md`.
+1. Lee el artículo que corresponda al área: alcance y stack (`sdd/constitution.md`), arquitectura y código (`product/arquitectura.md`, §9–§12 para el código), producto (`product/documentacion.md` y `product/app-actual.md`) o SEO (`product/seo-geo.md`). De `sdd/decisions.md`, el índice y el ADR que aplique. La lista completa se lee solo si el cambio afecta al alcance, a la arquitectura o a una decisión.
 2. Comprueba el estado de las decisiones en [Decisiones](../sdd/decisions.md).
 3. No implementes nada sin una **spec aprobada** y un **plan** con criterios de aceptación.
 4. Si detectas una contradicción, para y pregunta; no la resuelvas por tu cuenta.
