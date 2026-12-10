@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { PrerenderFallback, RenderMode, ServerRoute } from '@angular/ssr';
 import { CatalogRepository } from '@core/data/catalog.repository';
+import { MARK_VIEWS } from '@core/data/marks';
 import { firstValueFrom } from 'rxjs';
 
 const readCatalog = async () => {
@@ -26,5 +27,6 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: async () =>
       (await readCatalog()).expansions.map(({ id, gameId }) => ({ game: gameId, expansion: id })),
   },
+  ...MARK_VIEWS.map(({ path }) => ({ path, renderMode: RenderMode.Client as const })),
   { path: '**', renderMode: RenderMode.Client },
 ];

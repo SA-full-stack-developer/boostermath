@@ -1,0 +1,137 @@
+import { DOCUMENT } from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  EnvironmentInjector,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { CatalogExpansion } from '@core/data/catalog';
+import { FindingTarget } from '@core/data/finding-edit';
+import { Mark } from '@core/data/marks';
+import { UserDataRepository } from '@core/data/user-data.repository';
+import { PriceSettings } from '@core/domain/pricing/product-price';
+import { TranslatePipe } from '@ngx-translate/core';
+import { AmountPipe } from '@shared/pipes/amount.pipe';
+import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
+import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
+import { FindingEditor } from '../finding-editor';
+import { FindingForm } from '../finding-form/finding-form';
+import { FindingAction } from '../finding-list/finding-list';
+import { PriorityChange } from '../priority-field/priority-field';
+import { ProductEditForm } from '../product-edit-form/product-edit-form';
+import { ProductEditor } from '../product-editor';
+import { ProductAction, ProductItem } from '../product-item/product-item';
+import { ProductNotes } from '../product-notes/product-notes';
+import { ProductPhoto } from '../product-photo/product-photo';
+import { ProductRow } from '../product-rows';
+
+@Component({
+  selector: 'app-product-panel',
+  imports: [
+    AmountPipe,
+    ConfirmDialog,
+    FindingForm,
+    ProductEditForm,
+    ProductItem,
+    ProductNotes,
+    ProductPhoto,
+    TranslatePipe,
+  ],
+  templateUrl: './product-panel.html',
+  styleUrl: './product-panel.scss',
+})
+export class ProductPanel {
+  readonly expansion = input.required<CatalogExpansion>();
+  readonly row = input.required<ProductRow>();
+  readonly settings = input.required<PriceSettings>();
+  readonly outcome = input.required<SaveOutcome>();
+  readonly origin = input<{ gameName: string } | null>(null);
+  readonly headingLevel = input<2 | 3>(2);
+
+  private readonly _userData = inject(UserDataRepository);
+  private readonly _productEditor = inject(ProductEditor);
+  private readonly _findingEditor = inject(FindingEditor);
+  private readonly _document = inject(DOCUMENT);
+  private readonly _injector = inject(EnvironmentInjector);
+  private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  protected readonly dialog = signal<ProductAction | null>(null);
+  protected readonly findingDialog = signal<FindingTarget | null>(null);
+  protected readonly findingForm = signal<{ target: FindingTarget | null } | null>(null);
+  protected readonly source = computed(() => {
+    const origin = this.origin();
+    const { gameId, id, name } = this.expansion();
+    return origin && { ...origin, gameId, expansionId: id, expansionName: name };
+  });
+
+  protected saveExtras(hasExtras: boolean) {
+    const data = this._userData.expansion(this.expansion().id);
+    const { products } = data.value();
+    const { id } = this.row().product;
+    data.save({
+      ...data.value(),
+      products: { ...products, [id]: { ...products[id], hasExtras } },
+    });
+  }
+
+  protected changeMark({ mark, isOn }: { mark: Mark; isOn: boolean }) {
+    const { id } = this.row().product;
+    const result = this._productEditor.setMark(this.expansion(), id, mark, isOn);
+    if (this.outcome().settle(result)) this._afterRender(() => this._focus(`${id}:${mark}`));
+  }
+
+  protected changePriority({ value, keepFocus }: PriorityChange) {
+    const position = this._position();
+    const result = this._productEditor.setPriority(this.expansion(), this.row().product.id, value);
+    if (this.outcome().settle(result))
+      this._afterRender(() => {
+        if (this._position() !== position) keepFocus?.focus();
+      });
+  }
+
+  protected restoreProduct() {
+    this.dialog.set(null);
+    this.outcome().settle(
+      this._productEditor.restoreProduct(this.expansion(), this.row().product.id),
+    );
+  }
+
+  protected removeProduct() {
+    this.dialog.set(null);
+    this.outcome().settle(
+      this._productEditor.deleteProduct(this.expansion(), this.row().product.id),
+    );
+  }
+
+  protected changeFinding(action: FindingAction) {
+    if (action.kind === 'available')
+      this.outcome().settle(
+        this._findingEditor.setAvailable(this.expansion(), action.target, action.isAvailable),
+      );
+    else if (action.kind === 'delete') this.findingDialog.set(action.target);
+    else this.findingForm.set({ target: action.kind === 'edit' ? action.target : null });
+  }
+
+  protected removeFinding(target: FindingTarget) {
+    this.findingDialog.set(null);
+    this.outcome().settle(this._findingEditor.remove(this.expansion(), target));
+  }
+
+  private _afterRender(task: () => void) {
+    afterNextRender(task, { injector: this._injector });
+  }
+
+  private _focus(id: string) {
+    const control = this._document.getElementById(id);
+    (control ?? this._document.querySelector('h1'))?.focus();
+  }
+
+  private _position() {
+    const panels = this._document.querySelectorAll('app-product-panel');
+    return Array.from(panels).indexOf(this._host.nativeElement);
+  }
+}

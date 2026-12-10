@@ -1,6 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog.store';
+import { MARK_VIEWS } from '@core/data/marks';
+import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LANGUAGES } from '@core/i18n/language';
 import { LanguageService } from '@core/i18n/language.service';
 import { StartupService } from '@core/startup/startup.service';
@@ -18,6 +20,11 @@ export class App {
   protected readonly catalog = inject(CatalogStore);
   protected readonly hasPostponed = inject(StartupService).hasPostponed;
   private readonly _router = inject(Router);
+
+  protected readonly markLinks = computed(() => {
+    const { marks } = DICTIONARIES[this.languageService.language()].catalog;
+    return MARK_VIEWS.map(({ path, kind }) => ({ path: `/${path}`, label: marks[kind].title }));
+  });
 
   protected async retry() {
     await this.catalog.reload();

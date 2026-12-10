@@ -7,6 +7,7 @@
     "otherLanguage": "Español",
     "languageNotSaved": "Your language could not be saved in this browser.",
     "games": "Games",
+    "marks": "My marks",
     "loading": "Loading…",
     "retry": "Try again",
     "noImage": "No image",
@@ -228,6 +229,33 @@
         "invalidUrl": "Enter a valid http or https link, or leave it empty.",
         "invalidLanguage": "Choose a language from the list."
       }
+    },
+    "marks": {
+      "button": {
+        "favorite": "Favorite",
+        "wished": "Wishlist",
+        "obtained": "Obtained"
+      },
+      "priority": {
+        "label": "Priority",
+        "error": "Enter a whole number of 1 or more."
+      },
+      "obtained": {
+        "title": "Obtained",
+        "empty": "You have no obtained products yet. Press “Obtained” on a product card to see it here.",
+        "metaTitle": "Obtained | BoosterMath"
+      },
+      "favorite": {
+        "title": "Favorites",
+        "empty": "You have no favorites. Press “Favorite” on a product card to see it here.",
+        "metaTitle": "Favorites | BoosterMath"
+      },
+      "wished": {
+        "title": "Wishlist",
+        "empty": "Your wishlist is empty. Press “Wishlist” on a product card to see it here.",
+        "metaTitle": "Wishlist | BoosterMath"
+      },
+      "notSaved": "Some of your changes cannot be saved in this browser."
     }
   }
 }

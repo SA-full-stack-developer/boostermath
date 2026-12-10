@@ -93,6 +93,7 @@ const checkCatalogPage = ({ path, heading, names }) => {
     [!/\{\{/.test(title + description), 'has a name without filling in'],
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
     [!html.includes('class="finding-list__item"'), 'publishes findings'],
+    [!document.querySelector('main [aria-pressed="true"]'), 'publishes marks'],
   ].flatMap(([isRight, problem]) => (isRight ? [] : [`${file}: ${problem}`]));
 };
 
@@ -115,8 +116,13 @@ const homeProblems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
     );
 });
 
+const privateProblems = ['favorites', 'wishlist', 'obtained']
+  .filter((path) => existsSync(new URL(path, DIST)))
+  .map((path) => `${path}: is prerendered`);
+
 const problems = [
   ...homeProblems,
+  ...privateProblems,
   ...catalogPages.flatMap(checkCatalogPage),
   ...findRepeated('title'),
   ...findRepeated('description'),

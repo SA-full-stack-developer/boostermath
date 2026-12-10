@@ -86,7 +86,12 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: hallazgos e historial de precios](sdd/plans/findings.md) | Acciones puras sobre la lista mezclada con el catálogo, lista y formulario en la tarjeta, seis tareas |
 | [Análisis: hallazgos e historial de precios](sdd/analysis/findings.md) | Contraste de spec, plan y tareas (GATE: PASS en la segunda pasada) |
 | [Progreso: hallazgos e historial de precios](sdd/progress/findings.md) | Registro de la tarea `findings` |
+| [Spec: favoritos, wishlist y obtenidos](sdd/specs/marks.md) | Marcar productos y verlos en tres vistas privadas (aprobada en piloto automático) |
+| [Plan: favoritos, wishlist y obtenidos](sdd/plans/marks.md) | Lógica pura de marcas, `product-panel` compartido por ficha y vistas, vistas en `catalog` |
+| [Análisis: favoritos, wishlist y obtenidos](sdd/analysis/marks.md) | Contraste de spec, plan y tareas (GATE: PASS; 4 MEDIUM corregidos) |
+| [Progreso: favoritos, wishlist y obtenidos](sdd/progress/marks.md) | Registro de la tarea `marks` |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
+| [Verificación: favoritos, wishlist y obtenidos](sdd/verifications/marks-2026-12-10.md) | AC1 a AC21 (PASS) |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Documentar antes de la PR](ftd/orden-documentar.md) | Una sola PR por tarea y riesgo frente a `develop` |
@@ -118,6 +123,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `css-bem`: BEM aplicado a las clases de `src/`, lo transversal en tokens, `_variables.scss`, `_mixins.scss` y bloques globales; `stylelint` + `tools/check-bem.mjs` en `check:style`; verificación AC1–AC11 PASS; lista para integrar.
 - `catalog-edit`: crear, editar, borrar u ocultar juegos y expansiones con imágenes, restaurar expansiones del catálogo y cambiar de juego las propias; verificación AC1–AC15 PASS (r2), revisión de cierre APPROVE WITH NITS con correcciones; `@angular/forms` como única dependencia nueva (ADR-039); lista para integrar.
 - FTD `token-savings`: ahorro de tokens del flujo (sesiones cortas, modelo por fase, skills y MCP mínimos, avisos de `/clear` y RSC protegido con `/actualizar-rsc`); documentado; lista para integrar.
+- `marks`: favoritos, wishlist y obtenidos en la tarjeta y en tres vistas privadas (`/favorites`, `/wishlist`, `/obtained`) dentro de `features/catalog`, con `product-panel` y `ProductRows` compartidos por ficha y vistas; verificación AC1–AC21 PASS y revisión de cierre aprobada con correcciones; lista para integrar.
 
 ## Orden de lectura para el agente
 

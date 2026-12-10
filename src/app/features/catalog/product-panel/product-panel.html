@@ -1,0 +1,67 @@
+@let parent = expansion();
+@let entry = row();
+@let item = entry.product;
+<app-product-item
+  [product]="item"
+  [settings]="settings()"
+  [isEdited]="entry.isEdited"
+  [isOwn]="entry.isOwn"
+  [findings]="entry.findings"
+  [origin]="source()"
+  [headingLevel]="headingLevel()"
+  (extrasChange)="saveExtras($event)"
+  (action)="dialog.set($event)"
+  (findingAction)="changeFinding($event)"
+  (markChange)="changeMark($event)"
+  (priorityChange)="changePriority($event)"
+/>
+@switch (dialog()) {
+  @case ('edit') {
+    <app-product-edit-form [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
+  }
+  @case ('restore') {
+    <app-confirm-dialog
+      [heading]="'catalog.edit.product.restore' | translate"
+      [message]="'catalog.edit.product.restoreMessage' | translate: { name: item.name }"
+      [confirmLabel]="'catalog.edit.expansion.restore' | translate"
+      (confirmed)="restoreProduct()"
+      (closed)="dialog.set(null)"
+    />
+  }
+  @case ('remove') {
+    <app-confirm-dialog
+      [heading]="'catalog.edit.product.delete' | translate"
+      [message]="'catalog.edit.product.deleteMessage' | translate: { name: item.name }"
+      [confirmLabel]="'catalog.edit.delete' | translate"
+      (confirmed)="removeProduct()"
+      (closed)="dialog.set(null)"
+    />
+  }
+  @case ('photo') {
+    <app-product-photo [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
+  }
+  @case ('notes') {
+    <app-product-notes [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
+  }
+}
+@if (findingForm(); as editing) {
+  <app-finding-form
+    [expansion]="parent"
+    [productId]="item.id"
+    [language]="item.language"
+    [target]="editing.target"
+    (closed)="findingForm.set(null)"
+  />
+}
+@if (findingDialog(); as target) {
+  <app-confirm-dialog
+    [heading]="'catalog.finding.delete' | translate"
+    [message]="
+      'catalog.finding.deleteMessage'
+        | translate: { shop: target.finding.shop, price: target.finding.price | appAmount }
+    "
+    [confirmLabel]="'catalog.edit.delete' | translate"
+    (confirmed)="removeFinding(target)"
+    (closed)="findingDialog.set(null)"
+  />
+}

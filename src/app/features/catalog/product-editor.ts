@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog';
+import { Mark, setMark, setPriority } from '@core/data/marks';
 import { ProductFields } from '@core/data/product';
 import {
   createProduct,
@@ -61,6 +62,14 @@ export class ProductEditor {
 
   setNotes(expansion: CatalogExpansion, id: string, text: string) {
     return this._apply(expansion, id, (data, original) => setNotes(data, id, original, text));
+  }
+
+  setMark(expansion: CatalogExpansion, id: string, mark: Mark, isOn: boolean) {
+    return this._save(expansion, (data) => setMark(data, id, mark, isOn));
+  }
+
+  setPriority(expansion: CatalogExpansion, id: string, priority: number | null) {
+    return this._save(expansion, (data) => setPriority(data, id, priority));
   }
 
   private _original(expansion: CatalogExpansion, id: string) {
