@@ -1,4 +1,4 @@
-import { Injectable, computed, inject } from '@angular/core';
+import { computed, inject, Service } from '@angular/core';
 import { rxResource, toObservable } from '@angular/core/rxjs-interop';
 import { filter, firstValueFrom } from 'rxjs';
 import { CatalogExpansion } from './catalog';
@@ -7,7 +7,7 @@ import { viewExpansion } from './expansion-view';
 import { viewGames } from './library-view';
 import { UserDataRepository } from './user-data.repository';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class CatalogStore {
   private readonly _repository = inject(CatalogRepository);
   private readonly _userData = inject(UserDataRepository);

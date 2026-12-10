@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog';
 import { Mark, setMark, setPriority } from '@core/data/marks';
 import { ProductFields } from '@core/data/product';
@@ -16,7 +16,7 @@ import { commit } from '@core/storage/commit';
 
 type Change = (data: ExpansionData, original: ProductFields | undefined) => ExpansionData;
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ProductEditor {
   private readonly _userData = inject(UserDataRepository);
 

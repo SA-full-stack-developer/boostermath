@@ -1,6 +1,6 @@
-import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { DOCUMENT, inject, Service } from '@angular/core';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class InputModality {
   private _isByPointer = false;
 

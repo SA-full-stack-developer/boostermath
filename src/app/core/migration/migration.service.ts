@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CatalogRepository } from '@core/data/catalog.repository';
 import {
   CALENDAR,
@@ -15,7 +15,7 @@ import { convertLegacy } from './convert-legacy';
 import { LEGACY_PREFIX, readLegacy } from './legacy-data';
 import { mergeCalendars, mergeExpansions, mergeLibraries, mergeNews } from './merge-data';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class MigrationService {
   private readonly _storage = inject(StorageService);
   private readonly _catalog = inject(CatalogRepository);

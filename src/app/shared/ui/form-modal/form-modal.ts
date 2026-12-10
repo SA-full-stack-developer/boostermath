@@ -27,7 +27,11 @@ export class FormModal {
   private readonly _modality = inject(InputModality);
 
   constructor() {
-    afterNextRender(() => this._dialog().nativeElement.showModal());
+    afterNextRender(() => {
+      const dialog = this._dialog().nativeElement;
+      if (dialog.closest('[inert]')) this.closed.emit();
+      else dialog.showModal();
+    });
     this._destroyRef.onDestroy(() => {
       if (this._opener instanceof HTMLElement && this._opener.isConnected) {
         this._modality.focus(this._opener);

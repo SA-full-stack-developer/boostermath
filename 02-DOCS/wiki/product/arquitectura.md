@@ -100,7 +100,7 @@ Devuelve: `form`, `model`, `isUpdateMode`, `isLoading`, `initialData`.
 
 - Un `signalStore` por feature (`providedIn: 'root'` o a nivel de ruta si el ciclo de vida lo pide).
 - Estado derivado con `computed`; estado editable derivado con `linkedSignal`.
-- Lecturas con `rxResource` / `httpResource`.
+- Lecturas con `rxResource` / `httpResource`: `httpResource` para un solo fichero; `rxResource` cuando se combinan varias peticiones.
 - `hasValue()` antes de `value()`.
 - Mutaciones con `rxMethod` o métodos async; tras éxito, `reload()` del resource.
 - Estado de UI efímero (modal abierto, pestaña) en signals del componente, no en el store.
@@ -277,6 +277,12 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
     - Clases escritas literalmente o con `[class.bloque__elemento--modificador]`; nada de `[class]`, `[ngClass]` ni interpolación en `class`, tampoco en `host`. En SCSS, sin `&--` ni `&__` ni selectores `[class…=]`: cada clase se escribe entera.
     - Las pruebas E2E y unitarias no localizan por clase: usan rol, nombre, texto o atributos.
     - `npm run check:style` lo comprueba con Stylelint y `tools/check-bem.mjs`, que lee plantillas, estilos, `host` y plantillas y estilos en línea. No ve clases puestas desde TypeScript con el DOM ni plantillas que no sean un literal, que no se usan; tampoco distingue el texto `class="x"` escrito como contenido.
+12. Angular al día (ADR-051): se usa la última mejora estable de la versión instalada, en el código nuevo y en los ficheros que se tocan. Lo que está en versión preliminar o experimental no se usa; se apunta en `02-DOCS/wiki/sdd/progress/angular-22.md` y se revisa al subir de versión. Antes de un plan se consultan las buenas prácticas del Angular CLI (MCP `angular-cli`, `get_best_practices`). Al subir de versión, aunque sea menor, se revisa su registro de cambios y se anota aquí lo que cambie la forma de escribir código.
+    - Servicios únicos de la app con `@Service()`, no con `@Injectable({ providedIn: 'root' })`. Los que se proveen a mano, con `@Service({ autoProvided: false })`.
+    - No se escribe `standalone: true` ni `changeDetection: ChangeDetectionStrategy.OnPush`: ya son el valor por defecto.
+    - `strictUnclaimedEventNames` y `strictUnknownElements` se quedan activadas en `tsconfig.json`.
+    - `injectAsync` y `@defer` solo si una medida de la compilación muestra que ahorran descarga que compense su coste. Un formulario que se abre al pulsar va con `@defer (when abierto; prefetch on idle)`, el `@if` dentro (`when` solo dispara una vez) y `@error` con `app-load-error-dialog`.
+    - `input()`, `output()` y `model()`, no los decoradores; los enlaces del elemento anfitrión van en `host`.
 
 ## 11. Mapeo desde `ui-catalog-master`
 

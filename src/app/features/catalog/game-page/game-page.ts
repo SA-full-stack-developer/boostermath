@@ -7,6 +7,7 @@ import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';
 import { SaveNotice, SaveResult } from '@shared/ui/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
@@ -16,11 +17,13 @@ import { Picture } from '@shared/ui/picture/picture';
 import { CatalogEditor } from '../catalog-editor';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { GameForm } from '../game-form/game-form';
+import { injectKeptWhileNavigating } from '../kept-while-navigating';
 import { ProductCount } from '../product-count/product-count';
 
 @Component({
   selector: 'app-game-page',
   imports: [
+    LoadErrorDialog,
     ConfirmDialog,
     DayPipe,
     ExpansionForm,
@@ -48,7 +51,9 @@ export class GamePage {
   protected readonly dialog = signal<'edit' | 'remove' | 'expansion' | null>(null);
   protected readonly outcome = new SaveOutcome();
 
-  protected readonly view = computed(() => this._catalog.findGame(this.game()));
+  private readonly _entry = injectKeptWhileNavigating(() => this._catalog.findGame(this.game()));
+  protected readonly view = this._entry.value;
+  protected readonly isLeaving = this._entry.isKept;
   protected readonly expansions = computed(() =>
     (this.view()?.expansions ?? []).map((expansion) => ({
       ...expansion,

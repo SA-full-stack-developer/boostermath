@@ -115,7 +115,7 @@ export function detectKind(text, relPath = '') {
   if (/@Component\s*\(/.test(text)) return 'componente';
   if (/@Directive\s*\(/.test(text)) return 'directiva';
   if (/@Pipe\s*\(/.test(text)) return 'pipe';
-  if (/@Injectable\s*\(/.test(text)) return 'servicio';
+  if (/@(Injectable|Service)\s*\(/.test(text)) return 'servicio';
   if (/@NgModule\s*\(/.test(text)) return 'modulo';
   if (/Can(Activate|Match|Deactivate)Fn/.test(text) || /\.guard\.ts$/.test(relPath))
     return 'guarda';

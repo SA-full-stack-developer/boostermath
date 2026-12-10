@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog';
 import {
   FindingFields,
@@ -13,7 +13,7 @@ import { ExpansionData } from '@core/data/user-data';
 import { UserDataRepository } from '@core/data/user-data.repository';
 import { commit } from '@core/storage/commit';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class FindingEditor {
   private readonly _userData = inject(UserDataRepository);
 

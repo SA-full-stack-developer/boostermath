@@ -1,4 +1,4 @@
-<main>
+<main [inert]="isLeaving()">
   @if (view(); as expansion) {
     <a class="back-link" [routerLink]="['/juegos', game()]">{{
       'catalog.expansion.back' | translate: { name: gameName() }
@@ -33,11 +33,6 @@
     </div>
     <app-save-notice [result]="outcome.result()" />
     @switch (dialog()) {
-      @case ('edit') {
-        @if (found(); as editing) {
-          <app-expansion-form [gameId]="game()" [expansion]="editing" (closed)="dialog.set(null)" />
-        }
-      }
       @case ('restore') {
         <app-confirm-dialog
           [heading]="'catalog.edit.expansion.restore' | translate"
@@ -58,33 +53,55 @@
       }
     }
     @if (found(); as source) {
-      @if (isAdding()) {
-        <app-product-edit-form
-          [expansion]="source"
-          (created)="showCreated($event)"
-          (closed)="isAdding.set(false)"
-        />
-      }
-      @let firstProduct = expansion.products.find((product) => product.id === firstFindingId());
-      @if (firstProduct) {
-        <app-finding-form
-          [expansion]="source"
-          [productId]="firstProduct.id"
-          [language]="firstProduct.language"
-          (closed)="firstFindingId.set(null)"
-        />
+      @let isEditing = dialog() === 'edit';
+      @defer (when isEditing; prefetch on idle) {
+        @if (isEditing) {
+          <app-expansion-form [gameId]="game()" [expansion]="source" (closed)="dialog.set(null)" />
+        }
+      } @error {
+        @if (isEditing) {
+          <app-load-error-dialog (closed)="dialog.set(null)" />
+        }
       }
       @let createdProduct = expansion.products.find((product) => product.id === createdId());
-      @if (createdProduct) {
-        <app-confirm-dialog
-          [heading]="'catalog.edit.product.firstFinding' | translate"
-          [message]="
-            'catalog.edit.product.firstFindingMessage' | translate: { name: createdProduct.name }
-          "
-          [confirmLabel]="'catalog.edit.product.firstFinding' | translate"
-          (confirmed)="createdId.set(null); firstFindingId.set(createdProduct.id)"
-          (closed)="createdId.set(null)"
-        />
+      @defer (when isAdding(); prefetch on idle) {
+        @if (isAdding()) {
+          <app-product-edit-form
+            [expansion]="source"
+            (created)="showCreated($event)"
+            (closed)="isAdding.set(false)"
+          />
+        }
+        @if (createdProduct) {
+          <app-confirm-dialog
+            [heading]="'catalog.edit.product.firstFinding' | translate"
+            [message]="
+              'catalog.edit.product.firstFindingMessage' | translate: { name: createdProduct.name }
+            "
+            [confirmLabel]="'catalog.edit.product.firstFinding' | translate"
+            (confirmed)="createdId.set(null); firstFindingId.set(createdProduct.id)"
+            (closed)="createdId.set(null)"
+          />
+        }
+      } @error {
+        @if (isAdding()) {
+          <app-load-error-dialog (closed)="isAdding.set(false)" />
+        }
+      }
+      @let firstProduct = expansion.products.find((product) => product.id === firstFindingId());
+      @defer (when !!firstProduct; prefetch on idle) {
+        @if (firstProduct) {
+          <app-finding-form
+            [expansion]="source"
+            [productId]="firstProduct.id"
+            [language]="firstProduct.language"
+            (closed)="firstFindingId.set(null)"
+          />
+        }
+      } @error {
+        @if (firstProduct) {
+          <app-load-error-dialog (closed)="firstFindingId.set(null)" />
+        }
       }
     }
     @if (expansion.releases.length) {

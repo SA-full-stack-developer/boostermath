@@ -1,4 +1,4 @@
-import { Injectable, computed, inject } from '@angular/core';
+import { Service, computed, inject } from '@angular/core';
 import {
   addEntry,
   hiddenCount,
@@ -13,7 +13,7 @@ import { UserDataRepository } from '@core/data/user-data.repository';
 import { commit } from '@core/storage/commit';
 import { CalendarForm } from './calendar.types';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class CalendarEditor {
   private readonly _catalog = inject(CatalogStore);
   private readonly _store = inject(UserDataRepository).calendar;

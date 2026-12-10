@@ -12,7 +12,7 @@ status: approved
 
 # Spec — Calendario y noticias
 
-> Slug: `calendar-news` · Status: aprobada por el usuario (2026-12-10) · Created: 2026-12-10 · Decisión: [ADR-051](../decisions.md)
+> Slug: `calendar-news` · Status: aprobada por el usuario (2026-12-10) · Created: 2026-12-10 · Decisión: [ADR-052](../decisions.md)
 > Inherits: [constitution](../constitution.md) · Cubre RF-060 a RF-063 y RF-070 a RF-072 · F17 y F18 de [App actual](../../product/app-actual.md)
 
 ## Problem & why
@@ -174,4 +174,4 @@ Añadir web: Enlace [https://___]  Nombre (opcional) [____]  [Añadir]
 ## Clarifications
 
 - 2026-12-10 — Pasada de huecos sobre la spec contra constitución, RF-060 a RF-072, `seo-geo.md` §3.2 y la app antigua. Quedan dos preguntas que cambian lo que se construye (P1 y P2); el resto son suposiciones.
-- 2026-12-10 — El usuario responde P1 (a) y P2 (a) y aprueba la spec. Registrado en ADR-051.
+- 2026-12-10 — El usuario responde P1 (a) y P2 (a) y aprueba la spec. Registrado en ADR-052.

@@ -11,7 +11,7 @@ status: approved-autopilot
 
 # Plan — Calendario y noticias
 
-> Spec: [calendar-news](../specs/calendar-news.md) · Constitución: [constitution](../constitution.md) · Decisiones: ADR-051, ADR-052 · Estado: aprobado en piloto automático
+> Spec: [calendar-news](../specs/calendar-news.md) · Constitución: [constitution](../constitution.md) · Decisiones: ADR-052, ADR-053 · Estado: aprobado en piloto automático
 > Actualizado: 2026-12-10
 
 ## 0. Global Constraints
@@ -87,7 +87,7 @@ status: approved-autopilot
 - **calendar-form / news-form** (features): alta con Signal Forms; emiten el resultado a la página.
 - **app** (cabecera, ampliada): un grupo de enlaces «Calendario» y «Noticias».
 
-**Decisión principal:** dos features con la lógica en `core` (ADR-052). Se elige porque §13 ya las separa, §1 prohíbe que una importe otra y toda la lógica de datos del proyecto (marcas, filtros, ediciones) ya vive pura en `core/data` con sus tests; así las páginas quedan finas y el e2e solo prueba pantalla. Alternativa descartada: una feature `calendar-news` (mezcla dominios).
+**Decisión principal:** dos features con la lógica en `core` (ADR-053). Se elige porque §13 ya las separa, §1 prohíbe que una importe otra y toda la lógica de datos del proyecto (marcas, filtros, ediciones) ya vive pura en `core/data` con sus tests; así las páginas quedan finas y el e2e solo prueba pantalla. Alternativa descartada: una feature `calendar-news` (mezcla dominios).
 
 **Segunda decisión:** la rejilla es una tabla con cabecera de días y un botón por día, con orden de tabulación nativo, sin navegación por flechas. Cumple AC20 sin código de foco propio; cuesta hasta 31 tabulaciones por mes (riesgo R3).
 

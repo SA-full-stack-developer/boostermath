@@ -85,7 +85,7 @@ Decisiones no obvias:
 - F7: `app-own-page` recibe `texts`; sigue recargando el catálogo con `CatalogStore`, que es de `core` y sirve a cualquier lista.
 - El recorrido de teclado de `calendar.a11y` fallaba a veces ya en a375999 (8 de 40): pulsaba Escape antes de abrirse el diálogo. Ahora espera.
 - Controles: pasan `check:fast` (720 unitarios), `check:i18n` (286), `check:meta`, `calendar.spec` con `migration.spec` (17), `calendar.a11y` (4), repeticiones sin fallos (a11y 240, e2e 220), `check:e2e` (231), `check:a11y` (57), `check:secrets` y `npm audit`. Trazabilidad: AC4, AC5, AC8 y AC20.
-- ADR-053 recoge la desviación frente al plan.
+- ADR-054 recoge la desviación frente al plan.
 
 ## Cierre (2026-12-10)
 
@@ -101,3 +101,17 @@ Decisiones no obvias:
 - C3: `merge-data.ts` toma `Calendar` y `News` de `core/data`.
 - T1–T5: cada prueba falla con su mutante (T3, con cada uno de los cuatro botones); mutantes retirados.
 - Controles: `npm run check` completo en verde (80 de `tools`, 720 unitarios, 286 claves, 234 e2e, 57 de accesibilidad, 12 páginas, sin secretos) y `npm audit` sin vulnerabilidades. Trazabilidad: AC3, AC4, AC7, AC17 y AC20. No se ha probado el tecleo por segmentos en las otras dos fechas (expansión y producto); usan el mismo `app-text-field`.
+
+## Traer `develop` con `angular-22` (2026-12-11)
+
+- ADR-051 es la de Angular; las de esta feature pasan a ADR-052, ADR-053 y ADR-054.
+- `CalendarEditor`, `NewsEditor` y `CatalogRepository` usan `@Service()` (§10.12).
+- Sin `@defer` nuevo: los formularios de calendario y noticias van en la página, no se abren al pulsar, y la confirmación no es un formulario.
+- Controles: `npm run check` en verde (80 de `tools`, 720 unitarios, 289 claves, 251 e2e, 57 de accesibilidad, 12 páginas, sin secretos) y `prettier --check .`.
+
+## Merge de `develop` (2026-12-11)
+
+- Traído `develop` en `e5d6905` (con `angular-22`). Choques resueltos en el índice, las decisiones y `catalog.repository.ts`.
+- Las decisiones de esta feature pasan a ADR-052, ADR-053 y ADR-054; ADR-051 es la de Angular.
+- Un revisor sobre la resolución: sin hallazgos. [Verificación](../verifications/calendar-news-2026-12-11.md).
+- Siguiente paso: PR contra `develop`; el merge es del usuario.

@@ -1,8 +1,8 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { ListKind, ProductFilter } from '@core/data/product-filter';
 import { UserDataRepository } from '@core/data/user-data.repository';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ListFilters {
   private readonly _stored = inject(UserDataRepository).listFilters;
 

@@ -68,9 +68,10 @@ actualizado: 2026-12-10
 | ADR-048 | Guardar la prioridad sin mover la tarjeta bajo el puntero | aprobada |
 | ADR-049 | Alcance de `search-filter-sort` | aprobada |
 | ADR-050 | Filtros guardados en una clave propia y lógica pura en `core` | aprobada |
-| ADR-051 | Alcance de `calendar-news` | aprobada |
-| ADR-052 | Calendario y noticias como dos features, con la lógica pura en `core` | aprobada |
-| ADR-053 | Piezas y textos comunes de las listas propias | aprobada |
+| ADR-051 | Trabajar siempre con lo último estable de Angular | aprobada |
+| ADR-052 | Alcance de `calendar-news` | aprobada |
+| ADR-053 | Calendario y noticias como dos features, con la lógica pura en `core` | aprobada |
+| ADR-054 | Piezas y textos comunes de las listas propias | aprobada |
 
 ---
 
@@ -864,7 +865,21 @@ actualizado: 2026-12-10
 
 ---
 
-## ADR-051 — Alcance de `calendar-news`
+## ADR-051 — Trabajar siempre con lo último estable de Angular
+
+**Estado:** aprobada (2026-12-10)
+
+**Contexto:** el proyecto va en Angular 22.3, pero conserva formas antiguas, como `@Injectable({ providedIn: 'root' })` en vez de `@Service()`. Nada obligaba a revisar lo nuevo.
+
+**Decisión:** se usa la última mejora estable de la versión instalada. Lo preliminar y lo experimental no entra; se apunta y se revisa al subir de versión. La regla vive en arquitectura §10.12. La puesta al día es la tarea `angular-22`, que va antes que las demás y aplica las mejoras de una en una.
+
+**Consecuencias:** cada subida de versión incluye leer el registro de cambios y actualizar las reglas.
+
+**Alternativas:** usar también lo preliminar (puede cambiar sin aviso); actualizar solo al tocar cada fichero (deja dos formas conviviendo).
+
+---
+
+## ADR-052 — Alcance de `calendar-news`
 
 **Estado:** aprobada por el usuario (2026-12-10), en piloto automático, con la [spec](specs/calendar-news.md).
 
@@ -878,7 +893,7 @@ actualizado: 2026-12-10
 
 ---
 
-## ADR-052 — Calendario y noticias como dos features, con la lógica pura en `core`
+## ADR-053 — Calendario y noticias como dos features, con la lógica pura en `core`
 
 **Estado:** aprobada (2026-12-10), en piloto automático, con el [plan](plans/calendar-news.md).
 
@@ -892,7 +907,7 @@ actualizado: 2026-12-10
 
 ---
 
-## ADR-053 — Piezas y textos comunes de las listas propias
+## ADR-054 — Piezas y textos comunes de las listas propias
 
 **Estado:** aprobada (2026-12-10), en piloto automático, al implementar T003 del [plan](plans/calendar-news.md).
 

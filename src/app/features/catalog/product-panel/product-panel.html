@@ -15,10 +15,37 @@
   (markChange)="changeMark($event)"
   (priorityChange)="changePriority($event)"
 />
-@switch (dialog()) {
-  @case ('edit') {
+@let isEditing = dialog() === 'edit';
+@defer (when isEditing; prefetch on idle) {
+  @if (isEditing) {
     <app-product-edit-form [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
   }
+} @error {
+  @if (isEditing) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@let isChangingPhoto = dialog() === 'photo';
+@defer (when isChangingPhoto; prefetch on idle) {
+  @if (isChangingPhoto) {
+    <app-product-photo [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
+  }
+} @error {
+  @if (isChangingPhoto) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@let isWritingNotes = dialog() === 'notes';
+@defer (when isWritingNotes; prefetch on idle) {
+  @if (isWritingNotes) {
+    <app-product-notes [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
+  }
+} @error {
+  @if (isWritingNotes) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@switch (dialog()) {
   @case ('restore') {
     <app-confirm-dialog
       [heading]="'catalog.edit.product.restore' | translate"
@@ -37,21 +64,21 @@
       (closed)="dialog.set(null)"
     />
   }
-  @case ('photo') {
-    <app-product-photo [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
-  }
-  @case ('notes') {
-    <app-product-notes [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
-  }
 }
-@if (findingForm(); as editing) {
-  <app-finding-form
-    [expansion]="parent"
-    [productId]="item.id"
-    [language]="item.language"
-    [target]="editing.target"
-    (closed)="findingForm.set(null)"
-  />
+@defer (when !!findingForm(); prefetch on idle) {
+  @if (findingForm(); as editing) {
+    <app-finding-form
+      [expansion]="parent"
+      [productId]="item.id"
+      [language]="item.language"
+      [target]="editing.target"
+      (closed)="findingForm.set(null)"
+    />
+  }
+} @error {
+  @if (findingForm()) {
+    <app-load-error-dialog (closed)="findingForm.set(null)" />
+  }
 }
 @if (findingDialog(); as target) {
   <app-confirm-dialog

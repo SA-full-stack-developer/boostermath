@@ -4,7 +4,7 @@ tags:
   - todo
   - plan
 estado: activo
-actualizado: 2026-12-09
+actualizado: 2026-12-10
 ---
 
 # TO-DO — BoosterMath Angular 22
@@ -103,6 +103,19 @@ actualizado: 2026-12-09
 - [ ] (Opcional) Alias `/change` `[CREAR]` — `/status` lo cubre `/estado`
 
 ## Fase 1 — Migración Angular
+
+### 1.0 Angular al día (`angular-22`) — integrada en `develop` (PR #29)
+
+> Pedida el 2026-12-10. Se aplica de una en una; detalle en [progreso](progress/angular-22.md). Regla: arquitectura §10.12 (ADR-051). Verificación PASS el 2026-12-10 sobre `feature/angular-22` (commit del cierre `e83fb18`), sin mirar Firefox, Safari ni a ojo.
+
+- [x] Regla escrita: trabajar siempre con lo último estable de Angular
+- [x] `@Service()` en los servicios
+- [x] Comprobaciones nuevas del compilador
+- [x] `injectAsync` para los editores: medido y descartado
+- [x] `@defer` con precarga en los formularios
+- [x] `httpResource`: evaluado y descartado para el catálogo
+- [x] Router: fundido entre páginas; `focusReset` y `scroll` no se aplican
+- [ ] Accesibilidad, previo: el foco acaba en `body` tras crear o borrar un juego o una expansión desde un diálogo
 
 ### 1.1 Bootstrap
 
@@ -317,6 +330,8 @@ actualizado: 2026-12-09
 - [ ] Revisión de código muerto.
 
 ## Orden recomendado de las primeras specs
+
+> `angular-22` (§1.0) está integrada. `calendar-news` está hecha en `feature/calendar-news` y falta integrarla.
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.

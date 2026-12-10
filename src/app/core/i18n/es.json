@@ -20,7 +20,10 @@
       "required": "Este campo es obligatorio.",
       "tooLong": "Máximo 120 caracteres.",
       "saveFailed": "No se ha podido guardar. Revisa el espacio del navegador e inténtalo de nuevo.",
-      "blocked": "Esta acción ya no es posible. Puede que la hayas cambiado en otra pestaña."
+      "blocked": "Esta acción ya no es posible. Puede que la hayas cambiado en otra pestaña.",
+      "close": "Cerrar",
+      "loadFailed": "No se ha podido cargar el formulario",
+      "reload": "Recarga la página para volver a intentarlo."
     },
     "image": {
       "link": "Enlace de la imagen (http o https)",

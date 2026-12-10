@@ -1,9 +1,9 @@
-import { DOCUMENT, DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { DOCUMENT, DestroyRef, inject, signal, Service } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, filter, fromEvent, map, merge } from 'rxjs';
 import { StoredDefinition, decode, encode } from './stored-data';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class StorageService {
   private readonly _window = inject(DOCUMENT).defaultView;
   private readonly _destroyRef = inject(DestroyRef);
