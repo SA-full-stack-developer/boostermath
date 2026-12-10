@@ -66,6 +66,8 @@ actualizado: 2026-12-10
 | ADR-046 | Las vistas de marcas viven en `catalog`, con `product-panel` | aprobada |
 | ADR-047 | Dónde van las marcas en la tarjeta | aprobada |
 | ADR-048 | Guardar la prioridad sin mover la tarjeta bajo el puntero | aprobada |
+| ADR-049 | Alcance de `search-filter-sort` | aprobada |
+| ADR-050 | Filtros guardados en una clave propia y lógica pura en `core` | propuesta |
 
 ---
 
@@ -828,6 +830,34 @@ actualizado: 2026-12-10
 **Decisión:** si el puntero está pulsado al salir del campo, se guarda al soltar. El foco queda en lo pulsado; al salir con teclado queda en el campo (AC5b). `valueChange` y `priorityChange` emiten `{ value, keepFocus }`.
 
 **Consecuencias:** cambia la interfaz prevista en el plan. En pantalla táctil solo está probado en Chromium emulado.
+
+---
+
+## ADR-049 — Alcance de `search-filter-sort`
+
+**Estado:** aprobada por el usuario (2026-12-10), en piloto automático, con la [spec](specs/search-filter-sort.md).
+
+**Contexto:** RF-050 a RF-055 y RF-006 piden buscar, filtrar, ordenar, contar y recordar la vista. La app antigua tenía búsqueda, filtros por estado, idioma, sobres y tipo de extra, doce órdenes y un contador (F12 a F14). Las vistas de marcas ya existen con orden fijo (ADR-045).
+
+**Decisión:** búsqueda por nombre (sin mayúsculas ni acentos), filtros de estado, idioma, sobres y tipos de extra, los doce órdenes de la app antigua, contador «X de N» y «Quitar filtros», en la ficha de expansión y en Favoritos, Wishlist y Obtenidos. El orden por defecto de cada lista es el de `marks`. Se recuerdan el orden y los filtros en el navegador, un juego común a las fichas y uno por vista; la búsqueda no. La URL no cambia.
+
+**Consecuencias:** hace falta guardar un dato general nuevo (ADR-050). La ficha publicada sigue en el orden del catálogo. Sin búsqueda global ni filtros en la URL.
+
+**Alternativas:** solo buscador; órdenes reducidos; filtros en la URL; búsqueda global. Descartadas por el usuario (P1 a P4).
+
+---
+
+## ADR-050 — Filtros guardados en una clave propia y lógica pura en `core`
+
+**Estado:** propuesta (plan de `search-filter-sort`, 2026-12-10). Se aprueba con el plan en piloto automático.
+
+**Contexto:** ADR-049 pide recordar orden y filtros. Las claves de almacenamiento actuales no tienen dónde: `preferences` guarda ayuda y aviso, y cambiarla exige subir su versión. Los filtros llevan schema (art. 4.3) y la regla de mejor precio es lógica de precio (art. 4.4). `core` no importa `features` (§1).
+
+**Decisión:** clave nueva `boostermath.v2.list-filters`, versión 1, con un juego por lista (`expansion`, `favorite`, `wished`, `obtained`), abierta solo por `UserDataRepository` y guardada con `isConfirmed`, como el idioma. `PRODUCT_FILTER_SCHEMA` y las funciones de filtrar y ordenar viven en `core/data/product-filter.ts`, porque la definición guardada las necesita; el mejor precio vive en `core/domain/pricing`. El panel genérico va en `shared/ui/filter-panel`, sin dominio.
+
+**Consecuencias:** un contrato de datos nuevo, sin migración (la app antigua no guardaba filtros). Se documenta en arquitectura §5.2. El schema no está en `features/catalog/*.types.ts` (§2) por la regla de capas.
+
+**Alternativas:** subir `preferences` a versión 2 (mezcla datos de distinta vida y obliga a migrar); una clave por lista (cuatro claves para un mismo dato); guardar en la URL (descartado por ADR-049).
 
 ---
 

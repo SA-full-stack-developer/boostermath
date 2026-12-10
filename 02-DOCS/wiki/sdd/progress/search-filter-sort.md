@@ -1,0 +1,31 @@
+---
+type: progress
+title: Progreso — Búsqueda, filtros y orden
+description: Registro de la tarea search-filter-sort (ASDD en piloto automático).
+tags: [sdd, progress]
+topic: sdd
+slug: search-filter-sort
+---
+
+# Progreso — Búsqueda, filtros y orden
+
+Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/search-filter-sort.md).
+
+## Estado — 2026-12-10
+
+- `specify` hecho: spec en borrador. Comprobación `rsc spec gate`: PASS (18 puntos con tipo).
+- `clarify` hecho: 4 preguntas abiertas (P1 a P4) devueltas al coordinador para el usuario; 12 suposiciones con base y riesgo; 2 decisiones diferidas.
+- Respuestas del usuario a P1 a P4 (2026-12-10): opción (a) en las cuatro. Incorporadas a la spec; AC9 y AC16 cerrados; añadidos AC16b y AC16c. `rsc spec gate`: PASS (20 puntos con tipo).
+- Spec aprobada por el usuario («Aprobar», 2026-12-10), en piloto automático. ADR-049 (alcance) registrada.
+- `plan` hecho: [plan](../plans/search-filter-sort.md), aprobado en piloto automático. ADR-050 propuesta (clave `boostermath.v2.list-filters`, lógica pura en `core`, `filter-panel` en `shared/ui`); se aprueba al cerrar T006.
+- `tasks` hecho: T001 a T007, todas tier 1 (`rsc risk`); T001 y T003 en paralelo. Entrega: una PR, `ask-on-risk`.
+- `analyze` hecho: [análisis](../analysis/search-filter-sort.md), GATE: PASS (1 MEDIUM corregido en el plan, 4 LOW aceptados).
+- Siguiente: `implement`, T001 y T003 en paralelo.
+
+## Decision queue
+
+- `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.
+- `review-after` — Un filtro guardado cuya opción no existe en la lista abierta no se aplica ni se cuenta ahí, pero sigue guardado (AC16b).
+- `review-after` — «Dentro del ideal» de un producto sin sobres ni hallazgos: la spec evalúa el PVP como si se escribiera, así que cuenta como dentro del ideal (0 % sobre el PVP). Se sigue la spec; el usuario puede pedir excluirlos.
+- `review-after` — El E2E de `marks` AC9 pasa a esperar el foco en el contador mientras quedan tarjetas (AC15 de esta spec); era una elección del plan de `marks`, no de su spec.
+- `review-after` — `PRODUCT_LANGUAGES` se mueve de `features/catalog/product-edit.types.ts` a `core/data/product.ts` para ordenar los idiomas en `core` sin duplicar la lista.

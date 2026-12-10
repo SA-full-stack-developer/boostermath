@@ -90,6 +90,10 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: favoritos, wishlist y obtenidos](sdd/plans/marks.md) | Lógica pura de marcas, `product-panel` compartido por ficha y vistas, vistas en `catalog` |
 | [Análisis: favoritos, wishlist y obtenidos](sdd/analysis/marks.md) | Contraste de spec, plan y tareas (GATE: PASS; 4 MEDIUM corregidos) |
 | [Progreso: favoritos, wishlist y obtenidos](sdd/progress/marks.md) | Registro de la tarea `marks` |
+| [Spec: búsqueda, filtros y orden](sdd/specs/search-filter-sort.md) | Buscar, filtrar y ordenar en la ficha y las vistas de marcas (aprobada en piloto automático) |
+| [Plan: búsqueda, filtros y orden](sdd/plans/search-filter-sort.md) | Lógica pura de filtro y orden en `core`, `filter-panel` en `shared/ui`, consulta por lista en `catalog`, filtros guardados por lista (ADR-050) |
+| [Análisis: búsqueda, filtros y orden](sdd/analysis/search-filter-sort.md) | Contraste de spec, plan y tareas (GATE: PASS; 1 MEDIUM corregido) |
+| [Progreso: búsqueda, filtros y orden](sdd/progress/search-filter-sort.md) | Registro de la tarea `search-filter-sort` |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
 | [Verificación: favoritos, wishlist y obtenidos](sdd/verifications/marks-2026-12-10.md) | AC1 a AC21 (PASS) |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
