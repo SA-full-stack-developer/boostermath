@@ -113,7 +113,7 @@ actualizado: 2026-12-10
 - [x] Comprobaciones nuevas del compilador
 - [x] `injectAsync` para los editores: medido y descartado
 - [x] `@defer` con precarga en los formularios
-- [ ] Evaluar `httpResource`
+- [x] `httpResource`: evaluado y descartado para el catálogo
 - [ ] Router: transiciones, `focusReset` y `scroll` (preguntar antes)
 
 ### 1.1 Bootstrap

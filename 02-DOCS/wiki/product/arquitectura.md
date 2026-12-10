@@ -100,7 +100,7 @@ Devuelve: `form`, `model`, `isUpdateMode`, `isLoading`, `initialData`.
 
 - Un `signalStore` por feature (`providedIn: 'root'` o a nivel de ruta si el ciclo de vida lo pide).
 - Estado derivado con `computed`; estado editable derivado con `linkedSignal`.
-- Lecturas con `rxResource` / `httpResource`.
+- Lecturas con `rxResource` / `httpResource`: `httpResource` para un solo fichero; `rxResource` cuando se combinan varias peticiones.
 - `hasValue()` antes de `value()`.
 - Mutaciones con `rxMethod` o métodos async; tras éxito, `reload()` del resource.
 - Estado de UI efímero (modal abierto, pestaña) en signals del componente, no en el store.

@@ -24,7 +24,7 @@ Poner el proyecto al día con Angular 22.0 a 22.3 y dejar escrito cómo seguir a
 | 3 | Comprobaciones del compilador (`strictUnclaimedEventNames`, `strictUnknownElements`) | hecho | `check:fast` y `build` en verde; con un error a propósito fallan con NG8030 y NG8001, y sin la opción compilan |
 | 4 | `injectAsync` para los editores | descartado | Ahorro neto de unos 0,9 kB transferidos en la primera visita; ver la medida |
 | 5 | `@defer` en los formularios de edición, con precarga | hecho | `check:fast`, `check:e2e` (210), `check:a11y` (49), `check:i18n`, `check:secrets`, `build` y formato en verde; revisado. `npm audit` sin completar por un fallo de red (dependencias sin cambios): repetir al cerrar |
-| 6 | `httpResource` | pendiente | |
+| 6 | `httpResource` | descartado | Una petición por recurso; el catálogo pide un número variable de ficheros |
 | 7 | Router: transiciones, `focusReset`, `scroll` | pendiente, preguntar antes | |
 
 ## Controles de 1 y 2 (2026-12-10)
@@ -65,6 +65,10 @@ Elegido por el usuario: con precarga (`prefetch on idle`). Diez usos de seis for
 - Aceptado: si se abre antes de acabar la precarga y se pulsa fuera mientras carga, el foco queda en `body`; en ese mismo hueco, dos botones distintos pueden abrir dos diálogos apilados.
 - Cambio de conducta: tras «Añadir su primer hallazgo» y Cancelar, el foco va a «Añadir producto», no al título.
 
+## `httpResource` (2026-12-10)
+
+Estable en 22. Descartado para el catálogo: `CatalogRepository` pide tres ficheros y después uno por expansión, y tolera fallos sueltos. `httpResource` hace una petición por recurso; habría que encadenar recursos y crear un número variable. `rxResource` se queda. Para una lectura nueva de un solo fichero, `httpResource` es la primera opción.
+
 ## Apartado por no ser estable
 
 - `@boundary` y recursos de ruta (22.2 y 22.3): versión preliminar según fuentes de terceros; confirmar al revisarlo.
@@ -85,4 +89,4 @@ Standalone, sin zone.js, `OnPush` por defecto, Signal Forms, `inject()`, `linked
 
 ## Siguiente paso
 
-Punto 6: evaluar `httpResource`. Falta el `npm run check` completo, al cerrar.
+Punto 7: Router, preguntando antes. Falta el `npm run check` completo, al cerrar.
