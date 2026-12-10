@@ -1,4 +1,14 @@
-import { Page, expect, test as base } from '@playwright/test';
+import { Page, expect } from '@playwright/test';
+import {
+  breakStorage,
+  button,
+  dialog,
+  heading,
+  ownListTest,
+  rows,
+  seed,
+  stored,
+} from './support/own-list';
 
 const KEY = 'boostermath.v2.news';
 const FILE = '**/data/noticias.json';
@@ -9,47 +19,22 @@ const CATALOG = [
 const OWN = { name: 'Mi tienda', url: 'https://shop.test/' };
 const NEW_TAB = '(se abre en una pestaña nueva)';
 
-const test = base.extend<{ errors: string[] }>({
-  errors: [
-    async ({ page }, use) => {
-      const errors: string[] = [];
-      page.on('pageerror', (error) => errors.push(error.message));
-      await page.route(FILE, (route) => route.fulfill({ json: CATALOG }));
-      await use(errors);
-      expect(errors).toEqual([]);
-    },
-    { auto: true },
-  ],
-});
+const test = ownListTest(FILE, CATALOG);
 
 const open = async (page: Page, path = '/news') => {
   await page.goto(path);
   await page.waitForLoadState('networkidle');
 };
-const seed = (page: Page, data: { mine?: (typeof OWN)[]; hidden?: string[] }) =>
-  page.addInitScript(
-    ([key, value]) => {
-      if (!localStorage.length)
-        localStorage.setItem(key as string, JSON.stringify({ v: 1, data: value }));
-    },
-    [KEY, { mine: [], hidden: [], ...data }],
-  );
-const stored = async (page: Page) =>
-  JSON.parse((await page.evaluate((key) => localStorage.getItem(key), KEY)) ?? '{}').data;
-const rows = (page: Page) => page.getByRole('main').getByRole('listitem');
 const row = (page: Page, name: string) => rows(page).filter({ hasText: name });
-const heading = (page: Page) => page.getByRole('heading', { level: 1 });
-const dialog = (page: Page) => page.getByRole('dialog');
 const urlField = (page: Page) => page.getByRole('textbox', { name: 'Enlace', exact: true });
 const nameField = (page: Page) => page.getByRole('textbox', { name: 'Nombre (opcional)' });
 const add = (page: Page) => page.getByRole('button', { name: 'Añadir', exact: true });
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const restore = (page: Page) => page.getByRole('button', { name: /^Restaurar webs ocultas/ });
 
 test('AC1 AC11 AC12 AC19 reaches the news from the header and opens sites safely', async ({
   page,
 }) => {
-  await seed(page, { mine: [OWN] });
+  await seed(page, KEY, { mine: [OWN] });
   await open(page, '/favorites');
   const header = page.getByRole('banner').getByRole('link', { name: 'Noticias' });
   await header.click();
@@ -71,14 +56,14 @@ test('AC1 AC11 AC12 AC19 reaches the news from the header and opens sites safely
 });
 
 test('AC12 AC15 links to the normalized address and removes by the saved one', async ({ page }) => {
-  await seed(page, { mine: [{ name: 'Rara', url: 'https:Rara.test' }] });
+  await seed(page, KEY, { mine: [{ name: 'Rara', url: 'https:Rara.test' }] });
   await open(page);
   const link = page.getByRole('link', { name: `Rara ${NEW_TAB}`, exact: true });
   await expect(link).toHaveAttribute('href', 'https://rara.test/');
   await button(page, 'Quitar Rara').click();
   await dialog(page).getByRole('button', { name: 'Quitar', exact: true }).click();
   await expect(rows(page)).toHaveCount(2);
-  expect((await stored(page)).mine).toEqual([]);
+  expect((await stored(page, KEY)).mine).toEqual([]);
 });
 
 test('AC13 adds a site, names it by its domain and keeps it after reloading', async ({ page }) => {
@@ -117,11 +102,11 @@ test('AC14 explains why a link or a name is not added', async ({ page }) => {
   await add(page).click();
   await expect(page.getByText('Máximo 120 caracteres.')).toBeVisible();
   await expect(rows(page)).toHaveCount(2);
-  expect(await stored(page)).toBeUndefined();
+  expect(await stored(page, KEY)).toBeUndefined();
 });
 
 test('AC15 removes an own site only after confirming', async ({ page }) => {
-  await seed(page, { mine: [OWN] });
+  await seed(page, KEY, { mine: [OWN] });
   await open(page);
   await button(page, 'Quitar Mi tienda').click();
   await expect(dialog(page)).toContainText('«Mi tienda»');
@@ -151,13 +136,13 @@ test('AC15 hides a catalog site until it is restored', async ({ page }) => {
   await expect(rows(page)).toHaveCount(2);
   await expect(restore(page)).toHaveCount(0);
   await expect(heading(page)).toBeFocused();
-  expect((await stored(page)).hidden).toEqual([]);
+  expect((await stored(page, KEY)).hidden).toEqual([]);
 });
 
 test('AC15 keeps apart an own site and a restored catalog site with the same link', async ({
   page,
 }) => {
-  await seed(page, {
+  await seed(page, KEY, {
     mine: [{ name: 'Mi copia', url: CATALOG[1].u }],
     hidden: [CATALOG[1].u],
   });
@@ -174,7 +159,7 @@ test('AC15 keeps apart an own site and a restored catalog site with the same lin
 });
 
 test('AC17 follows the language without reloading and keeps the names', async ({ page }) => {
-  await seed(page, { mine: [OWN], hidden: [CATALOG[0].u] });
+  await seed(page, KEY, { mine: [OWN], hidden: [CATALOG[0].u] });
   await open(page);
   await page.locator('button[lang="en"]').click();
   await expect(heading(page)).toHaveText('News');
@@ -195,7 +180,7 @@ test('AC18 keeps the own sites and retries when the catalog sites fail', async (
   await page.route(FILE, (route) =>
     isBroken ? route.fulfill({ status: 500 }) : route.fulfill({ json: CATALOG }),
   );
-  await seed(page, { mine: [OWN] });
+  await seed(page, KEY, { mine: [OWN] });
   await open(page);
   await expect(page.getByText('No se han podido cargar las webs del catálogo.')).toBeVisible();
   await expect(rows(page)).toHaveText([/Mi tienda/]);
@@ -218,11 +203,7 @@ test('says that the list is empty and still lets a site be added', async ({ page
 
 test('says that it could not save and keeps what is written', async ({ page }) => {
   await open(page);
-  await page.evaluate(() => {
-    Storage.prototype.setItem = () => {
-      throw new DOMException('full', 'QuotaExceededError');
-    };
-  });
+  await breakStorage(page);
   await urlField(page).fill('https://tienda.test/');
   await add(page).click();
   await expect(page.getByText('No se ha podido guardar.')).toBeVisible();

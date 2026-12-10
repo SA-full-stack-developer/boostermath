@@ -1,9 +1,8 @@
-<form class="news-form" novalidate aria-labelledby="news-form-heading" (submit)="save($event)">
-  <h2 class="news-form__heading" id="news-form-heading">{{ 'news.form.heading' | translate }}</h2>
+<app-own-form
+  [heading]="'news.form.heading' | translate"
+  [result]="outcome.result()"
+  (submitted)="save()"
+>
   <app-text-field type="url" [label]="'news.form.url' | translate" [formField]="entry.url" />
   <app-text-field [label]="'news.form.name' | translate" [formField]="entry.name" />
-  <app-save-notice [result]="outcome.result()" />
-  <div class="form-actions">
-    <button type="submit" class="button button--primary">{{ 'news.form.add' | translate }}</button>
-  </div>
-</form>
+</app-own-form>

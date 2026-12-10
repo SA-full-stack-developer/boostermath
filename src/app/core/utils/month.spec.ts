@@ -1,4 +1,4 @@
-import { grid, longDay, monthLabel, monthOf, shift, weekdays } from './month';
+import { grid, longDay, monthLabel, monthName, monthOf, shift, weekdays } from './month';
 
 describe('month', () => {
   afterEach(() => vi.unstubAllEnvs());
@@ -40,6 +40,11 @@ describe('month', () => {
   it('AC17 names the month in each language', () => {
     expect(monthLabel({ year: 2026, month: 11 }, 'es')).toBe('noviembre de 2026');
     expect(monthLabel({ year: 2026, month: 11 }, 'en')).toBe('November 2026');
+  });
+
+  it('AC17 names the month alone in each language', () => {
+    expect(monthName({ year: 2026, month: 11 }, 'es')).toBe('noviembre');
+    expect(monthName({ year: 2026, month: 11 }, 'en')).toBe('November');
   });
 
   it('AC17 names the days from Monday to Sunday in each language', () => {

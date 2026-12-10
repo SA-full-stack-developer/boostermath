@@ -9,6 +9,7 @@ import {
   takenUrls,
   visibleSites,
 } from '@core/data/news';
+import { ownCommits } from '@core/data/own-commits';
 import { UserDataRepository } from '@core/data/user-data.repository';
 import { commit } from '@core/storage/commit';
 import { NewsForm } from './news.types';
@@ -22,20 +23,14 @@ export class NewsEditor {
   readonly hiddenCount = computed(() => hiddenCount(this._catalog.news(), this._store.value()));
   readonly takenUrls = computed(() => takenUrls(this._catalog.news(), this._store.value()));
 
+  readonly commits = ownCommits(this._store, {
+    remove: removeSite,
+    hide: hideSite,
+    restore: restoreAll,
+  });
+
   add(fields: NewsForm) {
     const next = addSite(this._store.value(), this._catalog.news(), fields);
     return typeof next === 'string' ? ('blocked' as const) : commit(this._store, next);
-  }
-
-  remove(url: string) {
-    return commit(this._store, removeSite(this._store.value(), url));
-  }
-
-  hide(url: string) {
-    return commit(this._store, hideSite(this._store.value(), url));
-  }
-
-  restore() {
-    return commit(this._store, restoreAll(this._store.value()));
   }
 }

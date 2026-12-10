@@ -1,0 +1,13 @@
+<app-own-form
+  [heading]="'calendar.form.heading' | translate"
+  [result]="outcome.result()"
+  (submitted)="save()"
+>
+  <app-text-field type="date" [label]="'calendar.form.date' | translate" [formField]="entry.date" />
+  <app-text-field [label]="'calendar.form.title' | translate" [formField]="entry.title" />
+  <app-text-field
+    type="color"
+    [label]="'calendar.form.color' | translate"
+    [formField]="entry.color"
+  />
+</app-own-form>

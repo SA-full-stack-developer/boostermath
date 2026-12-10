@@ -58,3 +58,20 @@ Decisiones no obvias:
 - `takenUrls` vive en `core/data/news.ts` y `nameLengthError` en `core/validators` (T003 la reutiliza).
 - `mixins.muted-small` sustituye las copias exactas del par color secundario y letra pequeña, también fuera de noticias.
 - Controles: pasan `check:fast` (713 unitarios), `check:i18n`, `check:meta`, `news.spec` (11), `news.a11y` (4), `check:e2e` (219), `check:a11y` (53), `check:secrets` y `npm audit`. Trazabilidad: AC12, AC14, AC15 y AC20.
+
+## T003 — Calendario — 2026-12-10
+
+- Hecho en TDD: rojo (`monthName` y `own-commits` inexistentes; 10 recorridos de calendario y AC16 sin página) y después verde.
+- Tests: pasan `check:fast` (718 unitarios y 80 de `tools`), `calendar.spec` con `migration.spec` (16), `calendar.a11y` (4), toda la suite e2e (230) y toda la de accesibilidad (57).
+- Build: pasan `check:build` (en `check:fast`), `check:i18n` (285 claves) y `check:meta` (12 páginas).
+- Seguridad: `check:secrets` sin fugas y `npm audit` sin vulnerabilidades; sin enlaces ni `innerHTML` nuevos.
+- Trazabilidad: AC1–AC10 y AC16–AC20 (calendario) en `calendar.spec`, `calendar.a11y` y `migration.spec`.
+- Tamaño por encima de `review_budget`: la revisión va en dos partes (página y piezas comunes con noticias; formulario y e2e).
+
+Decisiones no obvias:
+
+- Lo común con noticias sale de la feature: `app-own-page`, `app-own-actions` y `app-own-form` en `shared/ui`, la clase global `.own-list`, `core/data/own-commits.ts` y `e2e/support/own-list.ts`. Los e2e de noticias protegen el cambio.
+- Los editores exponen `commits` (quitar, ocultar, restaurar) en lugar de los tres métodos de las interfaces del plan.
+- Las confirmaciones usan textos neutros comunes (`common.own`); cambia la redacción que tenían las de noticias.
+- `monthName` da el título de la lista como en el boceto («Noviembre», en mayúscula por CSS).
+- Pulsar el día ya elegido lo deja elegido; «Ver todo el mes» vuelve al mes y lleva el foco al título de la lista.

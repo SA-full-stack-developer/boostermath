@@ -115,3 +115,41 @@ test('AC12 downloads and writes nothing without old data', async ({ page }) => {
   expect(requests.filter((url) => url.includes('/data/'))).toEqual([]);
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
 });
+
+test('AC16 shows the old calendar entries and sites and keeps the hidden ones', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2026-11-06T12:00:00'));
+  await page.route('**/data/calendario.json', (route) =>
+    route.fulfill({
+      json: [
+        { d: '2026-11-06', t: 'Dominio Delta' },
+        { d: '2026-11-07', t: 'Caja especial' },
+      ],
+    }),
+  );
+  await page.route('**/data/noticias.json', (route) =>
+    route.fulfill({
+      json: [
+        { n: 'Pokeguardian', u: 'https://www.pokeguardian.com/' },
+        { n: 'Stock TCG', u: 'https://stocktcg.net/noticias' },
+      ],
+    }),
+  );
+  await prepare(page, {
+    'boostermath.v1.cal': JSON.stringify({
+      mine: [{ id: 'm1', d: '2026-11-09', t: 'Recoger reserva' }],
+      hidden: ['s|2026-11-07|Caja especial'],
+    }),
+    'boostermath.v1.news': JSON.stringify({
+      mine: [{ n: 'Mi tienda', u: 'https://shop.test/' }],
+      hidden: ['https://stocktcg.net/noticias'],
+    }),
+  });
+  await page.goto('/calendar');
+  await waitUntilDone(page);
+  const rows = page.getByRole('main').getByRole('listitem');
+  await expect(rows).toHaveText([/Dominio Delta.*Catálogo/, /Recoger reserva.*Tuya/]);
+  await page.getByRole('banner').getByRole('link', { name: 'Noticias' }).click();
+  await expect(rows).toHaveText([/Pokeguardian.*Catálogo/, /Mi tienda.*Tuya/]);
+});

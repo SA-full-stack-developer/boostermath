@@ -106,6 +106,23 @@ input[inputmode='decimal'] {
   overflow-wrap: anywhere;
 }
 
+.own-list {
+  @include mixins.plain-list;
+}
+
+.own-list__item {
+  @include mixins.flex($gap: var(--space-small) var(--space-medium), $align: center, $wrap: true);
+
+  padding-block: var(--space-compact);
+  border-bottom: variables.$border-line;
+}
+
+.own-list__main {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .short-field {
   display: flex;
   align-items: center;

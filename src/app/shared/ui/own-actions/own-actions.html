@@ -1,0 +1,21 @@
+@let actionId = nameId() + '-action';
+<span class="own-actions__origin">
+  @if (isOwn()) {
+    {{ 'common.own.own' | translate }}
+  } @else {
+    {{ 'common.own.catalog' | translate }}
+  }
+</span>
+<button
+  type="button"
+  class="button"
+  [id]="actionId"
+  [attr.aria-labelledby]="actionId + ' ' + nameId()"
+  (click)="page.ask({ key: key(), name: name(), isOwn: isOwn() })"
+>
+  @if (isOwn()) {
+    {{ 'common.own.remove' | translate }}
+  } @else {
+    {{ 'common.own.hide' | translate }}
+  }
+</button>

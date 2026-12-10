@@ -39,6 +39,9 @@ export const grid = ({ year, month }: Month) => {
 export const monthLabel = ({ year, month }: Month, language: Language) =>
   format(utcDate(year, month, 1), language, { month: 'long', year: 'numeric' });
 
+export const monthName = ({ year, month }: Month, language: Language) =>
+  format(utcDate(year, month, 1), language, { month: 'long' });
+
 export const weekdays = (language: Language) =>
   WEEK.map((index) => {
     const monday = Date.UTC(2024, 0, 1 + index);

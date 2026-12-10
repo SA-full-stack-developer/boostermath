@@ -1,0 +1,9 @@
+@use 'mixins';
+
+.own-page__intro {
+  @include mixins.muted-small;
+}
+
+.own-page__restore {
+  margin-block-start: var(--space-medium);
+}

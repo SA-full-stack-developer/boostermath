@@ -26,6 +26,14 @@ export class App {
     return MARK_VIEWS.map(({ path, kind }) => ({ path: `/${path}`, label: marks[kind].title }));
   });
 
+  protected readonly sectionLinks = computed(() => {
+    const dictionary = DICTIONARIES[this.languageService.language()];
+    return (['calendar', 'news'] as const).map((section) => ({
+      path: `/${section}`,
+      label: dictionary[section].page.title,
+    }));
+  });
+
   protected async retry() {
     await this.catalog.reload();
     await this._router.navigateByUrl(this._router.url, { onSameUrlNavigation: 'reload' });

@@ -1,75 +1,29 @@
-<main>
-  <h1 #title tabindex="-1">{{ texts().title }}</h1>
-  <p class="news-page__intro">{{ 'news.page.localOnly' | translate }}</p>
-  <div role="status">
-    @if (catalog.hasNewsFailed()) {
-      <p class="notice">
-        {{ 'news.page.failed' | translate }}
-        <button type="button" class="button" (click)="retry()">
-          {{ 'common.retry' | translate }}
-        </button>
-      </p>
-    }
-  </div>
-  <app-save-notice [result]="outcome.result()" />
-  <ul class="news-page__list">
+<app-own-page
+  section="news"
+  [commits]="editor.commits"
+  [hiddenCount]="editor.hiddenCount()"
+  [restoreLabel]="'news.list.restore' | translate: { count: editor.hiddenCount() }"
+  [hasFailed]="catalogStore.hasNewsFailed"
+>
+  <ul class="own-list">
     @for (site of editor.sites(); track site.isOwn + ' ' + site.key) {
       @let nameId = 'news-site-' + $index;
-      @let actionId = 'news-action-' + $index;
-      <li class="news-page__item">
-        <a class="news-page__link" target="_blank" rel="noopener noreferrer" [href]="site.url">
+      <li class="own-list__item">
+        <a class="own-list__main" target="_blank" rel="noopener noreferrer" [href]="site.url">
           <span [id]="nameId">{{ site.name }}</span>
           {{ 'news.list.newTab' | translate }}
         </a>
-        <span class="news-page__origin">
-          @if (site.isOwn) {
-            {{ 'news.list.own' | translate }}
-          } @else {
-            {{ 'news.list.catalog' | translate }}
-          }
-        </span>
-        <button
-          type="button"
-          class="button"
-          [id]="actionId"
-          [attr.aria-labelledby]="actionId + ' ' + nameId"
-          (click)="pending.set(site)"
-        >
-          @if (site.isOwn) {
-            {{ 'news.list.remove' | translate }}
-          } @else {
-            {{ 'news.list.hide' | translate }}
-          }
-        </button>
+        <app-own-actions
+          [key]="site.key"
+          [name]="site.name"
+          [nameId]="nameId"
+          [isOwn]="site.isOwn"
+        />
       </li>
     }
   </ul>
-  @if (!editor.sites().length && !catalog.isLoading()) {
+  @if (!editor.sites().length && !catalogStore.isLoading()) {
     <p>{{ 'news.page.empty' | translate }}</p>
   }
-  @if (editor.hiddenCount()) {
-    <button type="button" class="button news-page__restore" (click)="restore()">
-      {{ 'news.list.restore' | translate: { count: editor.hiddenCount() } }}
-    </button>
-  }
-  <app-news-form />
-  @if (pending(); as site) {
-    <app-confirm-dialog
-      [heading]="
-        site.isOwn
-          ? ('news.confirm.removeTitle' | translate)
-          : ('news.confirm.hideTitle' | translate)
-      "
-      [message]="
-        site.isOwn
-          ? ('news.confirm.removeMessage' | translate: { name: site.name })
-          : ('news.confirm.hideMessage' | translate: { name: site.name })
-      "
-      [confirmLabel]="
-        site.isOwn ? ('news.list.remove' | translate) : ('news.list.hide' | translate)
-      "
-      (confirmed)="confirm(site)"
-      (closed)="pending.set(null)"
-    />
-  }
-</main>
+  <app-news-form appOwnForm />
+</app-own-page>

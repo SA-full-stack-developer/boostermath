@@ -1,0 +1,8 @@
+<form class="own-form" novalidate aria-labelledby="own-form-heading" (submit)="send($event)">
+  <h2 class="own-form__heading" id="own-form-heading">{{ heading() }}</h2>
+  <ng-content />
+  <app-save-notice [result]="result()" />
+  <div class="form-actions">
+    <button type="submit" class="button button--primary">{{ 'common.own.add' | translate }}</button>
+  </div>
+</form>

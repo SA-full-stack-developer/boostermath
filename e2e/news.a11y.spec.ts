@@ -1,7 +1,6 @@
-import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
+import { audit, seed } from './support/own-list';
 
-const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const CATALOG = [
   { n: 'Pokeguardian', u: 'https://www.pokeguardian.com/' },
   { n: 'Stock TCG', u: 'https://stocktcg.net/noticias' },
@@ -13,22 +12,12 @@ const DATA = {
 
 const open = async (page: Page, width = 360) => {
   await page.route('**/data/noticias.json', (route) => route.fulfill({ json: CATALOG }));
-  await page.addInitScript((data) => {
-    if (!localStorage.length)
-      localStorage.setItem('boostermath.v2.news', JSON.stringify({ v: 1, data }));
-  }, DATA);
+  await seed(page, 'boostermath.v2.news', DATA);
   await page.setViewportSize({ width, height: 740 });
   await page.goto('/news');
   await page.waitForLoadState('networkidle');
   await expect(page.getByRole('link', { name: /^Mi tienda/ })).toBeVisible();
 };
-const audit = async (page: Page, width = 360) => {
-  const { violations } = await new AxeBuilder({ page }).withTags(RULES).analyze();
-  expect(violations).toEqual([]);
-  const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
-  expect(scroll).toBeLessThanOrEqual(width);
-};
-
 for (const width of [360, 1280]) {
   test(`AC20 the news page passes the audit at ${width} px`, async ({ page }) => {
     await open(page, width);

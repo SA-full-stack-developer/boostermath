@@ -1,0 +1,39 @@
+<main>
+  <h1 #title tabindex="-1">{{ texts().title }}</h1>
+  <p class="own-page__intro">{{ 'common.own.localOnly' | translate }}</p>
+  <div role="status">
+    @if (hasFailed()()) {
+      <p class="notice">
+        {{ texts().failed }}
+        <button type="button" class="button" (click)="retry()">
+          {{ 'common.retry' | translate }}
+        </button>
+      </p>
+    }
+  </div>
+  <app-save-notice [result]="outcome.result()" />
+  <ng-content />
+  @if (hiddenCount()) {
+    <button type="button" class="button own-page__restore" (click)="restore()">
+      {{ restoreLabel() }}
+    </button>
+  }
+  <ng-content select="[appOwnForm]" />
+  @if (pending(); as target) {
+    <app-confirm-dialog
+      [heading]="
+        target.isOwn ? ('common.own.removeTitle' | translate) : ('common.own.hideTitle' | translate)
+      "
+      [message]="
+        target.isOwn
+          ? ('common.own.removeMessage' | translate: { name: target.name })
+          : ('common.own.hideMessage' | translate: { name: target.name })
+      "
+      [confirmLabel]="
+        target.isOwn ? ('common.own.remove' | translate) : ('common.own.hide' | translate)
+      "
+      (confirmed)="confirm(target)"
+      (closed)="pending.set(null)"
+    />
+  }
+</main>

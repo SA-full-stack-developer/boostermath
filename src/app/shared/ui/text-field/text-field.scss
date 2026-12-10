@@ -14,6 +14,11 @@
   min-height: var(--control-height);
 }
 
+.text-field__input--color {
+  align-self: flex-start;
+  width: calc(var(--control-height) * 2);
+}
+
 .text-field__input--multiline {
   min-height: calc(var(--control-height) * 3);
   resize: vertical;

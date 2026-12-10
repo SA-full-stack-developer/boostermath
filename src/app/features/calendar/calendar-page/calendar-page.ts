@@ -1,0 +1,89 @@
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { dayColors, inMonth, onDay } from '@core/data/calendar';
+import { CatalogStore } from '@core/data/catalog.store';
+import { LanguageService } from '@core/i18n/language.service';
+import { localDay } from '@core/utils/day';
+import {
+  Month,
+  grid,
+  longDay,
+  monthLabel,
+  monthName,
+  monthOf,
+  shift,
+  weekdays,
+} from '@core/utils/month';
+import { TranslatePipe } from '@ngx-translate/core';
+import { DayPipe } from '@shared/pipes/day.pipe';
+import { InputModality } from '@shared/ui/input-modality';
+import { OwnActions } from '@shared/ui/own-actions/own-actions';
+import { OwnPage } from '@shared/ui/own-page/own-page';
+import { CalendarEditor } from '../calendar-editor';
+import { CalendarForm } from '../calendar-form/calendar-form';
+
+@Component({
+  selector: 'app-calendar-page',
+  imports: [CalendarForm, DayPipe, OwnActions, OwnPage, TranslatePipe],
+  templateUrl: './calendar-page.html',
+  styleUrl: './calendar-page.scss',
+})
+export class CalendarPage {
+  protected readonly catalogStore = inject(CatalogStore);
+  protected readonly editor = inject(CalendarEditor);
+  protected readonly language = inject(LanguageService).language;
+  private readonly _modality = inject(InputModality);
+  private readonly _listHeading = viewChild.required<ElementRef<HTMLElement>>('listHeading');
+
+  protected readonly today = signal(localDay(new Date()));
+  protected readonly month = signal(monthOf(this.today()));
+  protected readonly chosen = signal<string | null>(null);
+
+  protected readonly label = computed(() => monthLabel(this.month(), this.language()));
+  protected readonly weekdays = computed(() => weekdays(this.language()));
+  protected readonly weeks = computed(() =>
+    grid(this.month()).map((week) =>
+      week.map((date) => {
+        if (!date) return null;
+        const count = onDay(this.editor.items(), date).length;
+        return {
+          date,
+          number: Number(date.slice(-2)),
+          name: longDay(date, this.language()),
+          count,
+          colors: dayColors(this.editor.items(), date),
+        };
+      }),
+    ),
+  );
+  protected readonly entries = computed(() => {
+    const day = this.chosen();
+    return day ? onDay(this.editor.items(), day) : inMonth(this.editor.items(), this.month());
+  });
+  protected readonly listTitle = computed(() => {
+    const day = this.chosen();
+    return day ? longDay(day, this.language()) : monthName(this.month(), this.language());
+  });
+
+  protected move(delta: number) {
+    this._show(shift(this.month(), delta));
+  }
+
+  protected goToday() {
+    this.today.set(localDay(new Date()));
+    this._show(monthOf(this.today()));
+  }
+
+  protected showMonthOf(date: string) {
+    this._show(monthOf(date));
+  }
+
+  protected showWholeMonth() {
+    this.chosen.set(null);
+    this._modality.focus(this._listHeading().nativeElement);
+  }
+
+  private _show(month: Month) {
+    this.month.set(month);
+    this.chosen.set(null);
+  }
+}
