@@ -125,3 +125,9 @@ Resuelta: `verify` y la revisión de cierre se completaron. Ver «Cierre».
 - Vault sincronizado: índice, arquitectura y decisiones, los documentos canónicos de la lista tocados en la rama.
 - Siguiente paso: revisar estos documentos, hacer commit y push, y abrir la PR contra `develop` con AC15b anotado.
 - Nota: OpenCode 2.5.1 ya no admite `opencode run --command`. Se ejecutó `opencode run --agent build --auto` con el texto de `.opencode/command/documentar.md`. Falta actualizar `AGENTS.md` en un cambio aparte.
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #26, merge `aa548ef`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

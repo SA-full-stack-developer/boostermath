@@ -54,3 +54,9 @@ Integrar la PR en `develop`.
 ## Decision queue
 
 - **resuelta (2026-12-09)** — R1: la tarjeta de la última expansión visitada recupera su borde de color de enlace, que un fallo de especificidad ocultaba. El usuario lo confirma.
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #18, merge `494eb66`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

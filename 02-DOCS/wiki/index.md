@@ -45,6 +45,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: regla de precios](sdd/plans/price-rule.md) | Diseño técnico y tareas (aprobado en piloto automático) |
 | [Análisis: regla de precios](sdd/analysis/price-rule.md) | Contraste de spec, plan y tareas (GATE: PASS) |
 | [Verificación: regla de precios](sdd/verifications/price-rule-2026-12-08.md) | Cierre de AC1 a AC11 (PASS) |
+| [Progreso: regla de precios](sdd/progress/price-rule.md) | Integrado en `develop` (PR #9) |
 | [Spec: guardado local](sdd/specs/storage.md) | Guardar los datos del usuario sin pérdidas (aprobada) |
 | [Plan: guardado local](sdd/plans/storage.md) | Diseño técnico y tareas (aprobado en piloto automático) |
 | [Progreso: guardado local](sdd/progress/storage.md) | Tareas completas e integrado en `develop` (PR #11) |
@@ -63,56 +64,61 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación 2: consultar el catálogo](sdd/verifications/catalog-2026-12-08-r2.md) | Arreglo a 360 px (PASS) |
 | [Spec: skills del harness](sdd/specs/harness-skills.md) | Cambio de skills de Angular, Vitest y NgRx Signals (integrada) |
 | [Revisión: skills del harness](sdd/reviews/harness-skills.md) | Tres revisores, sin bloqueos |
+| [Progreso: skills del harness](sdd/progress/harness-skills.md) | Integrado en `develop` (PR #3) |
 | [Spec: comandos propios](sdd/specs/comandos.md) | `/estado` y `/nueva-tarea` (integrada) |
 | [Revisión: comandos propios](sdd/reviews/comandos.md) | Dos rondas de tres revisores, sin bloqueos |
+| [Progreso: comandos propios](sdd/progress/comandos.md) | Integrado en `develop` (PR #4 y #10) |
 | [Spec: reglas de código](sdd/specs/reglas-codigo.md) | Qué se comprueba y qué no (aprobada) |
 | [Verificación: reglas de código](sdd/verifications/reglas-codigo-2026-12-08.md) | AC1 a AC6 (PASS) |
+| [Progreso: reglas de código](sdd/progress/reglas-codigo.md) | Integrado en `develop` (PR #8) |
 | [Spec: clases CSS con BEM](sdd/specs/css-bem.md) | BEM obligatorio en regla, revisión y `npm run check`; estilos transversales compartidos (aprobada) |
 | [Plan: clases CSS con BEM](sdd/plans/css-bem.md) | Tokens, mixins, bloques globales y dos comprobadores |
 | [Spec: crear y editar juegos y expansiones](sdd/specs/catalog-edit.md) | Alta, edición, borrado u ocultación y restauración, con imágenes (aprobada en piloto automático) |
 | [Plan: crear y editar juegos y expansiones](sdd/plans/catalog-edit.md) | Acciones puras sobre la biblioteca, formularios con Signal Forms y siete tareas |
 | [Análisis: crear y editar juegos y expansiones](sdd/analysis/catalog-edit.md) | Contraste de spec, plan y tareas (GATE: PASS) |
-| [Progreso: crear y editar juegos y expansiones](sdd/progress/catalog-edit.md) | Implementación, verificación y revisión de cierre hechas; documentación hecha; lista para integrar |
+| [Progreso: crear y editar juegos y expansiones](sdd/progress/catalog-edit.md) | Implementación, verificación y revisión de cierre hechas; integrado en `develop` (PR #19) |
 | [Verificación: crear y editar juegos y expansiones](sdd/verifications/catalog-edit-2026-12-09.md) | PASS el 2026-12-09: control completo y AC1–AC15 con evidencia |
 | [Verificación r2: crear y editar juegos y expansiones](sdd/verifications/catalog-edit-2026-12-09-r2.md) | PASS tras las correcciones del cierre |
 | [Revisión de cierre: crear y editar juegos y expansiones](sdd/reviews/catalog-edit.md) | APPROVE WITH NITS; 1 should-fix y 4 nits corregidos, 4 preguntas en la cola |
 | [Spec: crear, editar y borrar productos](sdd/specs/product-edit.md) | Productos propios, edición y restauración de los del catálogo, foto y observaciones (aprobada en piloto automático) |
 | [Plan: crear, editar y borrar productos](sdd/plans/product-edit.md) | Acciones puras sobre los datos de la expansión, formulario con extras por idioma y seis tareas |
 | [Análisis: crear, editar y borrar productos](sdd/analysis/product-edit.md) | Contraste de spec, plan y tareas (GATE: PASS) |
-| [Progreso: crear, editar y borrar productos](sdd/progress/product-edit.md) | Registro de la tarea `product-edit` |
+| [Progreso: crear, editar y borrar productos](sdd/progress/product-edit.md) | Integrado en `develop` (PR #21) |
 | [Verificación: crear, editar y borrar productos](sdd/verifications/product-edit-2026-12-09.md) | AC1 a AC14 (PASS) |
 | [Revisión de cierre: crear, editar y borrar productos](sdd/reviews/product-edit.md) | APPROVE en la ronda 2; 12 hallazgos de la ronda 1 cerrados |
 | [Verificación r2: crear, editar y borrar productos](sdd/verifications/product-edit-2026-12-09-r2.md) | PASS tras las correcciones del cierre |
 | [Spec: hallazgos e historial de precios](sdd/specs/findings.md) | Ver, añadir, editar, borrar y marcar hallazgos por producto, con historial (aprobada en piloto automático) |
 | [Plan: hallazgos e historial de precios](sdd/plans/findings.md) | Acciones puras sobre la lista mezclada con el catálogo, lista y formulario en la tarjeta, seis tareas |
 | [Análisis: hallazgos e historial de precios](sdd/analysis/findings.md) | Contraste de spec, plan y tareas (GATE: PASS en la segunda pasada) |
-| [Progreso: hallazgos e historial de precios](sdd/progress/findings.md) | Registro de la tarea `findings` |
+| [Progreso: hallazgos e historial de precios](sdd/progress/findings.md) | Integrado en `develop` (PR #23) |
 | [Spec: favoritos, wishlist y obtenidos](sdd/specs/marks.md) | Marcar productos y verlos en tres vistas privadas (aprobada en piloto automático) |
 | [Plan: favoritos, wishlist y obtenidos](sdd/plans/marks.md) | Lógica pura de marcas, `product-panel` compartido por ficha y vistas, vistas en `catalog` |
 | [Análisis: favoritos, wishlist y obtenidos](sdd/analysis/marks.md) | Contraste de spec, plan y tareas (GATE: PASS; 4 MEDIUM corregidos) |
-| [Progreso: favoritos, wishlist y obtenidos](sdd/progress/marks.md) | Registro de la tarea `marks` |
+| [Progreso: favoritos, wishlist y obtenidos](sdd/progress/marks.md) | Integrado en `develop` (PR #24) |
 | [Spec: búsqueda, filtros y orden](sdd/specs/search-filter-sort.md) | Buscar, filtrar y ordenar en la ficha y las vistas de marcas (aprobada en piloto automático) |
 | [Plan: búsqueda, filtros y orden](sdd/plans/search-filter-sort.md) | Lógica pura de filtro y orden en `core`, `filter-panel` en `shared/ui`, consulta por lista en `catalog`, filtros guardados por lista (ADR-050) |
 | [Análisis: búsqueda, filtros y orden](sdd/analysis/search-filter-sort.md) | Contraste de spec, plan y tareas (GATE: PASS; 1 MEDIUM corregido) |
-| [Progreso: búsqueda, filtros y orden](sdd/progress/search-filter-sort.md) | Implementación, verificación y revisión de cierre hechas; documentación hecha; lista para integrar |
+| [Progreso: búsqueda, filtros y orden](sdd/progress/search-filter-sort.md) | Implementación, verificación y revisión de cierre hechas; integrado en `develop` (PR #26) |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
 | [Verificación: favoritos, wishlist y obtenidos](sdd/verifications/marks-2026-12-10.md) | AC1 a AC21 (PASS) |
 | [Verificación: búsqueda, filtros y orden](sdd/verifications/search-filter-sort-2026-12-10.md) | AC1 a AC23 (FAIL: falta una prueba de AC16b) |
 | [Verificación: búsqueda, filtros y orden, segunda pasada](sdd/verifications/search-filter-sort-2026-12-10-r2.md) | AC1 a AC23 (PASS sobre `c231468`), capturas finales y CLS |
 | [Verificación: búsqueda, filtros y orden, tercera pasada](sdd/verifications/search-filter-sort-2026-12-10-r3.md) | Puerta automática en verde; FAIL en AC15b (L132, L133), aceptado por el usuario para la PR |
 | [Revisión de cierre: búsqueda, filtros y orden](sdd/reviews/search-filter-sort.md) | Tres rondas, 12 hallazgos (L122 a L133); L132 y L133 abiertos y aparcados por el usuario |
-| [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
+| [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Integrado en `develop` (PR #18) |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Documentar antes de la PR](ftd/orden-documentar.md) | Una sola PR por tarea y riesgo frente a `develop` |
 | [Ahorro de tokens en el flujo](ftd/token-savings.md) | Sesiones cortas, modelo por fase, skills y MCP mínimos |
+| [Progreso: ahorro de tokens en el flujo](sdd/progress/token-savings.md) | Integrado en `develop` (PR #22) |
 | [Progreso: orden-documentar](sdd/progress/orden-documentar.md) | Documentar antes de la PR (integrado en `develop`, PR #13) |
 | [Límites del catálogo](ftd/catalog-limits.md) | Error al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido |
-| [Progreso: límites del catálogo](sdd/progress/catalog-limits.md) | Lista para integrar |
+| [Progreso: límites del catálogo](sdd/progress/catalog-limits.md) | Integrado en `develop` (PR #16) |
 | [Reglas de código](ftd/reglas-codigo.md) | Comprobaciones para que se cumpla Arquitectura §10 |
 | [RSC 4.2.4](ftd/rsc-4.2.4.md) | Actualización de RSC 4.2.3 a 4.2.4 y regla para actualizar |
-| [Progreso: RSC 4.2.4](sdd/progress/rsc-4.2.4.md) | Lista para integrar |
+| [Progreso: RSC 4.2.4](sdd/progress/rsc-4.2.4.md) | Integrado en `develop` (PR #17) |
 | [Modelos y fases sin pasos manuales](ftd/auto-modelos.md) | Coordinador en Sonnet, subagente `architect` en Opus, piloto automático y compactación automática |
-| [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Lista para integrar |
+| [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Integrado en `develop` (PR #25) |
+| [Progreso: coste fijo por petición y reglas de los agentes](sdd/progress/harness-tokens.md) | Integrado en `develop` (PR #27); medición y pendientes |
 
 ## Estado
 
@@ -124,26 +130,27 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10), `storage` (PR #11), `orden-documentar` (PR #13), `data-layer` (PR #14) y `catalog` (PR #15).
+- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10), `storage` (PR #11), `orden-documentar` (PR #13), `data-layer` (PR #14), `catalog` (PR #15) y las PR #16 a #27 (`catalog-limits`, `rsc-4.2.4`, `css-bem`, `catalog-edit`, `product-edit`, `token-savings`, `findings`, `marks`, `auto-modelos`, `search-filter-sort` y `harness-tokens`).
 - `storage` implementada, verificada (AC1–AC13 PASS) e integrada.
 - `data-layer` implementada y verificada (AC1–AC15 PASS) e integrada en `develop` (PR #14).
 - `catalog` implementada y verificada (AC1–AC15 PASS) e integrada en `develop` (PR #15).
 - FTD `orden-documentar`: documentar antes de la PR y riesgo frente a `origin/develop`; integrado en `develop` (PR #13).
-- FTD `catalog-limits`: error de límite al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido; lista para integrar.
-- FTD `rsc-4.2.4`: actualización de RSC 4.2.3 a 4.2.4, regla de actualización en `AGENTS.md` y `rsc-harness.md` §5.1, y tronco `origin/develop` versionado; lista para integrar.
-- `css-bem`: BEM aplicado a las clases de `src/`, lo transversal en tokens, `_variables.scss`, `_mixins.scss` y bloques globales; `stylelint` + `tools/check-bem.mjs` en `check:style`; verificación AC1–AC11 PASS; lista para integrar.
-- `catalog-edit`: crear, editar, borrar u ocultar juegos y expansiones con imágenes, restaurar expansiones del catálogo y cambiar de juego las propias; verificación AC1–AC15 PASS (r2), revisión de cierre APPROVE WITH NITS con correcciones; `@angular/forms` como única dependencia nueva (ADR-039); lista para integrar.
-- FTD `token-savings`: ahorro de tokens del flujo (sesiones cortas, modelo por fase, skills y MCP mínimos, avisos de `/clear` y RSC protegido con `/actualizar-rsc`); documentado; lista para integrar.
-- `marks`: favoritos, wishlist y obtenidos en la tarjeta y en tres vistas privadas (`/favorites`, `/wishlist`, `/obtained`) dentro de `features/catalog`, con `product-panel` y `ProductRows` compartidos por ficha y vistas; verificación AC1–AC21 PASS y revisión de cierre aprobada con correcciones; lista para integrar.
-- `search-filter-sort`: búsqueda, filtros y orden en la ficha de expansión y en Favoritos, Wishlist y Obtenidos; 16 commits sobre `431380d`; puerta automática de `verify` r3 en verde, AC15b en FAIL por L132 y L133 aceptado por el usuario, y revisión de cierre con esos dos hallazgos aparcados; lista para integrar.
-- FTD `auto-modelos`: coordinador siempre en Sonnet, subagente `architect` en Opus para `specify`/`clarify`/`plan`/`tasks`/`analyze`, piloto automático (rama, commit, push y PR contra `develop`; el merge lo hace la persona) y compactación automática en sustitución del hook `context-guard`; `npm run check` en verde; lista para integrar.
+- FTD `catalog-limits`: error de límite al salir del campo, Ideal ≤ Máximo y expansión de juego desconocido; integrado en `develop` (PR #16).
+- FTD `rsc-4.2.4`: actualización de RSC 4.2.3 a 4.2.4, regla de actualización en `AGENTS.md` y `rsc-harness.md` §5.1, y tronco `origin/develop` versionado; integrado en `develop` (PR #17).
+- `css-bem`: BEM aplicado a las clases de `src/`, lo transversal en tokens, `_variables.scss`, `_mixins.scss` y bloques globales; `stylelint` + `tools/check-bem.mjs` en `check:style`; verificación AC1–AC11 PASS; integrado en `develop` (PR #18).
+- `catalog-edit`: crear, editar, borrar u ocultar juegos y expansiones con imágenes, restaurar expansiones del catálogo y cambiar de juego las propias; verificación AC1–AC15 PASS (r2), revisión de cierre APPROVE WITH NITS con correcciones; `@angular/forms` como única dependencia nueva (ADR-039); integrado en `develop` (PR #19).
+- `product-edit`: productos propios, edición y restauración de los del catálogo, foto y observaciones; verificación AC1–AC14 PASS y revisión de cierre con correcciones; integrado en `develop` (PR #21).
+- FTD `token-savings`: ahorro de tokens del flujo (sesiones cortas, modelo por fase, skills y MCP mínimos, avisos de `/clear` y RSC protegido con `/actualizar-rsc`); integrado en `develop` (PR #22).
+- `findings`: hallazgos con historial de precios, añadir, editar, borrar y marcar; verificación y revisión de cierre registradas; integrado en `develop` (PR #23).
+- `marks`: favoritos, wishlist y obtenidos en la tarjeta y en tres vistas privadas (`/favorites`, `/wishlist`, `/obtained`) dentro de `features/catalog`, con `product-panel` y `ProductRows` compartidos por ficha y vistas; verificación AC1–AC21 PASS y revisión de cierre aprobada con correcciones; integrado en `develop` (PR #24).
+- FTD `auto-modelos`: coordinador siempre en Sonnet, subagente `architect` en Opus para `specify`/`clarify`/`plan`/`tasks`/`analyze`, piloto automático (rama, commit, push y PR contra `develop`; el merge lo hace la persona) y compactación automática en sustitución del hook `context-guard`; `npm run check` en verde; integrado en `develop` (PR #25). Queda validar `architect` y la compactación en una sesión nueva.
+- `search-filter-sort`: búsqueda, filtros y orden en la ficha de expansión y en Favoritos, Wishlist y Obtenidos; 16 commits sobre `431380d`; puerta automática de `verify` r3 en verde, AC15b en FAIL por L132 y L133 aceptado por el usuario; integrado en `develop` (PR #26), con L132 y L133 aparcados en la revisión de cierre.
+- `harness-tokens`: constitución 1.5 (lectura por artículo, una fase por subagente, una sesión por rama, el coordinador no ejecuta `npm`), `models.enabled: true`, `architect` en Sonnet salvo `plan`, `check:fast` con tipos y build, `REVIEW.md` de 484 tokens, 11 skills `anthropic-skills` apagadas y `context7` retirado; `npm run check:fast` en verde (646 tests); integrado en `develop` (PR #27, merge `5eb79d1`).
 
 ## Orden de lectura para el agente
 
-1. `sdd/constitution.md`
-2. `product/documentacion.md`
-3. `product/arquitectura.md`
-4. `product/app-actual.md`
-5. `product/seo-geo.md`
-6. `sdd/decisions.md`
-7. `sdd/specs/` y `sdd/plans/`
+1. El artículo del área que se va a tocar: alcance y stack (`sdd/constitution.md`), arquitectura y código (`product/arquitectura.md`, §9–§12 para el código), producto (`product/documentacion.md` y `product/app-actual.md`) o SEO (`product/seo-geo.md`).
+2. De `sdd/decisions.md`, el índice y el ADR que aplique.
+3. `sdd/specs/` y `sdd/plans/` de la feature en curso.
+
+La lista completa se lee solo cuando el cambio afecta al alcance, a la arquitectura o a una decisión (constitución, art. 10.6).

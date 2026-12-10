@@ -117,3 +117,9 @@ Rama `feature/product-edit`. [Spec](../specs/product-edit.md) · [Plan](../plans
 - fuera de la rama: `.agents/`, `.claude/skills/caveman` y `skills-lock.json` aparecieron sin commit y no son de esta tarea.
 - siguiente: con la aprobación, commit en `feature/product-edit`, push y PR a `develop`.
 
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #21, merge `e0fa037`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

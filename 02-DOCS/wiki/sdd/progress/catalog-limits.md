@@ -58,3 +58,9 @@ Sin entradas abiertas. La cola de decisiones de `catalog` (tres puntos) quedó r
 ## Siguiente paso
 
 - Abrir la PR a `develop` cuando el usuario lo pida. Sin número de PR todavía.
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #16, merge `5a1b308`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

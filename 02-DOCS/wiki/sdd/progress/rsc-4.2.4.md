@@ -58,3 +58,9 @@ Sin entradas abiertas propias del FTD. ADR-019 (base de datos de fase 2) sigue a
 ## Siguiente paso
 
 - Abrir la PR a `develop` cuando la persona lo pida. Sin número de PR todavía.
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #17, merge `8799529`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

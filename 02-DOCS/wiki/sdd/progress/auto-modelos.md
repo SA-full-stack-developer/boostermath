@@ -54,3 +54,9 @@ Rama `feature/auto-modelos`. [FTD](../../ftd/auto-modelos.md). Sin spec ni plan:
 - Añade la fila de `ftd/auto-modelos.md` en `index.md`.
 - Sincroniza al vault `index.md` y `harness/flujo-opencode-claude.md`.
 - `harness/decisions.md` no tiene espejo en el vault. No lo crees.
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #25, merge `431380d`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.
