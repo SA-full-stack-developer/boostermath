@@ -67,7 +67,7 @@ actualizado: 2026-12-10
 | ADR-047 | Dónde van las marcas en la tarjeta | aprobada |
 | ADR-048 | Guardar la prioridad sin mover la tarjeta bajo el puntero | aprobada |
 | ADR-049 | Alcance de `search-filter-sort` | aprobada |
-| ADR-050 | Filtros guardados en una clave propia y lógica pura en `core` | propuesta |
+| ADR-050 | Filtros guardados en una clave propia y lógica pura en `core` | aprobada |
 
 ---
 
@@ -849,7 +849,7 @@ actualizado: 2026-12-10
 
 ## ADR-050 — Filtros guardados en una clave propia y lógica pura en `core`
 
-**Estado:** propuesta (plan de `search-filter-sort`, 2026-12-10). Se aprueba con el plan en piloto automático.
+**Estado:** aprobada (2026-12-10), en piloto automático, con el [plan](plans/search-filter-sort.md) (T006).
 
 **Contexto:** ADR-049 pide recordar orden y filtros. Las claves de almacenamiento actuales no tienen dónde: `preferences` guarda ayuda y aviso, y cambiarla exige subir su versión. Los filtros llevan schema (art. 4.3) y la regla de mejor precio es lógica de precio (art. 4.4). `core` no importa `features` (§1).
 

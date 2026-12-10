@@ -1,4 +1,5 @@
 import { Page, expect, test as base } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const MINE = '/juegos/mio/mia/';
@@ -740,3 +741,168 @@ test('AC16 remembers sort and filters of each view apart', async ({ page }) => {
     obtained: NO_FILTER,
   });
 });
+
+const readData = (file: string) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'));
+const EVERYTHING_MARKED: [string, unknown][] = readData('games.json')
+  .flatMap(({ expansions }: { expansions: string[] }) => expansions)
+  .map(readData)
+  .map(({ id, csv }: { id: string; csv: string }) => [
+    `boostermath.v2.expansion.${id}`,
+    {
+      seedRevision: 1,
+      seedKeys: [],
+      findings: [],
+      rates: {},
+      products: Object.fromEntries(
+        csv
+          .split('\n')
+          .filter((line) => line.trim() && !line.startsWith('#'))
+          .map((line) => [
+            `${id}/${line.split(';')[8].trim()}`,
+            { isFavorite: true, isWished: true, isObtained: true },
+          ]),
+      ),
+    },
+  ]);
+
+test('AC18 changes language without reloading and keeps search and filters', async ({ page }) => {
+  await seed(page, { products: [ELITE, SINGLE, TIN] });
+  await open(page);
+  await sort(page).selectOption({ label: 'Nombre A-Z' });
+  await panel(page).click();
+  await option(page, 'Idioma', 'Japonés').click();
+  await search(page).fill('nada');
+  await expect(page.getByText(NO_RESULTS)).toBeVisible();
+  await page.evaluate(() => document.body.setAttribute('data-same-page', ''));
+  await page.locator('button[lang="en"]').click();
+  await expect(page.locator('body[data-same-page]')).toBeAttached();
+  const englishSearch = main(page).getByRole('searchbox', { name: 'Search product' });
+  const englishSort = main(page).getByRole('combobox', { name: 'Sort' });
+  await expect(englishSearch).toHaveValue('nada');
+  await expect(englishSort).toHaveValue('name');
+  await expect(englishSort.getByRole('option')).toHaveText([
+    'List order',
+    'Best €/booster first',
+    'Worst €/booster first',
+    '€/booster at RRP',
+    'Lowest RRP first',
+    'Highest RRP first',
+    'Fewest boosters first',
+    'Most boosters first',
+    'Name A-Z',
+    'Release: oldest first',
+    'Release: newest first',
+    'Favorite priority',
+  ]);
+  await expect(main(page).getByRole('button', { name: 'Filters (1)' })).toBeVisible();
+  await expect(optionNames(page, 'Status')).toHaveText([
+    'Favorites',
+    'Wishlist',
+    'Obtained',
+    'With findings',
+    'Available',
+    'Within ideal',
+  ]);
+  await expect(optionNames(page, 'Language')).toHaveText(['Spanish', 'Japanese']);
+  await expect(option(page, 'Language', 'Japanese')).toHaveAttribute('aria-pressed', 'true');
+  await expect(optionNames(page, 'Boosters')).toHaveText([
+    'No boosters',
+    '1 booster',
+    '36 boosters',
+  ]);
+  await expect(optionNames(page, 'Extras')).toHaveText(['Coin', 'Playmat', 'Tin / box / display']);
+  await expect(
+    main(page)
+      .getByRole('status')
+      .filter({ hasText: /product/ }),
+  ).toHaveText('0 of 3 products');
+  await expect(page.getByText('No product matches the search or the filters')).toBeVisible();
+  await expect(main(page).getByRole('button', { name: 'Clear search' })).toBeVisible();
+  await main(page).getByRole('button', { name: 'Remove filters' }).click();
+  await expect(
+    main(page)
+      .getByRole('status')
+      .filter({ hasText: /product/ }),
+  ).toHaveText('3 products');
+  await expect(headings(page)).toHaveText([ELITE.name, TIN.name, SINGLE.name]);
+});
+
+test('AC18 sorts by name again with the alphabet of the new language', async ({ page }) => {
+  await seed(page, { products: [product('Nz'), product('Ñu')], filter: { sort: 'name' } });
+  await open(page);
+  await expect(headings(page)).toHaveText(['Nz', 'Ñu']);
+  await page.locator('button[lang="en"]').click();
+  await expect(headings(page)).toHaveText(['Ñu', 'Nz']);
+});
+
+test('AC19 keeps the URL and the canonical when searching, filtering and sorting', async ({
+  page,
+}) => {
+  await open(page, POKEMON_30);
+  const canonical = page.locator('link[rel="canonical"]');
+  const address = page.url();
+  const published = await canonical.getAttribute('href');
+  await search(page).fill('sobres');
+  await panel(page).click();
+  await option(page, 'Estado', 'Dentro del ideal').click();
+  await sort(page).selectOption({ label: 'Nombre A-Z' });
+  await expect(count(page)).toHaveText(/ de /);
+  await expect(canonical).toHaveAttribute('href', published ?? '');
+  expect(page.url()).toBe(address);
+});
+
+const timeToPaint = async (page: Page, act: () => Promise<void>) => {
+  await page.evaluate(() => {
+    const state = window as unknown as { painted: Promise<number> };
+    state.painted = new Promise((resolve) => {
+      let start = Number.NaN;
+      const remember = (event: Event) => {
+        start = Number.isNaN(start) ? event.timeStamp : start;
+      };
+      addEventListener('pointerdown', remember, { capture: true, once: true });
+      addEventListener('keydown', remember, { capture: true, once: true });
+      new MutationObserver((_, observer) => {
+        observer.disconnect();
+        requestAnimationFrame(() => setTimeout(() => resolve(performance.now() - start)));
+      }).observe(document.getElementById('product-count') as HTMLElement, {
+        characterData: true,
+        childList: true,
+        subtree: true,
+      });
+    });
+  });
+  await act();
+  return page.evaluate(() => (window as unknown as { painted: Promise<number> }).painted);
+};
+
+for (const { path } of VIEWS) {
+  test(`INP filters and searches in under 200 ms with everything marked on ${path}`, async ({
+    page,
+  }) => {
+    await page.addInitScript((entries) => {
+      for (const [key, data] of entries) {
+        localStorage.setItem(key, JSON.stringify({ v: 1, data }));
+      }
+    }, EVERYTHING_MARKED);
+    await open(page, path);
+    const total = EVERYTHING_MARKED.reduce(
+      (sum, [, data]) => sum + Object.keys((data as { products: object }).products).length,
+      0,
+    );
+    await expect(count(page)).toHaveText(`${total} productos`);
+    await panel(page).click();
+    const filtering = await timeToPaint(page, () => option(page, 'Idioma', 'Japonés').click());
+    await expect(count(page)).toHaveText(new RegExp(` de ${total} productos`));
+    await option(page, 'Idioma', 'Japonés').click();
+    await expect(count(page)).toHaveText(`${total} productos`);
+    await search(page).focus();
+    const typing = await timeToPaint(page, () => page.keyboard.press('k'));
+    await expect(count(page)).toHaveText(new RegExp(` de ${total} productos`));
+    test.info().annotations.push({
+      type: 'paint',
+      description: `${total} products, filter ${filtering} ms, letter ${typing} ms`,
+    });
+    expect(filtering).toBeLessThan(200);
+    expect(typing).toBeLessThan(200);
+  });
+}

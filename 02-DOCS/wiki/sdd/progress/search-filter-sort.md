@@ -65,6 +65,14 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - Nit reproducido con un E2E en rojo (dos pestañas): `appListFocus` olvida el id cuando el foco sale del contenedor y la tarjeta sigue en la página; si la tarjeta se destruye (`app-form-modal`) lo conserva.
 - `npm run check` en verde.
 
+## T006 — 2026-12-10
+
+- Cobertura sin cambios en `src`: AC18 y AC19 en `e2e/search-filter-sort.spec.ts`, AC20 y AC21 (360 y 1280 px) en `e2e/search-filter-sort.a11y.spec.ts`; `check:meta` exige en cada ficha el orden del JSON y «N productos».
+- Pasaron a la primera; se comprobó que fallan con mutaciones temporales (250 ms en el refinado, textos fijos en español, HTML publicado con otro orden y otro contador).
+- `npm run check` en verde: 645 unitarios, 188 E2E, 49 de accesibilidad.
+- Rendimiento (art. 12.11): 171 productos marcados en las tres vistas, sin limitar la CPU, de la pulsación al pintado: entre 16 y 80 ms en 30 ejecuciones en paralelo (límite 200 ms).
+- ADR-050 aprobada, como pide el done-check de T006; arquitectura §5.2 lista la clave.
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.
