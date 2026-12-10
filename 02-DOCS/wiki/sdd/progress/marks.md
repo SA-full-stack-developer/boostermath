@@ -65,3 +65,9 @@ Sin commits. Cada tarea la escribe un subagente `developer`; el diff de cada una
 - **review-after** — Prioridad: el guardado espera a `pointerup`. Si un menú contextual se lo traga (clic derecho), queda sin guardar hasta el siguiente clic (`priority-field.ts:35`; deducido, no reproducido en navegador real).
 - **review-after** — La validación de la prioridad guardada acepta 0, negativos y decimales (`core/data/user-data.ts:24`). Solo se llega editando el almacenamiento o con la futura importación; se decide en la tarea 1.11.
 - **review-after** — Tras editar una prioridad, pulsar la etiqueta «Prioridad» de otra tarjeta puede dejar el foco en `body` después de reordenar (`priority-field.ts:34`).
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #24, merge `2fef656`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

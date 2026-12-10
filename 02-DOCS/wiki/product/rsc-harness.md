@@ -7,7 +7,7 @@ tags:
   - modelos
   - mcp
 estado: referencia
-actualizado: 2026-12-09
+actualizado: 2026-12-10
 fuente: ericrisco/rsc-harness + docs de Claude Code
 ---
 
@@ -136,7 +136,7 @@ RSC trae el **cómo trabajar**, no el **qué construir**. Hay que crear:
 10. **Mapeo de nombres curso → RSC** (tabla en §11).
 
 > [!note] Estado a 2026-12-08
-> Hechos: MCPs de fase 1, constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad, `bootstrap` integrado y comandos `/estado` y `/nueva-tarea`. Pendientes: skills, agentes y comandos de dominio; y la política de modelos ya está definida pero desactivada (`models.enabled: false`).
+> Hechos: MCPs de fase 1, constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad, `bootstrap` integrado y comandos `/estado` y `/nueva-tarea`. Pendientes: skills, agentes y comandos de dominio. La política de modelos está definida y activa desde el 2026-12-10 (`models.enabled: true`).
 
 ## 5. Instalación (fase 0, ejecutada)
 
@@ -200,21 +200,25 @@ En la actualización de 4.2.3 a 4.2.4 (2026-12-09) volvió a instalarse `angular
 
 ### 6.1 Política por capacidad
 
-| Tier | Uso | Modelo sugerido |
+| Tier | Uso en este proyecto | Modelo sugerido |
 | --- | --- | --- |
-| `heavy` | Arquitectura, revisión adversarial, root-cause, migraciones delicadas | Modelo de máxima capacidad |
-| `balanced` | Specs, código, tests, tareas | Modelo equilibrado |
-| `light` | Scaffolding, búsquedas, git, formateo | Modelo rápido y barato |
+| `heavy` | `plan` y `debug`: arquitectura y root-cause | Modelo de máxima capacidad |
+| `balanced` | `constitution`, `specify`, `clarify`, `tasks`, `analyze`, `implement`, `verify` y `review`; el panel de cierre en tier 2, una sola vez | Modelo equilibrado |
+| `light` | `ship`, `worktrees`, `sdd-init`; scaffolding, búsquedas, git y formateo | Modelo rápido y barato |
 
-Configuración en `02-DOCS/wiki/sdd/config.yaml`:
+Configuración en `02-DOCS/wiki/sdd/config.yaml`, que es la única fuente de la política (la constitución, art. 11.3, no la duplica):
 
 ```yaml
 models:
-  enabled: false
+  enabled: true
   tiers:
     heavy: <modelo>
     balanced: <modelo>
     light: <modelo>
+  phases:
+    plan: heavy
+    debug: heavy
+    # el resto, balanced; ship, worktrees y sdd-init, light
 ```
 
 > [!important] Nombres de modelo
