@@ -102,6 +102,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: búsqueda, filtros y orden](sdd/verifications/search-filter-sort-2026-12-10.md) | AC1 a AC23 (FAIL: falta una prueba de AC16b) |
 | [Verificación: búsqueda, filtros y orden, segunda pasada](sdd/verifications/search-filter-sort-2026-12-10-r2.md) | AC1 a AC23 (PASS sobre `c231468`), capturas finales y CLS |
 | [Verificación: búsqueda, filtros y orden, tercera pasada](sdd/verifications/search-filter-sort-2026-12-10-r3.md) | Puerta automática en verde; FAIL en AC15b (L132, L133), aceptado por el usuario para la PR |
+| [Verificación: calendario y noticias](sdd/verifications/calendar-news-2026-12-10.md) | AC1 a AC20 (PASS sobre `aa8fe10`) |
 | [Revisión de cierre: búsqueda, filtros y orden](sdd/reviews/search-filter-sort.md) | Tres rondas, 12 hallazgos (L122 a L133); L132 y L133 abiertos y aparcados por el usuario |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |

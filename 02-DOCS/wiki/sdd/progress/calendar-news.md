@@ -87,11 +87,13 @@ Decisiones no obvias:
 - Controles: pasan `check:fast` (720 unitarios), `check:i18n` (286), `check:meta`, `calendar.spec` con `migration.spec` (17), `calendar.a11y` (4), repeticiones sin fallos (a11y 240, e2e 220), `check:e2e` (231), `check:a11y` (57), `check:secrets` y `npm audit`. Trazabilidad: AC4, AC5, AC8 y AC20.
 - ADR-053 recoge la desviación frente al plan.
 
-## Cierre pendiente (2026-12-10)
-- T001 (1017e45, 3b311de), T002 (528635d, 961a92e) y T003 (a375999, 885d5f8): revisadas y corregidas. Las correcciones no se han vuelto a revisar.
-- Falta: `npm run check` completo; panel de tres refutadores sobre `5eb79d1..HEAD` (cubre el tier 2 de T001; registrar `rsc review ledger panel calendar-news/T001`); documentar; push y PR contra `develop`.
-- Parado por la regla de `AGENTS.md`: el cierre va en ventana nueva. A las 17:31 quedaba 1 h 28 min del bloque de uso (29 % del tiempo).
-- PR #28 (documentación) abierta al empezar la feature; revisar conflictos en `02-DOCS` antes de abrir la PR.
+## Cierre (2026-12-10)
+
+- Hecho: `npm run check` completo, panel de tres refutadores sobre `4d3c421`, correcciones (`aa8fe10`), segunda ronda con un verificador y [verificación](../verifications/calendar-news-2026-12-10.md).
+- El usuario autorizó empezar el cierre con el 28 % del bloque de uso.
+- Pendiente: la puerta de `rsc` exige el panel de tres sobre el último commit con código (`aa8fe10`); sin publicar hasta decidirlo.
+- Documentación pendiente, va en otra PR: `opencode run --command documentar` falla con `Unrecognized flag: --command`. Hay que actualizar el comando en `AGENTS.md`.
+- PR #28 (documentación) sigue abierta y puede chocar en `02-DOCS`.
 
 ## Cierre: correcciones del panel (2026-12-10)
 - C1, C2, C3 y T1–T5 comprobados contra el código y corregidos; ninguno era falso.
