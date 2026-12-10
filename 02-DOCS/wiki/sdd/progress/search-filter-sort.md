@@ -28,6 +28,13 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - Rojo por aserción: 6 casos de `foldText` y 4 de `priceFacts` contra stubs; verde después. `npm run check` pasa.
 - El done-check `npx vitest run ...` necesita `--globals` y deja 2 fallos de `price-format.spec.ts` sin DOM (`document is not defined`); esas pruebas pasan con `npm test`.
 
+## T003 — 2026-12-10
+
+- `app-filter-panel` (`shared/ui/filter-panel`) nuevo; `app-text-field` acepta `type="search"` (con la base global de `input`) y `app-select-field` acepta `labels`.
+- El estilo de botón pulsado pasa de `product-item__toggle` a `.button[aria-pressed='true']` en `src/styles.scss` (arquitectura §10.8).
+- La región del panel usa el id fijo `filter-panel-region`: un panel por página.
+- Rojo y verde con un spec temporal, borrado después (ADR-042: lo cubre el E2E de T004). `npm run check` pasa (572 unitarios, 146 E2E, 36 a11y).
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.

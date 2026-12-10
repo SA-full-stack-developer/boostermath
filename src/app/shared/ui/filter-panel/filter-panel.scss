@@ -1,0 +1,17 @@
+@use 'mixins';
+
+.filter-panel__group {
+  margin: var(--space-medium) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-panel__legend {
+  margin-bottom: var(--space-small);
+  padding: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.filter-panel__options {
+  @include mixins.flex($gap: var(--space-small), $wrap: true);
+}
