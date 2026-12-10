@@ -21,6 +21,8 @@ const OWN = { id: 'm1', date: '2026-11-09', title: 'Recoger reserva', color: '#7
 const HIDDEN = 's|2026-11-06|Caja especial';
 
 const test = ownListTest(FILE, CATALOG);
+// Chromium orders the date input segments by the browser process language, not by `locale`.
+test.use({ launchOptions: { env: { ...process.env, LANGUAGE: 'es_ES' } } });
 
 const open = async (page: Page, path = '/calendar') => {
   await page.clock.setFixedTime(new Date('2026-11-06T12:00:00'));
@@ -135,20 +137,14 @@ test('AC7 adds an entry, shows its month and keeps it after reloading', async ({
   expect((await stored(page, KEY)).mine).toMatchObject([{ title: 'Torneo', color: '#b91c1c' }]);
 });
 
-test.describe('typing the date', () => {
-  test.use({ locale: 'es-ES' });
-
-  test('AC7 keeps the month and year while a day with a leading zero is typed', async ({
-    page,
-  }) => {
-    await open(page);
-    await dateField(page).focus();
-    await page.keyboard.type('05', { delay: 100 });
-    await expect(dateField(page)).toHaveValue('2026-11-05');
-    await titleField(page).fill('Torneo');
-    await add(page).click();
-    await expect(day(page, 'jueves, 5 de noviembre de 2026: 1 entrada')).toBeVisible();
-  });
+test('AC7 keeps the month and year while a day with a leading zero is typed', async ({ page }) => {
+  await open(page);
+  await dateField(page).focus();
+  await page.keyboard.type('05', { delay: 100 });
+  await expect(dateField(page)).toHaveValue('2026-11-05');
+  await titleField(page).fill('Torneo');
+  await add(page).click();
+  await expect(day(page, 'jueves, 5 de noviembre de 2026: 1 entrada')).toBeVisible();
 });
 
 test('AC4 counts every entry of a day even when they share the colour', async ({ page }) => {
