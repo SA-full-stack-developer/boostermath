@@ -77,3 +77,9 @@ Rama `feature/token-savings`. [FTD](../../ftd/token-savings.md). Sin spec, plan 
 ## Decision queue
 
 Sin entradas abiertas.
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #22, merge `134acd0`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

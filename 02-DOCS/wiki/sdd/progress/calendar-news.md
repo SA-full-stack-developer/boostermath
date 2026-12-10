@@ -93,7 +93,7 @@ Decisiones no obvias:
 - El usuario autorizó empezar el cierre con el 28 % del bloque de uso.
 - La puerta de `rsc` exige el panel sobre el último código. El usuario aprobó repetirlo sobre `4d3c421..aa8fe10`: tres refutadores, sin hallazgos. Lista para integrar.
 - Documentación pendiente, va en otra PR: `opencode run --command documentar` falla con `Unrecognized flag: --command`. Hay que actualizar el comando en `AGENTS.md`.
-- PR #28 (documentación) sigue abierta y puede chocar en `02-DOCS`.
+- PR #28 (documentación): cerrada el 2026-12-10; su contenido ya está en `develop` (`b9c6cf6`), y el choque en `02-DOCS` se resolvió en esta rama al traer `develop`.
 
 ## Cierre: correcciones del panel (2026-12-10)
 - C1, C2, C3 y T1–T5 comprobados contra el código y corregidos; ninguno era falso.

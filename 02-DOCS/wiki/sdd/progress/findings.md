@@ -43,3 +43,9 @@ Rama `feature/findings`. [Spec](../specs/findings.md).
 - **review-after** — «Ver todos» no se recuerda al recargar.
 - **review-after** — El formulario no muestra la disponibilidad (no hay checkbox en `shared/ui`); se cambia con el botón de la fila.
 - **review-after** — AC5c solo lo cubren las reglas del schema, sin E2E.
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #23, merge `4382c67`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

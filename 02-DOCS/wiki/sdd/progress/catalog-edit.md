@@ -128,3 +128,9 @@ Rama `feature/catalog-edit`. [Spec](../specs/catalog-edit.md) · [Plan](../plans
 
 ## Corrección — 2026-12-09
 - `sdd/analysis/catalog-edit.md` creado con el resultado de `analyze` ya anotado arriba (GATE PASS). Cierra el «pendiente de confirmar» de la entrada de documentación.
+
+## Cierre — 2026-12-10 (OpenCode)
+
+- **Integrada en `develop`** (PR #19, merge `4c95353`). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault actualizados. Sin cambios en spec, plan, análisis ni verificación.
+- Los `review-after` de la cola siguen abiertos: los cierra la persona.

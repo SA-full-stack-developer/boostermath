@@ -24,7 +24,7 @@ actualizado: 2026-12-10
 | ADR-004 | Conservar la app antigua en `old/` | aprobada |
 | ADR-005 | Código en inglés, UI en español | aprobada |
 | ADR-006 | i18n español + inglés | aprobada |
-| ADR-007 | PrimeNG con tema propio | aprobada |
+| ADR-007 | PrimeNG con tema propio | sustituida por ADR-034 |
 | ADR-008 | NgRx Signals para estado | aprobada |
 | ADR-009 | Vitest + Playwright + Chrome DevTools | aprobada |
 | ADR-010 | RSC Harness sobre Claude Code | aprobada |

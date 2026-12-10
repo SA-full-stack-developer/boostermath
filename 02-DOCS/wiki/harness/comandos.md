@@ -6,7 +6,7 @@ tags:
   - opencode
   - claude-code
 estado: activo
-actualizado: 2026-12-09
+actualizado: 2026-12-10
 ---
 
 # Comandos y skills instaladas

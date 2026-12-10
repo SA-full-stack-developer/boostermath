@@ -5,8 +5,8 @@ tags:
   - sdd
   - angular
 estado: activo
-version: 1.1
-actualizado: 2026-12-08
+version: 1.2
+actualizado: 2026-12-10
 autor: preparado para el agente SDD
 ---
 
