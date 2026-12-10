@@ -8,6 +8,8 @@ import {
 } from '@core/utils/type-guards';
 import { safeLink } from '@core/utils/safe-url';
 
+export const PRODUCT_LANGUAGES = ['ES', 'EN', 'JP', 'KO', 'ZH'] as const;
+
 const PRODUCT_SHAPE = {
   name: isString,
   packs: isNumber,

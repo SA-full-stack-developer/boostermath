@@ -35,6 +35,12 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - La región del panel usa el id fijo `filter-panel-region`: un panel por página.
 - Rojo y verde con un spec temporal, borrado después (ADR-042: lo cubre el E2E de T004). `npm run check` pasa (572 unitarios, 146 E2E, 36 a11y).
 
+## T002 — 2026-12-10
+
+- `core/data/product-filter.ts` nuevo (schema, `LIST_FILTERS`, tipos de extra, hechos, opciones, filtro efectivo, `refineRows`) y `UserDataRepository.listFilters`.
+- `PRODUCT_LANGUAGES` movido a `core/data/product.ts`; `isOneOf` añadido a `core/utils/type-guards`.
+- Rojo por aserción: 65 casos contra stubs; verde después. `npm run check` pasa (637 unitarios, 146 E2E, 36 a11y).
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.

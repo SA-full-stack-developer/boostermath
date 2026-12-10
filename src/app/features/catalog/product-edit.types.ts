@@ -7,7 +7,6 @@ import { nameRules } from './catalog-edit.types';
 
 export const ORIGIN_LIMIT = 300;
 
-export const PRODUCT_LANGUAGES = ['ES', 'EN', 'JP', 'KO', 'ZH'] as const;
 export const PVP_CURRENCIES = ['EUR', 'CNY', 'JPY', 'KRW', 'TWD', 'HKD'] as const;
 
 export interface ExtraForm {
