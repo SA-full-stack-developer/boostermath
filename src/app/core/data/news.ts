@@ -7,7 +7,6 @@ export { hideKey as hideSite, restoreHidden as restoreAll } from './own-list';
 
 export type News = typeof NEWS.initial;
 export type Site = News['mine'][number];
-export type NewsItem = ReturnType<typeof visibleSites>[number];
 
 type CatalogSites = NonNullable<ReturnType<typeof readNews>>;
 

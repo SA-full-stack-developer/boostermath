@@ -92,3 +92,10 @@ Decisiones no obvias:
 - Falta: `npm run check` completo; panel de tres refutadores sobre `5eb79d1..HEAD` (cubre el tier 2 de T001; registrar `rsc review ledger panel calendar-news/T001`); documentar; push y PR contra `develop`.
 - Parado por la regla de `AGENTS.md`: el cierre va en ventana nueva. A las 17:31 quedaba 1 h 28 min del bloque de uso (29 % del tiempo).
 - PR #28 (documentación) abierta al empezar la feature; revisar conflictos en `02-DOCS` antes de abrir la PR.
+
+## Cierre: correcciones del panel (2026-12-10)
+- C1, C2, C3 y T1–T5 comprobados contra el código y corregidos; ninguno era falso.
+- C1 en rojo primero (e2e con teclado, `es-ES` y pausa entre teclas; sin pausa no se reproduce). `app-text-field` ya no enlaza `[value]`: un `afterRenderEffect` escribe el campo solo si difiere, así el valor vacío de una fecha a medias no borra los segmentos. Afecta a todos sus usos.
+- C3: `merge-data.ts` toma `Calendar` y `News` de `core/data`.
+- T1–T5: cada prueba falla con su mutante (T3, con cada uno de los cuatro botones); mutantes retirados.
+- Controles: `npm run check` completo en verde (80 de `tools`, 720 unitarios, 286 claves, 234 e2e, 57 de accesibilidad, 12 páginas, sin secretos) y `npm audit` sin vulnerabilidades. Trazabilidad: AC3, AC4, AC7, AC17 y AC20. No se ha probado el tecleo por segmentos en las otras dos fechas (expansión y producto); usan el mismo `app-text-field`.

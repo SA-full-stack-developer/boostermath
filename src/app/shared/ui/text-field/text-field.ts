@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, viewChild } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, input, viewChild } from '@angular/core';
 import { FieldError } from '../field-error/field-error';
 import { FieldControl } from '../field-control';
 
@@ -13,6 +13,15 @@ export class TextField extends FieldControl {
 
   private readonly _input =
     viewChild.required<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('field');
+
+  constructor() {
+    super();
+    afterRenderEffect(() => {
+      const field = this._input().nativeElement;
+      const value = this.value();
+      if (field.value !== value) field.value = value;
+    });
+  }
 
   focus() {
     this._input().nativeElement.focus();

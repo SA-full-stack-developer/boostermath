@@ -44,8 +44,16 @@ test('AC20 moves, chooses, adds, hides and removes with the keyboard', async ({ 
     await page.getByRole('button', { name, exact: true }).focus();
     await page.keyboard.press(key);
   };
-  await press('Mes siguiente');
-  await press('Hoy');
+  const tabTo = async (name: string, key = 'Tab') => {
+    await page.keyboard.press(key);
+    await expect(button(page, name)).toBeFocused();
+  };
+  await heading(page).focus();
+  await tabTo('Mes anterior');
+  await tabTo('Mes siguiente');
+  await page.keyboard.press('Enter');
+  await tabTo('Hoy');
+  await page.keyboard.press('Enter');
   await press(/^viernes, 6 de noviembre/, 'Space');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: /^sábado, 7 de noviembre/ })).toBeFocused();
@@ -68,6 +76,8 @@ test('AC20 moves, chooses, adds, hides and removes with the keyboard', async ({ 
   await expect(dialog(page)).toHaveCount(0);
   await expect(button(page, 'Quitar Recoger reserva')).toBeFocused();
 
-  await press('Restaurar entradas ocultas (2)');
+  await page.getByLabel('Fecha', { exact: true }).focus();
+  await tabTo('Restaurar entradas ocultas (2)', 'Shift+Tab');
+  await page.keyboard.press('Enter');
   await expect(button(page, 'Ocultar Caja especial')).toBeVisible();
 });

@@ -1,5 +1,7 @@
+import { Calendar } from '@core/data/calendar';
 import { findingKey } from '@core/data/finding';
-import { CALENDAR, ExpansionData, Library, NEWS } from '@core/data/user-data';
+import { News } from '@core/data/news';
+import { ExpansionData, Library } from '@core/data/user-data';
 
 const union = <T>(saved: T[], migrated: T[], keyOf: (item: T) => unknown) => {
   const known = new Set(saved.map(keyOf));
@@ -36,13 +38,11 @@ export const mergeLibraries = (saved: Library, migrated: Library) => ({
   recentExpansions: union(saved.recentExpansions, migrated.recentExpansions, itself),
 });
 
-type Calendar = typeof CALENDAR.initial;
 export const mergeCalendars = (saved: Calendar, migrated: Calendar) => ({
   mine: union(saved.mine, migrated.mine, idOf),
   hidden: union(saved.hidden, migrated.hidden, itself),
 });
 
-type News = typeof NEWS.initial;
 export const mergeNews = (saved: News, migrated: News) => ({
   mine: union(saved.mine, migrated.mine, ({ url }) => url),
   hidden: union(saved.hidden, migrated.hidden, itself),

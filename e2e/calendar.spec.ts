@@ -116,10 +116,11 @@ test('AC4 AC5 shows the dots and the chosen day without relying on backgrounds',
 test('AC7 adds an entry, shows its month and keeps it after reloading', async ({ page }) => {
   await open(page);
   await expect(dateField(page)).toHaveValue('2026-11-06');
+  await titleField(page).fill('Torneo');
   await day(page, 'martes, 10 de noviembre').click();
   await expect(dateField(page)).toHaveValue('2026-11-10');
+  await expect(titleField(page)).toHaveValue('Torneo');
   await dateField(page).fill('2026-12-03');
-  await titleField(page).fill('Torneo');
   await page.getByLabel('Color', { exact: true }).fill('#b91c1c');
   await add(page).click();
   await expect(month(page)).toHaveAccessibleName('diciembre de 2026');
@@ -132,6 +133,39 @@ test('AC7 adds an entry, shows its month and keeps it after reloading', async ({
   await button(page, 'Mes siguiente').click();
   await expect(day(page, 'jueves, 3 de diciembre de 2026: 1 entrada')).toBeVisible();
   expect((await stored(page, KEY)).mine).toMatchObject([{ title: 'Torneo', color: '#b91c1c' }]);
+});
+
+test.describe('typing the date', () => {
+  test.use({ locale: 'es-ES' });
+
+  test('AC7 keeps the month and year while a day with a leading zero is typed', async ({
+    page,
+  }) => {
+    await open(page);
+    await dateField(page).focus();
+    await page.keyboard.type('05', { delay: 100 });
+    await expect(dateField(page)).toHaveValue('2026-11-05');
+    await titleField(page).fill('Torneo');
+    await add(page).click();
+    await expect(day(page, 'jueves, 5 de noviembre de 2026: 1 entrada')).toBeVisible();
+  });
+});
+
+test('AC4 counts every entry of a day even when they share the colour', async ({ page }) => {
+  const twin = { ...OWN, id: 'm2', title: 'Pagar reserva' };
+  await seed(page, KEY, { mine: [OWN, twin] });
+  await open(page);
+  const ninth = day(page, 'lunes, 9 de noviembre de 2026: 2 entradas');
+  await expect(ninth).toBeVisible();
+  await expect(dots(ninth)).toHaveCount(1);
+});
+
+test('AC3 goes to the new today when the date changes with the page open', async ({ page }) => {
+  await open(page);
+  await page.clock.setFixedTime(new Date('2026-12-01T00:10:00'));
+  await button(page, 'Hoy').click();
+  await expect(month(page)).toHaveAccessibleName('diciembre de 2026');
+  await expect(day(page, /^martes, 1 de diciembre/)).toHaveAttribute('aria-current', 'date');
 });
 
 test('AC8 explains why an entry is not added', async ({ page }) => {
@@ -186,6 +220,9 @@ test('AC17 follows the language without reloading and keeps the titles', async (
   await open(page);
   await page.locator('button[lang="en"]').click();
   await expect(heading(page)).toHaveText('Calendar');
+  const header = page.getByRole('banner');
+  await expect(header.getByRole('link', { name: 'Calendar', exact: true })).toBeVisible();
+  await expect(header.getByRole('link', { name: 'News', exact: true })).toBeVisible();
   await expect(page).toHaveTitle('Calendar | BoosterMath');
   await expect(month(page)).toHaveAccessibleName('November 2026');
   await expect(listHeading(page)).toHaveText('November');
