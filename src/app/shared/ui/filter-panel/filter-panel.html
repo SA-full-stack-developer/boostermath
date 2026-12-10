@@ -1,0 +1,29 @@
+@let regionId = name() + '-region';
+<button
+  type="button"
+  class="button"
+  [attr.aria-controls]="regionId"
+  [attr.aria-expanded]="isOpen()"
+  (click)="isOpen.set(!isOpen())"
+>
+  {{ label() }}
+</button>
+<div [id]="regionId" [hidden]="!isOpen()">
+  @for (group of groups(); track group.id) {
+    <fieldset class="filter-panel__group">
+      <legend class="filter-panel__legend">{{ group.label }}</legend>
+      <div class="filter-panel__options">
+        @for (option of group.options; track option.value) {
+          <button
+            type="button"
+            class="button"
+            [attr.aria-pressed]="option.isPressed"
+            (click)="toggled.emit({ group: group.id, value: option.value })"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+    </fieldset>
+  }
+</div>

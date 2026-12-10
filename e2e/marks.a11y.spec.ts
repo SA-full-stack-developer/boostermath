@@ -128,7 +128,12 @@ test('AC20a the views open and are used with the keyboard', async ({ page }) => 
   await mark(page, 'Favorito', true).focus();
   await page.keyboard.press('Space');
   await expect(heading(page, ETB, 2)).toHaveCount(0);
-  await expect(heading(page, 'Favoritos')).toBeFocused();
+  await expect(
+    page
+      .getByRole('main')
+      .getByRole('status')
+      .filter({ hasText: /^\s*1 producto\s*$/ }),
+  ).toBeFocused();
 });
 
 test('AC19 a view changes language without reloading and keeps the names', async ({ page }) => {

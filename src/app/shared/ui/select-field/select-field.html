@@ -14,7 +14,9 @@
       <option value="" [selected]="!value()">{{ emptyLabel() }}</option>
     }
     @for (choice of choices(); track choice) {
-      <option [value]="choice" [selected]="choice === value()">{{ choice }}</option>
+      <option [value]="choice" [selected]="choice === value()">
+        {{ labels()[choice] ?? choice }}
+      </option>
     }
   </select>
 </label>

@@ -8,6 +8,7 @@ import {
   PREFERENCES,
   expansionDefinition,
 } from './user-data';
+import { LIST_FILTERS } from './product-filter';
 
 @Injectable({ providedIn: 'root' })
 export class UserDataRepository {
@@ -21,6 +22,7 @@ export class UserDataRepository {
   readonly calendar = this._storage.open(CALENDAR);
   readonly news = this._storage.open(NEWS);
   readonly preferences = this._storage.open(PREFERENCES);
+  readonly listFilters = this._storage.open(LIST_FILTERS);
 
   expansion(id: string) {
     const expansion =

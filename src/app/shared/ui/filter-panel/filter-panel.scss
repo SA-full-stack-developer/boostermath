@@ -1,0 +1,15 @@
+@use 'mixins';
+
+.filter-panel__group {
+  @include mixins.plain-fieldset;
+
+  margin-top: var(--space-medium);
+}
+
+.filter-panel__legend {
+  @include mixins.group-legend;
+}
+
+.filter-panel__options {
+  @include mixins.flex($gap: var(--space-small), $wrap: true);
+}

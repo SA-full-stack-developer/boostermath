@@ -10,6 +10,11 @@ export const isNumber = (data: unknown): data is number => Number.isFinite(data)
 export const isRecord = (data: unknown): data is Record<string, unknown> =>
   typeof data === 'object' && data !== null && !Array.isArray(data);
 
+export const isOneOf =
+  <T extends string>(values: readonly T[]) =>
+  (data: unknown): data is T =>
+    values.some((value) => value === data);
+
 export const isOptional =
   <T>(guard: Guard<T>) =>
   (data: unknown): data is T | null | undefined =>

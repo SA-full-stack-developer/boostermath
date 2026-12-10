@@ -65,3 +65,22 @@ export function evaluateProduct(product: PricedProduct, settings: PriceSettings,
   if (!isWritten && product.packs === 0) return { kind: 'only-pvp' } as const;
   return evaluateAt(product, settings, price, isWritten ? 'shop' : 'pvp');
 }
+
+export function priceFacts(
+  product: PricedProduct,
+  prices: readonly number[],
+  settings: PriceSettings,
+) {
+  const pvp = pvpInEuros(product, settings);
+  const evaluate = (price: number | null) =>
+    price === null ? null : evaluateWrittenPrice(product, settings, price);
+  const perPackOf = (result: ReturnType<typeof evaluate>) =>
+    result?.kind === 'per-pack' ? result.pricePerPack : null;
+  const best = evaluate(prices[0] ?? pvp);
+  return {
+    perPack: perPackOf(best),
+    pvpPerPack: perPackOf(evaluate(pvp)),
+    pvp,
+    isIdeal: best !== null && 'verdict' in best && best.verdict === 'ok',
+  };
+}

@@ -91,8 +91,16 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: favoritos, wishlist y obtenidos](sdd/plans/marks.md) | Lógica pura de marcas, `product-panel` compartido por ficha y vistas, vistas en `catalog` |
 | [Análisis: favoritos, wishlist y obtenidos](sdd/analysis/marks.md) | Contraste de spec, plan y tareas (GATE: PASS; 4 MEDIUM corregidos) |
 | [Progreso: favoritos, wishlist y obtenidos](sdd/progress/marks.md) | Registro de la tarea `marks` |
+| [Spec: búsqueda, filtros y orden](sdd/specs/search-filter-sort.md) | Buscar, filtrar y ordenar en la ficha y las vistas de marcas (aprobada en piloto automático) |
+| [Plan: búsqueda, filtros y orden](sdd/plans/search-filter-sort.md) | Lógica pura de filtro y orden en `core`, `filter-panel` en `shared/ui`, consulta por lista en `catalog`, filtros guardados por lista (ADR-050) |
+| [Análisis: búsqueda, filtros y orden](sdd/analysis/search-filter-sort.md) | Contraste de spec, plan y tareas (GATE: PASS; 1 MEDIUM corregido) |
+| [Progreso: búsqueda, filtros y orden](sdd/progress/search-filter-sort.md) | Implementación, verificación y revisión de cierre hechas; documentación hecha; lista para integrar |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
 | [Verificación: favoritos, wishlist y obtenidos](sdd/verifications/marks-2026-12-10.md) | AC1 a AC21 (PASS) |
+| [Verificación: búsqueda, filtros y orden](sdd/verifications/search-filter-sort-2026-12-10.md) | AC1 a AC23 (FAIL: falta una prueba de AC16b) |
+| [Verificación: búsqueda, filtros y orden, segunda pasada](sdd/verifications/search-filter-sort-2026-12-10-r2.md) | AC1 a AC23 (PASS sobre `c231468`), capturas finales y CLS |
+| [Verificación: búsqueda, filtros y orden, tercera pasada](sdd/verifications/search-filter-sort-2026-12-10-r3.md) | Puerta automática en verde; FAIL en AC15b (L132, L133), aceptado por el usuario para la PR |
+| [Revisión de cierre: búsqueda, filtros y orden](sdd/reviews/search-filter-sort.md) | Tres rondas, 12 hallazgos (L122 a L133); L132 y L133 abiertos y aparcados por el usuario |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Estado y cola de decisiones |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Documentar antes de la PR](ftd/orden-documentar.md) | Una sola PR por tarea y riesgo frente a `develop` |
@@ -127,6 +135,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `catalog-edit`: crear, editar, borrar u ocultar juegos y expansiones con imágenes, restaurar expansiones del catálogo y cambiar de juego las propias; verificación AC1–AC15 PASS (r2), revisión de cierre APPROVE WITH NITS con correcciones; `@angular/forms` como única dependencia nueva (ADR-039); lista para integrar.
 - FTD `token-savings`: ahorro de tokens del flujo (sesiones cortas, modelo por fase, skills y MCP mínimos, avisos de `/clear` y RSC protegido con `/actualizar-rsc`); documentado; lista para integrar.
 - `marks`: favoritos, wishlist y obtenidos en la tarjeta y en tres vistas privadas (`/favorites`, `/wishlist`, `/obtained`) dentro de `features/catalog`, con `product-panel` y `ProductRows` compartidos por ficha y vistas; verificación AC1–AC21 PASS y revisión de cierre aprobada con correcciones; lista para integrar.
+- `search-filter-sort`: búsqueda, filtros y orden en la ficha de expansión y en Favoritos, Wishlist y Obtenidos; 16 commits sobre `431380d`; puerta automática de `verify` r3 en verde, AC15b en FAIL por L132 y L133 aceptado por el usuario, y revisión de cierre con esos dos hallazgos aparcados; lista para integrar.
 - FTD `auto-modelos`: coordinador siempre en Sonnet, subagente `architect` en Opus para `specify`/`clarify`/`plan`/`tasks`/`analyze`, piloto automático (rama, commit, push y PR contra `develop`; el merge lo hace la persona) y compactación automática en sustitución del hook `context-guard`; `npm run check` en verde; lista para integrar.
 
 ## Orden de lectura para el agente

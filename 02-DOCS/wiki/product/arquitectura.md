@@ -142,6 +142,7 @@ flowchart LR
   - bloquea el dato dañado, más nuevo o sin leer hasta que se confirme (ADR-032);
   - sincroniza las pestañas.
 - Cada clave la abre un solo servicio, con `StorageService.open()`.
+- `boostermath.v2.list-filters` (versión 1): orden y filtros de cada lista (`expansion`, `favorite`, `wished`, `obtained`); la abre `UserDataRepository` (ADR-050). La búsqueda no se guarda.
 - Export/import con versión de formato y validación (Zod o validadores propios).
 
 ### 5.3 Identidad de producto

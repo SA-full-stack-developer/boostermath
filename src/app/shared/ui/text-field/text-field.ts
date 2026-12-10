@@ -9,7 +9,7 @@ import { FieldControl } from '../field-control';
   styleUrl: './text-field.scss',
 })
 export class TextField extends FieldControl {
-  readonly type = input<'text' | 'date' | 'url' | 'multiline'>('text');
+  readonly type = input<'text' | 'search' | 'date' | 'url' | 'multiline'>('text');
 
   private readonly _input =
     viewChild.required<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('field');

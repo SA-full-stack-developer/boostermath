@@ -16,6 +16,18 @@
   list-style: none;
 }
 
+@mixin plain-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@mixin group-legend {
+  margin-bottom: var(--space-small);
+  padding: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
 @mixin separated($text: '\00a0· ') {
   & + &::before {
     content: $text;

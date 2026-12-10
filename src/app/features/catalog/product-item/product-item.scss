@@ -74,15 +74,6 @@ $scale-radius: 0.45rem;
   @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
 }
 
-.product-item__toggle[aria-pressed='true'] {
-  border-color: var(--color-link);
-  font-weight: var(--font-weight-bold);
-
-  &::before {
-    content: '✓ ' / '';
-  }
-}
-
 .product-item__entry {
   @include mixins.flex(
     $gap: var(--space-medium),

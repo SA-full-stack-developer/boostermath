@@ -1,9 +1,9 @@
 import { SchemaPathTree, validate } from '@angular/forms/signals';
 import { Finding } from '@core/data/finding';
+import { PRODUCT_LANGUAGES } from '@core/data/product';
 import { NOTES_LIMIT } from '@core/data/product-edit';
 import { parsePrice } from '@core/domain/pricing/price-format';
 import { isWebLink } from '@core/utils/safe-url';
-import { PRODUCT_LANGUAGES } from './product-edit.types';
 
 export const SHOP_LIMIT = 80;
 
