@@ -102,6 +102,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Reglas de código](ftd/reglas-codigo.md) | Comprobaciones para que se cumpla Arquitectura §10 |
 | [RSC 4.2.4](ftd/rsc-4.2.4.md) | Actualización de RSC 4.2.3 a 4.2.4 y regla para actualizar |
 | [Progreso: RSC 4.2.4](sdd/progress/rsc-4.2.4.md) | Lista para integrar |
+| [Modelos y fases sin pasos manuales](ftd/auto-modelos.md) | Coordinador en Sonnet, subagente `architect` en Opus, piloto automático y compactación automática |
+| [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Lista para integrar |
 
 ## Estado
 
@@ -109,7 +111,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-037 registran el alcance, el diseño de `bootstrap`, el papel de OpenCode, la URL única por página, el alcance de `storage` y `data-layer`, los componentes propios de `catalog`, el orden de los límites y el alcance de `css-bem`.
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
-- RSC Harness 4.2.4 instalado: 48 skills (43 de RSC y 5 externas), 6 agentes y hooks activos.
+- RSC Harness 4.2.4 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
@@ -124,6 +126,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `catalog-edit`: crear, editar, borrar u ocultar juegos y expansiones con imágenes, restaurar expansiones del catálogo y cambiar de juego las propias; verificación AC1–AC15 PASS (r2), revisión de cierre APPROVE WITH NITS con correcciones; `@angular/forms` como única dependencia nueva (ADR-039); lista para integrar.
 - FTD `token-savings`: ahorro de tokens del flujo (sesiones cortas, modelo por fase, skills y MCP mínimos, avisos de `/clear` y RSC protegido con `/actualizar-rsc`); documentado; lista para integrar.
 - `marks`: favoritos, wishlist y obtenidos en la tarjeta y en tres vistas privadas (`/favorites`, `/wishlist`, `/obtained`) dentro de `features/catalog`, con `product-panel` y `ProductRows` compartidos por ficha y vistas; verificación AC1–AC21 PASS y revisión de cierre aprobada con correcciones; lista para integrar.
+- FTD `auto-modelos`: coordinador siempre en Sonnet, subagente `architect` en Opus para `specify`/`clarify`/`plan`/`tasks`/`analyze`, piloto automático (rama, commit, push y PR contra `develop`; el merge lo hace la persona) y compactación automática en sustitución del hook `context-guard`; `npm run check` en verde; lista para integrar.
 
 ## Orden de lectura para el agente
 

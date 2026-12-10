@@ -6,7 +6,7 @@ tags:
   - claude-code
   - flujo
 estado: activo
-actualizado: 2026-12-09
+actualizado: 2026-12-10
 ---
 
 # Flujo OpenCode + Claude Code
@@ -19,7 +19,7 @@ actualizado: 2026-12-09
 | Momento | Terminal | Qué lanzar |
 | --- | --- | --- |
 | Saber cómo va el proyecto | Claude Code | `/estado` |
-| Empezar una tarea | Claude Code | `/clear` y `/nueva-tarea <nombre>` |
+| Empezar una tarea | Claude Code | `/nueva-tarea <nombre>` |
 | Idea, spec, dudas | Claude Code | `/specify`, `/clarify` |
 | Plan y tareas | Claude Code | `/plan`, `/tasks` |
 | Coherencia con constitución/TO-DO | OpenCode | `/documentar` o prompt de revisión |
