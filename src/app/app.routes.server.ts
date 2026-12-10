@@ -28,5 +28,6 @@ export const serverRoutes: ServerRoute[] = [
       (await readCatalog()).expansions.map(({ id, gameId }) => ({ game: gameId, expansion: id })),
   },
   ...MARK_VIEWS.map(({ path }) => ({ path, renderMode: RenderMode.Client as const })),
+  { path: 'news', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Client },
 ];

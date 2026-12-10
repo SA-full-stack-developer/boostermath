@@ -27,7 +27,7 @@
 }
 
 .app__game-link,
-.app__mark-link {
+.app__page-link {
   padding-block: var(--space-medium);
   border-bottom: 3px solid transparent;
   color: inherit;
@@ -36,7 +36,7 @@
 }
 
 .app__game-link--active,
-.app__mark-link--active {
+.app__page-link--active {
   border-color: var(--color-link);
 }
 

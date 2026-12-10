@@ -33,3 +33,20 @@ Decisiones no obvias:
 - F2: las pruebas de `localDay` y `longDay` fijan su zona horaria; las dos mutaciones fallan también con `TZ=UTC`.
 - Controles: `check:fast` pasa; `check:secrets` sin fugas; `check:e2e`, `check:i18n`, `check:a11y`, `check:meta` y `npm audit` no ejecutados en esta ronda (sin pantalla, textos, editores ni dependencias tocados).
 - rsc risk: tier 2 (ruta migrations, 2 líneas); un revisor por tarea según AGENTS.md, panel de tres refutadores en el cierre; aprobación humana en la integración de la PR.
+
+## T002 — Noticias — 2026-12-10
+
+- Hecho en TDD con los e2e: rojo (10 recorridos sin página) y después verde.
+- Tests: pasan `check:fast`, `news.spec` (10), `news.a11y` (4), `check:e2e` (218) y `check:a11y` (53).
+- Build: pasan `check:build` (en `check:fast`), `check:i18n` y `check:meta`.
+- Seguridad: `check:secrets` sin fugas y `npm audit` sin vulnerabilidades; los enlaces solo salen de `visibleSites` (`http`/`https`), con `noopener noreferrer`.
+- Trazabilidad: AC1, AC11–AC15 y AC17–AC20 (noticias) cubiertos por los dos e2e nuevos.
+- Tamaño por encima de `review_budget`: la revisión va en dos partes (pantalla y editor; e2e).
+
+Decisiones no obvias:
+
+- El `nav` nuevo se llama «Secciones» (`common.sections`); T003 pone «Calendario» delante de «Noticias».
+- El foco pasa al título tras restaurar y tras un reintento que funciona, porque el botón pulsado desaparece.
+- El formulario tiene su propio aviso de guardado, junto al botón; la página usa otro para quitar, ocultar y restaurar.
+- Si `addSite` rechaza lo que el formulario dio por bueno (cambio en otra pestaña), el editor responde `blocked`.
+- Un e2e que parte de una página prerenderizada recibe `noticias.json` de la caché de transferencia y `page.route` no lo cambia; se parte de una ruta en cliente.

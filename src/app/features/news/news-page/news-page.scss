@@ -1,0 +1,29 @@
+@use 'mixins';
+@use 'variables';
+
+.news-page__intro,
+.news-page__origin {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.news-page__list {
+  @include mixins.plain-list;
+}
+
+.news-page__item {
+  @include mixins.flex($gap: var(--space-small) var(--space-medium), $align: center, $wrap: true);
+
+  padding-block: var(--space-compact);
+  border-bottom: variables.$border-line;
+}
+
+.news-page__link {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.news-page__restore {
+  margin-block-start: var(--space-medium);
+}

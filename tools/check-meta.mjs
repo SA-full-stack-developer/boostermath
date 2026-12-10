@@ -121,7 +121,7 @@ const homeProblems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
     );
 });
 
-const privateProblems = ['favorites', 'wishlist', 'obtained']
+const privateProblems = ['favorites', 'wishlist', 'obtained', 'news']
   .filter((path) => existsSync(new URL(path, DIST)))
   .map((path) => `${path}: is prerendered`);
 

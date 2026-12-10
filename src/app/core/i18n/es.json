@@ -34,7 +34,8 @@
         "size": "La imagen supera los 5 MB.",
         "unreadable": "No se ha podido leer la imagen."
       }
-    }
+    },
+    "sections": "Secciones"
   },
   "home": {
     "page": {
@@ -317,6 +318,37 @@
         "metaTitle": "Wishlist | BoosterMath"
       },
       "notSaved": "Parte de tus cambios no se pueden guardar en este navegador."
+    }
+  },
+  "news": {
+    "page": {
+      "title": "Noticias",
+      "metaTitle": "Noticias · BoosterMath",
+      "localOnly": "Lo que añadas u ocultes se guarda solo en este navegador.",
+      "empty": "No hay ninguna web en la lista.",
+      "failed": "No se han podido cargar las webs del catálogo."
+    },
+    "list": {
+      "catalog": "Catálogo",
+      "own": "Tuya",
+      "newTab": "(se abre en una pestaña nueva)",
+      "hide": "Ocultar",
+      "remove": "Quitar",
+      "restore": "Restaurar webs ocultas ({{count}})"
+    },
+    "form": {
+      "heading": "Añadir web",
+      "url": "Enlace",
+      "name": "Nombre (opcional)",
+      "add": "Añadir",
+      "invalidLink": "Escribe un enlace completo que empiece por http:// o https://.",
+      "duplicate": "Esa web ya está en la lista."
+    },
+    "confirm": {
+      "hideTitle": "Ocultar web",
+      "hideMessage": "Se ocultará «{{name}}». Podrás restaurarla.",
+      "removeTitle": "Quitar web",
+      "removeMessage": "Se quitará «{{name}}» de tu lista."
     }
   }
 }

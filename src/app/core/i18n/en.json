@@ -34,7 +34,8 @@
         "size": "The image is larger than 5 MB.",
         "unreadable": "The image could not be read."
       }
-    }
+    },
+    "sections": "Sections"
   },
   "home": {
     "page": {
@@ -317,6 +318,37 @@
         "metaTitle": "Wishlist | BoosterMath"
       },
       "notSaved": "Some of your changes cannot be saved in this browser."
+    }
+  },
+  "news": {
+    "page": {
+      "title": "News",
+      "metaTitle": "News · BoosterMath",
+      "localOnly": "What you add or hide is saved only in this browser.",
+      "empty": "There are no sites in the list.",
+      "failed": "The catalogue sites could not be loaded."
+    },
+    "list": {
+      "catalog": "Catalogue",
+      "own": "Yours",
+      "newTab": "(opens in a new tab)",
+      "hide": "Hide",
+      "remove": "Remove",
+      "restore": "Restore hidden sites ({{count}})"
+    },
+    "form": {
+      "heading": "Add a site",
+      "url": "Link",
+      "name": "Name (optional)",
+      "add": "Add",
+      "invalidLink": "Enter a full link starting with http:// or https://.",
+      "duplicate": "That site is already in the list."
+    },
+    "confirm": {
+      "hideTitle": "Hide site",
+      "hideMessage": "“{{name}}” will be hidden. You can restore it.",
+      "removeTitle": "Remove site",
+      "removeMessage": "“{{name}}” will be removed from your list."
     }
   }
 }
