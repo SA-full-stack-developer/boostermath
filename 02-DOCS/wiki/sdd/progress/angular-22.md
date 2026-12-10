@@ -1,0 +1,59 @@
+---
+type: progress
+title: Progreso — Angular al día
+description: Mejoras de Angular 22 aplicadas de una en una, con su estado y su prueba.
+tags: [sdd, progress]
+topic: sdd
+slug: angular-22
+---
+
+# Progreso — Angular al día
+
+Rama `feature/angular-22`. Carril FTD para los puntos 1 y 2; los que exijan diseño tendrán spec propia. Decisión: ADR-051.
+
+## Intención
+
+Poner el proyecto al día con Angular 22.0 a 22.3 y dejar escrito cómo seguir así. Solo funciones estables (confirmado por el usuario el 2026-12-10).
+
+## Lista
+
+| N.º | Mejora | Estado | Prueba |
+| --- | --- | --- | --- |
+| 1 | Regla escrita (arquitectura §10.12, ADR-051, `REVIEW.md`) | hecho | Texto en los tres documentos |
+| 2 | `@Service()` en los servicios | hecho | `check:fast` y `build` en verde; 646 unitarios y 80 de `tools`; sin `providedIn` en `src/` |
+| 3 | Comprobaciones del compilador (`strictUnclaimedEventNames`; `strictUnknownElements` por confirmar) | pendiente | |
+| 4 | `injectAsync` para los editores | pendiente | |
+| 5 | `@defer` | pendiente | |
+| 6 | `httpResource` | pendiente | |
+| 7 | Router: transiciones, `focusReset`, `scroll` | pendiente, preguntar antes | |
+
+## Controles de 1 y 2 (2026-12-10)
+
+- Pruebas: `npm run check:fast` en verde (646 unitarios, 80 de `tools`).
+- Compilación: `npm run build` en verde.
+- Seguridad: `npm audit --omit=dev` sin vulnerabilidades; no cambia entrada, permisos ni secretos.
+- Trazabilidad: sin comportamiento nuevo; ADR-051.
+- Formato: `prettier --check .` limpio.
+- No ejecutados: e2e, accesibilidad y `npm run check` completo; van al cierre.
+
+## Apartado por no ser estable
+
+- `@boundary` y recursos de ruta (22.2 y 22.3): versión preliminar según fuentes de terceros; confirmar al revisarlo.
+- WebMCP: experimental.
+
+## No aplica
+
+`HttpClient.query()` y `@angular/build:library`.
+
+## Ya en uso
+
+Standalone, sin zone.js, `OnPush` por defecto, Signal Forms, `inject()`, `linkedSignal`, `rxResource`, `@if`/`@for`.
+
+## Fuentes
+
+- <https://github.com/angular/angular/blob/main/CHANGELOG.md>
+- <https://angular.dev/reference/migrations>
+
+## Siguiente paso
+
+Punto 3. Falta el `npm run check` completo, al cerrar.

@@ -1,4 +1,4 @@
-import { Injectable, effect, inject, untracked } from '@angular/core';
+import { effect, inject, untracked, Service } from '@angular/core';
 import { StorageService } from '@core/storage/storage.service';
 import { StoredDefinition } from '@core/storage/stored-data';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,7 +12,7 @@ const STORED_LANGUAGE: StoredDefinition<Language> = {
   readUnversioned: (text) => text,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class LanguageService {
   private readonly _translate = inject(TranslateService);
   private readonly _stored = inject(StorageService).open(STORED_LANGUAGE);

@@ -1,4 +1,4 @@
-import { Injectable, computed, inject } from '@angular/core';
+import { computed, inject, Service } from '@angular/core';
 import { CatalogStore } from '@core/data/catalog.store';
 import {
   CatalogSource,
@@ -21,7 +21,7 @@ import { StorageService } from '@core/storage/storage.service';
 
 const EXPANSION_PREFIX = expansionDefinition('').key;
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class CatalogEditor {
   private readonly _library = inject(UserDataRepository).library;
   private readonly _storage = inject(StorageService);

@@ -4,7 +4,7 @@ tags:
   - todo
   - plan
 estado: activo
-actualizado: 2026-12-09
+actualizado: 2026-12-10
 ---
 
 # TO-DO — BoosterMath Angular 22
@@ -103,6 +103,18 @@ actualizado: 2026-12-09
 - [ ] (Opcional) Alias `/change` `[CREAR]` — `/status` lo cubre `/estado`
 
 ## Fase 1 — Migración Angular
+
+### 1.0 Angular al día (`angular-22`) — en curso, va antes que las demás
+
+> Pedida el 2026-12-10. Se aplica de una en una; detalle en [progreso](progress/angular-22.md). Regla: arquitectura §10.12 (ADR-051).
+
+- [x] Regla escrita: trabajar siempre con lo último estable de Angular
+- [x] `@Service()` en los servicios
+- [ ] Comprobaciones nuevas del compilador
+- [ ] `injectAsync` para los editores, si reduce el peso
+- [ ] Evaluar `@defer`
+- [ ] Evaluar `httpResource`
+- [ ] Router: transiciones, `focusReset` y `scroll` (preguntar antes)
 
 ### 1.1 Bootstrap
 
@@ -317,6 +329,8 @@ actualizado: 2026-12-09
 - [ ] Revisión de código muerto.
 
 ## Orden recomendado de las primeras specs
+
+> Lo siguiente es `angular-22` (§1.0), antes que `calendar-news`.
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.

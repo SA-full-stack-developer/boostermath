@@ -1,9 +1,9 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { inject, signal, Service } from '@angular/core';
 import { LEGACY_PREFIX } from '@core/migration/legacy-data';
 import { MigrationService } from '@core/migration/migration.service';
 import { StorageService } from '@core/storage/storage.service';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class StartupService {
   private readonly _migration = inject(MigrationService);
   private readonly _storage = inject(StorageService);
