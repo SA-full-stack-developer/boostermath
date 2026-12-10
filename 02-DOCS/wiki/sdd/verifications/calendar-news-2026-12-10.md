@@ -49,6 +49,7 @@ AC1 a AC20: cada uno tiene al menos una aserción que puede fallar, en `e2e/cale
 
 - Ronda 1, tres refutadores sobre `5eb79d1..4d3c421`: seguridad sin hallazgos; corrección y pruebas, ocho hallazgos (ningún bloqueante). Todos corregidos.
 - Ronda 2, un verificador sobre `4d3c421..aa8fe10`: ocho cerrados, sin defectos nuevos.
+- Panel repetido sobre `4d3c421..aa8fe10`, aprobado por el usuario para la puerta de `rsc`: tres refutadores, sin hallazgos. Las pruebas de la fecha y de medianoche pasan 200 de 200 repeticiones y fallan sin su arreglo.
 
 ## Vuelta atrás
 

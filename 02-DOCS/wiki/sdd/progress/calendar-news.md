@@ -91,7 +91,7 @@ Decisiones no obvias:
 
 - Hecho: `npm run check` completo, panel de tres refutadores sobre `4d3c421`, correcciones (`aa8fe10`), segunda ronda con un verificador y [verificación](../verifications/calendar-news-2026-12-10.md).
 - El usuario autorizó empezar el cierre con el 28 % del bloque de uso.
-- Pendiente: la puerta de `rsc` exige el panel de tres sobre el último commit con código (`aa8fe10`); sin publicar hasta decidirlo.
+- La puerta de `rsc` exige el panel sobre el último código. El usuario aprobó repetirlo sobre `4d3c421..aa8fe10`: tres refutadores, sin hallazgos. Lista para integrar.
 - Documentación pendiente, va en otra PR: `opencode run --command documentar` falla con `Unrecognized flag: --command`. Hay que actualizar el comando en `AGENTS.md`.
 - PR #28 (documentación) sigue abierta y puede chocar en `02-DOCS`.
 
