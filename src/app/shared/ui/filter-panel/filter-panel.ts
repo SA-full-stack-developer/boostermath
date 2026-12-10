@@ -16,6 +16,7 @@ export interface FilterGroup {
   styleUrl: './filter-panel.scss',
 })
 export class FilterPanel {
+  readonly name = input.required<string>();
   readonly label = input.required<string>();
   readonly groups = input.required<readonly FilterGroup[]>();
   readonly toggled = output<{ group: string; value: string }>();

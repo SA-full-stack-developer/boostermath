@@ -34,6 +34,7 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - El estilo de botón pulsado pasa de `product-item__toggle` a `.button[aria-pressed='true']` en `src/styles.scss` (arquitectura §10.8).
 - La región del panel usa el id fijo `filter-panel-region`: un panel por página.
 - Rojo y verde con un spec temporal, borrado después (ADR-042: lo cubre el E2E de T004). `npm run check` pasa (572 unitarios, 146 E2E, 36 a11y).
+- Revisión: mixins `plain-fieldset` y `group-legend`; `app-filter-panel` exige `name` y su región pasa a `<name>-region` (sustituye al id fijo; T004 debe pasarlo).
 
 ## T002 — 2026-12-10
 

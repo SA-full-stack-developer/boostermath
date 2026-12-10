@@ -1,13 +1,14 @@
+@let regionId = name() + '-region';
 <button
   type="button"
   class="button"
-  aria-controls="filter-panel-region"
+  [attr.aria-controls]="regionId"
   [attr.aria-expanded]="isOpen()"
   (click)="isOpen.set(!isOpen())"
 >
   {{ label() }}
 </button>
-<div id="filter-panel-region" [hidden]="!isOpen()">
+<div [id]="regionId" [hidden]="!isOpen()">
   @for (group of groups(); track group.id) {
     <fieldset class="filter-panel__group">
       <legend class="filter-panel__legend">{{ group.label }}</legend>

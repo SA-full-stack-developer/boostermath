@@ -1,15 +1,13 @@
 @use 'mixins';
 
 .filter-panel__group {
-  margin: var(--space-medium) 0 0;
-  padding: 0;
-  border: 0;
+  @include mixins.plain-fieldset;
+
+  margin-top: var(--space-medium);
 }
 
 .filter-panel__legend {
-  margin-bottom: var(--space-small);
-  padding: 0;
-  font-weight: var(--font-weight-semibold);
+  @include mixins.group-legend;
 }
 
 .filter-panel__options {

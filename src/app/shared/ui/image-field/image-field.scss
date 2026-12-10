@@ -3,16 +3,13 @@
 .image-field {
   @include mixins.flex($gap: var(--space-small));
 
+  @include mixins.plain-fieldset;
+
   flex-direction: column;
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
 
 .image-field__legend {
-  margin-bottom: var(--space-small);
-  padding: 0;
-  font-weight: var(--font-weight-semibold);
+  @include mixins.group-legend;
 }
 
 .image-field__preview {
