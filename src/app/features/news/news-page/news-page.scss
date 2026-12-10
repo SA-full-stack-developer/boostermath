@@ -3,8 +3,7 @@
 
 .news-page__intro,
 .news-page__origin {
-  color: var(--color-muted);
-  font-size: var(--font-size-small);
+  @include mixins.muted-small;
 }
 
 .news-page__list {

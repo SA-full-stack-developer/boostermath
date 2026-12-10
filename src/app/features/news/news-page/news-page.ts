@@ -36,8 +36,8 @@ export class NewsPage {
     );
   }
 
-  protected confirm({ isOwn, url }: NewsItem) {
-    this.outcome.settle(isOwn ? this.editor.remove(url) : this.editor.hide(url));
+  protected confirm({ isOwn, key }: NewsItem) {
+    this.outcome.settle(isOwn ? this.editor.remove(key) : this.editor.hide(key));
     this.pending.set(null);
   }
 

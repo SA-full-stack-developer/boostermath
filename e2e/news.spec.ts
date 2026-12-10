@@ -56,7 +56,7 @@ test('AC1 AC11 AC12 AC19 reaches the news from the header and opens sites safely
   await expect(page).toHaveURL(/\/news$/);
   await expect(header).toHaveAttribute('aria-current', 'page');
   await expect(heading(page)).toHaveText('Noticias');
-  await expect(page).toHaveTitle('Noticias · BoosterMath');
+  await expect(page).toHaveTitle('Noticias | BoosterMath');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.getByText('se guarda solo en este navegador')).toBeVisible();
   await expect(rows(page)).toHaveText([
@@ -68,6 +68,17 @@ test('AC1 AC11 AC12 AC19 reaches the news from the header and opens sites safely
   await expect(link).toHaveAttribute('href', 'https://www.pokeguardian.com/');
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+});
+
+test('AC12 AC15 links to the normalized address and removes by the saved one', async ({ page }) => {
+  await seed(page, { mine: [{ name: 'Rara', url: 'https:Rara.test' }] });
+  await open(page);
+  const link = page.getByRole('link', { name: `Rara ${NEW_TAB}`, exact: true });
+  await expect(link).toHaveAttribute('href', 'https://rara.test/');
+  await button(page, 'Quitar Rara').click();
+  await dialog(page).getByRole('button', { name: 'Quitar', exact: true }).click();
+  await expect(rows(page)).toHaveCount(2);
+  expect((await stored(page)).mine).toEqual([]);
 });
 
 test('AC13 adds a site, names it by its domain and keeps it after reloading', async ({ page }) => {
@@ -167,7 +178,7 @@ test('AC17 follows the language without reloading and keeps the names', async ({
   await open(page);
   await page.locator('button[lang="en"]').click();
   await expect(heading(page)).toHaveText('News');
-  await expect(page).toHaveTitle('News · BoosterMath');
+  await expect(page).toHaveTitle('News | BoosterMath');
   await expect(rows(page)).toHaveText([/Stock TCG.*Catalogue/, /Mi tienda.*Yours/]);
   await expect(
     page.getByRole('link', { name: 'Mi tienda (opens in a new tab)', exact: true }),

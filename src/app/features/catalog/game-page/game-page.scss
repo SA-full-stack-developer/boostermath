@@ -51,9 +51,9 @@
 }
 
 .game-page__meta {
+  @include mixins.muted-small;
+
   display: block;
-  color: var(--color-muted);
-  font-size: var(--font-size-small);
 }
 
 .game-page__title {

@@ -32,7 +32,7 @@
 }
 
 .image-field__note {
+  @include mixins.muted-small;
+
   margin: 0;
-  color: var(--color-muted);
-  font-size: var(--font-size-small);
 }

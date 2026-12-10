@@ -1,8 +1,8 @@
 import { SchemaPath, SchemaPathTree, validate } from '@angular/forms/signals';
-import { NAME_LIMIT } from '@core/data/catalog';
 import { GameFields } from '@core/data/library-edit';
 import { isDay } from '@core/utils/day';
 import { isUploadedImage, isWebLink } from '@core/utils/safe-url';
+import { nameLengthError } from '@core/validators/name-length';
 
 export const GAME_ICONS = [
   '⚡',
@@ -61,7 +61,8 @@ export const nameRules = (
   validate(path, ({ value }) => {
     const name = value().trim();
     if (!name) return { kind: 'required', message: 'common.form.required' };
-    if (name.length > NAME_LIMIT) return { kind: 'maxLength', message: 'common.form.tooLong' };
+    const lengthError = nameLengthError(name);
+    if (lengthError) return lengthError;
     const key = name.toLocaleLowerCase();
     return taken().some((other) => other.trim().toLocaleLowerCase() === key)
       ? { kind: 'taken', message: takenMessage }

@@ -6,11 +6,11 @@ import {
   hideSite,
   removeSite,
   restoreAll,
+  takenUrls,
   visibleSites,
 } from '@core/data/news';
 import { UserDataRepository } from '@core/data/user-data.repository';
 import { commit } from '@core/storage/commit';
-import { parseWebLink } from '@core/utils/safe-url';
 import { NewsForm } from './news.types';
 
 @Injectable({ providedIn: 'root' })
@@ -20,7 +20,7 @@ export class NewsEditor {
 
   readonly sites = computed(() => visibleSites(this._catalog.news(), this._store.value()));
   readonly hiddenCount = computed(() => hiddenCount(this._catalog.news(), this._store.value()));
-  readonly takenUrls = computed(() => this.sites().flatMap(({ url }) => parseWebLink(url) ?? []));
+  readonly takenUrls = computed(() => takenUrls(this._catalog.news(), this._store.value()));
 
   add(fields: NewsForm) {
     const next = addSite(this._store.value(), this._catalog.news(), fields);

@@ -1,11 +1,10 @@
 import { SchemaPathTree, validate } from '@angular/forms/signals';
-import { NAME_LIMIT } from '@core/data/catalog';
-import { Site } from '@core/data/news';
 import { parseWebLink } from '@core/utils/safe-url';
+import { nameLengthError } from '@core/validators/name-length';
 
-export type NewsForm = Site;
+export const NEWS_FORM_SCHEMA = { url: '', name: '' };
 
-export const NEWS_FORM_SCHEMA: NewsForm = { url: '', name: '' };
+export type NewsForm = typeof NEWS_FORM_SCHEMA;
 
 export const newsRules =
   (takenUrls: () => readonly string[]) => (path: SchemaPathTree<NewsForm>) => {
@@ -15,9 +14,5 @@ export const newsRules =
       if (!href) return { kind: 'link', message: 'news.form.invalidLink' };
       return takenUrls().includes(href) ? { kind: 'taken', message: 'news.form.duplicate' } : null;
     });
-    validate(path.name, ({ value }) =>
-      value().trim().length > NAME_LIMIT
-        ? { kind: 'maxLength', message: 'common.form.tooLong' }
-        : null,
-    );
+    validate(path.name, ({ value }) => nameLengthError(value()));
   };

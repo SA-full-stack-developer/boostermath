@@ -18,13 +18,16 @@ const domain = (href: string) => new URL(href).hostname.replace(/^www\./, '');
 const toItems = (sites: readonly Site[], isOwn: boolean) =>
   sites.flatMap(({ name, url }) => {
     const href = parseWebLink(url);
-    return href ? [{ key: url, name: name.trim() || domain(href), url, isOwn }] : [];
+    return href ? [{ key: url, name: name.trim() || domain(href), url: href, isOwn }] : [];
   });
 
 export const visibleSites = (catalog: CatalogSites, saved: News) => [
   ...toItems(splitHidden(catalog, saved.hidden, siteKey).visible, false),
   ...toItems(saved.mine, true),
 ];
+
+export const takenUrls = (catalog: CatalogSites, saved: News) =>
+  visibleSites(catalog, saved).map(({ url }) => url);
 
 export const hiddenCount = (catalog: CatalogSites, saved: News) =>
   splitHidden(catalog, saved.hidden, siteKey).hiddenCount;
@@ -33,9 +36,7 @@ export const addSite = (saved: News, catalog: CatalogSites, fields: Site) => {
   const href = parseWebLink(fields.url);
   const name = fields.name.trim();
   if (!href || name.length > NAME_LIMIT) return 'invalid';
-  if (visibleSites(catalog, saved).some(({ url }) => parseWebLink(url) === href)) {
-    return 'duplicate';
-  }
+  if (takenUrls(catalog, saved).includes(href)) return 'duplicate';
   return { ...saved, mine: [...saved.mine, { name: name || domain(href), url: href }] };
 };
 

@@ -50,3 +50,11 @@ Decisiones no obvias:
 - El formulario tiene su propio aviso de guardado, junto al botón; la página usa otro para quitar, ocultar y restaurar.
 - Si `addSite` rechaza lo que el formulario dio por bueno (cambio en otra pestaña), el editor responde `blocked`.
 - Un e2e que parte de una página prerenderizada recibe `noticias.json` de la caché de transferencia y `page.route` no lo cambia; se parte de una ruta en cliente.
+
+### Correcciones de la revisión de T002 — 2026-12-10
+
+- F1–F7 comprobados contra el código y corregidos; ninguno era falso.
+- El `href` de una web es el enlace normalizado; ocultar y quitar siguen usando la url guardada (`key`). Rojo primero.
+- `takenUrls` vive en `core/data/news.ts` y `nameLengthError` en `core/validators` (T003 la reutiliza).
+- `mixins.muted-small` sustituye las copias exactas del par color secundario y letra pequeña, también fuera de noticias.
+- Controles: pasan `check:fast` (713 unitarios), `check:i18n`, `check:meta`, `news.spec` (11), `news.a11y` (4), `check:e2e` (219), `check:a11y` (53), `check:secrets` y `npm audit`. Trazabilidad: AC12, AC14, AC15 y AC20.

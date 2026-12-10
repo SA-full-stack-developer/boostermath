@@ -1,4 +1,12 @@
-import { addSite, hiddenCount, hideSite, removeSite, restoreAll, visibleSites } from './news';
+import {
+  addSite,
+  hiddenCount,
+  hideSite,
+  removeSite,
+  restoreAll,
+  takenUrls,
+  visibleSites,
+} from './news';
 
 const CATALOG = [
   { name: 'Official', url: 'https://www.official.test' },
@@ -15,7 +23,7 @@ describe('news', () => {
     expect(sites[0]).toEqual({
       key: 'https://www.official.test',
       name: 'Official',
-      url: 'https://www.official.test',
+      url: 'https://www.official.test/',
       isOwn: false,
     });
     expect(sites[2]).toMatchObject({ key: 'https://mine.test/', isOwn: true });
@@ -24,6 +32,18 @@ describe('news', () => {
   it('AC12 never lists a link that is not of the web', () => {
     const saved = { mine: [{ name: 'Bad', url: 'javascript:alert(1)' }], hidden: [] };
     expect(visibleSites([{ name: 'Broken', url: 'http://' }], saved)).toEqual([]);
+  });
+
+  it('AC12 links to the normalized address and keys by the saved one', () => {
+    const saved = { mine: [{ name: 'Odd', url: 'https:Odd.test' }], hidden: [] };
+    expect(visibleSites([], saved)).toEqual([
+      { key: 'https:Odd.test', name: 'Odd', url: 'https://odd.test/', isOwn: true },
+    ]);
+  });
+
+  it('AC14 takes the normalized links of the visible sites', () => {
+    const saved = { ...SAVED, hidden: [CATALOG[1].url] };
+    expect(takenUrls(CATALOG, saved)).toEqual(['https://www.official.test/', 'https://mine.test/']);
   });
 
   it('AC16 keeps hidden what the old app hid', () => {
