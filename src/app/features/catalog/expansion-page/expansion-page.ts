@@ -25,6 +25,7 @@ import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
 import { Picture } from '@shared/ui/picture/picture';
 import { CatalogEditor } from '../catalog-editor';
 import { FindingForm } from '../finding-form/finding-form';
+import { injectKeptWhileNavigating } from '../kept-while-navigating';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
 import { ListFocus } from '../list-focus';
@@ -78,9 +79,11 @@ export class ExpansionPage {
   protected readonly outcome = new SaveOutcome();
 
   protected readonly gameName = computed(() => this._catalog.findGame(this.game())?.name ?? '');
-  protected readonly found = computed(() =>
+  private readonly _entry = injectKeptWhileNavigating(() =>
     this._catalog.findExpansion(this.game(), this.expansion()),
   );
+  protected readonly found = this._entry.value;
+  protected readonly isLeaving = this._entry.isKept;
   protected readonly view = computed(() => {
     const found = this.found();
     return found && this._catalog.view(found);

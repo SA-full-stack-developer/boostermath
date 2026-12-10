@@ -440,5 +440,5 @@ test('a form that cannot be downloaded says so every time it is asked for', asyn
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();
   }
-  errors.length = 0;
+  expect(errors.splice(0)).toEqual(['Failed to load resource: net::ERR_FAILED']);
 });

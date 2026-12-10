@@ -104,7 +104,7 @@ actualizado: 2026-12-10
 
 ## Fase 1 — Migración Angular
 
-### 1.0 Angular al día (`angular-22`) — en curso, va antes que las demás
+### 1.0 Angular al día (`angular-22`) — verificada, lista para integrar; va antes que las demás
 
 > Pedida el 2026-12-10. Se aplica de una en una; detalle en [progreso](progress/angular-22.md). Regla: arquitectura §10.12 (ADR-051).
 

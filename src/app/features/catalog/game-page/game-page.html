@@ -1,4 +1,4 @@
-<main>
+<main [inert]="isLeaving()">
   @if (view(); as game) {
     <a class="back-link" routerLink="/">{{ 'catalog.game.back' | translate }}</a>
     <h1 class="game-page__title">

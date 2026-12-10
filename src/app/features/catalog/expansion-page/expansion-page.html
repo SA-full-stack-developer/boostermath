@@ -1,4 +1,4 @@
-<main>
+<main [inert]="isLeaving()">
   @if (view(); as expansion) {
     <a class="back-link" [routerLink]="['/juegos', game()]">{{
       'catalog.expansion.back' | translate: { name: gameName() }

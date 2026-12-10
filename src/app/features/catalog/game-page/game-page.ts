@@ -17,6 +17,7 @@ import { Picture } from '@shared/ui/picture/picture';
 import { CatalogEditor } from '../catalog-editor';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { GameForm } from '../game-form/game-form';
+import { injectKeptWhileNavigating } from '../kept-while-navigating';
 import { ProductCount } from '../product-count/product-count';
 
 @Component({
@@ -50,7 +51,9 @@ export class GamePage {
   protected readonly dialog = signal<'edit' | 'remove' | 'expansion' | null>(null);
   protected readonly outcome = new SaveOutcome();
 
-  protected readonly view = computed(() => this._catalog.findGame(this.game()));
+  private readonly _entry = injectKeptWhileNavigating(() => this._catalog.findGame(this.game()));
+  protected readonly view = this._entry.value;
+  protected readonly isLeaving = this._entry.isKept;
   protected readonly expansions = computed(() =>
     (this.view()?.expansions ?? []).map((expansion) => ({
       ...expansion,
