@@ -3,6 +3,9 @@ import { inject, Service } from '@angular/core';
 import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { readCalendar, readExpansion, readGames, readNews } from './catalog';
 
+export const CALENDAR_FILE = 'calendario.json';
+export const NEWS_FILE = 'noticias.json';
+
 @Service()
 export class CatalogRepository {
   private readonly _http = inject(HttpClient);
@@ -10,8 +13,8 @@ export class CatalogRepository {
   load() {
     return forkJoin({
       games: this._read('games.json', readGames),
-      calendar: this._read('calendario.json', readCalendar),
-      news: this._read('noticias.json', readNews),
+      calendar: this._read(CALENDAR_FILE, readCalendar),
+      news: this._read(NEWS_FILE, readNews),
     }).pipe(
       switchMap(({ games, calendar, news }) => {
         const listed = games.value ?? [];

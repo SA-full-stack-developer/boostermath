@@ -1,0 +1,8 @@
+<app-own-form
+  [heading]="'news.form.heading' | translate"
+  [result]="outcome.result()"
+  (submitted)="save()"
+>
+  <app-text-field type="url" [label]="'news.form.url' | translate" [formField]="entry.url" />
+  <app-text-field [label]="'news.form.name' | translate" [formField]="entry.name" />
+</app-own-form>

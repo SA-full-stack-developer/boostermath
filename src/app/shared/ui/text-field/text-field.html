@@ -5,7 +5,6 @@
       #field
       class="text-field__input text-field__input--multiline"
       [name]="name()"
-      [value]="value()"
       [attr.aria-required]="required()"
       [attr.aria-invalid]="isShowingErrors()"
       [attr.aria-describedby]="isShowingErrors() ? errorId() : null"
@@ -20,9 +19,9 @@
       #field
       class="text-field__input"
       autocomplete="off"
+      [class.text-field__input--color]="type() === 'color'"
       [type]="type()"
       [name]="name()"
-      [value]="value()"
       [attr.aria-required]="required()"
       [attr.aria-invalid]="isShowingErrors()"
       [attr.aria-describedby]="isShowingErrors() ? errorId() : null"

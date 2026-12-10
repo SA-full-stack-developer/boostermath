@@ -21,9 +21,25 @@ export class App {
   protected readonly hasPostponed = inject(StartupService).hasPostponed;
   private readonly _router = inject(Router);
 
-  protected readonly markLinks = computed(() => {
-    const { marks } = DICTIONARIES[this.languageService.language()].catalog;
-    return MARK_VIEWS.map(({ path, kind }) => ({ path: `/${path}`, label: marks[kind].title }));
+  protected readonly linkGroups = computed(() => {
+    const dictionary = DICTIONARIES[this.languageService.language()];
+    const { common, catalog } = dictionary;
+    return [
+      {
+        label: common.marks,
+        links: MARK_VIEWS.map(({ path, kind }) => ({
+          path: `/${path}`,
+          label: catalog.marks[kind].title,
+        })),
+      },
+      {
+        label: common.sections,
+        links: (['calendar', 'news'] as const).map((section) => ({
+          path: `/${section}`,
+          label: dictionary[section].page.title,
+        })),
+      },
+    ];
   });
 
   protected async retry() {

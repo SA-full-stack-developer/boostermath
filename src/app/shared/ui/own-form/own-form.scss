@@ -1,0 +1,13 @@
+@use 'mixins';
+
+.own-form {
+  @include mixins.flex($gap: var(--space-medium));
+
+  flex-direction: column;
+  margin-block-start: var(--space-large);
+}
+
+.own-form__heading {
+  margin: 0;
+  font-size: var(--font-size-subtitle);
+}

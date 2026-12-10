@@ -17,6 +17,7 @@ import {
 } from '@core/data/library-edit';
 import { Library, expansionDefinition } from '@core/data/user-data';
 import { UserDataRepository } from '@core/data/user-data.repository';
+import { saveAtomic } from '@core/storage/commit';
 import { StorageService } from '@core/storage/storage.service';
 
 const EXPANSION_PREFIX = expansionDefinition('').key;
@@ -46,19 +47,22 @@ export class CatalogEditor {
 
   createGame(fields: GameFields) {
     const { library, id } = createGame(this._library.value(), this._catalog.source(), fields);
-    return { result: this._save(library), id };
+    return { result: saveAtomic(this._library, library), id };
   }
 
   editGame(id: string, fields: GameFields) {
     if (!this._catalog.findGame(id)) return 'blocked';
-    return this._save(editGame(this._library.value(), this._catalog.source(), id, fields));
+    return saveAtomic(
+      this._library,
+      editGame(this._library.value(), this._catalog.source(), id, fields),
+    );
   }
 
   deleteGame(id: string) {
     const current = this._library.value();
     const { library, removed } = deleteGame(current, this._catalog.source(), id);
     if (library === current) return 'blocked';
-    const result = this._save(library);
+    const result = saveAtomic(this._library, library);
     if (result === 'saved') this._forget(removed);
     return result;
   }
@@ -69,7 +73,7 @@ export class CatalogEditor {
 
   showHiddenGames() {
     if (!this.hiddenGames().length) return 'blocked';
-    return this._save(showHiddenGames(this._library.value()));
+    return saveAtomic(this._library, showHiddenGames(this._library.value()));
   }
 
   createExpansion(gameId: string, fields: Pick<ExpansionFields, 'name' | 'logo'>) {
@@ -84,7 +88,7 @@ export class CatalogEditor {
       fields,
       stored,
     );
-    return { result: this._save(library), id };
+    return { result: saveAtomic(this._library, library), id };
   }
 
   editExpansion(id: string, fields: ExpansionFields) {
@@ -95,19 +99,19 @@ export class CatalogEditor {
     if (fields.gameId !== undefined && !this._catalog.findGame(fields.gameId)) return 'blocked';
     const current = this._library.value();
     const library = editExpansion(current, this._catalog.source(), id, fields);
-    return library === current ? 'blocked' : this._save(library);
+    return library === current ? 'blocked' : saveAtomic(this._library, library);
   }
 
   restoreExpansion(id: string) {
     if (!this.isEdited(id)) return 'blocked';
-    return this._save(restoreExpansion(this._library.value(), id));
+    return saveAtomic(this._library, restoreExpansion(this._library.value(), id));
   }
 
   deleteExpansion(id: string) {
     const current = this._library.value();
     const library = deleteExpansion(current, this._catalog.source(), id);
     if (library === current) return 'blocked';
-    const result = this._save(library);
+    const result = saveAtomic(this._library, library);
     if (result === 'saved') this._forget([id]);
     return result;
   }
@@ -115,13 +119,7 @@ export class CatalogEditor {
   private _apply(change: (library: Library, catalog: CatalogSource) => Library) {
     const current = this._library.value();
     const library = change(current, this._catalog.source());
-    return library === current ? 'blocked' : this._save(library);
-  }
-
-  private _save(library: Library) {
-    return this._library.save(library, { isAtomic: true }) === 'saved'
-      ? ('saved' as const)
-      : ('failed' as const);
+    return library === current ? 'blocked' : saveAtomic(this._library, library);
   }
 
   private _forget(expansionIds: readonly string[]) {

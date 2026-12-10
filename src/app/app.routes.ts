@@ -32,6 +32,18 @@ export const routes: Routes = [
       import('@features/catalog/marks-page/marks-page').then((module) => module.MarksPage),
   })),
   {
+    path: 'calendar',
+    loadComponent: () =>
+      import('@features/calendar/calendar-page/calendar-page').then(
+        (module) => module.CalendarPage,
+      ),
+  },
+  {
+    path: 'news',
+    loadComponent: () =>
+      import('@features/news/news-page/news-page').then((module) => module.NewsPage),
+  },
+  {
     path: '**',
     loadComponent: () =>
       import('@features/not-found/not-found-page').then((module) => module.NotFoundPage),

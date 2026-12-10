@@ -37,6 +37,19 @@
         "size": "The image is larger than 5 MB.",
         "unreadable": "The image could not be read."
       }
+    },
+    "sections": "Sections",
+    "own": {
+      "localOnly": "What you add or hide is saved only in this browser.",
+      "catalog": "Catalogue",
+      "own": "Yours",
+      "hide": "Hide",
+      "remove": "Remove",
+      "add": "Add",
+      "removeTitle": "Remove from your list",
+      "removeMessage": "“{{name}}” will be removed from your list.",
+      "hideTitle": "Hide from the catalogue",
+      "hideMessage": "“{{name}}” will be hidden. You can restore hidden items whenever you like."
     }
   },
   "home": {
@@ -320,6 +333,55 @@
         "metaTitle": "Wishlist | BoosterMath"
       },
       "notSaved": "Some of your changes cannot be saved in this browser."
+    }
+  },
+  "calendar": {
+    "page": {
+      "title": "Calendar",
+      "metaTitle": "Calendar | BoosterMath",
+      "failed": "The catalogue dates could not be loaded."
+    },
+    "month": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "Today"
+    },
+    "day": {
+      "none": "{{date}}: no entries",
+      "one": "{{date}}: 1 entry",
+      "many": "{{date}}: {{count}} entries"
+    },
+    "list": {
+      "all": "Show the whole month",
+      "emptyMonth": "There are no entries this month.",
+      "emptyDay": "There are no entries this day.",
+      "restore": "Restore hidden entries ({{count}})"
+    },
+    "form": {
+      "heading": "Add an entry",
+      "date": "Date",
+      "title": "Title",
+      "color": "Colour",
+      "invalidDate": "Enter a valid date."
+    }
+  },
+  "news": {
+    "page": {
+      "title": "News",
+      "metaTitle": "News | BoosterMath",
+      "empty": "There are no sites in the list.",
+      "failed": "The catalogue sites could not be loaded."
+    },
+    "list": {
+      "newTab": "(opens in a new tab)",
+      "restore": "Restore hidden sites ({{count}})"
+    },
+    "form": {
+      "heading": "Add a site",
+      "url": "Link",
+      "name": "Name (optional)",
+      "invalidLink": "Enter a full link starting with http:// or https://.",
+      "duplicate": "That site is already in the list."
     }
   }
 }

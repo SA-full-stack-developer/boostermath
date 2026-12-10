@@ -37,6 +37,19 @@
         "size": "La imagen supera los 5 MB.",
         "unreadable": "No se ha podido leer la imagen."
       }
+    },
+    "sections": "Secciones",
+    "own": {
+      "localOnly": "Lo que añadas u ocultes se guarda solo en este navegador.",
+      "catalog": "Catálogo",
+      "own": "Tuya",
+      "hide": "Ocultar",
+      "remove": "Quitar",
+      "add": "Añadir",
+      "removeTitle": "Quitar de tu lista",
+      "removeMessage": "Se quitará «{{name}}» de tu lista.",
+      "hideTitle": "Ocultar del catálogo",
+      "hideMessage": "Se ocultará «{{name}}». Podrás restaurar lo oculto cuando quieras."
     }
   },
   "home": {
@@ -320,6 +333,55 @@
         "metaTitle": "Wishlist | BoosterMath"
       },
       "notSaved": "Parte de tus cambios no se pueden guardar en este navegador."
+    }
+  },
+  "calendar": {
+    "page": {
+      "title": "Calendario",
+      "metaTitle": "Calendario | BoosterMath",
+      "failed": "No se han podido cargar las fechas del catálogo."
+    },
+    "month": {
+      "previous": "Mes anterior",
+      "next": "Mes siguiente",
+      "today": "Hoy"
+    },
+    "day": {
+      "none": "{{date}}: sin entradas",
+      "one": "{{date}}: 1 entrada",
+      "many": "{{date}}: {{count}} entradas"
+    },
+    "list": {
+      "all": "Ver todo el mes",
+      "emptyMonth": "No hay entradas este mes.",
+      "emptyDay": "No hay entradas este día.",
+      "restore": "Restaurar entradas ocultas ({{count}})"
+    },
+    "form": {
+      "heading": "Añadir entrada",
+      "date": "Fecha",
+      "title": "Título",
+      "color": "Color",
+      "invalidDate": "Escribe una fecha válida."
+    }
+  },
+  "news": {
+    "page": {
+      "title": "Noticias",
+      "metaTitle": "Noticias | BoosterMath",
+      "empty": "No hay ninguna web en la lista.",
+      "failed": "No se han podido cargar las webs del catálogo."
+    },
+    "list": {
+      "newTab": "(se abre en una pestaña nueva)",
+      "restore": "Restaurar webs ocultas ({{count}})"
+    },
+    "form": {
+      "heading": "Añadir web",
+      "url": "Enlace",
+      "name": "Nombre (opcional)",
+      "invalidLink": "Escribe un enlace completo que empiece por http:// o https://.",
+      "duplicate": "Esa web ya está en la lista."
     }
   }
 }

@@ -1,0 +1,110 @@
+<app-own-page
+  [texts]="texts()"
+  [commits]="editor.commits"
+  [hiddenCount]="editor.hiddenCount()"
+  [restoreLabel]="'calendar.list.restore' | translate: { count: editor.hiddenCount() }"
+  [hasFailed]="catalogStore.hasCalendarFailed"
+>
+  <div class="calendar-page__bar">
+    <button
+      type="button"
+      class="button"
+      [attr.aria-label]="'calendar.month.previous' | translate"
+      (click)="move(-1)"
+    >
+      ‹
+    </button>
+    <p class="calendar-page__month" id="calendar-month" role="status">{{ label() }}</p>
+    <button
+      type="button"
+      class="button"
+      [attr.aria-label]="'calendar.month.next' | translate"
+      (click)="move(1)"
+    >
+      ›
+    </button>
+    <button type="button" class="button" (click)="goToday()">
+      {{ 'calendar.month.today' | translate }}
+    </button>
+  </div>
+  <table class="calendar-page__grid" aria-labelledby="calendar-month">
+    <thead>
+      <tr>
+        @for (weekday of weekdays(); track $index) {
+          <th class="calendar-page__weekday" scope="col" [attr.aria-label]="weekday.long">
+            {{ weekday.short }}
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (week of weeks(); track $index) {
+        <tr>
+          @for (cell of week; track $index) {
+            <td class="calendar-page__cell">
+              @if (cell) {
+                <button
+                  type="button"
+                  class="calendar-page__day"
+                  [attr.aria-current]="cell.date === today() ? 'date' : null"
+                  [attr.aria-pressed]="cell.date === chosen()"
+                  [attr.aria-label]="
+                    cell.count > 1
+                      ? ('calendar.day.many' | translate: { date: cell.name, count: cell.count })
+                      : cell.count
+                        ? ('calendar.day.one' | translate: { date: cell.name })
+                        : ('calendar.day.none' | translate: { date: cell.name })
+                  "
+                  (click)="chosen.set(cell.date)"
+                >
+                  {{ cell.number }}
+                  <span class="calendar-page__dots" aria-hidden="true">
+                    @for (color of cell.colors; track color) {
+                      <span class="calendar-page__dot" [style.background-color]="color"></span>
+                    }
+                  </span>
+                </button>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+  <h2 #listHeading class="calendar-page__heading" tabindex="-1">{{ listTitle() }}</h2>
+  @if (chosen()) {
+    <button type="button" class="button" (click)="showWholeMonth()">
+      {{ 'calendar.list.all' | translate }}
+    </button>
+  }
+  <ul class="own-list">
+    @for (entry of entries(); track entry.isOwn + ' ' + entry.key) {
+      @let nameId = 'calendar-entry-' + $index;
+      <li class="own-list__item">
+        <span class="calendar-page__date">{{ entry.date | appDay: language() }}</span>
+        <span
+          class="calendar-page__dot"
+          aria-hidden="true"
+          [style.background-color]="entry.color"
+        ></span>
+        <span class="own-list__main" [id]="nameId">{{ entry.title }}</span>
+        <app-own-actions
+          [key]="entry.key"
+          [name]="entry.title"
+          [nameId]="nameId"
+          [isOwn]="entry.isOwn"
+        />
+      </li>
+    }
+  </ul>
+  @if (!entries().length && !catalogStore.isLoading()) {
+    <p>
+      @if (chosen()) {
+        {{ 'calendar.list.emptyDay' | translate }}
+      } @else {
+        {{ 'calendar.list.emptyMonth' | translate }}
+      }
+    </p>
+  }
+  <app-calendar-form appOwnForm [date]="chosen() ?? today()" (added)="showMonthOf($event)" />
+</app-own-page>

@@ -2,8 +2,7 @@ import { SchemaPath, SchemaPathTree, validate } from '@angular/forms/signals';
 import { GameFields } from '@core/data/library-edit';
 import { isDay } from '@core/utils/day';
 import { isUploadedImage, isWebLink } from '@core/utils/safe-url';
-
-export const NAME_LIMIT = 120;
+import { requiredError, requiredNameError } from '@core/validators/required';
 
 export const GAME_ICONS = [
   '⚡',
@@ -61,8 +60,8 @@ export const nameRules = (
 ) =>
   validate(path, ({ value }) => {
     const name = value().trim();
-    if (!name) return { kind: 'required', message: 'common.form.required' };
-    if (name.length > NAME_LIMIT) return { kind: 'maxLength', message: 'common.form.tooLong' };
+    const error = requiredNameError(name);
+    if (error) return error;
     const key = name.toLocaleLowerCase();
     return taken().some((other) => other.trim().toLocaleLowerCase() === key)
       ? { kind: 'taken', message: takenMessage }
@@ -78,9 +77,7 @@ export const imageRules = (path: SchemaPath<string>, kept: () => string = () => 
   });
 
 export const releaseRules = (path: SchemaPathTree<{ region: string; date: string }>) => {
-  validate(path.region, ({ value }) =>
-    value().trim() ? null : { kind: 'required', message: 'common.form.required' },
-  );
+  validate(path.region, ({ value }) => (value().trim() ? null : requiredError()));
   validate(path.date, ({ value }) =>
     isDay(value()) ? null : { kind: 'day', message: 'catalog.edit.expansion.invalidDate' },
   );

@@ -11,6 +11,7 @@ import {
 import { addSeeds } from '@core/data/expansion-view';
 import { ExpansionData } from '@core/data/user-data';
 import { UserDataRepository } from '@core/data/user-data.repository';
+import { commit } from '@core/storage/commit';
 
 @Service()
 export class FindingEditor {
@@ -41,10 +42,6 @@ export class FindingEditor {
   private _apply(expansion: CatalogExpansion, change: (data: ExpansionData) => ExpansionData) {
     const store = this._userData.expansion(expansion.id);
     const base = addSeeds(expansion, store.value());
-    const next = change(base);
-    if (store.block() !== null || next === base) return 'blocked' as const;
-    return store.save(next, { isAtomic: true }) === 'saved'
-      ? ('saved' as const)
-      : ('failed' as const);
+    return commit(store, change(base), base);
   }
 }

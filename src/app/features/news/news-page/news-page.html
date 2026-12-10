@@ -1,0 +1,29 @@
+<app-own-page
+  [texts]="texts()"
+  [commits]="editor.commits"
+  [hiddenCount]="editor.hiddenCount()"
+  [restoreLabel]="'news.list.restore' | translate: { count: editor.hiddenCount() }"
+  [hasFailed]="catalogStore.hasNewsFailed"
+>
+  <ul class="own-list">
+    @for (site of editor.sites(); track site.isOwn + ' ' + site.key) {
+      @let nameId = 'news-site-' + $index;
+      <li class="own-list__item">
+        <a class="own-list__main" target="_blank" rel="noopener noreferrer" [href]="site.url">
+          <span [id]="nameId">{{ site.name }}</span>
+          {{ 'news.list.newTab' | translate }}
+        </a>
+        <app-own-actions
+          [key]="site.key"
+          [name]="site.name"
+          [nameId]="nameId"
+          [isOwn]="site.isOwn"
+        />
+      </li>
+    }
+  </ul>
+  @if (!editor.sites().length && !catalogStore.isLoading()) {
+    <p>{{ 'news.page.empty' | translate }}</p>
+  }
+  <app-news-form appOwnForm />
+</app-own-page>

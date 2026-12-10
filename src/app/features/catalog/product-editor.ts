@@ -12,6 +12,7 @@ import {
 } from '@core/data/product-edit';
 import { ExpansionData } from '@core/data/user-data';
 import { UserDataRepository } from '@core/data/user-data.repository';
+import { commit } from '@core/storage/commit';
 
 type Change = (data: ExpansionData, original: ProductFields | undefined) => ExpansionData;
 
@@ -94,11 +95,6 @@ export class ProductEditor {
 
   private _save(expansion: CatalogExpansion, change: (data: ExpansionData) => ExpansionData) {
     const store = this._userData.expansion(expansion.id);
-    const current = store.value();
-    const next = change(current);
-    if (store.block() !== null || next === current) return 'blocked' as const;
-    return store.save(next, { isAtomic: true }) === 'saved'
-      ? ('saved' as const)
-      : ('failed' as const);
+    return commit(store, change(store.value()));
   }
 }
