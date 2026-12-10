@@ -230,6 +230,10 @@ describe('filterOptions', () => {
     });
   });
 
+  it('AC4 AC16 offers only pack counts that can be stored', () => {
+    expect(filterOptions([facts({ packs: 1.5 }), facts({ packs: 2 })]).packs).toEqual([2]);
+  });
+
   it('offers nothing without products', () => {
     expect(filterOptions([])).toStrictEqual({ languages: [], packs: [], extras: [] });
   });
@@ -364,12 +368,21 @@ describe('refineRows sorting', () => {
   });
 
   it.each([
-    ['bestPerPack', 'perPack'],
-    ['pvpPerPack', 'pvpPerPack'],
-    ['pvpLow', 'pvp'],
-  ] as const)('AC9 sorts by %s using only %s', (sort, fact) => {
-    const mixed = [row('two', { [fact]: 2 }), row('one', { [fact]: 1 })];
-    expect(refine(mixed, { sort })).toEqual(['one', 'two']);
+    ['bestPerPack', 'perPack', 1],
+    ['worstPerPack', 'perPack', 2],
+    ['pvpPerPack', 'pvpPerPack', 1],
+    ['pvpLow', 'pvp', 1],
+    ['pvpHigh', 'pvp', 2],
+    ['fewerPacks', 'packs', 1],
+    ['morePacks', 'packs', 2],
+  ] as const)('AC9 sorts by %s using only %s', (sort, fact, first) => {
+    const mixed = [row('last', { [fact]: 3 - first }), row('first', { [fact]: first })];
+    expect(refine(mixed, { sort })).toEqual(['first', 'last']);
+  });
+
+  it.each(['oldest', 'newest'] as const)('AC9 puts a text that is not a day last in %s', (sort) => {
+    const mixed = [row('unknown', { date: 'por confirmar 2' }), row('day', { date: '2025-01-01' })];
+    expect(refine(mixed, { sort })).toEqual(['day', 'unknown']);
   });
 
   it.each([

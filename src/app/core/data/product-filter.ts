@@ -1,5 +1,6 @@
 import { PriceSettings, priceFacts } from '@core/domain/pricing/product-price';
 import { StoredDefinition } from '@core/storage/stored-data';
+import { isDay } from '@core/utils/day';
 import { foldText } from '@core/utils/fold-text';
 import {
   Guarded,
@@ -95,7 +96,7 @@ export const LIST_FILTERS: StoredDefinition<Record<ListKind, ProductFilter>> = {
   ),
 };
 
-const EXTRA_PATTERNS: Record<ExtraKind, RegExp> = {
+const EXTRA_PATTERNS = {
   coin: /moneda|coin/i,
   playmat: /tapete|playmat|alfombrilla/i,
   sleeves: /funda|sleeve/i,
@@ -109,7 +110,7 @@ const EXTRA_PATTERNS: Record<ExtraKind, RegExp> = {
   box: /lata|expositor|deck box|estuche|\bcaja\b/i,
   energy: /energ[ií]a/i,
   deck: /mazo|deck/i,
-};
+} satisfies Record<ExtraKind, RegExp>;
 
 export const extraKindsOf = ({ name, extras }: Pick<ProductFields, 'name' | 'extras'>) => {
   const text = [...extras.map(({ description }) => description), name].join(' | ');
@@ -166,7 +167,7 @@ export const filterOptions = (facts: readonly ProductFacts[]) => {
     languages: [...new Set([...PRODUCT_LANGUAGES, ...languages])].filter((language) =>
       languages.has(language),
     ),
-    packs: [...new Set(facts.map(({ packs }) => packs))].sort((a, b) => a - b),
+    packs: [...new Set(facts.map(({ packs }) => packs))].filter(isPackCount).sort((a, b) => a - b),
     extras: PRODUCT_FILTER_SCHEMA.extras.filter((kind) => extras.has(kind)),
   };
 };
@@ -204,10 +205,7 @@ const matchesFilter = (
 
 const descending = (value: number | null) => (value === null ? null : -value);
 
-const releaseTime = ({ date }: ProductFacts) => {
-  const time = Date.parse(date);
-  return isNumber(time) ? time : null;
-};
+const releaseTime = ({ date }: ProductFacts) => (isDay(date) ? Date.parse(date) : null);
 
 const SORT_VALUES: Record<Exclude<ProductSort, 'name'>, (facts: ProductFacts) => number | null> = {
   list: () => null,

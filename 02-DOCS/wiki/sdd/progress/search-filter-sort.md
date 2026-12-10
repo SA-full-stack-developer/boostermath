@@ -41,6 +41,7 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - `core/data/product-filter.ts` nuevo (schema, `LIST_FILTERS`, tipos de extra, hechos, opciones, filtro efectivo, `refineRows`) y `UserDataRepository.listFilters`.
 - `PRODUCT_LANGUAGES` movido a `core/data/product.ts`; `isOneOf` añadido a `core/utils/type-guards`.
 - Rojo por aserción: 65 casos contra stubs; verde después. `npm run check` pasa (637 unitarios, 146 E2E, 36 a11y).
+- Revisión: fecha de salida solo con `isDay`; «using only» en los siete órdenes numéricos; `EXTRA_PATTERNS` con `satisfies`; `filterOptions` ofrece solo sobres enteros >= 0, los que se pueden guardar.
 
 ## Decision queue
 
