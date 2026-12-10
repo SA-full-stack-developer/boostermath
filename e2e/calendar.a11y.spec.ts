@@ -63,7 +63,9 @@ test('AC20 moves, chooses, adds, hides and removes with the keyboard', async ({ 
   await expect(heading(page)).toBeFocused();
 
   await press('Quitar Recoger reserva');
+  await expect(dialog(page)).toBeVisible();
   await page.keyboard.press('Escape');
+  await expect(dialog(page)).toHaveCount(0);
   await expect(button(page, 'Quitar Recoger reserva')).toBeFocused();
 
   await press('Restaurar entradas ocultas (2)');

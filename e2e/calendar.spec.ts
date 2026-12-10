@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 import {
   breakStorage,
   button,
@@ -29,6 +29,7 @@ const open = async (page: Page, path = '/calendar') => {
 };
 const month = (page: Page) => page.getByRole('table');
 const day = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
+const dots = (cell: Locator) => cell.locator('[aria-hidden="true"] > *');
 const listHeading = (page: Page) => page.getByRole('heading', { level: 2 }).first();
 const dateField = (page: Page) => page.getByLabel('Fecha', { exact: true });
 const titleField = (page: Page) => page.getByRole('textbox', { name: 'Título' });
@@ -70,6 +71,14 @@ test('AC4 AC5 AC6 tells which days have entries and lists the chosen one', async
   const sixth = day(page, 'viernes, 6 de noviembre de 2026: 2 entradas');
   await expect(day(page, 'lunes, 9 de noviembre de 2026: 1 entrada')).toBeVisible();
   await expect(day(page, 'martes, 10 de noviembre de 2026: sin entradas')).toBeVisible();
+  await expect(dots(sixth)).toHaveCount(2);
+  await expect(dots(sixth).first()).toHaveCSS('background-color', 'rgb(15, 118, 110)');
+  await expect(dots(sixth).last()).toHaveCSS('background-color', 'rgb(185, 28, 28)');
+  await expect(dots(day(page, /^lunes, 9 de noviembre/))).toHaveCSS(
+    'background-color',
+    'rgb(124, 58, 237)',
+  );
+  await expect(dots(day(page, /^martes, 10 de noviembre/))).toHaveCount(0);
   await expect(listHeading(page)).toHaveText('noviembre');
   await expect(rows(page)).toHaveText([
     /6 nov 2026.*Dominio Delta.*Catálogo/,
@@ -88,6 +97,20 @@ test('AC4 AC5 AC6 tells which days have entries and lists the chosen one', async
   await expect(page.getByText('No hay entradas este día.')).toBeVisible();
   await button(page, 'Mes siguiente').click();
   await expect(button(page, 'Ver todo el mes')).toHaveCount(0);
+});
+
+test('AC4 AC5 shows the dots and the chosen day without relying on backgrounds', async ({
+  page,
+}) => {
+  await seed(page, KEY, { mine: [{ ...OWN, color: '#ffffff' }] });
+  await page.emulateMedia({ forcedColors: 'active' });
+  await open(page);
+  const ninth = day(page, /^lunes, 9 de noviembre/);
+  await expect(dots(ninth)).toHaveCSS('border-top-style', 'solid');
+  await expect(dots(ninth)).toHaveCSS('border-top-width', '1px');
+  await ninth.click();
+  await expect(ninth).toHaveCSS('border-top-width', '2px');
+  await expect(day(page, /^martes, 10 de noviembre/)).toHaveCSS('border-top-width', '0px');
 });
 
 test('AC7 adds an entry, shows its month and keeps it after reloading', async ({ page }) => {
@@ -118,6 +141,9 @@ test('AC8 explains why an entry is not added', async ({ page }) => {
   await expect(page.getByText('Este campo es obligatorio.')).toHaveCount(2);
   await expect(dateField(page)).toHaveAttribute('aria-invalid', 'true');
   await expect(titleField(page)).toHaveAttribute('aria-invalid', 'true');
+  await dateField(page).fill('20260-11-20');
+  await add(page).click();
+  await expect(page.getByText('Escribe una fecha válida.')).toBeVisible();
   await dateField(page).fill('2026-11-20');
   await titleField(page).fill('a'.repeat(121));
   await add(page).click();

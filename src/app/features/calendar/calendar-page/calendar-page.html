@@ -1,5 +1,5 @@
 <app-own-page
-  section="calendar"
+  [texts]="texts()"
   [commits]="editor.commits"
   [hiddenCount]="editor.hiddenCount()"
   [restoreLabel]="'calendar.list.restore' | translate: { count: editor.hiddenCount() }"

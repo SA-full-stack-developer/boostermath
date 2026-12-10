@@ -358,7 +358,8 @@
       "heading": "Añadir entrada",
       "date": "Fecha",
       "title": "Título",
-      "color": "Color"
+      "color": "Color",
+      "invalidDate": "Escribe una fecha válida."
     }
   },
   "news": {

@@ -358,7 +358,8 @@
       "heading": "Add an entry",
       "date": "Date",
       "title": "Title",
-      "color": "Colour"
+      "color": "Colour",
+      "invalidDate": "Enter a valid date."
     }
   },
   "news": {

@@ -11,7 +11,7 @@
   class="button"
   [id]="actionId"
   [attr.aria-labelledby]="actionId + ' ' + nameId()"
-  (click)="page.ask({ key: key(), name: name(), isOwn: isOwn() })"
+  (click)="page.pending.set({ key: key(), name: name(), isOwn: isOwn() })"
 >
   @if (isOwn()) {
     {{ 'common.own.remove' | translate }}

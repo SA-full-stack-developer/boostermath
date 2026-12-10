@@ -2,7 +2,6 @@ import {
   Component,
   ElementRef,
   Signal,
-  computed,
   effect,
   inject,
   input,
@@ -11,7 +10,6 @@ import {
 } from '@angular/core';
 import { CatalogStore } from '@core/data/catalog.store';
 import { OwnCommits } from '@core/data/own-commits';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -33,7 +31,7 @@ interface OwnTarget {
   styleUrl: './own-page.scss',
 })
 export class OwnPage {
-  readonly section = input.required<'calendar' | 'news'>();
+  readonly texts = input.required<{ title: string; metaTitle: string; failed: string }>();
   readonly commits = input.required<OwnCommits>();
   readonly hiddenCount = input.required<number>();
   readonly restoreLabel = input.required<string>();
@@ -46,17 +44,12 @@ export class OwnPage {
   private readonly _title = viewChild.required<ElementRef<HTMLElement>>('title');
 
   protected readonly outcome = new SaveOutcome();
-  protected readonly pending = signal<OwnTarget | null>(null);
-  protected readonly texts = computed(() => DICTIONARIES[this._language()][this.section()].page);
+  readonly pending = signal<OwnTarget | null>(null);
 
   constructor() {
     effect(() =>
       this._seo.hide({ texts: { title: this.texts().metaTitle }, language: this._language() }),
     );
-  }
-
-  ask(target: OwnTarget) {
-    this.pending.set(target);
   }
 
   protected confirm({ isOwn, key }: OwnTarget) {

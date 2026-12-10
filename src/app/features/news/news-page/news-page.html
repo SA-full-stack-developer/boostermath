@@ -1,5 +1,5 @@
 <app-own-page
-  section="news"
+  [texts]="texts()"
   [commits]="editor.commits"
   [hiddenCount]="editor.hiddenCount()"
   [restoreLabel]="'news.list.restore' | translate: { count: editor.hiddenCount() }"

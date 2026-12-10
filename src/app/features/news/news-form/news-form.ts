@@ -11,6 +11,7 @@ import { NEWS_FORM_SCHEMA, newsRules } from '../news.types';
   selector: 'app-news-form',
   imports: [FormField, OwnForm, TextField, TranslatePipe],
   templateUrl: './news-form.html',
+  styleUrl: './news-form.scss',
 })
 export class NewsForm {
   private readonly _editor = inject(NewsEditor);

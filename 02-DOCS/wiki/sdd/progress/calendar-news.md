@@ -75,3 +75,14 @@ Decisiones no obvias:
 - Las confirmaciones usan textos neutros comunes (`common.own`); cambia la redacción que tenían las de noticias.
 - `monthName` da el título de la lista como en el boceto («Noviembre», en mayúscula por CSS).
 - Pulsar el día ya elegido lo deja elegido; «Ver todo el mes» vuelve al mes y lleva el foco al título de la lista.
+
+### Correcciones de la revisión de T003 — 2026-12-10
+
+- F1–F8 comprobados contra el código y corregidos; ninguno era falso.
+- F1 y F8 en rojo primero. F2 se prueba con un mutante: sin el color del punto, los dos recorridos de AC4 fallan.
+- F1: el punto lleva borde; el día solo tiene borde cuando está elegido, así no se confunde en `forced-colors`.
+- F4: `core/validators/required.ts` da `requiredError()` y `requiredNameError()`. Son funciones porque Signal Forms escribe el campo dentro del objeto de error; la constante compartida de T003 era un fallo latente.
+- F7: `app-own-page` recibe `texts`; sigue recargando el catálogo con `CatalogStore`, que es de `core` y sirve a cualquier lista.
+- El recorrido de teclado de `calendar.a11y` fallaba a veces ya en a375999 (8 de 40): pulsaba Escape antes de abrirse el diálogo. Ahora espera.
+- Controles: pasan `check:fast` (720 unitarios), `check:i18n` (286), `check:meta`, `calendar.spec` con `migration.spec` (17), `calendar.a11y` (4), repeticiones sin fallos (a11y 240, e2e 220), `check:e2e` (231), `check:a11y` (57), `check:secrets` y `npm audit`. Trazabilidad: AC4, AC5, AC8 y AC20.
+- ADR-053 recoge la desviación frente al plan.
