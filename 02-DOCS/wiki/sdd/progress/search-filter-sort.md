@@ -53,6 +53,12 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - `npm run check` en verde: 644 unitarios, 163 E2E, 36 de accesibilidad.
 - 2026-12-10: correcciones: contador «X de N» con búsqueda o filtros, `packsKey` compartido, AC23 (quitar filtros al añadir un producto que no los cumple) y nota de AC16b.
 
+## T005 — 2026-12-10
+
+- Directiva `appListFocus` (`features/catalog/list-focus.ts`) en la ficha y en las vistas de marcas; `app-product-panel` expone `data-product-id` y ya no salta al `h1`; las tres vistas con `app-product-filter`.
+- Además de §3, la directiva trata el foco en el `h1` como perdido: `app-form-modal` lo pone ahí cuando se destruye con la tarjeta (editar nombre, borrar hallazgo).
+- RED: 17 recorridos fallando (AC10, AC12, AC14, AC15, AC16 y `marks` AC9); GREEN: 85 en `search-filter-sort` y `marks`. La misma aserción cambia en `marks.a11y` AC20a. `npm run check` en verde: 645 unitarios, 181 E2E, 36 de accesibilidad.
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.

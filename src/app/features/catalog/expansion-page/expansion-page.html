@@ -123,9 +123,13 @@
       <app-product-filter
         [query]="query"
         [total]="expansion.products.length"
-        [shown]="shownRows().length"
+        [shown]="shownIds().length"
         [outcome]="outcome"
       />
+    } @else {
+      <p>{{ 'catalog.expansion.empty' | translate }}</p>
+    }
+    <div [appListFocus]="shownIds()">
       @if (found(); as source) {
         @for (block of blocks(); track block.isObtained) {
           @if (block.isObtained) {
@@ -148,9 +152,7 @@
           </ul>
         }
       }
-    } @else {
-      <p>{{ 'catalog.expansion.empty' | translate }}</p>
-    }
+    </div>
   } @else {
     <h1>{{ 'catalog.unavailable.title' | translate }}</h1>
   }

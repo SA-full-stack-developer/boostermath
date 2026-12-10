@@ -43,6 +43,7 @@ import { ProductRow } from '../product-rows';
   ],
   templateUrl: './product-panel.html',
   styleUrl: './product-panel.scss',
+  host: { '[attr.data-product-id]': 'row().product.id' },
 })
 export class ProductPanel {
   readonly expansion = input.required<CatalogExpansion>();
@@ -81,7 +82,8 @@ export class ProductPanel {
   protected changeMark({ mark, isOn }: { mark: Mark; isOn: boolean }) {
     const { id } = this.row().product;
     const result = this._productEditor.setMark(this.expansion(), id, mark, isOn);
-    if (this.outcome().settle(result)) this._afterRender(() => this._focus(`${id}:${mark}`));
+    if (this.outcome().settle(result))
+      this._afterRender(() => this._document.getElementById(`${id}:${mark}`)?.focus());
   }
 
   protected changePriority({ value, keepFocus }: PriorityChange) {
@@ -123,11 +125,6 @@ export class ProductPanel {
 
   private _afterRender(task: () => void) {
     afterNextRender(task, { injector: this._injector });
-  }
-
-  private _focus(id: string) {
-    const control = this._document.getElementById(id);
-    (control ?? this._document.querySelector('h1'))?.focus();
   }
 
   private _position() {

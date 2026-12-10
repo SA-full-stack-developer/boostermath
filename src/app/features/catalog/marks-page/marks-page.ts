@@ -2,19 +2,23 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog';
 import { CatalogStore } from '@core/data/catalog.store';
 import { Mark, groupMarked, isMarked, sortFavorites } from '@core/data/marks';
+import { productFacts } from '@core/data/product-filter';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SaveNotice } from '@shared/ui/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
+import { ListFocus } from '../list-focus';
+import { ProductFilter } from '../product-filter/product-filter';
 import { ProductPanel } from '../product-panel/product-panel';
+import { injectProductQuery } from '../product-query';
 import { ProductRow, ProductRows } from '../product-rows';
 import { UnsavedNotice } from '../unsaved-notice/unsaved-notice';
 
 @Component({
   selector: 'app-marks-page',
-  imports: [ProductPanel, SaveNotice, TranslatePipe, UnsavedNotice],
+  imports: [ListFocus, ProductFilter, ProductPanel, SaveNotice, TranslatePipe, UnsavedNotice],
   templateUrl: './marks-page.html',
   styleUrl: './marks-page.scss',
 })
@@ -30,7 +34,7 @@ export class MarksPage {
   protected readonly texts = computed(
     () => DICTIONARIES[this._language()].catalog.marks[this.kind()],
   );
-  protected readonly sections = computed(() => {
+  private readonly _sections = computed(() => {
     const kind = this.kind();
     const games = this._catalog.games().map((game) => ({
       game,
@@ -53,8 +57,25 @@ export class MarksPage {
     );
     return [{ id: kind, heading: null, cards }];
   });
+  private readonly _cardsInView = computed(() => this._sections().flatMap(({ cards }) => cards));
+  protected readonly total = computed(() => this._cardsInView().length);
+  protected readonly query = injectProductQuery(
+    () => this.kind(),
+    () => this._cardsInView().map(({ facts }) => facts),
+  );
+  protected readonly sections = computed(() =>
+    this._sections()
+      .map((section) => ({
+        ...section,
+        cards: this.query.refine(section.cards, ({ facts }) => facts),
+      }))
+      .filter(({ cards }) => cards.length > 0),
+  );
+  protected readonly shownIds = computed(() =>
+    this.sections().flatMap(({ cards }) => cards.map(({ row }) => row.product.id)),
+  );
   protected readonly isEmpty = computed(
-    () => !this._catalog.isLoading() && !this._catalog.hasFailed() && !this.sections().length,
+    () => !this._catalog.isLoading() && !this._catalog.hasFailed() && !this.total(),
   );
   protected readonly expansionIds = computed(() =>
     this._catalog.games().flatMap(({ expansions }) => expansions.map(({ id }) => id)),
@@ -75,6 +96,11 @@ export class MarksPage {
       expansion,
       settings,
       row,
+      facts: productFacts(
+        row.product,
+        row.findings.map(({ finding }) => finding),
+        settings,
+      ),
     }));
   }
 }

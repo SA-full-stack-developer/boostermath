@@ -4,25 +4,35 @@
   <app-unsaved-notice [expansionIds]="expansionIds()">
     {{ 'catalog.marks.notSaved' | translate }}
   </app-unsaved-notice>
-  @for (section of sections(); track section.id) {
-    @if (section.heading) {
-      <h2 class="product-list__title">{{ section.heading }}</h2>
-    }
-    <ul class="product-list">
-      @for (card of section.cards; track card.row.product.id) {
-        <li class="product-list__item">
-          <app-product-panel
-            [expansion]="card.expansion"
-            [row]="card.row"
-            [settings]="card.settings"
-            [outcome]="outcome"
-            [origin]="card.origin"
-            [headingLevel]="section.heading ? 3 : 2"
-          />
-        </li>
-      }
-    </ul>
+  @if (total()) {
+    <app-product-filter
+      [query]="query"
+      [total]="total()"
+      [shown]="shownIds().length"
+      [outcome]="outcome"
+    />
   }
+  <div [appListFocus]="shownIds()">
+    @for (section of sections(); track section.id) {
+      @if (section.heading) {
+        <h2 class="product-list__title">{{ section.heading }}</h2>
+      }
+      <ul class="product-list">
+        @for (card of section.cards; track card.row.product.id) {
+          <li class="product-list__item">
+            <app-product-panel
+              [expansion]="card.expansion"
+              [row]="card.row"
+              [settings]="card.settings"
+              [outcome]="outcome"
+              [origin]="card.origin"
+              [headingLevel]="section.heading ? 3 : 2"
+            />
+          </li>
+        }
+      </ul>
+    }
+  </div>
   @if (isEmpty()) {
     <p>{{ texts().empty }}</p>
   }

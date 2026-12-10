@@ -100,7 +100,7 @@ const test = base.extend<{ errors: string[] }>({
     async ({ page }, use) => {
       const errors: string[] = [];
       page.on('console', (message) => {
-        const isOwnPage = /\/juegos\/[^.]*\/?$/.test(
+        const isOwnPage = /^\/(juegos\/[^.]*|favorites|wishlist|obtained)\/?$/.test(
           new URL(message.location().url, 'http://localhost').pathname,
         );
         if (message.type() === 'error' && !isOwnPage) errors.push(message.text());
@@ -497,4 +497,223 @@ test('AC23 keeps search and filters when the added product meets them', async ({
   await expect(panel(page)).toHaveText('Filtros (1)');
   await expect(headings(page)).toHaveText([SINGLE.name, 'Sobre nuevo']);
   await expect(count(page)).toHaveText('2 de 3 productos');
+});
+
+const VIEWS = [
+  { path: '/favorites', button: 'Favorito', flag: 'isFavorite', list: 'favorite' },
+  { path: '/wishlist', button: 'Wishlist', flag: 'isWished', list: 'wished' },
+  { path: '/obtained', button: 'Obtenido', flag: 'isObtained', list: 'obtained' },
+] as const;
+const MINE_GROUP = 'Mi juego · Mi expansión';
+const OTHER_GROUP = 'Mi juego · Otra expansión';
+const title = (page: Page) => main(page).getByRole('heading', { level: 1 });
+const card = (page: Page, name: string) =>
+  main(page)
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { name, exact: true }) });
+const pressWithKeyboard = async (page: Page, name: string) => {
+  await main(page).getByRole('button', { name, exact: true }).focus();
+  await page.keyboard.press('Space');
+};
+
+test('AC10 keeps the priority order on favorites until another sort is chosen', async ({
+  page,
+}) => {
+  const [a, b, c] = ['Alfa', 'Beta', 'Gamma'].map((name) => product(name));
+  await seed(page, {
+    products: [
+      [a, { isFavorite: true }],
+      [c, { isFavorite: true, priority: 1 }],
+    ],
+    others: [[b, { isFavorite: true, priority: 2 }]],
+  });
+  await open(page, '/favorites');
+  await expect(headings(page)).toHaveText(['Gamma', 'Beta', 'Alfa']);
+  await expect(count(page)).toHaveText('3 productos');
+  await sort(page).selectOption({ label: 'Nombre A-Z' });
+  await expect(headings(page)).toHaveText(['Alfa', 'Beta', 'Gamma']);
+  await search(page).fill('a');
+  await search(page).fill('gam');
+  await expect(headings(page)).toHaveText(['Gamma']);
+  await expect(count(page)).toHaveText('1 de 3 productos');
+});
+
+for (const { path, flag } of VIEWS.slice(1)) {
+  test(`AC12 sorts inside each group and hides the empty ones on ${path}`, async ({ page }) => {
+    const marked = (name: string, fields: Record<string, unknown> = {}): Entry => [
+      product(name, fields),
+      { [flag]: true },
+    ];
+    await seed(page, {
+      products: [marked('Beta'), marked('Alfa')],
+      others: [marked('Gamma', { language: 'JP' }), marked('Delta')],
+    });
+    await open(page, path);
+    await expect(headings(page)).toHaveText([
+      MINE_GROUP,
+      'Beta',
+      'Alfa',
+      OTHER_GROUP,
+      'Gamma',
+      'Delta',
+    ]);
+    await sort(page).selectOption({ label: 'Nombre A-Z' });
+    await expect(headings(page)).toHaveText([
+      MINE_GROUP,
+      'Alfa',
+      'Beta',
+      OTHER_GROUP,
+      'Delta',
+      'Gamma',
+    ]);
+    await panel(page).click();
+    await option(page, 'Idioma', 'Japonés').click();
+    await expect(headings(page)).toHaveText([OTHER_GROUP, 'Gamma']);
+    await expect(count(page)).toHaveText('1 de 4 productos');
+    await search(page).fill('nada');
+    await expect(headings(page)).toHaveCount(0);
+    await expect(page.getByText(NO_RESULTS)).toBeVisible();
+    await clearAll(page).click();
+    await expect(count(page)).toHaveText('4 productos');
+  });
+}
+
+for (const { path } of VIEWS) {
+  test(`AC14 shows no controls on an empty ${path}`, async ({ page }) => {
+    await seed(page, { products: [SINGLE] });
+    await open(page, path);
+    await expect(main(page).getByText(/^(No tienes|Todavía no)/)).toBeVisible();
+    await expect(search(page)).toHaveCount(0);
+    await expect(sort(page)).toHaveCount(0);
+    await expect(panel(page)).toHaveCount(0);
+    await expect(count(page)).toHaveCount(0);
+  });
+}
+
+for (const { path, button } of [{ path: MINE, button: 'Favorito' }, ...VIEWS]) {
+  test(`AC15 moves the focus to the count when ${button} is removed on ${path}`, async ({
+    page,
+  }) => {
+    const marks = { isFavorite: true, isWished: true, isObtained: true };
+    await seed(page, {
+      products: [
+        [ELITE, marks],
+        [SINGLE, marks],
+      ],
+    });
+    await open(page, path);
+    await panel(page).click();
+    await option(page, 'Estado', 'Favoritos').click();
+    await option(page, 'Estado', 'Wishlist').click();
+    await option(page, 'Estado', 'Obtenidos').click();
+    await expect(count(page)).toHaveText('2 de 2 productos');
+    await pressWithKeyboard(page, `${button} ${ELITE.name}`);
+    await expect(card(page, ELITE.name)).toHaveCount(0);
+    await expect(count(page)).toHaveText(path === MINE ? '1 de 2 productos' : '1 de 1 producto');
+    await expect(count(page)).toBeFocused();
+  });
+}
+
+test('AC15 moves the focus to the count when renaming takes the card out', async ({ page }) => {
+  await seed(page, { products: [ELITE, SINGLE] });
+  await open(page);
+  await search(page).fill('élite');
+  await card(page, ELITE.name).getByText('Detalles').click();
+  await main(page)
+    .getByRole('button', { name: `Editar producto ${ELITE.name}`, exact: true })
+    .click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('textbox', { name: 'Nombre', exact: true }).fill('Otra cosa');
+  await dialog.getByRole('button', { name: 'Guardar' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(count(page)).toHaveText('0 de 2 productos');
+  await expect(count(page)).toBeFocused();
+});
+
+test('AC15 moves the focus to the count when availability takes the card out', async ({ page }) => {
+  await seed(page, {
+    products: [ELITE, SINGLE],
+    findings: [finding(ELITE, 100), finding(SINGLE, 8)],
+    filter: { statuses: ['available'] },
+  });
+  await open(page);
+  await card(page, ELITE.name).getByText('Hallazgos (1)').click();
+  await card(page, ELITE.name)
+    .getByRole('button', { name: /^Marcar no disponible/ })
+    .focus();
+  await page.keyboard.press('Space');
+  await expect(card(page, ELITE.name)).toHaveCount(0);
+  await expect(count(page)).toBeFocused();
+});
+
+test('AC15 moves the focus to the count after confirming in a card that leaves', async ({
+  page,
+}) => {
+  await seed(page, {
+    products: [ELITE, SINGLE],
+    findings: [finding(ELITE, 100), finding(SINGLE, 8)],
+    filter: { statuses: ['findings'] },
+  });
+  await open(page);
+  await card(page, ELITE.name).getByText('Hallazgos (1)').click();
+  await card(page, ELITE.name)
+    .getByRole('button', { name: /^Borrar hallazgo/ })
+    .click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Borrar', exact: true }).click();
+  await expect(card(page, ELITE.name)).toHaveCount(0);
+  await expect(count(page)).toBeFocused();
+});
+
+test('AC15 moves the focus to the title when the expansion is left empty', async ({ page }) => {
+  await seed(page, { products: [ELITE] });
+  await open(page);
+  await card(page, ELITE.name).getByText('Detalles').click();
+  await main(page)
+    .getByRole('button', { name: `Borrar producto ${ELITE.name}`, exact: true })
+    .click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Borrar', exact: true }).click();
+  await expect(count(page)).toHaveCount(0);
+  await expect(title(page)).toBeFocused();
+});
+
+test('AC15 leaves the focus on the search when typing hides the last used card', async ({
+  page,
+}) => {
+  await seed(page, { products: [ELITE, SINGLE] });
+  await open(page);
+  await card(page, ELITE.name).getByText('Detalles').click();
+  await search(page).fill('sobre');
+  await expect(card(page, ELITE.name)).toHaveCount(0);
+  await expect(search(page)).toBeFocused();
+});
+
+test('AC16 remembers sort and filters of each view apart', async ({ page }) => {
+  const marks = { isFavorite: true, isWished: true, isObtained: true };
+  await seed(page, {
+    products: [
+      [SINGLE, marks],
+      [ELITE, marks],
+    ],
+  });
+  await open(page, '/favorites');
+  await sort(page).selectOption({ label: 'Nombre A-Z' });
+  await panel(page).click();
+  await option(page, 'Sobres', '1 sobre').click();
+  await search(page).fill('sobre');
+  await page.reload();
+  await expect(sort(page)).toHaveValue('name');
+  await expect(panel(page)).toHaveText('Filtros (1)');
+  await expect(search(page)).toHaveValue('');
+  await expect(headings(page)).toHaveText([SINGLE.name]);
+  for (const path of ['/wishlist', '/obtained', MINE]) {
+    await open(page, path);
+    await expect(sort(page)).toHaveValue('list');
+    await expect(panel(page)).toHaveText('Filtros');
+  }
+  expect(await stored(page)).toEqual({
+    expansion: NO_FILTER,
+    favorite: { ...NO_FILTER, sort: 'name', packs: [1] },
+    wished: NO_FILTER,
+    obtained: NO_FILTER,
+  });
 });

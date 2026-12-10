@@ -468,7 +468,12 @@ for (const { path, title: name, button, flag } of VIEWS) {
     await expect(card(page, ETB)).toHaveCount(0);
     await expect(headings(page).filter({ hasText: EXPANSION })).toHaveCount(0);
     await expect(card(page, CHAOS)).toBeVisible();
-    await expect(title(page, name)).toBeFocused();
+    await expect(
+      page
+        .getByRole('main')
+        .getByRole('status')
+        .filter({ hasText: /^\s*1 producto\s*$/ }),
+    ).toBeFocused();
     await expect(empty).toHaveCount(0);
     await mark(page, button, CHAOS).click();
     await expect(headings(page)).toHaveCount(0);

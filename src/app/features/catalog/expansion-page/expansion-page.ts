@@ -26,6 +26,7 @@ import { CatalogEditor } from '../catalog-editor';
 import { FindingForm } from '../finding-form/finding-form';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
+import { ListFocus } from '../list-focus';
 import { ProductEditForm } from '../product-edit-form/product-edit-form';
 import { ProductFilter } from '../product-filter/product-filter';
 import { ProductPanel } from '../product-panel/product-panel';
@@ -43,6 +44,7 @@ const SUBTITLE = /\s*[(·].*$/;
     ExpansionForm,
     FindingForm,
     LimitField,
+    ListFocus,
     Picture,
     ProductEditForm,
     ProductFilter,
@@ -102,6 +104,7 @@ export class ExpansionPage {
   protected readonly shownRows = computed(() =>
     this.query.refine(this._rows(), ({ facts }) => facts),
   );
+  protected readonly shownIds = computed(() => this.shownRows().map(({ product }) => product.id));
   protected readonly blocks = computed(() => {
     const { pending, obtained } = splitObtained(this.shownRows());
     return [
