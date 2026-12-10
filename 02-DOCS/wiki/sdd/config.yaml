@@ -30,22 +30,22 @@ phase_rules:
   verify: requires spec tasks evidence
   archive: requires verify record and review/ship outcome
 models:
-  enabled: false              # opt-in master switch; false = honor session model, announce nothing
+  enabled: true               # único sitio donde vive la política; la constitución no repite la tabla
   provider: anthropic         # which provider the tiers below resolve to
   tiers:
     heavy: claude-opus-5-5
     balanced: claude-sonnet-5-5
     light: claude-haiku-5-5
   phases:
-    constitution: heavy
+    constitution: balanced
     specify: balanced
     clarify: balanced
     plan: heavy
     tasks: balanced
-    analyze: heavy
+    analyze: balanced
     implement: balanced
     verify: balanced
-    review: heavy
+    review: balanced          # tier 1 por tarea; el panel de cierre en tier 2 se despacha en heavy (regla de riesgo, no de fase)
     ship: light
     debug: heavy
     worktrees: light

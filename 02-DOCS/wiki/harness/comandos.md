@@ -43,6 +43,8 @@ actualizado: 2026-12-09
 
 Las marcadas como «Apagada» siguen instaladas, pero desactivadas con `skillOverrides` en `.claude/settings.json` para ahorrar tokens. Cuándo se reactivan: `AGENTS.md`, sección «Skills pendientes».
 
+El 2026-12-10 se apagaron además 11 skills sincronizadas de `anthropic-skills` (`docs`, `pdf`, `pptx`, `xlsx`, `docx`, `built-in-browser`, `chrome-browser`, `computer-use`, `deep-research`, `morning`, `import-memory`), con el nombre `anthropic-skills:<skill>`. Son 2.294 de los 7.898 tokens del listado de skills y no son un plugin: viven en `~/.claude/skills/synced/` y Claude las vuelve a descargar.
+
 | Skill | Qué hace |
 | --- | --- |
 | `angular-developer` | Guía oficial de Angular, de Google: componentes, signals, Signal Forms y rutas. Es la única de Angular: sustituye a `angular`, de RSC. |
@@ -163,7 +165,9 @@ Se escriben en Claude Code.
 
 # MCP
 
-Un MCP es un programa que da herramientas extra a Claude Code. Se usan solos cuando hacen falta, o pidiéndolo: «usa angular-cli para buscar en la documentación». Activos: `angular-cli` y `context7`. Para volver a activar `playwright` o `chrome-devtools`, se añaden a `.mcp.json`; sus paquetes siguen en `01-TOOLS/MCP`.
+Un MCP es un programa que da herramientas extra a Claude Code. Se usan solos cuando hacen falta, o pidiéndolo: «usa angular-cli para buscar en la documentación». Activo en el repo: `angular-cli`. `context7` se retiró el 2026-12-10 (decisión en `harness/decisions.md`) tras cero llamadas; el paquete sigue en `01-TOOLS/MCP`. Para volver a activar `playwright` o `chrome-devtools`, se añaden a `.mcp.json`; sus paquetes siguen en `01-TOOLS/MCP`.
+
+Medido el 2026-12-10 sobre todo el histórico del proyecto: **13 llamadas reales** a herramientas MCP, 9 de ellas de `angular-cli`, 3 de `claude-artifacts` y 1 del IDE. `context7`, `playwright`, `chrome-devtools` y `easel`: cero. Los conectores de claude.ai (Gmail, Claude Docs, Drive, Calendar, Spotify) tampoco se han usado aquí y también ocupan el prompt; se apagan en la cuenta, no en el repo.
 
 ## Instalados antes del 2026-12-08
 

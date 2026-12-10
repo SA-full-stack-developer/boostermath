@@ -138,3 +138,21 @@
   - En piloto automático, Claude crea la rama, hace commit, push y abre la PR contra `develop` sin preguntar. El merge sigue siendo del usuario.
 - Descartado: Opus como coordinador (unas dos veces el coste), Haiku como coordinador (riesgo con reglas y git) y `opusplan` (solo cambia con el modo plan).
 - Consecuencia: sustituye a la «sesión de diseño en Opus» y a los avisos de `/clear` del 2026-12-09. Las preguntas de diseño pasan por un intermediario y pueden perder matices. Si el coordinador deja pasar cosas, se sube a Opus cambiando `model`.
+
+## 2026-12-10 — Menos peticiones y menos contexto: reglas de gasto
+
+- Contexto: la ventana de 5 h del 12-10 gastó 58,3 M tokens ($24,75, 61 % del límite) en 705 peticiones y 7 tareas, y el cierre de `search-filter-sort` quedó sin terminar. Medido en los JSONL: el 95,5 % es `cache_read`; el arranque en frío cuesta 47 k en la sesión principal y 31 k en cada subagente, y eso es el 40 % del gasto; un solo `architect` se llevó 8,17 M en 80 peticiones; `npm run check` compila cuatro veces.
+- Decisión (del usuario):
+  - `models.enabled: true`, con `plan` y `debug` en heavy y el resto en balanced. El panel de cierre en tier 2 lo hacen los tres refutadores en Sonnet, una sola vez; las rondas 2 y 3, a un `finding-verifier` sobre el delta.
+  - Una fase, un subagente. Una sesión principal por rama. El coordinador no ejecuta `npm`, `npx`, `ng` ni `playwright`.
+  - `npm run check:fast` dentro de cada tarea, con tipos y compilación incluidos (17 s); `npm run check` completo, una vez, al cerrar.
+  - Se lee el artículo que toca, no la lista entera; de `decisions.md`, el índice y el ADR; los revisores leen §9–§12 de `arquitectura.md`; el `developer` lee su fila del plan y las secciones que cita.
+  - El `architect` pasa a Sonnet por defecto y se invoca con `model: opus` en `plan`. Cada dispatch de subagente lleva `model` explícito.
+  - Presupuesto de subagentes: dos por tarea más las fases de diseño y el panel. Cada uno cuesta ~31 k de arranque; ayer fueron 36.
+  - Se retira `context7` de `.mcp.json` y de `enabledMcpjsonServers` (enmienda a ADR-030): ninguna llamada real en todo el histórico, frente a 9 de `angular-cli`. El paquete y su auditoría siguen en `01-TOOLS/MCP`, listos para volver a añadirlo.
+  - Se apagan 11 de las 12 skills `anthropic-skills` (2.294 tok del listado); se queda `skill-creator`. No son un plugin: viven en `~/.claude/skills/synced/` y Claude las vuelve a descargar.
+  - `REVIEW.md` se queda solo con la guía del revisor (484 tok, antes 1.364); su estado de `bootstrap` pasa a `harness/estado-2026-12-08.md`.
+  - Se mantiene el gate de `userprompt-gate.mjs` (248 tok por turno): el usuario descarta `.rsc/.no-feature-gate`.
+  - El cierre se lanza en ventana nueva, con `npx ccusage blocks` por delante: por debajo del 30 %, no se empieza.
+- Descartado: partir `decisions.md` y `arquitectura.md` (164 y 24 ficheros los referencian y el índice ya existe: se arregla leyendo, no mudando); borrar skills de `.rsc.json` (el `DEFAULT_SKILL_FLOOR` de RSC las reinstala y no ahorra contexto); subir todo el flujo a Opus.
+- Consecuencia: constitución 1.5 (arts. 10.6, 11.3-11.4 y 11.8-11.9), `AGENTS.md`, `config.yaml`, `REVIEW.md`, `CONTRIBUTING.md`, el nuevo `check:fast`, `.claude/agents/architect.md`, `.claude/agents/developer.md`, `.claude/commands/nueva-tarea.md`, `02-DOCS/wiki/product/documentacion.md` §0.2 y `02-DOCS/wiki/harness/comandos.md`. `REVIEW.md` se queda solo con la guía del revisor (484 tok, antes 1.364): su estado de `bootstrap` pasa a `02-DOCS/wiki/harness/estado-2026-12-08.md`. `AGENTS.md` refleja ya los cinco MCP y los 11 skills `anthropic-skills` apagados. Pendiente de medir: cerrar una rama y comparar con 58,3 M, 705 peticiones y 8,3 M por tarea. Pendiente de decidir: retirar `context7` de `.mcp.json` (0 llamadas en todo el histórico), desconectar los conectores de claude.ai que no se usan y optar por `.rsc/.no-feature-gate`, que inyecta 248 tok por turno y prohíbe abrir rama, en contra del piloto automático.

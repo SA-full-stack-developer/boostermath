@@ -3,10 +3,6 @@
     "angular-cli": {
       "command": "node",
       "args": ["01-TOOLS/MCP/run.mjs", "angular-cli"]
-    },
-    "context7": {
-      "command": "node",
-      "args": ["01-TOOLS/MCP/run.mjs", "context7"]
     }
   }
 }

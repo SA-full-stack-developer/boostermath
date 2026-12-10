@@ -3,7 +3,7 @@
 Los cambios llegan a `develop` mediante una pull request. `main` conserva la web pública y no se toca.
 
 1. Crea una rama desde `develop`.
-2. Haz el cambio y lanza `npm run check`.
+2. Haz el cambio. Dentro de cada tarea basta `npm run check:fast` (O1, O2, O3 y O4); antes de la pull request, `npm run check` completo.
 3. Abre una pull request hacia `develop`.
 4. Intégrala cuando las nueve comprobaciones estén en verde.
 
