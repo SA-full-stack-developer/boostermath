@@ -114,7 +114,8 @@ actualizado: 2026-12-10
 - [x] `injectAsync` para los editores: medido y descartado
 - [x] `@defer` con precarga en los formularios
 - [x] `httpResource`: evaluado y descartado para el catálogo
-- [ ] Router: transiciones, `focusReset` y `scroll` (preguntar antes)
+- [x] Router: fundido entre páginas; `focusReset` y `scroll` no se aplican
+- [ ] Accesibilidad, previo: el foco acaba en `body` tras crear o borrar un juego o una expansión desde un diálogo
 
 ### 1.1 Bootstrap
 

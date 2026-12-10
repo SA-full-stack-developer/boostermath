@@ -23,9 +23,9 @@ Poner el proyecto al día con Angular 22.0 a 22.3 y dejar escrito cómo seguir a
 | 2 | `@Service()` en los servicios | hecho | `check:fast` y `build` en verde; 646 unitarios y 80 de `tools`; sin `providedIn` en `src/` |
 | 3 | Comprobaciones del compilador (`strictUnclaimedEventNames`, `strictUnknownElements`) | hecho | `check:fast` y `build` en verde; con un error a propósito fallan con NG8030 y NG8001, y sin la opción compilan |
 | 4 | `injectAsync` para los editores | descartado | Ahorro neto de unos 0,9 kB transferidos en la primera visita; ver la medida |
-| 5 | `@defer` en los formularios de edición, con precarga | hecho | `check:fast`, `check:e2e` (210), `check:a11y` (49), `check:i18n`, `check:secrets`, `build` y formato en verde; revisado. `npm audit` sin completar por un fallo de red (dependencias sin cambios): repetir al cerrar |
+| 5 | `@defer` en los formularios de edición, con precarga | hecho | `check:fast`, `check:e2e` (210), `check:a11y` (49), `check:i18n`, `check:secrets`, `build` y formato en verde; revisado. `npm audit` falló por la red y se repitió con el punto 7: 0 vulnerabilidades |
 | 6 | `httpResource` | descartado | Una petición por recurso; el catálogo pide un número variable de ficheros |
-| 7 | Router: transiciones, `focusReset`, `scroll` | pendiente, preguntar antes | |
+| 7 | Router: fundido entre páginas (`withViewTransitions`) | hecho | `focusReset` fuera por experimental; `scroll` sin uso. Revisado: dos `nit` |
 
 ## Controles de 1 y 2 (2026-12-10)
 
@@ -69,6 +69,15 @@ Elegido por el usuario: con precarga (`prefetch on idle`). Diez usos de seis for
 
 Estable en 22. Descartado para el catálogo: `CatalogRepository` pide tres ficheros y después uno por expansión, y tolera fallos sueltos. `httpResource` hace una petición por recurso; habría que encadenar recursos y crear un número variable. `rxResource` se queda. Para una lectura nueva de un solo fichero, `httpResource` es la primera opción.
 
+## Fundido entre páginas (2026-12-10)
+
+Aprobado por el usuario. `withViewTransitions` con `skipInitialTransition`; sin animación con `prefers-reduced-motion` ni al reintentar la carga del catálogo (`retry()`).
+
+- Visible: durante unos 250 ms de fundido la página puede no atender clics; atrás y adelante también animan.
+- En desarrollo, cada transición saltada deja un `AbortError` en consola que registra Angular; en producción no.
+- Sin probar: Firefox, Safari ni revisión visual a ojo.
+- Encontrado en la revisión y previo a este cambio: tras crear o borrar un juego o una expansión desde un diálogo con teclado, el foco acaba en `body`.
+
 ## Apartado por no ser estable
 
 - `@boundary` y recursos de ruta (22.2 y 22.3): versión preliminar según fuentes de terceros; confirmar al revisarlo.
@@ -89,4 +98,4 @@ Standalone, sin zone.js, `OnPush` por defecto, Signal Forms, `inject()`, `linked
 
 ## Siguiente paso
 
-Punto 7: Router, preguntando antes. Falta el `npm run check` completo, al cerrar.
+Cierre de la tarea. Falta el `npm run check` completo, al cerrar.
