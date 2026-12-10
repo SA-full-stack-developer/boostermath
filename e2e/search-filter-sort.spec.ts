@@ -433,6 +433,61 @@ test('AC16b ignores a saved option that the list does not offer', async ({ page 
   await expect(headings(page)).toHaveText([TIN.name]);
 });
 
+test('AC16b removes the saved options that the list does not offer too', async ({ page }) => {
+  await seed(page, {
+    products: [SINGLE, TIN],
+    others: [ELITE, SINGLE],
+    filter: { languages: ['JP'] },
+  });
+  await open(page, OTHER);
+  await panel(page).click();
+  await option(page, 'Sobres', '1 sobre').click();
+  expect((await stored(page)).expansion).toMatchObject({ languages: ['JP'], packs: [1] });
+  await clearAll(page).click();
+  await expect(count(page)).toHaveText('2 productos');
+  expect((await stored(page)).expansion).toEqual(NO_FILTER);
+  await open(page, MINE);
+  await expect(panel(page)).toHaveText('Filtros');
+  await expect(headings(page)).toHaveText([SINGLE.name, TIN.name]);
+});
+
+for (const width of [360, 1280]) {
+  test(`searches, filters, sorts, clears and reloads at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await seed(page, { products: [SINGLE, ELITE, TIN] });
+    await open(page);
+    await search(page).fill('o');
+    await panel(page).click();
+    await option(page, 'Idioma', 'Español').click();
+    await sort(page).selectOption({ label: 'Nombre A-Z' });
+    await expect(headings(page)).toHaveText([SINGLE.name]);
+    await expect(count(page)).toHaveText('1 de 3 productos');
+    await clearAll(page).click();
+    await expect(headings(page)).toHaveText([ELITE.name, TIN.name, SINGLE.name]);
+    await option(page, 'Idioma', 'Español').click();
+    await page.reload();
+    await expect(search(page)).toHaveValue('');
+    await expect(sort(page)).toHaveValue('name');
+    await expect(panel(page)).toHaveText('Filtros (1)');
+    await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
+    await expect(count(page)).toHaveText('2 de 3 productos');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+  });
+}
+
+test('marks a pressed filter with an icon, not only with color', async ({ page }) => {
+  await seed(page, { products: [SINGLE, TIN] });
+  await open(page);
+  await panel(page).click();
+  const japanese = option(page, 'Idioma', 'Japonés');
+  const icon = () => japanese.evaluate((element) => getComputedStyle(element, '::before').content);
+  expect(await icon()).not.toContain('✓');
+  await japanese.click();
+  await expect.poll(icon).toContain('✓');
+});
+
 test('AC16c asks for all the chosen kinds of extra', async ({ page }) => {
   const mat = product('Caja con tapete', { extras: [extra('Tapete')] });
   const coin = product('Blíster', { extras: [extra('Moneda')] });

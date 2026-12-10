@@ -86,6 +86,14 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - Desviación: los de T001 y T002 no se cumplen tal como están escritos, porque `npx vitest run <carpetas>` no funciona en este repo. Sin `--globals` fallan todos los archivos; con `--globals`, T001 deja 175 en verde y 2 fallos sin DOM, y en T002 fallan 9 de 10 archivos por los alias de ruta. Sus pruebas pasan con `npm test`, dentro de `npm run check`.
 - «Mejor precio disponible o no disponible» (T001) no es un caso de `priceFacts`, que recibe precios ya ordenados: lo cubren `sortFindings`, `productFacts` y el E2E de AC6.
 
+## Cierre del FAIL de verify — 2026-12-10
+
+- Sin cambios en `src`: las pruebas nuevas pasan sobre el código actual y no descubren defectos.
+- `e2e/search-filter-sort.spec.ts`: «Quitar filtros» borra el filtro guardado que la lista no ofrece (AC16b), recorrido principal con recarga a 360 y 1280 px, e icono del filtro pulsado.
+- AC16b y el icono fallan con mutaciones temporales en `product-query.ts` y `styles.scss`, ya revertidas.
+- Capturas a 360 y 1280 px de la ficha y de Favoritos en `.scratch/` (sin commit), revisadas sin nada roto. La spec pide que queden en el archivo de verificación: pendiente de la próxima pasada de `verify`.
+- `npm run check` en verde.
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.
