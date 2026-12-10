@@ -73,6 +73,19 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - Rendimiento (art. 12.11): 171 productos marcados en las tres vistas, sin limitar la CPU, de la pulsación al pintado: entre 16 y 80 ms en 30 ejecuciones en paralelo (límite 200 ms).
 - ADR-050 aprobada, como pide el done-check de T006; arquitectura §5.2 lista la clave.
 
+## T006, ronda 2 — 2026-12-10
+
+- AC20 llega al buscador y a «Quitar filtros» con Tab, no con `focus()`; con `tabindex="-1"` temporal en el botón fallan los cuatro recorridos.
+- AC18 comparte el localizador del contador en inglés (§10.8).
+- Los `focus()` que quedan en `e2e/search-filter-sort.spec.ts` prueban el destino del foco (AC15) y el tiempo de respuesta, no recorridos de teclado.
+
+## T007 — 2026-12-10
+
+- `npm run check` termina en 0: 645 unitarios, 188 E2E, 49 de accesibilidad, metadatos de 12 páginas y sin secretos. `git diff develop -- package.json package-lock.json` vacío.
+- Done-checks de T003 a T006 cumplidos.
+- Desviación: los de T001 y T002 no se cumplen tal como están escritos, porque `npx vitest run <carpetas>` no funciona en este repo. Sin `--globals` fallan todos los archivos; con `--globals`, T001 deja 175 en verde y 2 fallos sin DOM, y en T002 fallan 9 de 10 archivos por los alias de ruta. Sus pruebas pasan con `npm test`, dentro de `npm run check`.
+- «Mejor precio disponible o no disponible» (T001) no es un caso de `priceFacts`, que recibe precios ya ordenados: lo cubren `sortFindings`, `productFacts` y el E2E de AC6.
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.
