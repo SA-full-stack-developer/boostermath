@@ -33,7 +33,7 @@ actualizado: 2026-12-10
 ## Cierre de rama (orden)
 
 1. Código verificado (`/verify`, `/review`).
-2. Claude lanza `opencode run --command documentar <slug> --auto`.
+2. Claude lanza `opencode run "Sigue las instrucciones de .opencode/command/documentar.md. Su argumento es: <slug>. No hagas commit ni push." --auto`.
 3. Claude revisa con `git diff` y comprueba el vault.
 4. Commit de código y docs canónicas, revisores y `/rsc-ship`.
 

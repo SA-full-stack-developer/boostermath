@@ -104,7 +104,7 @@ actualizado: 2026-12-10
 
 ## Fase 1 — Migración Angular
 
-### 1.0 Angular al día (`angular-22`) — verificada, lista para integrar (PR #29); va antes que las demás
+### 1.0 Angular al día (`angular-22`) — integrada en `develop` (PR #29)
 
 > Pedida el 2026-12-10. Se aplica de una en una; detalle en [progreso](progress/angular-22.md). Regla: arquitectura §10.12 (ADR-051). Verificación PASS el 2026-12-10 sobre `feature/angular-22` (commit del cierre `e83fb18`), sin mirar Firefox, Safari ni a ojo.
 
@@ -331,7 +331,7 @@ actualizado: 2026-12-10
 
 ## Orden recomendado de las primeras specs
 
-> Lo siguiente es `angular-22` (§1.0), antes que `calendar-news`.
+> `angular-22` (§1.0) está integrada. `calendar-news` está hecha en `feature/calendar-news` y falta integrarla.
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.

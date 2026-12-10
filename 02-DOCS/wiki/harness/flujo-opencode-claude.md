@@ -29,7 +29,7 @@ actualizado: 2026-12-10
 | Documentar el código | OpenCode | `/esquema`, solo si el usuario lo pide |
 | Git: commit, merge, ramas         | OpenCode                  | comandos git                                                                    |
 | Push                              | Tu terminal autenticada   | `git push`                                                                      |
-| Cierre                            | Claude (lanza OpenCode)   | `opencode run --command documentar <slug> --auto` y después `/rsc-ship` |
+| Cierre                            | Claude (lanza OpenCode)   | `opencode run "Sigue las instrucciones de .opencode/command/documentar.md. Su argumento es: <slug>. No hagas commit ni push." --auto` y después `/rsc-ship` |
 
 ## Flujo paso a paso
 
@@ -106,7 +106,7 @@ El push se lanza en la terminal que tenga credenciales de GitHub.
 ### 7. Cierre
 
 1. Código verificado.
-2. Claude lanza `opencode run --command documentar <slug> --auto` y espera.
+2. Claude lanza `opencode run "Sigue las instrucciones de .opencode/command/documentar.md. Su argumento es: <slug>. No hagas commit ni push." --auto` y espera.
 3. Claude revisa lo que ha escrito OpenCode.
 4. Commit de código y documentos, con tu permiso.
 5. Revisores, si la protección los pide.
