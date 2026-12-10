@@ -280,6 +280,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 12. Angular al día (ADR-051): se usa la última mejora estable de la versión instalada, en el código nuevo y en los ficheros que se tocan. Lo que está en versión preliminar o experimental no se usa; se apunta en `02-DOCS/wiki/sdd/progress/angular-22.md` y se revisa al subir de versión. Antes de un plan se consultan las buenas prácticas del Angular CLI (MCP `angular-cli`, `get_best_practices`). Al subir de versión, aunque sea menor, se revisa su registro de cambios y se anota aquí lo que cambie la forma de escribir código.
     - Servicios únicos de la app con `@Service()`, no con `@Injectable({ providedIn: 'root' })`. Los que se proveen a mano, con `@Service({ autoProvided: false })`.
     - No se escribe `standalone: true` ni `changeDetection: ChangeDetectionStrategy.OnPush`: ya son el valor por defecto.
+    - `strictUnclaimedEventNames` y `strictUnknownElements` se quedan activadas en `tsconfig.json`.
     - `input()`, `output()` y `model()`, no los decoradores; los enlaces del elemento anfitrión van en `host`.
 
 ## 11. Mapeo desde `ui-catalog-master`

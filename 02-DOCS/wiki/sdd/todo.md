@@ -110,7 +110,7 @@ actualizado: 2026-12-10
 
 - [x] Regla escrita: trabajar siempre con lo último estable de Angular
 - [x] `@Service()` en los servicios
-- [ ] Comprobaciones nuevas del compilador
+- [x] Comprobaciones nuevas del compilador
 - [ ] `injectAsync` para los editores, si reduce el peso
 - [ ] Evaluar `@defer`
 - [ ] Evaluar `httpResource`

@@ -21,7 +21,7 @@ Poner el proyecto al día con Angular 22.0 a 22.3 y dejar escrito cómo seguir a
 | --- | --- | --- | --- |
 | 1 | Regla escrita (arquitectura §10.12, ADR-051, `REVIEW.md`) | hecho | Texto en los tres documentos |
 | 2 | `@Service()` en los servicios | hecho | `check:fast` y `build` en verde; 646 unitarios y 80 de `tools`; sin `providedIn` en `src/` |
-| 3 | Comprobaciones del compilador (`strictUnclaimedEventNames`; `strictUnknownElements` por confirmar) | pendiente | |
+| 3 | Comprobaciones del compilador (`strictUnclaimedEventNames`, `strictUnknownElements`) | hecho | `check:fast` y `build` en verde; con un error a propósito fallan con NG8030 y NG8001, y sin la opción compilan |
 | 4 | `injectAsync` para los editores | pendiente | |
 | 5 | `@defer` | pendiente | |
 | 6 | `httpResource` | pendiente | |
@@ -35,6 +35,13 @@ Poner el proyecto al día con Angular 22.0 a 22.3 y dejar escrito cómo seguir a
 - Trazabilidad: sin comportamiento nuevo; ADR-051.
 - Formato: `prettier --check .` limpio.
 - No ejecutados: e2e, accesibilidad y `npm run check` completo; van al cierre.
+
+## Controles de 3 (2026-12-10)
+
+- Pruebas y compilación: `check:fast` y `build` en verde con las opciones activadas.
+- Seguridad: solo opciones de compilación; no cambia entrada, permisos ni dependencias.
+- Trazabilidad: sin comportamiento nuevo; ADR-051.
+- No ejecutados: formato de los documentos retocados después, e2e y `check` completo; van al cierre.
 
 ## Apartado por no ser estable
 
@@ -56,4 +63,4 @@ Standalone, sin zone.js, `OnPush` por defecto, Signal Forms, `inject()`, `linked
 
 ## Siguiente paso
 
-Punto 3. Falta el `npm run check` completo, al cerrar.
+Punto 4: medir `injectAsync`. Falta el `npm run check` completo, al cerrar.
