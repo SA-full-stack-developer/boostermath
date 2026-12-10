@@ -43,6 +43,15 @@ Rama `feature/search-filter-sort`, creada desde `develop`. [Spec](../specs/searc
 - Rojo por aserción: 65 casos contra stubs; verde después. `npm run check` pasa (637 unitarios, 146 E2E, 36 a11y).
 - Revisión: fecha de salida solo con `isDay`; «using only» en los siete órdenes numéricos; `EXTRA_PATTERNS` con `satisfies`; `filterOptions` ofrece solo sobres enteros >= 0, los que se pueden guardar.
 
+## T004 — 2026-12-10
+
+- RED: `e2e/search-filter-sort.spec.ts` con 17 recorridos fallando (AC1 a AC11, AC13, AC14, AC16, AC16b, AC16c, AC17). GREEN con `ListFilters`, `injectProductQuery`, `app-product-filter` y `app-product-count` con `shown`.
+- Desviación de §3: `app-product-count` solo pone `role="status"`, `tabindex` e `id` cuando recibe `shown`, porque la página de juego lo repite en cada expansión.
+- `injectProductQuery` admite un tercer parámetro opcional `list`: al cambiar de lista se vacía la búsqueda (la página de expansión se reutiliza).
+- El aspa nativa de `input type="search"` queda oculta en `text-field`; solo existe «Vaciar búsqueda».
+- `e2e/catalog.spec.ts` (AC13 teclado) recorre ahora buscador, orden y filtros antes del primer precio.
+- `npm run check` en verde: 644 unitarios, 163 E2E, 36 de accesibilidad.
+
 ## Decision queue
 
 - `review-after` — Referencia visual de «What result they get»: no hay boceto aprobado; la referencia es la lista comprobable de la spec.

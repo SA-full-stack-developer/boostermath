@@ -120,7 +120,12 @@
           (valueChange)="saveLimits({ max: $event })"
         />
       </div>
-      <p class="expansion-page__note"><app-product-count [count]="expansion.products.length" /></p>
+      <app-product-filter
+        [query]="query"
+        [total]="expansion.products.length"
+        [shown]="shownRows().length"
+        [outcome]="outcome"
+      />
       @if (found(); as source) {
         @for (block of blocks(); track block.isObtained) {
           @if (block.isObtained) {

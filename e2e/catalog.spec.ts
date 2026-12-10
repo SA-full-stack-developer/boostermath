@@ -375,6 +375,12 @@ test('AC13 works with the keyboard', async ({ page }) => {
   await open(page, EXPANSION);
   await page.getByRole('textbox', { name: 'Máximo' }).focus();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('searchbox', { name: 'Buscar producto' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('combobox', { name: 'Ordenar' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Filtros' })).toBeFocused();
+  await page.keyboard.press('Tab');
   const first = 'Blíster 2 sobres (Knock Out)';
   await expect(price(page, first)).toBeFocused();
   await page.keyboard.type('30');

@@ -11,6 +11,7 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog.store';
 import { splitObtained } from '@core/data/marks';
+import { productFacts } from '@core/data/product-filter';
 import { UserDataRepository } from '@core/data/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
@@ -25,9 +26,10 @@ import { CatalogEditor } from '../catalog-editor';
 import { FindingForm } from '../finding-form/finding-form';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
-import { ProductCount } from '../product-count/product-count';
 import { ProductEditForm } from '../product-edit-form/product-edit-form';
+import { ProductFilter } from '../product-filter/product-filter';
 import { ProductPanel } from '../product-panel/product-panel';
+import { injectProductQuery } from '../product-query';
 import { ProductRows } from '../product-rows';
 import { UnsavedNotice } from '../unsaved-notice/unsaved-notice';
 
@@ -42,8 +44,8 @@ const SUBTITLE = /\s*[(·].*$/;
     FindingForm,
     LimitField,
     Picture,
-    ProductCount,
     ProductEditForm,
+    ProductFilter,
     ProductPanel,
     RouterLink,
     TranslatePipe,
@@ -79,9 +81,29 @@ export class ExpansionPage {
     const found = this.found();
     return found && this._catalog.view(found);
   });
-  protected readonly blocks = computed(() => {
+  private readonly _rows = computed(() => {
     const found = this.found();
-    const { pending, obtained } = splitObtained(found ? this._productRows.of(found) : []);
+    const view = this.view();
+    if (!found || !view) return [];
+    return this._productRows.of(found).map((row) => ({
+      ...row,
+      facts: productFacts(
+        row.product,
+        row.findings.map(({ finding }) => finding),
+        view,
+      ),
+    }));
+  });
+  protected readonly query = injectProductQuery(
+    () => 'expansion',
+    () => this._rows().map(({ facts }) => facts),
+    () => this.expansion(),
+  );
+  protected readonly shownRows = computed(() =>
+    this.query.refine(this._rows(), ({ facts }) => facts),
+  );
+  protected readonly blocks = computed(() => {
+    const { pending, obtained } = splitObtained(this.shownRows());
     return [
       { isObtained: false, rows: pending },
       { isObtained: true, rows: obtained },

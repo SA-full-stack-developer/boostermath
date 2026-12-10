@@ -61,7 +61,68 @@
   "catalog": {
     "count": {
       "one": "1 product",
-      "many": "{{count}} products"
+      "many": "{{count}} products",
+      "shownOfOne": "{{shown}} of 1 product",
+      "shownOfMany": "{{shown}} of {{count}} products"
+    },
+    "filter": {
+      "search": "Search product",
+      "clearSearch": "Clear search",
+      "sort": "Sort",
+      "panel": "Filters",
+      "panelActive": "Filters ({{count}})",
+      "clear": "Remove filters",
+      "noResults": "No product matches the search or the filters",
+      "groups": {
+        "statuses": "Status",
+        "languages": "Language",
+        "packs": "Boosters",
+        "extras": "Extras"
+      },
+      "sorts": {
+        "list": "List order",
+        "bestPerPack": "Best €/booster first",
+        "worstPerPack": "Worst €/booster first",
+        "pvpPerPack": "€/booster at RRP",
+        "pvpLow": "Lowest RRP first",
+        "pvpHigh": "Highest RRP first",
+        "fewerPacks": "Fewest boosters first",
+        "morePacks": "Most boosters first",
+        "name": "Name A-Z",
+        "oldest": "Release: oldest first",
+        "newest": "Release: newest first",
+        "priority": "Favorite priority"
+      },
+      "statuses": {
+        "favorite": "Favorites",
+        "wished": "Wishlist",
+        "obtained": "Obtained",
+        "findings": "With findings",
+        "available": "Available",
+        "ideal": "Within ideal"
+      },
+      "languages": {
+        "ES": "Spanish",
+        "EN": "English",
+        "JP": "Japanese",
+        "KO": "Korean",
+        "ZH": "Chinese"
+      },
+      "extras": {
+        "coin": "Coin",
+        "playmat": "Playmat",
+        "sleeves": "Sleeves",
+        "dice": "Dice / counters",
+        "promo": "Promo",
+        "jumbo": "Jumbo card",
+        "figure": "Figure",
+        "poster": "Poster",
+        "stickers": "Stickers",
+        "album": "Album",
+        "box": "Tin / box / display",
+        "energy": "Energy cards",
+        "deck": "Deck"
+      }
     },
     "game": {
       "back": "Home",

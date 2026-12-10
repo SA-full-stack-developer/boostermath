@@ -61,7 +61,68 @@
   "catalog": {
     "count": {
       "one": "1 producto",
-      "many": "{{count}} productos"
+      "many": "{{count}} productos",
+      "shownOfOne": "{{shown}} de 1 producto",
+      "shownOfMany": "{{shown}} de {{count}} productos"
+    },
+    "filter": {
+      "search": "Buscar producto",
+      "clearSearch": "Vaciar búsqueda",
+      "sort": "Ordenar",
+      "panel": "Filtros",
+      "panelActive": "Filtros ({{count}})",
+      "clear": "Quitar filtros",
+      "noResults": "Ningún producto coincide con la búsqueda o los filtros",
+      "groups": {
+        "statuses": "Estado",
+        "languages": "Idioma",
+        "packs": "Sobres",
+        "extras": "Extras"
+      },
+      "sorts": {
+        "list": "Orden de la lista",
+        "bestPerPack": "Mejor €/sobre primero",
+        "worstPerPack": "Peor €/sobre primero",
+        "pvpPerPack": "€/sobre según PVP",
+        "pvpLow": "PVP menor primero",
+        "pvpHigh": "PVP mayor primero",
+        "fewerPacks": "Menos sobres primero",
+        "morePacks": "Más sobres primero",
+        "name": "Nombre A-Z",
+        "oldest": "Salida: más antiguos primero",
+        "newest": "Salida: más recientes primero",
+        "priority": "Prioridad de favoritos"
+      },
+      "statuses": {
+        "favorite": "Favoritos",
+        "wished": "Wishlist",
+        "obtained": "Obtenidos",
+        "findings": "Con hallazgos",
+        "available": "Disponible",
+        "ideal": "Dentro del ideal"
+      },
+      "languages": {
+        "ES": "Español",
+        "EN": "Inglés",
+        "JP": "Japonés",
+        "KO": "Coreano",
+        "ZH": "Chino"
+      },
+      "extras": {
+        "coin": "Moneda",
+        "playmat": "Tapete",
+        "sleeves": "Fundas",
+        "dice": "Dados / contadores",
+        "promo": "Promo",
+        "jumbo": "Carta jumbo",
+        "figure": "Figura",
+        "poster": "Póster",
+        "stickers": "Pegatinas",
+        "album": "Álbum",
+        "box": "Lata / caja / expositor",
+        "energy": "Energías",
+        "deck": "Mazo"
+      }
     },
     "game": {
       "back": "Inicio",
