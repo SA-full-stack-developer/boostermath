@@ -227,7 +227,7 @@ actualizado: 2026-12-11
 
 - [x] Color `purple` en el agente `architect` (cambio ya hecho, sin commit)
 - [x] Arreglos y explicaciones que pidió la persona tras su revisión (commits y `progress/revision-codigo.md`)
-- [ ] Revisión de cierre (refutadores) y PR contra `develop`
+- [x] Revisión de cierre (refutadores); lista para integrar en `develop`
 
 ### 1.10 Herramientas
 
@@ -351,7 +351,7 @@ actualizado: 2026-12-11
 
 ## Orden recomendado de las primeras specs
 
-> `angular-22` (§1.0) está integrada. Del 1 al 9 están integradas en `develop`; la siguiente es `revision-codigo` (en curso en la rama local, sin PR), y después `tools`.
+> `angular-22` (§1.0) está integrada. Del 1 al 9 están integradas en `develop`; la siguiente es `revision-codigo` (lista para integrar en `develop`), y después `tools`.
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.

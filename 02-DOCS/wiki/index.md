@@ -127,7 +127,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: coste fijo por petición y reglas de los agentes](sdd/progress/harness-tokens.md) | Integrado en `develop` (PR #27); medición y pendientes |
 | [Progreso: Angular al día](sdd/progress/angular-22.md) | Integrado en `develop` (PR #29) |
 | [Progreso: lista de tareas al día](sdd/progress/todo-al-dia.md) | Puesta al día de `todo.md`; solo documentos; integrada en `develop` (PR #32) |
-| [Progreso: revisión de código](sdd/progress/revision-codigo.md) | Rama local `feature/revision-codigo`, sin push ni PR; `npm run check` en verde (829 tests), revisión de cierre pendiente |
+| [Progreso: revisión de código](sdd/progress/revision-codigo.md) | Rama local `feature/revision-codigo`, sin push ni PR; `npm run check` en verde (829 tests), lista para integrar |
 | [Cobertura: revisión de código](sdd/progress/revision-codigo-cobertura.md) | Cobertura medida de `src/app` (68,91 % de líneas) por fichero |
 | [Duplicados: revisión de código](sdd/progress/revision-codigo-duplicados.md) | Auditoría de código repetido (24 hallazgos) y qué se descartó |
 
@@ -160,7 +160,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `calendar-news`: calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto; verificación AC1–AC20 PASS sobre `aa8fe10`, panel de tres refutadores sin hallazgos y segunda ronda con un verificador; `npm run check` en verde (720 unitarios, 234 recorridos y 57 de accesibilidad); con `develop` (`e5d6905`) ya traído; integrada en `develop` (PR #31).
 - `angular-22`: regla de la última versión estable de Angular (ADR-051, arquitectura §10.12, `REVIEW.md`), `@Service()` en los servicios, `strictUnclaimedEventNames` y `strictUnknownElements` activadas, `injectAsync` medido y descartado, `@defer` con precarga en los formularios de edición y fundido entre páginas con `withViewTransitions`; verificación PASS (sin mirar Firefox, Safari ni a ojo). Integrado en `develop` (PR #29, merge `bd23215`).
 - FTD `todo-al-dia`: puesta al día de `sdd/todo.md` contra specs, PR integradas y código; notas de lo que sigue abierto en 1.0, 1.2, 1.11, 1.13 y 1.14, y `product-copy-move` en el orden; solo documentos, sin ejecutar pruebas. Integrado en `develop` (PR #32).
-- `revision-codigo`: rama local `feature/revision-codigo` sin push ni PR. Incluye la auditoría de cobertura y de duplicados, `core/data` por tema (ADR-055), la comprobación de ids del catálogo (O10), la de código repetido (O11, ADR-056), la regla de no perder datos al actualizar y el borrado de `.scss` vacíos, `shared/ui` por temas y la arquitectura alineada con el código. `npm run check` completo en verde (11 pasos, 829 tests); revisión de cierre pendiente.
+- `revision-codigo`: rama local `feature/revision-codigo` sin push ni PR. Incluye la auditoría de cobertura y de duplicados, `core/data` por tema (ADR-055), la comprobación de ids del catálogo (O10), la de código repetido (O11, ADR-056), la regla de no perder datos al actualizar y el borrado de `.scss` vacíos, `shared/ui` por temas y la arquitectura alineada con el código. `npm run check` completo en verde (11 pasos, 829 tests); lista para integrar.
 
 ## Orden de lectura para el agente
 

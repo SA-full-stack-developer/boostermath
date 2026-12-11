@@ -78,7 +78,8 @@ No se ha cambiado ninguna regla, umbral ni código por esta auditoría. Hallazgo
 
 - [x] Arreglos y explicaciones que pidió la persona.
 - [x] Commit de la documentación y del cambio de CI.
-- [ ] Revisión de cierre (refutadores) y PR contra `develop`.
+- [x] Revisión de cierre (refutadores).
+- [ ] Integración de la PR contra `develop` (la hace la persona).
 
 ## Actualización de estado (2026-12-11, documentación)
 
@@ -88,3 +89,12 @@ No se ha cambiado ninguna regla, umbral ni código por esta auditoría. Hallazgo
 - Sin cambios de código ni de comprobaciones en esta pasada. Sigue en pie el `npm run check` completo en verde (11 pasos, 829 tests) del último commit de código.
 - No hay spec, plan ni análisis para `revision-codigo`: es una revisión pedida por la persona, no una feature nueva.
 - `pendiente de confirmar`: que la cifra global de cobertura de `src/app` (68,91 % de líneas) se haya vuelto a medir tras los tests nuevos; solo consta la medición anterior.
+
+## Cierre (2026-12-11)
+
+Lista para integrar.
+
+- Panel de cierre, una sola vez, con los tres refutadores en Sonnet: seguridad sin hallazgos; correcciones sin bloqueantes ni should-fix (un nit y una pregunta); tests con dos should-fix, seis nits y una pregunta, tras unos 110 mutantes sobre una copia fuera del repo.
+- Arreglados: `check:ids` fallaba en falso sin el fichero de referencia y reescribía una referencia corrupta con `--update`; `day.pipe.spec` no detectaba quitar `timeZone: 'UTC'`; una aserción de `priority-field.spec` no podía fallar. Cada test nuevo mata su mutante.
+- Sin arreglar, por decisión: umbrales de `.jscpd.json` solo probados con un clon de 8 líneas, parser de filas de `check-catalog-ids`, `imageRules` en `expansion-form`, `expansionName` y `data-product-id` en `product-panel`, orden de `product-query` en inglés, y `catalog-fixture.spec.ts` (una pregunta, no un fallo).
+- No hizo falta ronda 2 con `finding-verifier`: el delta son cuatro ficheros leídos enteros, sin hallazgos en disputa. Tras él solo se ejecutó `npm run check:fast` (verde); el `npm run check` completo es el del último commit de código anterior.
