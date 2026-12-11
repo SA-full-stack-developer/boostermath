@@ -14,4 +14,14 @@ describe('DayPipe', () => {
   ] as const)('writes "%s" in %s', (text, language, expected) => {
     expect(pipe.transform(text, language)).toBe(expected);
   });
+
+  it('formats in UTC whatever the machine zone is', () => {
+    const spy = vi.spyOn(Date.prototype, 'toLocaleDateString');
+    pipe.transform('2026-09-16', 'es');
+    expect(spy).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ timeZone: 'UTC' }),
+    );
+    spy.mockRestore();
+  });
 });

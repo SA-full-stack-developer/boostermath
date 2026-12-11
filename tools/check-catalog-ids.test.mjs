@@ -83,3 +83,23 @@ test('--update adds new ids and never removes', () => {
   ]);
   rmSync(dir, { recursive: true });
 });
+
+test('fails when the reference file is missing', () => {
+  const { dir, reference } = fixture();
+  assert.equal(
+    quiet(() => run({ dataDir: dir, referencePath: reference })),
+    1,
+  );
+  rmSync(dir, { recursive: true });
+});
+
+test('--update with a corrupt reference fails and leaves it untouched', () => {
+  const { dir, reference } = fixture();
+  writeFileSync(reference, '{not json');
+  assert.equal(
+    quiet(() => run({ dataDir: dir, referencePath: reference, update: true })),
+    1,
+  );
+  assert.equal(readFileSync(reference, 'utf8'), '{not json');
+  rmSync(dir, { recursive: true });
+});

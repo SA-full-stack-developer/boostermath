@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -46,15 +46,17 @@ export const compareIds = (current, reference) => {
 
 export const run = ({ dataDir = DATA, referencePath = REFERENCE, update = false } = {}) => {
   const current = collectIds(dataDir);
-  let reference;
-  try {
-    reference = readJson(referencePath);
-  } catch {
-    reference = [];
-    if (!update) {
-      console.error(`Missing ${referencePath}. Run: node tools/check-catalog-ids.mjs --update`);
+  let reference = [];
+  if (existsSync(referencePath)) {
+    try {
+      reference = readJson(referencePath);
+    } catch {
+      console.error(`Invalid JSON in ${referencePath}. Fix or restore it; it was not rewritten.`);
       return 1;
     }
+  } else if (!update) {
+    console.error(`Missing ${referencePath}. Run: node tools/check-catalog-ids.mjs --update`);
+    return 1;
   }
   const { missing, added } = compareIds(current, reference);
   if (update) {

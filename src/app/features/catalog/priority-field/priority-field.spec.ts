@@ -44,6 +44,7 @@ describe('PriorityField', () => {
     expect(changes).toEqual([]);
     await fire('pointerup');
     expect(changes).toEqual([{ value: 7, keepFocus: null }]);
+    type('9');
     await fire('pointerup');
     expect(changes).toHaveLength(1);
   });
