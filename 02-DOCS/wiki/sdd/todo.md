@@ -221,6 +221,14 @@ actualizado: 2026-12-11
 - [x] Añadir/ocultar noticias `[CREAR]`
 - [x] Apertura segura en pestaña nueva `[CREAR]`
 
+### 1.9 bis Revisión de código (`revision-codigo`)
+
+> Pedida el 2026-12-11. Va antes de `tools`. La persona revisa el código y pide arreglos o explicaciones; el alcance se va fijando con sus peticiones.
+
+- [x] Color `purple` en el agente `architect` (cambio ya hecho, sin commit)
+- [x] Arreglos y explicaciones que pidió la persona tras su revisión (commits y `progress/revision-codigo.md`)
+- [x] Revisión de cierre (refutadores); lista para integrar en `develop`
+
 ### 1.10 Herramientas
 
 - [ ] Calculadora libre `[CREAR]`
@@ -343,7 +351,7 @@ actualizado: 2026-12-11
 
 ## Orden recomendado de las primeras specs
 
-> `angular-22` (§1.0) está integrada. Del 1 al 9 están integradas en `develop`; la siguiente es `tools`.
+> `angular-22` (§1.0) está integrada. Del 1 al 9 están integradas en `develop`; la siguiente es `revision-codigo` (lista para integrar en `develop`), y después `tools`.
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.
@@ -354,11 +362,12 @@ actualizado: 2026-12-11
 7. `marks` — favoritos, wishlist, obtenidos.
 8. `search-filter-sort`.
 9. `calendar-news`.
-10. `tools`.
-11. `product-copy-move` — copiar y mover un producto a otra expansión (ADR-038).
-12. `import-export`.
-13. `i18n-a11y`.
-14. `seo-geo-base`.
-15. `dark-theme` — tema oscuro por defecto.
-16. `visual-review` — revisión visual final y sus tareas de mejora.
-17. `pwa-release`.
+10. `revision-codigo` — la persona revisa el código hecho hasta ahora; se arreglan o explican las cosas que pida, sin alcance fijo de antemano.
+11. `tools`.
+12. `product-copy-move` — copiar y mover un producto a otra expansión (ADR-038).
+13. `import-export`.
+14. `i18n-a11y`.
+15. `seo-geo-base`.
+16. `dark-theme` — tema oscuro por defecto.
+17. `visual-review` — revisión visual final y sus tareas de mejora.
+18. `pwa-release`.

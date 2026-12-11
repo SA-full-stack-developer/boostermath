@@ -1,11 +1,7 @@
 import { DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  TranslateService,
-  provideTranslateLoader,
-  provideTranslateService,
-} from '@ngx-translate/core';
-import { DictionaryLoader } from './dictionary-loader';
+import { TranslateService } from '@ngx-translate/core';
+import { provideTestTranslate } from '@testing/translate';
 import { Language } from './language';
 import { LanguageService } from './language.service';
 
@@ -39,7 +35,7 @@ describe('LanguageService', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) })],
+      providers: [provideTestTranslate()],
     });
   });
 

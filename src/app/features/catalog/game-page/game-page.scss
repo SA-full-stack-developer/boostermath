@@ -61,7 +61,7 @@
 }
 
 .game-page__actions {
-  @include mixins.flex($gap: var(--space-small), $wrap: true);
+  @include mixins.wrap-row;
 
   margin-top: var(--space-medium);
 }

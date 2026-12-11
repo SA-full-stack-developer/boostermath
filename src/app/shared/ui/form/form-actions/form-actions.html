@@ -1,0 +1,9 @@
+<app-save-notice [result]="result()" />
+<div class="form-actions">
+  <button type="button" class="button" (click)="cancelled.emit()">
+    {{ 'common.form.cancel' | translate }}
+  </button>
+  <button type="submit" class="button button--primary">
+    {{ 'common.form.save' | translate }}
+  </button>
+</div>

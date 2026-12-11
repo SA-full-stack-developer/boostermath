@@ -1,12 +1,11 @@
 import { Component, computed, inject, input, viewChild } from '@angular/core';
-import { PRODUCT_FILTER_SCHEMA, ProductSort } from '@core/data/product-filter';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
-import { LanguageService } from '@core/i18n/language.service';
+import { PRODUCT_FILTER_SCHEMA, ProductSort } from '@core/data/product/product-filter';
+import { injectTexts } from '@core/i18n/inject-texts';
 import { TranslateParser, TranslatePipe } from '@ngx-translate/core';
 import { FilterPanel } from '@shared/ui/filter-panel/filter-panel';
-import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
-import { SelectField } from '@shared/ui/select-field/select-field';
-import { TextField } from '@shared/ui/text-field/text-field';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { SelectField } from '@shared/ui/form/select-field/select-field';
+import { TextField } from '@shared/ui/form/text-field/text-field';
 import { injectPacksLabel } from '../packs-key';
 import { ProductCount } from '../product-count/product-count';
 import { FilterGroupName, ProductQuery } from '../product-query';
@@ -23,13 +22,12 @@ export class ProductFilter {
   readonly shown = input.required<number>();
   readonly outcome = input.required<SaveOutcome>();
 
-  private readonly _language = inject(LanguageService).language;
   private readonly _parser = inject(TranslateParser);
   private readonly _search = viewChild.required(TextField);
   private readonly _packsText = injectPacksLabel();
 
   protected readonly sorts = PRODUCT_FILTER_SCHEMA.sorts;
-  protected readonly texts = computed(() => DICTIONARIES[this._language()].catalog.filter);
+  protected readonly texts = injectTexts(({ catalog }) => catalog.filter);
   protected readonly panelLabel = computed(() => {
     const count = this.query().activeCount();
     const { panel, panelActive } = this.texts();

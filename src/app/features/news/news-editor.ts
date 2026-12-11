@@ -1,5 +1,5 @@
 import { Service, computed, inject } from '@angular/core';
-import { CatalogStore } from '@core/data/catalog.store';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import {
   addSite,
   hiddenCount,
@@ -8,9 +8,9 @@ import {
   restoreAll,
   takenUrls,
   visibleSites,
-} from '@core/data/news';
-import { ownCommits } from '@core/data/own-commits';
-import { UserDataRepository } from '@core/data/user-data.repository';
+} from '@core/data/lists/news';
+import { ownCommits } from '@core/data/lists/own-commits';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { commit } from '@core/storage/commit';
 import { NewsForm } from './news.types';
 

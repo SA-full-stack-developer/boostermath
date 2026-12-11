@@ -1,46 +1,24 @@
 import { TestBed } from '@angular/core/testing';
-import { CatalogExpansion, readExpansion } from '@core/data/catalog';
-import { CatalogRepository } from '@core/data/catalog.repository';
-import { CatalogStore } from '@core/data/catalog.store';
-import { DictionaryLoader } from '@core/i18n/dictionary-loader';
-import {
-  TranslateService,
-  provideTranslateLoader,
-  provideTranslateService,
-} from '@ngx-translate/core';
+import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { TranslateService } from '@ngx-translate/core';
+import { catalogOf, expansionOf } from '@testing/catalog-fixture';
+import { stubShowModal } from '@testing/dialog';
+import { provideTestTranslate } from '@testing/translate';
 import { firstValueFrom, of } from 'rxjs';
 import { ProductEditor } from '../product-editor';
 import { ProductPhoto } from './product-photo';
 
-const EXPANSION = readExpansion(
-  {
-    id: 'base',
-    name: 'Base',
-    rev: 1,
-    csv: 'Box;9;50;;;ES;;https://img.test/box.png;box',
-    finds: [],
-  },
-  'pokemon',
-) as CatalogExpansion;
-const CATALOG = {
-  games: [{ id: 'pokemon', name: 'Pokémon', icon: '', image: '' }],
-  expansions: [EXPANSION],
-  calendar: [],
-  news: [],
-  missing: [],
-  hasGames: true,
-  hasAllExpansions: true,
-};
+const EXPANSION = expansionOf('Box;9;50;;;ES;;https://img.test/box.png;box');
+const CATALOG = catalogOf([EXPANSION]);
 
 describe('ProductPhoto', () => {
   const render = async (result: 'saved' | 'failed') => {
-    HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
-      this.setAttribute('open', '');
-    });
+    stubShowModal();
     const editor = { setPhoto: vi.fn(() => result) };
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) }),
+        provideTestTranslate(),
         { provide: CatalogRepository, useValue: { load: () => of(CATALOG) } },
         { provide: ProductEditor, useValue: editor },
       ],

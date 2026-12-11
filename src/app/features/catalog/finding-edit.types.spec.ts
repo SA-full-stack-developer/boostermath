@@ -1,7 +1,7 @@
 import { Injector, runInInjectionContext, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
-import { Finding } from '@core/data/finding';
+import { Finding } from '@core/data/finding/finding';
 import {
   FINDING_FORM_SCHEMA,
   FindingForm,

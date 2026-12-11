@@ -6,7 +6,7 @@ tags:
 estado: aprobada
 requiere_aprobacion: false
 aprobada: 2026-12-07
-actualizado: 2026-12-10
+actualizado: 2026-12-11
 ---
 
 # Constitución del proyecto — BoosterMath
@@ -47,7 +47,7 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 4. La lógica de precio vive en funciones puras de `core/domain/pricing`, no en componentes ni plantillas.
 5. Las lecturas de datos pasan por repositorios y stores; los componentes no llaman a `HttpClient`.
 6. Los repositorios separan catálogo (servidor/JSON) y datos de usuario (localStorage).
-7. Los componentes reutilizables viven en `shared/ui`; una feature no duplica uno que ya exista.
+7. Los componentes reutilizables viven en `shared/ui`; una feature no duplica uno que ya exista. La repetición de código se comprueba automáticamente con `npm run check:dup` (ADR-056).
 8. Rutas estáticas con lazy loading; sin menús dinámicos ni microfrontends.
 9. El SEO y los datos estructurados viven en `core/seo/`; no se dispersan por componentes.
 
@@ -162,3 +162,4 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 | 2026-12-08 | 1.3 | ADR-034: componentes propios en lugar de PrimeNG (arts. 3.3 y 4.7) |
 | 2026-12-09 | 1.4 | ADR-042: pirámide de tests ligera (art. 7) |
 | 2026-12-10 | 1.5 | Política de modelos en `config.yaml` (art. 11.3-11.4), lectura por artículo (art. 10.6) y reglas de sesión, fases y verificación (arts. 11.8-11.9) |
+| 2026-12-11 | 1.6 | ADR-056: la repetición de código se comprueba con `check:dup` (art. 4.7) |

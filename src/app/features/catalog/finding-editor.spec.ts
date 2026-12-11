@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { CatalogExpansion, readExpansion } from '@core/data/catalog';
-import { Finding } from '@core/data/finding';
-import { FindingFields } from '@core/data/finding-edit';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { CatalogExpansion, readExpansion } from '@core/data/catalog/catalog';
+import { Finding } from '@core/data/finding/finding';
+import { FindingFields } from '@core/data/finding/finding-edit';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
+import { savedData } from '@testing/storage';
 import { FindingEditor } from './finding-editor';
 
 const EXPANSION = readExpansion(
@@ -39,7 +40,7 @@ const fields = (change: Partial<FindingFields> = {}) => ({
 });
 
 describe('FindingEditor', () => {
-  const saved = () => JSON.parse(localStorage.getItem(KEY) ?? 'null')?.data;
+  const saved = () => savedData(KEY);
   const start = (stored: Finding[] = []) => {
     if (stored.length)
       localStorage.setItem(

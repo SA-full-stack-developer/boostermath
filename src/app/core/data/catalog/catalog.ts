@@ -1,0 +1,133 @@
+import {
+  Guarded,
+  isArrayOf,
+  isBoolean,
+  isNumber,
+  isObjectOf,
+  isOptional,
+  isRecordOf,
+  isString,
+} from '@core/utils/type-guards';
+import { safeImage, safeLink } from '@core/utils/safe-url';
+import { DEFAULT_ENTRY_COLOR } from '@core/data/lists/entry-color';
+import { Finding, isRawFinding, readFinding } from '@core/data/finding/finding';
+import { ProductFields, parseProducts } from '@core/data/product/product';
+
+export const NAME_LIMIT = 120;
+export const DEFAULT_RATES = { CNY: 7.5, JPY: 177.5, KRW: 1499, TWD: 36.8, HKD: 8.83 };
+
+export const isRawRelease = (data: unknown): data is [string, string] =>
+  isArrayOf(isString)(data) && data.length >= 2;
+
+const RAW_INFO_SHAPE = {
+  q: isOptional(isString),
+  serie: isOptional(isString),
+  logo: isOptional(isString),
+  rel: isOptional(isArrayOf(isRawRelease)),
+  ok: isOptional(isNumber),
+  mx: isOptional(isNumber),
+  fx: isOptional(isRecordOf(isNumber)),
+};
+
+export const readReleases = (releases: [string, string][]) =>
+  releases.map(([region, date]) => ({ region, date }));
+
+export const isInfo = isObjectOf(
+  {
+    id: isString,
+    gameId: isString,
+    name: isString,
+    query: isString,
+    series: isString,
+    logo: isString,
+    releases: isArrayOf(isObjectOf({ region: isString, date: isString }, {})),
+    ideal: isNumber,
+    max: isNumber,
+    rates: isRecordOf(isNumber),
+  },
+  {},
+);
+export type ExpansionInfo = Guarded<typeof isInfo>;
+
+export interface CatalogExpansion extends ExpansionInfo {
+  revision: number;
+  ratesNote: string;
+  products: (ProductFields & { id: string; hasExtras: boolean; asset: string })[];
+  findings: Finding[];
+}
+
+export const isRawInfo = isObjectOf({ id: isString, name: isString }, RAW_INFO_SHAPE);
+
+export const readInfo = (raw: Guarded<typeof isRawInfo>, gameId: string) => ({
+  id: raw.id,
+  gameId,
+  name: raw.name,
+  query: raw.q ?? raw.name,
+  series: raw.serie ?? '',
+  logo: safeImage(raw.logo ?? ''),
+  releases: readReleases(raw.rel ?? []),
+  ideal: raw.ok || 6,
+  max: raw.mx || 7.5,
+  rates: { ...DEFAULT_RATES, ...raw.fx },
+});
+
+const isRawExpansion = isObjectOf(
+  { id: isString, name: isString, csv: isString, finds: isArrayOf(isRawFinding) },
+  {
+    ...RAW_INFO_SHAPE,
+    rev: isNumber,
+    photos: isBoolean,
+    fxNote: isString,
+    noex: isRecordOf(isBoolean),
+    dates: isRecordOf(isString),
+  },
+);
+
+export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | null => {
+  if (!isRawExpansion(raw)) return null;
+  const products = parseProducts(raw.csv, raw.dates).map(({ slug, fields }) => ({
+    ...fields,
+    id: slug && `${raw.id}/${slug}`,
+    hasExtras: !raw.noex?.[fields.name],
+    asset: raw.photos ? `assets/productos/${raw.id}/${slug}.webp` : '',
+  }));
+  const ids = new Set(products.map(({ id }) => id));
+  if (ids.has('') || ids.size < products.length) return null;
+  return {
+    ...readInfo(raw, gameId),
+    revision: raw.rev ?? 1,
+    ratesNote: raw.fxNote ?? '',
+    products,
+    findings: raw.finds.flatMap((finding) => {
+      const product = products.find(({ name }) => name === finding.n);
+      return product ? [readFinding(finding, product.id)] : [];
+    }),
+  };
+};
+
+const isRawGames = isArrayOf(
+  isObjectOf(
+    { id: isString, name: isString, expansions: isArrayOf(isString) },
+    { icon: isString, img: isString },
+  ),
+);
+const isRawCalendar = isArrayOf(isObjectOf({ d: isString, t: isString }, { c: isString }));
+const isRawNews = isArrayOf(isObjectOf({ n: isString, u: isString }, {}));
+
+export const readGames = (raw: unknown) =>
+  isRawGames(raw)
+    ? raw.map(({ id, name, icon = '', img, expansions }) => ({
+        game: { id, name, icon, image: safeImage(img) },
+        files: expansions,
+      }))
+    : null;
+
+export const readCalendar = (raw: unknown) =>
+  isRawCalendar(raw)
+    ? raw.map(({ d, t, c = DEFAULT_ENTRY_COLOR }) => ({ date: d, title: t, color: c }))
+    : null;
+
+export const readNews = (raw: unknown) =>
+  isRawNews(raw)
+    ? raw.filter(({ u }) => safeLink(u)).map(({ n, u }) => ({ name: n, url: u }))
+    : null;

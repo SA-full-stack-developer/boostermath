@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormField, form, submit } from '@angular/forms/signals';
 import { TranslatePipe } from '@ngx-translate/core';
-import { OwnForm } from '@shared/ui/own-form/own-form';
-import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
-import { TextField } from '@shared/ui/text-field/text-field';
+import { OwnForm } from '@shared/ui/own/own-form/own-form';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { TextField } from '@shared/ui/form/text-field/text-field';
 import { NewsEditor } from '../news-editor';
 import { NEWS_FORM_SCHEMA, newsRules } from '../news.types';
 
@@ -11,7 +11,6 @@ import { NEWS_FORM_SCHEMA, newsRules } from '../news.types';
   selector: 'app-news-form',
   imports: [FormField, OwnForm, TextField, TranslatePipe],
   templateUrl: './news-form.html',
-  styleUrl: './news-form.scss',
 })
 export class NewsForm {
   private readonly _editor = inject(NewsEditor);

@@ -1,20 +1,20 @@
 import { Component, inject, input, linkedSignal, output } from '@angular/core';
-import { FormField, form, submit, validate } from '@angular/forms/signals';
-import { CatalogExpansion } from '@core/data/catalog';
-import { CatalogStore } from '@core/data/catalog.store';
-import { NOTES_LIMIT } from '@core/data/product-edit';
+import { FormField, form } from '@angular/forms/signals';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { TranslatePipe } from '@ngx-translate/core';
-import { FormModal } from '@shared/ui/form-modal/form-modal';
-import { SaveNotice } from '@shared/ui/save-notice/save-notice';
-import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
-import { TextField } from '@shared/ui/text-field/text-field';
+import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
+import { FormActions } from '@shared/ui/form/form-actions/form-actions';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { TextField } from '@shared/ui/form/text-field/text-field';
+import { notesRules } from '../product-edit.types';
 import { ProductEditor } from '../product-editor';
 
 type Product = ReturnType<CatalogStore['view']>['products'][number];
 
 @Component({
   selector: 'app-product-notes',
-  imports: [FormField, FormModal, SaveNotice, TextField, TranslatePipe],
+  imports: [FormField, FormModal, FormActions, TextField, TranslatePipe],
   templateUrl: './product-notes.html',
   styleUrl: './product-notes.scss',
 })
@@ -27,21 +27,17 @@ export class ProductNotes {
 
   protected readonly model = linkedSignal(() => ({ notes: this.product().notes }));
   protected readonly outcome = new SaveOutcome();
-  protected readonly entry = form(this.model, (path) =>
-    validate(path.notes, ({ value }) =>
-      value().trim().length > NOTES_LIMIT
-        ? { kind: 'maxLength', message: 'catalog.edit.product.tooLongNotes' }
-        : null,
-    ),
-  );
+  protected readonly entry = form(this.model, (path) => notesRules(path.notes));
 
   protected async save(event: Event) {
-    event.preventDefault();
-    await submit(this.entry, async () => {
+    await this.outcome.save(event, this.entry, this.closed, () => {
       const notes = this.model().notes.trim();
-      if (notes === this.product().notes) return this.closed.emit();
-      const result = this._editor.setNotes(this.expansion(), this.product().id, notes);
-      if (this.outcome.settle(result)) this.closed.emit();
+      return {
+        result:
+          notes === this.product().notes
+            ? 'unchanged'
+            : this._editor.setNotes(this.expansion(), this.product().id, notes),
+      };
     });
   }
 }

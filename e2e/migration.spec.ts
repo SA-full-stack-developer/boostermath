@@ -1,6 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { readExpansion } from '../src/app/core/data/catalog';
+import { readExpansion } from '@core/data/catalog/catalog';
 
 const DONE = 'boostermath.v2.migration';
 const SUMMARY = {

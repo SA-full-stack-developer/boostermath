@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { CatalogRepository } from '@core/data/catalog.repository';
+import { CatalogRepository } from '@core/data/catalog/catalog.repository';
 import {
   CALENDAR,
   LIBRARY,
@@ -7,7 +7,7 @@ import {
   NEWS,
   PREFERENCES,
   expansionDefinition,
-} from '@core/data/user-data';
+} from '@core/data/user/user-data';
 import { StorageService } from '@core/storage/storage.service';
 import { StoredDefinition, decode, encode } from '@core/storage/stored-data';
 import { firstValueFrom } from 'rxjs';

@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanMatchFn } from '@angular/router';
-import { CatalogStore } from '@core/data/catalog.store';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { StartupService } from '@core/startup/startup.service';
 
 export const catalogGuard: CanMatchFn = async (_, [, game, expansion]) => {

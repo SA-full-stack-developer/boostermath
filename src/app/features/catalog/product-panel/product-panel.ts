@@ -9,17 +9,17 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { CatalogExpansion } from '@core/data/catalog';
-import { FindingTarget } from '@core/data/finding-edit';
-import { Mark } from '@core/data/marks';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { FindingTarget } from '@core/data/finding/finding-edit';
+import { Mark } from '@core/data/product/marks';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { PriceSettings } from '@core/domain/pricing/product-price';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';
+import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
-import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
-import { InputModality } from '@shared/ui/input-modality';
-import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
+import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
+import { InputModality } from '@shared/services/input-modality/input-modality';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { FindingEditor } from '../finding-editor';
 import { FindingForm } from '../finding-form/finding-form';
 import { FindingAction } from '../finding-list/finding-list';

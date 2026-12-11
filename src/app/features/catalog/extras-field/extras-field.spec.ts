@@ -1,12 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form, submit } from '@angular/forms/signals';
-import { DictionaryLoader } from '@core/i18n/dictionary-loader';
-import {
-  TranslateService,
-  provideTranslateLoader,
-  provideTranslateService,
-} from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
+import { provideTestTranslate } from '@testing/translate';
 import { firstValueFrom } from 'rxjs';
 import { ExtraForm, productRules, PRODUCT_FORM_SCHEMA, ProductForm } from '../product-edit.types';
 import { ExtrasField } from './extras-field';
@@ -28,7 +24,7 @@ const EXTRA = (description: string, ...languages: string[]) => ({
 describe('ExtrasField', () => {
   const render = async (initial: ExtraForm[]) => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) })],
+      providers: [provideTestTranslate()],
     });
     await firstValueFrom(TestBed.inject(TranslateService).use('es'));
     const fixture = TestBed.createComponent(Host);

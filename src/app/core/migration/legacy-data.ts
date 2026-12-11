@@ -1,5 +1,5 @@
-import { isRawInfo, isRawRelease } from '@core/data/catalog';
-import { isRawFinding } from '@core/data/finding';
+import { isRawInfo, isRawRelease } from '@core/data/catalog/catalog';
+import { isRawFinding } from '@core/data/finding/finding';
 import {
   Guarded,
   isArrayOf,

@@ -1,7 +1,7 @@
 import { Injector, runInInjectionContext, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
-import { ProductFields, changedFields } from '@core/data/product';
+import { ProductFields, changedFields } from '@core/data/product/product';
 import { computeExtras } from '@core/domain/pricing/price-rule';
 import {
   PRODUCT_FORM_SCHEMA,

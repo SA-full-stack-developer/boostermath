@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { PrerenderFallback, RenderMode, ServerRoute } from '@angular/ssr';
-import { CatalogRepository } from '@core/data/catalog.repository';
-import { MARK_VIEWS } from '@core/data/marks';
+import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { MARK_VIEWS } from '@core/data/product/marks';
 import { firstValueFrom } from 'rxjs';
 
 const readCatalog = async () => {

@@ -9,19 +9,19 @@ import {
   untracked,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { CatalogStore } from '@core/data/catalog.store';
-import { splitObtained } from '@core/data/marks';
-import { productFacts } from '@core/data/product-filter';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { splitObtained } from '@core/data/product/marks';
+import { productFacts } from '@core/data/product/product-filter';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';
-import { SaveNotice } from '@shared/ui/save-notice/save-notice';
-import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
+import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
+import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
-import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
+import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { Picture } from '@shared/ui/picture/picture';
 import { CatalogEditor } from '../catalog-editor';
 import { FindingForm } from '../finding-form/finding-form';

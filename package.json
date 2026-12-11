@@ -13,8 +13,8 @@
     "build": "npm run check:build",
     "lint": "npm run check:style && npm run check:layers",
     "test": "npm run check:unit",
-    "check": "npm run check:style && npm run check:layers && npm run check:build && npm run check:unit && npm run check:i18n && npm run check:e2e && npm run check:a11y && npm run check:meta && npm run check:secrets",
-    "check:fast": "npm run check:style && npm run check:layers && npm run check:build && npm run check:unit",
+    "check": "npm run check:style && npm run check:layers && npm run check:build && npm run check:unit && npm run check:i18n && npm run check:e2e && npm run check:a11y && npm run check:meta && npm run check:secrets && npm run check:ids && npm run check:dup",
+    "check:fast": "npm run check:style && npm run check:layers && npm run check:dup && npm run check:build && npm run check:unit",
     "check:style": "eslint . --max-warnings 0 && prettier --check . && stylelint \"src/**/*.scss\" && node tools/check-bem.mjs",
     "check:layers": "eslint src --config eslint.layers.config.mjs --max-warnings 0",
     "check:build": "tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.e2e.json && ng build",
@@ -23,7 +23,9 @@
     "check:e2e": "ng build && playwright test --project=e2e",
     "check:a11y": "ng build && playwright test --project=a11y",
     "check:meta": "ng build && node tools/check-meta.mjs",
-    "check:secrets": "node tools/check-secrets.mjs"
+    "check:secrets": "node tools/check-secrets.mjs",
+    "check:ids": "node tools/check-catalog-ids.mjs",
+    "check:dup": "jscpd"
   },
   "dependencies": {
     "@angular/common": "~22.3.0",
@@ -51,6 +53,7 @@
     "eslint": "^10.0.0",
     "eslint-import-resolver-typescript": "^4.0.0",
     "eslint-plugin-boundaries": "^7.4.0",
+    "jscpd": "5.4.3",
     "jsdom": "^31.0.0",
     "postcss-scss": "~4.0.9",
     "prettier": "~3.10.0",

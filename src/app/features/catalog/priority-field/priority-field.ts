@@ -1,7 +1,7 @@
 import { Component, inject, input, linkedSignal, output } from '@angular/core';
-import { readPriority } from '@core/data/marks';
-import { FieldError } from '@shared/ui/field-error/field-error';
-import { InputModality } from '@shared/ui/input-modality';
+import { readPriority } from '@core/data/product/marks';
+import { FieldError } from '@shared/ui/form/field-error/field-error';
+import { InputModality } from '@shared/services/input-modality/input-modality';
 
 export interface PriorityChange {
   value: number | null;
@@ -12,7 +12,6 @@ export interface PriorityChange {
   selector: 'app-priority-field',
   imports: [FieldError],
   templateUrl: './priority-field.html',
-  styleUrl: './priority-field.scss',
   host: {
     '(document:pointerdown)': 'press()',
     '(document:pointerup)': 'release()',

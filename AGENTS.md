@@ -84,7 +84,7 @@ La sesión principal corre en Sonnet y solo coordina. La política vive en `02-D
 
 ### Verificación y cierre
 
-- Por tarea, `npm run check:fast` (estilo, capas, tipos y unitarios). `npm run check` completo, nueve pasos y cuatro `ng build`, una vez al cerrar.
+- Por tarea, `npm run check:fast` (estilo, capas, repetición, tipos y unitarios). `npm run check` completo, once pasos y cuatro `ng build`, una vez al cerrar.
 - El cierre (verify + refutadores) se lanza en ventana nueva, con `npx ccusage blocks` delante: por debajo del 30 %, no se empieza.
 - La revisión respeta `review_budget` (400 líneas y 12 ficheros) y se trocea si lo supera. El panel se paga una vez: desde la ronda 2 solo se revisa el delta, con un `finding-verifier`.
 
@@ -129,6 +129,6 @@ Requiere Node 26.
 - `npm ci`: instala las dependencias.
 - `npm start`: app en <http://localhost:4200>.
 - `npm test`, `npm run lint`, `npm run build`.
-- `npm run check:fast`: estilo, capas, tipos y unitarios. Es el de cada tarea.
+- `npm run check:fast`: estilo, capas, repetición, tipos y unitarios. Es el de cada tarea.
 - `npm run check:e2e`: recorridos en navegador (antes, una vez, `npx playwright install chromium`).
-- `npm run check`: las nueve comprobaciones. Detalle en `CONTRIBUTING.md`.
+- `npm run check`: las once comprobaciones. Detalle en `CONTRIBUTING.md`.

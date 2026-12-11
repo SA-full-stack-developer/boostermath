@@ -1,7 +1,5 @@
 @use 'mixins';
 
 .game-form {
-  @include mixins.flex($gap: var(--space-medium));
-
-  flex-direction: column;
+  @include mixins.stack;
 }

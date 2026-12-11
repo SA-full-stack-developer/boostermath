@@ -1,4 +1,4 @@
-import { ExpansionData, LIBRARY } from '@core/data/user-data';
+import { ExpansionData, LIBRARY } from '@core/data/user/user-data';
 import { mergeCalendars, mergeExpansions, mergeLibraries, mergeNews } from './merge-data';
 
 const data = (change: Partial<ExpansionData> = {}) => ({

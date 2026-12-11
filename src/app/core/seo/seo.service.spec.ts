@@ -1,9 +1,8 @@
 import { DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
-import { DictionaryLoader } from '@core/i18n/dictionary-loader';
 import { Language } from '@core/i18n/language';
-import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
+import { provideTestTranslate } from '@testing/translate';
 import { SeoService } from './seo.service';
 
 const ES_TITLE = 'BoosterMath: precio real por sobre de productos TCG';
@@ -67,7 +66,7 @@ describe('SeoService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) })],
+      providers: [provideTestTranslate()],
     });
     document = TestBed.inject(DOCUMENT);
     document.head.querySelectorAll(MANAGED).forEach((element) => element.remove());

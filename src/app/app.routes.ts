@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { MARK_VIEWS } from '@core/data/marks';
+import { MARK_VIEWS } from '@core/data/product/marks';
 import { catalogGuard } from '@core/guards/catalog.guard';
 
 export const routes: Routes = [

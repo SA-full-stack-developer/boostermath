@@ -1,4 +1,4 @@
-import { CatalogExpansion, readExpansion } from '@core/data/catalog';
+import { CatalogExpansion, readExpansion } from '@core/data/catalog/catalog';
 import { convertLegacy } from './convert-legacy';
 import { LEGACY_PREFIX, readLegacy } from './legacy-data';
 

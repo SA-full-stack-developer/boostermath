@@ -1,5 +1,5 @@
 import { computed, inject, Service } from '@angular/core';
-import { CatalogStore } from '@core/data/catalog.store';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import {
   CatalogSource,
   canRemoveGame,
@@ -14,9 +14,9 @@ import {
   hideGame,
   restoreExpansion,
   showHiddenGames,
-} from '@core/data/library-edit';
-import { Library, expansionDefinition } from '@core/data/user-data';
-import { UserDataRepository } from '@core/data/user-data.repository';
+} from '@core/data/library/library-edit';
+import { Library, expansionDefinition } from '@core/data/user/user-data';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { saveAtomic } from '@core/storage/commit';
 import { StorageService } from '@core/storage/storage.service';
 
@@ -97,9 +97,7 @@ export class CatalogEditor {
       .some(({ expansions }) => expansions.some((expansion) => expansion.id === id));
     if (!isVisible) return 'blocked';
     if (fields.gameId !== undefined && !this._catalog.findGame(fields.gameId)) return 'blocked';
-    const current = this._library.value();
-    const library = editExpansion(current, this._catalog.source(), id, fields);
-    return library === current ? 'blocked' : saveAtomic(this._library, library);
+    return this._apply((library, catalog) => editExpansion(library, catalog, id, fields));
   }
 
   restoreExpansion(id: string) {
@@ -108,10 +106,7 @@ export class CatalogEditor {
   }
 
   deleteExpansion(id: string) {
-    const current = this._library.value();
-    const library = deleteExpansion(current, this._catalog.source(), id);
-    if (library === current) return 'blocked';
-    const result = saveAtomic(this._library, library);
+    const result = this._apply((library, catalog) => deleteExpansion(library, catalog, id));
     if (result === 'saved') this._forget([id]);
     return result;
   }

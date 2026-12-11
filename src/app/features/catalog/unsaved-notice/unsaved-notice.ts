@@ -1,10 +1,9 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 
 @Component({
   selector: 'app-unsaved-notice',
   templateUrl: './unsaved-notice.html',
-  styleUrl: './unsaved-notice.scss',
 })
 export class UnsavedNotice {
   readonly expansionIds = input.required<readonly string[]>();

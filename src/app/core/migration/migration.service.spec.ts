@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { readExpansion } from '@core/data/catalog';
-import { CatalogRepository } from '@core/data/catalog.repository';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { readExpansion } from '@core/data/catalog/catalog';
+import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { Subject, of } from 'rxjs';
 import { MigrationService } from './migration.service';
 
