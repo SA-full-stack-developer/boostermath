@@ -1,8 +1,10 @@
-import { SchemaPathTree, applyEach, validate } from '@angular/forms/signals';
+import { SchemaPath, SchemaPathTree, applyEach, validate } from '@angular/forms/signals';
 import { ProductFields } from '@core/data/product/product';
+import { NOTES_LIMIT } from '@core/data/product/product-edit';
 import { parsePrice } from '@core/domain/pricing/price-format';
 import { isDay } from '@core/utils/day';
 import { parseWholeNumber } from '@core/utils/whole-number';
+import { requiredError } from '@core/validators/required';
 import { nameRules } from './catalog-edit.types';
 
 export const ORIGIN_LIMIT = 300;
@@ -70,6 +72,13 @@ export const toProductFields = (entry: ProductForm, image: string) => {
   } satisfies ProductFields;
 };
 
+export const notesRules = (path: SchemaPath<string>) =>
+  validate(path, ({ value }) =>
+    value().trim().length > NOTES_LIMIT
+      ? { kind: 'maxLength', message: 'catalog.edit.product.tooLongNotes' }
+      : null,
+  );
+
 export const productRules = (
   path: SchemaPathTree<ProductForm>,
   taken: () => readonly string[] = () => [],
@@ -96,9 +105,7 @@ export const productRules = (
       : { kind: 'day', message: 'catalog.edit.expansion.invalidDate' },
   );
   applyEach(path.extras, (extra) => {
-    validate(extra.description, ({ value }) =>
-      value().trim() ? null : { kind: 'required', message: 'common.form.required' },
-    );
+    validate(extra.description, ({ value }) => (value().trim() ? null : requiredError()));
     validate(extra.values, ({ value }) => {
       if (!value().length) return { kind: 'values', message: 'catalog.edit.product.noValues' };
       const languages = value()

@@ -2,19 +2,12 @@ import { DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { catalogOf } from '@testing/catalog-fixture';
 import { of } from 'rxjs';
 import { App } from './app';
 import { appConfig } from './app.config';
 
-const CATALOG = {
-  games: [],
-  expansions: [],
-  calendar: [],
-  news: [],
-  missing: [],
-  hasGames: true,
-  hasAllExpansions: true,
-};
+const CATALOG = catalogOf([], []);
 const STORAGE_KEY = 'boostermath.v2.language';
 const SPANISH = {
   language: 'es',

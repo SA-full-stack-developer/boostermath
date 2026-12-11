@@ -73,6 +73,7 @@ actualizado: 2026-12-10
 | ADR-053 | Calendario y noticias como dos features, con la lógica pura en `core` | aprobada |
 | ADR-054 | Piezas y textos comunes de las listas propias | aprobada |
 | ADR-055 | `core/data` por tema, no por tipo de fichero | aprobada |
+| ADR-056 | `jscpd` comprueba el código repetido (`check:dup`) | aprobada |
 
 ---
 
@@ -933,6 +934,20 @@ actualizado: 2026-12-10
 **Consecuencias:** hay ciclos entre carpetas (por ejemplo `product` <-> `user`, `catalog` <-> `library`) porque los temas comparten tipos. No se han tocado; si molestan, se sacan los tipos comunes a un tema propio.
 
 **Alternativas:** agrupar por tipo (`services/`, `stores/`, `utils/`): descartada, separa ficheros que cambian juntos y casi todo son funciones puras.
+
+---
+
+## ADR-056 — `jscpd` comprueba el código repetido (`check:dup`)
+
+**Estado:** aprobada (2026-12-11), en la rama `feature/revision-codigo`. El usuario aprobó expresamente instalar `jscpd` (AGENTS.md exige aprobar las dependencias).
+
+**Contexto:** la regla «si algo se repite 2 veces, extraer» (arquitectura §7 y §10.8) dependía de la revisión humana, y se repitió código sin que ninguna comprobación lo viera (auditoría en `progress/revision-codigo-duplicados.md`: 24 hallazgos). Ni ESLint, ni Stylelint, ni `check-bem` detectan duplicación.
+
+**Decisión:** `jscpd` 5.4.3 como devDependency fijada, con `.jscpd.json` en la raíz y el script `check:dup`. Analiza `src/app` y `src/styles.scss` en formatos `typescript`, `markup` (HTML) y `scss`; mínimo 5 líneas y 50 tokens; umbral 0 (cualquier clon falla); ignora las líneas `import …;` (listas de imports parecidas por convención). Se excluyen `*.spec.ts` y `src/app/testing/`: con los specs incluidos aparecen 17 clones de montaje de pruebas, que son ruido de tests y no lógica de producción. Corre en `check:fast` (0,2 s) y en `check`. `tools/check-dup.test.mjs` prueba que la puerta falla con un bloque repetido y pasa con ficheros distintos. El bloque `@defer`/`@error` de §10.12 no salta con estos mínimos; si algún día salta, se justifica aquí y se ignora por ruta, no se sube el umbral.
+
+**Consecuencias:** una devDependency más (sin dependencias de ejecución). Con 5 líneas / 50 tokens no ve repeticiones menores (por ejemplo el `@switch` de veredicto de `finding-list` y `product-item`, visible con 4 / 35); bajar el mínimo es una decisión futura. Tampoco ve repeticiones de valores sueltos en SCSS ni parecidos no literales.
+
+**Alternativas:** script propio (descartada: reinventa un detector de clones con peor cobertura y más mantenimiento); dejarlo a la revisión humana (descartada: ya falló).
 
 ---
 

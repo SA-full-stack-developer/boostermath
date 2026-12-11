@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmDialog } from './confirm-dialog';
+import { stubShowModal } from '@testing/dialog';
 
 describe('ConfirmDialog', () => {
   const render = async () => {
-    HTMLDialogElement.prototype.showModal = vi.fn();
+    stubShowModal();
     TestBed.configureTestingModule({ providers: [provideTranslateService()] });
     const fixture = TestBed.createComponent(ConfirmDialog);
     fixture.componentRef.setInput('heading', 'Borrar juego');

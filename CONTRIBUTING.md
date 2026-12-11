@@ -3,9 +3,9 @@
 Los cambios llegan a `develop` mediante una pull request. `main` conserva la web pública y no se toca.
 
 1. Crea una rama desde `develop`.
-2. Haz el cambio. Dentro de cada tarea basta `npm run check:fast` (O1, O2, O3 y O4); antes de la pull request, `npm run check` completo.
+2. Haz el cambio. Dentro de cada tarea basta `npm run check:fast` (O1, O2, O3, O4 y O11); antes de la pull request, `npm run check` completo.
 3. Abre una pull request hacia `develop`.
-4. Intégrala cuando las diez comprobaciones estén en verde.
+4. Intégrala cuando las once comprobaciones estén en verde.
 
 ## Comprobaciones
 
@@ -21,10 +21,13 @@ Los cambios llegan a `develop` mediante una pull request. `main` conserva la web
 | O8 Metadatos | `npm run check:meta` | Los metadatos de la portada no son los aprobados |
 | O9 Secretos | `npm run check:secrets` | Aparece un secreto en los ficheros o en el historial |
 | O10 Ids del catálogo | `npm run check:ids` | Desaparece un id de juego, expansión o producto de `tools/catalog-ids.json` |
+| O11 Código repetido | `npm run check:dup` | `jscpd` encuentra un bloque de 5 líneas o 50 tokens repetido en `src/app` o `src/styles.scss` (sin specs ni `testing/`) |
 
 O1 también falla si se anota un tipo de retorno que TypeScript ya infiere (Arquitectura §10.3). Si no puede inferirlo, se escribe.
 
 O1 también falla si una clase CSS no sigue BEM o no es del bloque de su componente ni de un bloque global, o si el estilo de un componente usa un selector por etiqueta (Arquitectura §10.11). Lo comprueban Stylelint y `tools/check-bem.mjs`.
+
+O11 usa `.jscpd.json` y no mira specs ni `src/app/testing/`; si falla, extrae lo repetido según Arquitectura §10.8.
 
 `npx prettier --write .` corrige el formato. Para ver la app compilada: `npm run build` y `npm run preview`.
 
@@ -50,7 +53,7 @@ GitHub solo deja elegir los estados que ya se han ejecutado, así que abre antes
 4. En *Target branches*, añade `develop`.
 5. Marca **Restrict deletions** y **Block force pushes**.
 6. Marca **Require a pull request before merging**, con `0` aprobaciones.
-7. Marca **Require status checks to pass** y añade los nueve estados de la tabla, con *GitHub Actions* como origen.
+7. Marca **Require status checks to pass** y añade los once estados de la tabla, con *GitHub Actions* como origen.
 8. Guarda.
 
 ### Secretos

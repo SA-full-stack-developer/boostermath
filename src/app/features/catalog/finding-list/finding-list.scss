@@ -112,7 +112,7 @@
 
 .finding-list__actions,
 .finding-list__footer {
-  @include mixins.flex($gap: var(--space-small), $wrap: true);
+  @include mixins.wrap-row;
 
   flex: 1 1 100%;
 }

@@ -1,30 +1,16 @@
 import { TestBed } from '@angular/core/testing';
-import { CatalogExpansion, readExpansion } from '@core/data/catalog/catalog';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { ProductFields } from '@core/data/product/product';
+import { catalogOf, expansionOf } from '@testing/catalog-fixture';
+import { savedData } from '@testing/storage';
 import { of } from 'rxjs';
 import { ProductEditor } from './product-editor';
 
-const EXPANSION = readExpansion(
-  {
-    id: 'base',
-    name: 'Base',
-    rev: 1,
-    csv: 'Box;9;50;;;ES;;;box',
-    finds: [{ n: 'Box', s: 'Shop', p: 40, u: 'https://shop.test/box' }],
-  },
-  'pokemon',
-) as CatalogExpansion;
-const CATALOG = {
-  games: [{ id: 'pokemon', name: 'Pokémon', icon: '', image: '' }],
-  expansions: [EXPANSION],
-  calendar: [],
-  news: [],
-  missing: [],
-  hasGames: true,
-  hasAllExpansions: true,
-};
+const EXPANSION = expansionOf('Box;9;50;;;ES;;;box', [
+  { n: 'Box', s: 'Shop', p: 40, u: 'https://shop.test/box' },
+]);
+const CATALOG = catalogOf([EXPANSION]);
 const KEY = 'boostermath.v2.expansion.base';
 const fields = (change: Partial<ProductFields> = {}) => ({
   name: 'Caja',
@@ -49,7 +35,7 @@ describe('ProductEditor', () => {
     const view = () => store.view(EXPANSION);
     return { editor: TestBed.inject(ProductEditor), view };
   };
-  const saved = () => JSON.parse(localStorage.getItem(KEY) ?? 'null')?.data;
+  const saved = () => savedData(KEY);
   const fill = () =>
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new DOMException('full', 'QuotaExceededError');

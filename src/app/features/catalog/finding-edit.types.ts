@@ -1,9 +1,10 @@
 import { SchemaPathTree, validate } from '@angular/forms/signals';
 import { Finding } from '@core/data/finding/finding';
 import { PRODUCT_LANGUAGES } from '@core/data/product/product';
-import { NOTES_LIMIT } from '@core/data/product/product-edit';
 import { parsePrice } from '@core/domain/pricing/price-format';
+import { requiredError } from '@core/validators/required';
 import { isWebLink } from '@core/utils/safe-url';
+import { notesRules } from './product-edit.types';
 
 export const SHOP_LIMIT = 80;
 
@@ -45,7 +46,7 @@ export const toFindingFields = (entry: FindingForm, productId: string) =>
 export const findingRules = (path: SchemaPathTree<FindingForm>) => {
   validate(path.shop, ({ value }) => {
     const shop = value().trim();
-    if (!shop) return { kind: 'required', message: 'common.form.required' };
+    if (!shop) return requiredError();
     return shop.length > SHOP_LIMIT
       ? { kind: 'maxLength', message: 'catalog.edit.finding.tooLongShop' }
       : null;
@@ -66,9 +67,5 @@ export const findingRules = (path: SchemaPathTree<FindingForm>) => {
       ? null
       : { kind: 'link', message: 'catalog.edit.finding.invalidUrl' };
   });
-  validate(path.notes, ({ value }) =>
-    value().trim().length > NOTES_LIMIT
-      ? { kind: 'maxLength', message: 'catalog.edit.product.tooLongNotes' }
-      : null,
-  );
+  notesRules(path.notes);
 };

@@ -1,7 +1,6 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
-import { LanguageService } from '@core/i18n/language.service';
+import { injectTexts } from '@core/i18n/inject-texts';
 import { TranslatePipe } from '@ngx-translate/core';
 import { OwnActions } from '@shared/ui/own-actions/own-actions';
 import { OwnPage } from '@shared/ui/own-page/own-page';
@@ -16,7 +15,6 @@ import { NewsForm } from '../news-form/news-form';
 export class NewsPage {
   protected readonly catalogStore = inject(CatalogStore);
   protected readonly editor = inject(NewsEditor);
-  private readonly _language = inject(LanguageService).language;
 
-  protected readonly texts = computed(() => DICTIONARIES[this._language()].news.page);
+  protected readonly texts = injectTexts(({ news }) => news.page);
 }

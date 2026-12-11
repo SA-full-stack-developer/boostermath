@@ -62,6 +62,8 @@ No se ha cambiado ninguna regla, umbral ni código por esta auditoría. Hallazgo
 
 - Borrados 7 `.scss` de 0 bytes (calendar-form, marks-page, priority-field, unsaved-notice, news-form, news-page, field-error) y su `styleUrl`. Ni Stylelint ni `check-bem` exigen un `.scss` por componente. Choca con arquitectura §9 («cada componente conserva su `.scss`, aunque esté vacío»), línea 248, sin actualizar.
 
+- Paso 4 (`check:dup`, ADR-056): `jscpd` 5.4.3 fijado, `.jscpd.json` (typescript, markup, scss; `src/app` + `src/styles.scss`; 5 líneas / 50 tokens; umbral 0; ignora `import …;`, specs y `testing/`). Con specs: 17 clones de montaje de pruebas (ruido), por eso se excluyen. Sin specs y con imports: 0 clones, sin `ignore` por ruta. Con 4 líneas / 35 tokens quedan 5: `@defer` de §10.12 (2), `app-form-actions` en `finding-form`/`product-notes`, `@switch` de veredicto en `finding-list`/`product-item` (el único repetido de verdad) y los atributos de `text-field` (textarea frente a input). Entra en `check:fast` (0,2 s). `tools/check-dup.test.mjs` (3 tests) corre en `check:unit`. Docs: ADR-056, arquitectura §1 y §10.8, constitución art. 4.7 (v1.6), CONTRIBUTING (O11), AGENTS.md (once pasos).
+
 ## Pendiente
 
 - [ ] Arreglos y explicaciones que pida la persona.

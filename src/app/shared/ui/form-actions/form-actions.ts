@@ -1,0 +1,13 @@
+import { Component, input, output } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { SaveNotice, SaveResult } from '../save-notice/save-notice';
+
+@Component({
+  selector: 'app-form-actions',
+  imports: [SaveNotice, TranslatePipe],
+  templateUrl: './form-actions.html',
+})
+export class FormActions {
+  readonly result = input.required<SaveResult | null>();
+  readonly cancelled = output();
+}

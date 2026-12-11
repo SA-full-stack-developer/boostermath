@@ -33,6 +33,8 @@ src/app/
 | `shared/` | `ui/`, `pipes/`, `styles/`, `types/`, `constants/`, `services/` | Reutilizable por 2+ features. |
 | `features/<feature>/` | types+schemas, api, store, routes, páginas y UI propia | Una feature no importa otra. Si lo necesita, sube a `shared/` o `core/`. |
 
+`src/app/testing/` guarda ayudas solo para specs (fixtures de catálogo, `translate`, `dialog`, `storage`), importadas como `@testing/*`. Es una carpeta fuera de las tres capas: el código de producción no puede importarla (`eslint.layers.config.mjs`); solo los `*.spec.ts` y la propia carpeta.
+
 `core/data/` se organiza por tema, no por tipo de fichero (ADR-055). Sin ficheros barrel: se importa `@core/data/<tema>/<fichero>`.
 
 | Subcarpeta | Contiene |
@@ -242,9 +244,9 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 - Tokens en `shared/styles/_tokens.scss`: propiedades CSS de tema (colores, tamaños y pesos de letra, espacios, radios). Lo que cambie con el tema vive aquí.
 - Variables de compilación en `shared/styles/_variables.scss`: lo que no puede ser propiedad CSS, como el punto de corte de las media queries, y los valores compuestos que usan un token de color (`$border-line`), para que `var()` se resuelva en cada elemento y siga al tema. Se importan con `@use 'variables';`.
-- Mixins en `shared/styles/_mixins.scss`: `flex`, `plain-list`, `separated` y `from-medium`. Se importan con `@use 'mixins';`.
+- Mixins en `shared/styles/_mixins.scss`: `flex`, `wrap-row`, `stack`, `plain-list`, `plain-fieldset`, `group-legend`, `muted-small`, `separated` y `from-medium`. Se importan con `@use 'mixins';`.
 - Bloques BEM globales en `src/styles.scss` para piezas con el mismo papel en varias páginas (`back-link`, `notice`), junto a la base global por etiqueta.
-- Estilos compartidos de página/lista/modal en `shared/styles/feature-*.scss`.
+- `shared/styles/` solo tiene `_mixins.scss`, `_tokens.scss` y `_variables.scss`; los estilos compartidos de página, lista y modal son mixins o bloques globales de `src/styles.scss`.
 - Un componente tiene `.scss` solo si lo necesita; no se deja un fichero vacío.
 - Lo transversal no se repite en los componentes: un valor o patrón que aparece dos veces o más pasa a token, variable, mixin o bloque global (§10.8). Un valor propio de un solo componente se queda en él; si se repite dentro del componente, como variable SCSS local.
 - Nada de clases de utilidad del tipo «una clase, una propiedad»; lo transversal se comparte con mixins.
@@ -282,7 +284,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 5. En HTML: `@let` para valores solo de plantilla; `ng-template` solo si se usa 2+ veces.
 6. Sin funciones que solo llamen a otra.
 7. Sin comentarios en el código.
-8. Reutilizar antes de crear: `shared/ui` → `shared/pipes` → `core/utils` → `core/validators` → `core/guards` → `shared/constants` → `shared/styles`. Si algo se repite 2 veces, extraer.
+8. Reutilizar antes de crear: `shared/ui` → `shared/pipes` → `core/utils` → `core/validators` → `core/guards` → `shared/constants` → `shared/styles`. Si algo se repite 2 veces, extraer. `npm run check:dup` (`jscpd`, ADR-056) lo comprueba: falla con un bloque repetido de 5 líneas o 50 tokens en `src/app` o `src/styles.scss`, sin contar specs ni `testing/`.
 9. `hasValue()` antes de `value()`.
 10. Código muerto fuera; reducir deuda en los ficheros que se tocan sin ampliar el alcance.
 11. CSS con BEM (§9):

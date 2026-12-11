@@ -1,10 +1,10 @@
 import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
-import { FormField, applyEach, form, submit } from '@angular/forms/signals';
+import { FormField, applyEach, form } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { ExpansionFields } from '@core/data/library/library-edit';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SaveNotice } from '@shared/ui/save-notice/save-notice';
+import { FormActions } from '@shared/ui/form-actions/form-actions';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { FormModal } from '@shared/ui/form-modal/form-modal';
 import { ImageField } from '@shared/ui/image-field/image-field';
@@ -21,7 +21,7 @@ type Editing = Omit<Entry, 'releases'> & {
 
 @Component({
   selector: 'app-expansion-form',
-  imports: [FormField, FormModal, ImageField, TextField, TranslatePipe, SaveNotice],
+  imports: [FormField, FormModal, ImageField, TextField, TranslatePipe, FormActions],
   templateUrl: './expansion-form.html',
   styleUrl: './expansion-form.scss',
 })
@@ -69,27 +69,24 @@ export class ExpansionForm {
   }
 
   protected async save(event: Event) {
-    event.preventDefault();
-    await submit(this.entry, async () => {
-      const entry = this.model();
-      const fields = {
-        ...entry,
-        name: entry.name.trim(),
-        series: entry.series.trim(),
-        releases: entry.releases.map(({ region, date }) => ({ region: region.trim(), date })),
-      };
-      const expansion = this.expansion();
-      const { gameId, ...rest } = fields;
-      const { result, id } = expansion
+    const expansion = this.expansion();
+    const entry = this.model();
+    const fields = {
+      ...entry,
+      name: entry.name.trim(),
+      series: entry.series.trim(),
+      releases: entry.releases.map(({ region, date }) => ({ region: region.trim(), date })),
+    };
+    const { gameId, ...rest } = fields;
+    const saved = await this.outcome.save(event, this.entry, this.closed, () =>
+      expansion
         ? ({
             result: this._editor.editExpansion(expansion.id, expansion.isOwn ? fields : rest),
             id: expansion.id,
           } as const)
-        : this._editor.createExpansion(this.gameId(), fields);
-      if (!this.outcome.settle(result)) return;
-      this.closed.emit();
-      if (!expansion || gameId !== expansion.gameId)
-        await this._router.navigate(['/juegos', gameId, id]);
-    });
+        : this._editor.createExpansion(this.gameId(), fields),
+    );
+    if (saved && (!expansion || gameId !== expansion.gameId))
+      await this._router.navigate(['/juegos', gameId, saved.id]);
   }
 }

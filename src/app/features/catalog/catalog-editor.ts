@@ -97,9 +97,7 @@ export class CatalogEditor {
       .some(({ expansions }) => expansions.some((expansion) => expansion.id === id));
     if (!isVisible) return 'blocked';
     if (fields.gameId !== undefined && !this._catalog.findGame(fields.gameId)) return 'blocked';
-    const current = this._library.value();
-    const library = editExpansion(current, this._catalog.source(), id, fields);
-    return library === current ? 'blocked' : saveAtomic(this._library, library);
+    return this._apply((library, catalog) => editExpansion(library, catalog, id, fields));
   }
 
   restoreExpansion(id: string) {
@@ -108,10 +106,7 @@ export class CatalogEditor {
   }
 
   deleteExpansion(id: string) {
-    const current = this._library.value();
-    const library = deleteExpansion(current, this._catalog.source(), id);
-    if (library === current) return 'blocked';
-    const result = saveAtomic(this._library, library);
+    const result = this._apply((library, catalog) => deleteExpansion(library, catalog, id));
     if (result === 'saved') this._forget([id]);
     return result;
   }

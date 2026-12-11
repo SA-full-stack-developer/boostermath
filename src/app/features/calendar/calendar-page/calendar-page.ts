@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { dayColors, inMonth, onDay } from '@core/data/lists/calendar';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
+import { injectTexts } from '@core/i18n/inject-texts';
 import { LanguageService } from '@core/i18n/language.service';
 import { localDay } from '@core/utils/day';
 import {
@@ -39,7 +39,7 @@ export class CalendarPage {
   protected readonly month = signal(monthOf(this.today()));
   protected readonly chosen = signal<string | null>(null);
 
-  protected readonly texts = computed(() => DICTIONARIES[this.language()].calendar.page);
+  protected readonly texts = injectTexts(({ calendar }) => calendar.page);
   protected readonly label = computed(() => monthLabel(this.month(), this.language()));
   protected readonly weekdays = computed(() => weekdays(this.language()));
   protected readonly weeks = computed(() =>

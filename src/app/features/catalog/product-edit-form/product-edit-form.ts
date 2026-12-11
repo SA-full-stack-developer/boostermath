@@ -1,11 +1,11 @@
 import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
-import { FormField, form, submit } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { PRODUCT_LANGUAGES } from '@core/data/product/product';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormModal } from '@shared/ui/form-modal/form-modal';
-import { SaveNotice } from '@shared/ui/save-notice/save-notice';
+import { FormActions } from '@shared/ui/form-actions/form-actions';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { SelectField } from '@shared/ui/select-field/select-field';
 import { TextField } from '@shared/ui/text-field/text-field';
@@ -24,7 +24,7 @@ type Product = ReturnType<CatalogStore['view']>['products'][number];
 
 @Component({
   selector: 'app-product-edit-form',
-  imports: [ExtrasField, FormField, FormModal, SaveNotice, SelectField, TextField, TranslatePipe],
+  imports: [ExtrasField, FormField, FormModal, FormActions, SelectField, TextField, TranslatePipe],
   templateUrl: './product-edit-form.html',
   styleUrl: './product-edit-form.scss',
 })
@@ -54,16 +54,20 @@ export class ProductEditForm {
   protected readonly entry = form(this.model, (path) => productRules(path, this._taken));
 
   protected async save(event: Event) {
-    event.preventDefault();
-    await submit(this.entry, async () => {
-      const product = this.product();
-      const fields = toProductFields(this.model(), product?.image ?? '');
-      const { result, id } = product
-        ? { result: this._editor.editProduct(this.expansion(), product.id, fields), id: null }
-        : this._editor.createProduct(this.expansion(), fields);
-      if (!this.outcome.settle(result)) return;
-      if (id) this.created.emit(id);
-      this.closed.emit();
-    });
+    await this.outcome.save(
+      event,
+      this.entry,
+      this.closed,
+      () => {
+        const product = this.product();
+        const fields = toProductFields(this.model(), product?.image ?? '');
+        return product
+          ? { result: this._editor.editProduct(this.expansion(), product.id, fields), id: null }
+          : this._editor.createProduct(this.expansion(), fields);
+      },
+      (done) => {
+        if (done.id) this.created.emit(done.id);
+      },
+    );
   }
 }

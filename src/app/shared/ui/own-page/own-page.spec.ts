@@ -7,10 +7,11 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { InputModality } from '../../services/input-modality/input-modality';
 import { SaveResult } from '../save-notice/save-notice';
 import { OwnPage } from './own-page';
+import { stubShowModal } from '@testing/dialog';
 
 describe('OwnPage', () => {
   const setup = async (hiddenCount = 1) => {
-    HTMLDialogElement.prototype.showModal = vi.fn();
+    stubShowModal();
     const hasFailed = signal(false);
     const language = signal('es');
     const reload = vi.fn(async () => hasFailed.set(false));

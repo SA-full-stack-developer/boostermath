@@ -1,17 +1,7 @@
-import {
-  Component,
-  ElementRef,
-  Signal,
-  effect,
-  inject,
-  input,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, ElementRef, Signal, inject, input, signal, viewChild } from '@angular/core';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { OwnCommits } from '@core/data/lists/own-commits';
-import { LanguageService } from '@core/i18n/language.service';
-import { SeoService } from '@core/seo/seo.service';
+import { injectHiddenPage } from '@core/seo/inject-hidden-page';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { InputModality } from '../../services/input-modality/input-modality';
@@ -38,8 +28,6 @@ export class OwnPage {
   readonly hasFailed = input.required<Signal<boolean>>();
 
   private readonly _catalog = inject(CatalogStore);
-  private readonly _language = inject(LanguageService).language;
-  private readonly _seo = inject(SeoService);
   private readonly _modality = inject(InputModality);
   private readonly _title = viewChild.required<ElementRef<HTMLElement>>('title');
 
@@ -47,9 +35,7 @@ export class OwnPage {
   readonly pending = signal<OwnTarget | null>(null);
 
   constructor() {
-    effect(() =>
-      this._seo.hide({ texts: { title: this.texts().metaTitle }, language: this._language() }),
-    );
+    injectHiddenPage(() => this.texts().metaTitle);
   }
 
   protected confirm({ isOwn, key }: OwnTarget) {

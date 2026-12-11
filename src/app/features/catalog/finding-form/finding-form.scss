@@ -1,11 +1,9 @@
 @use 'mixins';
 
 .finding-form {
-  @include mixins.flex($gap: var(--space-medium));
-
-  flex-direction: column;
+  @include mixins.stack;
 }
 
 .finding-form__row {
-  @include mixins.flex($gap: var(--space-small), $wrap: true, $align: start);
+  @include mixins.wrap-row($align: start);
 }

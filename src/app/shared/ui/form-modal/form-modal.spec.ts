@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormModal } from './form-modal';
+import { stubShowModal } from '@testing/dialog';
 
 @Component({
   imports: [FormModal],
@@ -19,9 +20,7 @@ class Host {
 
 describe('FormModal', () => {
   beforeEach(() => {
-    HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
-      this.setAttribute('open', '');
-    });
+    stubShowModal();
   });
 
   const render = async () => {

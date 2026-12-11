@@ -1,11 +1,11 @@
 import { Component, inject, input, linkedSignal, output } from '@angular/core';
-import { FormField, form, submit } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormModal } from '@shared/ui/form-modal/form-modal';
 import { ImageField } from '@shared/ui/image-field/image-field';
-import { SaveNotice } from '@shared/ui/save-notice/save-notice';
+import { FormActions } from '@shared/ui/form-actions/form-actions';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { imageRules } from '../catalog-edit.types';
 import { ProductEditor } from '../product-editor';
@@ -14,7 +14,7 @@ type Product = ReturnType<CatalogStore['view']>['products'][number];
 
 @Component({
   selector: 'app-product-photo',
-  imports: [FormField, FormModal, ImageField, SaveNotice, TranslatePipe],
+  imports: [FormField, FormModal, ImageField, FormActions, TranslatePipe],
   templateUrl: './product-photo.html',
   styleUrl: './product-photo.scss',
 })
@@ -31,12 +31,14 @@ export class ProductPhoto {
   protected readonly entry = form(this.model, (path) => imageRules(path.photo, this._shown));
 
   protected async save(event: Event) {
-    event.preventDefault();
-    await submit(this.entry, async () => {
+    await this.outcome.save(event, this.entry, this.closed, () => {
       const { photo } = this.model();
-      if (photo === this._shown()) return this.closed.emit();
-      const result = this._editor.setPhoto(this.expansion(), this.product().id, photo);
-      if (this.outcome.settle(result)) this.closed.emit();
+      return {
+        result:
+          photo === this._shown()
+            ? 'unchanged'
+            : this._editor.setPhoto(this.expansion(), this.product().id, photo),
+      };
     });
   }
 }

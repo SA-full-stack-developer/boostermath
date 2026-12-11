@@ -47,14 +47,6 @@
       </fieldset>
     }
     <app-image-field [label]="'catalog.edit.expansion.logo' | translate" [formField]="entry.logo" />
-    <app-save-notice [result]="outcome.result()" />
-    <div class="form-actions">
-      <button type="button" class="button" (click)="closed.emit()">
-        {{ 'common.form.cancel' | translate }}
-      </button>
-      <button type="submit" class="button button--primary">
-        {{ 'common.form.save' | translate }}
-      </button>
-    </div>
+    <app-form-actions [result]="outcome.result()" (cancelled)="closed.emit()" />
   </form>
 </app-form-modal>

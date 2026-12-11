@@ -1,11 +1,11 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { Mark, groupMarked, isMarked, sortFavorites } from '@core/data/product/marks';
 import { productFacts } from '@core/data/product/product-filter';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
+import { injectTexts } from '@core/i18n/inject-texts';
 import { LanguageService } from '@core/i18n/language.service';
-import { SeoService } from '@core/seo/seo.service';
+import { injectHiddenPage } from '@core/seo/inject-hidden-page';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SaveNotice } from '@shared/ui/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
@@ -27,12 +27,9 @@ export class MarksPage {
   private readonly _catalog = inject(CatalogStore);
   private readonly _productRows = inject(ProductRows);
   private readonly _language = inject(LanguageService).language;
-  private readonly _seo = inject(SeoService);
 
   protected readonly outcome = new SaveOutcome();
-  protected readonly texts = computed(
-    () => DICTIONARIES[this._language()].catalog.marks[this.kind()],
-  );
+  protected readonly texts = injectTexts(({ catalog }) => catalog.marks[this.kind()]);
   private readonly _sections = computed(() => {
     const kind = this.kind();
     const games = this._catalog.games().map((game) => ({
@@ -81,9 +78,7 @@ export class MarksPage {
   );
 
   constructor() {
-    effect(() =>
-      this._seo.hide({ texts: { title: this.texts().metaTitle }, language: this._language() }),
-    );
+    injectHiddenPage(() => this.texts().metaTitle);
   }
 
   private _cards(gameName: string, expansion: CatalogExpansion, rows: ProductRow[]) {
