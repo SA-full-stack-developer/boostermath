@@ -35,6 +35,8 @@ jobs:
             }
           - { name: O8 Metadatos, check: meta, prepare: 'true', depth: 1 }
           - { name: O9 Secretos, check: secrets, prepare: 'true', depth: 0 }
+          - { name: O10 Ids del catálogo, check: ids, prepare: 'true', depth: 1 }
+          - { name: O11 Código repetido, check: dup, prepare: 'true', depth: 1 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

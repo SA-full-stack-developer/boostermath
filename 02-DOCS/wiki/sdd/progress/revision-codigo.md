@@ -64,6 +64,17 @@ No se ha cambiado ninguna regla, umbral ni código por esta auditoría. Hallazgo
 
 - Paso 4 (`check:dup`, ADR-056): `jscpd` 5.4.3 fijado, `.jscpd.json` (typescript, markup, scss; `src/app` + `src/styles.scss`; 5 líneas / 50 tokens; umbral 0; ignora `import …;`, specs y `testing/`). Con specs: 17 clones de montaje de pruebas (ruido), por eso se excluyen. Sin specs y con imports: 0 clones, sin `ignore` por ruta. Con 4 líneas / 35 tokens quedan 5: `@defer` de §10.12 (2), `app-form-actions` en `finding-form`/`product-notes`, `@switch` de veredicto en `finding-list`/`product-item` (el único repetido de verdad) y los atributos de `text-field` (textarea frente a input). Entra en `check:fast` (0,2 s). `tools/check-dup.test.mjs` (3 tests) corre en `check:unit`. Docs: ADR-056, arquitectura §1 y §10.8, constitución art. 4.7 (v1.6), CONTRIBUTING (O11), AGENTS.md (once pasos).
 
+## Estado al 2026-12-11 (documentación)
+
+- Rama local `feature/revision-codigo` con 12 commits desde `develop`, **sin push ni PR**. Alcance frente a `develop`: 171 ficheros, +2483 / −617 (sin contar este documento y el cambio de CI).
+- Cambio de CI en `.github/workflows/checks.yml`: añade O10 (`ids`) y O11 (`dup`) a la matriz, para que los once estados de `CONTRIBUTING.md` existan en GitHub.
+- Documentos actualizados en la rama: constitución v1.6 (art. 4.7), ADR-055 y ADR-056, `arquitectura.md` §1, §5.2, §9 y §10.8, `todo.md` (1.9 bis y orden de specs), `CONTRIBUTING.md` (O10/O11) y `AGENTS.md` (once pasos).
+- Verificación: `npm run check` completo en verde (11 pasos: 88 tests de `tools/` y 808 unitarios con cobertura 100 %, 251 recorridos, 57 de accesibilidad, 0 clones). La revisión de cierre con los refutadores no se ha lanzado.
+- Auditorías de solo lectura: `progress/revision-codigo-cobertura.md` y `progress/revision-codigo-duplicados.md`.
+- Siguiente paso: commit de la documentación y el CI, revisión de cierre y PR contra `develop`. El merge es de la persona.
+
 ## Pendiente
 
 - [ ] Arreglos y explicaciones que pida la persona.
+- [ ] Commit de la documentación y del cambio de CI.
+- [ ] Revisión de cierre (refutadores) y PR contra `develop`.
