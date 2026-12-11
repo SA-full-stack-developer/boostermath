@@ -161,6 +161,7 @@ describe('CatalogRepository', () => {
     expect(catalog.expansions).toEqual([]);
     expect(catalog).toMatchObject({ hasGames: false, hasAllExpansions: true });
     expect([...catalog.missing].sort()).toEqual(['calendario.json', 'games.json', 'noticias.json']);
+    expect(catalog).toMatchObject({ hasCalendarFailed: true, hasNewsFailed: true });
   });
 
   it('does not need the calendar nor the news', async () => {

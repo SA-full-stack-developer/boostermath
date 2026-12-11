@@ -16,6 +16,8 @@ const CATALOG = {
   calendar: readCalendar([{ d: '2026-11-06', t: 'Release' }]) ?? [],
   news: readNews([{ n: 'Official', u: 'https://official.test' }]) ?? [],
   missing: [] as string[],
+  hasCalendarFailed: false,
+  hasNewsFailed: false,
   hasGames: true,
   hasAllExpansions: true,
 };
@@ -81,10 +83,10 @@ describe('CatalogStore', () => {
   });
 
   it.each([
-    ['calendario.json', [true, false]],
-    ['noticias.json', [false, true]],
-  ])('AC18 tells that %s did not load', async (file, failed) => {
-    load.mockImplementation(() => of({ ...CATALOG, missing: [file] }));
+    ['the calendar', { hasCalendarFailed: true }, [true, false]],
+    ['the news', { hasNewsFailed: true }, [false, true]],
+  ])('AC18 tells that %s did not load', async (_, flags, failed) => {
+    load.mockImplementation(() => of({ ...CATALOG, ...flags }));
     const store = await start();
     expect([store.hasCalendarFailed(), store.hasNewsFailed()]).toEqual(failed);
   });
