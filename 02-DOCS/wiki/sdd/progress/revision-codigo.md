@@ -79,3 +79,12 @@ No se ha cambiado ninguna regla, umbral ni código por esta auditoría. Hallazgo
 - [x] Arreglos y explicaciones que pidió la persona.
 - [x] Commit de la documentación y del cambio de CI.
 - [ ] Revisión de cierre (refutadores) y PR contra `develop`.
+
+## Actualización de estado (2026-12-11, documentación)
+
+- Rama local `feature/revision-codigo` con 22 commits desde `develop` (el último, `4dc4270`, añade el worklog). **Sin push ni PR.** Alcance frente a `develop`: 207 ficheros, +3101 / −765 (medido antes de esta pasada de documentación).
+- El worklog está en `02-DOCS/raw/worklog/2026-12-11-revision-codigo.md` (`status: processed`).
+- Vault de Obsidian sincronizado con lo que faltaba de la rama: `Arquitectura.md` (§1, §2, §3, §4, §5, §7.1, §11 y §15), la ampliación de ADR-055 a `shared/ui`, la línea de `price-rule` en el TO-DO y el estado de `revision-codigo` en el índice. Se conservaron frontmatter y wikilinks.
+- Sin cambios de código ni de comprobaciones en esta pasada. Sigue en pie el `npm run check` completo en verde (11 pasos, 829 tests) del último commit de código.
+- No hay spec, plan ni análisis para `revision-codigo`: es una revisión pedida por la persona, no una feature nueva.
+- `pendiente de confirmar`: que la cifra global de cobertura de `src/app` (68,91 % de líneas) se haya vuelto a medir tras los tests nuevos; solo consta la medición anterior.
