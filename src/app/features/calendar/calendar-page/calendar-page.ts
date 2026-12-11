@@ -16,7 +16,7 @@ import {
 } from '@core/utils/month';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DayPipe } from '@shared/pipes/day.pipe';
-import { InputModality } from '@shared/ui/input-modality';
+import { InputModality } from '@shared/services/input-modality/input-modality';
 import { OwnActions } from '@shared/ui/own-actions/own-actions';
 import { OwnPage } from '@shared/ui/own-page/own-page';
 import { CalendarEditor } from '../calendar-editor';

@@ -1,6 +1,6 @@
 import { Component, ElementRef, computed, input, viewChild } from '@angular/core';
 import { FieldError } from '../field-error/field-error';
-import { FieldControl } from '../field-control';
+import { FieldControl } from '../field-control/field-control';
 
 @Component({
   selector: 'app-select-field',

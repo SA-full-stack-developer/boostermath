@@ -1,5 +1,5 @@
 import { DOCUMENT, Directive, ElementRef, afterEveryRender, inject, input } from '@angular/core';
-import { InputModality } from '@shared/ui/input-modality';
+import { InputModality } from '@shared/services/input-modality/input-modality';
 
 @Directive({
   selector: '[appListFocus]',

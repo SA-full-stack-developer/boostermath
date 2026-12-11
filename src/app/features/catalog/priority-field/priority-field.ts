@@ -1,7 +1,7 @@
 import { Component, inject, input, linkedSignal, output } from '@angular/core';
 import { readPriority } from '@core/data/product/marks';
 import { FieldError } from '@shared/ui/field-error/field-error';
-import { InputModality } from '@shared/ui/input-modality';
+import { InputModality } from '@shared/services/input-modality/input-modality';
 
 export interface PriorityChange {
   value: number | null;

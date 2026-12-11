@@ -18,7 +18,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { ConfirmDialog } from '@shared/ui/confirm-dialog/confirm-dialog';
-import { InputModality } from '@shared/ui/input-modality';
+import { InputModality } from '@shared/services/input-modality/input-modality';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
 import { FindingEditor } from '../finding-editor';
 import { FindingForm } from '../finding-form/finding-form';

@@ -14,7 +14,7 @@ import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
-import { InputModality } from '../input-modality';
+import { InputModality } from '../../services/input-modality/input-modality';
 import { SaveNotice } from '../save-notice/save-notice';
 import { SaveOutcome } from '../save-notice/save-outcome';
 
