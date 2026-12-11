@@ -5,7 +5,7 @@ Los cambios llegan a `develop` mediante una pull request. `main` conserva la web
 1. Crea una rama desde `develop`.
 2. Haz el cambio. Dentro de cada tarea basta `npm run check:fast` (O1, O2, O3 y O4); antes de la pull request, `npm run check` completo.
 3. Abre una pull request hacia `develop`.
-4. Intégrala cuando las nueve comprobaciones estén en verde.
+4. Intégrala cuando las diez comprobaciones estén en verde.
 
 ## Comprobaciones
 
@@ -20,12 +20,15 @@ Los cambios llegan a `develop` mediante una pull request. `main` conserva la web
 | O7 Accesibilidad | `npm run check:a11y` | axe detecta una incidencia WCAG 2.1 A o AA |
 | O8 Metadatos | `npm run check:meta` | Los metadatos de la portada no son los aprobados |
 | O9 Secretos | `npm run check:secrets` | Aparece un secreto en los ficheros o en el historial |
+| O10 Ids del catálogo | `npm run check:ids` | Desaparece un id de juego, expansión o producto de `tools/catalog-ids.json` |
 
 O1 también falla si se anota un tipo de retorno que TypeScript ya infiere (Arquitectura §10.3). Si no puede inferirlo, se escribe.
 
 O1 también falla si una clase CSS no sigue BEM o no es del bloque de su componente ni de un bloque global, o si el estilo de un componente usa un selector por etiqueta (Arquitectura §10.11). Lo comprueban Stylelint y `tools/check-bem.mjs`.
 
 `npx prettier --write .` corrige el formato. Para ver la app compilada: `npm run build` y `npm run preview`.
+
+Si O10 avisa de ids nuevos, `node tools/check-catalog-ids.mjs --update` los añade a la referencia; nunca borra.
 
 Si O9 encuentra un secreto real, revócalo primero: borrarlo del código no basta.
 
