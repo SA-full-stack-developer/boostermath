@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, viewChild } from '@angular/core';
-import { PRODUCT_FILTER_SCHEMA, ProductSort } from '@core/data/product-filter';
+import { PRODUCT_FILTER_SCHEMA, ProductSort } from '@core/data/product/product-filter';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { TranslateParser, TranslatePipe } from '@ngx-translate/core';

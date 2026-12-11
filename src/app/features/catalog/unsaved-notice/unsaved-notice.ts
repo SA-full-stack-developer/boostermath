@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 
 @Component({
   selector: 'app-unsaved-notice',

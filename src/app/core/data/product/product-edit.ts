@@ -1,7 +1,7 @@
 import { nameKey } from '@core/utils/name-key';
 import { isUploadedImage, isWebLink } from '@core/utils/safe-url';
 import { ProductFields, changedFields } from './product';
-import { ExpansionData, ProductData } from './user-data';
+import { ExpansionData, ProductData } from '@core/data/user/user-data';
 
 export const NOTES_LIMIT = 1000;
 

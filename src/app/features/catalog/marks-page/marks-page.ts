@@ -1,8 +1,8 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { CatalogExpansion } from '@core/data/catalog';
-import { CatalogStore } from '@core/data/catalog.store';
-import { Mark, groupMarked, isMarked, sortFavorites } from '@core/data/marks';
-import { productFacts } from '@core/data/product-filter';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { Mark, groupMarked, isMarked, sortFavorites } from '@core/data/product/marks';
+import { productFacts } from '@core/data/product/product-filter';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';

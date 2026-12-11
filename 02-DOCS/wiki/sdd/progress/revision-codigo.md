@@ -17,6 +17,7 @@ Intención: la persona revisa el código hecho hasta ahora y pide arreglos o exp
 - [x] Test `release-upgrade.spec.ts`: una versión nueva de la web conserva los datos del usuario (4 casos). `check:fast` en verde.
 - [x] Regla en `arquitectura.md` §5.2: `upgrade` al cambiar un formato, ids estables, rollback.
 - [x] `tools/check-catalog-ids.mjs` (`npm run check:ids`, O10, en `check`): falla si desaparece un id de juego, expansión o producto de `tools/catalog-ids.json`; los nuevos solo avisan y `--update` los añade sin borrar. Replica el `productId` de `catalog.ts` (`<expansión>/<slug>`) sin dependencias.
+- [x] `core/data` dividido por tema en `catalog/`, `user/`, `product/`, `finding/`, `library/` y `lists/` (ADR-055). 32 ficheros movidos con `git mv`, imports arreglados, sin cambios de lógica.
 
 ## Pendiente
 

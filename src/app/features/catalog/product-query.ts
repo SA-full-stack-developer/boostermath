@@ -9,7 +9,7 @@ import {
   effectiveFilter,
   filterOptions,
   refineRows,
-} from '@core/data/product-filter';
+} from '@core/data/product/product-filter';
 import { LanguageService } from '@core/i18n/language.service';
 import { ListFilters } from './list-filters';
 

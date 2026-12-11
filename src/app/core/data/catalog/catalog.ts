@@ -9,8 +9,8 @@ import {
   isString,
 } from '@core/utils/type-guards';
 import { safeImage, safeLink } from '@core/utils/safe-url';
-import { Finding, isRawFinding, readFinding } from './finding';
-import { ProductFields, parseProducts } from './product';
+import { Finding, isRawFinding, readFinding } from '@core/data/finding/finding';
+import { ProductFields, parseProducts } from '@core/data/product/product';
 
 export const NAME_LIMIT = 120;
 export const DEFAULT_ENTRY_COLOR = '#2563eb';

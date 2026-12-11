@@ -8,8 +8,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { CatalogStore } from '@core/data/catalog.store';
-import { OwnCommits } from '@core/data/own-commits';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { OwnCommits } from '@core/data/lists/own-commits';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';

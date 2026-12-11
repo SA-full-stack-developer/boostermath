@@ -1,7 +1,7 @@
-import { Calendar } from '@core/data/calendar';
-import { findingKey } from '@core/data/finding';
-import { News } from '@core/data/news';
-import { ExpansionData, Library } from '@core/data/user-data';
+import { Calendar } from '@core/data/lists/calendar';
+import { findingKey } from '@core/data/finding/finding';
+import { News } from '@core/data/lists/news';
+import { ExpansionData, Library } from '@core/data/user/user-data';
 
 const union = <T>(saved: T[], migrated: T[], keyOf: (item: T) => unknown) => {
   const known = new Set(saved.map(keyOf));

@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CatalogStore } from '@core/data/catalog.store';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';

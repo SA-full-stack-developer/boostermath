@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
-import { ListKind, ProductFilter } from '@core/data/product-filter';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { ListKind, ProductFilter } from '@core/data/product/product-filter';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 
 @Service()
 export class ListFilters {

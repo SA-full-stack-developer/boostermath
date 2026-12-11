@@ -1,5 +1,5 @@
 import { Finding } from './finding';
-import { ExpansionData } from './user-data';
+import { ExpansionData } from '@core/data/user/user-data';
 
 export const HISTORY_LIMIT = 10;
 

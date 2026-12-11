@@ -1,6 +1,6 @@
 import { Component, ElementRef, input, viewChild, viewChildren } from '@angular/core';
 import { FieldState, FieldTree, FormField } from '@angular/forms/signals';
-import { PRODUCT_LANGUAGES } from '@core/data/product';
+import { PRODUCT_LANGUAGES } from '@core/data/product/product';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FieldError } from '@shared/ui/field-error/field-error';
 import { SelectField } from '@shared/ui/select-field/select-field';

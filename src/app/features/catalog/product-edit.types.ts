@@ -1,5 +1,5 @@
 import { SchemaPathTree, applyEach, validate } from '@angular/forms/signals';
-import { ProductFields } from '@core/data/product';
+import { ProductFields } from '@core/data/product/product';
 import { parsePrice } from '@core/domain/pricing/price-format';
 import { isDay } from '@core/utils/day';
 import { parseWholeNumber } from '@core/utils/whole-number';

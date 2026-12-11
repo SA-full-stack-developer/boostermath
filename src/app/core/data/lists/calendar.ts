@@ -1,8 +1,8 @@
 import { isDay } from '@core/utils/day';
 import { Month, monthOf } from '@core/utils/month';
-import { DEFAULT_ENTRY_COLOR, NAME_LIMIT, readCalendar } from './catalog';
+import { DEFAULT_ENTRY_COLOR, NAME_LIMIT, readCalendar } from '@core/data/catalog/catalog';
 import { removeOwn, splitHidden } from './own-list';
-import { CALENDAR } from './user-data';
+import { CALENDAR } from '@core/data/user/user-data';
 
 export { hideKey as hideEntry, restoreHidden as restoreAll } from './own-list';
 

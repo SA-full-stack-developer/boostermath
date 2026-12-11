@@ -8,7 +8,7 @@ import {
   PREFERENCES,
   expansionDefinition,
 } from './user-data';
-import { LIST_FILTERS } from './product-filter';
+import { LIST_FILTERS } from '@core/data/product/product-filter';
 
 @Service()
 export class UserDataRepository {

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { CatalogExpansion } from './catalog';
-import { addSeeds, viewExpansion } from './expansion-view';
-import { ProductFields } from './product';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { addSeeds, viewExpansion } from '@core/data/library/expansion-view';
+import { ProductFields } from '@core/data/product/product';
 import { UserDataRepository } from './user-data.repository';
 
 const fields = (change: Partial<ProductFields> = {}) => ({

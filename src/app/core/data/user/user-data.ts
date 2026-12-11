@@ -8,9 +8,9 @@ import {
   isRecordOf,
   isString,
 } from '@core/utils/type-guards';
-import { isInfo } from './catalog';
-import { isFinding } from './finding';
-import { isProductEdits, isProductFields } from './product';
+import { isInfo } from '@core/data/catalog/catalog';
+import { isFinding } from '@core/data/finding/finding';
+import { isProductEdits, isProductFields } from '@core/data/product/product';
 
 const isProductData = isObjectOf(
   {},

@@ -1,5 +1,5 @@
 import { SchemaPathTree, validate } from '@angular/forms/signals';
-import { DEFAULT_ENTRY_COLOR } from '@core/data/catalog';
+import { DEFAULT_ENTRY_COLOR } from '@core/data/catalog/catalog';
 import { isDay } from '@core/utils/day';
 import { requiredError, requiredNameError } from '@core/validators/required';
 

@@ -1,8 +1,8 @@
 import { Component, inject, input, linkedSignal, output } from '@angular/core';
 import { FormField, form, submit, validate } from '@angular/forms/signals';
-import { CatalogExpansion } from '@core/data/catalog';
-import { CatalogStore } from '@core/data/catalog.store';
-import { NOTES_LIMIT } from '@core/data/product-edit';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { NOTES_LIMIT } from '@core/data/product/product-edit';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormModal } from '@shared/ui/form-modal/form-modal';
 import { SaveNotice } from '@shared/ui/save-notice/save-notice';

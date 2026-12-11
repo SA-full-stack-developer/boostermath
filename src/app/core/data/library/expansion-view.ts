@@ -1,6 +1,6 @@
-import { CatalogExpansion } from './catalog';
-import { findingKey } from './finding';
-import { ExpansionData, ProductData } from './user-data';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { findingKey } from '@core/data/finding/finding';
+import { ExpansionData, ProductData } from '@core/data/user/user-data';
 
 const applyData = <T extends { id: string; hasExtras: boolean }>(
   product: T,

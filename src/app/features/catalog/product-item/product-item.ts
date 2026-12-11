@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CatalogStore } from '@core/data/catalog.store';
-import { Mark, isMarked } from '@core/data/marks';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { Mark, isMarked } from '@core/data/product/marks';
 import { computeExtras, extraValue } from '@core/domain/pricing/price-rule';
 import {
   PriceSettings,

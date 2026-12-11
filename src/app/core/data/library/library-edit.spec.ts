@@ -1,4 +1,4 @@
-import { ExpansionInfo } from './catalog';
+import { ExpansionInfo } from '@core/data/catalog/catalog';
 import {
   CatalogSource,
   canRemoveGame,
@@ -12,7 +12,7 @@ import {
   restoreExpansion,
   showHiddenGames,
 } from './library-edit';
-import { LIBRARY, Library } from './user-data';
+import { LIBRARY, Library } from '@core/data/user/user-data';
 
 const game = (id: string) => ({ id, name: id.toUpperCase(), icon: '', image: '' });
 const info = (id: string, gameId: string): ExpansionInfo => ({

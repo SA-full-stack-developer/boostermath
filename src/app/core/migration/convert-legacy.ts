@@ -1,7 +1,12 @@
-import { CatalogExpansion, readInfo, readReleases, DEFAULT_ENTRY_COLOR } from '@core/data/catalog';
-import { findingKey, readFinding } from '@core/data/finding';
-import { ProductFields, changedFields, parseProducts } from '@core/data/product';
-import { ExpansionData, ProductData } from '@core/data/user-data';
+import {
+  CatalogExpansion,
+  readInfo,
+  readReleases,
+  DEFAULT_ENTRY_COLOR,
+} from '@core/data/catalog/catalog';
+import { findingKey, readFinding } from '@core/data/finding/finding';
+import { ProductFields, changedFields, parseProducts } from '@core/data/product/product';
+import { ExpansionData, ProductData } from '@core/data/user/user-data';
 import { nameKey } from '@core/utils/name-key';
 import { safeImage, safeLink } from '@core/utils/safe-url';
 import { Legacy, LegacyState } from './legacy-data';

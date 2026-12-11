@@ -72,6 +72,7 @@ actualizado: 2026-12-10
 | ADR-052 | Alcance de `calendar-news` | aprobada |
 | ADR-053 | Calendario y noticias como dos features, con la lógica pura en `core` | aprobada |
 | ADR-054 | Piezas y textos comunes de las listas propias | aprobada |
+| ADR-055 | `core/data` por tema, no por tipo de fichero | aprobada |
 
 ---
 
@@ -918,6 +919,20 @@ actualizado: 2026-12-10
 **Consecuencias:** cambia la redacción de las confirmaciones de noticias. Una tercera lista propia reutiliza las piezas sin tocarlas.
 
 **Alternativas:** repetir los tres métodos y los textos en cada feature (rompe §10.8 de arquitectura).
+
+---
+
+## ADR-055 — `core/data` por tema, no por tipo de fichero
+
+**Estado:** aprobada (2026-12-11), en la rama `feature/revision-codigo`.
+
+**Contexto:** `core/data/` tenía 18 ficheros planos (más sus `.spec.ts`) y seguía creciendo. Costaba ver qué pertenece a qué.
+
+**Decisión:** se divide en subcarpetas por tema: `catalog/`, `user/`, `product/`, `finding/`, `library/` y `lists/`. Cada fichero se lleva su `.spec.ts`. Solo se mueven ficheros y se arreglan imports; no cambia ninguna línea de lógica. Dentro de una carpeta los imports son relativos; entre carpetas, `@core/data/<tema>/<fichero>`. Sin barrels. `core/data` sigue siendo el área para `tools/code-map.mjs`.
+
+**Consecuencias:** hay ciclos entre carpetas (por ejemplo `product` <-> `user`, `catalog` <-> `library`) porque los temas comparten tipos. No se han tocado; si molestan, se sacan los tipos comunes a un tema propio.
+
+**Alternativas:** agrupar por tipo (`services/`, `stores/`, `utils/`): descartada, separa ficheros que cambian juntos y casi todo son funciones puras.
 
 ---
 

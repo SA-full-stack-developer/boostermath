@@ -4,7 +4,7 @@ import { Subject, of } from 'rxjs';
 import { readCalendar, readExpansion, readNews } from './catalog';
 import { CatalogRepository } from './catalog.repository';
 import { CatalogStore } from './catalog.store';
-import { UserDataRepository } from './user-data.repository';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 
 const EXPANSION = readExpansion(
   { id: 'a', name: 'A', rev: 1, csv: 'Box;9;50;;;ES;;;box', finds: [] },

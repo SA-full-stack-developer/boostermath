@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { CatalogStore } from '@core/data/catalog.store';
-import { MARK_VIEWS } from '@core/data/marks';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { MARK_VIEWS } from '@core/data/product/marks';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LANGUAGES } from '@core/i18n/language';
 import { LanguageService } from '@core/i18n/language.service';

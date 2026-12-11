@@ -1,6 +1,6 @@
 import { isDay } from '@core/utils/day';
-import { CatalogExpansion, ExpansionInfo } from './catalog';
-import { Library } from './user-data';
+import { CatalogExpansion, ExpansionInfo } from '@core/data/catalog/catalog';
+import { Library } from '@core/data/user/user-data';
 
 interface Catalog {
   games: Library['games'];

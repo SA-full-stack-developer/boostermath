@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { CatalogExpansion, readExpansion } from '@core/data/catalog';
-import { CatalogRepository } from '@core/data/catalog.repository';
-import { CatalogStore } from '@core/data/catalog.store';
+import { CatalogExpansion, readExpansion } from '@core/data/catalog/catalog';
+import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { DictionaryLoader } from '@core/i18n/dictionary-loader';
 import {
   TranslateService,

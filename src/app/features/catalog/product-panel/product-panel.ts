@@ -9,10 +9,10 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { CatalogExpansion } from '@core/data/catalog';
-import { FindingTarget } from '@core/data/finding-edit';
-import { Mark } from '@core/data/marks';
-import { UserDataRepository } from '@core/data/user-data.repository';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { FindingTarget } from '@core/data/finding/finding-edit';
+import { Mark } from '@core/data/product/marks';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { PriceSettings } from '@core/domain/pricing/product-price';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/load-error-dialog/load-error-dialog';

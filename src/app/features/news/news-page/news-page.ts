@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { CatalogStore } from '@core/data/catalog.store';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { TranslatePipe } from '@ngx-translate/core';

@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
-import { CatalogExpansion } from '@core/data/catalog';
-import { Mark, setMark, setPriority } from '@core/data/marks';
-import { ProductFields } from '@core/data/product';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { Mark, setMark, setPriority } from '@core/data/product/marks';
+import { ProductFields } from '@core/data/product/product';
 import {
   createProduct,
   deleteProduct,
@@ -9,9 +9,9 @@ import {
   restoreProduct,
   setNotes,
   setPhoto,
-} from '@core/data/product-edit';
-import { ExpansionData } from '@core/data/user-data';
-import { UserDataRepository } from '@core/data/user-data.repository';
+} from '@core/data/product/product-edit';
+import { ExpansionData } from '@core/data/user/user-data';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { commit } from '@core/storage/commit';
 
 type Change = (data: ExpansionData, original: ProductFields | undefined) => ExpansionData;

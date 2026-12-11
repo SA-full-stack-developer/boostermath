@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { CatalogExpansion } from '@core/data/catalog';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
 import {
   FindingFields,
   FindingTarget,
@@ -7,10 +7,10 @@ import {
   deleteFinding,
   editFinding,
   setAvailable,
-} from '@core/data/finding-edit';
-import { addSeeds } from '@core/data/expansion-view';
-import { ExpansionData } from '@core/data/user-data';
-import { UserDataRepository } from '@core/data/user-data.repository';
+} from '@core/data/finding/finding-edit';
+import { addSeeds } from '@core/data/library/expansion-view';
+import { ExpansionData } from '@core/data/user/user-data';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { commit } from '@core/storage/commit';
 
 @Service()

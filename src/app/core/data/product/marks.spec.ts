@@ -7,7 +7,7 @@ import {
   sortFavorites,
   splitObtained,
 } from './marks';
-import { ExpansionData, ProductData, expansionDefinition } from './user-data';
+import { ExpansionData, ProductData, expansionDefinition } from '@core/data/user/user-data';
 
 const ID = 'base/box';
 const data = (products: ExpansionData['products'] = {}) => ({

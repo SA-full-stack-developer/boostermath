@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
-import { CatalogExpansion } from '@core/data/catalog';
-import { CatalogStore } from '@core/data/catalog.store';
-import { sortFindings } from '@core/data/finding-edit';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { sortFindings } from '@core/data/finding/finding-edit';
 import { FindingEditor } from './finding-editor';
 import { ProductEditor } from './product-editor';
 

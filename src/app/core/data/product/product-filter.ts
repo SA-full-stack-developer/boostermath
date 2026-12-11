@@ -10,8 +10,8 @@ import {
   isOneOf,
   isString,
 } from '@core/utils/type-guards';
-import type { viewExpansion } from './expansion-view';
-import { Finding } from './finding';
+import type { viewExpansion } from '@core/data/library/expansion-view';
+import { Finding } from '@core/data/finding/finding';
 import { PRODUCT_LANGUAGES, ProductFields } from './product';
 
 export const PRODUCT_FILTER_SCHEMA = {

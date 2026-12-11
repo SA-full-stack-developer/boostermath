@@ -1,7 +1,7 @@
 import { parseWebLink } from '@core/utils/safe-url';
-import { NAME_LIMIT, readNews } from './catalog';
+import { NAME_LIMIT, readNews } from '@core/data/catalog/catalog';
 import { removeOwn, splitHidden } from './own-list';
-import { NEWS } from './user-data';
+import { NEWS } from '@core/data/user/user-data';
 
 export { hideKey as hideSite, restoreHidden as restoreAll } from './own-list';
 

@@ -9,7 +9,7 @@ import {
   setAvailable,
   sortFindings,
 } from './finding-edit';
-import { ExpansionData } from './user-data';
+import { ExpansionData } from '@core/data/user/user-data';
 
 const finding = (change: Partial<Finding> = {}): Finding => ({
   productId: 'p1',

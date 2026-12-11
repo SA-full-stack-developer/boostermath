@@ -1,5 +1,5 @@
 import { computed, inject, Service } from '@angular/core';
-import { CatalogStore } from '@core/data/catalog.store';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import {
   CatalogSource,
   canRemoveGame,
@@ -14,9 +14,9 @@ import {
   hideGame,
   restoreExpansion,
   showHiddenGames,
-} from '@core/data/library-edit';
-import { Library, expansionDefinition } from '@core/data/user-data';
-import { UserDataRepository } from '@core/data/user-data.repository';
+} from '@core/data/library/library-edit';
+import { Library, expansionDefinition } from '@core/data/user/user-data';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { saveAtomic } from '@core/storage/commit';
 import { StorageService } from '@core/storage/storage.service';
 

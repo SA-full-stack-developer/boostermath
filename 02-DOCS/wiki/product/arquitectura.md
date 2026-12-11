@@ -33,6 +33,17 @@ src/app/
 | `shared/` | `ui/`, `pipes/`, `styles/`, `types/`, `constants/`, `services/` | Reutilizable por 2+ features. |
 | `features/<feature>/` | types+schemas, api, store, routes, páginas y UI propia | Una feature no importa otra. Si lo necesita, sube a `shared/` o `core/`. |
 
+`core/data/` se organiza por tema, no por tipo de fichero (ADR-055). Sin ficheros barrel: se importa `@core/data/<tema>/<fichero>`.
+
+| Subcarpeta | Contiene |
+| --- | --- |
+| `catalog/` | Lectura del catálogo (`catalog`), su repositorio HTTP y el store. |
+| `user/` | Formato de los datos del usuario y su repositorio en `localStorage`. |
+| `product/` | Productos: campos, edición, filtros y marcas. |
+| `finding/` | Hallazgos: modelo y edición. |
+| `library/` | Biblioteca del usuario: edición y vistas de juegos y expansiones. |
+| `lists/` | Listas propias: calendario, noticias, lógica común y `commits`. |
+
 ## 2. Estructura de una feature
 
 ```text

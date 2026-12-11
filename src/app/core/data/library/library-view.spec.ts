@@ -1,6 +1,6 @@
-import { CatalogExpansion, ExpansionInfo } from './catalog';
+import { CatalogExpansion, ExpansionInfo } from '@core/data/catalog/catalog';
 import { viewGames } from './library-view';
-import { LIBRARY, Library } from './user-data';
+import { LIBRARY, Library } from '@core/data/user/user-data';
 
 const game = (id: string) => ({ id, name: id.toUpperCase(), icon: '', image: '' });
 const info = (id: string, gameId: string, date = ''): ExpansionInfo => ({

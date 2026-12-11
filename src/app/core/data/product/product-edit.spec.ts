@@ -1,4 +1,4 @@
-import { Finding } from './finding';
+import { Finding } from '@core/data/finding/finding';
 import { ProductFields } from './product';
 import {
   createProduct,
@@ -8,7 +8,7 @@ import {
   setNotes,
   setPhoto,
 } from './product-edit';
-import { ExpansionData } from './user-data';
+import { ExpansionData } from '@core/data/user/user-data';
 
 const fields = (change: Partial<ProductFields> = {}): ProductFields => ({
   name: 'Box',

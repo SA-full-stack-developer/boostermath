@@ -1,6 +1,6 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
-import { dayColors, inMonth, onDay } from '@core/data/calendar';
-import { CatalogStore } from '@core/data/catalog.store';
+import { dayColors, inMonth, onDay } from '@core/data/lists/calendar';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { localDay } from '@core/utils/day';

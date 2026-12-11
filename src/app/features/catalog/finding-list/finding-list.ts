@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { Finding } from '@core/data/finding';
-import { FindingTarget, priceTrend } from '@core/data/finding-edit';
+import { Finding } from '@core/data/finding/finding';
+import { FindingTarget, priceTrend } from '@core/data/finding/finding-edit';
 import {
   PriceSettings,
   PricedProduct,

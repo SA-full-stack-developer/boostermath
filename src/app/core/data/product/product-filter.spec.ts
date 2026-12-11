@@ -1,5 +1,5 @@
 import { decode, encode } from '@core/storage/stored-data';
-import { Finding } from './finding';
+import { Finding } from '@core/data/finding/finding';
 import {
   DEFAULT_FILTER,
   LIST_FILTERS,

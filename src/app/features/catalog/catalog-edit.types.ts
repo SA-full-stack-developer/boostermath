@@ -1,5 +1,5 @@
 import { SchemaPath, SchemaPathTree, validate } from '@angular/forms/signals';
-import { GameFields } from '@core/data/library-edit';
+import { GameFields } from '@core/data/library/library-edit';
 import { isDay } from '@core/utils/day';
 import { isUploadedImage, isWebLink } from '@core/utils/safe-url';
 import { requiredError, requiredNameError } from '@core/validators/required';

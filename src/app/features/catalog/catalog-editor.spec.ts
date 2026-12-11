@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { readExpansion } from '@core/data/catalog';
-import { CatalogRepository } from '@core/data/catalog.repository';
-import { CatalogStore } from '@core/data/catalog.store';
-import { LIBRARY } from '@core/data/user-data';
+import { readExpansion } from '@core/data/catalog/catalog';
+import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { LIBRARY } from '@core/data/user/user-data';
 import { of } from 'rxjs';
 import { CatalogEditor } from './catalog-editor';
 

@@ -1,6 +1,6 @@
 import { parseWholeNumber } from '@core/utils/whole-number';
 import { withProduct } from './product-edit';
-import { ExpansionData, ProductData } from './user-data';
+import { ExpansionData, ProductData } from '@core/data/user/user-data';
 
 const MARK_KEYS = {
   favorite: 'isFavorite',

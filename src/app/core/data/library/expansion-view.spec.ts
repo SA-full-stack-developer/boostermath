@@ -1,8 +1,8 @@
-import { CatalogExpansion } from './catalog';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { addSeeds, viewExpansion } from './expansion-view';
-import { Finding } from './finding';
-import { ProductFields } from './product';
-import { ExpansionData } from './user-data';
+import { Finding } from '@core/data/finding/finding';
+import { ProductFields } from '@core/data/product/product';
+import { ExpansionData } from '@core/data/user/user-data';
 
 const fields = (change: Partial<ProductFields> = {}) => ({
   name: 'Box',

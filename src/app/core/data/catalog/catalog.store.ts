@@ -3,9 +3,9 @@ import { rxResource, toObservable } from '@angular/core/rxjs-interop';
 import { filter, firstValueFrom } from 'rxjs';
 import { CatalogExpansion } from './catalog';
 import { CALENDAR_FILE, CatalogRepository, NEWS_FILE } from './catalog.repository';
-import { viewExpansion } from './expansion-view';
-import { viewGames } from './library-view';
-import { UserDataRepository } from './user-data.repository';
+import { viewExpansion } from '@core/data/library/expansion-view';
+import { viewGames } from '@core/data/library/library-view';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
 
 @Service()
 export class CatalogStore {

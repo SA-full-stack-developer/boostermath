@@ -1,6 +1,6 @@
 import { nameKey } from '@core/utils/name-key';
-import { DEFAULT_RATES, ExpansionInfo } from './catalog';
-import { Library } from './user-data';
+import { DEFAULT_RATES, ExpansionInfo } from '@core/data/catalog/catalog';
+import { Library } from '@core/data/user/user-data';
 
 export interface CatalogSource {
   games: Library['games'];

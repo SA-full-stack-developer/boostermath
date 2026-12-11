@@ -1,8 +1,8 @@
 import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
 import { FormField, form, submit } from '@angular/forms/signals';
 import { Router } from '@angular/router';
-import { CatalogStore } from '@core/data/catalog.store';
-import { GameFields } from '@core/data/library-edit';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { GameFields } from '@core/data/library/library-edit';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SaveNotice } from '@shared/ui/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
