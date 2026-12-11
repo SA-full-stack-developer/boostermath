@@ -27,3 +27,8 @@ timestamp: 2026-12-08T00:00:00Z
 **Sin ejecutar:** revisión independiente.
 
 **Cómo deshacer:** revertir el merge de la PR. No afecta a la app.
+
+## Cierre — 2026-12-11 (OpenCode)
+
+- **Integrada en `develop`** (PR #7). La entrada anterior describe el estado previo a la PR y se conserva.
+- Documentación de cierre: `index.md` y vault ya lo reflejan en la pasada de `/documentar all`; sin cambios en spec, plan ni verificación.

@@ -23,6 +23,8 @@ No se volvieron a ejecutar pruebas: no cambia código.
 
 - Si se descartan `injectFeatureList`, `injectFeatureForm`, `Clock`, la base común de esquemas y la redirección de arranque (§1.2).
 
-## Falta
+## Cierre (2026-12-11)
 
-- Copiar los cambios al vault de Obsidian: OpenCode estaba ocupado y no se lanzó (decisión del usuario).
+- Integrada en `develop` (PR #32).
+- Vault sincronizado en la pasada de `/documentar all` del 2026-12-11: `00 - Indice.md` y `TO-DO.md`.
+- Sin cambios de código ni pruebas nuevas.

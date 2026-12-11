@@ -126,7 +126,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Integrado en `develop` (PR #25) |
 | [Progreso: coste fijo por petición y reglas de los agentes](sdd/progress/harness-tokens.md) | Integrado en `develop` (PR #27); medición y pendientes |
 | [Progreso: Angular al día](sdd/progress/angular-22.md) | Integrado en `develop` (PR #29) |
-| [Progreso: lista de tareas al día](sdd/progress/todo-al-dia.md) | Puesta al día de `todo.md`; solo documentos |
+| [Progreso: lista de tareas al día](sdd/progress/todo-al-dia.md) | Puesta al día de `todo.md`; solo documentos; integrada en `develop` (PR #32) |
 
 ## Estado
 
@@ -138,7 +138,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
-- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10), `storage` (PR #11), `orden-documentar` (PR #13), `data-layer` (PR #14), `catalog` (PR #15) y las PR #16 a #27 (`catalog-limits`, `rsc-4.2.4`, `css-bem`, `catalog-edit`, `product-edit`, `token-savings`, `findings`, `marks`, `auto-modelos`, `search-filter-sort` y `harness-tokens`).
+- Integrado en `develop`: `bootstrap` (PR #1), `harness-skills` (PR #3), `comandos` (PR #4), `mcps` (PR #7), `reglas-codigo` (PR #8), `price-rule` (PR #9), `sin-knowledge-sync` (PR #10), `storage` (PR #11), `orden-documentar` (PR #13), `data-layer` (PR #14), `catalog` (PR #15) y las PR #16 a #32 (`catalog-limits`, `rsc-4.2.4`, `css-bem`, `catalog-edit`, `product-edit`, `token-savings`, `findings`, `marks`, `auto-modelos`, `search-filter-sort`, `harness-tokens`, `angular-22`, `calendar-news` y `todo-al-dia`).
 - `storage` implementada, verificada (AC1–AC13 PASS) e integrada.
 - `data-layer` implementada y verificada (AC1–AC15 PASS) e integrada en `develop` (PR #14).
 - `catalog` implementada y verificada (AC1–AC15 PASS) e integrada en `develop` (PR #15).
@@ -156,6 +156,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `harness-tokens`: constitución 1.5 (lectura por artículo, una fase por subagente, una sesión por rama, el coordinador no ejecuta `npm`), `models.enabled: true`, `architect` en Sonnet salvo `plan`, `check:fast` con tipos y build, `REVIEW.md` de 484 tokens, 11 skills `anthropic-skills` apagadas y `context7` retirado; `npm run check:fast` en verde (646 tests); integrado en `develop` (PR #27, merge `5eb79d1`).
 - `calendar-news`: calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto; verificación AC1–AC20 PASS sobre `aa8fe10`, panel de tres refutadores sin hallazgos y segunda ronda con un verificador; `npm run check` en verde (720 unitarios, 234 recorridos y 57 de accesibilidad); con `develop` (`e5d6905`) ya traído; integrada en `develop` (PR #31).
 - `angular-22`: regla de la última versión estable de Angular (ADR-051, arquitectura §10.12, `REVIEW.md`), `@Service()` en los servicios, `strictUnclaimedEventNames` y `strictUnknownElements` activadas, `injectAsync` medido y descartado, `@defer` con precarga en los formularios de edición y fundido entre páginas con `withViewTransitions`; verificación PASS (sin mirar Firefox, Safari ni a ojo). Integrado en `develop` (PR #29, merge `bd23215`).
+- FTD `todo-al-dia`: puesta al día de `sdd/todo.md` contra specs, PR integradas y código; notas de lo que sigue abierto en 1.0, 1.2, 1.11, 1.13 y 1.14, y `product-copy-move` en el orden; solo documentos, sin ejecutar pruebas. Integrado en `develop` (PR #32).
 
 ## Orden de lectura para el agente
 
