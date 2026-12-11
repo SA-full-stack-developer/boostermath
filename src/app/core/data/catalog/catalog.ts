@@ -9,11 +9,11 @@ import {
   isString,
 } from '@core/utils/type-guards';
 import { safeImage, safeLink } from '@core/utils/safe-url';
+import { DEFAULT_ENTRY_COLOR } from '@core/data/lists/entry-color';
 import { Finding, isRawFinding, readFinding } from '@core/data/finding/finding';
 import { ProductFields, parseProducts } from '@core/data/product/product';
 
 export const NAME_LIMIT = 120;
-export const DEFAULT_ENTRY_COLOR = '#2563eb';
 export const DEFAULT_RATES = { CNY: 7.5, JPY: 177.5, KRW: 1499, TWD: 36.8, HKD: 8.83 };
 
 export const isRawRelease = (data: unknown): data is [string, string] =>

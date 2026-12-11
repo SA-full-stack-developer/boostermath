@@ -1,9 +1,5 @@
-import {
-  CatalogExpansion,
-  readInfo,
-  readReleases,
-  DEFAULT_ENTRY_COLOR,
-} from '@core/data/catalog/catalog';
+import { CatalogExpansion, readInfo, readReleases } from '@core/data/catalog/catalog';
+import { DEFAULT_ENTRY_COLOR } from '@core/data/lists/entry-color';
 import { findingKey, readFinding } from '@core/data/finding/finding';
 import { ProductFields, changedFields, parseProducts } from '@core/data/product/product';
 import { ExpansionData, ProductData } from '@core/data/user/user-data';

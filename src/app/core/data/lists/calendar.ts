@@ -1,6 +1,7 @@
 import { isDay } from '@core/utils/day';
 import { Month, monthOf } from '@core/utils/month';
-import { DEFAULT_ENTRY_COLOR, NAME_LIMIT, readCalendar } from '@core/data/catalog/catalog';
+import { NAME_LIMIT, readCalendar } from '@core/data/catalog/catalog';
+import { DEFAULT_ENTRY_COLOR } from './entry-color';
 import { removeOwn, splitHidden } from './own-list';
 import { CALENDAR } from '@core/data/user/user-data';
 
