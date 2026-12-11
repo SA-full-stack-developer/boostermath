@@ -107,8 +107,8 @@ flowchart LR
 | --- | --- | --- |
 | `CatalogRepository` | Lee `assets/data/*.json` con `HttpClient` | API de catálogo |
 | `UserDataRepository` | `localStorage` con versión y migraciones | API/Supabase con auth |
-| `ImageRepository` | URL + assets + data URL | Storage (Supabase/otro) |
-| `Clock` | Fecha local inyectable | Igual |
+| `ImageRepository` (previsto, no implementado) | URL + assets + data URL | Storage (Supabase/otro) |
+| `Clock` (previsto, no implementado) | Fecha local inyectable | Igual |
 
 ### 5.2 Persistencia de usuario
 
