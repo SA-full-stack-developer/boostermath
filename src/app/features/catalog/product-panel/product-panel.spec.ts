@@ -1,0 +1,167 @@
+import { DebugElement } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { Finding } from '@core/data/finding/finding';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
+import { TranslateService } from '@ngx-translate/core';
+import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { catalogOf, expansionOf } from '@testing/catalog-fixture';
+import { stubShowModal } from '@testing/dialog';
+import { provideTestTranslate } from '@testing/translate';
+import { firstValueFrom, of } from 'rxjs';
+import { FindingEditor } from '../finding-editor';
+import { FindingForm } from '../finding-form/finding-form';
+import { ProductEditor } from '../product-editor';
+import { ProductItem } from '../product-item/product-item';
+import { ProductPanel } from './product-panel';
+
+const EXPANSION = expansionOf('Box;9;50;;;ES;;;box');
+const CATALOG = catalogOf([EXPANSION]);
+const FINDING: Finding = {
+  productId: 'base/box',
+  shop: 'Tienda',
+  price: 10,
+  url: '',
+  isAvailable: true,
+  language: 'ES',
+  notes: '',
+  history: [],
+};
+const TARGET = { index: 0, finding: FINDING };
+
+describe('ProductPanel', () => {
+  const render = async () => {
+    stubShowModal();
+    const productEditor = {
+      deleteProduct: vi.fn(() => 'saved' as const),
+      restoreProduct: vi.fn(() => 'saved' as const),
+    };
+    const findingEditor = {
+      setAvailable: vi.fn(() => 'saved' as const),
+      remove: vi.fn(() => 'saved' as const),
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        provideTestTranslate(),
+        { provide: CatalogRepository, useValue: { load: () => of(CATALOG) } },
+        { provide: ProductEditor, useValue: productEditor },
+        { provide: FindingEditor, useValue: findingEditor },
+      ],
+    });
+    await firstValueFrom(TestBed.inject(TranslateService).use('es'));
+    const store = TestBed.inject(CatalogStore);
+    await store.whenLoaded();
+    const fixture = TestBed.createComponent(ProductPanel);
+    const product = store.view(EXPANSION).products[0];
+    const outcome = new SaveOutcome();
+    fixture.componentRef.setInput('expansion', EXPANSION);
+    fixture.componentRef.setInput('row', {
+      product,
+      isObtained: false,
+      isEdited: false,
+      isOwn: false,
+      findings: [],
+    });
+    fixture.componentRef.setInput('settings', { ideal: 5, max: 7, rates: {} });
+    fixture.componentRef.setInput('outcome', outcome);
+    await fixture.whenStable();
+    return { fixture, productEditor, findingEditor, outcome, product };
+  };
+  const item = ({ debugElement }: ComponentFixture<ProductPanel>) =>
+    debugElement.query(By.directive(ProductItem));
+  const emit = async (
+    fixture: ComponentFixture<ProductPanel>,
+    from: DebugElement,
+    name: string,
+    value: unknown,
+  ) => {
+    from.triggerEventHandler(name, value);
+    await fixture.whenStable();
+  };
+  const confirm = ({ debugElement }: ComponentFixture<ProductPanel>) =>
+    debugElement.query(By.directive(ConfirmDialog));
+  const findingForm = ({ debugElement }: ComponentFixture<ProductPanel>) =>
+    debugElement.query(By.directive(FindingForm));
+
+  it('saves the extras flag and keeps the rest of the product', async () => {
+    const { fixture, product } = await render();
+    const data = TestBed.inject(UserDataRepository).expansion('base');
+    const stored = data.value();
+    data.save({
+      ...stored,
+      rates: { USD: 1.1 },
+      products: {
+        [product.id]: { isFavorite: true, notes: 'nota' },
+        otro: { priority: 2 },
+      },
+    });
+    await emit(fixture, item(fixture), 'extrasChange', true);
+    expect(data.value()).toEqual({
+      ...stored,
+      rates: { USD: 1.1 },
+      products: {
+        [product.id]: { isFavorite: true, notes: 'nota', hasExtras: true },
+        otro: { priority: 2 },
+      },
+    });
+  });
+
+  it('settles an availability change without opening a dialog', async () => {
+    const { fixture, findingEditor, outcome } = await render();
+    await emit(fixture, item(fixture), 'findingAction', {
+      kind: 'available',
+      target: TARGET,
+      isAvailable: false,
+    });
+    expect(findingEditor.setAvailable).toHaveBeenCalledWith(EXPANSION, TARGET, false);
+    expect(outcome.result()).toBe('saved');
+    expect(confirm(fixture)).toBeNull();
+    expect(findingForm(fixture)).toBeNull();
+  });
+
+  it('asks for confirmation before deleting a finding and then removes it', async () => {
+    const { fixture, findingEditor, outcome } = await render();
+    await emit(fixture, item(fixture), 'findingAction', { kind: 'delete', target: TARGET });
+    expect(findingEditor.remove).not.toHaveBeenCalled();
+    expect(outcome.result()).toBeNull();
+    await emit(fixture, confirm(fixture), 'confirmed', undefined);
+    expect(findingEditor.remove).toHaveBeenCalledWith(EXPANSION, TARGET);
+    expect(confirm(fixture)).toBeNull();
+    expect(outcome.result()).toBe('saved');
+  });
+
+  it('opens the finding form on the target when it edits', async () => {
+    const { fixture, findingEditor } = await render();
+    await emit(fixture, item(fixture), 'findingAction', { kind: 'edit', target: TARGET });
+    expect(findingForm(fixture).componentInstance.target()).toBe(TARGET);
+    expect(findingEditor.setAvailable).not.toHaveBeenCalled();
+    expect(confirm(fixture)).toBeNull();
+  });
+
+  it('opens the finding form without a target when it adds', async () => {
+    const { fixture } = await render();
+    await emit(fixture, item(fixture), 'findingAction', { kind: 'add' });
+    expect(findingForm(fixture).componentInstance.target()).toBeNull();
+  });
+
+  it('closes the dialog and removes the product', async () => {
+    const { fixture, productEditor, outcome, product } = await render();
+    await emit(fixture, item(fixture), 'action', 'remove');
+    await emit(fixture, confirm(fixture), 'confirmed', undefined);
+    expect(productEditor.deleteProduct).toHaveBeenCalledWith(EXPANSION, product.id);
+    expect(confirm(fixture)).toBeNull();
+    expect(outcome.result()).toBe('saved');
+  });
+
+  it('closes the dialog and restores the product', async () => {
+    const { fixture, productEditor, outcome, product } = await render();
+    await emit(fixture, item(fixture), 'action', 'restore');
+    await emit(fixture, confirm(fixture), 'confirmed', undefined);
+    expect(productEditor.restoreProduct).toHaveBeenCalledWith(EXPANSION, product.id);
+    expect(confirm(fixture)).toBeNull();
+    expect(outcome.result()).toBe('saved');
+  });
+});
