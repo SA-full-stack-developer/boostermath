@@ -144,6 +144,11 @@ flowchart LR
 - Cada clave la abre un solo servicio, con `StorageService.open()`.
 - `boostermath.v2.list-filters` (versión 1): orden y filtros de cada lista (`expansion`, `favorite`, `wished`, `obtained`); la abre `UserDataRepository` (ADR-050). La búsqueda no se guarda.
 - Export/import con versión de formato y validación (Zod o validadores propios).
+- Una versión nueva de la web nunca pierde datos del usuario (`release-upgrade.spec.ts` lo comprueba):
+  - Si cambia el formato de una clave, se sube su `version` y se escribe `upgrade` con su test. Un formato cambiado sin `upgrade` deja el dato como dañado y lo bloquea.
+  - Los ids del catálogo (`productId`, ids de juego y de expansión) no se cambian ni se reutilizan. Un producto que sale del catálogo deja sus datos guardados, pero ocultos. Lo vigila `tools/check-catalog-ids.mjs` (O10) contra `tools/catalog-ids.json`.
+  - El catálogo nuevo añade productos y hallazgos con `revision` mayor; lo que el usuario guardó, editó o borró gana siempre.
+  - Volver a una versión anterior de la web deja los datos intactos, pero esa versión no puede leer un formato más nuevo (estado `newer`, ADR-032).
 
 ### 5.3 Identidad de producto
 
