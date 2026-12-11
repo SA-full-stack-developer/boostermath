@@ -17,8 +17,8 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { InputModality } from '@shared/services/input-modality/input-modality';
-import { OwnActions } from '@shared/ui/own-actions/own-actions';
-import { OwnPage } from '@shared/ui/own-page/own-page';
+import { OwnActions } from '@shared/ui/own/own-actions/own-actions';
+import { OwnPage } from '@shared/ui/own/own-page/own-page';
 import { CalendarEditor } from '../calendar-editor';
 import { CalendarForm } from '../calendar-form/calendar-form';
 

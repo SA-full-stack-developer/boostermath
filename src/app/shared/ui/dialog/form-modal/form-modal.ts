@@ -9,7 +9,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { InputModality } from '../../services/input-modality/input-modality';
+import { InputModality } from '../../../services/input-modality/input-modality';
 
 @Component({
   selector: 'app-form-modal',

@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SaveNotice, SaveResult } from '../save-notice/save-notice';
+import { SaveNotice, SaveResult } from '../../form/save-notice/save-notice';
 
 @Component({
   selector: 'app-own-form',

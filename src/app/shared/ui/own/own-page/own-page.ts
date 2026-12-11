@@ -3,10 +3,10 @@ import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { OwnCommits } from '@core/data/lists/own-commits';
 import { injectHiddenPage } from '@core/seo/inject-hidden-page';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
-import { InputModality } from '../../services/input-modality/input-modality';
-import { SaveNotice } from '../save-notice/save-notice';
-import { SaveOutcome } from '../save-notice/save-outcome';
+import { ConfirmDialog } from '../../dialog/confirm-dialog/confirm-dialog';
+import { InputModality } from '../../../services/input-modality/input-modality';
+import { SaveNotice } from '../../form/save-notice/save-notice';
+import { SaveOutcome } from '../../form/save-notice/save-outcome';
 
 interface OwnTarget {
   key: string;

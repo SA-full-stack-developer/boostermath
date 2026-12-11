@@ -931,6 +931,8 @@ actualizado: 2026-12-10
 
 **Decisión:** se divide en subcarpetas por tema: `catalog/`, `user/`, `product/`, `finding/`, `library/` y `lists/`. Cada fichero se lleva su `.spec.ts`. Solo se mueven ficheros y se arreglan imports; no cambia ninguna línea de lógica. Dentro de una carpeta los imports son relativos; entre carpetas, `@core/data/<tema>/<fichero>`. Sin barrels. `core/data` sigue siendo el área para `tools/code-map.mjs`.
 
+**Ampliación (2026-12-11):** `shared/ui/` sigue el mismo criterio por tema: `form/` (field-control, text-field, select-field, image-field, field-error, form-actions, save-notice), `dialog/` (form-modal, confirm-dialog, load-error-dialog) y `own/` (own-page, own-form, own-actions). `picture`, `game-mark` y `filter-panel` quedan sueltos. Solo se mueven ficheros y se arreglan imports; selectores y clases no cambian.
+
 **Consecuencias:** hay ciclos entre carpetas (por ejemplo `product` <-> `user`, `catalog` <-> `library`) porque los temas comparten tipos. No se han tocado; si molestan, se sacan los tipos comunes a un tema propio.
 
 **Alternativas:** agrupar por tipo (`services/`, `stores/`, `utils/`): descartada, separa ficheros que cambian juntos y casi todo son funciones puras.

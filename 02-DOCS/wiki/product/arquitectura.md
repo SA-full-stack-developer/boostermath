@@ -30,7 +30,7 @@ src/app/
 | Capa | Contiene | Regla |
 | --- | --- | --- |
 | `core/` | utils, validators, guards, interceptors, config, schemas, motores `inject*` | No importa `features/`. Sin dependencias de UI. |
-| `shared/` | `ui/`, `pipes/`, `styles/`, `types/`, `constants/`, `services/` | Reutilizable por 2+ features. |
+| `shared/` | `ui/`, `pipes/`, `styles/`, `types/`, `constants/`, `services/` | Reutilizable por 2+ features. `shared/ui/` se agrupa por tema (ADR-055). |
 | `features/<feature>/` | types+schemas, api, store, routes, páginas y UI propia | Una feature no importa otra. Si lo necesita, sube a `shared/` o `core/`. |
 
 `src/app/testing/` guarda ayudas solo para specs (fixtures de catálogo, `translate`, `dialog`, `storage`), importadas como `@testing/*`. Es una carpeta fuera de las tres capas: el código de producción no puede importarla (`eslint.layers.config.mjs`); solo los `*.spec.ts` y la propia carpeta.
@@ -236,6 +236,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 | `app-product-card` | Tarjeta de producto |
 | `app-finding-row` | Fila de hallazgo |
 
+- `shared/ui/` se agrupa por tema: `form/` (campos, errores, acciones y aviso de guardado), `dialog/` (modal, confirmación y error de carga) y `own/` (página, formulario y acciones de lo propio). `picture`, `game-mark` y `filter-panel` quedan sueltos. Alias `@shared/ui/<tema>/<componente>/<componente>`.
 - Los campos implementan el contrato de Signal Forms (`FormValueControl`) para `[formField]`.
 - Componentes propios sobre HTML nativo; una feature no duplica los de `shared/ui` (ADR-034).
 - Estilos solo con tokens de `shared/styles`; sin colores literales.

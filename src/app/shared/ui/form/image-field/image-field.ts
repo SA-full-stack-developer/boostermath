@@ -4,7 +4,7 @@ import { IMAGE_TYPES, ShrinkError, shrinkImage } from '@core/utils/shrink-image'
 import { TranslatePipe } from '@ngx-translate/core';
 import { FieldError } from '../field-error/field-error';
 import { FieldControl } from '../field-control/field-control';
-import { Picture } from '../picture/picture';
+import { Picture } from '../../picture/picture';
 
 const UPLOAD_ERRORS = {
   type: 'common.image.errors.type',

@@ -4,11 +4,11 @@ import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { FindingTarget } from '@core/data/finding/finding-edit';
 import { PRODUCT_LANGUAGES } from '@core/data/product/product';
 import { TranslatePipe } from '@ngx-translate/core';
-import { FormModal } from '@shared/ui/form-modal/form-modal';
-import { FormActions } from '@shared/ui/form-actions/form-actions';
-import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
-import { SelectField } from '@shared/ui/select-field/select-field';
-import { TextField } from '@shared/ui/text-field/text-field';
+import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
+import { FormActions } from '@shared/ui/form/form-actions/form-actions';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { SelectField } from '@shared/ui/form/select-field/select-field';
+import { TextField } from '@shared/ui/form/text-field/text-field';
 import {
   FINDING_FORM_SCHEMA,
   FindingForm as FindingFormValue,

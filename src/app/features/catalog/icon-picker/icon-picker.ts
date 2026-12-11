@@ -1,5 +1,5 @@
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { FieldControl } from '@shared/ui/field-control/field-control';
+import { FieldControl } from '@shared/ui/form/field-control/field-control';
 import { GAME_ICONS } from '../catalog-edit.types';
 
 @Component({

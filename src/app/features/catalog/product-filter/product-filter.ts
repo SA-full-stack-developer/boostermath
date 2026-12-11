@@ -3,9 +3,9 @@ import { PRODUCT_FILTER_SCHEMA, ProductSort } from '@core/data/product/product-f
 import { injectTexts } from '@core/i18n/inject-texts';
 import { TranslateParser, TranslatePipe } from '@ngx-translate/core';
 import { FilterPanel } from '@shared/ui/filter-panel/filter-panel';
-import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
-import { SelectField } from '@shared/ui/select-field/select-field';
-import { TextField } from '@shared/ui/text-field/text-field';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { SelectField } from '@shared/ui/form/select-field/select-field';
+import { TextField } from '@shared/ui/form/text-field/text-field';
 import { injectPacksLabel } from '../packs-key';
 import { ProductCount } from '../product-count/product-count';
 import { FilterGroupName, ProductQuery } from '../product-query';

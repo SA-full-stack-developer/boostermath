@@ -4,8 +4,8 @@ import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { provideTranslateService } from '@ngx-translate/core';
-import { InputModality } from '../../services/input-modality/input-modality';
-import { SaveResult } from '../save-notice/save-notice';
+import { InputModality } from '../../../services/input-modality/input-modality';
+import { SaveResult } from '../../form/save-notice/save-notice';
 import { OwnPage } from './own-page';
 import { stubShowModal } from '@testing/dialog';
 

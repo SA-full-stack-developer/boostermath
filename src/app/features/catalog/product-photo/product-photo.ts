@@ -3,10 +3,10 @@ import { FormField, form } from '@angular/forms/signals';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { TranslatePipe } from '@ngx-translate/core';
-import { FormModal } from '@shared/ui/form-modal/form-modal';
-import { ImageField } from '@shared/ui/image-field/image-field';
-import { FormActions } from '@shared/ui/form-actions/form-actions';
-import { SaveOutcome } from '@shared/ui/save-notice/save-outcome';
+import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
+import { ImageField } from '@shared/ui/form/image-field/image-field';
+import { FormActions } from '@shared/ui/form/form-actions/form-actions';
+import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { imageRules } from '../catalog-edit.types';
 import { ProductEditor } from '../product-editor';
 
