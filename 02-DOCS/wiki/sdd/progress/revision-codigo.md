@@ -64,17 +64,18 @@ No se ha cambiado ninguna regla, umbral ni código por esta auditoría. Hallazgo
 
 - Paso 4 (`check:dup`, ADR-056): `jscpd` 5.4.3 fijado, `.jscpd.json` (typescript, markup, scss; `src/app` + `src/styles.scss`; 5 líneas / 50 tokens; umbral 0; ignora `import …;`, specs y `testing/`). Con specs: 17 clones de montaje de pruebas (ruido), por eso se excluyen. Sin specs y con imports: 0 clones, sin `ignore` por ruta. Con 4 líneas / 35 tokens quedan 5: `@defer` de §10.12 (2), `app-form-actions` en `finding-form`/`product-notes`, `@switch` de veredicto en `finding-list`/`product-item` (el único repetido de verdad) y los atributos de `text-field` (textarea frente a input). Entra en `check:fast` (0,2 s). `tools/check-dup.test.mjs` (3 tests) corre en `check:unit`. Docs: ADR-056, arquitectura §1 y §10.8, constitución art. 4.7 (v1.6), CONTRIBUTING (O11), AGENTS.md (once pasos).
 
-## Estado al 2026-12-11 (documentación)
+## Estado al 2026-12-11 (cierre de la revisión)
 
-- Rama local `feature/revision-codigo` con 12 commits desde `develop`, **sin push ni PR**. Alcance frente a `develop`: 171 ficheros, +2483 / −617 (sin contar este documento y el cambio de CI).
+- Rama local `feature/revision-codigo` con 21 commits desde `develop` (20 de código y documentación, más el de esta actualización), **sin push ni PR**. Alcance frente a `develop` antes de este commit: 206 ficheros, +3049 / −765.
+- Cambios posteriores a la auditoría de duplicados: `shared/ui` agrupado en `form/`, `dialog/` y `own/` (nota en ADR-055 y en `arquitectura.md` §1 y §7.1); `arquitectura.md` §2, §3, §4, §11 y §15 reescritos con los formularios con Signal Forms y los servicios `<feature>-editor.ts` reales (sin `injectFeatureList`, `injectFeatureForm` ni `signalStore`, que no existen); `ImageRepository` y `Clock` marcados como previstos en §5.1; tests de `priority-field`, `expansion-form` y `product-panel` (7 cada uno).
 - Cambio de CI en `.github/workflows/checks.yml`: añade O10 (`ids`) y O11 (`dup`) a la matriz, para que los once estados de `CONTRIBUTING.md` existan en GitHub.
-- Documentos actualizados en la rama: constitución v1.6 (art. 4.7), ADR-055 y ADR-056, `arquitectura.md` §1, §5.2, §9 y §10.8, `todo.md` (1.9 bis y orden de specs), `CONTRIBUTING.md` (O10/O11) y `AGENTS.md` (once pasos).
-- Verificación: `npm run check` completo en verde (11 pasos: 88 tests de `tools/` y 808 unitarios con cobertura 100 %, 251 recorridos, 57 de accesibilidad, 0 clones). La revisión de cierre con los refutadores no se ha lanzado.
-- Auditorías de solo lectura: `progress/revision-codigo-cobertura.md` y `progress/revision-codigo-duplicados.md`.
-- Siguiente paso: commit de la documentación y el CI, revisión de cierre y PR contra `develop`. El merge es de la persona.
+- Documentos actualizados en la rama: constitución v1.6 (art. 4.7), ADR-055 y ADR-056, `arquitectura.md`, `todo.md` (1.9 bis y orden de specs), `CONTRIBUTING.md` (O10/O11) y `AGENTS.md` (once pasos).
+- Verificación: `npm run check` completo en verde tras el último commit de código (11 pasos, 58 s): 88 tests de `tools/`, 829 unitarios en 72 ficheros con cobertura 100 % de lo medido, 251 recorridos, 57 de accesibilidad, 289 claves i18n iguales, 12 páginas de meta, 222 commits sin secretos, 182 ids de catálogo y 0 clones.
+- Auditorías de solo lectura: `progress/revision-codigo-cobertura.md` (medida antes de los tests nuevos) y `progress/revision-codigo-duplicados.md`.
+- La revisión de cierre con los refutadores no se ha lanzado. La persona da por cerrada la revisión manual; falta la revisión de cierre y la PR contra `develop`. El merge es de la persona.
 
 ## Pendiente
 
-- [ ] Arreglos y explicaciones que pida la persona.
-- [ ] Commit de la documentación y del cambio de CI.
+- [x] Arreglos y explicaciones que pidió la persona.
+- [x] Commit de la documentación y del cambio de CI.
 - [ ] Revisión de cierre (refutadores) y PR contra `develop`.

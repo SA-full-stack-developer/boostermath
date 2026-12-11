@@ -4,6 +4,7 @@ Medida el 2026-12-11 con coverageInclude temporal src/app/**/*.ts, sin umbrales.
 
 - Global: lineas 68.91 %, ramas 80.76 %, funciones 72.52 %.
 - 748 tests pasan; 113 ficheros no-spec medidos.
+- Medición anterior a los tests nuevos de la rama (list-focus, kept-while-navigating, product-query, catalog.guard, own-page, priority-field, expansion-form y product-panel). Hoy hay 829 tests; la cifra global de src/app no se ha vuelto a medir.
 - Los ficheros con 0 % son casi todos componentes y logica de features sin test directo ni indirecto.
 
 ## Por debajo del 70 % de lineas (categoria; ramas totales)
