@@ -12,7 +12,6 @@ import { NewsForm } from '../news-form/news-form';
   selector: 'app-news-page',
   imports: [NewsForm, OwnActions, OwnPage, TranslatePipe],
   templateUrl: './news-page.html',
-  styleUrl: './news-page.scss',
 })
 export class NewsPage {
   protected readonly catalogStore = inject(CatalogStore);

@@ -5,7 +5,6 @@ import { translateKey } from '@core/i18n/translate-key';
 @Component({
   selector: 'app-field-error',
   templateUrl: './field-error.html',
-  styleUrl: './field-error.scss',
 })
 export class FieldError {
   readonly errorId = input.required<string | null>();

@@ -20,7 +20,6 @@ import { UnsavedNotice } from '../unsaved-notice/unsaved-notice';
   selector: 'app-marks-page',
   imports: [ListFocus, ProductFilter, ProductPanel, SaveNotice, TranslatePipe, UnsavedNotice],
   templateUrl: './marks-page.html',
-  styleUrl: './marks-page.scss',
 })
 export class MarksPage {
   readonly kind = input.required<Mark>();

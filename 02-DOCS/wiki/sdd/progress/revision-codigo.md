@@ -60,6 +60,8 @@ Candidatos con lógica y sin spec propio (no medidos; puede haber cobertura indi
 
 No se ha cambiado ninguna regla, umbral ni código por esta auditoría. Hallazgo menor: `core/data/user/release-upgrade.spec.ts` es un spec sin fichero hermano (prueba el recorrido entre versiones).
 
+- Borrados 7 `.scss` de 0 bytes (calendar-form, marks-page, priority-field, unsaved-notice, news-form, news-page, field-error) y su `styleUrl`. Ni Stylelint ni `check-bem` exigen un `.scss` por componente. Choca con arquitectura §9 («cada componente conserva su `.scss`, aunque esté vacío»), línea 248, sin actualizar.
+
 ## Pendiente
 
 - [ ] Arreglos y explicaciones que pida la persona.

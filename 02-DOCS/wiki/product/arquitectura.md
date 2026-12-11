@@ -245,7 +245,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 - Mixins en `shared/styles/_mixins.scss`: `flex`, `plain-list`, `separated` y `from-medium`. Se importan con `@use 'mixins';`.
 - Bloques BEM globales en `src/styles.scss` para piezas con el mismo papel en varias páginas (`back-link`, `notice`), junto a la base global por etiqueta.
 - Estilos compartidos de página/lista/modal en `shared/styles/feature-*.scss`.
-- Cada componente conserva su `.scss` (aunque esté vacío).
+- Un componente tiene `.scss` solo si lo necesita; no se deja un fichero vacío.
 - Lo transversal no se repite en los componentes: un valor o patrón que aparece dos veces o más pasa a token, variable, mixin o bloque global (§10.8). Un valor propio de un solo componente se queda en él; si se repite dentro del componente, como variable SCSS local.
 - Nada de clases de utilidad del tipo «una clase, una propiedad»; lo transversal se comparte con mixins.
 

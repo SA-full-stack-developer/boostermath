@@ -11,7 +11,6 @@ import { CALENDAR_FORM_SCHEMA, CalendarForm as Fields, calendarRules } from '../
   selector: 'app-calendar-form',
   imports: [FormField, OwnForm, TextField, TranslatePipe],
   templateUrl: './calendar-form.html',
-  styleUrl: './calendar-form.scss',
 })
 export class CalendarForm {
   readonly date = input('');

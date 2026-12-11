@@ -12,7 +12,6 @@ export interface PriorityChange {
   selector: 'app-priority-field',
   imports: [FieldError],
   templateUrl: './priority-field.html',
-  styleUrl: './priority-field.scss',
   host: {
     '(document:pointerdown)': 'press()',
     '(document:pointerup)': 'release()',
