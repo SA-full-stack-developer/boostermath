@@ -14,7 +14,7 @@ basado_en:
 # Arquitectura objetivo — BoosterMath Angular 22
 
 > [!info] Principio rector
-> Copiamos del kit de Sanitas y de `ui-catalog-master` **la forma**, no el dominio: capas `core / shared / features`, **schemas** que generan tipos y mapeos, **motores inyectables** para listas y formularios, **stores** por feature y **UI reutilizable** propia (ADR-034). El dominio TCG (productos, precios, hallazgos, expansiones) es nuestro.
+> Copiamos del kit de Sanitas y de `ui-catalog-master` **la forma**, no el dominio: capas `core / shared / features`, **schemas** de formulario que dan los tipos, **formularios con Signal Forms** (ADR-039), un **store** del catálogo, un **servicio editor** por feature y **UI reutilizable** propia (ADR-034). El dominio TCG (productos, precios, hallazgos, expansiones) es nuestro.
 
 Documento principal: [Documentación](documentacion.md) · Inventario actual: [App actual](app-actual.md) · SEO: [SEO y GEO](seo-geo.md) · Decisiones: [Decisiones](../sdd/decisions.md).
 
@@ -60,63 +60,29 @@ features/<feature>/
 - La lógica pura y los datos viven en `core/data`; la feature solo los compone.
 - Los ficheros de apoyo compartidos por varios componentes de la feature (`product-query`, `list-focus`) van en la raíz de la feature.
 
-## 3. Motores reutilizables
+## 3. Formularios y schemas
 
-### 3.1 `injectFeatureList`
+### 3.1 Formularios
 
-Adaptación de `injectMasterList` de `ui-catalog-master`:
+- Se usan Signal Forms de `@angular/forms/signals` (ADR-039): `form(model, rules)` y `submit`.
+- El modelo del formulario es un `signal` o `linkedSignal` del componente; las reglas viven en `<feature>.types.ts`.
+- El guardado pasa por el servicio `<feature>-editor.ts` y el resultado por `SaveOutcome` (`shared/ui/form/save-notice`).
+- No hay motores genéricos de lista ni de formulario: lo común vive en `shared/ui` y en funciones puras de `core/data`.
 
-```ts
-protected readonly list = injectFeatureList({
-  domain: DomainName.products,
-  i18nPrefix: 'products',
-  toParams: ({ criteria, page, sort }) => ({ ... }),
-  resource: (params) => this._store.listResource(params),
-  formModal: ProductFormModal,
-  modalInputs: (row) => ({ product: row, productId: row.id }),
-  deleteFn: (row) => this._api.delete(row.id),
-});
-```
+### 3.2 Schemas
 
-Devuelve: `page`, `resource`, `setPage`, `changeSort`, `openFormModal`, `deleteAction`, `clearFilters`.
-
-### 3.2 `injectFeatureForm`
-
-Adaptación de `injectMasterForm`:
-
-```ts
-protected readonly formStore = injectFeatureForm({
-  i18nPrefix: 'products',
-  schema: PRODUCT_FORM_SCHEMA,
-  id: this.productId,
-  fallback: this.product,
-  byId: (id) => this._store.byIdResource(id),
-  create: (body) => this._api.create(body),
-  update: (id, body) => this._api.update(id, body),
-  rules: (path) => {
-    required(path.name);
-    required(path.packs);
-  },
-});
-```
-
-Devuelve: `form`, `model`, `isUpdateMode`, `isLoading`, `initialData`.
-
-### 3.3 Schemas
-
-- `FORM_SCHEMA` y `FILTER_SCHEMA` son `as const satisfies`.
-- De ellos se derivan tipos (`FormValueFrom`, `FormRequestFrom`, `FilterValueFrom`) y mapeos (`formDefaults`, `formToRequest`, `filterToParams`).
-- **No** se duplican interfaces a mano.
-- Las reglas de validación van en `rules`, no en el schema.
-- Los schemas son ideales para **CRUD de productos, hallazgos, expansiones y juegos**. La lógica de precio y rachas no es un formulario: va en funciones puras de `core/domain/pricing`.
+- `<FEATURE>_FORM_SCHEMA` es el objeto con los valores iniciales del formulario.
+- De él se derivan los tipos (`typeof`), sin duplicar interfaces a mano.
+- Las reglas de validación van en `<feature>Rules`, no en el schema.
+- La lógica de precio y rachas no es un formulario: va en funciones puras de `core/data/product`.
 
 ## 4. Estado
 
-- Un `signalStore` por feature (`providedIn: 'root'` o a nivel de ruta si el ciclo de vida lo pide).
+- Un store de signals para el catálogo (`CatalogStore`) y un servicio `<feature>-editor.ts` por feature para lo editable. Son `@Service()`; no se usa NgRx.
 - Estado derivado con `computed`; estado editable derivado con `linkedSignal`.
 - Lecturas con `rxResource` / `httpResource`: `httpResource` para un solo fichero; `rxResource` cuando se combinan varias peticiones.
 - `hasValue()` antes de `value()`.
-- Mutaciones con `rxMethod` o métodos async; tras éxito, `reload()` del resource.
+- Mutaciones con métodos del servicio editor; tras éxito, `reload()` del resource si aplica.
 - Estado de UI efímero (modal abierto, pestaña) en signals del componente, no en el store.
 - Prohibido `BehaviorSubject`/`Subject` para estado. Suscripciones con `takeUntilDestroyed`.
 
@@ -126,7 +92,7 @@ La app actual mezcla catálogo (JSON remoto) y datos de usuario (`localStorage`)
 
 ```mermaid
 flowchart LR
-    UI[Componentes] --> STORE[signalStore]
+    UI[Componentes] --> STORE[Store / editor]
     STORE --> REPO[Repository]
     REPO --> CAT[CatalogRepository]
     REPO --> USER[UserDataRepository]
@@ -310,9 +276,8 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 | --- | --- |
 | Un dominio = tabla + filtros + modal | Una feature = página + filtros + formulario/modal |
 | `DomainName` | `FeatureName` o rutas estáticas |
-| `FILTER_SCHEMA` / `FORM_SCHEMA` | Igual, para productos, hallazgos, expansiones y juegos |
-| `injectMasterList` | `injectFeatureList` |
-| `injectMasterForm` | `injectFeatureForm` |
+| `FILTER_SCHEMA` / `FORM_SCHEMA` | `<FEATURE>_FORM_SCHEMA` con valores iniciales; reglas con Signal Forms |
+| `injectMasterList` / `injectMasterForm` | No se copian: servicio `<feature>-editor.ts` y componentes de `shared/ui` |
 | `FilterPanel` | `FilterPanel` base |
 | `remoteOptions` / `localOptions` | Igual para autocompletes |
 | Stores generados desde OpenAPI | Repositorios JSON/localStorage; fase 2 API |
@@ -436,7 +401,7 @@ core/seo/
 
 - [ ] `core` no importa `features`.
 - [ ] Ninguna feature importa otra feature.
-- [ ] Todos los formularios y filtros se declaran con schema.
+- [ ] Todos los formularios se declaran con schema y reglas en `<feature>.types.ts`.
 - [ ] Toda lectura pasa por store/repositorio; no hay `HttpClient` en componentes.
 - [ ] Toda la lógica de precio está en funciones puras con tests.
 - [ ] `shared/ui` no tiene lógica de dominio.
