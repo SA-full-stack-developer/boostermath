@@ -50,14 +50,15 @@ src/app/
 
 ```text
 features/<feature>/
-  <feature>.types.ts        FORM_SCHEMA, FILTER_SCHEMA, tipos inferidos, modelo de respuesta
-  <feature>.api.ts          servicio HttpClient (o repositorio)
-  <feature>.store.ts        signalStore
-  <feature>.routes.ts       rutas estáticas
-  feat/<feature>-page/      contenedor (usa injectFeatureList)
-  ui/<feature>-form/        formulario (usa injectFeatureForm)
-  ui/<feature>-filter/      filtros (usa FILTER_SCHEMA)
+  <feature>.types.ts        esquemas de formulario y tipos inferidos
+  <feature>-editor.ts       servicio de la feature: lectura y escritura sobre core/data
+  <feature>-page/           contenedor de la ruta
+  <feature>-form/           formulario
 ```
+
+- El servicio `<feature>-editor.ts` va junto a las carpetas de componentes, no dentro de una de ellas, porque lo usan la página y el formulario. Se declara con `@Service()` y delega en `core/data`.
+- La lógica pura y los datos viven en `core/data`; la feature solo los compone.
+- Los ficheros de apoyo compartidos por varios componentes de la feature (`product-query`, `list-focus`) van en la raíz de la feature.
 
 ## 3. Motores reutilizables
 
