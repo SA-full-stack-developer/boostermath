@@ -17,11 +17,11 @@ Contexto: $ARGUMENTS
 
 ## Descubrir el vault y el mapa
 
-- Vault por defecto: `/home/theblack/Descargas/Obsidian/Proyectos/Booster Math Angular 22`.
+- Carpeta del vault: la variable de entorno `BOOSTERMATH_VAULT`, distinta en cada equipo.
 - Carpeta de salida: `Guia de codigo/`.
 - Mapa generado: `Guia de codigo/.code-map/map.json`.
 - El script detecta la raíz real del vault (la carpeta que contiene `.obsidian`) y escribe las rutas `file:` de los canvas relativas a esa raíz. No las cambies a mano.
-- Si el vault no existe, no lo inventes: avisa y muestra qué no se pudo actualizar.
+- Si la variable está vacía o la carpeta no existe, no lo busques ni lo inventes: para y avisa.
 
 ## Lee, en este orden
 

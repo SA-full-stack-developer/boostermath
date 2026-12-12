@@ -42,7 +42,7 @@ Ejemplo actual: rama `feature/bootstrap` → slug `bootstrap`.
 - Se ejecuta antes de la PR: si la rama no está integrada, escribe «lista para integrar», sin número de PR.
 - En modo `all`, actualiza cada progreso y luego consolida el estado en `02-DOCS/wiki/index.md`.
 - Actualiza la documentación canónica solo si hay un cambio real: `02-DOCS/wiki/index.md`, `02-DOCS/wiki/sdd/decisions.md`, `02-DOCS/wiki/sdd/todo.md` y `02-DOCS/wiki/product/*.md`.
-- Sincroniza el vault de Obsidian en `/home/theblack/Descargas/Obsidian/Proyectos/Booster Math Angular 22/`:
+- Sincroniza el vault de Obsidian. Su carpeta es el valor de la variable de entorno `BOOSTERMATH_VAULT`, distinta en cada equipo. Léela antes (`echo "$BOOSTERMATH_VAULT"`). Si está vacía o la carpeta no existe, salta todo el espejo, dilo al terminar y no escribas fuera del repositorio. Correspondencia:
   - `02-DOCS/wiki/index.md` → `00 - Indice.md`
   - `02-DOCS/wiki/product/documentacion.md` → `Documentacion.md`
   - `02-DOCS/wiki/product/arquitectura.md` → `Arquitectura.md`
@@ -59,7 +59,7 @@ Ejemplo actual: rama `feature/bootstrap` → slug `bootstrap`.
 - Si hay ideas en `02-DOCS/inbox/`, menciónalas como pendientes. No las incorpores a la spec, al plan ni al TO-DO sin aprobación.
 - No modifiques `specs/`, `plans/` ni `analysis/`: son artefactos de Claude Code. Solo los lees.
 - No toques `old/`, código, dependencias ni configuración.
-- Si el vault no existe, no lo inventes: avisa y muestra qué archivos no se pudieron sincronizar.
+- Si no hay vault, no lo busques ni lo inventes: avisa y muestra qué archivos no se pudieron sincronizar.
 
 ## Al terminar, muestra
 
