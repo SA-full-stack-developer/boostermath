@@ -333,6 +333,39 @@ describe('StorageService', () => {
       },
     );
 
+    it('AC11 loses nothing when no write is accepted', () => {
+      localStorage.setItem(KEY, VALID);
+      localStorage.setItem(OTHER, VALID);
+      const notes = open();
+      fill();
+      expect(saveAll()).toBe(false);
+      expect({ ...localStorage }).toEqual({ [KEY]: VALID, [OTHER]: VALID });
+      expect(notes.value()).toEqual(['kept']);
+    });
+
+    it('AC11 puts back a shrunk key once the grown ones leave room', () => {
+      const before = { [KEY]: 'long text', [OTHER]: 'x', third: 'y' };
+      for (const [key, text] of Object.entries(before)) localStorage.setItem(key, text);
+      const write = Storage.prototype.setItem;
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+        this: Storage,
+        key,
+        text,
+      ) {
+        const rest = Object.entries(localStorage).filter(([name]) => name !== key);
+        const size = rest.reduce((total, [, saved]) => total + String(saved).length, text.length);
+        if (size > 11) throw new DOMException('full', 'QuotaExceededError');
+        write.call(this, key, text);
+      });
+      const writes = new Map([
+        [KEY, 's'],
+        [OTHER, 'longer'],
+        ['third', 'too long to fit'],
+      ]);
+      expect(TestBed.inject(StorageService).saveAll(writes)).toBe(false);
+      expect({ ...localStorage }).toEqual(before);
+    });
+
     it('AC11 fails with a blocked storage', () => {
       block();
       expect(saveAll()).toBe(false);

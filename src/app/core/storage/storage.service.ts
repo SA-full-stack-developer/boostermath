@@ -149,9 +149,17 @@ export class StorageService {
   }
 
   private _restore(previous: ReadonlyMap<string, string | null>) {
-    for (const key of previous.keys()) this._storage.removeItem(key);
-    for (const [key, text] of previous) {
-      if (text !== null) this._storage.setItem(key, text);
+    const pending = [...previous].filter(([key, text]) => !this._putBack(key, text));
+    for (const [key, text] of pending) this._putBack(key, text);
+  }
+
+  private _putBack(key: string, text: string | null) {
+    try {
+      if (text === null) this._storage.removeItem(key);
+      else this._storage.setItem(key, text);
+      return true;
+    } catch {
+      return false;
     }
   }
 
