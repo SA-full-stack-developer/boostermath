@@ -218,6 +218,7 @@ for (const width of WIDTHS) {
       await expect(notice(page)).toContainText(`«${NAME}» se ha movido a Mi juego · Destino.`);
       await expect(item(page, NAME)).toHaveCount(0);
       await expect(count(page)).toHaveText(`${before - 1} productos`);
+      await expect(count(page)).toBeFocused();
       const source = await stored(page, expansionKey('30-aniversario'));
       expect(source.products).toEqual({});
       expect(source.findings).toEqual([]);

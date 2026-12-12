@@ -37,5 +37,8 @@ Rama `feature/product-copy-move`. [Spec](../specs/product-copy-move.md) · [Plan
   - Decisiones: `injectTranslate` (`core/i18n`) para las claves que llegan por dato; `save-notice` la usa porque `check:i18n` fallaba desde T002 (la tubería `translate` pide clave literal); aviso `'blocked'` de página si la tarjeta desaparece por otra pestaña (nota en ADR-059).
   - Trazabilidad: AC1–AC9, AC14 y AC15.
   - Riesgo sobre el diff: sin calcular. Revisión por tarea pendiente, en dos trozos.
-  - Pendiente de decidir: `StorageService._restore` borra las claves antes de reescribirlas; si el almacenamiento rechaza toda escritura, pierde la clave ya tocada y lanza. No se cambia en T003.
-- Siguiente: T004.
+  - El fallo de `StorageService._restore` que quedaba pendiente se corrigió en `8d7e569`.
+- Arreglos de revisión: `8d7e569` (la vuelta atrás no pierde claves), `5a59dc2` (el aviso se borra al cambiar de expansión), `5630167` (destino borrado sin id a la vista), `d2ded1d` (nombres largos sin scroll horizontal). Cada uno con prueba en rojo antes.
+- T004 hecha: `e2e/product-copy-move.a11y.spec.ts`, foco al recuento en AC3, capturas y [verificación](../verifications/product-copy-move.md).
+  - `npm run check`: se detiene en `check:e2e` por `e2e/calendar.spec.ts:140` (292 en verde); `check:a11y` 69, `check:meta`, `check:ids` y `check:dup` 0; `check:secrets` no ejecutado (gitleaks sin win32_x64).
+- Siguiente: `/documentar product-copy-move` (lo lanza el coordinador), cierre (verify y refutadores) y PR.

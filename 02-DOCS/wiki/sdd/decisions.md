@@ -1014,6 +1014,8 @@ actualizado: 2026-12-10
 
 **Nota de `implement` (2026-12-12):** si otra pestaña borra el producto o lo saca de la vista, la tarjeta y su formulario desaparecen antes de poder confirmar; el formulario deja entonces el aviso `'blocked'` en la cabecera de la página (AC8).
 
+**Nota de revisión (2026-12-12):** si `saveAll` falla, la vuelta atrás sobrescribe sin borrar antes (solo borra las claves que no existían), ignora las escrituras rechazadas y reintenta una vez, para que las que encogen dejen sitio a las que crecen. Un destino borrado con el formulario abierto se muestra como «Ya no disponible», nunca con su id.
+
 ---
 
 ## Plantilla para nuevas decisiones
