@@ -14,7 +14,10 @@ export interface PriceSettings extends Pick<PriceInput, 'ideal' | 'max'> {
   readonly rates: Readonly<Record<string, number>>;
 }
 
-export function pvpInEuros({ pvp }: PricedProduct, { rates }: PriceSettings) {
+export function pvpInEuros(
+  { pvp }: Pick<PricedProduct, 'pvp'>,
+  { rates }: Pick<PriceSettings, 'rates'>,
+) {
   if (!pvp) return null;
   const rate = pvp.currency === 'EUR' ? 1 : rates[pvp.currency];
   return isPositive(rate) && isPositive(pvp.amount) ? pvp.amount / rate : null;
