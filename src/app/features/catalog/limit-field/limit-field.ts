@@ -1,5 +1,6 @@
 import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { formatAmount, parsePrice } from '@core/domain/pricing/price-format';
+import { keptText } from '@core/utils/kept-text';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
@@ -25,7 +26,7 @@ export class LimitField {
       isReadOnly: this.isReadOnly(),
     }),
     computation: ({ value }, previous?: { value: string }) =>
-      previous && parsePrice(previous.value) === value ? previous.value : formatAmount(value),
+      keptText(previous?.value, value, parsePrice, formatAmount),
   });
   private readonly _error = computed(() => {
     const value = parsePrice(this.text());

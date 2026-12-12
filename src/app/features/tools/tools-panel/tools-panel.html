@@ -1,0 +1,83 @@
+<app-form-modal [heading]="'common.tools' | translate" (closed)="closed.emit()">
+  <div class="form-actions">
+    <button type="button" class="button" (click)="closed.emit()">
+      {{ 'common.form.close' | translate }}
+    </button>
+  </div>
+  <h3 class="tools-panel__heading">{{ 'tools.calculator.heading' | translate }}</h3>
+  <div class="tools-panel__fields">
+    <app-select-field
+      class="tools-panel__wide"
+      [label]="'tools.calculator.expansion' | translate"
+      [options]="expansions().ids"
+      [labels]="expansions().labels"
+      [value]="editor.expansionId()"
+      (valueChange)="editor.expansionId.set($event)"
+    />
+    @let limits = editor.limits();
+    <p class="tools-panel__limits">
+      {{ 'tools.calculator.ideal' | translate }} {{ limits.ideal | appAmount }}
+      {{ 'common.euro' | translate }} · {{ 'tools.calculator.max' | translate }}
+      {{ limits.max | appAmount }} {{ 'common.euro' | translate }}
+    </p>
+    <app-text-field [label]="'tools.calculator.packs' | translate" [formField]="entry.packs" />
+    <app-text-field [label]="'tools.calculator.price' | translate" [formField]="entry.price" />
+  </div>
+  <p class="tools-panel__result" role="status">
+    @let calculation = editor.calculation();
+    @if (calculation?.kind === 'per-pack') {
+      <span>
+        {{ calculation.pricePerPack | appAmount }} {{ 'tools.calculator.perPack' | translate }}
+      </span>
+      @if (calculation.verdict) {
+        <app-status-tag [verdict]="calculation.verdict" />
+      }
+    }
+  </p>
+
+  <h3 class="tools-panel__heading">{{ 'tools.converter.heading' | translate }}</h3>
+  <div class="tools-panel__fields">
+    <app-text-field [label]="'tools.converter.amount' | translate" [formField]="entry.amount" />
+    <app-select-field
+      [label]="'tools.converter.currency' | translate"
+      [options]="currencies"
+      [formField]="entry.currency"
+    />
+  </div>
+  <p class="tools-panel__result" role="status">
+    @let euros = editor.conversion();
+    @if (euros !== null) {
+      {{ euros | appAmount }} {{ 'common.euro' | translate }}
+    }
+  </p>
+
+  <h3 class="tools-panel__heading">{{ 'tools.rates.heading' | translate }}</h3>
+  @if (!editor.canEditRates()) {
+    <p class="notice">{{ 'tools.rates.readOnly' | translate }}</p>
+  }
+  <div class="tools-panel__rates">
+    @for (rate of rateFields(); track rate.currency) {
+      @let errorId = 'tools-rate-' + rate.currency;
+      <div>
+        <label class="short-field">
+          {{ rate.currency }}
+          <input
+            #input
+            class="short-field__input tools-panel__input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [formField]="rate.field"
+            [attr.aria-invalid]="rate.messages.length > 0"
+            [attr.aria-describedby]="rate.messages.length ? errorId : null"
+            (input)="writeRate(rate.currency, input.value)"
+          />
+        </label>
+        <app-field-error [errorId]="errorId" [messages]="rate.messages" />
+      </div>
+    }
+  </div>
+  <app-save-notice [result]="saveResult()" />
+  <p class="tools-panel__note">{{ editor.ratesNote() }}</p>
+  <p class="tools-panel__note">{{ 'tools.rates.scope' | translate }}</p>
+</app-form-modal>
