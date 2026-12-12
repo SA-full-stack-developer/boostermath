@@ -102,6 +102,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: herramientas](sdd/specs/tools.md) | Calculadora libre y conversor a euros en un panel transversal, con tipos de cambio únicos (aprobada) |
 | [Plan: herramientas](sdd/plans/tools.md) | Tipos únicos calculados en `CatalogStore`, panel con `@defer` en el armazón, seis pasos, una PR por paso (aprobado en piloto automático) |
 | [Análisis: herramientas](sdd/analysis/tools.md) | Cruce previo a implementar: pasa, con cinco hallazgos medios y la entrega por preguntar |
+| [Progreso: herramientas](sdd/progress/tools.md) | PR 1 (T001, núcleo de tipos) revisada y lista para integrar; T002-T007 pendientes |
 | [Spec: calendario y noticias](sdd/specs/calendar-news.md) | Calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto (aprobada) |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | Lógica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
 | [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementación, verificación y revisión de cierre hechas; integrada en `develop` (PR #31) |
@@ -164,6 +165,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `angular-22`: regla de la última versión estable de Angular (ADR-051, arquitectura §10.12, `REVIEW.md`), `@Service()` en los servicios, `strictUnclaimedEventNames` y `strictUnknownElements` activadas, `injectAsync` medido y descartado, `@defer` con precarga en los formularios de edición y fundido entre páginas con `withViewTransitions`; verificación PASS (sin mirar Firefox, Safari ni a ojo). Integrado en `develop` (PR #29, merge `bd23215`).
 - FTD `todo-al-dia`: puesta al día de `sdd/todo.md` contra specs, PR integradas y código; notas de lo que sigue abierto en 1.0, 1.2, 1.11, 1.13 y 1.14, y `product-copy-move` en el orden; solo documentos, sin ejecutar pruebas. Integrado en `develop` (PR #32).
 - `revision-codigo`: rama local `feature/revision-codigo` sin push ni PR. Incluye la auditoría de cobertura y de duplicados, `core/data` por tema (ADR-055), la comprobación de ids del catálogo (O10), la de código repetido (O11, ADR-056), la regla de no perder datos al actualizar y el borrado de `.scss` vacíos, `shared/ui` por temas y la arquitectura alineada con el código. `npm run check` completo en verde (11 pasos, 829 tests); lista para integrar.
+- `tools`: en curso en `feature/tools`, una PR por paso. T001 (núcleo de tipos en `core/data/rates`, `parsePrice(text, decimals)`, `formatRate`, `UserDataRepository.rates` y `PVP_CURRENCIES`) implementada, revisada y documentada; PR 1 lista para integrar. T002–T007 pendientes.
 
 ## Orden de lectura para el agente
 

@@ -85,7 +85,7 @@ status: approved-autopilot
 Todas las pantallas: CatalogStore.view(expansion) ── usa rates() ──> PVP en €, filtros, orden, marcas
 ```
 
-- **`core/data/rates/rates.ts`** (interno, puro) — monedas, definición de la clave `RATES`, validación de un tipo, y el cálculo de los tipos efectivos a partir de listas ya ordenadas. No importa `catalog` ni `library` (evita ciclos).
+- **`core/data/rates/rates.ts`** (interno, puro) — monedas, definición de la clave `RATES`, validación de un tipo, y el cálculo de los tipos efectivos a partir de listas ya ordenadas. De `catalog` solo importa la constante `DEFAULT_RATES`; no importa el store, el repositorio ni `library` (evita ciclos).
 - **`CatalogStore`** (interno) — gana `rates` y `ratesNote` (computed) y pasa `rates()` a `viewExpansion`. Es quien ordena las expansiones por lanzamiento y las une con los datos del usuario.
 - **`viewExpansion`** — deja de mezclar `expansion.rates` con `data.rates`; recibe los tipos efectivos.
 - **`features/tools/tools-editor.ts`** (interno, `@Service()`) — estado de la herramienta que sobrevive a cerrar el panel y a cambiar de página; resultados derivados; guardado de un tipo.
@@ -275,7 +275,7 @@ Las órdenes `npx` las ejecuta el `developer`, no el coordinador. El riesgo es p
 
 **T001 — Interfaces** (§3 `core/data/rates`, `price-format`; §0 Datos)
 - Consumes: `DEFAULT_RATES` (`core/data/catalog/catalog.ts`, sin cambios); `StoredDefinition`; `StorageService.open`.
-- Produces: `RATE_CURRENCIES`, `RateCurrency`, `RATES`, `parseRate(text) -> number | null`, `effectiveRates(reference, inherited, edits)`, `withRate(saved, currency, value)`, `parsePrice(text, decimals = 2)`, `formatRate(value) -> string`, `UserDataRepository.rates`. `core/data/rates` no importa `catalog` ni `library`.
+- Produces: `RATE_CURRENCIES`, `RateCurrency`, `RATES`, `parseRate(text) -> number | null`, `effectiveRates(reference, inherited, edits, published)`, `withRate(saved, currency, value)`, `parsePrice(text, decimals = 2)`, `formatRate(value) -> string`, `UserDataRepository.rates`. `core/data/rates` no importa el store, el repositorio ni `library`; de `catalog` solo la constante `DEFAULT_RATES`.
 
 **T002 — Interfaces** (§3 `library-view`, `expansion-view`, `CatalogStore`; §4)
 - Consumes: lo de T001.

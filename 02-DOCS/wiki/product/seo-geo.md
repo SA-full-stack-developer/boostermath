@@ -6,7 +6,7 @@ tags:
   - prerender
   - json-ld
 estado: aprobada
-actualizado: 2026-12-07
+actualizado: 2026-12-12
 ---
 
 # SEO y GEO — BoosterMath
@@ -46,8 +46,7 @@ Detalle completo en [App actual](app-actual.md) §10.
 ### 3.1 Públicas
 
 ```text
-/                              es · inicio + calculadora
-/calculadora                   es · herramienta principal
+/                              es · inicio
 /juegos/:game                  es · hub de juego
 /juegos/:game/:expansion       es · ficha de expansión
 /glosario                      es
@@ -55,6 +54,8 @@ Detalle completo en [App actual](app-actual.md) §10.
 /metodologia                   es
 /sobre                         es
 ```
+
+La ruta `/calculadora` prevista en ADR-021 queda diferida a `seo-geo-base` (ADR-058): en `tools` la calculadora y el conversor son un panel transversal sin ruta propia. Si se recupera, se añade aquí y al `sitemap`.
 
 ### 3.2 Privadas (`noindex`)
 
@@ -212,7 +213,7 @@ Medidas:
 | Fase | Entregable |
 | --- | --- |
 | 1 | Prerender, rutas, metadatos, canonical, JSON-LD, sitemap, robots, noindex, CWV |
-| 1 | Calculadora y fichas de juego/expansión indexables |
+| 1 | Calculadora (ruta diferida a `seo-geo-base`, ADR-058) y fichas de juego/expansión indexables |
 | 2 | Glosario, FAQ y metodología ampliados |
 | 2 | Guías y comparativas con intención de búsqueda |
 | 2 | Enlaces internos y actualización editorial |
