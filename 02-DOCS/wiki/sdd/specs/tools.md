@@ -7,15 +7,13 @@ timestamp: 2026-12-12T00:00:00Z
 topic: sdd
 slug: tools
 branch: feature/tools
-status: draft
+status: approved
 ---
 
 # Spec — Herramientas
 
-> Slug: `tools` · Status: borrador, pendiente de respuestas (P5 y P6) y de aprobación · Created: 2026-12-12
+> Slug: `tools` · Status: aprobada (2026-12-12) · Created: 2026-12-12 · Decisiones: ADR-057, ADR-058
 > Inherits: [constitution](../constitution.md) · Cubre RF-080 a RF-083 · F15 y F16 de [App actual](../../product/app-actual.md)
-
-Lo que depende de P5 y P6 está redactado con la opción recomendada y puede cambiar.
 
 ## Problem & why
 
@@ -58,7 +56,7 @@ El de `catalog`: quien está ante un precio, en una tienda o en una web, casi si
 
 ## What the user can do
 
-Sin cuenta, desde cualquier página, con una herramienta que es parte del marco de la app, como el menú (P5):
+Sin cuenta, desde cualquier página, con un panel que se abre sobre la página desde el botón «Herramientas» de la cabecera. El panel es parte del marco de la app, como el menú, y está montado una sola vez (P5):
 
 - Abrirla y cerrarla sin salir de la página.
 - Elegir la expansión cuyos umbrales Ideal y Máximo dan el veredicto.
@@ -69,7 +67,7 @@ Sin cuenta, desde cualquier página, con una herramienta que es parte del marco 
 
 ## What result they get
 
-Referencia propuesta, pendiente de aprobación. Es un boceto de contenido y orden, no de estilo; el estilo es el de las pantallas ya existentes. Los números son de ejemplo, con Ideal 6 y Máximo 7,50. La forma de abrirla depende de P5.
+Referencia aprobada. Es un boceto de contenido y orden, no de estilo; el estilo es el de las pantallas ya existentes. Los números son de ejemplo, con Ideal 6 y Máximo 7,50. Se abre con el botón «Herramientas» de la cabecera (P5).
 
 ```text
 BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
@@ -94,7 +92,7 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 ## What it must respect
 
 - El cálculo y el veredicto son los de [price-rule](price-rule.md): Compra, Aceptable y Caro, con texto además de color (art. 6.3).
-- Los tipos que el usuario editó, en la app antigua o en la nueva, no se pierden sin más (art. 5.3; cómo se unen, P6).
+- Los tipos que el usuario editó, en la app antigua o en la nueva, no se pierden sin más (art. 5.3). Si hay varios editados para una moneda, queda el de la expansión de lanzamiento más reciente (P6).
 - Cambiar un tipo actualiza el PVP en euros y lo que depende de él en todas las expansiones: fichas, filtros, orden y vistas de marcas.
 - La herramienta está una sola vez en la app y no se reinicia al cambiar de página.
 - El contenido y los avisos de cada página siguen igual con la herramienta cerrada.
@@ -112,7 +110,7 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 
 ## Behaviour
 
-- Main path, herramienta: empieza cerrada. Se abre y se cierra desde el marco de la app, en cualquier página.
+- Main path, herramienta: empieza cerrada. El botón «Herramientas» de la cabecera abre un panel sobre la página, en cualquier página; se cierra con su botón o con Escape.
 - Main path, calculadora: con sobres y precio válidos se ve el precio por sobre y el veredicto según Ideal y Máximo de la expansión elegida. Se recalcula al escribir.
 - Main path, conversor: con un importe válido se ven los euros con dos decimales. Se recalcula al cambiar importe, moneda o tipo.
 - Main path, tipos: un tipo válido se guarda y se aplica al momento en toda la app.
@@ -140,7 +138,7 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 - AC9: Tras cambiar un tipo, el PVP en euros de todas las expansiones con esa moneda usa el valor nuevo.
 - AC10: Tras cambiar un tipo y recargar, el tipo sigue.
 - AC11: Un tipo no válido no se guarda y se explica por qué.
-- AC12: Dado tipos editados por expansión, en la app antigua o en la nueva, tras actualizar quedan unidos según P6.
+- AC12: Dado tipos editados por expansión, en la app antigua o en la nueva, tras actualizar queda, por cada moneda, el editado en la expansión de lanzamiento más reciente.
 - AC13: Si el guardado falla, se informa y la app sigue.
 - AC14: Al cambiar de idioma, cambian los textos sin recargar.
 - AC15: La herramienta se abre, se usa y se cierra solo con teclado, el foco vuelve a donde estaba y pasa la comprobación de accesibilidad.
@@ -152,14 +150,14 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 - **respondida (2026-12-12)** — P2. Tipos de cambio: (b) únicos para toda la app.
 - **respondida (2026-12-12)** — P3. Conversor: (a) convierte a euros y deja editar los cinco tipos.
 - **respondida (2026-12-12)** — P4. Veredicto: (a) umbrales de una expansión elegida en la propia herramienta.
-- **pregunta abierta** — P5. ¿Qué forma tiene? (a, recomendada) botón «Herramientas» en la cabecera que abre un panel sobre la página; (b) bloque plegable bajo la cabecera, siempre presente en la página; (c) botón flotante en una esquina que abre el panel.
-- **pregunta abierta** — P6. Si ya hay tipos editados distintos en varias expansiones, ¿cuál queda? (a, recomendada) por cada moneda, el editado en la expansión de lanzamiento más reciente; (b) ninguno: todos vuelven a la referencia del catálogo, con un aviso; (c) se pregunta al usuario la primera vez.
+- **respondida (2026-12-12)** — P5. ¿Qué forma tiene? Respuesta: (a), montado una sola vez en el armazón. Opciones: (a) botón «Herramientas» en la cabecera que abre un panel sobre la página; (b) bloque plegable bajo la cabecera, siempre presente en la página; (c) botón flotante en una esquina que abre el panel.
+- **respondida (2026-12-12)** — P6. Si ya hay tipos editados distintos en varias expansiones, ¿cuál queda? Respuesta: (a). Opciones: (a) por cada moneda, el editado en la expansión de lanzamiento más reciente; (b) ninguno: todos vuelven a la referencia del catálogo, con un aviso; (c) se pregunta al usuario la primera vez.
 - **suposición tomada** — La referencia única es la más reciente del catálogo (BCE 16/10/2026: CNY 7,524, JPY 177,58, KRW 1499,01, TWD 36,8, HKD 8,8316); los tipos propios de cada expansión del catálogo dejan de usarse. Los archivos no cambian. *Base:* dos expansiones traen la referencia anterior (14/10). *Riesgo:* su PVP en euros cambia unos céntimos.
 - **suposición tomada** — La expansión preelegida es la de la ficha que se está viendo; fuera de una ficha, la última elegida o la primera del primer juego. No se guarda al recargar. *Base:* la app antigua usaba la expansión abierta. *Riesgo:* volver a elegirla.
 - **suposición tomada** — La calculadora libre solo admite euros; para otra moneda se usa el conversor. *Base:* app antigua. *Riesgo:* copiar un número de un campo a otro.
 - **suposición tomada** — Un tipo admite hasta cuatro decimales. *Base:* los datos del catálogo. *Riesgo:* ninguno apreciable.
 - **suposición tomada** — El error de un campo no aparece mientras está vacío. *Base:* la app antigua enseña un guion. *Riesgo:* ninguno apreciable.
-- **decisión diferida** — La ruta pública `/calculadora` prevista en ADR-021 y [SEO/GEO](../../product/seo-geo.md) §3.1: `tools` no la crea; se decide en `seo-geo-base`. Al aprobar la spec se registra en un ADR.
+- **decisión diferida** — La ruta pública `/calculadora` prevista en ADR-021 y [SEO/GEO](../../product/seo-geo.md) §3.1: `tools` no la crea; se decide en `seo-geo-base` (ADR-058).
 - **decisión diferida** — Exportar, importar y borrar los tipos: `import-export`.
 - **decisión diferida** — Hallazgos en otra moneda.
 
@@ -167,3 +165,4 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 
 - 2026-12-12 — Pasada de huecos contra constitución, RF-080 a RF-083, `seo-geo.md` §3, las specs `catalog`, `price-rule` y `findings` y la app antigua. Quedan cuatro preguntas que cambian lo que se construye (P1 a P4); el resto son suposiciones. La app antigua no convierte importes en una pantalla: solo deja editar los tipos y admite «68 CNY» en el PVP, que la app nueva ya cubre con el selector de moneda del producto.
 - 2026-12-12 — El usuario responde P1 a P4. Cambian: herramienta transversal en lugar de página, y tipos únicos en lugar de por expansión. Salen P5 (forma) y P6 (unión de los tipos ya editados).
+- 2026-12-12 — El usuario responde P5 (a: botón «Herramientas» en la cabecera que abre un panel sobre la página, montado una sola vez en el armazón) y P6 (a: por cada moneda, el tipo editado en la expansión de lanzamiento más reciente) y aprueba la spec. Se registran ADR-057 (tipos únicos y unión) y ADR-058 (panel transversal; `/calculadora` diferida a `seo-geo-base`).
