@@ -231,7 +231,7 @@ actualizado: 2026-12-12
 
 ### 1.10 Herramientas
 
-> En curso en `tools`, una PR por paso. T001 (núcleo de tipos) integrada en `develop` (PR #36); T002 (tipos únicos en toda la app) integrada en `develop` (PR #37); T003 (etiqueta de veredicto común) revisada y lista para integrar en `feature/tools-3`. La calculadora libre, el conversor y los tipos editables llegan en T004–T006; T007 (cierre) completa la entrega.
+> En curso en `tools`, una PR por paso. T001 (núcleo de tipos) integrada en `develop` (PR #36); T002 (tipos únicos en toda la app) integrada en `develop` (PR #37); T003 (etiqueta de veredicto común) integrada en `develop` (PR #38); T004 (lógica pura de la calculadora y el conversor) revisada y lista para integrar en `feature/tools-4`. La pantalla del panel llega en T005, los recorridos en T006 y el cierre en T007.
 
 - [ ] Calculadora libre `[CREAR]`
 - [ ] Conversor CNY/JPY/KRW/TWD/HKD → EUR `[CREAR]`

@@ -9,7 +9,7 @@ slug: tools
 
 # Progreso — Herramientas
 
-Ramas `feature/tools` y `feature/tools-2` (integradas) y `feature/tools-3` (en curso). [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
+Ramas `feature/tools`, `feature/tools-2` y `feature/tools-3` (integradas) y `feature/tools-4` (en curso). [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
 
 ## Estado — 2026-12-12
 
@@ -71,14 +71,33 @@ Ramas `feature/tools` y `feature/tools-2` (integradas) y `feature/tools-3` (en c
 - Pendiente de confirmar: no hay informe formal `verifications/tools-*.md`; `rsc risk` no ejecutado; validación visual/manual no registrada.
 - Siguiente paso recomendado: abrir la PR 3 (`feature/tools-3` → `develop`); integrada, T004 en `feature/tools-4`.
 
+## T004 — 2026-12-12 (rama `feature/tools-4`)
+
+- Hecho: `features/tools/tools.types.ts` y `tools-editor.ts` con sus specs (36 tests). Rojo antes (módulos inexistentes); después verde. `npm run check:fast` en 0 (915 tests, cobertura 100 %) y `npm run check:i18n` en 0 (293 claves).
+- Mensajes de error `tools.calculator|converter|rates.*` ya en `es.json`/`en.json`; T005 añade el resto de `tools.*`.
+- L3: `pvpInEuros` pide ahora `Pick<PricedProduct, 'pvp'>` y `Pick<PriceSettings, 'rates'>`.
+- `DEFAULT_LIMITS` (6 y 7,50) en `catalog.ts`, usado también por `library-edit.ts`.
+- La expansión de la URL manda al cambiar de ficha o al volver a ella, aunque el panel esté cerrado; filtrando en la misma ficha o fuera de una ficha se conserva la elegida. Corregido tras la revisión (un should-fix), con dos casos en rojo antes; `check:fast` en 0 (917 tests).
+- Diff: 9 ficheros de código, unas 375 líneas. Sin commit ni push. Revisión tier 1 posterior: ver la actualización de abajo. `rsc risk` no ejecutado.
+
+## Actualización — 2026-12-12 (revisión de T004)
+
+- PR 3 integrada en `develop` (PR #38, merge `559890a`). T003 cerrada; `feature/tools-4` sale de esa integración.
+- T004 revisada: un revisor (tier 1) encontró 1 fallo, la expansión preelegida al volver a una ficha con el panel cerrado; corregido y un verificador confirmó el arreglo. Sin hallazgos abiertos. `rsc risk` no ejecutado.
+- Archivos de T004 (incluye cambios sin commit): `src/app/features/tools/tools.types.ts`, `tools-editor.ts` y sus dos specs (9 ficheros de código), `core/data/catalog/catalog.ts` (`DEFAULT_LIMITS`), `core/data/library/library-edit.ts`, `core/domain/pricing/product-price.ts` (L3) y `core/i18n/es.json`/`en.json`. Unas 375 líneas.
+- Controles: `check:fast` en 0 (917 tests). `check:e2e` y `check:a11y` no ejecutados: la feature aún no tiene pantalla (llega en T005); el fallo previo `e2e/calendar.spec.ts:140` de este Windows sigue fuera de la tarea.
+- Estado: T004 implementada, revisada y documentada en `feature/tools-4`; lista para integrar. Sin commit ni push en esta rama.
+- Pendiente de confirmar: no hay informe formal `verifications/tools-*.md`; validación visual/manual no registrada.
+- Siguiente paso recomendado: abrir la PR 4 (`feature/tools-4` → `develop`); integrada, T005 en `feature/tools-5`.
+
 ## PR por paso
 
 | PR | Rama | Tareas | Estado |
 | --- | --- | --- | --- |
 | 1 | `feature/tools` | T001 | integrada en `develop` (PR #36) |
 | 2 | `feature/tools-2` | T002 | integrada en `develop` (PR #37) |
-| 3 | `feature/tools-3` | T003 | revisada, lista para integrar |
-| 4 | `feature/tools-4` | T004 | pendiente |
+| 3 | `feature/tools-3` | T003 | integrada en `develop` (PR #38) |
+| 4 | `feature/tools-4` | T004 | revisada, lista para integrar |
 | 5 | `feature/tools-5` | T005 | pendiente |
 | 6 | `feature/tools-6` | T006 + T007 | pendiente |
 
