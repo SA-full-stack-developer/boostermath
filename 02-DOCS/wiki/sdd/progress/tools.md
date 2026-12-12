@@ -9,7 +9,7 @@ slug: tools
 
 # Progreso — Herramientas
 
-Rama `feature/tools`. [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
+Ramas `feature/tools` (integrada) y `feature/tools-2` (en curso). [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
 
 ## Estado — 2026-12-12
 
@@ -38,12 +38,28 @@ Rama `feature/tools`. [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
 - Documentación (L2 del análisis): `arquitectura.md` §6 y `seo-geo.md` §3.1 ya no listan `/calculadora`; se anota como ruta diferida a `seo-geo-base` (ADR-058). `sdd/todo.md` §1.10 refleja T001 hecho y el resto pendiente.
 - Siguiente paso recomendado: abrir PR 1 (`feature/tools` -> `develop`) con T001 y la documentación de `tools`; tras integrar, seguir con T002 en `feature/tools-2`.
 
+## T002 — 2026-12-12 (rama `feature/tools-2`)
+
+- Hecho: `viewExpansions`, `viewExpansion(…, rates)`, `CatalogStore.rates`/`ratesNote`/`view`; specs de `library-view`, `expansion-view`, `catalog.store` y `release-upgrade`.
+- Rojo antes (compilación: `viewExpansions` inexistente y aridad de `viewExpansion`); después 47 tests de los cuatro specs. `npm run check:fast` en 0 (879 tests, cobertura 100 %).
+- Cambia una expectativa e2e prevista por ADR-057: `catalog.spec.ts` AC8, «Caja 20 sobres CN» pasa de 48,05 € a 47,85 € (tipo de la expansión más reciente, 7,524).
+- `npm run check:e2e` en este Windows: 250 pasan y falla `e2e/calendar.spec.ts:140` (campo de fecha), también sin los cambios de T002 (comprobado con `git stash`). Es un fallo previo, fuera de la tarea; el done-check no se cumple en esta máquina y CI decide.
+- Sin catálogo cargado, los tipos heredados de las expansiones propias siguen contando.
+
+## Actualización — 2026-12-12 (PR 1 integrada; cierre de T002)
+
+- PR 1 integrada en `develop` (PR #36, merge `853a3cf`). `feature/tools-2` sale de esa integración.
+- T002 implementada y documentada en `feature/tools-2`, revisada (un revisor, 0 hallazgos, aprobada). Controles: `check:fast` en 0; e2e del caso AC8 1/1; sin dependencias nuevas; sin escrituras nuevas de datos; `security-audit` no ejecutada.
+- Archivos tocados por T002 (incluye cambios sin commit): `e2e/catalog.spec.ts`, `src/app/core/data/catalog/catalog.store.ts` y su spec, `src/app/core/data/library/expansion-view.ts` y su spec, `src/app/core/data/library/library-view.ts` y su spec, `src/app/core/data/user/release-upgrade.spec.ts`, y este progreso.
+- Pendiente: no hay informe formal `verifications/tools-*.md`; validación visual/manual no registrada.
+- Siguiente: PR 2 (`feature/tools-2` → `develop`); integrada, T003 en `feature/tools-3`.
+
 ## PR por paso
 
 | PR | Rama | Tareas | Estado |
 | --- | --- | --- | --- |
-| 1 | `feature/tools` | T001 | revisada, lista para integrar |
-| 2 | `feature/tools-2` | T002 | pendiente |
+| 1 | `feature/tools` | T001 | integrada en `develop` (PR #36) |
+| 2 | `feature/tools-2` | T002 | revisada, lista para integrar |
 | 3 | `feature/tools-3` | T003 | pendiente |
 | 4 | `feature/tools-4` | T004 | pendiente |
 | 5 | `feature/tools-5` | T005 | pendiente |
