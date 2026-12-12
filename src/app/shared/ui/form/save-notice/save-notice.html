@@ -8,3 +8,11 @@
     }
   }
 </p>
+<div role="status">
+  @if (success(); as done) {
+    <p class="notice">
+      {{ done.message }}
+      <a [routerLink]="done.link">{{ done.linkLabel }}</a>
+    </p>
+  }
+</div>

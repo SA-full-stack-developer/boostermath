@@ -75,6 +75,15 @@ describe('CatalogEditor', () => {
     expect(editor.createExpansion('pokemon', { name: 'Uno', logo: '' }).id).toBe('uno-2');
   });
 
+  it('AC15 prepares a new expansion without saving it', async () => {
+    const editor = await start();
+    const created = editor.newExpansion('pokemon', { name: 'Uno', logo: '' });
+    expect(created?.id).toBe('uno');
+    expect(created?.library.expansions.map(({ name }) => name)).toEqual(['Uno']);
+    expect(editor.newExpansion('gone', { name: 'Uno', logo: '' })).toBeNull();
+    expect(library()).toBeUndefined();
+  });
+
   it('AC10 changes nothing when it cannot save', async () => {
     const editor = await start();
     editor.createGame(game);

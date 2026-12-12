@@ -1,6 +1,7 @@
 import { SchemaPath, SchemaPathTree, validate } from '@angular/forms/signals';
 import { GameFields } from '@core/data/library/library-edit';
 import { isDay } from '@core/utils/day';
+import { matchName } from '@core/utils/name-key';
 import { isUploadedImage, isWebLink } from '@core/utils/safe-url';
 import { requiredError, requiredNameError } from '@core/validators/required';
 
@@ -62,8 +63,8 @@ export const nameRules = (
     const name = value().trim();
     const error = requiredNameError(name);
     if (error) return error;
-    const key = name.toLocaleLowerCase();
-    return taken().some((other) => other.trim().toLocaleLowerCase() === key)
+    const key = matchName(name);
+    return taken().some((other) => matchName(other) === key)
       ? { kind: 'taken', message: takenMessage }
       : null;
   });

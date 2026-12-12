@@ -22,7 +22,7 @@ import { FindingAction, FindingEntry, FindingList } from '../finding-list/findin
 import { injectPacksLabel } from '../packs-key';
 import { PriorityChange, PriorityField } from '../priority-field/priority-field';
 
-export type ProductAction = 'edit' | 'restore' | 'remove' | 'photo' | 'notes';
+export type ProductAction = 'edit' | 'restore' | 'remove' | 'photo' | 'notes' | 'copy' | 'move';
 
 const MARKS = [
   { mark: 'favorite', labelKey: 'catalog.marks.button.favorite' },
