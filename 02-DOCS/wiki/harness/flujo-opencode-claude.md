@@ -182,7 +182,7 @@ Momento recomendado: después de cerrar `bootstrap` y antes de empezar `price-ru
 
 ## Espejo del vault
 
-Ruta: `/home/theblack/Descargas/Obsidian/Proyectos/Booster Math Angular 22/`
+Ruta: la variable de entorno `BOOSTERMATH_VAULT` de cada equipo. Sin ella, o si la carpeta no existe, el espejo se salta.
 
 | Repo | Vault |
 | --- | --- |
