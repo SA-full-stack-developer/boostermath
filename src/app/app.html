@@ -26,6 +26,14 @@
       }
     </nav>
   }
+  <button
+    class="app__link-button app__tools"
+    type="button"
+    [attr.aria-expanded]="isToolsOpen()"
+    (click)="isToolsOpen.set(true)"
+  >
+    {{ 'common.tools' | translate }}
+  </button>
   <div class="app__languages" role="group" [attr.aria-label]="'common.languages' | translate">
     @for (option of languages; track option) {
       <button
@@ -70,3 +78,12 @@
   }
 </div>
 <router-outlet />
+@defer (when isToolsOpen(); prefetch on idle) {
+  @if (isToolsOpen()) {
+    <app-tools-panel (closed)="isToolsOpen.set(false)" />
+  }
+} @error {
+  @if (isToolsOpen()) {
+    <app-load-error-dialog (closed)="isToolsOpen.set(false)" />
+  }
+}

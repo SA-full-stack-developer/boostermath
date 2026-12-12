@@ -157,6 +157,7 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 - **suposición tomada** — La calculadora libre solo admite euros; para otra moneda se usa el conversor. *Base:* app antigua. *Riesgo:* copiar un número de un campo a otro.
 - **suposición tomada** — Un tipo admite hasta cuatro decimales. *Base:* los datos del catálogo. *Riesgo:* ninguno apreciable.
 - **suposición tomada** — El error de un campo no aparece mientras está vacío. *Base:* la app antigua enseña un guion. *Riesgo:* ninguno apreciable.
+- **suposición tomada** (aprobada por el usuario, 2026-12-12) — Escribir en el panel un tipo igual al que ya se aplica no guarda nada. *Base:* no hay cambio que guardar. *Riesgo:* teclear la referencia no la fija como edición.
 - **decisión diferida** — La ruta pública `/calculadora` prevista en ADR-021 y [SEO/GEO](../../product/seo-geo.md) §3.1: `tools` no la crea; se decide en `seo-geo-base` (ADR-058).
 - **decisión diferida** — Exportar, importar y borrar los tipos: `import-export`.
 - **decisión diferida** — Hallazgos en otra moneda.

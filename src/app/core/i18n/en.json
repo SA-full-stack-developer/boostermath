@@ -14,6 +14,7 @@
     "catalogFailed": "The catalog could not be loaded.",
     "catalogPartial": "Some expansions could not be loaded.",
     "migrationPostponed": "Your data from the previous version is safe, but it could not be moved to this one yet. It will be tried again the next time you open BoosterMath.",
+    "tools": "Tools",
     "verdict": {
       "ok": "Buy",
       "wa": "Acceptable",
@@ -388,13 +389,26 @@
   },
   "tools": {
     "calculator": {
+      "heading": "Price per pack",
+      "expansion": "Expansion",
+      "ideal": "Ideal",
+      "max": "Maximum",
+      "packs": "Packs",
+      "price": "Price €",
+      "perPack": "€/pack",
       "invalidPacks": "Enter a whole number of packs, greater than 0.",
       "invalidPrice": "Enter a price greater than 0, with up to 2 decimals."
     },
     "converter": {
+      "heading": "Convert to euros",
+      "amount": "Amount",
+      "currency": "Currency",
       "invalidAmount": "Enter an amount greater than 0, with up to 2 decimals."
     },
     "rates": {
+      "heading": "Exchange rates (units per euro)",
+      "scope": "They apply to the whole app. They are saved in this browser.",
+      "readOnly": "The catalog did not load: rates are read-only and changes are not saved.",
       "invalid": "Enter a rate greater than 0, with up to 4 decimals."
     }
   }

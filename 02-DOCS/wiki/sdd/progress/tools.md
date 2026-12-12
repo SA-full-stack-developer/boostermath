@@ -9,7 +9,7 @@ slug: tools
 
 # Progreso — Herramientas
 
-Ramas `feature/tools`, `feature/tools-2` y `feature/tools-3` (integradas) y `feature/tools-4` (en curso). [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
+Ramas `feature/tools`, `feature/tools-2`, `feature/tools-3` y `feature/tools-4` (integradas) y `feature/tools-5` (en curso). [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
 
 ## Estado — 2026-12-12
 
@@ -90,6 +90,28 @@ Ramas `feature/tools`, `feature/tools-2` y `feature/tools-3` (integradas) y `fea
 - Pendiente de confirmar: no hay informe formal `verifications/tools-*.md`; validación visual/manual no registrada.
 - Siguiente paso recomendado: abrir la PR 4 (`feature/tools-4` → `develop`); integrada, T005 en `feature/tools-5`.
 
+## T005 — 2026-12-12 (rama `feature/tools-5`)
+
+- Hecho: `features/tools/tools-panel/`, botón «Herramientas» en la cabecera (antes del idioma, como el boceto; oculto sin JavaScript), `@defer` en `app`, textos `common.tools` y `tools.*` en es/en, y `core/utils/kept-text` (usado por el panel y por `LimitField`, nota M5).
+- El panel no llama a `saveRate` si el valor escrito es el tipo efectivo: `commit()` devuelve `blocked` sin cambios y «7,50» tras «7,5» mostraba un aviso falso.
+- El botón «Cerrar» va arriba (como el boceto); abajo repetía el bloque de `load-error-dialog` y fallaba `check:dup`.
+- TDD: `kept-text.spec` en rojo y verde. Recorrido temporal del panel en rojo y verde (teclado, foco, cálculo, 68 CNY, tipo no válido, recarga, catálogo fallido, axe a 360 y 1280 px) y retirado: los e2e definitivos son T006.
+- Controles: `check:fast` en 0 (922 tests), `check:i18n` en 0 (307 claves), `check:a11y` 57/57, `check:meta` en 0. `check:e2e`: 248 pasan y 3 fallan: `calendar.spec.ts:140` (previo) y los dos `CA-07` de `home.spec.ts:101`, que no cuentan el nuevo botón al tabular.
+- Decidido por el usuario: excepción al límite, 13 ficheros de código en la PR 5 (el 13.º, `e2e/home.spec.ts`: `CA-07` tabula una vez más por el botón nuevo); y no guardar un tipo igual al efectivo (anotado en la spec).
+- Controles tras esa línea: `check:fast` en 0; `check:e2e` con un solo fallo, `calendar.spec.ts:140` (previo).
+- Diff: unas 310 líneas. Sin commit ni push.
+
+## Actualización — 2026-12-12 (PR 4 integrada; revisión de T005)
+
+- PR 4 integrada en `develop` (PR #39, merge `04b1d5e`). T004 cerrada; `feature/tools-5` sale de esa integración.
+- T005 revisada: un revisor (tier 1), apto, sin blocker ni should-fix. Estado: implementada, revisada y documentada en `feature/tools-5`; lista para integrar. Sin commit ni push en esta rama. Alcance: 13 ficheros de código, con la excepción ya aprobada por la persona.
+- Controles: `check:fast` en 0 (922 tests). `check:e2e`: 250 pasan y 1 fallo previo de este Windows (`e2e/calendar.spec.ts:140`), fuera de la tarea; CI decide. `check:i18n` en 0 (307 claves), `check:a11y` 57/57 y `check:meta` en 0 según la entrada anterior.
+- Pendientes menores anotados para la PR 6:
+  1. Mientras carga el catálogo, `tools-panel.ts` compara el tipo escrito con el tipo por defecto en vez de con la referencia, y no lo guarda.
+  2. El aviso de fallo al guardar no se limpia al reescribir el tipo que ya se aplica.
+- Pendiente de confirmar: no hay informe formal `verifications/tools-*.md`; `rsc risk` no ejecutado; validación visual/manual no registrada.
+- Siguiente paso recomendado: abrir la PR 5 (`feature/tools-5` → `develop`); integrada, T006 + T007 en `feature/tools-6`, con los dos pendientes menores de arriba.
+
 ## PR por paso
 
 | PR | Rama | Tareas | Estado |
@@ -97,8 +119,8 @@ Ramas `feature/tools`, `feature/tools-2` y `feature/tools-3` (integradas) y `fea
 | 1 | `feature/tools` | T001 | integrada en `develop` (PR #36) |
 | 2 | `feature/tools-2` | T002 | integrada en `develop` (PR #37) |
 | 3 | `feature/tools-3` | T003 | integrada en `develop` (PR #38) |
-| 4 | `feature/tools-4` | T004 | revisada, lista para integrar |
-| 5 | `feature/tools-5` | T005 | pendiente |
+| 4 | `feature/tools-4` | T004 | integrada en `develop` (PR #39) |
+| 5 | `feature/tools-5` | T005 | revisada, lista para integrar |
 | 6 | `feature/tools-6` | T006 + T007 | pendiente |
 
 ## Decision queue

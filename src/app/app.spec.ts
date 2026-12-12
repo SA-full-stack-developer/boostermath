@@ -60,7 +60,7 @@ describe('App', () => {
     return {
       language: document.documentElement.lang,
       tagline: text('main p'),
-      options: texts('header button'),
+      options: texts('header [role="group"] button'),
       current: texts('header [aria-current="true"]'),
       group: element.querySelector('header [role="group"]')?.getAttribute('aria-label'),
       title: document.title,
@@ -110,14 +110,14 @@ describe('App', () => {
 
   it('keeps the chosen button in place so it does not lose the focus', async () => {
     await start('/');
-    const button = element.querySelectorAll('header button')[1];
+    const button = element.querySelectorAll('header [role="group"] button')[1];
     await choose('English');
-    expect(element.querySelectorAll('header button')[1]).toBe(button);
+    expect(element.querySelectorAll('header [role="group"] button')[1]).toBe(button);
   });
 
   it('names each language option in its own language', async () => {
     await start('/');
-    const languages = [...element.querySelectorAll('header button')].map((button) =>
+    const languages = [...element.querySelectorAll('header [role="group"] button')].map((button) =>
       button.getAttribute('lang'),
     );
     expect(languages).toEqual(['es', 'en']);

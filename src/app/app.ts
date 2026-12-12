@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { MARK_VIEWS } from '@core/data/product/marks';
@@ -7,10 +7,12 @@ import { LANGUAGES } from '@core/i18n/language';
 import { LanguageService } from '@core/i18n/language.service';
 import { StartupService } from '@core/startup/startup.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
+import { ToolsPanel } from './features/tools/tools-panel/tools-panel';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe],
+  imports: [LoadErrorDialog, RouterLink, RouterLinkActive, RouterOutlet, ToolsPanel, TranslatePipe],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -20,6 +22,8 @@ export class App {
   protected readonly catalog = inject(CatalogStore);
   protected readonly hasPostponed = inject(StartupService).hasPostponed;
   private readonly _router = inject(Router);
+
+  protected readonly isToolsOpen = signal(false);
 
   protected readonly linkGroups = computed(() => {
     const dictionary = DICTIONARIES[this.languageService.language()];

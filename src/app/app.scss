@@ -40,10 +40,12 @@
   border-color: var(--color-link);
 }
 
+.app__tools {
+  margin-left: auto;
+}
+
 .app__languages {
   @include mixins.flex;
-
-  margin-left: auto;
 }
 
 .app__link-button {
@@ -64,6 +66,7 @@
 }
 
 @media (scripting: none) {
+  .app__tools,
   .app__languages {
     display: none;
   }

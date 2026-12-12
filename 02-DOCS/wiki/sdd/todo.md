@@ -231,7 +231,7 @@ actualizado: 2026-12-12
 
 ### 1.10 Herramientas
 
-> En curso en `tools`, una PR por paso. T001 (núcleo de tipos) integrada en `develop` (PR #36); T002 (tipos únicos en toda la app) integrada en `develop` (PR #37); T003 (etiqueta de veredicto común) integrada en `develop` (PR #38); T004 (lógica pura de la calculadora y el conversor) revisada y lista para integrar en `feature/tools-4`. La pantalla del panel llega en T005, los recorridos en T006 y el cierre en T007.
+> En curso en `tools`, una PR por paso. T001 (núcleo de tipos) integrada en `develop` (PR #36); T002 (tipos únicos en toda la app) integrada en `develop` (PR #37); T003 (etiqueta de veredicto común) integrada en `develop` (PR #38); T004 (lógica pura de la calculadora y el conversor) integrada en `develop` (PR #39); T005 (pantalla del panel, botón «Herramientas» en la cabecera y `core/utils/kept-text`) implementada, revisada y documentada en `feature/tools-5`, lista para integrar, con dos pendientes menores anotados para la PR 6. Los recorridos llegan en T006 y el cierre en T007.
 
 - [ ] Calculadora libre `[CREAR]`
 - [ ] Conversor CNY/JPY/KRW/TWD/HKD → EUR `[CREAR]`
@@ -353,7 +353,7 @@ actualizado: 2026-12-12
 
 ## Orden recomendado de las primeras specs
 
-> `angular-22` (§1.0) está integrada. Del 1 al 9 están integradas en `develop`; la siguiente es `revision-codigo` (lista para integrar en `develop`), y después `tools`.
+> `angular-22` (§1.0) está integrada. Del 1 al 9 están integradas en `develop`; `revision-codigo` está lista para integrar y `tools` está en curso (PR 5 de 6, T005).
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.

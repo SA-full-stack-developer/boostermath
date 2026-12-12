@@ -14,6 +14,7 @@
     "catalogFailed": "No se ha podido cargar el catálogo.",
     "catalogPartial": "Alguna expansión no se ha podido cargar.",
     "migrationPostponed": "Tus datos de la versión anterior siguen a salvo, pero todavía no se han podido pasar a esta. Se volverá a intentar la próxima vez que abras BoosterMath.",
+    "tools": "Herramientas",
     "verdict": {
       "ok": "Compra",
       "wa": "Aceptable",
@@ -388,13 +389,26 @@
   },
   "tools": {
     "calculator": {
+      "heading": "Precio por sobre",
+      "expansion": "Expansión",
+      "ideal": "Ideal",
+      "max": "Máximo",
+      "packs": "Sobres",
+      "price": "Precio €",
+      "perPack": "€/sobre",
       "invalidPacks": "Escribe un número entero de sobres, mayor que 0.",
       "invalidPrice": "Escribe un precio mayor que 0, con hasta 2 decimales."
     },
     "converter": {
+      "heading": "Conversor a euros",
+      "amount": "Importe",
+      "currency": "Moneda",
       "invalidAmount": "Escribe un importe mayor que 0, con hasta 2 decimales."
     },
     "rates": {
+      "heading": "Tipos de cambio (unidades por 1 euro)",
+      "scope": "Valen para toda la app. Se guardan en este navegador.",
+      "readOnly": "El catálogo no se ha cargado: los tipos son de solo lectura y no se guardan cambios.",
       "invalid": "Escribe un tipo mayor que 0, con hasta 4 decimales."
     }
   }

@@ -1,0 +1,46 @@
+@use 'mixins';
+
+.tools-panel__heading {
+  margin-bottom: var(--space-small);
+  font-size: 1rem;
+}
+
+.tools-panel__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-small);
+  align-items: start;
+}
+
+.tools-panel__wide,
+.tools-panel__limits {
+  grid-column: 1 / -1;
+}
+
+.tools-panel__limits {
+  margin: 0;
+}
+
+.tools-panel__limits,
+.tools-panel__note {
+  @include mixins.muted-small;
+}
+
+.tools-panel__result {
+  @include mixins.wrap-row($align: baseline);
+
+  margin: var(--space-small) 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.tools-panel__rates {
+  @include mixins.flex(
+    $gap: var(--space-small) var(--space-medium),
+    $align: flex-start,
+    $wrap: true
+  );
+}
+
+.tools-panel__input {
+  width: 5.5rem;
+}
