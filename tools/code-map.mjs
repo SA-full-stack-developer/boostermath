@@ -4,7 +4,6 @@ import { basename, dirname, extname, join, posix, relative, resolve } from 'node
 import { pathToFileURL } from 'node:url';
 
 export const CODE_DIR = 'Guia de codigo';
-// La carpeta del espejo cambia en cada equipo: no se fija en el repositorio.
 export const DEFAULT_VAULT = process.env.BOOSTERMATH_VAULT?.trim() ?? '';
 export const SCAN_ROOT = 'src/app';
 

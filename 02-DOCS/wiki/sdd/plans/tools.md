@@ -158,7 +158,7 @@ ToolsEditor (@Service)
                                           hasExtras: false, ideal, max }) | null
   conversion: computed → pvpInEuros({ pvp: { amount, currency } }, { ...limits, rates }) | null
   rates, ratesNote: de CatalogStore
-  canEditRates: computed → !catalog.hasFailed()
+  canEditRates: computed → !catalog.isLoading() && !catalog.hasFailed()  (cargando: solo lectura sin aviso; el aviso, solo con hasFailed)
   saveRate(currency, value) -> 'saved' | 'failed' | 'blocked'
     - commit(userData.rates, withRate(...)); 'blocked' si la clave está bloqueada o no cambia
     - precondition: canEditRates(); si no, 'blocked' sin escribir

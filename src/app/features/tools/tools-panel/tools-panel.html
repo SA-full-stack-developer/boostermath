@@ -52,7 +52,7 @@
   </p>
 
   <h3 class="tools-panel__heading">{{ 'tools.rates.heading' | translate }}</h3>
-  @if (!editor.canEditRates()) {
+  @if (editor.hasFailed()) {
     <p class="notice">{{ 'tools.rates.readOnly' | translate }}</p>
   }
   <div class="tools-panel__rates">
@@ -70,7 +70,7 @@
             [formField]="rate.field"
             [attr.aria-invalid]="rate.messages.length > 0"
             [attr.aria-describedby]="rate.messages.length ? errorId : null"
-            (input)="writeRate(rate.currency, input.value)"
+            (change)="writeRate(rate.currency, input.value)"
           />
         </label>
         <app-field-error [errorId]="errorId" [messages]="rate.messages" />

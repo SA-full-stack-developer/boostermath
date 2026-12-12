@@ -82,8 +82,9 @@ export class ToolsPanel {
 
   protected writeRate(currency: RateCurrency, text: string) {
     const value = parseRate(text);
-    if (value !== null && value !== this.editor.rates()[currency]) {
-      this.saveResult.set(this.editor.saveRate(currency, value));
-    }
+    if (value === null) return;
+    this.saveResult.set(
+      value === this.editor.rates()[currency] ? null : this.editor.saveRate(currency, value),
+    );
   }
 }

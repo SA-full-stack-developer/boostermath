@@ -112,6 +112,15 @@ Ramas `feature/tools`, `feature/tools-2`, `feature/tools-3` y `feature/tools-4` 
 - Pendiente de confirmar: no hay informe formal `verifications/tools-*.md`; `rsc risk` no ejecutado; validación visual/manual no registrada.
 - Siguiente paso recomendado: abrir la PR 5 (`feature/tools-5` → `develop`); integrada, T006 + T007 en `feature/tools-6`, con los dos pendientes menores de arriba.
 
+## T006 — 2026-12-12 (rama `feature/tools-6`)
+
+- Hecho: `e2e/tools.spec.ts` (10 casos) y `e2e/tools.a11y.spec.ts` (teclado y axe a 360 y 1280 px), y los dos pendientes de T005: al reescribir el tipo que ya se aplica, el panel limpia el aviso de guardado; los campos de tipos son de solo lectura mientras carga el catálogo.
+- Decidido por el usuario: campos de solo lectura mientras carga (sin el aviso de catálogo fallido), y cambiar de idioma solo con el panel cerrado. El recorrido de AC14 cambia el idioma desde otra pestaña.
+- Revisión de T006: apta. Aplicado: los resultados se comprueban por `role="status"`, se usa `breakStorage` y AC5 sale del título (lo cubre el unitario).
+- Rojo antes: «7,5» saltaba a «7,524» al cargar, el aviso de fallo seguía visible y los campos no eran de solo lectura al cargar.
+- Controles: `check:fast` en 0 (924 tests, cobertura 100 %), `check:i18n` en 0 (307 claves). En este Windows, con los procesos por defecto, `check:e2e` y `check:a11y` sufren caídas por falta de recursos (`ERR_INSUFFICIENT_RESOURCES`); con `--workers=2`: e2e 261 pasan y 1 fallo previo (`calendar.spec.ts:140`), a11y 59/59.
+- Diff: 5 ficheros de código, unas 310 líneas. Sin commit ni push. Revisión y `npm run check` completo (T007) pendientes.
+
 ## PR por paso
 
 | PR | Rama | Tareas | Estado |
@@ -126,3 +135,26 @@ Ramas `feature/tools`, `feature/tools-2`, `feature/tools-3` y `feature/tools-4` 
 ## Decision queue
 
 Vacía.
+
+## Traspaso al cierre (T007), en ventana nueva
+
+- Estado: T001 a T005 integradas en `develop` (PR #36 a #40). T006 revisada (apta; sus should-fix aplicados) y en commit en `feature/tools-6`, sin PR.
+- Falta: antes, `npx ccusage blocks` (por debajo del 30 %, no se empieza); `npm run check` completo; los tres refutadores una sola vez sobre `git diff 3764505...HEAD` (toda la feature, troceado a 400 líneas); rondas 2 y 3 con `finding-verifier`; `documentar tools`; PR 6 contra `develop`.
+- En este Windows, E2E y accesibilidad fallan por recursos con los procesos por defecto: usar `npx playwright test --workers=2`. `e2e/calendar.spec.ts:140` falla siempre aquí y pasa en CI.
+- Lo que aparezca en código ya integrado se corrige en la PR 6, o en `feature/tools-7` si no cabe.
+
+## T007, cierre — 2026-12-12 (rama `feature/tools-6`)
+
+- `npm run check` por pasos, antes de corregir: verde salvo `e2e/calendar.spec.ts:140` (previo de este Windows) y `check:secrets`, no ejecutado (gitleaks sin versión fijada para win32).
+- Panel de cierre, una vez, sobre `3764505...HEAD`: 0 bloqueantes, 7 `should-fix` y 6 menores.
+- Corregido (rojo antes):
+  - Los tipos editados de expansiones propias migradas no se leían (AC12).
+  - El panel guardaba tecla a tecla. Decidido por el usuario: guarda al salir del campo o con Enter.
+  - Comentario en `tools/code-map.mjs` (§10.7).
+  - Huecos de tests: umbrales propios, moneda distinta de CNY, expansión propia más reciente, nota y valor de cada campo de tipo.
+- Ronda 2, un `finding-verifier` sobre el delta: sin defectos.
+- Sin probar: escribir un tipo y pulsar Escape sin salir del campo (probablemente se descarta).
+- Menores anotados, sin corregir: `fxNote` del catálogo en español en la interfaz inglesa (previsto en el plan); `/juegos/pokemon/constructor` pinta el segmento de la URL en el selector con el catálogo parcial o caído; «la más reciente» usa fechas de lanzamiento editables por el usuario; `code-map --validate` sin vault sale 0 sin validar; los tests no cubren el solo lectura en las otras cuatro monedas ni el borrado de la expansión elegida.
+
+- Documentación: `opencode run … documentar` quedó colgado 21 minutos sin escribir nada y se paró. Pendiente en otra PR (`/documentar tools`). `BOOSTERMATH_VAULT` vacía: sin espejo en este equipo.
+- PR 6 abierta (#41) contra `develop`, CI en verde: lista para integrar. La PR 5 (#40) está integrada.

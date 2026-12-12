@@ -60,7 +60,8 @@ export class ToolsEditor {
   });
   readonly rates = this._catalog.rates;
   readonly ratesNote = this._catalog.ratesNote;
-  readonly canEditRates = computed(() => !this._catalog.hasFailed());
+  readonly hasFailed = this._catalog.hasFailed;
+  readonly canEditRates = computed(() => !this._catalog.isLoading() && !this.hasFailed());
 
   readonly calculation = computed(() => {
     const { packs, price } = this.draft();
