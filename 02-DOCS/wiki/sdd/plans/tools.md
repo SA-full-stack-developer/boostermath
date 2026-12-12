@@ -6,12 +6,12 @@ tags: [sdd, plan]
 timestamp: 2026-12-12T12:00:00Z
 topic: sdd
 slug: tools
-status: draft
+status: approved-autopilot
 ---
 
 # Plan — Herramientas
 
-> Spec: [tools](../specs/tools.md) (aprobada 2026-12-12) · Constitución: [constitution](../constitution.md) · Decisiones: ADR-057, ADR-058 · Estado: borrador
+> Spec: [tools](../specs/tools.md) (aprobada 2026-12-12) · Constitución: [constitution](../constitution.md) · Decisiones: ADR-057, ADR-058 · Estado: aprobado en piloto automático (spec aprobada por la persona el 2026-12-12)
 > Actualizado: 2026-12-12
 
 ## 0. Global Constraints
@@ -41,6 +41,7 @@ status: draft
   - Monedas: `CNY`, `JPY`, `KRW`, `TWD`, `HKD`, en ese orden. `DEFAULT_RATES` no cambia (`CNY 7.5, JPY 177.5, KRW 1499, TWD 36.8, HKD 8.83`).
   - Clave nueva `boostermath.v2.rates`, versión 1, `{ edits: { <moneda>: número } }`, inicial `{ edits: {} }`; la abre `UserDataRepository.rates`.
   - Tipos efectivos, de menos a más prioridad: `DEFAULT_RATES` → `rates` de la expansión del catálogo de lanzamiento más reciente → por moneda, `rates` guardado de la expansión de lanzamiento más reciente que lo tenga (catálogo y propias) → `edits`. Solo valores finitos > 0 de las cinco monedas.
+  - Filtrar copias: un valor heredado igual, para su moneda, a una referencia publicada no cuenta. `PUBLISHED_RATES` (constante en `core/data/rates/rates.ts`, con estos valores exactos): `{ CNY: 7.5, JPY: 177.5, KRW: 1499, TWD: 36.8, HKD: 8.83 }` (= `DEFAULT_RATES`, `FX0` de la app antigua), `{ CNY: 7.4925, JPY: 177.58, KRW: 1496.54, TWD: 36.8, HKD: 8.7859 }` (BCE 14/10/2026), `{ CNY: 7.524, JPY: 177.58, KRW: 1499.01, TWD: 36.8, HKD: 8.8316 }` (BCE 16/10/2026); más los `fx` de todas las expansiones del catálogo cargado. Comparación exacta por moneda.
   - «Lanzamiento más reciente»: `releaseDay` descendente (orden de `viewGames`); sin fecha al final; empate: orden del catálogo y después las propias.
   - `boostermath.v2.expansion.<id>` (v1) y `boostermath.v2.library` (v1) no cambian de formato ni de versión; no se borra su `rates`. `ExpansionInfo.rates` de las propias no entra en el cálculo.
   - Tipo válido: número > 0 con hasta 4 decimales, coma decimal, punto de miles opcional. Sobres: entero > 0 (`parseWholeNumber`). Precio e importe: `parsePrice` (hasta 2 decimales, > 0).
@@ -105,9 +106,12 @@ core/data/rates/rates.ts
   RATES: StoredDefinition<{ edits: Record<string, number> }>
     key 'boostermath.v2.rates', version 1, initial { edits: {} }
   parseRate(text) -> number | null          ; > 0, ≤ 4 decimales, coma decimal, miles con punto
-  effectiveRates(reference, inherited[], edits) -> Record<RateCurrency, number>
+  PUBLISHED_RATES: readonly Record<RateCurrency, number>[]   ; las tres de §0, valores exactos
+  effectiveRates(reference, inherited[], edits, published[]) -> Record<RateCurrency, number>
     - reference: Record<string, number> | null   (null → DEFAULT_RATES)
+    - published: PUBLISHED_RATES + fx de las expansiones del catálogo cargado
     - inherited: Record<string, number>[] ordenadas de más a menos reciente; gana la primera con la moneda
+      cuyo valor no coincida con el de esa moneda en ninguna de `published` (filtrar copias)
     - edits gana sobre todo; ignora monedas desconocidas y valores no finitos o ≤ 0
     - postcondition: siempre las cinco monedas, todas > 0
   withRate(saved, currency, value) -> saved'   ; nuevo objeto, no muta
@@ -127,7 +131,8 @@ CatalogStore
   rates: Signal<Record<RateCurrency, number>>
     = effectiveRates(catálogo más reciente?.rates ?? null,
                      viewExpansions(...).map(e => userData.expansion(e.id).value().rates),
-                     userData.rates.value().edits)
+                     userData.rates.value().edits,
+                     [...PUBLISHED_RATES, ...catálogo.expansions.map(e => e.rates)])
   ratesNote: Signal<string>   ; fxNote de la expansión del catálogo más reciente, '' si no hay
   view(expansion) -> viewExpansion(expansion, data, rates())
 
@@ -180,7 +185,7 @@ app
 **Entidades**
 
 - **Tipos guardados** (`boostermath.v2.rates`, nuevo) — `edits` por moneda. Solo lo editado en la herramienta.
-- **Tipos heredados** (`boostermath.v2.expansion.<id>.rates`, existente, solo lectura) — los editados por expansión (hoy vienen de la app antigua).
+- **Tipos heredados** (`boostermath.v2.expansion.<id>.rates`, existente, solo lectura) — los editados por expansión (hoy vienen de la app antigua). Los iguales a una referencia publicada se descartan (filtrar copias).
 - **Referencia** (`fx`/`fxNote` del JSON de cada expansión) — se usa la de la expansión del catálogo de lanzamiento más reciente; hoy `flowing-fists` (Japón 27/11/2026), BCE 16/10: CNY 7,524 · JPY 177,58 · KRW 1499,01 · TWD 36,8 · HKD 8,8316.
 - **Borrador de la herramienta** (memoria, `ToolsEditor`) — sobres, precio, importe, moneda y expansión elegida. No se guarda.
 
@@ -191,7 +196,7 @@ app
 3. `CatalogStore.rates()` se recalcula → `conversion()` del panel y `view()` de cada expansión (PVP en €, filtros, orden, marcas) cambian sin recargar.
 4. Al recargar, `edits.CNY = 7.6` gana a heredados y referencia (AC10).
 
-**Flujo de unión** (AC12): la app antigua tenía CNY 7,6 en `megaevolucion` y 7,8 en `dominio-delta` → tras la migración existente, ambas claves de expansión tienen su `rates` → `viewExpansions` ordena `dominio-delta` (06/11/2026) antes que `megaevolucion` (10/10/2025) → CNY efectivo 7,8 en toda la app. Si el usuario luego edita CNY en el panel, su edición gana.
+**Flujo de unión** (AC12): la app antigua tenía CNY 7,6 en `megaevolucion` y 7,8 en `dominio-delta` → tras la migración existente, ambas claves de expansión tienen su `rates` → `viewExpansions` ordena `dominio-delta` (06/11/2026) antes que `megaevolucion` (10/10/2025) → CNY efectivo 7,8 en toda la app. Si el usuario luego edita CNY en el panel, su edición gana. Si `dominio-delta` tuviera CNY 7,4925 (copia de la referencia del 14/10 que la migración tomó por edición), se descarta y gana 7,6 de `megaevolucion`; si ninguna queda, vale la referencia.
 
 - Consistencia: una sola clave escrita por la feature, con `commit` atómico. La sincronización entre pestañas la da `StorageService`.
 - Impacto en datos: clave nueva v1; ninguna versión sube; nada se borra. `release-upgrade.spec.ts` añade: la clave nueva se lee; datos de expansión con `rates` siguen leyéndose igual; un `boostermath.v2.rates` con versión mayor queda `newer` y bloqueado.
@@ -206,7 +211,7 @@ app
 | AC6, AC7 | unit (`pvpInEuros` ya probado) + e2e | 68 CNY con 7,524 → 9,04 €; cinco monedas en selector y en tipos | — |
 | AC8, AC9, AC10 | unit (`CatalogStore`, `rates`) + e2e | cambiar CNY actualiza conversión y PVP en € de dos expansiones con PVP en CNY; tras recargar sigue | `localStorage` real en e2e; `@testing/storage` en unit |
 | AC11 | unit (`parseRate`, `rateRules`) + e2e | vacío, 0, «x», 5 decimales → error, nada guardado, efectivo sin cambio | — |
-| AC12 | unit (`effectiveRates`, `CatalogStore`) | P6: gana la más reciente por moneda; edición gana a heredado; sin fecha al final; empate por orden; valores ≤ 0 ignorados | datos de expansión sembrados |
+| AC12 | unit (`effectiveRates`, `CatalogStore`) | P6: gana la más reciente por moneda; edición gana a heredado; sin fecha al final; empate por orden; valores ≤ 0 ignorados; heredado igual a cualquiera de `PUBLISHED_RATES` o al `fx` de una expansión del catálogo se descarta, por moneda | datos de expansión sembrados |
 | AC13 | unit (`tools-editor`) | `saveRate` con cuota llena → `'failed'` y aviso; con clave bloqueada → `'blocked'` | `StorageService` falso con fallo |
 | AC14 | e2e | cambio a inglés con el panel abierto: textos en inglés, números con coma | — |
 | AC15 | e2e a11y | abrir con Enter, Tab por los campos, Escape cierra, foco vuelve al botón; axe sin fallos con el panel abierto | — |
@@ -258,12 +263,12 @@ Cada paso cabe en el `review_budget` (≤ 400 líneas, ≤ 12 ficheros).
 
 | ID | [P] | Task | Done-check | Depends-on | Trace | Risk |
 | --- | --- | --- | --- | --- | --- | --- |
-| T001 | [P] | Implement el núcleo de tipos (§6 paso 1): `core/data/rates`, `parsePrice(text, decimals)`, `formatRate`, `UserDataRepository.rates`, `PVP_CURRENCIES`, con TDD | `npx ng test --watch=false --include='src/app/core/data/rates/rates.spec.ts' --include='src/app/core/domain/pricing/price-format.spec.ts'` rojo antes y verde después (heredados por moneda, edición gana, ≤ 0 y no finitos ignorados, 5 decimales rechazados, `parsePrice` con 2 sin cambios); `npm run check:fast` en 0 | — | AC6, AC7, AC11, AC12 | 1 |
-| T002 |  | Wire los tipos únicos en toda la app (§6 paso 2): `viewExpansions`, `viewExpansion(…, rates)`, `CatalogStore.rates`/`ratesNote`/`view`, casos en `release-upgrade.spec.ts`, fixtures, con TDD | `npx ng test --watch=false` sobre `library-view`, `expansion-view`, `catalog.store` y `release-upgrade` rojo antes y verde después (P6 con `dominio-delta` 7,8 sobre `megaevolucion` 7,6; sin fecha al final; empate por orden; PVP en € de dos expansiones; clave nueva y `newer` bloqueada); `npm run check:fast` en 0; `npm run check:e2e` en 0 | T001 | AC9, AC10, AC12 | 1 |
+| T001 | [P] | Implement el núcleo de tipos (§6 paso 1): `core/data/rates`, `parsePrice(text, decimals)`, `formatRate`, `UserDataRepository.rates`, `PVP_CURRENCIES`, con TDD | `npx ng test --watch=false --include='src/app/core/data/rates/rates.spec.ts' --include='src/app/core/domain/pricing/price-format.spec.ts'` rojo antes y verde después (heredados por moneda, edición gana, ≤ 0 y no finitos ignorados, copias descartadas: CNY 7,5, 7,4925 y 7,524 heredados no cuentan y 7,6 sí; `PUBLISHED_RATES` con los tres juegos exactos de §0; 5 decimales rechazados, `parsePrice` con 2 sin cambios); `npm run check:fast` en 0 | — | AC6, AC7, AC11, AC12 | 1 |
+| T002 |  | Wire los tipos únicos en toda la app (§6 paso 2): `viewExpansions`, `viewExpansion(…, rates)`, `CatalogStore.rates`/`ratesNote`/`view`, casos en `release-upgrade.spec.ts`, fixtures, con TDD | `npx ng test --watch=false` sobre `library-view`, `expansion-view`, `catalog.store` y `release-upgrade` rojo antes y verde después (P6 con `dominio-delta` 7,8 sobre `megaevolucion` 7,6; `dominio-delta` 7,4925 se descarta y gana 7,6; sin fecha al final; empate por orden; PVP en € de dos expansiones; clave nueva y `newer` bloqueada); `npm run check:fast` en 0; `npm run check:e2e` en 0 | T001 | AC9, AC10, AC12 | 1 |
 | T003 | [P] | Extract `shared/ui/status-tag` y claves `common.verdict.*`; usarlo en `product-item` y `finding-list`; quitar las claves que queden sin uso (§6 paso 3) | `npm run check:fast` y `npm run check:i18n` en 0; `npm run check:e2e` y `npm run check:a11y` en 0 sin cambiar expectativas de `e2e/`; `grep -rn "catalog.product.wa" src/app` sin resultados | — | AC3 | 1 |
-| T004 |  | Implement `tools.types.ts` y `tools-editor.ts` (§6 paso 4), con TDD | `npx ng test --watch=false --include='src/app/features/tools/**/*.spec.ts'` rojo antes y verde después (9/54,00 → 6,00 `ok`; 9/67,50 → 7,50 `wa`; 0, 1,5, -3, «abc» con error y vacío sin error; cambiar expansión cambia límites y no tipos; expansión de la URL; 68 CNY a 7,524 → 9,04; `saveRate` `saved`/`failed`/`blocked`; catálogo fallido → 6/7,5 y no escribe); `npm run check:fast` en 0 | T002 | AC2, AC3, AC4, AC5, AC6, AC8, AC11, AC13 | 1 |
+| T004 |  | Implement `tools.types.ts` y `tools-editor.ts` (§6 paso 4), con TDD | `npx ng test --watch=false --include='src/app/features/tools/**/*.spec.ts'` rojo antes y verde después (9/54,00 → 6,00 `ok`; 9/67,50 → 7,50 `wa`; 0, 1,5, -3, «abc» con error y vacío sin error; cambiar expansión cambia límites y no tipos; expansión de la URL al crear el editor y en cada navegación; fuera de una ficha se conserva la elegida; 68 CNY a 7,524 → 9,04; `saveRate` `saved`/`failed`/`blocked`; catálogo fallido → 6/7,5 y no escribe); `npm run check:fast` en 0 | T002 | AC2, AC3, AC4, AC5, AC6, AC8, AC11, AC13 | 1 |
 | T005 |  | Add `tools-panel`, el botón «Herramientas» del armazón y los textos `tools.*` y `common.tools` (§6 paso 5) | `npm run check:fast` y `npm run check:i18n` en 0; `npm run check:e2e` y `npm run check:a11y` en 0 (sin regresiones en cabecera ni HTML publicado); el panel incluye `app-save-notice`, la nota de la fuente y, con catálogo fallido, campos de tipo de solo lectura con aviso | T003, T004 | AC1, AC2, AC7, AC8, AC11, AC13, AC14, AC15, AC16 | 1 |
-| T006 |  | Add los recorridos `e2e/tools.spec.ts` y `e2e/tools.a11y.spec.ts` (§6 paso 6) y corregir lo que descubran | `npm run check:e2e` y `npm run check:a11y` en 0 con: abrir desde portada y ficha, un solo diálogo, lo escrito sigue tras cerrar y navegar, calcular, convertir 68 CNY → 9,04 €, cambiar CNY con decimales, recargar, PVP en € en dos expansiones, tipo no válido, catálogo fallido con aviso, cambio a inglés con el panel abierto, HTML inicial sin panel; a11y: Enter abre, Tab, Escape, foco al botón, axe sin fallos a 360 y 1280 px | T005 | AC1–AC16 | 1 |
+| T006 |  | Add los recorridos `e2e/tools.spec.ts` y `e2e/tools.a11y.spec.ts` (§6 paso 6) y corregir lo que descubran | `npm run check:e2e` y `npm run check:a11y` en 0 con: abrir desde portada y ficha, un solo diálogo, lo escrito sigue tras cerrar y navegar, la expansión elegida se conserva al ir de una ficha a una página que no es ficha (en otra ficha manda la URL), calcular, convertir 68 CNY → 9,04 €, cambiar CNY con decimales, recargar, PVP en € en dos expansiones, tipo no válido, catálogo fallido con aviso, cambio a inglés con el panel abierto, HTML inicial sin panel; a11y: Enter abre, Tab, Escape, foco al botón, axe sin fallos a 360 y 1280 px | T005 | AC1–AC16 | 1 |
 | T007 |  | All done-checks pass + `npm run check` green | `npm run check` termina con 0; `git diff develop -- package.json package-lock.json` vacío | all | AC1–AC16 | — |
 
 Las órdenes `npx` las ejecuta el `developer`, no el coordinador. El riesgo es previsto y **no calculado**: `rsc risk` no se pudo ejecutar en `tasks` (un hook bloqueó la orden). Se apoya en features anteriores sin rutas de `core/migration/`, secretos ni CI (tier 1). `implement` lo calcula sobre el diff real y ese manda.
@@ -282,10 +287,16 @@ Las órdenes `npx` las ejecuta el `developer`, no el coordinador. El riesgo es p
 **T004 — Interfaces** (§3 `tools.types.ts`, `ToolsEditor`)
 - Consumes: T001, T002; `evaluatePrice`, `pvpInEuros`, `parsePrice`, `parseWholeNumber`, `commit()`.
 - Produces: `TOOLS_FORM_SCHEMA`, `ToolsForm`, `toolsRules`, `rateRules`; `ToolsEditor` con `draft`, `expansionId`, `expansions`, `limits`, `calculation`, `conversion`, `rates`, `ratesNote`, `canEditRates`, `saveRate(currency, value) -> 'saved' | 'failed' | 'blocked'`.
+- Notas para el developer:
+  - L3: `pvpInEuros` pide un `PricedProduct` completo (`packs`, `extras`, `language`, `hasExtras`), no solo `pvp`. Pasa un objeto completo o cambia la firma a `Pick<PricedProduct, 'pvp'>` sin romper a quien la usa.
+  - L4: el editor nace al abrir el panel; la expansión de la URL sale de la ruta actual al crearlo (`router.routerState.snapshot`) y después de cada `NavigationEnd`, no solo del siguiente evento.
+  - M3: fuera de una ficha se conserva la elegida; en otra ficha manda la URL.
+  - M4 (aceptado, no se cubre): los avisos de carga y de catálogo incompleto de la app quedan detrás del panel modal; no se repiten dentro.
 
 **T005 — Interfaces** (§3 `tools-panel`, `app`)
 - Consumes: `ToolsEditor` (T004), `app-status-tag` (T003); `FormModal`, `TextField`, `SelectField`, `FieldError`, `SaveNotice`, `LoadErrorDialog`, `AmountPipe`; patrón de texto de `LimitField`.
 - Produces: `app-tools-panel` con output `closed`; `app.isToolsOpen`; botón con `aria-expanded` y `@defer (when isToolsOpen(); prefetch on idle)` con `@if` y `@error`.
+- Nota para el developer (M5): `tools` no puede importar `LimitField` (`features/catalog`). No copies su `linkedSignal`: si el campo de tipo necesita la misma lógica de «conservar el texto mientras valga lo mismo», súbela a una función pura en `core/utils` (o el campo a `shared/ui/form`) y úsala desde los dos, dentro del presupuesto de la PR. `npm run check:dup` debe seguir en 0.
 
 ## Review Workload Forecast
 
@@ -294,4 +305,22 @@ Las órdenes `npx` las ejecuta el `developer`, no el coordinador. El riesgo es p
 | Estimated changed lines | 1400–1800 | §6: 250 + 300 + 150 + 350 + 350 + 200; cada tarea ≤ 400 líneas y 12 ficheros |
 | Files / areas | ~35: `core` (rates, pricing, library, store, i18n), `shared/ui`, `features/catalog`, `features/tools`, armazón, `e2e` | Feature nueva y tipos transversales |
 | Risk | tier 1 previsto en todas; ninguna de tier 2 | Ver nota bajo la tabla de tareas |
-| Suggested delivery | ask-on-risk (una PR, revisión por tarea) | El total supera `line_budget`; cada tarea cabe |
+| Suggested delivery | una PR por paso (decisión de la persona, 2026-12-12) | El total supera `line_budget`; cada PR cabe. Ver «Entrega» |
+
+## Entrega
+
+Decisión de la persona (2026-12-12, tras `analyze`): una PR por paso, todas contra `develop`. Las ramas se apilan en local; cada PR se abre cuando la anterior está integrada (se rebasa sobre `develop` antes de abrirla). Cada PR cumple el `review_budget` (≤ 400 líneas y ≤ 12 ficheros de código; los documentos de `02-DOCS` no cuentan), deja la app coherente y pasa `npm run check:fast`.
+
+| PR | Rama | Tareas | Tamaño previsto | Cierre de la PR |
+| --- | --- | --- | --- | --- |
+| 1 | `feature/tools` (actual, con spec, plan, ADR y análisis) | T001 | ~250 líneas, 6 ficheros | `check:fast`; revisor tier 1 |
+| 2 | `feature/tools-2` | T002 | ~300 líneas, 9 ficheros | `check:fast` + `check:e2e`; revisor tier 1 |
+| 3 | `feature/tools-3` | T003 | ~150 líneas, 8 ficheros | `check:fast` + `check:i18n` + `check:e2e` + `check:a11y`; revisor tier 1 |
+| 4 | `feature/tools-4` | T004 | ~350 líneas, 4 ficheros | `check:fast`; revisor tier 1 |
+| 5 | `feature/tools-5` | T005 | ~350 líneas, 8 ficheros | `check:fast` + `check:i18n` + `check:e2e` + `check:a11y`; revisor tier 1 |
+| 6 | `feature/tools-6` | T006 + T007 | ~200 líneas, 2 ficheros | `npm run check` completo; panel de cierre (tres refutadores, una vez) sobre el diff acumulado de la feature, troceado a ≤ 400 líneas; documentar (`/documentar tools`) |
+
+- Coherencia entre PR: tras PR 1 hay funciones de `core/data/rates` sin uso en pantalla (solo `PVP_CURRENCIES`, `UserDataRepository.rates` y tests); tras PR 4, `ToolsEditor` sin pantalla. No cambia nada visible ni datos; el revisor no lo trata como código muerto si su PR siguiente ya está planificada. Tras PR 2 la app ya usa tipos únicos, sin pantalla para editarlos hasta PR 5.
+- T003 no depende de T001/T002, pero se integra en tercer lugar para no tener dos ramas abiertas a la vez.
+- El panel de cierre se paga una vez (PR 6). Lo que encuentre en código ya integrado se corrige en PR 6 si cabe; si no, en una PR `feature/tools-7`.
+- `progress/tools.md` lleva la PR y la rama de cada paso.

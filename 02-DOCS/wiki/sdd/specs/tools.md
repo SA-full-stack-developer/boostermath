@@ -92,7 +92,7 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 ## What it must respect
 
 - El cálculo y el veredicto son los de [price-rule](price-rule.md): Compra, Aceptable y Caro, con texto además de color (art. 6.3).
-- Los tipos que el usuario editó, en la app antigua o en la nueva, no se pierden sin más (art. 5.3). Si hay varios editados para una moneda, queda el de la expansión de lanzamiento más reciente (P6).
+- Los tipos que el usuario editó, en la app antigua o en la nueva, no se pierden sin más (art. 5.3). Si hay varios editados para una moneda, queda el de la expansión de lanzamiento más reciente (P6). Un valor igual a una referencia ya publicada es una copia, no una edición.
 - Cambiar un tipo actualiza el PVP en euros y lo que depende de él en todas las expansiones: fichas, filtros, orden y vistas de marcas.
 - La herramienta está una sola vez en la app y no se reinicia al cambiar de página.
 - El contenido y los avisos de cada página siguen igual con la herramienta cerrada.
@@ -138,7 +138,7 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 - AC9: Tras cambiar un tipo, el PVP en euros de todas las expansiones con esa moneda usa el valor nuevo.
 - AC10: Tras cambiar un tipo y recargar, el tipo sigue.
 - AC11: Un tipo no válido no se guarda y se explica por qué.
-- AC12: Dado tipos editados por expansión, en la app antigua o en la nueva, tras actualizar queda, por cada moneda, el editado en la expansión de lanzamiento más reciente.
+- AC12: Dado tipos editados por expansión, en la app antigua o en la nueva, tras actualizar queda, por cada moneda, el editado en la expansión de lanzamiento más reciente. Un valor igual a una referencia que el catálogo o la app ya publicaron no cuenta como editado (copias de la app antigua).
 - AC13: Si el guardado falla, se informa y la app sigue.
 - AC14: Al cambiar de idioma, cambian los textos sin recargar.
 - AC15: La herramienta se abre, se usa y se cierra solo con teclado, el foco vuelve a donde estaba y pasa la comprobación de accesibilidad.
@@ -166,3 +166,4 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 - 2026-12-12 — Pasada de huecos contra constitución, RF-080 a RF-083, `seo-geo.md` §3, las specs `catalog`, `price-rule` y `findings` y la app antigua. Quedan cuatro preguntas que cambian lo que se construye (P1 a P4); el resto son suposiciones. La app antigua no convierte importes en una pantalla: solo deja editar los tipos y admite «68 CNY» en el PVP, que la app nueva ya cubre con el selector de moneda del producto.
 - 2026-12-12 — El usuario responde P1 a P4. Cambian: herramienta transversal en lugar de página, y tipos únicos en lugar de por expansión. Salen P5 (forma) y P6 (unión de los tipos ya editados).
 - 2026-12-12 — El usuario responde P5 (a: botón «Herramientas» en la cabecera que abre un panel sobre la página, montado una sola vez en el armazón) y P6 (a: por cada moneda, el tipo editado en la expansión de lanzamiento más reciente) y aprueba la spec. Se registran ADR-057 (tipos únicos y unión) y ADR-058 (panel transversal; `/calculadora` diferida a `seo-geo-base`).
+- 2026-12-12 — Tras `analyze` (M2), el usuario decide «filtrar copias»: al unir, un valor igual a una referencia ya publicada no cuenta como editado. Referencias sacadas del repositorio (`old/app.js` `FX0`, `old/data`, `public/data` y su historial de git, `old/nav_backup`): BCE 16/10/2026 (CNY 7,524 · JPY 177,58 · KRW 1499,01 · TWD 36,8 · HKD 8,8316), BCE 14/10/2026 (CNY 7,4925 · JPY 177,58 · KRW 1496,54 · TWD 36,8 · HKD 8,7859) y los tipos por defecto de la app antigua, `FX0` = `DEFAULT_RATES` (CNY 7,5 · JPY 177,5 · KRW 1499 · TWD 36,8 · HKD 8,83). Cambia AC12.
