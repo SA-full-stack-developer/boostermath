@@ -49,6 +49,7 @@ const expansion = (change: Partial<CatalogExpansion> = {}) => ({
   findings: [],
   ...change,
 });
+const RATES = { CNY: 8, JPY: 170, KRW: 1500, TWD: 37, HKD: 9 };
 const data = (change: Partial<ExpansionData> = {}) => ({
   seedRevision: 1,
   seedKeys: [],
@@ -60,7 +61,7 @@ const data = (change: Partial<ExpansionData> = {}) => ({
 
 describe('viewExpansion', () => {
   it('shows the catalog when the user has nothing', () => {
-    const view = viewExpansion(expansion(), data());
+    const view = viewExpansion(expansion(), data(), RATES);
     expect(view.products).toEqual([
       {
         ...product('a/box'),
@@ -72,7 +73,7 @@ describe('viewExpansion', () => {
         photo: '',
       },
     ]);
-    expect(view).toMatchObject({ ideal: 6, max: 7.5, rates: { JPY: 180, CNY: 7 } });
+    expect(view).toMatchObject({ ideal: 6, max: 7.5, rates: RATES });
   });
 
   const marks = { isFavorite: true, priority: 3, notes: 'mine', photo: 'data:image/png;base64,x' };
@@ -81,6 +82,7 @@ describe('viewExpansion', () => {
     const view = viewExpansion(
       expansion({ products: [product('a/box', { name: 'New name' })] }),
       data({ findings: [finding('a/box')], products: { 'a/box': marks } }),
+      RATES,
     );
     expect(view.products).toMatchObject([{ name: 'New name', ...marks }]);
     expect(view.findings).toEqual([finding('a/box')]);
@@ -93,6 +95,7 @@ describe('viewExpansion', () => {
         findings: [finding('a/box')],
         products: { 'a/box': { ...marks, edits: { name: 'Mine' } } },
       }),
+      RATES,
     );
     expect(view.products).toMatchObject([{ id: 'a/box', name: 'Mine', ...marks }]);
     expect(view.findings).toEqual([finding('a/box')]);
@@ -104,6 +107,7 @@ describe('viewExpansion', () => {
         products: [product('a/box', { pvp: { amount: 60, currency: 'EUR' }, date: '2026-12-31' })],
       }),
       data({ products: { 'a/box': { edits: { pvp: { amount: 45, currency: 'EUR' } } } } }),
+      RATES,
     );
     expect(view.products).toMatchObject([
       { pvp: { amount: 45, currency: 'EUR' }, date: '2026-12-31' },
@@ -114,16 +118,18 @@ describe('viewExpansion', () => {
     const view = viewExpansion(
       expansion(),
       data({ products: { 'a/box': { edits: { pvp: null } } } }),
+      RATES,
     );
     expect(view.products[0].pvp).toBeNull();
   });
 
-  it('takes the thresholds, rates and extras of the user', () => {
+  it('AC9 takes the thresholds and extras of the user and the rates of the app', () => {
     const view = viewExpansion(
       expansion(),
       data({ ideal: 4, max: 5, rates: { JPY: 200 }, products: { 'a/box': { hasExtras: false } } }),
+      RATES,
     );
-    expect(view).toMatchObject({ ideal: 4, max: 5, rates: { JPY: 200, CNY: 7 } });
+    expect(view).toMatchObject({ ideal: 4, max: 5, rates: RATES });
     expect(view.products[0].hasExtras).toBe(false);
   });
 
@@ -134,6 +140,7 @@ describe('viewExpansion', () => {
         findings: [finding('a/mine')],
         products: { 'a/mine': { own: fields({ name: 'Mine' }), isWished: true } },
       }),
+      RATES,
     );
     expect(view.products.map(({ id }) => id)).toEqual(['a/box', 'a/mine']);
     expect(view.products[1]).toMatchObject({ name: 'Mine', isWished: true, hasExtras: true });
@@ -144,16 +151,17 @@ describe('viewExpansion', () => {
     const view = viewExpansion(
       expansion(),
       data({ products: { 'a/box': { own: fields({ name: 'Mine' }) } } }),
+      RATES,
     );
     expect(view.products.map(({ id }) => id)).toEqual(['a/box']);
   });
 
   it('AC13 hides the data of a removed product and shows it again when it returns', () => {
     const saved = data({ findings: [finding('a/box')], products: { 'a/box': marks } });
-    const without = viewExpansion(expansion({ products: [] }), saved);
+    const without = viewExpansion(expansion({ products: [] }), saved, RATES);
     expect(without.products).toEqual([]);
     expect(without.findings).toEqual([]);
-    const back = viewExpansion(expansion(), saved);
+    const back = viewExpansion(expansion(), saved, RATES);
     expect(back.products).toMatchObject([marks]);
     expect(back.findings).toHaveLength(1);
   });
@@ -169,7 +177,7 @@ describe('addSeeds', () => {
     expect(once.findings).toEqual([mine, seed]);
     expect(once.seedRevision).toBe(2);
     expect(addSeeds(seeded(2, seed), once)).toEqual(once);
-    expect(viewExpansion(seeded(2, seed), data({ findings: [mine] })).findings).toEqual([
+    expect(viewExpansion(seeded(2, seed), data({ findings: [mine] }), RATES).findings).toEqual([
       mine,
       seed,
     ]);

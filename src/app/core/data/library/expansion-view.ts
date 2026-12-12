@@ -1,5 +1,6 @@
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { findingKey } from '@core/data/finding/finding';
+import { RateCurrency } from '@core/data/rates/rates';
 import { ExpansionData, ProductData } from '@core/data/user/user-data';
 
 const applyData = <T extends { id: string; hasExtras: boolean }>(
@@ -31,7 +32,11 @@ export const addSeeds = (expansion: CatalogExpansion, data: ExpansionData) => {
   };
 };
 
-export const viewExpansion = (expansion: CatalogExpansion, data: ExpansionData) => {
+export const viewExpansion = (
+  expansion: CatalogExpansion,
+  data: ExpansionData,
+  rates: Record<RateCurrency, number>,
+) => {
   const catalogIds = new Set(expansion.products.map(({ id }) => id));
   const own = Object.entries(data.products).flatMap(([id, { own: fields }]) =>
     fields && !catalogIds.has(id) ? [{ ...fields, id, hasExtras: true, asset: '' }] : [],
@@ -44,7 +49,7 @@ export const viewExpansion = (expansion: CatalogExpansion, data: ExpansionData) 
     ...expansion,
     ideal: data.ideal ?? expansion.ideal,
     max: data.max ?? expansion.max,
-    rates: { ...expansion.rates, ...data.rates },
+    rates,
     products,
     findings: addSeeds(expansion, data).findings.filter(({ productId }) => ids.has(productId)),
   };

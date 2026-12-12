@@ -1,5 +1,5 @@
 import { CatalogExpansion, ExpansionInfo } from '@core/data/catalog/catalog';
-import { viewGames } from './library-view';
+import { viewExpansions, viewGames } from './library-view';
 import { LIBRARY, Library } from '@core/data/user/user-data';
 
 const game = (id: string) => ({ id, name: id.toUpperCase(), icon: '', image: '' });
@@ -88,6 +88,16 @@ describe('viewGames', () => {
       'old',
       'lost',
     ]);
+  });
+
+  it('AC12 lists every expansion by release, also those of hidden games', () => {
+    const list = viewExpansions(CATALOG, {
+      ...LIBRARY.initial,
+      hiddenGames: ['g'],
+      expansions: [info('mine', 'h', '2025-06-01'), info('tie', 'h', '2026-01-01')],
+    });
+    expect(list.map(({ id }) => id)).toEqual(['new', 'tie', 'mine', 'old']);
+    expect(list.map(({ isOwn }) => isOwn)).toEqual([false, true, true, false]);
   });
 
   it('survives without any game', () => {

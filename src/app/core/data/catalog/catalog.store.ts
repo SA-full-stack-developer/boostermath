@@ -4,7 +4,8 @@ import { filter, firstValueFrom } from 'rxjs';
 import { CatalogExpansion } from './catalog';
 import { CatalogRepository } from './catalog.repository';
 import { viewExpansion } from '@core/data/library/expansion-view';
-import { viewGames } from '@core/data/library/library-view';
+import { viewExpansions, viewGames } from '@core/data/library/library-view';
+import { PUBLISHED_RATES, effectiveRates } from '@core/data/rates/rates';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
 
 @Service()
@@ -31,6 +32,19 @@ export class CatalogStore {
     const catalog = this._catalog();
     return catalog ? viewGames(catalog, this._userData.library.value()) : [];
   });
+  private readonly _expansions = computed(() =>
+    viewExpansions(this.source(), this._userData.library.value()),
+  );
+  private readonly _newest = computed(() => this._expansions().find(({ isOwn }) => !isOwn));
+  readonly rates = computed(() =>
+    effectiveRates(
+      this._newest()?.rates ?? null,
+      this._expansions().map(({ id }) => this._userData.expansion(id).value().rates),
+      this._userData.rates.value().edits,
+      [...PUBLISHED_RATES, ...this.source().expansions.map(({ rates }) => rates)],
+    ),
+  );
+  readonly ratesNote = computed(() => this._newest()?.ratesNote ?? '');
 
   private readonly _isLoading$ = toObservable(this.isLoading);
 
@@ -43,7 +57,7 @@ export class CatalogStore {
   }
 
   view(expansion: CatalogExpansion) {
-    return viewExpansion(expansion, this._userData.expansion(expansion.id).value());
+    return viewExpansion(expansion, this._userData.expansion(expansion.id).value(), this.rates());
   }
 
   async whenLoaded() {
