@@ -70,7 +70,7 @@
             [formField]="rate.field"
             [attr.aria-invalid]="rate.messages.length > 0"
             [attr.aria-describedby]="rate.messages.length ? errorId : null"
-            (input)="writeRate(rate.currency, input.value)"
+            (change)="writeRate(rate.currency, input.value)"
           />
         </label>
         <app-field-error [errorId]="errorId" [messages]="rate.messages" />

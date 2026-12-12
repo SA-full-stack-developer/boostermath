@@ -93,6 +93,28 @@ describe('ToolsEditor', () => {
     expect(editor.rates()).toEqual(rates);
   });
 
+  it('AC5 takes the limits that the user gave to the chosen expansion', async () => {
+    localStorage.setItem(
+      'boostermath.v2.expansion.new',
+      JSON.stringify({
+        v: 1,
+        data: {
+          seedRevision: 0,
+          seedKeys: [],
+          findings: [],
+          products: {},
+          rates: {},
+          ideal: 4,
+          max: 6,
+        },
+      }),
+    );
+    const { editor, write } = await start();
+    write({ packs: '9', price: '54' });
+    expect(editor.limits()).toEqual({ ideal: 4, max: 6 });
+    expect(editor.calculation()).toMatchObject({ verdict: 'wa' });
+  });
+
   it('AC2 takes the expansion of the address when it is created', async () => {
     const { editor } = await start({ url: '/juegos/pokemon/old' });
     expect(editor.expansionId()).toBe('old');
@@ -131,6 +153,8 @@ describe('ToolsEditor', () => {
     expect(editor.conversion()).toBeNull();
     write({ amount: '68' });
     expect(formatAmount(editor.conversion() ?? 0)).toBe('9,04');
+    write({ currency: 'JPY' });
+    expect(formatAmount(editor.conversion() ?? 0)).toBe('0,38');
     write({ amount: 'abc' });
     expect(editor.conversion()).toBeNull();
   });

@@ -39,7 +39,10 @@ export class CatalogStore {
   readonly rates = computed(() =>
     effectiveRates(
       this._newest()?.rates ?? null,
-      this._expansions().map(({ id }) => this._userData.expansion(id).value().rates),
+      this._expansions().map(({ id, rates }) => ({
+        ...rates,
+        ...this._userData.expansion(id).value().rates,
+      })),
       this._userData.rates.value().edits,
       [...PUBLISHED_RATES, ...this.source().expansions.map(({ rates }) => rates)],
     ),

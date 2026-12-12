@@ -1,7 +1,7 @@
 import { computed } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Subject, of } from 'rxjs';
-import { CatalogExpansion, readCalendar, readExpansion, readNews } from './catalog';
+import { CatalogExpansion, DEFAULT_RATES, readCalendar, readExpansion, readNews } from './catalog';
 import { CatalogRepository } from './catalog.repository';
 import { CatalogStore } from './catalog.store';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
@@ -184,6 +184,32 @@ describe('CatalogStore', () => {
         })),
     });
     expect(store.rates().CNY).toBe(7.6);
+  });
+
+  const startWithOwn = async (rates: typeof DEFAULT_RATES) => {
+    const store = await startReleases();
+    const { library } = TestBed.inject(UserDataRepository);
+    library.save({
+      ...library.value(),
+      expansions: [
+        { ...RELEASES[2], id: 'mine', rates, releases: [{ region: 'Europa', date: '2027-01-01' }] },
+      ],
+    });
+    return store;
+  };
+
+  it('AC12 takes no reference rates or note from a newer own expansion', async () => {
+    const store = await startWithOwn(DEFAULT_RATES);
+    expect(store.rates().CNY).toBe(7.524);
+    expect(store.ratesNote()).toBe('BCE 16/10/2026');
+  });
+
+  it('AC12 keeps the rate that an own expansion brings with it', async () => {
+    const store = await startWithOwn({ ...DEFAULT_RATES, CNY: 8.2 });
+    expect(store.rates().CNY).toBe(8.2);
+    saveCny('mine', 8.4);
+    TestBed.resetTestingModule();
+    expect((await startWithOwn({ ...DEFAULT_RATES, CNY: 8.2 })).rates().CNY).toBe(8.4);
   });
 
   it('AC9 AC10 applies an edited rate to every expansion', async () => {

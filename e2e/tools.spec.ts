@@ -51,6 +51,10 @@ const field = (page: Page, name: string) =>
   dialog(page).getByRole('textbox', { name, exact: true });
 const select = (page: Page, name: string) =>
   dialog(page).getByRole('combobox', { name, exact: true });
+const enter = async (page: Page, name: string, text: string) => {
+  await field(page, name).fill(text);
+  await field(page, name).press('Enter');
+};
 const convert = async (page: Page, amount: string, currency: string) => {
   await field(page, 'Importe').fill(amount);
   await select(page, 'Moneda').selectOption(currency);
@@ -127,6 +131,9 @@ test('AC8 AC9 AC10 a new rate reaches two expansions and survives a reload', asy
   await convert(page, '360', 'CNY');
   await field(page, 'CNY').clear();
   await field(page, 'CNY').pressSequentially('10,00');
+  expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBeNull();
+  await field(page, 'CNY').press('Enter');
+  await expect(dialog(page)).toBeVisible();
   await expect(field(page, 'CNY')).toHaveValue('10,00');
   await expect(dialog(page)).toContainText('36,00 €');
   await closeTools(page);
@@ -150,6 +157,33 @@ test('AC11 does not save a rate that is not valid', async ({ page }) => {
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBeNull();
 });
 
+test('keeps the previous rate when a field is erased and left', async ({ page }) => {
+  await open(page, '/news');
+  await openTools(page);
+  await field(page, 'KRW').press('End');
+  for (let left = '1.499,01'.length; left; left--) await field(page, 'KRW').press('Backspace');
+  await field(page, 'KRW').blur();
+  await expect(field(page, 'KRW')).toHaveValue('');
+  await expect(dialog(page)).toContainText('Este campo es obligatorio');
+  await convert(page, '1499,01', 'KRW');
+  await expect(announced(page, '1,00 €')).toBeVisible();
+  expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBeNull();
+});
+
+test('shows each rate with its own value and the note about their source', async ({ page }) => {
+  await open(page, '/news');
+  await openTools(page);
+  for (const [currency, rate] of [
+    ['CNY', '7,524'],
+    ['JPY', '177,58'],
+    ['KRW', '1.499,01'],
+    ['TWD', '36,8'],
+    ['HKD', '8,8316'],
+  ])
+    await expect(field(page, currency)).toHaveValue(rate);
+  await expect(dialog(page)).toContainText('referencia BCE del 16/10/2026');
+});
+
 test('keeps the rates read-only, with no warning, while the catalog loads', async ({ page }) => {
   const releaseCatalog = await holdCatalog(page);
   await page.goto('/news');
@@ -165,9 +199,9 @@ test('AC13 clears the save warning on the rate that already applies', async ({ p
   await open(page, '/news');
   await openTools(page);
   await breakStorage(page);
-  await field(page, 'CNY').fill('8');
+  await enter(page, 'CNY', '8');
   await expect(dialog(page)).toContainText('No se ha podido guardar');
-  await field(page, 'CNY').fill('7,524');
+  await enter(page, 'CNY', '7,524');
   await expect(dialog(page)).not.toContainText('No se ha podido guardar');
 });
 
