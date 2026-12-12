@@ -154,6 +154,7 @@ input[inputmode='decimal'] {
   padding: var(--space-small) var(--space-medium);
   border-radius: var(--radius);
   background: var(--color-wa-soft);
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: reduce) {
