@@ -1,7 +1,7 @@
 ---
 type: spec
 title: Spec — Herramientas
-description: Calculadora libre de precio por sobre y conversor de CNY, JPY, KRW, TWD y HKD a euros, con tipos de cambio editables y guardados.
+description: Calculadora libre de precio por sobre y conversor de CNY, JPY, KRW, TWD y HKD a euros, en una herramienta disponible en todas las páginas, con un único juego de tipos de cambio editables y guardados.
 tags: [sdd, spec]
 timestamp: 2026-12-12T00:00:00Z
 topic: sdd
@@ -12,10 +12,10 @@ status: draft
 
 # Spec — Herramientas
 
-> Slug: `tools` · Status: borrador, pendiente de respuestas (P1 a P4) y de aprobación · Created: 2026-12-12
+> Slug: `tools` · Status: borrador, pendiente de respuestas (P5 y P6) y de aprobación · Created: 2026-12-12
 > Inherits: [constitution](../constitution.md) · Cubre RF-080 a RF-083 · F15 y F16 de [App actual](../../product/app-actual.md)
 
-Lo que depende de P1 a P4 está redactado con la opción recomendada y puede cambiar.
+Lo que depende de P5 y P6 está redactado con la opción recomendada y puede cambiar.
 
 ## Problem & why
 
@@ -33,10 +33,13 @@ Dividir a mano el precio entre los sobres y usar un conversor web. No aplica los
 
 - Saber el precio por sobre y el veredicto de cualquier precio y número de sobres, sin buscar un producto.
 - Saber cuántos euros es un importe en CNY, JPY, KRW, TWD o HKD.
-- Ver y corregir los tipos de cambio, y que se recuerden.
+- Ver y corregir los tipos de cambio una sola vez para toda la app, y que se recuerden.
+- Usar la herramienta desde cualquier página sin salir de ella.
 
 ## Non-goals / out of scope
 
+- Una página propia `/calculadora` u otra ruta de herramientas, y un bloque propio en la ficha de expansión.
+- Tipos de cambio distintos por expansión.
 - Descargar tipos de cambio o actualizarlos solos.
 - Otras monedas, o convertir de euros a otra moneda.
 - Descontar extras o comparar con un PVP en la calculadora libre.
@@ -45,7 +48,7 @@ Dividir a mano el precio entre los sobres y usar un conversor web. No aplica los
 - Cambiar los umbrales Ideal y Máximo: ya se cambian en la ficha de la expansión.
 - Escribir precios de tienda o hallazgos en otra moneda. El PVP en otra moneda ya se edita en el formulario de producto.
 - Exportar, importar o restablecer (`import-export`), y sin conexión (`pwa-release`).
-- Datos estructurados, sitemap, `robots.txt` y artículos (`seo-geo-base`).
+- Contenido SEO, metadatos, datos estructurados, sitemap, `robots.txt` y artículos (`seo-geo-base`).
 - Cambiar los archivos del catálogo.
 - Dependencias nuevas.
 
@@ -55,102 +58,112 @@ El de `catalog`: quien está ante un precio, en una tienda o en una web, casi si
 
 ## What the user can do
 
-Sin cuenta, desde el enlace «Calculadora» de la cabecera (P1):
+Sin cuenta, desde cualquier página, con una herramienta que es parte del marco de la app, como el menú (P5):
 
-- Elegir la expansión cuyos umbrales y tipos de cambio se usan (P2, P4).
+- Abrirla y cerrarla sin salir de la página.
+- Elegir la expansión cuyos umbrales Ideal y Máximo dan el veredicto.
 - Escribir un número de sobres y un precio en euros.
-- Escribir un importe, elegir su moneda y ver los euros (P3).
+- Escribir un importe, elegir su moneda y ver los euros.
 - Ver los cinco tipos de cambio y la nota sobre su fuente.
-- Cambiar un tipo de cambio.
+- Cambiar un tipo de cambio. Vale para toda la app.
 
 ## What result they get
 
-Referencia propuesta, pendiente de aprobación. Es un boceto de contenido y orden, no de estilo; el estilo es el de las pantallas ya existentes. Los números son de ejemplo, con Ideal 6 y Máximo 7,50.
+Referencia propuesta, pendiente de aprobación. Es un boceto de contenido y orden, no de estilo; el estilo es el de las pantallas ya existentes. Los números son de ejemplo, con Ideal 6 y Máximo 7,50. La forma de abrirla depende de P5.
 
 ```text
-Calculadora
-El precio por sobre es el precio dividido entre el número de sobres.
-Expansión: [Dominio Delta v]     Ideal 6,00 €  ·  Máximo 7,50 €
-
-Precio por sobre
-  Sobres [9]   Precio € [54,00]
-  -> 6,00 €/sobre · Compra
-
-Conversor a euros
-  Importe [68]   Moneda [CNY v]
-  -> 9,04 €
-
-Tipos de cambio (unidades por 1 euro)
-  CNY [7,524]  JPY [177,58]  KRW [1499,01]  TWD [36,8]  HKD [8,8316]
-  Nota del catálogo sobre la fuente. Valores orientativos.
-  Se guardan en este navegador, para la expansión elegida.
+BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
+                        +---------------------------------------------+
+                        | Herramientas                            [x] |
+                        | Precio por sobre                            |
+                        |   Expansión [Dominio Delta v]               |
+                        |   Ideal 6,00 €  ·  Máximo 7,50 €            |
+                        |   Sobres [9]   Precio € [54,00]             |
+                        |   -> 6,00 €/sobre · Compra                  |
+                        | Conversor a euros                           |
+                        |   Importe [68]  Moneda [CNY v]  -> 9,04 €   |
+                        | Tipos de cambio (unidades por 1 euro)       |
+                        |   CNY [7,524]    JPY [177,58]               |
+                        |   KRW [1499,01]  TWD [36,8]  HKD [8,8316]   |
+                        |   Valores orientativos y su fuente.         |
+                        |   Valen para toda la app. Se guardan en     |
+                        |   este navegador.                           |
+                        +---------------------------------------------+
 ```
 
 ## What it must respect
 
 - El cálculo y el veredicto son los de [price-rule](price-rule.md): Compra, Aceptable y Caro, con texto además de color (art. 6.3).
-- Los tipos editados en la app antigua aparecen en la nueva, sin pérdida (art. 5.3).
-- Cambiar un tipo actualiza el PVP en euros y lo que depende de él en esa expansión: ficha, filtros, orden y vistas de marcas.
+- Los tipos que el usuario editó, en la app antigua o en la nueva, no se pierden sin más (art. 5.3; cómo se unen, P6).
+- Cambiar un tipo actualiza el PVP en euros y lo que depende de él en todas las expansiones: fichas, filtros, orden y vistas de marcas.
+- La herramienta está una sola vez en la app y no se reinicia al cambiar de página.
+- El contenido y los avisos de cada página siguen igual con la herramienta cerrada.
 - Coma decimal y punto de miles en ambos idiomas (ADR-031).
 - Textos en español e inglés.
-- `/calculadora` es pública (ADR-021): prerenderizada en español, con título, descripción, canonical y Open Graph, y con su texto principal sin depender de JavaScript (art. 12). El HTML inicial no contiene datos del usuario (art. 5.8).
+- El HTML inicial de las páginas no contiene datos del usuario (art. 5.8).
 - Teclado, lector de pantalla y de móvil a escritorio (art. 6). El resultado se anuncia al cambiar.
 - Los avisos que ya existen siguen valiendo: carga, catálogo incompleto con reintento y fallo al guardar (art. 5.7).
 
 ## How it proves it
 
-- Pruebas unitarias de la lógica: cálculo libre, conversión, validación de importes y tipos, y guardado por expansión.
-- Un recorrido e2e: calcular, convertir, cambiar un tipo, recargar y ver el PVP actualizado en la ficha, con comprobación de accesibilidad y cambio a inglés.
-- Una comprobación de metadatos y canonical de `/calculadora`.
+- Pruebas unitarias de la lógica: cálculo libre, conversión, validación de importes y tipos, guardado del juego único y unión de los tipos antiguos.
+- Un recorrido e2e: abrir desde dos páginas distintas, calcular, convertir, cambiar un tipo, recargar y ver el PVP actualizado en dos expansiones, con comprobación de accesibilidad y cambio a inglés.
 - La salida de `npm run check` queda en el informe de verificación.
 
 ## Behaviour
 
-- Main path, calculadora: con sobres y precio válidos se ve el precio por sobre y el veredicto según Ideal y Máximo de la expansión. Se recalcula al escribir.
+- Main path, herramienta: empieza cerrada. Se abre y se cierra desde el marco de la app, en cualquier página.
+- Main path, calculadora: con sobres y precio válidos se ve el precio por sobre y el veredicto según Ideal y Máximo de la expansión elegida. Se recalcula al escribir.
 - Main path, conversor: con un importe válido se ven los euros con dos decimales. Se recalcula al cambiar importe, moneda o tipo.
-- Main path, tipos: un tipo válido se guarda para la expansión elegida y se aplica al momento. Cambiar de expansión muestra los suyos y sus umbrales.
+- Main path, tipos: un tipo válido se guarda y se aplica al momento en toda la app.
 - Edge cases:
+  - Lo escrito en la calculadora y el conversor se conserva al cerrar o cambiar de página, hasta recargar.
   - Falta sobres o precio: no hay resultado y no se muestra error.
-  - Expansión propia del usuario: usa 6 y 7,50 y los tipos por defecto hasta que se cambien.
-  - Un tipo sin editar sigue al catálogo; uno editado se queda con el valor del usuario.
+  - Expansión propia del usuario: usa sus umbrales (6 y 7,50 de partida) y los mismos tipos que todas.
+  - Un tipo sin editar sigue la referencia del catálogo; uno editado se queda con el valor del usuario.
 - Error paths:
   - Sobres que no son un entero mayor que cero, o precio o importe no válido: error junto al campo y sin resultado.
   - Tipo vacío, cero o no numérico: error junto al campo y se mantiene el último válido.
-  - Catálogo que no carga: aviso con reintento; la calculadora sigue con 6 y 7,50 y los tipos por defecto, sin guardar cambios de tipos.
+  - Catálogo que no carga: la herramienta sigue con 6 y 7,50 y los tipos por defecto; los cambios de tipos no se guardan y se avisa.
   - Fallo al guardar: se informa y la app sigue.
 
 ## Acceptance criteria
 
-- AC1: Dado cualquier pantalla, cuando el usuario toca «Calculadora» en la cabecera, llega a `/calculadora` y el enlace queda señalado como actual.
-- AC2: Dado Ideal 6 y Máximo 7,50, cuando escribe 9 sobres y 54,00, ve 6,00 €/sobre y Compra; con 67,50 ve 7,50 €/sobre y Aceptable.
-- AC3: Dado sobres 0, decimales o negativos, o un precio no válido, no hay resultado y se ve el error.
-- AC4: Dado un tipo CNY de 7,524, cuando escribe 68 y elige CNY, ve 9,04 €.
-- AC5: El conversor ofrece CNY, JPY, KRW, TWD y HKD.
-- AC6: Cuando cambia un tipo, la conversión se actualiza sin recargar.
-- AC7: Tras cambiar un tipo y recargar, el tipo sigue.
-- AC8: Tras cambiar un tipo, el PVP en euros de esa expansión usa el valor nuevo y las demás no cambian.
-- AC9: Un tipo no válido no se guarda y se explica por qué.
-- AC10: Dado tipos editados en la app antigua, tras migrar se ven en su expansión.
-- AC11: Al elegir otra expansión, cambian sus umbrales, sus tipos, su nota y los resultados.
-- AC12: Si el guardado falla, se informa y la app sigue.
-- AC13: Al cambiar de idioma, cambian los textos sin recargar.
-- AC14: El HTML inicial de `/calculadora` trae título, descripción, canonical, Open Graph, el título visible y la explicación, sin datos del usuario.
-- AC15: La página se usa entera solo con teclado y pasa la comprobación de accesibilidad.
+- AC1: Dado cualquier página, cuando el usuario abre «Herramientas», la herramienta aparece sin cambiar de página ni de dirección.
+- AC2: Cuando cambia de página, hay una sola herramienta y conserva lo escrito y la expansión elegida.
+- AC3: Dado Ideal 6 y Máximo 7,50, cuando escribe 9 sobres y 54,00, ve 6,00 €/sobre y Compra; con 67,50 ve 7,50 €/sobre y Aceptable.
+- AC4: Dado sobres 0, decimales o negativos, o un precio no válido, no hay resultado y se ve el error.
+- AC5: Al elegir otra expansión, cambian los umbrales y el veredicto; los tipos no cambian.
+- AC6: Dado un tipo CNY de 7,524, cuando escribe 68 y elige CNY, ve 9,04 €.
+- AC7: El conversor y los tipos ofrecen CNY, JPY, KRW, TWD y HKD.
+- AC8: Cuando cambia un tipo, la conversión se actualiza sin recargar.
+- AC9: Tras cambiar un tipo, el PVP en euros de todas las expansiones con esa moneda usa el valor nuevo.
+- AC10: Tras cambiar un tipo y recargar, el tipo sigue.
+- AC11: Un tipo no válido no se guarda y se explica por qué.
+- AC12: Dado tipos editados por expansión, en la app antigua o en la nueva, tras actualizar quedan unidos según P6.
+- AC13: Si el guardado falla, se informa y la app sigue.
+- AC14: Al cambiar de idioma, cambian los textos sin recargar.
+- AC15: La herramienta se abre, se usa y se cierra solo con teclado, el foco vuelve a donde estaba y pasa la comprobación de accesibilidad.
+- AC16: El HTML inicial de las páginas no contiene tipos ni datos del usuario.
 
 ## Points to clarify
 
-- **pregunta abierta** — P1. ¿Dónde viven las herramientas? (a, recomendada) página pública `/calculadora` con enlace en la cabecera; (b) bloque en cada ficha de expansión, como la app antigua; (c) las dos.
-- **pregunta abierta** — P2. ¿Los tipos de cambio son por expansión o únicos? (a, recomendada) por expansión, como se guardan hoy; (b) únicos para toda la app.
-- **pregunta abierta** — P3. ¿Qué hace el conversor? (a, recomendada) convierte un importe a euros y deja editar los tipos; (b) solo la tabla de tipos, como la app antigua; (c) como (a) y además el precio de la calculadora libre admite cualquiera de esas monedas.
-- **pregunta abierta** — P4. ¿Con qué umbrales da veredicto la calculadora libre? (a, recomendada) los de la expansión elegida; (b) campos propios, 6 y 7,50 de partida, sin guardar; (c) sin veredicto.
-- **suposición tomada** — La calculadora libre solo admite euros; para otra moneda se usa el conversor (salvo P3 c). *Base:* app antigua. *Riesgo:* copiar un número de un campo a otro.
-- **suposición tomada** — Al entrar se elige la primera expansión del primer juego, y la elección no se guarda. *Base:* lo más simple. *Riesgo:* volver a elegirla en cada visita.
-- **suposición tomada** — Un tipo admite hasta cuatro decimales. *Base:* los datos del catálogo (7,524; 8,8316). *Riesgo:* ninguno apreciable.
+- **respondida (2026-12-12)** — P1. Dónde viven. Respuesta literal: «quiero que sea un componente que se cargue en todas pero solo una vez se cargue en la página principal y sea válido para todos como el menú y demás, es decir transversal». No hay página `/calculadora` ni bloque por expansión.
+- **respondida (2026-12-12)** — P2. Tipos de cambio: (b) únicos para toda la app.
+- **respondida (2026-12-12)** — P3. Conversor: (a) convierte a euros y deja editar los cinco tipos.
+- **respondida (2026-12-12)** — P4. Veredicto: (a) umbrales de una expansión elegida en la propia herramienta.
+- **pregunta abierta** — P5. ¿Qué forma tiene? (a, recomendada) botón «Herramientas» en la cabecera que abre un panel sobre la página; (b) bloque plegable bajo la cabecera, siempre presente en la página; (c) botón flotante en una esquina que abre el panel.
+- **pregunta abierta** — P6. Si ya hay tipos editados distintos en varias expansiones, ¿cuál queda? (a, recomendada) por cada moneda, el editado en la expansión de lanzamiento más reciente; (b) ninguno: todos vuelven a la referencia del catálogo, con un aviso; (c) se pregunta al usuario la primera vez.
+- **suposición tomada** — La referencia única es la más reciente del catálogo (BCE 16/10/2026: CNY 7,524, JPY 177,58, KRW 1499,01, TWD 36,8, HKD 8,8316); los tipos propios de cada expansión del catálogo dejan de usarse. Los archivos no cambian. *Base:* dos expansiones traen la referencia anterior (14/10). *Riesgo:* su PVP en euros cambia unos céntimos.
+- **suposición tomada** — La expansión preelegida es la de la ficha que se está viendo; fuera de una ficha, la última elegida o la primera del primer juego. No se guarda al recargar. *Base:* la app antigua usaba la expansión abierta. *Riesgo:* volver a elegirla.
+- **suposición tomada** — La calculadora libre solo admite euros; para otra moneda se usa el conversor. *Base:* app antigua. *Riesgo:* copiar un número de un campo a otro.
+- **suposición tomada** — Un tipo admite hasta cuatro decimales. *Base:* los datos del catálogo. *Riesgo:* ninguno apreciable.
 - **suposición tomada** — El error de un campo no aparece mientras está vacío. *Base:* la app antigua enseña un guion. *Riesgo:* ninguno apreciable.
-- **suposición tomada** — La ruta es `/calculadora`, en español, aunque otras rutas estén en inglés. *Base:* ADR-021 y [SEO/GEO](../../product/seo-geo.md) §3.1. *Riesgo:* incoherencia entre rutas.
+- **decisión diferida** — La ruta pública `/calculadora` prevista en ADR-021 y [SEO/GEO](../../product/seo-geo.md) §3.1: `tools` no la crea; se decide en `seo-geo-base`. Al aprobar la spec se registra en un ADR.
 - **decisión diferida** — Exportar, importar y borrar los tipos: `import-export`.
 - **decisión diferida** — Hallazgos en otra moneda.
 
 ## Clarifications
 
 - 2026-12-12 — Pasada de huecos contra constitución, RF-080 a RF-083, `seo-geo.md` §3, las specs `catalog`, `price-rule` y `findings` y la app antigua. Quedan cuatro preguntas que cambian lo que se construye (P1 a P4); el resto son suposiciones. La app antigua no convierte importes en una pantalla: solo deja editar los tipos y admite «68 CNY» en el PVP, que la app nueva ya cubre con el selector de moneda del producto.
+- 2026-12-12 — El usuario responde P1 a P4. Cambian: herramienta transversal en lugar de página, y tipos únicos en lugar de por expansión. Salen P5 (forma) y P6 (unión de los tipos ya editados).
