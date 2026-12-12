@@ -70,14 +70,18 @@ export class ProductTransferForm {
     toChoices(this._destinations(), this.model().gameId, this._gone()),
   );
   protected readonly expansions = computed(() => {
-    const game = this._destinations().find(({ id }) => id === this.model().gameId);
+    const { gameId, expansionId } = this.model();
+    const game = this._destinations().find(({ id }) => id === gameId);
+    const moved = this._destinations()
+      .flatMap(({ expansions }) => expansions)
+      .find(({ id }) => id === expansionId);
     return toChoices(
       [
         ...(game?.expansions ?? []),
         { id: NEW_EXPANSION, name: translateKey(this._language(), 'catalog.edit.expansion.new') },
       ],
-      this.model().expansionId,
-      this._gone(),
+      expansionId,
+      moved?.name ?? this._gone(),
     );
   });
 

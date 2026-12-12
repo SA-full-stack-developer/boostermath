@@ -419,6 +419,20 @@ for (const width of WIDTHS) {
       expect(await snapshot(page)).toBe(before);
     });
 
+    test('AC8 keeps the name of a destination that another tab moved', async ({ page }) => {
+      await seed(page, owned);
+      await open(page, SOURCE);
+      await act(page, NAME, 'Mover a…');
+      await choose(page, 'Mi juego', 'Destino');
+      await fromAnotherTab(page, LIBRARY_KEY, {
+        ...LIBRARY,
+        expansions: [{ ...expansion('destino', 'Destino'), gameId: 'pokemon' }],
+      });
+      await expect(chosen(page, 'Expansión de destino')).toHaveText('Destino');
+      await confirm(page);
+      await expect(notice(page)).toContainText(`«${NAME}» se ha movido a Pokémon · Destino.`);
+    });
+
     test('AC8 never shows the id of a game that another tab deleted', async ({ page }) => {
       await seed(page, owned);
       await open(page, SOURCE);
