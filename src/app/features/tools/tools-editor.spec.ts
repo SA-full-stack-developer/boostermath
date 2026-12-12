@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { NEVER, of } from 'rxjs';
 import { CatalogExpansion, readExpansion } from '@core/data/catalog/catalog';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
@@ -142,6 +142,19 @@ describe('ToolsEditor', () => {
     expect(savedData(KEY)).toEqual({ edits: { CNY: 7.6 } });
     expect(editor.conversion()).toBeCloseTo(10, 9);
     expect(editor.saveRate('CNY', 7.6)).toBe('blocked');
+  });
+
+  it('saves no rate while the catalog loads', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: CatalogRepository, useValue: { load: () => NEVER } },
+        provideRouter([]),
+      ],
+    });
+    const editor = TestBed.inject(ToolsEditor);
+    expect(editor.canEditRates()).toBe(false);
+    expect(editor.saveRate('CNY', 7.6)).toBe('blocked');
+    expect(localStorage.getItem(KEY)).toBeNull();
   });
 
   it('AC13 tells a failed save and keeps the rate', async () => {
