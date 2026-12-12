@@ -299,6 +299,24 @@ describe('ProductTransferEditor', () => {
     },
   );
 
+  it.each([
+    { place: 'an existing expansion', target: { expansionId: 'jungle' } },
+    { place: 'a new expansion', target: { newName: 'Nueva' } },
+  ])(
+    'AC8 fails without writing when the browser denies the storage, to $place',
+    async ({ target }) => {
+      const { editor, own, request } = await start();
+      const asked = { ...request(own()), mode: 'move' as const, target };
+      const before = everything();
+      vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+        throw new DOMException('blocked', 'SecurityError');
+      });
+      expect(editor.transfer(asked).result).toBe('failed');
+      vi.restoreAllMocks();
+      expect(everything()).toBe(before);
+    },
+  );
+
   it('AC8 AC15 leaves no empty expansion when it cannot save', async () => {
     const { editor, store, own, request } = await start();
     const asked = { ...request(own()), mode: 'move' as const, target: { newName: 'Nueva' } };

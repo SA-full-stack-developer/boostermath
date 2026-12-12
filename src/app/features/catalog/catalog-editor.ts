@@ -84,9 +84,7 @@ export class CatalogEditor {
 
   newExpansion(gameId: string, fields: Pick<ExpansionFields, 'name' | 'logo'>) {
     if (!this._catalog.findGame(gameId)) return null;
-    const stored = this._storage
-      .keys(EXPANSION_PREFIX)
-      .map((key) => key.slice(EXPANSION_PREFIX.length));
+    const stored = this._storedExpansionIds();
     return createExpansion(this._library.value(), this._catalog.source(), gameId, fields, stored);
   }
 
@@ -114,6 +112,14 @@ export class CatalogEditor {
     const current = this._library.value();
     const library = change(current, this._catalog.source());
     return library === current ? 'blocked' : saveAtomic(this._library, library);
+  }
+
+  private _storedExpansionIds() {
+    try {
+      return this._storage.keys(EXPANSION_PREFIX).map((key) => key.slice(EXPANSION_PREFIX.length));
+    } catch {
+      return [];
+    }
   }
 
   private _forget(expansionIds: readonly string[]) {
