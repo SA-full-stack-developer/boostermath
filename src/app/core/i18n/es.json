@@ -14,6 +14,11 @@
     "catalogFailed": "No se ha podido cargar el catálogo.",
     "catalogPartial": "Alguna expansión no se ha podido cargar.",
     "migrationPostponed": "Tus datos de la versión anterior siguen a salvo, pero todavía no se han podido pasar a esta. Se volverá a intentar la próxima vez que abras BoosterMath.",
+    "verdict": {
+      "ok": "Compra",
+      "wa": "Aceptable",
+      "ko": "Caro"
+    },
     "form": {
       "cancel": "Cancelar",
       "save": "Guardar",
@@ -184,9 +189,6 @@
       "atShop": "con tu precio",
       "percent": "{{percent}} %",
       "overPvp": "sobre el PVP",
-      "ok": "Compra",
-      "wa": "Aceptable",
-      "ko": "Caro",
       "ask": "Escribe un precio para calcular",
       "invalid": "Precio no válido. Ejemplo: 17,99",
       "noComparison": "No se puede comparar",

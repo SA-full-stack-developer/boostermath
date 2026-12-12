@@ -23,9 +23,9 @@ export const isPositive = (value: number) => Number.isFinite(value) && value > 0
 
 const classify = (value: number, okLimit: number, maxLimit: number) => {
   if (value <= okLimit + TOLERANCE) {
-    return 'ok';
+    return 'ok' as const;
   }
-  return value <= maxLimit + TOLERANCE ? 'wa' : 'ko';
+  return value <= maxLimit + TOLERANCE ? ('wa' as const) : ('ko' as const);
 };
 
 export const extraValue = ({ values }: Extra, language: string) => {

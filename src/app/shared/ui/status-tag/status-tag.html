@@ -1,0 +1,11 @@
+@switch (verdict()) {
+  @case ('ok') {
+    <span class="status-tag status-tag--ok">{{ 'common.verdict.ok' | translate }}</span>
+  }
+  @case ('wa') {
+    <span class="status-tag status-tag--wa">{{ 'common.verdict.wa' | translate }}</span>
+  }
+  @case ('ko') {
+    <span class="status-tag status-tag--ko">{{ 'common.verdict.ko' | translate }}</span>
+  }
+}

@@ -17,6 +17,7 @@ import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { Picture } from '@shared/ui/picture/picture';
+import { StatusTag } from '@shared/ui/status-tag/status-tag';
 import { FindingAction, FindingEntry, FindingList } from '../finding-list/finding-list';
 import { injectPacksLabel } from '../packs-key';
 import { PriorityChange, PriorityField } from '../priority-field/priority-field';
@@ -39,6 +40,7 @@ const MARKS = [
     Picture,
     PriorityField,
     RouterLink,
+    StatusTag,
     TranslatePipe,
   ],
   templateUrl: './product-item.html',
