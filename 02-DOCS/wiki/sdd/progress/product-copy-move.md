@@ -42,12 +42,13 @@ Rama `feature/product-copy-move`. [Spec](../specs/product-copy-move.md) · [Plan
 - T004 hecha: `e2e/product-copy-move.a11y.spec.ts`, foco al recuento en AC3, capturas y [verificación](../verifications/product-copy-move.md).
   - `npm run check`: se detiene en `check:e2e` por `e2e/calendar.spec.ts:140` (292 en verde); `check:a11y` 69, `check:meta`, `check:ids` y `check:dup` 0; `check:secrets` no ejecutado (gitleaks sin win32_x64).
 - Arreglo de cierre: al mover, las claves se escriben biblioteca, destino y origen (ADR-059); el peor caso es un duplicado, nunca una pérdida. Rojo (2 casos pierden el producto) y verde; [verificación](../verifications/product-copy-move.md) de la rama repetida.
-- Siguiente: cierre (verify y refutadores) en ventana nueva, `/documentar product-copy-move` y PR contra `develop`.
+- Panel de cierre hecho: seguridad 0, corrección 4 menores, tests 4 huecos. Huecos cubiertos (`b5c912a`); corregidos `aaa02e8` (destino movido de juego) y `4f3a60e` (almacenamiento denegado con expansión nueva). Los otros 2 menores quedan como conocidos en la [verificación](../verifications/product-copy-move.md).
+- `npm run check`: se detiene en `check:e2e` por `e2e/calendar.spec.ts:140` (298 en verde, 987 unitarios); `check:a11y` 69, `check:meta`, `check:ids` y `check:dup` 0; `check:secrets` no ejecutado.
+- Siguiente: `/documentar product-copy-move` y PR contra `develop`.
 
 ## Relevo para el cierre
 
-- Base de la rama: `cfc556a`. Código hasta el arreglo de cierre del orden de escritura. Sin push ni PR.
-- Antes de empezar: `npx ccusage blocks` (por debajo del 30 %, no se empieza).
-- Pasos: verify, tres refutadores una sola vez (rondas 2 y 3 con `finding-verifier`), `opencode run` de documentar, commit, push y PR. El merge es del usuario.
-- Revisiones por tarea: T001, T002 y T003 hechas; los arreglos de `8d7e569..bded37a` y el del orden de escritura no tienen revisión propia.
+- Base de la rama: `cfc556a`. Sin push ni PR.
+- Pasos: `opencode run` de documentar, commit, push y PR. El merge es del usuario.
+- Los arreglos `aaa02e8` y `4f3a60e` no tienen revisión propia; toca un `finding-verifier` sobre ese delta si se quiere una segunda ronda.
 - Duda menor: al mover el único producto de una expansión, el foco va al título y el plan dice «al recuento» (comportamiento previo de `ListFocus`).
