@@ -310,6 +310,21 @@
         "invalidUrl": "Escribe un enlace http o https válido, o déjalo vacío."
       }
     },
+    "transfer": {
+      "copy": "Copiar a…",
+      "move": "Mover a…",
+      "copyHeading": "Copiar «{{name}}»",
+      "moveHeading": "Mover «{{name}}»",
+      "carries": "Van con el producto sus datos, sus hallazgos con su historial ({{count}}), su foto, sus observaciones y sus marcas.",
+      "leaves": "El producto dejará de estar en «{{expansion}}».",
+      "game": "Juego de destino",
+      "expansion": "Expansión de destino",
+      "chooseExpansion": "Elige una expansión",
+      "newName": "Nombre de la nueva expansión",
+      "copied": "«{{name}}» se ha copiado a {{destination}}.",
+      "moved": "«{{name}}» se ha movido a {{destination}}.",
+      "go": "Ir al destino"
+    },
     "marks": {
       "button": {
         "favorite": "Favorito",

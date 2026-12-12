@@ -1012,6 +1012,8 @@ actualizado: 2026-12-10
 
 **Alternativas:** dos escrituras atómicas seguidas, destino y después origen (descartada: si falla la segunda queda un duplicado); guardar un registro de «movimiento en curso» y repararlo al arrancar (descartada: formato nuevo para un caso que `saveAll` ya cubre).
 
+**Nota de `implement` (2026-12-12):** si otra pestaña borra el producto o lo saca de la vista, la tarjeta y su formulario desaparecen antes de poder confirmar; el formulario deja entonces el aviso `'blocked'` en la cabecera de la página (AC8).
+
 ---
 
 ## Plantilla para nuevas decisiones

@@ -310,6 +310,21 @@
         "invalidLanguage": "Choose a language from the list."
       }
     },
+    "transfer": {
+      "copy": "Copy to…",
+      "move": "Move to…",
+      "copyHeading": "Copy “{{name}}”",
+      "moveHeading": "Move “{{name}}”",
+      "carries": "The product takes its data, its finds with their history ({{count}}), its photo, its notes and its marks.",
+      "leaves": "The product will no longer be in “{{expansion}}”.",
+      "game": "Destination game",
+      "expansion": "Destination expansion",
+      "chooseExpansion": "Choose an expansion",
+      "newName": "Name of the new expansion",
+      "copied": "“{{name}}” was copied to {{destination}}.",
+      "moved": "“{{name}}” was moved to {{destination}}.",
+      "go": "Go to the destination"
+    },
     "marks": {
       "button": {
         "favorite": "Favorite",

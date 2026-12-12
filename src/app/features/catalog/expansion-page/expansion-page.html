@@ -31,7 +31,7 @@
         {{ 'catalog.edit.product.add' | translate }}
       </button>
     </div>
-    <app-save-notice [result]="outcome.result()" />
+    <app-save-notice [result]="outcome.result()" [notice]="outcome.notice()" />
     @switch (dialog()) {
       @case ('restore') {
         <app-confirm-dialog

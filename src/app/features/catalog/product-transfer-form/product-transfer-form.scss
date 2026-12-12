@@ -1,0 +1,5 @@
+@use 'mixins';
+
+.product-transfer-form {
+  @include mixins.stack;
+}

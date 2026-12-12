@@ -30,6 +30,7 @@ import { ProductAction, ProductItem } from '../product-item/product-item';
 import { ProductNotes } from '../product-notes/product-notes';
 import { ProductPhoto } from '../product-photo/product-photo';
 import { ProductRow } from '../product-rows';
+import { ProductTransferForm } from '../product-transfer-form/product-transfer-form';
 
 @Component({
   selector: 'app-product-panel',
@@ -42,6 +43,7 @@ import { ProductRow } from '../product-rows';
     ProductItem,
     ProductNotes,
     ProductPhoto,
+    ProductTransferForm,
     TranslatePipe,
   ],
   templateUrl: './product-panel.html',
@@ -65,6 +67,10 @@ export class ProductPanel {
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly dialog = signal<ProductAction | null>(null);
+  protected readonly transferMode = computed(() => {
+    const dialog = this.dialog();
+    return dialog === 'copy' || dialog === 'move' ? dialog : null;
+  });
   protected readonly findingDialog = signal<FindingTarget | null>(null);
   protected readonly findingForm = signal<{ target: FindingTarget | null } | null>(null);
   protected readonly source = computed(() => {

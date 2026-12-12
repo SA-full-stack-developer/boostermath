@@ -9,10 +9,10 @@
   }
 </p>
 <div role="status">
-  @if (notice(); as success) {
+  @if (success(); as done) {
     <p class="notice">
-      {{ success.message | translate: success.params }}
-      <a [routerLink]="success.link">{{ success.linkLabel | translate: success.params }}</a>
+      {{ done.message }}
+      <a [routerLink]="done.link">{{ done.linkLabel }}</a>
     </p>
   }
 </div>

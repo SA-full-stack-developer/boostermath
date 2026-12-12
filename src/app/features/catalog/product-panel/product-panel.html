@@ -45,6 +45,22 @@
     <app-load-error-dialog (closed)="dialog.set(null)" />
   }
 }
+@let mode = transferMode();
+@defer (when !!mode; prefetch on idle) {
+  @if (mode) {
+    <app-product-transfer-form
+      [expansion]="parent"
+      [product]="item"
+      [mode]="mode"
+      [notice]="outcome()"
+      (closed)="dialog.set(null)"
+    />
+  }
+} @error {
+  @if (mode) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
 @switch (dialog()) {
   @case ('restore') {
     <app-confirm-dialog
