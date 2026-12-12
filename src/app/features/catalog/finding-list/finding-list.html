@@ -55,24 +55,8 @@
           <b class="finding-list__price"
             >{{ found.price | appAmount }} {{ 'common.euro' | translate }}</b
           >
-          @if (offer.kind === 'per-pack' || offer.kind === 'reference') {
-            @switch (offer.verdict) {
-              @case ('ok') {
-                <span class="finding-list__verdict finding-list__verdict--ok">{{
-                  'catalog.product.ok' | translate
-                }}</span>
-              }
-              @case ('wa') {
-                <span class="finding-list__verdict finding-list__verdict--wa">{{
-                  'catalog.product.wa' | translate
-                }}</span>
-              }
-              @case ('ko') {
-                <span class="finding-list__verdict finding-list__verdict--ko">{{
-                  'catalog.product.ko' | translate
-                }}</span>
-              }
-            }
+          @if ((offer.kind === 'per-pack' || offer.kind === 'reference') && offer.verdict) {
+            <app-status-tag class="finding-list__verdict" [verdict]="offer.verdict" />
           }
           @if (offer.kind === 'per-pack') {
             <small class="finding-list__hint">{{

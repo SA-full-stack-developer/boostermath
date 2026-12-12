@@ -119,13 +119,8 @@ $scale-radius: 0.45rem;
   @include mixins.muted-small;
 }
 
-.product-item__verdict--ok,
 .product-item__limit-value--ok {
   color: var(--color-ok);
-}
-
-.product-item__verdict--wa {
-  color: var(--color-wa);
 }
 
 .product-item__verdict--ko,

@@ -14,6 +14,11 @@
     "catalogFailed": "The catalog could not be loaded.",
     "catalogPartial": "Some expansions could not be loaded.",
     "migrationPostponed": "Your data from the previous version is safe, but it could not be moved to this one yet. It will be tried again the next time you open BoosterMath.",
+    "verdict": {
+      "ok": "Buy",
+      "wa": "Acceptable",
+      "ko": "Expensive"
+    },
     "form": {
       "cancel": "Cancel",
       "save": "Save",
@@ -184,9 +189,6 @@
       "atShop": "at your price",
       "percent": "{{percent}} %",
       "overPvp": "over RRP",
-      "ok": "Buy",
-      "wa": "Acceptable",
-      "ko": "Expensive",
       "ask": "Enter a price to calculate",
       "invalid": "Invalid price. Example: 17,99",
       "noComparison": "It cannot be compared",

@@ -9,7 +9,7 @@ slug: tools
 
 # Progreso — Herramientas
 
-Ramas `feature/tools` (integrada) y `feature/tools-2` (en curso). [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
+Ramas `feature/tools` y `feature/tools-2` (integradas) y `feature/tools-3` (en curso). [Spec](../specs/tools.md) · [Plan](../plans/tools.md).
 
 ## Estado — 2026-12-12
 
@@ -54,13 +54,30 @@ Ramas `feature/tools` (integrada) y `feature/tools-2` (en curso). [Spec](../spec
 - Pendiente: no hay informe formal `verifications/tools-*.md`; validación visual/manual no registrada.
 - Siguiente: PR 2 (`feature/tools-2` → `develop`); integrada, T003 en `feature/tools-3`.
 
+## T003 — 2026-12-12 (rama `feature/tools-3`)
+
+- Hecho: `shared/ui/status-tag` (`app-status-tag`, input `verdict`), claves `common.verdict.ok/wa/ko` en es/en, fuera `catalog.product.ok/wa/ko`; lo usan `product-item` y `finding-list` (conservan su clase en la etiqueta, que es la que localizan los e2e).
+- `price-rule.ts`: `classify` devuelve literales `as const`; la plantilla infería `verdict` como `string`. Con `verdict` nulo (límites no positivos) sigue sin pintarse nada.
+- TDD: spec de `status-tag` en rojo (módulo inexistente) y verde después; retirado antes de cerrar (plan §0: sin tests de componente si el e2e llega; con él eran 13 ficheros de código). Mutación `ok` → `ko` en la etiqueta: 3 e2e de `catalog`/`findings` en rojo; restaurada, 45/45.
+- Controles: `check:fast` en 0 (879 tests), `check:i18n` en 0 (289 claves), `check:a11y` 57/57, `grep catalog.product.wa src/app` sin resultados. `check:e2e` 250 pasan y falla `e2e/calendar.spec.ts:140` (fallo previo de este Windows; CI decide). Sin cambios en `e2e/` ni dependencias. Diff: 12 ficheros de código, unas 130 líneas.
+- Revisión tier 1 posterior: ver la actualización de abajo. `rsc risk` no ejecutado.
+
+## Actualización — 2026-12-12 (PR 2 integrada; revisión de T003)
+
+- PR 2 integrada en `develop` (PR #37, merge `29fa0ca`). T002 cerrada; `feature/tools-3` sale de esa integración.
+- T003 revisada: un revisor (tier 1), 0 hallazgos, aprobada. `check:e2e` en este Windows: 250 pasan y 1 fallo previo (`e2e/calendar.spec.ts:140`), fuera de la tarea; en CI pasó en la PR 2.
+- Estado: T003 implementada, revisada y documentada en `feature/tools-3`; lista para integrar. Sin commit ni push en esta rama.
+- Archivos de T003 (incluye cambios sin commit): `src/app/shared/ui/status-tag/` (`ts`, `html`, `scss`), `src/app/core/domain/pricing/price-rule.ts`, `src/app/core/i18n/es.json`, `src/app/core/i18n/en.json`, `finding-list` (`html`, `scss`, `ts`), `product-item` (`html`, `scss`, `ts`), `02-DOCS/wiki/product/arquitectura.md` y este progreso. 12 ficheros de código, unas 130 líneas.
+- Pendiente de confirmar: no hay informe formal `verifications/tools-*.md`; `rsc risk` no ejecutado; validación visual/manual no registrada.
+- Siguiente paso recomendado: abrir la PR 3 (`feature/tools-3` → `develop`); integrada, T004 en `feature/tools-4`.
+
 ## PR por paso
 
 | PR | Rama | Tareas | Estado |
 | --- | --- | --- | --- |
 | 1 | `feature/tools` | T001 | integrada en `develop` (PR #36) |
-| 2 | `feature/tools-2` | T002 | revisada, lista para integrar |
-| 3 | `feature/tools-3` | T003 | pendiente |
+| 2 | `feature/tools-2` | T002 | integrada en `develop` (PR #37) |
+| 3 | `feature/tools-3` | T003 | revisada, lista para integrar |
 | 4 | `feature/tools-4` | T004 | pendiente |
 | 5 | `feature/tools-5` | T005 | pendiente |
 | 6 | `feature/tools-6` | T006 + T007 | pendiente |

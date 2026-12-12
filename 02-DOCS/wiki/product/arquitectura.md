@@ -203,7 +203,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 | `app-product-card` | Tarjeta de producto |
 | `app-finding-row` | Fila de hallazgo |
 
-- `shared/ui/` se agrupa por tema: `form/` (campos, errores, acciones y aviso de guardado), `dialog/` (modal, confirmación y error de carga) y `own/` (página, formulario y acciones de lo propio). `picture`, `game-mark` y `filter-panel` quedan sueltos. Alias `@shared/ui/<tema>/<componente>/<componente>`.
+- `shared/ui/` se agrupa por tema: `form/` (campos, errores, acciones y aviso de guardado), `dialog/` (modal, confirmación y error de carga) y `own/` (página, formulario y acciones de lo propio). `picture`, `game-mark`, `filter-panel` y `status-tag` quedan sueltos. Alias `@shared/ui/<tema>/<componente>/<componente>`.
 - Los campos implementan el contrato de Signal Forms (`FormValueControl`) para `[formField]`.
 - Componentes propios sobre HTML nativo; una feature no duplica los de `shared/ui` (ADR-034).
 - Estilos solo con tokens de `shared/styles`; sin colores literales.

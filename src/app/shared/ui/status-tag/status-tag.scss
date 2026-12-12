@@ -1,0 +1,15 @@
+.status-tag {
+  font-weight: var(--font-weight-bold);
+}
+
+.status-tag--ok {
+  color: var(--color-ok);
+}
+
+.status-tag--wa {
+  color: var(--color-wa);
+}
+
+.status-tag--ko {
+  color: var(--color-ko);
+}

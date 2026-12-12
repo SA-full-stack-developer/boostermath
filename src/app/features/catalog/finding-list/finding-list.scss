@@ -82,22 +82,6 @@
   white-space: nowrap;
 }
 
-.finding-list__verdict {
-  font-weight: var(--font-weight-bold);
-}
-
-.finding-list__verdict--ok {
-  color: var(--color-ok);
-}
-
-.finding-list__verdict--wa {
-  color: var(--color-wa);
-}
-
-.finding-list__verdict--ko {
-  color: var(--color-ko);
-}
-
 .finding-list__history {
   flex: 1 1 100%;
 }

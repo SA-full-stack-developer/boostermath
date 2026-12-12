@@ -12,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
+import { StatusTag } from '@shared/ui/status-tag/status-tag';
 
 const VISIBLE_FINDINGS = 10;
 
@@ -32,7 +33,7 @@ const dayOf = (at: number) => {
 
 @Component({
   selector: 'app-finding-list',
-  imports: [AmountPipe, DayPipe, PercentPipe, TranslatePipe],
+  imports: [AmountPipe, DayPipe, PercentPipe, StatusTag, TranslatePipe],
   templateUrl: './finding-list.html',
   styleUrl: './finding-list.scss',
 })

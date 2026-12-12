@@ -49,24 +49,8 @@
       />
     </label>
     <div class="product-item__result" role="status" [id]="item.id + ':result'">
-      @if (offer.kind === 'per-pack' || offer.kind === 'reference') {
-        @switch (offer.verdict) {
-          @case ('ok') {
-            <span class="product-item__verdict product-item__verdict--ok">{{
-              'catalog.product.ok' | translate
-            }}</span>
-          }
-          @case ('wa') {
-            <span class="product-item__verdict product-item__verdict--wa">{{
-              'catalog.product.wa' | translate
-            }}</span>
-          }
-          @case ('ko') {
-            <span class="product-item__verdict product-item__verdict--ko">{{
-              'catalog.product.ko' | translate
-            }}</span>
-          }
-        }
+      @if ((offer.kind === 'per-pack' || offer.kind === 'reference') && offer.verdict) {
+        <app-status-tag class="product-item__verdict" [verdict]="offer.verdict" />
       }
       @switch (offer.kind) {
         @case ('invalid') {
