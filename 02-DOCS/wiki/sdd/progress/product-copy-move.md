@@ -52,3 +52,4 @@ Rama `feature/product-copy-move`. [Spec](../specs/product-copy-move.md) · [Plan
 - Pasos: `opencode run` de documentar, commit, push y PR. El merge es del usuario.
 - Los arreglos `aaa02e8` y `4f3a60e` no tienen revisión propia; toca un `finding-verifier` sobre ese delta si se quiere una segunda ronda.
 - Duda menor: al mover el único producto de una expansión, el foco va al título y el plan dice «al recuento» (comportamiento previo de `ListFocus`).
+- 2026-12-12: cierre completo (panel y ronda 2 confirmada). `/documentar product-copy-move` no se ejecutó (OpenCode sin cuota): la documentación y el vault van en otra PR.
