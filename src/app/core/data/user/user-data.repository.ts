@@ -9,6 +9,7 @@ import {
   expansionDefinition,
 } from './user-data';
 import { LIST_FILTERS } from '@core/data/product/product-filter';
+import { RATES } from '@core/data/rates/rates';
 
 @Service()
 export class UserDataRepository {
@@ -23,6 +24,7 @@ export class UserDataRepository {
   readonly news = this._storage.open(NEWS);
   readonly preferences = this._storage.open(PREFERENCES);
   readonly listFilters = this._storage.open(LIST_FILTERS);
+  readonly rates = this._storage.open(RATES);
 
   expansion(id: string) {
     const expansion =

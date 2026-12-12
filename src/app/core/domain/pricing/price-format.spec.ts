@@ -1,4 +1,4 @@
-import { formatAmount, parsePrice } from './price-format';
+import { formatAmount, formatRate, parsePrice } from './price-format';
 
 describe('parsePrice', () => {
   it.each([
@@ -38,6 +38,17 @@ describe('parsePrice', () => {
   ])('rejects %o', (text) => {
     expect(parsePrice(text)).toBeNull();
   });
+
+  it.each([
+    ['7,4925', 7.4925],
+    ['1.499,0100', 1499.01],
+  ])('AC11 reads %o with four decimals', (text, value) => {
+    expect(parsePrice(text, 4)).toBe(value);
+  });
+
+  it('AC11 rejects five decimals when four are allowed', () => {
+    expect(parsePrice('7,49251', 4)).toBeNull();
+  });
 });
 
 describe('formatAmount', () => {
@@ -59,5 +70,16 @@ describe('formatAmount', () => {
     } finally {
       document.documentElement.lang = previous;
     }
+  });
+});
+
+describe('formatRate', () => {
+  it.each([
+    [7, '7'],
+    [7.5, '7,5'],
+    [8.8316, '8,8316'],
+    [1499.01, '1.499,01'],
+  ])('AC6 shows %d', (rate, text) => {
+    expect(formatRate(rate)).toBe(text);
   });
 });

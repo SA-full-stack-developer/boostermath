@@ -1,6 +1,7 @@
 import { SchemaPath, SchemaPathTree, applyEach, validate } from '@angular/forms/signals';
 import { ProductFields } from '@core/data/product/product';
 import { NOTES_LIMIT } from '@core/data/product/product-edit';
+import { RATE_CURRENCIES } from '@core/data/rates/rates';
 import { parsePrice } from '@core/domain/pricing/price-format';
 import { isDay } from '@core/utils/day';
 import { parseWholeNumber } from '@core/utils/whole-number';
@@ -9,7 +10,7 @@ import { nameRules } from './catalog-edit.types';
 
 export const ORIGIN_LIMIT = 300;
 
-export const PVP_CURRENCIES = ['EUR', 'CNY', 'JPY', 'KRW', 'TWD', 'HKD'] as const;
+export const PVP_CURRENCIES = ['EUR', ...RATE_CURRENCIES] as const;
 
 export interface ExtraForm {
   description: string;
