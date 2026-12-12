@@ -60,6 +60,7 @@
   "catalogVersion": "4.2.4",
   "tier": null,
   "optOuts": [
+    "auto-update",
     "emoji",
     "knowledge-sync",
     "trunk-open"
