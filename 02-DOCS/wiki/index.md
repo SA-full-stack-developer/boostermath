@@ -114,6 +114,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: calendario y noticias](sdd/verifications/calendar-news-2026-12-10.md) | AC1 a AC20 (PASS sobre `aa8fe10`) |
 | [Verificación: Angular al día](sdd/verifications/angular-22-2026-12-10.md) | PASS; sin mirar Firefox, Safari ni a ojo |
 | [Verificación: calendario y noticias, merge de develop](sdd/verifications/calendar-news-2026-12-11.md) | PASS; sin pasada visual |
+| [Verificación: herramientas](sdd/verifications/tools-2026-12-12.md) | Cierre en local; pendiente de la CI |
 | [Revisión de cierre: búsqueda, filtros y orden](sdd/reviews/search-filter-sort.md) | Tres rondas, 12 hallazgos (L122 a L133); L132 y L133 abiertos y aparcados por el usuario |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Integrado en `develop` (PR #18) |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |

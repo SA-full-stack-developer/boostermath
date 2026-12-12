@@ -113,7 +113,7 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
 - Main path, herramienta: empieza cerrada. El botón «Herramientas» de la cabecera abre un panel sobre la página, en cualquier página; se cierra con su botón o con Escape.
 - Main path, calculadora: con sobres y precio válidos se ve el precio por sobre y el veredicto según Ideal y Máximo de la expansión elegida. Se recalcula al escribir.
 - Main path, conversor: con un importe válido se ven los euros con dos decimales. Se recalcula al cambiar importe, moneda o tipo.
-- Main path, tipos: un tipo válido se guarda y se aplica al momento en toda la app.
+- Main path, tipos: un tipo válido se guarda al salir del campo o pulsar Enter, y entonces se aplica en toda la app (decidido por el usuario, 2026-12-12: nunca tecla a tecla).
 - Edge cases:
   - Lo escrito en la calculadora y el conversor se conserva al cerrar o cambiar de página, hasta recargar.
   - Falta sobres o precio: no hay resultado y no se muestra error.
