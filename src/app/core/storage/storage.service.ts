@@ -3,6 +3,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, filter, fromEvent, map, merge } from 'rxjs';
 import { StoredDefinition, decode, encode } from './stored-data';
 
+export interface Staged {
+  key: string;
+  text: string;
+  settle: () => void;
+}
+
 @Service()
 export class StorageService {
   private readonly _window = inject(DOCUMENT).defaultView;
@@ -34,16 +40,37 @@ export class StorageService {
       }
     };
 
+    const settle = (next: T) => {
+      hasRead = true;
+      value.set(next);
+      block.set(null);
+      hasSaveFailed.set(false);
+    };
+
+    const isProtected = () => {
+      const current = this._storage.getItem(definition.key);
+      const { status } = decode(definition, current);
+      if (status === 'valid' && (current === null || hasRead)) return false;
+      block.set(status === 'valid' ? 'unread' : status);
+      return true;
+    };
+
+    const stage = (next: T) => {
+      const text = encode(definition, next);
+      if (text === null) return 'invalid';
+      try {
+        if (block() !== null || isProtected()) return 'blocked';
+      } catch {
+        return 'invalid';
+      }
+      return { key: definition.key, text, settle: () => settle(next) };
+    };
+
     const save = (next: T, { isConfirmed = false, isAtomic = false } = {}) => {
       const text = encode(definition, next);
       if (text === null) return 'invalid';
       try {
-        const current = this._storage.getItem(definition.key);
-        const { status } = decode(definition, current);
-        if (!isConfirmed && (status !== 'valid' || (current !== null && !hasRead))) {
-          block.set(status === 'valid' ? 'unread' : status);
-          return 'blocked';
-        }
+        if (!isConfirmed && isProtected()) return 'blocked';
         this._storage.setItem(definition.key, text);
       } catch {
         if (isAtomic) return 'failed';
@@ -51,10 +78,7 @@ export class StorageService {
         hasSaveFailed.set(true);
         return 'failed';
       }
-      hasRead = true;
-      value.set(next);
-      block.set(null);
-      hasSaveFailed.set(false);
+      settle(next);
       return 'saved';
     };
 
@@ -80,6 +104,7 @@ export class StorageService {
       block: block.asReadonly(),
       hasSaveFailed: hasSaveFailed.asReadonly(),
       save,
+      stage,
     };
   }
 
@@ -114,6 +139,12 @@ export class StorageService {
       return false;
     }
     for (const key of texts.keys()) this._saved.next(key);
+    return true;
+  }
+
+  saveTogether(staged: readonly Staged[]) {
+    if (!this.saveAll(new Map(staged.map(({ key, text }) => [key, text])))) return false;
+    for (const { settle } of staged) settle();
     return true;
   }
 

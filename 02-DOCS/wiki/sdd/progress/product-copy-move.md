@@ -17,4 +17,10 @@ Rama `feature/product-copy-move`. [Spec](../specs/product-copy-move.md) · [Plan
 - `plan` hecho, aprobado en piloto automático.
 - `tasks` hecho: T001 a T004, en orden y sin paralelo. Riesgo previsto 2 en T001–T003 y 1 en T004, sin calcular (`implement` lo calcula sobre el diff).
 - `analyze` hecho: [análisis](product-copy-move-analyze.md), 4 HIGH y 5 MEDIUM. Corregidos en spec y plan (P5 y P6 decididas por el usuario).
-- Siguiente: `implement` (T001).
+- T001 hecha: `core/data/product/product-transfer.ts` (`freeName`, `transferProduct`), `stage` en `open()`, `StorageService.saveTogether` y `commitAll`. `matchName` en `core/utils/name-key.ts`, usado también por `nameRules`.
+  - Pruebas: rojo (falta `stage` y el módulo) y verde; done-check 84/84.
+  - Construcción y estilo: `npm run check:fast` 0 (957 unitarios, cobertura 100 %).
+  - Seguridad: `check:secrets` no ejecutado en este Windows (gitleaks sin fijar para win32_x64), queda para la CI. Sin dependencias ni entradas nuevas (`npm audit` no aplica).
+  - Trazabilidad: AC1–AC4, AC6 y AC8. Sin E2E (llega en T003).
+  - Riesgo sobre el diff: sin calcular (`rsc` no está en la caché). Revisión por tarea pendiente.
+- Siguiente: T002.

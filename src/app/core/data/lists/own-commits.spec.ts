@@ -10,6 +10,7 @@ const setup = () => {
     block: signal<'damaged' | null>(null),
     hasSaveFailed: signal(false).asReadonly(),
     save: vi.fn(() => 'saved' as const),
+    stage: vi.fn(() => 'invalid' as const),
   };
   const commits = ownCommits(store, {
     remove: (saved, key) => removeOwn(saved, (own: string) => own === key),
