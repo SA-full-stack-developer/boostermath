@@ -337,6 +337,22 @@ for (const width of WIDTHS) {
       await expect(page.getByRole('main').getByText(BLOCKED)).toHaveCount(0);
     });
 
+    test('AC7 does not warn on cancel after another tab changed the product', async ({ page }) => {
+      await seed(page, owned);
+      await open(page, SOURCE);
+      await act(page, NAME, 'Mover a…');
+      await choose(page, 'Mi juego', 'Destino');
+      await fromAnotherTab(page, expansionKey('30-aniversario'), {
+        ...DATA,
+        findings: [FINDING],
+        products: { [OWN_ID]: { ...PRODUCT, notes: 'Otra nota' } },
+      });
+      await expect(item(page, NAME)).toContainText('Otra nota');
+      await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
+      await expect(dialog(page)).toHaveCount(0);
+      await expect(page.getByRole('main').getByText(BLOCKED)).toHaveCount(0);
+    });
+
     test('AC8 keeps the form and the data when it cannot save', async ({ page }) => {
       await seed(page, owned);
       await open(page, SOURCE);
@@ -411,6 +427,20 @@ for (const width of WIDTHS) {
       await fromAnotherTab(page, LIBRARY_KEY, { ...LIBRARY, games: [], expansions: [] });
       await expect(chosen(page, 'Juego de destino')).toHaveText('Ya no disponible');
       await expect(chosen(page, 'Expansión de destino')).toHaveText('Ya no disponible');
+    });
+
+    test('AC10 translates a notice that is already on screen', async ({ page }) => {
+      await seed(page, owned);
+      await open(page, SOURCE);
+      await act(page, NAME, 'Copiar a…');
+      await choose(page, 'Mi juego', 'Destino');
+      await confirm(page);
+      await expect(notice(page)).toContainText(`«${NAME}» se ha copiado a Mi juego · Destino.`);
+      await page.locator('button[lang="en"]').click();
+      await expect(page.getByRole('main')).toContainText(
+        `“${NAME}” was copied to Mi juego · Destino.`,
+      );
+      await expect(page.getByRole('link', { name: 'Go to the destination' })).toBeVisible();
     });
 
     test('AC9 AC15 creates the destination expansion with the product', async ({ page }) => {

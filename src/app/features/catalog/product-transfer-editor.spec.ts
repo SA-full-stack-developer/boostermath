@@ -110,6 +110,13 @@ describe('ProductTransferEditor', () => {
     expect(localStorage.getItem(LIBRARY_KEY)).toBeNull();
   });
 
+  it('AC6 numbers against a renamed catalog product of the destination', async () => {
+    const { editor, products, expansion, namesIn, own, request } = await start();
+    products.editProduct(expansion('jungle'), 'jungle/tin', FIELDS);
+    expect(editor.transfer(request(own()))).toMatchObject({ result: 'saved', name: 'Caja (2)' });
+    expect(namesIn('jungle')).toEqual(['Caja', 'Caja (2)']);
+  });
+
   it('AC5 moves an own product to an expansion of another game', async () => {
     const { editor, catalog, namesIn, own, request } = await start();
     catalog.createGame(lorcana);
@@ -164,6 +171,27 @@ describe('ProductTransferEditor', () => {
     const { editor, own, request } = await start();
     const id = own();
     const asked = { ...request(id), mode: 'move' as const };
+    fromAnotherTab(keyOf('base'), (data) =>
+      data.findings.push({
+        productId: id,
+        shop: 'Shop',
+        price: 140,
+        url: '',
+        isAvailable: true,
+        language: 'ES',
+        notes: '',
+        history: [],
+      }),
+    );
+    const before = everything();
+    expect(editor.transfer(asked).result).toBe('blocked');
+    expect(everything()).toBe(before);
+  });
+
+  it('AC8 refuses to copy a product that another tab added a finding to', async () => {
+    const { editor, own, request } = await start();
+    const id = own();
+    const asked = request(id);
     fromAnotherTab(keyOf('base'), (data) =>
       data.findings.push({
         productId: id,
