@@ -99,6 +99,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: búsqueda, filtros y orden](sdd/plans/search-filter-sort.md) | Lógica pura de filtro y orden en `core`, `filter-panel` en `shared/ui`, consulta por lista en `catalog`, filtros guardados por lista (ADR-050) |
 | [Análisis: búsqueda, filtros y orden](sdd/analysis/search-filter-sort.md) | Contraste de spec, plan y tareas (GATE: PASS; 1 MEDIUM corregido) |
 | [Progreso: búsqueda, filtros y orden](sdd/progress/search-filter-sort.md) | Implementación, verificación y revisión de cierre hechas; integrado en `develop` (PR #26) |
+| [Spec: herramientas](sdd/specs/tools.md) | Calculadora libre y conversor a euros con tipos de cambio guardados (borrador, pendiente de aprobación) |
 | [Spec: calendario y noticias](sdd/specs/calendar-news.md) | Calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto (aprobada) |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | Lógica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
 | [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementación, verificación y revisión de cierre hechas; integrada en `develop` (PR #31) |
