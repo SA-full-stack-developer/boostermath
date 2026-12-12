@@ -57,11 +57,11 @@ export class StorageService {
 
     const stage = (next: T) => {
       const text = encode(definition, next);
-      if (text === null) return 'invalid';
+      if (text === null) return 'invalid' as const;
       try {
-        if (block() !== null || isProtected()) return 'blocked';
+        if (block() !== null || isProtected()) return 'blocked' as const;
       } catch {
-        return 'invalid';
+        return 'invalid' as const;
       }
       return { key: definition.key, text, settle: () => settle(next) };
     };

@@ -77,18 +77,17 @@ export class CatalogEditor {
   }
 
   createExpansion(gameId: string, fields: Pick<ExpansionFields, 'name' | 'logo'>) {
-    if (!this._catalog.findGame(gameId)) return { result: 'blocked' as const, id: '' };
+    const created = this.newExpansion(gameId, fields);
+    if (!created) return { result: 'blocked' as const, id: '' };
+    return { result: saveAtomic(this._library, created.library), id: created.id };
+  }
+
+  newExpansion(gameId: string, fields: Pick<ExpansionFields, 'name' | 'logo'>) {
+    if (!this._catalog.findGame(gameId)) return null;
     const stored = this._storage
       .keys(EXPANSION_PREFIX)
       .map((key) => key.slice(EXPANSION_PREFIX.length));
-    const { library, id } = createExpansion(
-      this._library.value(),
-      this._catalog.source(),
-      gameId,
-      fields,
-      stored,
-    );
-    return { result: saveAtomic(this._library, library), id };
+    return createExpansion(this._library.value(), this._catalog.source(), gameId, fields, stored);
   }
 
   editExpansion(id: string, fields: ExpansionFields) {

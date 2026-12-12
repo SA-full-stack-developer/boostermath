@@ -15,6 +15,21 @@ describe('SaveOutcome', () => {
     expect(outcome.result()).toBe('saved');
   });
 
+  it('AC9 keeps the success notice only while the last result saved it', () => {
+    const outcome = new SaveOutcome();
+    const notice = { message: 'm', params: { name: 'Box' }, link: ['/x'], linkLabel: 'l' };
+    expect(outcome.notice()).toBeNull();
+    outcome.settle('saved', notice);
+    expect(outcome.notice()).toBe(notice);
+    outcome.settle('saved');
+    expect(outcome.notice()).toBeNull();
+    outcome.settle('saved', notice);
+    outcome.settle('failed', notice);
+    expect(outcome.notice()).toBeNull();
+    outcome.settle('blocked', notice);
+    expect(outcome.notice()).toBeNull();
+  });
+
   describe('save', () => {
     const setup = (name: string) =>
       TestBed.runInInjectionContext(() => {

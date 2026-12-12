@@ -23,4 +23,11 @@ Rama `feature/product-copy-move`. [Spec](../specs/product-copy-move.md) · [Plan
   - Seguridad: `check:secrets` no ejecutado en este Windows (gitleaks sin fijar para win32_x64), queda para la CI. Sin dependencias ni entradas nuevas (`npm audit` no aplica).
   - Trazabilidad: AC1–AC4, AC6 y AC8. Sin E2E (llega en T003).
   - Riesgo sobre el diff: sin calcular (`rsc` no está en la caché). Revisión por tarea pendiente.
-- Siguiente: T002.
+- Arreglo de la revisión de T001 (`0eb9c09`): `freeName` no parte un par sustituto al recortar.
+- T002 hecha: `CatalogEditor.newExpansion`, `ProductTransferEditor` (`destinations`, `snapshot`, `transfer`), `product-transfer.types.ts`, `SaveOutcome.notice` y la región de éxito de `save-notice`.
+  - Pruebas: rojo (faltan módulos y miembros) y verde; done-check 160/160.
+  - Construcción y estilo: `npm run check:fast` 0 (976 unitarios). `npm run check:e2e` 262 en verde y 1 fallo, el conocido `e2e/calendar.spec.ts:140`.
+  - Decisiones: `save-notice` tiene dos regiones `role="status"` (error y éxito), siempre presentes; una transferencia bloqueada antes de guardar devuelve los campos de texto vacíos; `stage` devuelve `'blocked'` e `'invalid'` como literales.
+  - Trazabilidad: AC5, AC8, AC9 y AC15. Sin interfaz todavía (T003).
+  - Riesgo sobre el diff: sin calcular. Revisión por tarea pendiente.
+- Siguiente: T003.
