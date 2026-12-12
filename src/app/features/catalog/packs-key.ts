@@ -1,7 +1,4 @@
-import { inject } from '@angular/core';
-import { LanguageService } from '@core/i18n/language.service';
-import { translateKey } from '@core/i18n/translate-key';
-import { TranslateParser } from '@ngx-translate/core';
+import { injectTranslate } from '@core/i18n/inject-translate';
 
 export const packsKey = (count: number) => {
   if (count === 0) return 'catalog.product.packsNone';
@@ -10,11 +7,7 @@ export const packsKey = (count: number) => {
 };
 
 export const injectPacksLabel = () => {
-  const language = inject(LanguageService).language;
-  const parser = inject(TranslateParser);
+  const translate = injectTranslate();
 
-  return (count: number) => {
-    const text = translateKey(language(), packsKey(count));
-    return parser.interpolate(text, { count }) ?? text;
-  };
+  return (count: number) => translate(packsKey(count), { count });
 };

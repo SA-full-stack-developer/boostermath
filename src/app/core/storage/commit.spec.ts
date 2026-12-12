@@ -1,11 +1,13 @@
 import { signal } from '@angular/core';
-import { commit, saveAtomic } from './commit';
+import { commit, commitAll, saveAtomic } from './commit';
+import { StorageService } from './storage.service';
 
 const openStore = (result: 'saved' | 'failed' | 'blocked' | 'invalid' = 'saved') => ({
   value: signal('old').asReadonly(),
   block: signal<'damaged' | null>(null),
   hasSaveFailed: signal(false).asReadonly(),
   save: vi.fn(() => result),
+  stage: vi.fn(() => 'invalid' as const),
 });
 
 describe('commit', () => {
@@ -36,5 +38,36 @@ describe('commit', () => {
     expect(commit(store, 'seed', 'seed')).toBe('blocked');
     expect(store.save).not.toHaveBeenCalled();
     expect(commit(store, 'old', 'seed')).toBe('saved');
+  });
+});
+
+describe('commitAll', () => {
+  const staged = { key: 'boostermath.v2.notes', text: '{}', settle: vi.fn() } as const;
+  const storage = (isSaved = true) => {
+    const saveTogether = vi.fn(() => isSaved);
+    return { saveTogether, service: { saveTogether } as unknown as StorageService };
+  };
+
+  it('AC8 saves every staged change at once', () => {
+    const { service, saveTogether } = storage();
+    expect(commitAll(service, staged, staged)).toBe('saved');
+    expect(saveTogether).toHaveBeenCalledExactlyOnceWith([staged, staged]);
+  });
+
+  it('AC8 tells a failure when they cannot be written', () => {
+    expect(commitAll(storage(false).service, staged)).toBe('failed');
+  });
+
+  it.each([
+    ['blocked', 'blocked'],
+    ['invalid', 'failed'],
+  ] as const)('AC8 writes nothing when one is %s', (stage, result) => {
+    const { service, saveTogether } = storage();
+    expect(commitAll(service, staged, stage)).toBe(result);
+    expect(saveTogether).not.toHaveBeenCalled();
+  });
+
+  it('AC8 reports a block over an invalid change', () => {
+    expect(commitAll(storage().service, 'invalid', 'blocked')).toBe('blocked');
   });
 });

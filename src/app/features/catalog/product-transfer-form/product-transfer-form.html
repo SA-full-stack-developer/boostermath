@@ -1,0 +1,41 @@
+@let isMove = mode() === 'move';
+@if (seen(); as snapshot) {
+  <app-form-modal
+    [heading]="
+      isMove
+        ? ('catalog.transfer.moveHeading' | translate: { name: snapshot.product.name })
+        : ('catalog.transfer.copyHeading' | translate: { name: snapshot.product.name })
+    "
+    (closed)="close()"
+  >
+    <form class="product-transfer-form" novalidate (submit)="save($event, snapshot)">
+      <p>{{ 'catalog.transfer.carries' | translate: { count: snapshot.findings.length } }}</p>
+      @if (isMove) {
+        <p class="notice">
+          {{ 'catalog.transfer.leaves' | translate: { expansion: expansion().name } }}
+        </p>
+      }
+      <app-select-field
+        [label]="'catalog.transfer.game' | translate"
+        [options]="games().ids"
+        [labels]="games().labels"
+        [formField]="entry.gameId"
+        (valueChange)="clearExpansion()"
+      />
+      <app-select-field
+        [label]="'catalog.transfer.expansion' | translate"
+        [options]="expansions().ids"
+        [labels]="expansions().labels"
+        [emptyLabel]="'catalog.transfer.chooseExpansion' | translate"
+        [formField]="entry.expansionId"
+      />
+      @if (model().expansionId === newExpansion) {
+        <app-text-field
+          [label]="'catalog.transfer.newName' | translate"
+          [formField]="entry.newName"
+        />
+      }
+      <app-form-actions [result]="outcome.result()" (cancelled)="close()" />
+    </form>
+  </app-form-modal>
+}

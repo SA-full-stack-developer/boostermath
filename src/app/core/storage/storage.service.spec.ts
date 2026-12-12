@@ -333,6 +333,39 @@ describe('StorageService', () => {
       },
     );
 
+    it('AC11 loses nothing when no write is accepted', () => {
+      localStorage.setItem(KEY, VALID);
+      localStorage.setItem(OTHER, VALID);
+      const notes = open();
+      fill();
+      expect(saveAll()).toBe(false);
+      expect({ ...localStorage }).toEqual({ [KEY]: VALID, [OTHER]: VALID });
+      expect(notes.value()).toEqual(['kept']);
+    });
+
+    it('AC11 puts back a shrunk key once the grown ones leave room', () => {
+      const before = { [KEY]: 'long text', [OTHER]: 'x', third: 'y' };
+      for (const [key, text] of Object.entries(before)) localStorage.setItem(key, text);
+      const write = Storage.prototype.setItem;
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+        this: Storage,
+        key,
+        text,
+      ) {
+        const rest = Object.entries(localStorage).filter(([name]) => name !== key);
+        const size = rest.reduce((total, [, saved]) => total + String(saved).length, text.length);
+        if (size > 11) throw new DOMException('full', 'QuotaExceededError');
+        write.call(this, key, text);
+      });
+      const writes = new Map([
+        [KEY, 's'],
+        [OTHER, 'longer'],
+        ['third', 'too long to fit'],
+      ]);
+      expect(TestBed.inject(StorageService).saveAll(writes)).toBe(false);
+      expect({ ...localStorage }).toEqual(before);
+    });
+
     it('AC11 fails with a blocked storage', () => {
       block();
       expect(saveAll()).toBe(false);
@@ -344,6 +377,95 @@ describe('StorageService', () => {
       const storage = TestBed.inject(StorageService);
       expect(storage.keys('boostermath.')).toEqual([KEY]);
       expect(storage.read(KEY)).toBe(VALID);
+    });
+  });
+
+  describe('staging several to save together', () => {
+    const KEYS = [KEY, 'boostermath.v2.second', 'boostermath.v2.third'] as const;
+    const NEW = '{"v":2,"data":["new"]}';
+    const openAll = () => KEYS.map((key) => open({ ...NOTES, key }));
+    const stageAll = (stores: ReturnType<typeof openAll>) =>
+      stores.map((store) => store.stage(['new'])).filter((staged) => typeof staged !== 'string');
+    const saveTogether = (stores: ReturnType<typeof openAll>) =>
+      TestBed.inject(StorageService).saveTogether(stageAll(stores));
+
+    it('AC8 stages without writing or changing anything', () => {
+      const notes = open();
+      expect(notes.stage(['new'])).toEqual(expect.objectContaining({ key: KEY, text: NEW }));
+      expect(notes.value()).toEqual(['start']);
+      expect(localStorage.length).toBe(0);
+    });
+
+    it('AC8 writes them all and settles each store', () => {
+      const stores = openAll();
+      const failure = fill();
+      stores[0].save(['unsaved']);
+      failure.mockRestore();
+      expect(saveTogether(stores)).toBe(true);
+      expect({ ...localStorage }).toEqual(Object.fromEntries(KEYS.map((key) => [key, NEW])));
+      for (const store of stores) {
+        expect(store.value()).toEqual(['new']);
+        expect(store.block()).toBeNull();
+        expect(store.hasSaveFailed()).toBe(false);
+      }
+      expect(stores[0].save(['next'])).toBe('saved');
+    });
+
+    it.each(KEYS)(
+      'AC8 leaves disk and memory as they were when %s cannot be written',
+      (failing) => {
+        for (const key of KEYS) localStorage.setItem(key, VALID);
+        const stores = openAll();
+        const write = Storage.prototype.setItem;
+        vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+          this: Storage,
+          key,
+          text,
+        ) {
+          if (key === failing && text === NEW) throw new DOMException('full', 'QuotaExceededError');
+          write.call(this, key, text);
+        });
+        expect(saveTogether(stores)).toBe(false);
+        expect({ ...localStorage }).toEqual(Object.fromEntries(KEYS.map((key) => [key, VALID])));
+        for (const store of stores) {
+          expect(store.value()).toEqual(['kept']);
+          expect(store.hasSaveFailed()).toBe(false);
+        }
+      },
+    );
+
+    it.each(UNUSABLE)('AC8 does not stage over $reason data $text', ({ reason, text }) => {
+      const notes = open();
+      localStorage.setItem(KEY, text);
+      expect(notes.stage(['new'])).toBe('blocked');
+      expect(notes.block()).toBe(reason);
+      expect(stored()).toBe(text);
+    });
+
+    it('AC8 does not stage while the store is blocked', () => {
+      localStorage.setItem(KEY, UNUSABLE[0].text);
+      const notes = open();
+      localStorage.removeItem(KEY);
+      expect(notes.stage(['new'])).toBe('blocked');
+    });
+
+    it('AC8 does not stage over data it could not read', () => {
+      const failure = block();
+      const notes = open();
+      failure.mockRestore();
+      localStorage.setItem(KEY, VALID);
+      expect(notes.stage(['new'])).toBe('blocked');
+      expect(notes.block()).toBe('unread');
+    });
+
+    it('AC8 does not stage data that cannot be written', () => {
+      expect(open().stage([5] as unknown as string[])).toBe('invalid');
+    });
+
+    it('AC8 does not stage with a storage it cannot read', () => {
+      const notes = open();
+      block();
+      expect(notes.stage(['new'])).toBe('invalid');
     });
   });
 });

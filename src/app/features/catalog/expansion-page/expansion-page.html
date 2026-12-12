@@ -31,7 +31,7 @@
         {{ 'catalog.edit.product.add' | translate }}
       </button>
     </div>
-    <app-save-notice [result]="outcome.result()" />
+    <app-save-notice [result]="outcome().result()" [notice]="outcome().notice()" />
     @switch (dialog()) {
       @case ('restore') {
         <app-confirm-dialog
@@ -141,7 +141,7 @@
         [query]="query"
         [total]="expansion.products.length"
         [shown]="shownIds().length"
-        [outcome]="outcome"
+        [outcome]="outcome()"
       />
     } @else {
       <p>{{ 'catalog.expansion.empty' | translate }}</p>
@@ -161,7 +161,7 @@
                   [expansion]="source"
                   [row]="row"
                   [settings]="expansion"
-                  [outcome]="outcome"
+                  [outcome]="outcome()"
                   [headingLevel]="block.isObtained ? 3 : 2"
                 />
               </li>

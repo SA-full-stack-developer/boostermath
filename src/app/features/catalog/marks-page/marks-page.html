@@ -1,6 +1,6 @@
 <main>
   <h1 tabindex="-1">{{ texts().title }}</h1>
-  <app-save-notice [result]="outcome.result()" />
+  <app-save-notice [result]="outcome.result()" [notice]="outcome.notice()" />
   <app-unsaved-notice [expansionIds]="expansionIds()">
     {{ 'catalog.marks.notSaved' | translate }}
   </app-unsaved-notice>

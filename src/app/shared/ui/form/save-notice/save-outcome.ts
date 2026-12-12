@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { FieldTree, submit } from '@angular/forms/signals';
-import { SaveResult } from './save-notice';
+import { SaveResult, SaveSuccess } from './save-notice';
 
 interface Saving {
   result: SaveResult | 'unchanged';
@@ -9,8 +9,11 @@ interface Saving {
 export class SaveOutcome {
   readonly result = signal<SaveResult | null>(null);
 
-  settle(result: SaveResult) {
+  readonly notice = signal<SaveSuccess | null>(null);
+
+  settle(result: SaveResult, notice: SaveSuccess | null = null) {
     this.result.set(result);
+    this.notice.set(result === 'saved' ? notice : null);
     return result === 'saved';
   }
 

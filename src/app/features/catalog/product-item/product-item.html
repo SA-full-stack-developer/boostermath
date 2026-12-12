@@ -184,6 +184,26 @@
     >
       {{ 'catalog.edit.product.editNotes' | translate }}
     </button>
+    <button
+      type="button"
+      class="button"
+      [id]="item.id + ':copy'"
+      [attr.aria-labelledby]="item.id + ':copy ' + item.id"
+      (click)="action.emit('copy')"
+    >
+      {{ 'catalog.transfer.copy' | translate }}
+    </button>
+    @if (isOwn()) {
+      <button
+        type="button"
+        class="button"
+        [id]="item.id + ':move'"
+        [attr.aria-labelledby]="item.id + ':move ' + item.id"
+        (click)="action.emit('move')"
+      >
+        {{ 'catalog.transfer.move' | translate }}
+      </button>
+    }
     @if (isEdited()) {
       <button
         type="button"
