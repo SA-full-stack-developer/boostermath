@@ -3,15 +3,15 @@ type: verification
 title: Verificación — Copiar y mover un producto
 description: Resultados de T004 de product-copy-move (idioma, accesibilidad, 360 px, publicado y comprobaciones).
 tags: [sdd, verification]
-timestamp: 2026-12-12T18:20:00Z
+timestamp: 2026-12-12T18:36:00Z
 topic: sdd
 slug: product-copy-move
-source_state: d2ded1d (dirty, con los E2E de T004 aún sin commit)
+source_state: a54d524 (dirty, con el arreglo del orden de escritura aún sin commit)
 ---
 
 # Verificación — Copiar y mover un producto — 2026-12-12
 
-Verificación de la tarea T004. El cierre (verify de la rama y panel) queda pendiente.
+Ejecución sobre toda la rama (base `cfc556a`), después del arreglo del orden de escritura al mover. El panel de cierre queda pendiente.
 
 ## Comprobaciones
 
@@ -20,14 +20,14 @@ Verificación de la tarea T004. El cierre (verify de la rama y panel) queda pend
 | Paso | Resultado |
 | --- | --- |
 | `check:style`, `check:layers`, `check:build`, `check:i18n` | PASS |
-| `check:unit` | PASS, 980 unitarios |
-| `check:e2e` | FAIL solo por `calendar.spec.ts:140` (anterior a esta rama) |
+| `check:unit` | PASS, 983 unitarios y 90 pruebas de `tools/` |
+| `check:e2e` | FAIL solo por `calendar.spec.ts:140` (anterior a esta rama); 292 en verde |
 | `check:a11y` | PASS, 69 |
 | `check:meta` | PASS, 12 páginas |
 | `check:secrets` | NO EJECUTADO: gitleaks no está fijado para win32_x64; lo cubre la CI |
 | `check:ids` | PASS, 182 ids |
 | `check:dup` | PASS, 0 repeticiones |
-| `git diff develop -- package.json package-lock.json` | vacío |
+| `git diff cfc556a -- package.json package-lock.json` | vacío |
 
 ## Criterios
 
@@ -37,6 +37,10 @@ Verificación de la tarea T004. El cierre (verify de la rama y panel) queda pend
 | AC11 | Mismo fichero: teclado, foco al botón tras copiar y tras Escape, al recuento tras mover, axe WCAG 2.1 AA y sin scroll horizontal a 360 y 1280 px, también con nombres de 120 caracteres sin espacios |
 | AC12 | `check:meta` en 0; las acciones solo escriben en el navegador |
 | AC13 | `package.json` sin cambios; `check` con la salvedad de arriba: la CI de la PR debe confirmar el `check` completo |
+
+## Arreglo del orden de escritura
+
+`product-transfer-editor.spec.ts`, «keeps the moved product when the storage takes N writes and no more»: el almacenamiento acepta N escrituras y rechaza las siguientes. Antes del arreglo, 2 de 3 casos perdían el producto del disco (rojo); después, 3 de 3 lo conservan (AC8, ADR-059).
 
 ## Capturas
 
@@ -55,4 +59,4 @@ Verificación de la tarea T004. El cierre (verify de la rama y panel) queda pend
 
 ## Veredicto
 
-FAIL local por lo de arriba (un E2E anterior y `check:secrets` sin ejecutar); ningún criterio de T004 queda sin prueba. Pendiente la CI de la PR.
+FAIL local por lo de arriba (un E2E anterior y `check:secrets` sin ejecutar); ningún criterio comprobado aquí queda sin prueba. Pendientes la CI de la PR y el panel de cierre.

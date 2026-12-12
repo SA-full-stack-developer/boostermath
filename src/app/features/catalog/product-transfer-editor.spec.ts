@@ -245,6 +245,32 @@ describe('ProductTransferEditor', () => {
     expect(namesIn('base')).toEqual(['Box']);
   });
 
+  it.each([
+    { accepted: 1, target: { expansionId: 'jungle' } },
+    { accepted: 1, target: { newName: 'Nueva' } },
+    { accepted: 2, target: { newName: 'Nueva' } },
+  ])(
+    'AC8 keeps the moved product when the storage takes $accepted writes and no more, to $target',
+    async ({ accepted, target }) => {
+      const { editor, products, expansion, own, request } = await start();
+      products.createProduct(expansion('jungle'), FIELDS);
+      const id = own();
+      const asked = { ...request(id), mode: 'move' as const, target };
+      const setItem = Storage.prototype.setItem;
+      let writes = 0;
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+        this: Storage,
+        key,
+        text,
+      ) {
+        if (++writes > accepted) throw new DOMException('full', 'QuotaExceededError');
+        setItem.call(this, key, text);
+      });
+      expect(editor.transfer(asked).result).toBe('failed');
+      expect(savedData(keyOf('base')).products).toHaveProperty([id]);
+    },
+  );
+
   it('AC8 AC15 leaves no empty expansion when it cannot save', async () => {
     const { editor, store, own, request } = await start();
     const asked = { ...request(own()), mode: 'move' as const, target: { newName: 'Nueva' } };

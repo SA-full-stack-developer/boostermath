@@ -75,8 +75,8 @@ export class ProductTransferEditor {
     const result = commitAll(
       this._storage,
       ...(library ? [this._userData.library.stage(library)] : []),
-      ...(mode === 'move' ? [origin.stage(done.source)] : []),
       store.stage(done.target),
+      ...(mode === 'move' ? [origin.stage(done.source)] : []),
     );
     return {
       result,

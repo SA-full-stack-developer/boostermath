@@ -1016,6 +1016,8 @@ actualizado: 2026-12-10
 
 **Nota de revisión (2026-12-12):** si `saveAll` falla, la vuelta atrás sobrescribe sin borrar antes (solo borra las claves que no existían), ignora las escrituras rechazadas y reintenta una vez, para que las que encogen dejen sitio a las que crecen. Un destino borrado con el formulario abierto se muestra como «Ya no disponible», nunca con su id.
 
+**Nota de cierre (2026-12-12):** las claves se escriben en este orden: biblioteca (solo si la expansión de destino es nueva), destino y, al mover, origen. Motivo: si el almacenamiento acepta una escritura y rechaza las siguientes, la vuelta atrás no puede deshacer la aceptada. Como el origen se escribe el último, el producto solo sale de él cuando todo lo demás está guardado: el peor caso es un duplicado (o una expansión nueva vacía), nunca una pérdida.
+
 ---
 
 ## Plantilla para nuevas decisiones
