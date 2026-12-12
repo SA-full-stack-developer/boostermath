@@ -157,3 +157,4 @@ Vacía.
 - Menores anotados, sin corregir: `fxNote` del catálogo en español en la interfaz inglesa (previsto en el plan); `/juegos/pokemon/constructor` pinta el segmento de la URL en el selector con el catálogo parcial o caído; «la más reciente» usa fechas de lanzamiento editables por el usuario; `code-map --validate` sin vault sale 0 sin validar; los tests no cubren el solo lectura en las otras cuatro monedas ni el borrado de la expansión elegida.
 
 - Documentación: `opencode run … documentar` quedó colgado 21 minutos sin escribir nada y se paró. Pendiente en otra PR (`/documentar tools`). `BOOSTERMATH_VAULT` vacía: sin espejo en este equipo.
+- PR 6 abierta (#41) contra `develop`, CI en verde: lista para integrar. La PR 5 (#40) está integrada.
