@@ -12,19 +12,10 @@ export const releaseDay = ({ releases }: ExpansionInfo) => {
   return isDay(date) ? date : '';
 };
 
-export const viewGames = (catalog: Catalog, library: Library) => {
-  const gameIds = new Set(catalog.games.map(({ id }) => id));
-  const expansionIds = new Set(catalog.expansions.map(({ id }) => id));
-  const hidden = new Set(library.hiddenGames.filter((id) => gameIds.has(id)));
-  const games = [
-    ...catalog.games
-      .filter(({ id }) => !hidden.has(id))
-      .map((game) => ({ ...game, ...library.gameEdits[game.id], isOwn: false })),
-    ...library.games.filter(({ id }) => !gameIds.has(id)).map((game) => ({ ...game, isOwn: true })),
-  ];
-  const visible = new Set(games.map(({ id }) => id));
-  const expansions = [
-    ...catalog.expansions.map((expansion) => ({
+export const viewExpansions = ({ expansions }: Pick<Catalog, 'expansions'>, library: Library) => {
+  const expansionIds = new Set(expansions.map(({ id }) => id));
+  return [
+    ...expansions.map((expansion) => ({
       ...expansion,
       ...library.expansionEdits[expansion.id],
       isOwn: false,
@@ -39,13 +30,24 @@ export const viewGames = (catalog: Catalog, library: Library) => {
         findings: [],
         isOwn: true,
       })),
-  ]
-    .map((expansion) =>
-      visible.has(expansion.gameId) || hidden.has(expansion.gameId)
-        ? expansion
-        : { ...expansion, gameId: games.at(0)?.id ?? '' },
-    )
-    .sort((one, other) => releaseDay(other).localeCompare(releaseDay(one)));
+  ].sort((one, other) => releaseDay(other).localeCompare(releaseDay(one)));
+};
+
+export const viewGames = (catalog: Catalog, library: Library) => {
+  const gameIds = new Set(catalog.games.map(({ id }) => id));
+  const hidden = new Set(library.hiddenGames.filter((id) => gameIds.has(id)));
+  const games = [
+    ...catalog.games
+      .filter(({ id }) => !hidden.has(id))
+      .map((game) => ({ ...game, ...library.gameEdits[game.id], isOwn: false })),
+    ...library.games.filter(({ id }) => !gameIds.has(id)).map((game) => ({ ...game, isOwn: true })),
+  ];
+  const visible = new Set(games.map(({ id }) => id));
+  const expansions = viewExpansions(catalog, library).map((expansion) =>
+    visible.has(expansion.gameId) || hidden.has(expansion.gameId)
+      ? expansion
+      : { ...expansion, gameId: games.at(0)?.id ?? '' },
+  );
   return games.map((game) => ({
     ...game,
     expansions: expansions.filter(({ gameId }) => gameId === game.id),

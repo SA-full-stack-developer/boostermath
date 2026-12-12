@@ -187,7 +187,7 @@ test('AC8 converts with the rates of the user', async ({ page }) => {
   });
   await open(page, EXPANSION);
   await expect(item(page, 'Caja 20 sobres JP')).toContainText('PVP 72,00 €');
-  await expect(item(page, 'Caja 20 sobres CN')).toContainText('PVP 48,05 €');
+  await expect(item(page, 'Caja 20 sobres CN')).toContainText('PVP 47,85 €');
 });
 
 test('AC9 shows what the user owns', async ({ page, errors }) => {

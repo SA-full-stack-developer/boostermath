@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { addSeeds, viewExpansion } from '@core/data/library/expansion-view';
 import { ProductFields } from '@core/data/product/product';
+import { PUBLISHED_RATES, effectiveRates } from '@core/data/rates/rates';
+import { ExpansionData } from './user-data';
 import { UserDataRepository } from './user-data.repository';
 
 const fields = (change: Partial<ProductFields> = {}) => ({
@@ -61,6 +63,9 @@ const SAVED_BY_THE_FIRST_RELEASE = JSON.stringify({
   },
 });
 const KEY = 'boostermath.v2.expansion.a';
+const RATES_KEY = 'boostermath.v2.rates';
+const viewSaved = (next: CatalogExpansion, data: ExpansionData) =>
+  viewExpansion(next, data, effectiveRates(next.rates, [data.rates], {}, PUBLISHED_RATES));
 
 describe('a new release of the site', () => {
   beforeEach(() => localStorage.setItem(KEY, SAVED_BY_THE_FIRST_RELEASE));
@@ -80,7 +85,7 @@ describe('a new release of the site', () => {
       products: [product('a/box'), product('a/new-box', { name: 'New box' })],
       findings: [shopFinding('a/box', 'catalog'), shopFinding('a/new-box', 'catalog')],
     });
-    const view = viewExpansion(next, addSeeds(next, saved));
+    const view = viewSaved(next, addSeeds(next, saved));
     expect(view.products.map(({ id }) => id)).toEqual(['a/box', 'a/new-box']);
     expect(view.products[0]).toMatchObject({ isFavorite: true, notes: 'my note' });
     expect(view.ideal).toBe(5);
@@ -106,14 +111,29 @@ describe('a new release of the site', () => {
     localStorage.setItem(KEY, deleted);
     const saved = TestBed.inject(UserDataRepository).expansion('a').value();
     const next = release({ revision: 2 });
-    expect(viewExpansion(next, addSeeds(next, saved)).findings).toEqual([]);
+    expect(viewSaved(next, addSeeds(next, saved)).findings).toEqual([]);
+  });
+
+  it('reads the rates of the app from their own key', () => {
+    localStorage.setItem(RATES_KEY, '{"v":1,"data":{"edits":{"CNY":7.6}}}');
+    expect(TestBed.inject(UserDataRepository).rates.value()).toEqual({ edits: { CNY: 7.6 } });
+  });
+
+  it('does not overwrite the rates that a later release saved', () => {
+    const newer = '{"v":2,"data":{"edits":{"CNY":7.6}}}';
+    localStorage.setItem(RATES_KEY, newer);
+    const rates = TestBed.inject(UserDataRepository).rates;
+    expect(rates.block()).toBe('newer');
+    expect(rates.value()).toEqual({ edits: {} });
+    expect(rates.save({ edits: { CNY: 8 } })).toBe('blocked');
+    expect(localStorage.getItem(RATES_KEY)).toBe(newer);
   });
 
   it('keeps the data untouched when the catalog drops a product', () => {
     const repository = TestBed.inject(UserDataRepository);
     const saved = repository.expansion('a').value();
     const next = release({ revision: 2, products: [], findings: [] });
-    expect(viewExpansion(next, saved).products).toEqual([]);
+    expect(viewSaved(next, saved).products).toEqual([]);
     expect(localStorage.getItem(KEY)).toBe(SAVED_BY_THE_FIRST_RELEASE);
     expect(repository.expansion('a').value().products['a/box']).toBeDefined();
   });
