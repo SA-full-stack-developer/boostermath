@@ -89,6 +89,11 @@ describe('ProductTransferEditor', () => {
     expect(editor.snapshot(BASE, 'base/box')?.findings).toHaveLength(1);
   });
 
+  it('keeps the findings of another product out of the snapshot', async () => {
+    const { editor, own } = await start();
+    expect(editor.snapshot(BASE, own())?.findings).toEqual([]);
+  });
+
   it('AC2 copies a catalog product with its findings and leaves the source', async () => {
     const { editor, store, expansion, namesIn, request } = await start();
     expect(editor.transfer(request('base/box'))).toEqual({
@@ -150,6 +155,27 @@ describe('ProductTransferEditor', () => {
     const id = own();
     const asked = request(id);
     fromAnotherTab(keyOf('base'), (data) => (data.products[id].notes = 'Sellado'));
+    const before = everything();
+    expect(editor.transfer(asked).result).toBe('blocked');
+    expect(everything()).toBe(before);
+  });
+
+  it('AC8 refuses to move a product that another tab added a finding to', async () => {
+    const { editor, own, request } = await start();
+    const id = own();
+    const asked = { ...request(id), mode: 'move' as const };
+    fromAnotherTab(keyOf('base'), (data) =>
+      data.findings.push({
+        productId: id,
+        shop: 'Shop',
+        price: 140,
+        url: '',
+        isAvailable: true,
+        language: 'ES',
+        notes: '',
+        history: [],
+      }),
+    );
     const before = everything();
     expect(editor.transfer(asked).result).toBe('blocked');
     expect(everything()).toBe(before);
