@@ -5,6 +5,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   signal,
   untracked,
 } from '@angular/core';
@@ -76,7 +77,10 @@ export class ExpansionPage {
   protected readonly isAdding = signal(false);
   protected readonly createdId = signal<string | null>(null);
   protected readonly firstFindingId = signal<string | null>(null);
-  protected readonly outcome = new SaveOutcome();
+  protected readonly outcome = linkedSignal({
+    source: this.expansion,
+    computation: () => new SaveOutcome(),
+  });
 
   protected readonly gameName = computed(() => this._catalog.findGame(this.game())?.name ?? '');
   private readonly _entry = injectKeptWhileNavigating(() =>
@@ -136,17 +140,17 @@ export class ExpansionPage {
   protected showCreated(id: string) {
     this.createdId.set(id);
     if (!this._shownRows().some(({ product }) => product.id === id))
-      this.outcome.settle(this.query.clear());
+      this.outcome().settle(this.query.clear());
   }
 
   protected restore(id: string) {
     this.dialog.set(null);
-    this.outcome.settle(this.editor.restoreExpansion(id));
+    this.outcome().settle(this.editor.restoreExpansion(id));
   }
 
   protected async remove(id: string) {
     this.dialog.set(null);
-    if (this.outcome.settle(this.editor.deleteExpansion(id)))
+    if (this.outcome().settle(this.editor.deleteExpansion(id)))
       await this._router.navigate(['/juegos', this.game()]);
   }
 

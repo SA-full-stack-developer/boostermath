@@ -158,6 +158,8 @@ for (const width of WIDTHS) {
       await expect(count(page)).toHaveText(`${before} productos`);
       await notice(page).getByRole('link', { name: 'Ir al destino' }).click();
       await expect(page).toHaveURL(new RegExp(`${TARGET}?$`));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Destino');
+      await expect(notice(page)).toHaveCount(0);
       await page.reload();
       await expect(item(page, NAME)).toContainText('PVP 90,00 €');
       await expect(item(page, NAME)).toContainText('10 sobres');
