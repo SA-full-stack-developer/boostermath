@@ -76,6 +76,7 @@ actualizado: 2026-12-10
 | ADR-056 | `jscpd` comprueba el código repetido (`check:dup`) | aprobada |
 | ADR-057 | Tipos de cambio únicos y unión de los ya editados | aprobada |
 | ADR-058 | Herramientas en un panel transversal; `/calculadora` diferida | aprobada |
+| ADR-059 | Copiar y mover un producto en una sola escritura de varias claves | aprobada |
 
 ---
 
@@ -993,6 +994,23 @@ actualizado: 2026-12-10
 **Consecuencias:** la lista de rutas públicas de ADR-021 pierde `/calculadora` hasta `seo-geo-base`. El HTML inicial de cada página solo lleva el botón, sin datos del usuario.
 
 **Alternativas:** bloque plegable bajo la cabecera o botón flotante (descartadas por el usuario en P5); página `/calculadora` (descartada por el usuario en P1).
+
+---
+
+## ADR-059 — Copiar y mover un producto en una sola escritura de varias claves
+
+**Estado:** aprobada (2026-12-12), con la [spec](specs/product-copy-move.md) y el [plan](plans/product-copy-move.md).
+
+**Contexto:** copiar o mover un producto escribe en la clave de la expansión de destino, en la de origen al mover y en `boostermath.v2.library` si se crea la expansión de destino. Hasta ahora cada acción escribía una sola clave con `save(…, { isAtomic: true })`. La spec pide que un fallo no deje un producto duplicado, perdido ni una expansión vacía (AC8, AC15).
+
+**Decisión:**
+- Cada almacén abierto con `StorageService.open()` puede preparar su escritura (`stage`) con la misma comprobación de bloqueo que `save`. `StorageService.saveTogether` escribe todas las claves preparadas con `saveAll`, o ninguna, y solo entonces actualiza los valores en memoria. `commitAll` devuelve `'saved' | 'failed' | 'blocked'`.
+- La acción es pura (`core/data/product/product-transfer.ts`) y la compone `ProductTransferEditor` en `features/catalog`.
+- El producto del destino es propio, con un id nuevo (`createProduct`) y sus hallazgos copiados con ese id. Mover usa `deleteProduct` en el origen. Ningún formato guardado cambia.
+
+**Consecuencias:** `core/storage` gana una escritura de varias claves para la UI, además de la migración. Volver a una versión anterior de la web no ve nada distinto: los formatos son los mismos.
+
+**Alternativas:** dos escrituras atómicas seguidas, destino y después origen (descartada: si falla la segunda queda un duplicado); guardar un registro de «movimiento en curso» y repararlo al arrancar (descartada: formato nuevo para un caso que `saveAll` ya cubre).
 
 ---
 

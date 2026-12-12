@@ -7,12 +7,12 @@ timestamp: 2026-12-12T12:00:00Z
 topic: sdd
 slug: product-copy-move
 branch: feature/product-copy-move
-status: draft
+status: approved
 ---
 
 # Spec — Copiar y mover un producto a otra expansión
 
-> Slug: `product-copy-move` · Status: draft · Created: 2026-12-12
+> Slug: `product-copy-move` · Status: aprobada (2026-12-12) · Created: 2026-12-12 · Decisiones: ADR-059 · Plan: [product-copy-move](../plans/product-copy-move.md)
 > Inherits: [constitution](../constitution.md) · Sigue a: [catalog-edit](catalog-edit.md) y [product-edit](product-edit.md)
 
 ## Problem & why
@@ -131,7 +131,7 @@ Pruebas unitarias por regla, recorridos en navegador en móvil y escritorio por 
 - **suposición tomada** — La confirmación de mover es el propio formulario, que avisa de que el producto sale del origen; no hay un segundo aviso. *Base:* art. 5.2; nada se pierde, y la app antigua hacía lo mismo. *Riesgo:* bajo.
 - **suposición tomada** — Tras confirmar, el usuario no cambia de página. *Base:* la app antigua; puede querer copiar varios seguidos. *Riesgo:* bajo.
 - **suposición tomada** — Las acciones están donde estén editar y borrar, también en las vistas de marcas. *Base:* la misma tarjeta (ADR-046). *Riesgo:* bajo.
-- **suposición tomada** — El precio escrito en la tarjeta para calcular no viaja. *Base:* es una comprobación del momento, no un dato del producto. *Riesgo:* bajo; `plan` lo confirma.
+- **suposición tomada** — El precio escrito en la tarjeta para calcular no viaja. *Base:* es una comprobación del momento, no un dato del producto. *Riesgo:* bajo; `plan` lo confirma (no forma parte de los datos guardados).
 - **decisión diferida** — Copiar o mover varios productos a la vez.
 
 ## Clarifications
@@ -145,3 +145,4 @@ Pruebas unitarias por regla, recorridos en navegador en móvil y escritorio por 
 
 - 2026-12-12: primer borrador. Objeción de `specify`: «mover» choca con ADR-040 en los productos del catálogo (P1).
 - 2026-12-12: incorporadas las respuestas P1 a P4. Sigue en borrador, pendiente de aprobación.
+- 2026-12-12: el usuario aprueba la spec. Plan en [product-copy-move](../plans/product-copy-move.md); decisión técnica en ADR-059.

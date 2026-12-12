@@ -1,0 +1,19 @@
+---
+type: progress
+title: Progreso — Copiar y mover un producto
+description: Registro de la feature product-copy-move (ASDD).
+tags: [sdd, progress]
+topic: sdd
+slug: product-copy-move
+---
+
+# Progreso — Copiar y mover un producto
+
+Rama `feature/product-copy-move`. [Spec](../specs/product-copy-move.md) · [Plan](../plans/product-copy-move.md).
+
+## Estado — 2026-12-12
+
+- `specify` y `clarify` hechos: spec aprobada por el usuario; P1 a P4 respondidas. ADR-059.
+- `plan` hecho, aprobado en piloto automático.
+- `tasks` hecho: T001 a T004, en orden y sin paralelo. Riesgo previsto 2 en T001–T003 y 1 en T004, sin calcular (`implement` lo calcula sobre el diff).
+- Siguiente: `analyze`.
