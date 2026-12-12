@@ -16,4 +16,5 @@ Rama `feature/product-copy-move`. [Spec](../specs/product-copy-move.md) · [Plan
 - `specify` y `clarify` hechos: spec aprobada por el usuario; P1 a P4 respondidas. ADR-059.
 - `plan` hecho, aprobado en piloto automático.
 - `tasks` hecho: T001 a T004, en orden y sin paralelo. Riesgo previsto 2 en T001–T003 y 1 en T004, sin calcular (`implement` lo calcula sobre el diff).
-- Siguiente: `analyze`.
+- `analyze` hecho: [análisis](product-copy-move-analyze.md), 4 HIGH y 5 MEDIUM. Corregidos en spec y plan (P5 y P6 decididas por el usuario).
+- Siguiente: `implement` (T001).

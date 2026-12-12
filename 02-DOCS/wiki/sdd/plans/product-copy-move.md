@@ -78,7 +78,7 @@ status: approved-autopilot
 - **CatalogEditor.newExpansion** (sin guardar): la parte de `createExpansion` que calcula biblioteca e id; `createExpansion` pasa a ser `newExpansion` + guardar.
 - **product-transfer-form** (`features/catalog`): juego, expansión (con la opción «Nueva expansión») y nombre de la nueva; dice qué se lleva y, al mover, que sale del origen.
 - **product-item / product-panel:** «Copiar a…» siempre y «Mover a…» si `isOwn`; el panel abre el formulario con `@defer`.
-- **SaveOutcome / save-notice** (`shared/ui/form/save-notice`): además del fallo, un aviso de éxito con texto y enlace. Lo pintan la ficha y las vistas de marcas, que ya tienen `<app-save-notice>`.
+- **SaveOutcome / save-notice** (`shared/ui/form/save-notice`): además del fallo, un aviso de éxito con texto y enlace, en el mismo sitio (cabecera de la página), sin posición fija, scroll ni foco nuevos y sin el estilo de error. Lo pintan la ficha y las vistas de marcas, que ya tienen `<app-save-notice>`.
 
 **Decisión principal (ADR-059):** copiar y mover es una sola escritura conjunta de hasta tres claves (`boostermath.v2.expansion.<origen>`, `…<destino>` y `boostermath.v2.library`), todas o ninguna, sobre `saveAll`. Así un fallo no deja un producto duplicado, perdido ni una expansión vacía (AC8, AC15). La alternativa, guardar el destino y luego borrar del origen con dos `saveAtomic`, deja un duplicado si falla la segunda escritura y obliga a deshacer a mano.
 
@@ -101,7 +101,7 @@ core/data/product/product-transfer.ts (puro)
       (solo las claves de PRODUCT_SHAPE, en su orden)
     - id con createProduct(target.data, target.id, catalogIds, own); entrada nueva al final de products
     - ProductData del destino: own + hasExtras (solo si es false) + isFavorite/priority/isWished/
-      isObtained/notes/photo cuando tienen valor; withProduct quita lo vacío
+      isObtained/notes/photo cuando tienen valor; transferProduct omite false, null y '' (withProduct solo quita undefined)
     - findings del destino = los suyos + copia de findings con productId = id nuevo (historial y
       updatedAt intactos)
     - mode 'move': source = deleteProduct(source.data, product.id); 'copy': source sin cambios (mismo objeto)
@@ -111,43 +111,52 @@ core/storage
   store.stage(next: T) -> Staged | 'blocked' | 'invalid'        (nuevo en lo que devuelve open())
     - 'blocked' con la misma regla que save sin isConfirmed (block() !== null, o hay en disco algo no leído)
     - 'invalid' si encode devuelve null
-    - Staged = { key, text, settle() }; settle hace lo que un save correcto: value = next, block = null,
-      hasSaveFailed = false
+    - 'invalid' también si leer el almacenamiento lanza (acaba en 'failed')
+    - Staged = { key, text, settle() }; settle hace lo que un save correcto: hasRead = true, value = next,
+      block = null, hasSaveFailed = false
   StorageService.saveTogether(staged: readonly Staged[]) -> boolean
     - saveAll de todos los textos; si falla, nada cambia ni en disco ni en memoria; si sale bien, settle() de cada uno
-  commitAll(...stages) -> 'saved' | 'failed' | 'blocked'        (commit.ts)
+  commitAll(storage: StorageService, ...stages) -> 'saved' | 'failed' | 'blocked'        (commit.ts)
     - algún 'blocked' -> 'blocked'; algún 'invalid' o saveTogether false -> 'failed'
 
 features/catalog
-  CatalogEditor.newExpansion(gameId, name) -> { library, id } | null   (null si el juego no es visible)
-    - createExpansion(gameId, fields) = newExpansion + saveAtomic, sin cambiar su comportamiento
+  CatalogEditor.newExpansion(gameId, fields: Pick<ExpansionFields, 'name' | 'logo'>) -> { library, id } | null
+    - null si el juego no es visible; no guarda
+    - createExpansion(gameId, fields) = newExpansion + saveAtomic; con null devuelve { result: 'blocked', id: '' }
+    - el editor de transferencia pasa { name: newName.trim(), logo: '' }
   ProductTransferEditor
     destinations(sourceId) -> { id, name, expansions: { id, name }[] }[]
       - CatalogStore.games() en su orden, sin la expansión de origen
     transfer({ mode, source: CatalogExpansion, seen: producto visto al abrir, gameId,
                target: { expansionId } | { newName } })
-      -> { result: 'saved' | 'failed' | 'blocked', id, name, expansionName }
+      -> { result: 'saved' | 'failed' | 'blocked', gameId, gameName, expansionId, name, expansionName }
+      - gameId, gameName, expansionId: los del destino al guardar (expansión nueva: su id); name: nombre final
+        del producto
+      - catalogIds y names del destino: de su CatalogExpansion y de su view(...) al confirmar (nombres ya
+        editados); expansión nueva: ambos vacíos
+      - destino renombrado, con productos nuevos o llevado a otro juego: se guarda y se numera con lo actual
       - 'blocked': el producto ya no está o su vista (producto + hallazgos) no es igual a `seen`;
-        'move' y no es propio; destino = origen, o no visible en gameId; juego no visible con newName;
+        'move' y no es propio; destino = origen, borrado u oculto; juego no visible con newName;
         alguna de las claves bloqueada
       - solo prepara las claves que cambian: destino siempre, origen al mover, biblioteca con newName
       - 'saved' y 'failed'/'blocked' cumplen commitAll: todo o nada
   PRODUCT_TRANSFER_FORM_SCHEMA = { gameId: '', expansionId: '', newName: '' } as const
     - NEW_EXPANSION: valor de expansionId para «Nueva expansión» que no puede ser un id (no lo da nameKey)
-    - productTransferRules: gameId requerido; expansionId requerido y de ese juego o NEW_EXPANSION;
+    - productTransferRules: gameId requerido; expansionId requerido (que exista lo comprueba el editor, no la regla);
       newName con nameRules solo si expansionId = NEW_EXPANSION
     - al cambiar de juego, expansionId vuelve a ''
   product-transfer-form: inputs expansion, product, mode, notice (outcome de la página); output closed
     - valores iniciales: juego del origen, sin expansión
     - al guardar bien: outcome de la página recibe el aviso (copiado | movido, nombre final,
-      «juego · expansión», enlace ['/juegos', gameId, expansionId]) y el formulario se cierra
+      «juego · expansión», enlace ['/juegos', gameId, expansionId] con lo que devuelve transfer) y el formulario se cierra
     - 'failed' | 'blocked': se queda abierto con el aviso de form-actions
   ProductAction += 'copy' | 'move'
 
 shared/ui/form/save-notice
   SaveOutcome.settle(result, notice?: { message: string, params, link: readonly string[], linkLabel: string })
     - notice solo se guarda si result = 'saved'; cualquier settle nuevo lo sustituye o lo borra
-  SaveNotice: input notice; lo pinta con role="status", texto traducido y enlace (RouterLink)
+  SaveNotice: input notice; región role="status" siempre presente y distinta de .form-error; dentro, con
+    notice, el bloque global .notice con texto traducido y enlace (RouterLink); sin posición fija, scroll ni foco
 ```
 
 ## 4. Data model & flow
@@ -159,7 +168,7 @@ shared/ui/form/save-notice
   1. «Mover a…» → el panel abre el formulario (`@defer`) con una foto del producto visto.
   2. El usuario elige juego, «Nueva expansión» y escribe el nombre; confirma.
   3. `ProductTransferEditor.transfer` compara la vista actual con la foto; pide `newExpansion` → `{ library, id }`; abre `expansion(id)` (vacía); llama a `transferProduct`.
-  4. `commitAll(library.stage, origen.stage, destino.stage)` → `saveAll` escribe las tres o ninguna.
+  4. `commitAll(storage, library.stage, origen.stage, destino.stage)` → `saveAll` escribe las tres o ninguna.
   5. Los signals de los almacenes cambian; la ficha pierde la tarjeta (el foco va al recuento con `ListFocus`), la biblioteca muestra la expansión nueva y las vistas de marcas la tarjeta en su sitio.
   6. La página muestra el aviso con el nombre final y el enlace al destino; el usuario no cambia de página.
 - Otra pestaña: los almacenes se refrescan con el evento `storage`; la comparación con la foto (paso 3) y `stage` (clave bloqueada o no leída) dan `'blocked'`.
@@ -191,7 +200,7 @@ shared/ui/form/save-notice
 
 | ID | [P] | Tarea | Hecho cuando | Depende de | Criterio | Riesgo |
 | --- | --- | --- | --- | --- | --- | --- |
-| T001 | P | Núcleo con TDD: `product-transfer.ts` (`freeName`, `transferProduct`), `stage` en `open()`, `saveTogether` y `commitAll` | Unitarios en rojo y luego en verde; `npm run check:fast` = 0 | — | AC1–AC3, AC6, AC8 | 2 |
+| T001 |  | Núcleo con TDD: `product-transfer.ts` (`freeName`, `transferProduct`), `stage` en `open()`, `saveTogether` y `commitAll` | Unitarios en rojo y luego en verde; `npm run check:fast` = 0 | — | AC1–AC4, AC6, AC8 | 2 |
 | T002 | | `CatalogEditor.newExpansion`, `ProductTransferEditor`, `PRODUCT_TRANSFER_FORM_SCHEMA` y reglas; aviso de éxito en `SaveOutcome`/`save-notice` | Unitarios del editor (destinos, `'blocked'` por vista cambiada, expansión nueva en la misma escritura) y de las reglas en verde; `check:fast` = 0 | T001 | AC5, AC8, AC9, AC15 | 2 |
 | T003 | | `product-transfer-form`, acciones en `product-item`/`product-panel`, aviso en ficha y marcas, textos es/en; E2E del camino principal | E2E de AC1–AC9, AC14, AC15 en verde en móvil y escritorio | T002 | AC1–AC9, AC14, AC15 | 2 |
 | T004 | | Idioma, accesibilidad, 360 px, publicado, capturas y documentación | `npm run check` = 0 y archivo de verificación con capturas | T003 | AC10–AC13 | 1 |
@@ -219,8 +228,8 @@ Para deshacerlo se revierte la rama: no cambia ningún formato guardado ni ningu
 | --- | --- | --- | --- | --- | --- | --- |
 | T001 |  | Implement el núcleo con TDD: `core/data/product/product-transfer.ts` (`freeName`, `transferProduct`), `stage` en `StorageService.open`, `saveTogether` y `commitAll` | `npx ng test --watch=false --no-coverage --include='src/app/core/data/product/product-transfer.spec.ts' --include='src/app/core/storage/storage.service.spec.ts' --include='src/app/core/storage/commit.spec.ts'` rojo antes y verde después, con los casos del bloque T001; `npm run check:fast` en 0 | — | AC1, AC2, AC3, AC4, AC6, AC8 | 2 |
 | T002 |  | Add `CatalogEditor.newExpansion`, `ProductTransferEditor`, `product-transfer.types.ts` (schema y reglas) y el aviso de éxito en `SaveOutcome` y `save-notice`, con TDD | `npx ng test --watch=false --no-coverage --include='src/app/features/catalog/**/*.spec.ts' --include='src/app/shared/ui/form/save-notice/*.spec.ts'` rojo antes y verde después, con los casos del bloque T002; `npm run check:fast` en 0 | T001 | AC5, AC8, AC9, AC15 | 2 |
-| T003 |  | Add `product-transfer-form`, las acciones en `product-item` y `product-panel`, el aviso en ficha y vistas de marcas, los textos es/en y `e2e/product-copy-move.spec.ts` | `npm run check:fast`, `npm run check:i18n` y `npm run check:e2e` en 0, con un recorrido por AC1–AC9, AC14 y AC15 en móvil y escritorio | T002 | AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC14, AC15 | 2 |
-| T004 |  | Add `e2e/product-copy-move.a11y.spec.ts`, cubrir inglés, teclado, 360 px y HTML publicado, escribir la verificación con capturas y cerrar | `npm run check` termina con 0; `git diff develop -- package.json package-lock.json` vacío; `02-DOCS/wiki/sdd/verifications/product-copy-move.md` con resultados y capturas | T003 | AC10, AC11, AC12, AC13 | 1 |
+| T003 |  | Add `product-transfer-form`, las acciones en `product-item` y `product-panel`, el aviso en ficha y vistas de marcas, los textos es/en y `e2e/product-copy-move.spec.ts` | `npm run check:fast` y `npm run check:i18n` en 0; `npm run check:e2e` en 0, o con `e2e/calendar.spec.ts:140` como único fallo, anotado; un recorrido por AC1–AC9, AC14 y AC15 en móvil y escritorio | T002 | AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC14, AC15 | 2 |
+| T004 |  | Add `e2e/product-copy-move.a11y.spec.ts`, cubrir inglés, teclado, 360 px y HTML publicado, escribir la verificación con capturas y cerrar | `npm run check` termina con 0, o su único fallo es `e2e/calendar.spec.ts:140`, anotado (entonces `check:a11y`, `check:meta`, `check:secrets`, `check:ids` y `check:dup` en 0 uno a uno y la CI de la PR confirma el `check` completo); `git diff develop -- package.json package-lock.json` vacío; `02-DOCS/wiki/sdd/verifications/product-copy-move.md` con resultados y capturas | T003 | AC10, AC11, AC12, AC13 | 1 |
 
 Orden: T001 → T002 → T003 → T004. Ninguna es paralela: cada una consume la anterior. El riesgo es previsto y **no calculado** (`rsc` no está en la caché local y no se descarga); `implement` lo calcula sobre el diff real y ese manda. En todas: restricciones de §0, sin dependencias nuevas, sin git salvo lo que diga el coordinador. Los contratos de §3 se copian abajo.
 
@@ -228,27 +237,28 @@ Orden: T001 → T002 → T003 → T004. Ninguna es paralela: cada una consume la
 
 - Consumes: `createProduct(data, expansionId, catalogIds, fields) -> {data, id}`, `withProduct`, `deleteProduct` (`core/data/product/product-edit.ts`); `PRODUCT_SHAPE` y `NAME_LIMIT` (localizarlos con búsqueda); `encode`/`decode` (`core/storage/stored-data.ts`); `StorageService.open`, `saveAll`.
 - Produces: `freeName(name: string, taken: readonly string[]) -> string`: compara con `trim()` + `toLocaleLowerCase`; sin choque devuelve igual; si choca, `${base} (n)`, n desde 2, el primero libre; `base` se recorta por el final (y sin espacios finales) para no pasar de `NAME_LIMIT`.
-- Produces: `transferProduct({ mode: 'copy' | 'move', product, findings, source: { id, data }, target: { id, data, catalogIds, names } }) -> { source, target, id, name }`. `product` es el producto visto (`CatalogStore.view(...).products[n]`); `own = { name: freeName(...), packs, pvp, extras, origin, language, date, image: image || asset }` (solo claves de `PRODUCT_SHAPE`, en su orden); id con `createProduct`, al final de `products`; `ProductData` destino = `own` + `hasExtras` (solo si es `false`) + `isFavorite`, `priority`, `isWished`, `isObtained`, `notes`, `photo` si tienen valor; findings destino = los suyos + copia de `findings` con `productId` nuevo (historial y `updatedAt` intactos); `move`: `source = deleteProduct(source.data, product.id)`; `copy`: `source` es el mismo objeto. Precondición `source.id !== target.id`.
-- Produces: `store.stage(next) -> Staged | 'blocked' | 'invalid'` (nuevo en lo que devuelve `open()`): `'blocked'` con la misma regla que `save` sin `isConfirmed` (o si `block() !== null`); `'invalid'` si `encode` da `null`; `Staged = { key, text, settle() }`, y `settle` hace lo que un `save` correcto (`value`, `block = null`, `hasSaveFailed = false`).
-- Produces: `StorageService.saveTogether(staged: readonly Staged[]) -> boolean` (`saveAll` de todos los textos; si falla, nada cambia en disco ni en memoria; si sale bien, `settle()` de cada uno); `commitAll(...stages) -> 'saved' | 'failed' | 'blocked'` en `commit.ts` (algún `'blocked'` → `'blocked'`; algún `'invalid'` o `saveTogether` falso → `'failed'`).
+- Produces: `transferProduct({ mode: 'copy' | 'move', product, findings, source: { id, data }, target: { id, data, catalogIds, names } }) -> { source, target, id, name }`. `product` es el producto visto (`CatalogStore.view(...).products[n]`); `own = { name: freeName(...), packs, pvp, extras, origin, language, date, image: image || asset }` (solo claves de `PRODUCT_SHAPE`, en su orden); id con `createProduct`, al final de `products`; `ProductData` destino = `own` + `hasExtras` (solo si es `false`) + `isFavorite`, `priority`, `isWished`, `isObtained`, `notes`, `photo` si tienen valor (se omiten `false`, `null` y `''`; `withProduct` solo quita `undefined`); findings destino = los suyos + copia de `findings` con `productId` nuevo (historial y `updatedAt` intactos); `move`: `source = deleteProduct(source.data, product.id)`; `copy`: `source` es el mismo objeto. Precondición `source.id !== target.id`.
+- Produces: `store.stage(next) -> Staged | 'blocked' | 'invalid'` (nuevo en lo que devuelve `open()`): `'blocked'` con la misma regla que `save` sin `isConfirmed` (o si `block() !== null`); `'invalid'` si `encode` da `null`; `Staged = { key, text, settle() }`, y `settle` hace lo que un `save` correcto (`hasRead = true`, `value`, `block = null`, `hasSaveFailed = false`); si leer el almacenamiento lanza, `'invalid'`.
+- Produces: `StorageService.saveTogether(staged: readonly Staged[]) -> boolean` (`saveAll` de todos los textos; si falla, nada cambia en disco ni en memoria; si sale bien, `settle()` de cada uno); `commitAll(storage: StorageService, ...stages) -> 'saved' | 'failed' | 'blocked'` en `commit.ts` (algún `'blocked'` → `'blocked'`; algún `'invalid'` o `saveTogether` falso → `'failed'`).
 - Casos: campos vistos y `own` sin `edits`; `image || asset`; datos del usuario; copiar no toca el origen; mover lo vacía del producto y sus hallazgos; «Caja (3)»; mayúsculas y espacios; 120 caracteres; «Caja (2) (2)»; fallo de `setItem` (`QuotaExceededError`) en la 1.ª, 2.ª y 3.ª clave deja disco y memoria iguales; clave bloqueada o no leída.
 
 **T002 — Interfaces** (§3 `features/catalog`, `save-notice`; spec «Destino», «Expansión nueva», «Fallos»)
 
 - Consumes: T001; `createExpansion` de `core/data/library/library-edit.ts` y `CatalogEditor.createExpansion` (con sus ids guardados); `CatalogStore.games()` (ya sin ocultos), `findGame`, `view(expansion)`; `UserDataRepository.expansion(id)`, `.library`; `ProductEditor.isOwn(expansion, id)`; `nameRules` (`catalog-edit.types.ts`).
-- Produces: `CatalogEditor.newExpansion(gameId, name) -> { library, id } | null` (`null` si el juego no es visible; no guarda); `createExpansion` = `newExpansion` + `saveAtomic`, mismo comportamiento.
-- Produces: `ProductTransferEditor` (`features/catalog/product-transfer-editor.ts`): `destinations(sourceId) -> { id, name, expansions: { id, name }[] }[]` (orden de `games()`, sin la expansión de origen); `snapshot(source: CatalogExpansion, productId)` -> producto visto y sus hallazgos, o `undefined` (es el `seen`); `transfer({ mode, source, seen, gameId, target: { expansionId } | { newName } }) -> { result: 'saved' | 'failed' | 'blocked', id, name, expansionName }`.
-- `'blocked'`: el producto ya no está o `snapshot` actual no es igual a `seen`; `move` de un producto no propio; destino = origen o no visible en `gameId`; juego no visible con `newName`; alguna clave bloqueada. Solo se preparan las claves que cambian (destino siempre, origen al mover, biblioteca con `newName`) y van en un único `commitAll`.
-- Produces: `features/catalog/product-transfer.types.ts`: `PRODUCT_TRANSFER_FORM_SCHEMA = { gameId: '', expansionId: '', newName: '' } as const`, `ProductTransferForm`, `NEW_EXPANSION` (valor que no puede ser un id), `productTransferRules` (`gameId` requerido; `expansionId` requerido y de ese juego o `NEW_EXPANSION`; `newName` con `nameRules` solo con `NEW_EXPANSION`). El vaciado de `expansionId` al cambiar de juego lo hace el formulario (T003).
-- Produces: `SaveOutcome.settle(result, notice?: { message: string, params, link: readonly string[], linkLabel: string })`: `notice` solo se guarda si `result === 'saved'`; cualquier `settle` posterior lo sustituye o lo borra; signal `notice` legible. `SaveNotice`: input `notice` opcional; lo pinta con `role="status"`, texto traducido y enlace `RouterLink`. Los usos actuales no cambian.
-- Casos: destinos sin origen ni juegos ocultos; destino en otro juego; `'blocked'` por vista cambiada y por producto borrado; expansión nueva en la misma escritura; fallo de escritura sin expansión vacía; reglas con nombre vacío y de más de 120; `notice` guardado y borrado.
+- Produces: `CatalogEditor.newExpansion(gameId, fields: Pick<ExpansionFields, 'name' | 'logo'>) -> { library, id } | null` (`null` si el juego no es visible; no guarda); `createExpansion` = `newExpansion` + `saveAtomic`, mismo comportamiento (con `null`, `{ result: 'blocked', id: '' }`). El editor de transferencia pasa `{ name: newName.trim(), logo: '' }`.
+- Produces: `ProductTransferEditor` (`features/catalog/product-transfer-editor.ts`): `destinations(sourceId) -> { id, name, expansions: { id, name }[] }[]` (orden de `games()`, sin la expansión de origen); `snapshot(source: CatalogExpansion, productId)` -> producto visto y sus hallazgos, o `undefined` (es el `seen`); `transfer({ mode, source, seen, gameId, target: { expansionId } | { newName } }) -> { result: 'saved' | 'failed' | 'blocked', gameId, gameName, expansionId, name, expansionName }` (`gameId`, `gameName` y `expansionId`: los del destino al guardar, o el id de la nueva; `name`: nombre final del producto); guarda con `commitAll(inject(StorageService), ...)`.
+- Datos del destino: `catalogIds` y `names` salen de su `CatalogExpansion` y de su `view(...)` al confirmar (nombres ya editados); expansión nueva: ambos `[]`. Si otra pestaña lo renombró, le añadió productos o lo llevó a otro juego, se guarda igual y se numera con lo actual.
+- `'blocked'`: el producto ya no está o `snapshot` actual no es igual a `seen`; `move` de un producto no propio; destino = origen, borrado u oculto; juego no visible con `newName`; alguna clave bloqueada. Solo se preparan las claves que cambian (destino siempre, origen al mover, biblioteca con `newName`) y van en un único `commitAll`.
+- Produces: `features/catalog/product-transfer.types.ts`: `PRODUCT_TRANSFER_FORM_SCHEMA = { gameId: '', expansionId: '', newName: '' } as const`, `ProductTransferForm`, `NEW_EXPANSION` (valor que no puede ser un id), `productTransferRules` (`gameId` requerido; `expansionId` requerido, sin comprobar que exista (eso lo hace el editor, para que un destino borrado dé `'blocked'` con aviso); `newName` con `nameRules` solo con `NEW_EXPANSION`). El vaciado de `expansionId` al cambiar de juego lo hace el formulario (T003).
+- Produces: `SaveOutcome.settle(result, notice?: { message: string, params, link: readonly string[], linkLabel: string })`: `notice` solo se guarda si `result === 'saved'`; cualquier `settle` posterior lo sustituye o lo borra; signal `notice` legible. `SaveNotice`: input `notice` opcional; región `role="status"` siempre presente, distinta de `.form-error` (no hereda el estilo de error); dentro, solo con `notice`, el bloque global `.notice` con texto traducido y enlace `RouterLink`. Se queda donde está `app-save-notice` (cabecera): sin posición fija, scroll ni foco nuevos. Los usos actuales no cambian.
+- Casos: destinos sin origen ni juegos ocultos; destino en otro juego; `'blocked'` por vista cambiada, producto borrado y destino borrado u oculto; destino renombrado o con productos nuevos se guarda y numera; expansión nueva en la misma escritura; fallo de escritura sin expansión vacía; reglas con nombre vacío y de más de 120; `notice` guardado y borrado.
 
 **T003 — Interfaces** (§2, §3 `product-transfer-form`; §4 flujo; spec «What the user can do», «What result they get», «Behaviour»; AC1–AC9, AC14, AC15)
 
 - Consumes: T002; `shared/ui` `form-modal`, `form-actions`, `select-field` (`labels`, `emptyLabel`), `text-field`, `field-error`; `SaveOutcome`; `ListFocus`. Patrón de formulario: `product-notes`.
 - Produces: `features/catalog/product-transfer-form/`: inputs `expansion`, `product`, `mode: 'copy' | 'move'`, `notice` (el `SaveOutcome` de la página); output `closed`. Nombra el producto, el modo y lo que va con él (hallazgos con historial, foto, observaciones, marcas); con `move` avisa de que sale del origen. Juego inicial = el de origen, sin expansión; al cambiar de juego `expansionId` vuelve a `''`; opción «Nueva expansión» con campo de nombre.
 - `seen` se capta con `snapshot` una sola vez al abrir y no se recalcula (si se recalcula, no se detecta el cambio de otra pestaña).
-- Al guardar bien: `notice.settle('saved', {...})` con «copiado» o «movido», nombre final, «juego · expansión» y enlace `['/juegos', gameId, expansionId]`, y se cierra; `'failed'` o `'blocked'`: sigue abierto con el aviso de `form-actions`.
+- Al guardar bien: `notice.settle('saved', {...})` con «copiado» o «movido», nombre final, «juego · expansión» y enlace `['/juegos', gameId, expansionId]` (datos que devuelve `transfer`), y se cierra; `'failed'` o `'blocked'`: sigue abierto con el aviso de `form-actions`.
 - `ProductAction` suma `'copy' | 'move'`; botones con el mismo patrón de `id` y `aria-labelledby` que los de `product-item`: «Copiar a…» siempre, «Mover a…» solo si `isOwn`. `product-panel` abre el formulario con `@defer (when …; prefetch on idle)`, `@if` dentro y `@error` con `app-load-error-dialog`.
 - Aviso: `expansion-page` y `marks-page` pasan `[notice]` a su `app-save-notice`. Textos nuevos en `es.json` y `en.json`.
 - E2E con almacenamiento real: recarga, recuentos ±1, vista de favoritos una sola vez, «Caja (3)» en el aviso, cancelar y Escape sin cambios, almacenamiento lleno y cambio desde otra pestaña, enlace del aviso, nombre no válido de expansión nueva. Las pruebas no localizan por clase.

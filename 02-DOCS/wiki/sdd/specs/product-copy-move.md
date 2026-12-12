@@ -64,7 +64,7 @@ Sin referencia visual aprobada. La referencia comprobable es esta:
 
 - Se abre un formulario que nombra el producto, dice si se va a copiar o a mover y qué datos van con él, con el juego y la expansión de destino, un botón principal y «Cancelar».
 - El formulario sigue los de `product-edit`. Funciona igual en móvil y en escritorio.
-- Al confirmar, el usuario se queda en la página donde estaba, ve un aviso que nombra el producto, con su nombre final, y el destino, y puede ir al destino.
+- Al confirmar, el usuario se queda en la página donde estaba, ve en la cabecera de la página un aviso que nombra el producto, con su nombre final, y el destino, y puede ir al destino.
 - En el destino el producto aparece al final de la lista y cuenta en el recuento.
 - Al mover, desaparece del origen y el recuento baja en uno.
 
@@ -99,7 +99,7 @@ Pruebas unitarias por regla, recorridos en navegador en móvil y escritorio por 
 **Fallos.**
 
 - Si no se puede guardar, se avisa, el formulario sigue abierto y origen y destino quedan como estaban. No queda un producto duplicado ni perdido, ni una expansión nueva vacía.
-- Si otra pestaña cambió o borró el producto o el destino, no se hace nada y se avisa.
+- Si otra pestaña cambió o borró el producto, o borró u ocultó el destino, no se hace nada y se avisa. Otros cambios del destino no bloquean: se guarda y el nombre se numera con los datos actuales.
 - Cancelar o cerrar no cambia nada.
 
 ## Acceptance criteria
@@ -111,7 +111,7 @@ Pruebas unitarias por regla, recorridos en navegador en móvil y escritorio por 
 - AC5: el destino puede ser una expansión de otro juego. La expansión de origen y lo oculto no se ofrecen.
 - AC6: dado un destino con «Caja» y «Caja (2)», al copiar o mover otra «Caja», llega como «Caja (3)», el aviso muestra ese nombre y los que estaban no cambian. Con un nombre de 120 caracteres repetido, el resultado no pasa de 120.
 - AC7: dado el formulario abierto, con o sin el nombre de una expansión nueva escrito, al cancelar o cerrar, no cambia nada.
-- AC8: dado un fallo al guardar, o un producto o destino cambiado en otra pestaña, al confirmar, se avisa y los datos de origen y destino siguen como antes.
+- AC8: dado un fallo al guardar, o un producto cambiado o borrado, o un destino borrado u oculto, en otra pestaña, al confirmar, se avisa y los datos de origen y destino siguen como antes.
 - AC9: tras copiar o mover, se ve el aviso con el producto y el destino, y el enlace lleva a la expansión de destino.
 - AC10: al pasar a inglés, los textos del formulario y los avisos cambian; los nombres del usuario no.
 - AC11: el formulario se abre, se rellena, se envía y se cierra con teclado; el foco vuelve a un control visible; el análisis automático WCAG 2.1 AA no da errores y a 360 px no hay desplazamiento horizontal.
@@ -140,6 +140,8 @@ Pruebas unitarias por regla, recorridos en navegador en móvil y escritorio por 
 - 2026-12-12 — P2. ¿Qué datos lleva una copia? → todo: hallazgos con historial, foto, observaciones y marcas. → Paridad. Decidido por el usuario.
 - 2026-12-12 — P3. ¿Se puede crear la expansión de destino desde el formulario? → sí, solo con el nombre. → Paridad. Decidido por el usuario.
 - 2026-12-12 — P4. ¿Qué pasa con un nombre repetido? → se le añade un número automáticamente. → Decidido por el usuario, contra la recomendación (cambiar el nombre en el formulario).
+- 2026-12-12 — P5. ¿Dónde sale el aviso de éxito? → en la cabecera de la página, sin estilo de error; no se fija al pie ni se desplaza la página. → Decidido por el usuario tras `analyze`.
+- 2026-12-12 — P6. Otra pestaña renombra el destino o le añade productos: ¿se bloquea? → no; solo si se borró u ocultó. → Decidido por el usuario tras `analyze`.
 
 ## Revisions
 

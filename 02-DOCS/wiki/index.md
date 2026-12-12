@@ -105,7 +105,7 @@ Migraci처n de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: herramientas](sdd/progress/tools.md) | PR 1 a 4 (T001-T004) integradas en `develop` (PR #36, #37, #38 y #39); T005 revisada y lista para integrar; T006-T007 pendientes |
 | [Spec: copiar y mover producto](sdd/specs/product-copy-move.md) | Llevar un producto con sus datos a otra expansi처n (aprobada) |
 | [Plan: copiar y mover producto](sdd/plans/product-copy-move.md) | Acci처n pura, una escritura conjunta de origen, destino y biblioteca (ADR-059), cuatro tareas |
-| [Progreso: copiar y mover producto](sdd/progress/product-copy-move.md) | `tasks` hecho (T001-T004); siguiente `analyze` |
+| [Progreso: copiar y mover producto](sdd/progress/product-copy-move.md) | `tasks` y `analyze` hechos (hallazgos corregidos); siguiente T001 |
 | [Spec: calendario y noticias](sdd/specs/calendar-news.md) | Calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto (aprobada) |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | L처gica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
 | [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementaci처n, verificaci처n y revisi처n de cierre hechas; integrada en `develop` (PR #31) |
