@@ -119,6 +119,7 @@ BoosterMath   [juegos]   [enlaces]   [Herramientas]   [idioma]
   - Falta sobres o precio: no hay resultado y no se muestra error.
   - Expansión propia del usuario: usa sus umbrales (6 y 7,50 de partida) y los mismos tipos que todas.
   - Un tipo sin editar sigue la referencia del catálogo; uno editado se queda con el valor del usuario.
+  - Mientras carga el catálogo, los campos de tipos son de solo lectura (decidido por el usuario, 2026-12-12).
 - Error paths:
   - Sobres que no son un entero mayor que cero, o precio o importe no válido: error junto al campo y sin resultado.
   - Tipo vacío, cero o no numérico: error junto al campo y se mantiene el último válido.
