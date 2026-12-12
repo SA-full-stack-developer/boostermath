@@ -103,6 +103,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: herramientas](sdd/plans/tools.md) | Tipos únicos calculados en `CatalogStore`, panel con `@defer` en el armazón, seis pasos, una PR por paso (aprobado en piloto automático) |
 | [Análisis: herramientas](sdd/analysis/tools.md) | Cruce previo a implementar: pasa, con cinco hallazgos medios y la entrega por preguntar |
 | [Progreso: herramientas](sdd/progress/tools.md) | PR 1 a 4 (T001-T004) integradas en `develop` (PR #36, #37, #38 y #39); T005 revisada y lista para integrar; T006-T007 pendientes |
+| [Spec: copiar y mover producto](sdd/specs/product-copy-move.md) | Llevar un producto con sus datos a otra expansión (borrador, sin aprobar) |
 | [Spec: calendario y noticias](sdd/specs/calendar-news.md) | Calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto (aprobada) |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | Lógica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
 | [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementación, verificación y revisión de cierre hechas; integrada en `develop` (PR #31) |
