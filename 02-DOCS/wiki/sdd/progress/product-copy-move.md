@@ -41,4 +41,13 @@ Rama `feature/product-copy-move`. [Spec](../specs/product-copy-move.md) · [Plan
 - Arreglos de revisión: `8d7e569` (la vuelta atrás no pierde claves), `5a59dc2` (el aviso se borra al cambiar de expansión), `5630167` (destino borrado sin id a la vista), `d2ded1d` (nombres largos sin scroll horizontal). Cada uno con prueba en rojo antes.
 - T004 hecha: `e2e/product-copy-move.a11y.spec.ts`, foco al recuento en AC3, capturas y [verificación](../verifications/product-copy-move.md).
   - `npm run check`: se detiene en `check:e2e` por `e2e/calendar.spec.ts:140` (292 en verde); `check:a11y` 69, `check:meta`, `check:ids` y `check:dup` 0; `check:secrets` no ejecutado (gitleaks sin win32_x64).
-- Siguiente: `/documentar product-copy-move` (lo lanza el coordinador), cierre (verify y refutadores) y PR.
+- Siguiente: cierre (verify y refutadores) en ventana nueva, `/documentar product-copy-move` y PR contra `develop`.
+
+## Relevo para el cierre
+
+- Base de la rama: `cfc556a`. Código hasta `bded37a`. Sin push ni PR.
+- Antes de empezar: `npx ccusage blocks` (por debajo del 30 %, no se empieza).
+- Pasos: verify, tres refutadores una sola vez (rondas 2 y 3 con `finding-verifier`), `opencode run` de documentar, commit, push y PR. El merge es del usuario.
+- Revisiones por tarea: T001, T002 y T003 hechas; los arreglos de `8d7e569..bded37a` no tienen revisión propia.
+- Riesgo abierto para el panel: si el almacenamiento acepta una escritura y rechaza las siguientes, esa clave no se deshace. Al mover se escribe el origen antes que el destino, así que se puede perder el producto. Recomendado: escribir el destino primero (quedaría duplicado).
+- Duda menor: al mover el único producto de una expansión, el foco va al título y el plan dice «al recuento» (comportamiento previo de `ListFocus`).
