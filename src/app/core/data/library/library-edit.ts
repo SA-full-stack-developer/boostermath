@@ -1,5 +1,5 @@
 import { nameKey } from '@core/utils/name-key';
-import { DEFAULT_RATES, ExpansionInfo } from '@core/data/catalog/catalog';
+import { DEFAULT_LIMITS, DEFAULT_RATES, ExpansionInfo } from '@core/data/catalog/catalog';
 import { Library } from '@core/data/user/user-data';
 
 export interface CatalogSource {
@@ -126,8 +126,7 @@ export const createExpansion = (
     series: '',
     logo,
     releases: [],
-    ideal: 6,
-    max: 7.5,
+    ...DEFAULT_LIMITS,
     rates: { ...DEFAULT_RATES },
   };
   return { library: { ...library, expansions: [...library.expansions, expansion] }, id };

@@ -385,5 +385,17 @@
       "invalidLink": "Enter a full link starting with http:// or https://.",
       "duplicate": "That site is already in the list."
     }
+  },
+  "tools": {
+    "calculator": {
+      "invalidPacks": "Enter a whole number of packs, greater than 0.",
+      "invalidPrice": "Enter a price greater than 0, with up to 2 decimals."
+    },
+    "converter": {
+      "invalidAmount": "Enter an amount greater than 0, with up to 2 decimals."
+    },
+    "rates": {
+      "invalid": "Enter a rate greater than 0, with up to 4 decimals."
+    }
   }
 }

@@ -15,6 +15,7 @@ import { ProductFields, parseProducts } from '@core/data/product/product';
 
 export const NAME_LIMIT = 120;
 export const DEFAULT_RATES = { CNY: 7.5, JPY: 177.5, KRW: 1499, TWD: 36.8, HKD: 8.83 };
+export const DEFAULT_LIMITS = { ideal: 6, max: 7.5 };
 
 export const isRawRelease = (data: unknown): data is [string, string] =>
   isArrayOf(isString)(data) && data.length >= 2;
@@ -66,8 +67,8 @@ export const readInfo = (raw: Guarded<typeof isRawInfo>, gameId: string) => ({
   series: raw.serie ?? '',
   logo: safeImage(raw.logo ?? ''),
   releases: readReleases(raw.rel ?? []),
-  ideal: raw.ok || 6,
-  max: raw.mx || 7.5,
+  ideal: raw.ok || DEFAULT_LIMITS.ideal,
+  max: raw.mx || DEFAULT_LIMITS.max,
   rates: { ...DEFAULT_RATES, ...raw.fx },
 });
 

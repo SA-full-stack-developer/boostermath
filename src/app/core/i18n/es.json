@@ -385,5 +385,17 @@
       "invalidLink": "Escribe un enlace completo que empiece por http:// o https://.",
       "duplicate": "Esa web ya está en la lista."
     }
+  },
+  "tools": {
+    "calculator": {
+      "invalidPacks": "Escribe un número entero de sobres, mayor que 0.",
+      "invalidPrice": "Escribe un precio mayor que 0, con hasta 2 decimales."
+    },
+    "converter": {
+      "invalidAmount": "Escribe un importe mayor que 0, con hasta 2 decimales."
+    },
+    "rates": {
+      "invalid": "Escribe un tipo mayor que 0, con hasta 4 decimales."
+    }
   }
 }
