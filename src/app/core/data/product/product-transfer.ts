@@ -23,7 +23,8 @@ export const freeName = (name: string, taken: readonly string[]) => {
   let free = name;
   for (let number = 2; used.has(matchName(free)); number++) {
     const suffix = ` (${number})`;
-    free = `${name.slice(0, NAME_LIMIT - suffix.length).trimEnd()}${suffix}`;
+    const base = name.slice(0, NAME_LIMIT - suffix.length).replace(/\p{Cs}$/u, '');
+    free = `${base.trimEnd()}${suffix}`;
   }
   return free;
 };

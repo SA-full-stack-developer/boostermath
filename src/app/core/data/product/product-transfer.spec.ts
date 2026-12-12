@@ -97,6 +97,11 @@ describe('product-transfer', () => {
       const long = `${'a'.repeat(NAME_LIMIT - 5)} bbbb`;
       expect(freeName(long, [long])).toBe(`${'a'.repeat(NAME_LIMIT - 5)} (2)`);
     });
+
+    it('AC6 does not split a surrogate pair when cutting', () => {
+      const long = `${'a'.repeat(NAME_LIMIT - 5)}\u{1F600}bbb`;
+      expect(freeName(long, [long])).toBe(`${'a'.repeat(NAME_LIMIT - 5)} (2)`);
+    });
   });
 
   describe('transferProduct', () => {
