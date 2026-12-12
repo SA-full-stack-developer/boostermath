@@ -323,7 +323,8 @@
       "newName": "Name of the new expansion",
       "copied": "“{{name}}” was copied to {{destination}}.",
       "moved": "“{{name}}” was moved to {{destination}}.",
-      "go": "Go to the destination"
+      "go": "Go to the destination",
+      "gone": "No longer available"
     },
     "marks": {
       "button": {

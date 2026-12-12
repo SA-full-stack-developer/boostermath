@@ -30,9 +30,13 @@ import {
 type Product = ReturnType<CatalogStore['view']>['products'][number];
 type Seen = NonNullable<ReturnType<ProductTransferEditor['snapshot']>>;
 
-const toChoices = (entries: readonly { id: string; name: string }[]) => ({
+const toChoices = (
+  entries: readonly { id: string; name: string }[],
+  selected: string,
+  gone: string,
+) => ({
   ids: entries.map(({ id }) => id),
-  labels: Object.fromEntries(entries.map(({ id, name }) => [id, name])),
+  labels: Object.fromEntries([[selected, gone], ...entries.map(({ id, name }) => [id, name])]),
 });
 
 @Component({
@@ -61,13 +65,20 @@ export class ProductTransferForm {
   protected readonly outcome = new SaveOutcome();
   protected readonly entry = form(this.model, productTransferRules);
   private readonly _destinations = computed(() => this._editor.destinations(this.expansion().id));
-  protected readonly games = computed(() => toChoices(this._destinations()));
+  private readonly _gone = computed(() => translateKey(this._language(), 'catalog.transfer.gone'));
+  protected readonly games = computed(() =>
+    toChoices(this._destinations(), this.model().gameId, this._gone()),
+  );
   protected readonly expansions = computed(() => {
     const game = this._destinations().find(({ id }) => id === this.model().gameId);
-    return toChoices([
-      ...(game?.expansions ?? []),
-      { id: NEW_EXPANSION, name: translateKey(this._language(), 'catalog.edit.expansion.new') },
-    ]);
+    return toChoices(
+      [
+        ...(game?.expansions ?? []),
+        { id: NEW_EXPANSION, name: translateKey(this._language(), 'catalog.edit.expansion.new') },
+      ],
+      this.model().expansionId,
+      this._gone(),
+    );
   });
 
   constructor() {

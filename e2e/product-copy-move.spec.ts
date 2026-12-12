@@ -121,6 +121,8 @@ const act = async (page: Page, name: string, action: string) => {
   await button(page, `${action} ${name}`).click();
 };
 const select = (page: Page, name: string) => dialog(page).getByRole('combobox', { name });
+const chosen = (page: Page, name: string) =>
+  select(page, name).getByRole('option', { selected: true });
 const choose = async (page: Page, game: string, target: string) => {
   await select(page, 'Juego de destino').selectOption({ label: game });
   await select(page, 'Expansión de destino').selectOption({ label: target });
@@ -393,10 +395,21 @@ for (const width of WIDTHS) {
       await expect(
         select(page, 'Expansión de destino').getByRole('option', { name: 'Destino', exact: true }),
       ).toHaveCount(0);
+      await expect(chosen(page, 'Expansión de destino')).toHaveText('Ya no disponible');
       const before = await snapshot(page);
       await confirm(page);
       await expect(dialog(page)).toContainText(BLOCKED);
       expect(await snapshot(page)).toBe(before);
+    });
+
+    test('AC8 never shows the id of a game that another tab deleted', async ({ page }) => {
+      await seed(page, owned);
+      await open(page, SOURCE);
+      await act(page, NAME, 'Mover a…');
+      await choose(page, 'Mi juego', 'Destino');
+      await fromAnotherTab(page, LIBRARY_KEY, { ...LIBRARY, games: [], expansions: [] });
+      await expect(chosen(page, 'Juego de destino')).toHaveText('Ya no disponible');
+      await expect(chosen(page, 'Expansión de destino')).toHaveText('Ya no disponible');
     });
 
     test('AC9 AC15 creates the destination expansion with the product', async ({ page }) => {

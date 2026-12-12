@@ -323,7 +323,8 @@
       "newName": "Nombre de la nueva expansión",
       "copied": "«{{name}}» se ha copiado a {{destination}}.",
       "moved": "«{{name}}» se ha movido a {{destination}}.",
-      "go": "Ir al destino"
+      "go": "Ir al destino",
+      "gone": "Ya no disponible"
     },
     "marks": {
       "button": {
