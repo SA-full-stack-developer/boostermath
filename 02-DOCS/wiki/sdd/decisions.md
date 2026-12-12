@@ -38,7 +38,7 @@ actualizado: 2026-12-10
 | ADR-018 | `productId` estable en lugar de nombre como clave | aprobada |
 | ADR-019 | Base de datos de fase 2 | abierta |
 | ADR-020 | App antigua solo en `old/`, fuera de la build | aprobada |
-| ADR-021 | Prerender/SSG para rutas públicas | aprobada |
+| ADR-021 | Prerender/SSG para rutas públicas | aprobada; `/calculadora` diferida por ADR-058 |
 | ADR-022 | Política de bots de IA | aprobada |
 | ADR-023 | Documentación canónica en `02-DOCS` | aprobada |
 | ADR-024 | Alcance de `bootstrap` | aprobada |
@@ -74,6 +74,8 @@ actualizado: 2026-12-10
 | ADR-054 | Piezas y textos comunes de las listas propias | aprobada |
 | ADR-055 | `core/data` por tema, no por tipo de fichero | aprobada |
 | ADR-056 | `jscpd` comprueba el código repetido (`check:dup`) | aprobada |
+| ADR-057 | Tipos de cambio únicos y unión de los ya editados | aprobada |
+| ADR-058 | Herramientas en un panel transversal; `/calculadora` diferida | aprobada |
 
 ---
 
@@ -289,7 +291,7 @@ actualizado: 2026-12-10
 
 ## ADR-021 — Prerender/SSG para rutas públicas
 
-**Estado:** aprobada.
+**Estado:** aprobada. ADR-058 difiere la ruta `/calculadora` a `seo-geo-base`.
 
 **Contexto:** la app actual es una sola URL y depende de JavaScript; los buscadores y muchos agentes de IA no ven el contenido.
 
@@ -950,6 +952,47 @@ actualizado: 2026-12-10
 **Consecuencias:** una devDependency más (sin dependencias de ejecución). Con 5 líneas / 50 tokens no ve repeticiones menores (por ejemplo el `@switch` de veredicto de `finding-list` y `product-item`, visible con 4 / 35); bajar el mínimo es una decisión futura. Tampoco ve repeticiones de valores sueltos en SCSS ni parecidos no literales.
 
 **Alternativas:** script propio (descartada: reinventa un detector de clones con peor cobertura y más mantenimiento); dejarlo a la revisión humana (descartada: ya falló).
+
+---
+
+## ADR-057 — Tipos de cambio únicos y unión de los ya editados
+
+**Estado:** aprobada (2026-12-12), con la [spec](specs/tools.md) (P2 y P6) y el [plan](plans/tools.md).
+
+**Contexto:** hasta ahora cada expansión tenía sus tipos: los del catálogo (`fx` de su JSON, sobre `DEFAULT_RATES`) más los que el usuario editó (`rates` de `boostermath.v2.expansion.<id>`, que hoy solo rellena la migración desde la app antigua). El usuario pide un solo juego de tipos para toda la app y, si ya hay varios editados, que por cada moneda quede el de la expansión de lanzamiento más reciente.
+
+**Decisión:**
+- Los tipos que usa la app son uno por moneda (CNY, JPY, KRW, TWD y HKD) y se calculan, sin escribir nada, en este orden de menos a más prioridad: `DEFAULT_RATES` → referencia del catálogo → tipos heredados → ediciones del usuario.
+- Referencia del catálogo: los tipos y la nota (`fx`, `fxNote`) de la expansión del catálogo de lanzamiento más reciente. Los archivos del catálogo no cambian.
+- Tipos heredados: por cada moneda, el valor de `rates` de la expansión de lanzamiento más reciente que lo tenga, entre todas las del catálogo y las propias.
+- Filtrar copias (2026-12-12, tras `analyze` M2): la app antigua guardaba en cada expansión una copia completa de los tipos, y la migración toma por editado todo lo que difiere del catálogo actual. Por eso, al unir, un valor heredado igual, para su moneda, a una referencia ya publicada no cuenta como editado. Referencias publicadas: las tres que aparecen en el repositorio (`old/app.js` `FX0`, `old/data/*.json`, `public/data/*.json` y su historial de git, copia `old/nav_backup`), que quedan en una constante `PUBLISHED_RATES`: BCE 16/10/2026 (CNY 7,524 · JPY 177,58 · KRW 1499,01 · TWD 36,8 · HKD 8,8316), BCE 14/10/2026 (CNY 7,4925 · JPY 177,58 · KRW 1496,54 · TWD 36,8 · HKD 8,7859) y los tipos por defecto de la app antigua, `FX0` = `DEFAULT_RATES` (CNY 7,5 · JPY 177,5 · KRW 1499 · TWD 36,8 · HKD 8,83). Se suman los `fx` de todas las expansiones del catálogo cargado, para que una referencia futura del catálogo también cuente. Una referencia que nunca estuvo en el repositorio no se conoce: si un usuario tenía esa copia, cuenta como editada.
+- «Lanzamiento más reciente» es el mismo orden que ya usa la app para listar expansiones (`releaseDay`: la primera fecha de salida, con las ediciones del usuario). Sin fecha, al final; con empate, el orden del catálogo y después las propias.
+- Las ediciones nuevas van a una clave propia, `boostermath.v2.rates` (versión 1: `{ edits: { <moneda>: número } }`), que abre `UserDataRepository`. Solo guarda las monedas editadas; una moneda sin editar sigue la referencia.
+- La unión no es una migración que escriba: no cambia el formato ni la versión de `boostermath.v2.expansion.<id>` ni de `boostermath.v2.library`, y no borra el `rates` de cada expansión. `ExpansionInfo.rates` de las expansiones propias deja de usarse para calcular: era una copia de los tipos del momento de crearla, no una edición.
+- Con el catálogo sin cargar no se guardan ediciones (spec, Error paths).
+
+**Consecuencias:**
+- Una migración desde la app antigua que llegue tarde (aplazada) se une sola, porque la unión se calcula cada vez.
+- Volver a una versión anterior de la web deja los tipos por expansión intactos; esa versión ignora la clave nueva.
+- El PVP en euros de las dos expansiones con la referencia del 14/10 cambia unos céntimos.
+- Al leer, la app abre todas las claves de expansión para calcular la unión.
+- Exportar, importar y borrar la clave nueva es de `import-export`.
+
+**Alternativas:** migración que escribe la unión en la clave nueva y borra el `rates` de cada expansión (descartada: cambia el formato de una clave con datos, rompe la vuelta atrás y no recoge una migración aplazada); mayoría entre expansiones para la referencia (descartada: no sigue la regla de P6).
+
+---
+
+## ADR-058 — Herramientas en un panel transversal; `/calculadora` diferida
+
+**Estado:** aprobada (2026-12-12), con la [spec](specs/tools.md) (P1 y P5) y el [plan](plans/tools.md). Difiere una parte de ADR-021.
+
+**Contexto:** ADR-021 y [SEO/GEO](../product/seo-geo.md) §3.1 preveían una página pública `/calculadora`. El usuario pide que la calculadora y el conversor sean transversales: un botón «Herramientas» en la cabecera abre un panel sobre la página, montado una sola vez en el armazón de la app.
+
+**Decisión:** las herramientas son una feature `features/tools` sin ruta. El armazón (`app`) tiene el botón y monta el panel una vez, cargado al abrirlo (`@defer`). Lo escrito vive en un servicio único y se conserva al cerrar o cambiar de página, hasta recargar. `tools` no crea `/calculadora`; si existe y qué contiene se decide en `seo-geo-base`.
+
+**Consecuencias:** la lista de rutas públicas de ADR-021 pierde `/calculadora` hasta `seo-geo-base`. El HTML inicial de cada página solo lleva el botón, sin datos del usuario.
+
+**Alternativas:** bloque plegable bajo la cabecera o botón flotante (descartadas por el usuario en P5); página `/calculadora` (descartada por el usuario en P1).
 
 ---
 

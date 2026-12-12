@@ -4,7 +4,7 @@ tags:
   - todo
   - plan
 estado: activo
-actualizado: 2026-12-11
+actualizado: 2026-12-12
 ---
 
 # TO-DO — BoosterMath Angular 22
@@ -230,6 +230,8 @@ actualizado: 2026-12-11
 - [x] Revisión de cierre (refutadores); lista para integrar en `develop`
 
 ### 1.10 Herramientas
+
+> En curso en `tools`, una PR por paso. T001 (núcleo de tipos) hecha; PR 1 lista para integrar. La calculadora libre, el conversor y los tipos editables llegan en T002–T007.
 
 - [ ] Calculadora libre `[CREAR]`
 - [ ] Conversor CNY/JPY/KRW/TWD/HKD → EUR `[CREAR]`

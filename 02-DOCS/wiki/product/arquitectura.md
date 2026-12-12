@@ -5,7 +5,7 @@ tags:
   - angular
   - sdd
 estado: aprobada
-actualizado: 2026-12-10
+actualizado: 2026-12-12
 basado_en:
   - "Template Sanitas / Angular 22 Starter Kit"
   - "ui-catalog-master (docs/arquitectura.md)"
@@ -156,8 +156,7 @@ Sin DOM, sin `localStorage`, con parámetros explícitos. Test unitario obligato
 Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y privadas:
 
 ```text
-/                              público · inicio/calculadora
-/calculadora                   público · calculadora de precio por sobre
+/                              público · inicio
 /juegos/:game                  público · hub de juego
 /juegos/:game/:expansion       público · ficha de expansión
 /glosario                      público
@@ -180,6 +179,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 - Cada página tiene una sola URL para ambos idiomas (ADR-029).
 - Las rutas privadas llevan `noindex` y no entran en el sitemap.
 - El catálogo se lee en build para generar `/juegos/...`; los datos de usuario no se prerenderizan.
+- La calculadora y el conversor son un panel transversal sin ruta propia (ADR-058). La ruta pública `/calculadora` de ADR-021 queda diferida a `seo-geo-base`.
 
 ## 7. UI
 

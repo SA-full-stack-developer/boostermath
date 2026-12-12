@@ -4,7 +4,8 @@ import { basename, dirname, extname, join, posix, relative, resolve } from 'node
 import { pathToFileURL } from 'node:url';
 
 export const CODE_DIR = 'Guia de codigo';
-export const DEFAULT_VAULT = '/home/theblack/Descargas/Obsidian/Proyectos/Booster Math Angular 22';
+// La carpeta del espejo cambia en cada equipo: no se fija en el repositorio.
+export const DEFAULT_VAULT = process.env.BOOSTERMATH_VAULT?.trim() ?? '';
 export const SCAN_ROOT = 'src/app';
 
 const NODE_WIDTH = 320;
@@ -802,6 +803,12 @@ export function main(argv = process.argv.slice(2)) {
   }
 
   const results = { units: map.units.length, edges: map.edges.length, writes: [] };
+  if (!vaultPath || !existsSync(vaultPath)) {
+    results.skipped =
+      'Sin vault: define BOOSTERMATH_VAULT o pasa --vault con una carpeta que exista.';
+    process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);
+    return results;
+  }
   if (!dryRun) {
     results.writes.push(writeMap(map, vaultPath));
     if (!noCanvas) {
