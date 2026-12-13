@@ -30,7 +30,58 @@
       <button type="button" class="button" (click)="isAdding.set(true)">
         {{ 'catalog.edit.product.add' | translate }}
       </button>
+      <button type="button" class="button" (click)="backup.export()">
+        {{ 'catalog.expansion.export' | translate }}
+      </button>
+      @if (!isOwn) {
+        <button
+          type="button"
+          class="button button--danger"
+          [disabled]="!backup.canWrite()"
+          (click)="backup.askReset()"
+        >
+          {{ 'catalog.expansion.reset' | translate }}
+        </button>
+      }
     </div>
+    <ng-template #backupOutcome>
+      @for (result of [backup.result()]; track result) {
+        @if (result) {
+          <p [class.notice]="!result.isError" [class.form-error]="result.isError">
+            {{ result.message }}
+          </p>
+        }
+      }
+    </ng-template>
+    <div role="status">
+      <ng-container [ngTemplateOutlet]="backupOutcome" />
+    </div>
+    @if (!isOwn && backup.isCatalogMissing()) {
+      <p class="notice">{{ 'data.result.noCatalog' | translate }}</p>
+    }
+    @if (backup.reset(); as reset) {
+      <app-reset-dialog
+        [heading]="'catalog.expansion.reset' | translate"
+        [message]="'catalog.expansion.resetMessage' | translate: { name: expansion.name }"
+        [confirmLabel]="'catalog.expansion.resetConfirm' | translate"
+        [lost]="reset.lost"
+        [isLibraryBlocked]="reset.isLibraryBlocked"
+        (exportRequested)="backup.export()"
+        (confirmed)="backup.confirmReset()"
+        (closed)="backup.close()"
+      >
+        <ng-container [ngTemplateOutlet]="backupOutcome" />
+      </app-reset-dialog>
+    }
+    @if (backup.missing().length) {
+      <app-confirm-dialog
+        [heading]="'data.incomplete.heading' | translate"
+        [message]="'data.incomplete.message' | translate: { items: backup.missing().join(', ') }"
+        [confirmLabel]="'data.incomplete.confirm' | translate"
+        (confirmed)="backup.export({ isConfirmed: true })"
+        (closed)="backup.cancel()"
+      />
+    }
     <app-save-notice [result]="outcome().result()" [notice]="outcome().notice()" />
     @switch (dialog()) {
       @case ('restore') {

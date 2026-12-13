@@ -20,7 +20,7 @@ const isTexts = isOptional(isRecordOf(isOptional(isString)));
 const isRates = isOptional(isRecordOf(isOptional(isNumber)));
 const isTextList = isOptional(isArrayOf(isString));
 
-const isState = isObjectOf(
+export const isState = isObjectOf(
   {},
   {
     ok: isOptional(isNumber),
@@ -48,7 +48,7 @@ const isCustom = (
   isRawInfo(data) && isCustomPart(data);
 
 const GAME_SHAPE = { icon: isOptional(isString), img: isOptional(isString) };
-const isMeta = isObjectOf(
+export const isMeta = isObjectOf(
   {},
   {
     cur: isOptional(isString),

@@ -33,13 +33,12 @@ export const isProductFields = isObjectOf(PRODUCT_SHAPE, {});
 export const isProductEdits = isObjectOf({}, PRODUCT_SHAPE);
 export type ProductFields = Guarded<typeof isProductFields>;
 
-export const changedFields = (fields: ProductFields, original: ProductFields) =>
+export const changedFields = <T extends object>(fields: T, original: Partial<NoInfer<T>>) =>
   Object.fromEntries(
     Object.entries(fields).filter(
-      ([key, value]) =>
-        JSON.stringify(value) !== JSON.stringify(original[key as keyof ProductFields]),
+      ([key, value]) => JSON.stringify(value) !== JSON.stringify(original[key as keyof T]),
     ),
-  ) as Partial<ProductFields>;
+  ) as Partial<T>;
 
 export const parseNumber = (text: string) => {
   const value = parseFloat(text.replace(',', '.'));

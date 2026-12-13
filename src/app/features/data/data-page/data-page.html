@@ -1,0 +1,103 @@
+<main>
+  <h1>{{ texts().title }}</h1>
+  <p>{{ texts().intro }}</p>
+  <ng-template #outcome>
+    @for (result of [editor.result()]; track result) {
+      @if (result) {
+        <p [class.notice]="!editor.isError()" [class.form-error]="editor.isError()">
+          {{ results()[result.status] }}
+        </p>
+      }
+    }
+  </ng-template>
+  <div role="status">
+    <ng-container [ngTemplateOutlet]="outcome" />
+  </div>
+  <p>
+    <button type="button" class="button button--primary" (click)="editor.exportAll()">
+      {{ 'data.export.all' | translate }}
+    </button>
+  </p>
+  @if (editor.isCatalogMissing()) {
+    <p class="notice">{{ 'data.result.noCatalog' | translate }}</p>
+  }
+  <input
+    #picker
+    type="file"
+    hidden
+    accept=".json,application/json"
+    [attr.aria-label]="'data.import.file' | translate"
+    (change)="import(picker)"
+  />
+  <p>
+    <button type="button" class="button" [disabled]="!editor.canWrite()" (click)="picker.click()">
+      {{ 'data.import.file' | translate }}
+    </button>
+  </p>
+  <p>
+    <button
+      type="button"
+      class="button button--danger"
+      [disabled]="!editor.canWrite()"
+      (click)="editor.askReset()"
+    >
+      {{ 'data.reset.all' | translate }}
+    </button>
+  </p>
+  @if (editor.hasLegacy()) {
+    <p>{{ 'data.legacy.message' | translate }}</p>
+    <button type="button" class="button" (click)="editor.downloadLegacy()">
+      {{ 'data.legacy.download' | translate }}
+    </button>
+  }
+  @if (editor.summary(); as summary) {
+    <app-confirm-dialog
+      [heading]="'data.import.heading' | translate"
+      [message]="
+        summary.overwritten.length
+          ? ('data.import.replace' | translate: { items: summary.overwritten.join(', ') })
+          : ('data.import.merge' | translate)
+      "
+      [confirmLabel]="'data.import.confirm' | translate"
+      (confirmed)="editor.confirmImport()"
+      (closed)="editor.close()"
+    >
+      <ul>
+        @for (line of lines(); track line.key) {
+          <li>{{ line.text }}</li>
+        }
+      </ul>
+      <div role="status">
+        <ng-container [ngTemplateOutlet]="outcome" />
+      </div>
+    </app-confirm-dialog>
+  }
+  @if (editor.reset(); as reset) {
+    <app-reset-dialog
+      [heading]="'data.reset.all' | translate"
+      [message]="'data.reset.message' | translate"
+      [confirmLabel]="'data.reset.confirm' | translate"
+      [lost]="reset.lost"
+      [isLibraryBlocked]="reset.isLibraryBlocked"
+      (exportRequested)="editor.exportAll()"
+      (confirmed)="editor.confirmReset()"
+      (closed)="editor.close()"
+    >
+      <ng-container [ngTemplateOutlet]="outcome" />
+    </app-reset-dialog>
+  }
+  @if (editor.isAsking()) {
+    @let unread =
+      editor.missing().length
+        ? ('data.incomplete.message' | translate: { items: editor.missing().join(', ') })
+        : '';
+    @let doubt = editor.hasDoubtfulRates() ? ('data.incomplete.rates' | translate) : '';
+    <app-confirm-dialog
+      [heading]="'data.incomplete.heading' | translate"
+      [message]="(unread + ' ' + doubt).trim()"
+      [confirmLabel]="'data.incomplete.confirm' | translate"
+      (confirmed)="editor.exportAll({ isConfirmed: true })"
+      (closed)="editor.cancel()"
+    />
+  }
+</main>

@@ -4,6 +4,7 @@ import { findingKey, readFinding } from '@core/data/finding/finding';
 import { ProductFields, changedFields, parseProducts } from '@core/data/product/product';
 import { ExpansionData, ProductData } from '@core/data/user/user-data';
 import { nameKey } from '@core/utils/name-key';
+import { ownValue } from '@core/utils/own-value';
 import { safeImage, safeLink } from '@core/utils/safe-url';
 import { Legacy, LegacyState } from './legacy-data';
 
@@ -12,6 +13,8 @@ interface Catalog {
   expansions: CatalogExpansion[];
 }
 type Source = ReturnType<typeof readSource>;
+
+const matchKey = (name: string) => nameKey(name) || name;
 
 const compact = <T>(record: Record<string, T | null | undefined> | null | undefined) =>
   Object.fromEntries(
@@ -32,6 +35,7 @@ const readSource = (expansion: CatalogExpansion, state: LegacyState, csv: string
   const free = new Map(expansion.products.map((product) => [product.id, product]));
   const used = new Set(free.keys());
   const products = new Map<string, ProductData>();
+  const nextCopies = new Map<string, number>();
 
   const findOriginal = (name: string) => {
     const id = `${expansion.id}/${nameKey(name)}`;
@@ -48,7 +52,9 @@ const readSource = (expansion: CatalogExpansion, state: LegacyState, csv: string
   const newId = (name: string) => {
     const base = `${expansion.id}/${nameKey(name) || 'product'}`;
     let id = base;
-    for (let copy = 2; used.has(id); copy++) id = `${base}-${copy}`;
+    let copy = nextCopies.get(base) ?? 2;
+    for (; used.has(id); copy++) id = `${base}-${copy}`;
+    nextCopies.set(base, copy);
     used.add(id);
     return id;
   };
@@ -70,6 +76,11 @@ const readSource = (expansion: CatalogExpansion, state: LegacyState, csv: string
 
   const reachable = new Map([...free.values()].map(({ name, id }) => [name, id]));
   for (const [name, id] of ids) reachable.set(name, id);
+  const byKey = new Map<string, string>();
+  for (const [name, id] of reachable) {
+    const key = matchKey(name);
+    if (!byKey.has(key)) byKey.set(key, id);
+  }
   const fieldsOf = new Map<string, ProductFields>(
     expansion.products.map((product) => [product.id, product]),
   );
@@ -78,28 +89,37 @@ const readSource = (expansion: CatalogExpansion, state: LegacyState, csv: string
     if (fields) fieldsOf.set(id, { ...fields, ...edits });
   }
   const findings: ExpansionData['findings'] = [];
-  return { expansion, state, ids, reachable, fieldsOf, products, findings };
+  return { expansion, state, ids, reachable, byKey, fieldsOf, products, findings };
 };
 
-const matchIn = ({ reachable }: Source, name: string) => {
-  const exact = reachable.get(name);
-  const key = nameKey(name);
-  if (exact || !key) return exact;
-  return [...reachable].find(([other]) => nameKey(other) === key)?.[1];
+const matchIn = ({ reachable, byKey }: Source, name: string) =>
+  reachable.get(name) ?? byKey.get(matchKey(name));
+
+const indexSources = (sources: Source[]) => {
+  const index = new Map<string, { all: Source[]; byGame: Map<string, Source[]> }>();
+  for (const source of sources) {
+    const { gameId } = source.expansion;
+    for (const key of source.byKey.keys()) {
+      const entry = index.get(key) ?? { all: [], byGame: new Map<string, Source[]>() };
+      const game = entry.byGame.get(gameId) ?? [];
+      entry.all.push(source);
+      game.push(source);
+      entry.byGame.set(gameId, game);
+      index.set(key, entry);
+    }
+  }
+  return index;
 };
 
-const findTarget = (sources: Source[], from: Source, name: string) => {
+const findTarget = (index: ReturnType<typeof indexSources>, from: Source, name: string) => {
   const here = matchIn(from, name);
   if (here) return { source: from, id: here, isSure: true };
-  const matches = sources.flatMap((source) => {
-    const id = matchIn(source, name);
-    return id ? [{ source, id, isSure: true }] : [];
-  });
-  if (!matches.length) return null;
-  const near = matches.filter(({ source }) => source.expansion.gameId === from.expansion.gameId);
-  const chosen = near.length ? near : matches;
-  return chosen.length === 1
-    ? chosen[0]
+  const entry = index.get(matchKey(name));
+  if (!entry) return null;
+  const chosen = entry.byGame.get(from.expansion.gameId) ?? entry.all;
+  const id = chosen.length === 1 ? matchIn(chosen[0], name) : undefined;
+  return id
+    ? { source: chosen[0], id, isSure: true }
     : { source: from, id: `${from.expansion.id}/${nameKey(name)}`, isSure: false };
 };
 
@@ -154,23 +174,28 @@ const joinData = (sources: Source[]) => {
       if (id && !isField) products.set(id, { ...products.get(id), ...data });
     }
   }
+  const index = indexSources(sources);
+  const findingKeys = new Map<Source, Set<string>>();
   for (const from of sources) {
     for (const raw of from.state.finds ?? []) {
       if (from.ids.has(raw.n)) continue;
-      const target = findTarget(sources, from, raw.n);
+      const target = findTarget(index, from, raw.n);
       if (!target) summary.findings.discarded++;
       else {
         const { findings } = target.source;
         const finding = readFinding(raw, target.id);
-        if (!findings.some((other) => findingKey(other) === findingKey(finding))) {
+        const taken = findingKeys.get(target.source) ?? new Set(findings.map(findingKey));
+        findingKeys.set(target.source, taken);
+        if (!taken.has(findingKey(finding))) {
           findings.push(finding);
+          taken.add(findingKey(finding));
         }
         if (target.isSure) summary.findings.joined++;
       }
     }
     for (const { name, data } of readMarks(from.state)) {
       if (from.ids.has(name)) continue;
-      const target = findTarget(sources, from, name);
+      const target = findTarget(index, from, name);
       if (!target) summary.marks.discarded++;
       else {
         joinMark(target.source, target.id, data);
@@ -243,7 +268,7 @@ export const convertLegacy = (legacy: Legacy, catalog: Catalog) => {
     ...catalog.expansions,
     ...own.map((info) => ({ ...info, revision: 0, ratesNote: '', products: [], findings: [] })),
   ].map((expansion) => {
-    const state = states[expansion.id] ?? {};
+    const state = ownValue(states, expansion.id) ?? {};
     return readSource(expansion, state, state.csv ?? customCsv.get(expansion.id) ?? '');
   });
   const summary = joinData(sources);
@@ -253,7 +278,7 @@ export const convertLegacy = (legacy: Legacy, catalog: Catalog) => {
       sources
         .filter(
           ({ expansion, products, findings }) =>
-            expansion.id in states || products.size || findings.length,
+            Object.hasOwn(states, expansion.id) || products.size || findings.length,
         )
         .map((source) => [source.expansion.id, toExpansionData(source)]),
     ),
@@ -274,6 +299,9 @@ export const convertLegacy = (legacy: Legacy, catalog: Catalog) => {
       hidden: news.hidden ?? [],
     },
     preferences: { isHelpOpen: ui.help !== false, hasSeenNotice: !!ui.ck },
+    marksOnly: sources.flatMap(({ expansion: { id } }) =>
+      Object.hasOwn(states, id) || customCsv.has(id) ? [] : [id],
+    ),
     summary,
   };
 };

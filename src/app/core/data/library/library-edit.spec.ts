@@ -36,6 +36,13 @@ const fields = (name: string) => ({ name, icon: 'A', image: '' });
 
 describe('library-edit', () => {
   describe('createGame', () => {
+    it.each(['constructor', 'prototype'])('never uses the reserved id %s', (name) => {
+      expect(createGame(library(), CATALOG, fields(name)).id).toBe(`${name}-2`);
+      expect(createExpansion(library(), CATALOG, 'pokemon', { name, logo: '' }).id).toBe(
+        `${name}-2`,
+      );
+    });
+
     it('AC1 adds an own game with an id from its name', () => {
       const { library: next, id } = createGame(library(), CATALOG, fields('Lorcana TCG'));
       expect(id).toBe('lorcana-tcg');
