@@ -30,5 +30,6 @@ export const serverRoutes: ServerRoute[] = [
   ...MARK_VIEWS.map(({ path }) => ({ path, renderMode: RenderMode.Client as const })),
   { path: 'calendar', renderMode: RenderMode.Client },
   { path: 'news', renderMode: RenderMode.Client },
+  { path: 'data', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Client },
 ];

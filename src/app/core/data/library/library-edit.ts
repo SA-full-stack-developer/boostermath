@@ -1,4 +1,4 @@
-import { nameKey } from '@core/utils/name-key';
+import { RESERVED_KEYS, nameKey } from '@core/utils/name-key';
 import { DEFAULT_LIMITS, DEFAULT_RATES, ExpansionInfo } from '@core/data/catalog/catalog';
 import { Library } from '@core/data/user/user-data';
 
@@ -17,7 +17,7 @@ const EDITABLE = ['name', 'series', 'logo', 'releases'] as const;
 const uniqueId = (name: string, fallback: string, taken: ReadonlySet<string>) => {
   const base = nameKey(name) || fallback;
   let id = base;
-  for (let suffix = 2; taken.has(id); suffix++) id = `${base}-${suffix}`;
+  for (let suffix = 2; taken.has(id) || RESERVED_KEYS.has(id); suffix++) id = `${base}-${suffix}`;
   return id;
 };
 

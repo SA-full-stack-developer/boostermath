@@ -56,6 +56,11 @@
       "removeMessage": "“{{name}}” will be removed from your list.",
       "hideTitle": "Hide from the catalogue",
       "hideMessage": "“{{name}}” will be hidden. You can restore hidden items whenever you like."
+    },
+    "reset": {
+      "export": "Export first",
+      "lost": "This data is damaged or from a newer version and will be deleted: {{items}}.",
+      "library": "Your games, expansions and edits cannot be read, so they are left untouched."
     }
   },
   "home": {
@@ -159,6 +164,11 @@
       "description": "{{game}} expansions with the price per booster of their products. Choose one and find out whether the shop price is worth it."
     },
     "expansion": {
+      "export": "Export expansion",
+      "reset": "Reset expansion",
+      "resetConfirm": "Reset",
+      "resetMessage": "Your findings, own products, product and expansion edits, marks, notes, photos and limits in “{{name}}” will be deleted. It goes back to how it was the first time, with the catalogue sample findings. This cannot be undone.",
+      "resetDone": "Expansion reset.",
       "back": "All {{name}} expansions",
       "release": "Release:",
       "empty": "This expansion has no products yet.",
@@ -401,6 +411,68 @@
       "name": "Name (optional)",
       "invalidLink": "Enter a full link starting with http:// or https://.",
       "duplicate": "That site is already in the list."
+    }
+  },
+  "data": {
+    "page": {
+      "title": "Data",
+      "metaTitle": "Data | BoosterMath",
+      "intro": "Your data only lives in this browser. Export a copy so you do not lose it."
+    },
+    "export": {
+      "all": "Export all"
+    },
+    "legacy": {
+      "message": "This browser still has data from the old app. You can download it as it is.",
+      "download": "Download old data"
+    },
+    "incomplete": {
+      "heading": "Check the copy",
+      "message": "This cannot be read and will not be in the file: {{items}}.",
+      "confirm": "Export anyway",
+      "rates": "Without the full catalog, the file may carry old exchange rates."
+    },
+    "missing": {
+      "library": "Games, expansions and edits",
+      "calendar": "Calendar",
+      "news": "News",
+      "rates": "Exchange rates"
+    },
+    "result": {
+      "downloaded": "File downloaded.",
+      "failed": "The file could not be created. Nothing was changed.",
+      "imported": "Data imported.",
+      "reset": "Expansions reset.",
+      "changed": "The data has changed. Review it and confirm again.",
+      "notSaved": "There is not enough storage space. Nothing was changed.",
+      "notJson": "The file is not JSON. Nothing was changed.",
+      "notBoosterMath": "The file is not a BoosterMath copy. Nothing was changed.",
+      "invalid": "The file is not valid. Nothing was changed.",
+      "tooLarge": "The file is too large. Nothing was changed.",
+      "newer": "The file comes from a newer version of the site. Nothing was changed.",
+      "noCatalog": "The catalogue has not fully loaded, so you cannot import or reset right now. Reload the page."
+    },
+    "import": {
+      "file": "Import file",
+      "heading": "Import file",
+      "confirm": "Import",
+      "merge": "The file data will be merged with yours. This cannot be undone.",
+      "replace": "The file data will be merged with yours. Settings and edits for {{items}} will be replaced. This cannot be undone."
+    },
+    "summary": {
+      "added": "New expansions: {{items}}.",
+      "merged": "Expansions that are merged: {{items}}.",
+      "replaced": "Damaged or newer data that will be replaced: {{items}}.",
+      "currencies": "Exchange rates that are replaced: {{items}}.",
+      "findings": "Findings that are added: {{count}}.",
+      "calendar": "It includes calendar data.",
+      "news": "It includes news data.",
+      "discarded": "What does not match any product is discarded: findings, {{findings}}; marks, {{marks}}."
+    },
+    "reset": {
+      "all": "Reset all expansions",
+      "confirm": "Reset",
+      "message": "In every catalogue expansion your findings, own products, edits, marks, notes, photos and limits will be deleted. Your own games and expansions, calendar, news and exchange rates do not change. This cannot be undone."
     }
   },
   "tools": {

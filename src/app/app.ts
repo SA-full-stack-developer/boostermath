@@ -38,7 +38,7 @@ export class App {
       },
       {
         label: common.sections,
-        links: (['calendar', 'news'] as const).map((section) => ({
+        links: (['calendar', 'news', 'data'] as const).map((section) => ({
           path: `/${section}`,
           label: dictionary[section].page.title,
         })),

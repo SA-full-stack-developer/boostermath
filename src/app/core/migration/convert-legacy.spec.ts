@@ -365,3 +365,31 @@ describe('convertLegacy', () => {
     });
   });
 });
+
+describe('convertLegacy with big old data', () => {
+  const SIZE = 20000;
+  const many = <T>(make: (index: number) => T, size = SIZE) =>
+    Array.from({ length: size }, (_, index) => make(index));
+
+  it('numbers many lines with the same name', () => {
+    const csv = many(() => 'Dup;1;;;;ES;;').join('\n');
+    const { expansions } = convertA({ csv, noex: {} });
+    const ids = Object.keys(expansions.get('a')?.products ?? {});
+    expect(ids).toHaveLength(SIZE);
+    expect([ids[0], ids[1], ids.at(-1)]).toEqual(['a/dup', 'a/dup-2', `a/dup-${SIZE}`]);
+  });
+
+  it('matches many orphan names against many names', () => {
+    const csv = many((index) => `Item ${index};1;;;;ES;;`, SIZE / 4).join('\n');
+    const finds = many((index) => find(`Lost ${index}`), SIZE / 4);
+    const { summary } = convert({ 's.a': state({ csv, finds }) });
+    expect(summary.findings).toEqual({ joined: 0, discarded: SIZE / 4 });
+  });
+
+  it('joins many orphan findings of one expansion', () => {
+    const finds = many((index) => find('Box', { u: `https://s.test/${index}` }));
+    const result = convert({ 's.b': state({ csv: CSV_B, finds: [...finds, ...finds] }) });
+    expect(result.expansions.get('a')?.findings).toHaveLength(SIZE);
+    expect(result.summary.findings).toEqual({ joined: 2 * SIZE, discarded: 0 });
+  });
+});

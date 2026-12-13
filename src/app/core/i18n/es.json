@@ -56,6 +56,11 @@
       "removeMessage": "Se quitará «{{name}}» de tu lista.",
       "hideTitle": "Ocultar del catálogo",
       "hideMessage": "Se ocultará «{{name}}». Podrás restaurar lo oculto cuando quieras."
+    },
+    "reset": {
+      "export": "Exportar antes",
+      "lost": "Estos datos están dañados o son de una versión más nueva y se borrarán: {{items}}.",
+      "library": "Los datos de juegos, expansiones y ediciones no se pueden leer, así que no se tocan."
     }
   },
   "home": {
@@ -159,6 +164,11 @@
       "description": "Expansiones de {{game}} con el precio por sobre de sus productos. Elige una y descubre si lo que cuesta en tienda compensa."
     },
     "expansion": {
+      "export": "Exportar expansión",
+      "reset": "Restablecer expansión",
+      "resetConfirm": "Restablecer",
+      "resetMessage": "En «{{name}}» se borrarán tus hallazgos, productos propios, ediciones de productos y de la expansión, marcas, observaciones, fotos y límites. Queda como la primera vez, con los hallazgos de ejemplo del catálogo. Esta acción no se puede deshacer.",
+      "resetDone": "Expansión restablecida.",
       "back": "Todas las expansiones de {{name}}",
       "release": "Salida:",
       "empty": "Esta expansión todavía no tiene productos.",
@@ -401,6 +411,68 @@
       "name": "Nombre (opcional)",
       "invalidLink": "Escribe un enlace completo que empiece por http:// o https://.",
       "duplicate": "Esa web ya está en la lista."
+    }
+  },
+  "data": {
+    "page": {
+      "title": "Datos",
+      "metaTitle": "Datos | BoosterMath",
+      "intro": "Tus datos solo están en este navegador. Exporta una copia para no perderlos."
+    },
+    "export": {
+      "all": "Exportar todo"
+    },
+    "legacy": {
+      "message": "Este navegador aún guarda datos de la app antigua. Puedes descargarlos tal como están.",
+      "download": "Descargar datos antiguos"
+    },
+    "incomplete": {
+      "heading": "Revisa la copia",
+      "message": "No se puede leer y no irá en el archivo: {{items}}.",
+      "confirm": "Exportar igualmente",
+      "rates": "Sin el catálogo completo, el archivo puede llevar tipos de cambio antiguos."
+    },
+    "missing": {
+      "library": "Juegos, expansiones y ediciones",
+      "calendar": "Calendario",
+      "news": "Noticias",
+      "rates": "Tipos de cambio"
+    },
+    "result": {
+      "downloaded": "Archivo descargado.",
+      "failed": "No se ha podido crear el archivo. No se ha cambiado nada.",
+      "imported": "Datos importados.",
+      "reset": "Expansiones restablecidas.",
+      "changed": "Los datos han cambiado. Revisa y vuelve a confirmar.",
+      "notSaved": "No hay espacio para guardar. No se ha cambiado nada.",
+      "notJson": "El archivo no es un JSON. No se ha cambiado nada.",
+      "notBoosterMath": "El archivo no es una copia de BoosterMath. No se ha cambiado nada.",
+      "invalid": "El archivo no es válido. No se ha cambiado nada.",
+      "tooLarge": "El archivo es demasiado grande. No se ha cambiado nada.",
+      "newer": "El archivo es de una versión más nueva de la web. No se ha cambiado nada.",
+      "noCatalog": "El catálogo no se ha cargado entero, así que ahora no se puede importar ni restablecer. Recarga la página."
+    },
+    "import": {
+      "file": "Importar archivo",
+      "heading": "Importar archivo",
+      "confirm": "Importar",
+      "merge": "Se van a combinar los datos del archivo con los tuyos. Esta acción no se puede deshacer.",
+      "replace": "Se van a combinar los datos del archivo con los tuyos. Los ajustes y ediciones de {{items}} se reemplazarán. Esta acción no se puede deshacer."
+    },
+    "summary": {
+      "added": "Expansiones nuevas: {{items}}.",
+      "merged": "Expansiones que se combinan: {{items}}.",
+      "replaced": "Datos dañados o de una versión más nueva que se reemplazarán: {{items}}.",
+      "currencies": "Tipos de cambio que se reemplazan: {{items}}.",
+      "findings": "Hallazgos que se añaden: {{count}}.",
+      "calendar": "Trae datos del calendario.",
+      "news": "Trae datos de noticias.",
+      "discarded": "Se descarta lo que no corresponde a ningún producto: hallazgos, {{findings}}; marcas, {{marks}}."
+    },
+    "reset": {
+      "all": "Restablecer todas las expansiones",
+      "confirm": "Restablecer",
+      "message": "En todas las expansiones del catálogo se borrarán tus hallazgos, productos propios, ediciones, marcas, observaciones, fotos y límites. Tus juegos y expansiones propios, calendario, noticias y tipos de cambio no cambian. Esta acción no se puede deshacer."
     }
   },
   "tools": {

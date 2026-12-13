@@ -1,3 +1,4 @@
+import { defined } from '@core/utils/defined';
 import { nameKey } from '@core/utils/name-key';
 import { isUploadedImage, isWebLink } from '@core/utils/safe-url';
 import { ProductFields, changedFields } from './product';
@@ -6,9 +7,7 @@ import { ExpansionData, ProductData } from '@core/data/user/user-data';
 export const NOTES_LIMIT = 1000;
 
 export const withProduct = (data: ExpansionData, id: string, product: ProductData) => {
-  const kept: ProductData = Object.fromEntries(
-    Object.entries(product).filter(([, value]) => value !== undefined),
-  );
+  const kept = defined(product);
   const products = Object.keys(kept).length
     ? { ...data.products, [id]: kept }
     : Object.fromEntries(Object.entries(data.products).filter(([key]) => key !== id));

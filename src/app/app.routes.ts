@@ -44,6 +44,11 @@ export const routes: Routes = [
       import('@features/news/news-page/news-page').then((module) => module.NewsPage),
   },
   {
+    path: 'data',
+    loadComponent: () =>
+      import('@features/data/data-page/data-page').then((module) => module.DataPage),
+  },
+  {
     path: '**',
     loadComponent: () =>
       import('@features/not-found/not-found-page').then((module) => module.NotFoundPage),

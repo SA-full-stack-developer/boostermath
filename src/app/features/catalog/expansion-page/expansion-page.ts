@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { splitObtained } from '@core/data/product/marks';
@@ -23,8 +24,10 @@ import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
+import { ResetDialog } from '@shared/ui/dialog/reset-dialog/reset-dialog';
 import { Picture } from '@shared/ui/picture/picture';
 import { CatalogEditor } from '../catalog-editor';
+import { injectExpansionBackup } from '../expansion-backup';
 import { FindingForm } from '../finding-form/finding-form';
 import { injectKeptWhileNavigating } from '../kept-while-navigating';
 import { ExpansionForm } from '../expansion-form/expansion-form';
@@ -49,10 +52,12 @@ const SUBTITLE = /\s*[(·].*$/;
     FindingForm,
     LimitField,
     ListFocus,
+    NgTemplateOutlet,
     Picture,
     ProductEditForm,
     ProductFilter,
     ProductPanel,
+    ResetDialog,
     RouterLink,
     TranslatePipe,
     SaveNotice,
@@ -121,6 +126,10 @@ export class ExpansionPage {
       { isObtained: true, rows: obtained },
     ].filter(({ rows }) => rows.length > 0);
   });
+  protected readonly backup = injectExpansionBackup(
+    () => this.expansion(),
+    () => this.view()?.name ?? '',
+  );
   private readonly _data = computed(() => this._userData.expansion(this.expansion()));
   protected readonly isBlocked = computed(() => this._data().block() !== null);
 

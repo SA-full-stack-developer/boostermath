@@ -103,6 +103,10 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: herramientas](sdd/plans/tools.md) | Tipos únicos calculados en `CatalogStore`, panel con `@defer` en el armazón, seis pasos, una PR por paso (aprobado en piloto automático) |
 | [Análisis: herramientas](sdd/analysis/tools.md) | Cruce previo a implementar: pasa, con cinco hallazgos medios y la entrega por preguntar |
 | [Progreso: herramientas](sdd/progress/tools.md) | PR 1 a 4 (T001-T004) integradas en `develop` (PR #36, #37, #38 y #39); T005 revisada y lista para integrar; T006-T007 pendientes |
+| [Spec: exportar e importar](sdd/specs/import-export.md) | Copia de los datos en un archivo, importación validada y restablecer (aprobada; ADR-060) |
+| [Plan: exportar e importar](sdd/plans/import-export.md) | Snapshot en memoria, funciones puras y un solo `saveAll`; validador único para archivos nuevos y antiguos; ocho pasos (aprobado en piloto automático; P6: opción A) |
+| [Análisis: exportar e importar](sdd/analysis/import-export.md) | Contraste de constitución, spec, plan y tareas (GATE: PASS en la segunda pasada; 1 MEDIUM abierto) |
+| [Verificación: exportar e importar](sdd/verifications/import-export.md) | Cierre del 2026-12-13: panel y ronda 2; fallos previos de Windows y límites conocidos |
 | [Spec: copiar y mover producto](sdd/specs/product-copy-move.md) | Llevar un producto con sus datos a otra expansión (aprobada) |
 | [Plan: copiar y mover producto](sdd/plans/product-copy-move.md) | Acción pura, una escritura conjunta de origen, destino y biblioteca (ADR-059), cuatro tareas |
 | [Progreso: copiar y mover producto](sdd/progress/product-copy-move.md) | `tasks` y `analyze` hechos (hallazgos corregidos); siguiente T001 |

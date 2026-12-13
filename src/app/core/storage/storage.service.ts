@@ -14,7 +14,7 @@ export class StorageService {
   private readonly _window = inject(DOCUMENT).defaultView;
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _saved = new Subject<string>();
-  private readonly _removed = new Subject<string>();
+  private readonly _replaced = new Subject<string>();
 
   open<T>(definition: StoredDefinition<T>) {
     const value = signal(definition.initial);
@@ -83,7 +83,7 @@ export class StorageService {
     };
 
     refresh();
-    this._removed
+    this._replaced
       .pipe(
         filter((key) => key === definition.key),
         takeUntilDestroyed(this._destroyRef),
@@ -114,8 +114,7 @@ export class StorageService {
     } catch {
       return false;
     }
-    this._removed.next(key);
-    this._saved.next(key);
+    this._announce(key);
     return true;
   }
 
@@ -138,7 +137,7 @@ export class StorageService {
       this._restore(previous);
       return false;
     }
-    for (const key of texts.keys()) this._saved.next(key);
+    for (const key of texts.keys()) this._announce(key);
     return true;
   }
 
@@ -146,6 +145,11 @@ export class StorageService {
     if (!this.saveAll(new Map(staged.map(({ key, text }) => [key, text])))) return false;
     for (const { settle } of staged) settle();
     return true;
+  }
+
+  private _announce(key: string) {
+    this._replaced.next(key);
+    this._saved.next(key);
   }
 
   private _restore(previous: ReadonlyMap<string, string | null>) {

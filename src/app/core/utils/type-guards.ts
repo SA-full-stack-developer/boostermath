@@ -1,4 +1,4 @@
-type Guard<T> = (data: unknown) => data is T;
+export type Guard<T> = (data: unknown) => data is T;
 type Shape = Record<string, Guard<unknown>>;
 export type Guarded<G> = G extends Guard<infer T> ? T : never;
 type Required<S extends Shape> = { [K in keyof S]: Guarded<S[K]> };

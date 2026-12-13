@@ -261,7 +261,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 - **RF-090** El sistema deberá guardar los datos del usuario en el navegador.
 - **RF-091** Cuando el usuario exporte una expansión, el sistema deberá generar un JSON válido y descargable.
 - **RF-092** Cuando el usuario exporte todo, el sistema deberá incluir todas las expansiones y sus datos.
-- **RF-093** Cuando el usuario importe un JSON válido, el sistema deberá confirmar y reemplazar los datos correspondientes.
+- **RF-093** Cuando el usuario importe un JSON válido, el sistema deberá mostrar un resumen, pedir confirmación y combinarlo con los datos guardados, reemplazando los ajustes y ediciones de las expansiones del archivo (ADR-060).
 - **RF-094** Si el JSON no es válido, el sistema deberá rechazarlo sin modificar los datos.
 - **RF-095** Cuando el usuario restablezca una expansión, el sistema deberá pedir confirmación y restaurar los datos originales.
 - **RF-096** El sistema deberá migrar los datos de `boostermath.v1.*` al formato nuevo sin pérdida.
