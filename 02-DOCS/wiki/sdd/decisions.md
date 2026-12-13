@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-10
+actualizado: 2026-12-13
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -77,6 +77,7 @@ actualizado: 2026-12-10
 | ADR-057 | Tipos de cambio únicos y unión de los ya editados | aprobada |
 | ADR-058 | Herramientas en un panel transversal; `/calculadora` diferida | aprobada |
 | ADR-059 | Copiar y mover un producto en una sola escritura de varias claves | aprobada |
+| ADR-060 | Importar combina en vez de reemplazar | aprobada |
 
 ---
 
@@ -1017,6 +1018,27 @@ actualizado: 2026-12-10
 **Nota de revisión (2026-12-12):** si `saveAll` falla, la vuelta atrás sobrescribe sin borrar antes (solo borra las claves que no existían), ignora las escrituras rechazadas y reintenta una vez, para que las que encogen dejen sitio a las que crecen. Un destino borrado con el formulario abierto se muestra como «Ya no disponible», nunca con su id.
 
 **Nota de cierre (2026-12-12):** las claves se escriben en este orden: biblioteca (solo si la expansión de destino es nueva), destino y, al mover, origen. Motivo: si el almacenamiento acepta una escritura y rechaza las siguientes, la vuelta atrás no puede deshacer la aceptada. Como el origen se escribe el último, el producto solo sale de él cuando todo lo demás está guardado: el peor caso es un duplicado (o una expansión nueva vacía), nunca una pérdida.
+
+---
+
+## ADR-060 — Importar combina en vez de reemplazar
+
+**Estado:** aprobada (2026-12-13), con la [spec](specs/import-export.md) (P1 y P5). Se desvía a propósito de RF-093.
+
+**Contexto:** RF-093 pedía «confirmar y reemplazar los datos correspondientes» y el inventario (F19) decía que importar «reemplaza catálogo y datos». La app antigua, en realidad, sumaba los hallazgos y las marcas, y reemplazaba el catálogo de productos y los ajustes de cada expansión del archivo. El usuario quiere poder juntar datos de dos navegadores sin perder ninguno.
+
+**Decisión:**
+- Importar combina el archivo con lo guardado. Lo que el archivo no menciona se queda; las expansiones y juegos que faltan se crean.
+- Hallazgos, marcas, juegos ocultos, calendario y noticias se suman. Importar nunca desmarca ni vuelve a mostrar lo oculto.
+- Los productos propios se suman: el mismo producto (por id o, si no, por nombre en la expansión) queda como en el archivo, y los locales que no están en el archivo se conservan (P5).
+- Límites, «contar extras», ediciones de productos del catálogo y de la expansión: los de cada expansión del archivo reemplazan a los locales como bloque.
+- Observaciones y fotos: gana el archivo en cada producto que las trae. Tipos de cambio: cada moneda editada en el archivo reemplaza a la local.
+- El archivo no transmite borrados ni restablecimientos. No hay elección por importación (reemplazar o combinar).
+- La tabla completa está en la spec, «Combinar».
+
+**Consecuencias:** cambian RF-093 (`product/documentacion.md`), F19 y el caso límite de importar (`product/app-actual.md`). Importar dos veces el mismo archivo no duplica nada. Para empezar de cero, se restablece antes de importar.
+
+**Alternativas:** reemplazar como dice RF-093 (descartada: pierde lo local); preguntar en cada importación (descartada por el usuario en P1); quitar los productos propios locales que no estén en el archivo, como la app antigua (descartada por el usuario en P5).
 
 ---
 

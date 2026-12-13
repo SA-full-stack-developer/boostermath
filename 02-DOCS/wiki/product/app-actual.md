@@ -53,7 +53,7 @@ precio por sobre = (precio del producto − valor de los extras) / número de so
 | F16 | Conversor de divisas  | CNY, JPY, KRW, TWD, HKD a EUR, editable                                                                       | Sí                         |
 | F17 | Calendario            | Vista mensual, puntos por fecha, entradas, añadir/ocultar                                                     | Sí                         |
 | F18 | Noticias              | Lista de webs de noticias; añadir/ocultar; persistencia local                                                 | Sí                         |
-| F19 | Exportar/Importar     | Por expansión y todo; JSON; reemplaza catálogo y datos                                                        | Sí                         |
+| F19 | Exportar/Importar     | Por expansión y todo; JSON; combina datos y reemplaza ajustes y ediciones (ADR-060)                           | Sí                         |
 | F20 | Imágenes              | URL externa, foto subida (data URL), assets locales, imagen por defecto                                       | Sí                         |
 | F21 | Reset                 | Restablecer expansión; restaurar datos originales                                                             | Sí                         |
 | F22 | PWA                   | Manifest, service worker, botón Instalar                                                                      | Sí                         |
@@ -276,7 +276,7 @@ precioPorSobre = (precio − extras) / sobres
 - [ ] Expansión del servidor editada localmente.
 - [ ] Expansión personalizada creada por el usuario.
 - [ ] Juego sin expansiones.
-- [ ] Importar un export que reemplaza el catálogo.
+- [ ] Importar un export que combina sus datos con los guardados y reemplaza ajustes y ediciones de sus expansiones (ADR-060).
 - [ ] localStorage lleno o bloqueado.
 - [ ] Service worker con caché antigua.
 - [ ] Cambio de puerto/origen (localStorage separado).

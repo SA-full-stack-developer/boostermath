@@ -239,13 +239,13 @@ actualizado: 2026-12-12
 
 ### 1.11 Datos
 
-- [ ] Exportar expansión `[CREAR]`
-- [ ] Exportar todo `[CREAR]`
-- [ ] Importar con validación y confirmación `[CREAR]`
-- [ ] Reset de expansión `[CREAR]`
+- [x] Exportar expansión `[CREAR]` — `import-export`
+- [x] Exportar todo `[CREAR]` — `import-export`
+- [x] Importar con validación y confirmación `[CREAR]` — `import-export`; combina en vez de reemplazar (ADR-060)
+- [x] Reset de expansión `[CREAR]` — `import-export`; también restablecer todas
 - [x] Fusión de datos semilla por `rev` `[CREAR]`
 - [x] Manejo de cuota/errores `[CREAR]` — errores al guardar controlados y avisados
-- [ ] Tests de migración e import `[CREAR]` — migración hecha; importar va en `import-export`
+- [x] Tests de migración e import `[CREAR]` — importar y sus recorridos E2E en `import-export`
 
 ### 1.12 Imágenes
 

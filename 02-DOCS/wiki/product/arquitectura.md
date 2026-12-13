@@ -41,6 +41,7 @@ src/app/
 | --- | --- |
 | `catalog/` | Lectura del catálogo (`catalog`), su repositorio HTTP y el store. |
 | `user/` | Formato de los datos del usuario y su repositorio en `localStorage`. |
+| `backup/` | Copia de los datos: validar y reconocer el archivo, combinar, exportar, restablecer y `BackupService`. |
 | `product/` | Productos: campos, edición, filtros y marcas. |
 | `finding/` | Hallazgos: modelo y edición. |
 | `library/` | Biblioteca del usuario: edición y vistas de juegos y expansiones. |
@@ -123,7 +124,12 @@ flowchart LR
   - sincroniza las pestañas.
 - Cada clave la abre un solo servicio, con `StorageService.open()`.
 - `boostermath.v2.list-filters` (versión 1): orden y filtros de cada lista (`expansion`, `favorite`, `wished`, `obtained`); la abre `UserDataRepository` (ADR-050). La búsqueda no se guarda.
-- Export/import con versión de formato y validación (Zod o validadores propios).
+- Formato de export (ADR-060), un `.json` llamado `boostermath-<todo|id de expansión>-<AAAA-MM-DD>.json`:
+  - `format: 'boostermath-backup'`, `version: 1`, `scope: 'all' | 'expansion'` y `exportedAt`.
+  - `games`, `gameEdits`, `hiddenGames`, `expansions`, `expansionEdits` y `data` (datos de cada expansión, sin `rates`).
+  - Solo con `scope: 'all'`: `calendar`, `news` y `rates` (tipos de cambio en uso que no son una referencia publicada, más los editados).
+  - Se valida entero con validadores propios antes de escribir (máximo 20 MB) y se escribe con un solo `StorageService.saveAll`.
+  - Importar también acepta los export de la app antigua y el volcado `boostermath-v1-storage` (`{ format, version: 1, keys }`) que descarga la página de datos.
 - Una versión nueva de la web nunca pierde datos del usuario (`release-upgrade.spec.ts` lo comprueba):
   - Si cambia el formato de una clave, se sube su `version` y se escribe `upgrade` con su test. Un formato cambiado sin `upgrade` deja el dato como dañado y lo bloquea.
   - Los ids del catálogo (`productId`, ids de juego y de expansión) no se cambian ni se reutilizan. Un producto que sale del catálogo deja sus datos guardados, pero ocultos. Lo vigila `tools/check-catalog-ids.mjs` (O10) contra `tools/catalog-ids.json`.
@@ -170,6 +176,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 /calendar                      privado · noindex
 /news                          privado · noindex
 /settings                      privado · noindex
+/data                          privado · noindex · exportar, importar y restablecer
 ```
 
 - Guards funcionales en `core/guards`.
