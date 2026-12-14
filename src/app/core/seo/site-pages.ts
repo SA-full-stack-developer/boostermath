@@ -19,6 +19,7 @@ export interface SitePage {
 export const HOME_UPDATED = '2026-12-14';
 
 export const SITE_PAGES: readonly SitePage[] = [
+  { key: 'calculator', path: 'calculadora', updated: '2026-12-14', related: ['methodology'] },
   { key: 'glossary', path: 'glosario', updated: '2026-12-14', related: ['faq', 'methodology'] },
   { key: 'faq', path: 'faq', updated: '2026-12-14', related: ['glossary', 'methodology'] },
   { key: 'methodology', path: 'metodologia', updated: '2026-12-14', related: ['about'] },

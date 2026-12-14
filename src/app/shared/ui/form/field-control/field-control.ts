@@ -1,4 +1,13 @@
-import { Directive, computed, input, model, output } from '@angular/core';
+import {
+  Directive,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { FormValueControl, ValidationError, WithOptionalFieldTree } from '@angular/forms/signals';
 
 @Directive()
@@ -17,4 +26,17 @@ export abstract class FieldControl implements FormValueControl<string> {
   protected readonly messages = computed(() =>
     this.isShowingErrors() ? this.errors().map(({ message }) => message ?? '') : [],
   );
+
+  constructor() {
+    const published = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.querySelector<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >('input, textarea, select');
+    if (!published) return;
+    const isWritten =
+      'defaultValue' in published
+        ? published.value !== published.defaultValue
+        : published.selectedIndex > 0;
+    const written = published.value;
+    if (isWritten) afterNextRender(() => this.value.set(written));
+  }
 }

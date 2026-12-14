@@ -165,6 +165,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 /                              público · inicio
 /juegos/:game                  público · hub de juego
 /juegos/:game/:expansion       público · ficha de expansión
+/calculadora                   público
 /glosario                      público
 /faq                           público
 /metodologia                   público
@@ -186,8 +187,8 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 - Cada página tiene una sola URL para ambos idiomas (ADR-029).
 - Las rutas privadas llevan `noindex` y no entran en el sitemap.
 - El catálogo se lee en build para generar `/juegos/...`; los datos de usuario no se prerenderizan.
-- Las páginas de texto salen de `SITE_PAGES` (`core/seo/site-pages.ts`): cada entrada crea su ruta, que carga `features/info/info-page` con `data: { key }`, se prerenderiza y entra en el sitemap. Hoy: `/metodologia` y `/sobre`.
-- La calculadora y el conversor son un panel transversal sin ruta propia (ADR-058). La ruta pública `/calculadora` de ADR-021 queda diferida a `seo-geo-base`.
+- Las páginas de texto salen de `SITE_PAGES` (`core/seo/site-pages.ts`): cada entrada crea su ruta con `data: { key }`, se prerenderiza, entra en el sitemap y sale en el pie. Cargan `features/info/info-page`, salvo `/calculadora`, que carga `features/tools/calculator-page`.
+- La calculadora y el conversor son un panel transversal y, además, la página pública `/calculadora`, con el mismo componente (`ToolsCalculator`) y el mismo borrador (ADR-058).
 
 ## 7. UI
 

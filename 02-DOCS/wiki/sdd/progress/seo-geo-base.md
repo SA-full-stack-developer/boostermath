@@ -30,6 +30,9 @@ slug: seo-geo-base
 - Tanda 2 integrada (#51, #52, #53). Imagen y textos de la tanda 2 aprobados por el usuario (2026-12-14). El usuario pidió la tanda 3 en piloto automático, parando al terminarla.
 - T007: hecha (PR 7, `feature/seo-geo-base-7`). Controles: `check:fast` verde (1403 unitarios, 133 de `tools`), `check:e2e` 347 (falla `calendar.spec.ts:140`, previo en Windows; una vez `marks.spec.ts:642` con `ERR_CONNECTION_REFUSED`, no repetido), `check:a11y` 336/336; `npm audit` no ejecutado; sin dependencias ni secretos; trazabilidad AC20. Sin revisor. Fuera de «Ficheros»: `shared/styles/_mixins.scss` (`section-heading`).
 
+- T007: PR #54.
+- T008: hecha (PR 8, `feature/seo-geo-base-8`). Controles: `check:fast` verde (1403 unitarios, 133 de `tools`), `check:meta` verde (21 páginas), `check:i18n` verde (542 claves), `check:e2e` 352 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 342/342; sin dependencias ni secretos; `npm audit` no ejecutado; trazabilidad AC17-AC20, AC22. Revisor tier 1: un should-fix (el formulario publicado borraba lo escrito antes de hidratar), corregido en `shared/ui/form/field-control` con prueba roja y luego verde, y 2 nits; segunda ronda con `finding-verifier`: corregido. Borde aceptado: volver a la primera opción de un orden guardado antes de hidratar no se adopta. 13 ficheros (límite 12), ~315 líneas, sin partir. Fuera de «Ficheros»: `field-control.ts`, `shared/ui/text-sections`, `info-page`.
+
 ## Pendiente del usuario
 
 - Revisar los textos (tanda 3).

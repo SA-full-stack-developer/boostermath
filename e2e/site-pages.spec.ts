@@ -6,7 +6,17 @@ const read = (language: string) =>
   JSON.parse(readFileSync(`src/app/core/i18n/${language}.json`, 'utf8'));
 const ES = read('es');
 const EN = read('en');
-const FOOTER = ['glossary', 'faq', 'methodology', 'about', 'legal', 'privacy', 'cookies', 'terms'];
+const FOOTER = [
+  'calculator',
+  'glossary',
+  'faq',
+  'methodology',
+  'about',
+  'legal',
+  'privacy',
+  'cookies',
+  'terms',
+];
 const PAGES = [
   { key: 'glossary', path: '/glosario/', related: 'faq', relatedPath: '/faq' },
   { key: 'faq', path: '/faq/', related: 'glossary', relatedPath: '/glosario' },

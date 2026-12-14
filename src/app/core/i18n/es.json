@@ -74,6 +74,7 @@
     "seeAlso": "Ver también",
     "footer": {
       "label": "Información",
+      "calculator": "Calculadora",
       "glossary": "Glosario",
       "faq": "Preguntas frecuentes",
       "methodology": "Metodología",
@@ -862,6 +863,36 @@
     }
   },
   "tools": {
+    "page": {
+      "meta": {
+        "title": "Calculadora de precio por sobre | BoosterMath",
+        "description": "Calcula el precio por sobre de un producto TCG, mira si es caro o barato para su expansión y convierte importes de otras monedas a euros."
+      },
+      "title": "Calculadora de precio por sobre",
+      "intro": "Divide el precio de un producto entre sus sobres y compara el resultado con los límites de su expansión. También convierte importes de otras monedas a euros.",
+      "use": "Haz tu cálculo",
+      "sections": [
+        {
+          "heading": "Cómo calcular el precio por sobre",
+          "paragraphs": [
+            "Elige una expansión y escribe cuántos sobres trae el producto y cuánto cuesta en euros. Verás el precio por sobre y el veredicto según los límites Ideal y Máximo de esa expansión.",
+            "Aquí el precio solo se divide entre los sobres: no se descuentan extras."
+          ]
+        },
+        {
+          "heading": "Cómo convertir a euros",
+          "paragraphs": [
+            "Escribe un importe y elige su moneda: yuanes, yenes, wones, dólares de Taiwán o de Hong Kong. Se usan los tipos de cambio de la aplicación, que puedes cambiar en el panel Herramientas."
+          ]
+        },
+        {
+          "heading": "La misma calculadora del panel",
+          "paragraphs": [
+            "Lo que escribes aquí aparece también en el panel Herramientas, y al revés. Se conserva al cambiar de página, hasta que recargas."
+          ]
+        }
+      ]
+    },
     "calculator": {
       "heading": "Precio por sobre",
       "expansion": "Expansión",
