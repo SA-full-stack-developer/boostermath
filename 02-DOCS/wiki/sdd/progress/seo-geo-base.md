@@ -20,11 +20,11 @@ slug: seo-geo-base
 - T003: hecha (PR 3, `feature/seo-geo-base-3`, borrador). Controles: `check:fast` verde (1398 unitarios, 130 de `tools`), `check:meta` verde, `check:i18n` verde (377 claves); sin dependencias ni secretos; trazabilidad AC8, AC10. Sin revisor (tier 0 previsto). Toca además `tools/seo/read-page.mjs`.
 - T003: PR #50.
 - CI: `tools/preview-server.mjs` no daba tipo a `.txt`, `.xml`, `.json` ni `.png` y rompía `product-copy-move.spec.ts`; corregido en la PR 2. #48, #49 y #50 con 12/12 en verde.
-- Siguiente: aprobación de la imagen `public/share.png` y decisión sobre la tanda 2.
+- Imagen `public/share.png` aprobada por el usuario (2026-12-14); #50 lista para revisar.
+- Siguiente: decisión del usuario sobre la tanda 2.
 
 ## Pendiente del usuario
 
-- Aprobar la imagen de compartir (tanda 1).
 - Revisar los textos (tandas 2 y 3).
 - Nombre y correo del titular (bloquea publicar).
 - Validadores públicos (cierre).
