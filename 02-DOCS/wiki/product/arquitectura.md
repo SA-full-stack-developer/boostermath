@@ -364,13 +364,14 @@ flowchart TB
 
 ```text
 core/seo/
-  seo.service.ts             title, description, canonical, OG, Twitter, noindex
-  structured-data.service.ts JSON-LD por ruta
+  seo.service.ts             title, description, canonical, OG, Twitter, noindex y JSON-LD
+  structured-data.ts         funciones puras con los datos JSON-LD de cada página
   seo.config.ts              tipos, plantillas y rutas públicas
 ```
 
 - Los componentes no escriben metadatos directamente; usan `SeoService`.
-- El JSON-LD se construye con datos tipados y se serializa con `JSON.stringify`.
+- El JSON-LD se construye con datos tipados en `structured-data.ts`, sin servicio aparte (ADR-062); `SeoService` lo serializa con `JSON.stringify` y lo escribe.
+- `tools/check-site.mjs`, dentro de `check:meta`, comprueba el JSON-LD de lo publicado: tipos de cada página, tipos prohibidos, direcciones, ruta de navegación y lista de expansiones.
 - Los tipos permitidos: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList` y `Dataset`.
 - Prohibido inventar `Product`, `Offer`, valoraciones o reseñas.
 - Prohibido `FAQPage` para rich results; las preguntas van como texto visible.

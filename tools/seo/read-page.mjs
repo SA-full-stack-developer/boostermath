@@ -25,5 +25,12 @@ export const readPage = (html) => {
     'twitter:card': attributes('meta[name="twitter:card"]', 'content'),
     robots: attributes('meta[name="robots"]', 'content'),
     updated: attributes('time[data-updated]', 'datetime'),
+    structuredData: [...document.querySelectorAll('script[type="application/ld+json"]')].map(
+      (script) => script.textContent,
+    ),
+    listed: [...document.querySelectorAll('main li > a > b')].map((name) => ({
+      name: name.textContent.trim(),
+      href: name.parentElement.getAttribute('href'),
+    })),
   };
 };
