@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { HOME_UPDATED, SITE_PAGES } from '../src/app/core/seo/site-pages.ts';
-import { checkRobots, checkSitemap, run } from './check-site.mjs';
+import { checkRobots, checkSitemap, checkStructuredData, run } from './check-site.mjs';
 import { readPage } from './seo/read-page.mjs';
 import { expectedPages, readCatalog, sitemapXml } from './seo/site.mjs';
 
@@ -201,18 +201,226 @@ test('rejects a robots file without the list', () => {
   assert.ok(problems[0].startsWith('robots.txt: '));
 });
 
+const ORIGIN = 'https://boostermath.com.es';
+const crumbs = (...trail) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [['BoosterMath', ''], ...trail].map(([name, path], index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: address(path),
+  })),
+});
+const organization = {
+  '@type': 'Organization',
+  url: `${ORIGIN}/`,
+  logo: `${ORIGIN}/logo.png`,
+};
+const dataset = {
+  '@type': 'Dataset',
+  url: address('metodologia'),
+  distribution: { '@type': 'DataDownload', contentUrl: `${ORIGIN}/data/games.json` },
+};
+const graphsOf = (games) => ({
+  '': [
+    { '@type': 'WebSite', url: `${ORIGIN}/` },
+    { '@type': 'WebApplication', url: `${ORIGIN}/` },
+    organization,
+    dataset,
+  ],
+  sobre: [organization],
+  metodologia: [dataset],
+  ...Object.fromEntries(
+    games.flatMap(({ id, name, expansions }) => [
+      [
+        `juegos/${id}`,
+        [
+          crumbs([name, `juegos/${id}`]),
+          {
+            '@type': 'ItemList',
+            itemListElement: expansions.map((expansion, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: expansion.name,
+              url: address(`juegos/${id}/${expansion.id}`),
+            })),
+          },
+        ],
+      ],
+      ...expansions.map((expansion) => [
+        `juegos/${id}/${expansion.id}`,
+        [crumbs([name, `juegos/${id}`], [expansion.name, `juegos/${id}/${expansion.id}`])],
+      ]),
+    ]),
+  ),
+});
+const block = (graph) =>
+  `<script type="application/ld+json">${JSON.stringify({ '@graph': graph })}</script>`;
+const listOf = (games, path) =>
+  games
+    .filter(({ id }) => path === `juegos/${id}`)
+    .map(
+      ({ id, expansions }) =>
+        `<main><ul>${expansions.map((expansion) => `<li><a href="/juegos/${id}/${expansion.id}"><b>${expansion.name}</b></a></li>`).join('')}</ul></main>`,
+    )
+    .join('');
+const described = (games, path, { extra = '', date = '', graph = graphsOf(games)[path] } = {}) =>
+  html(address(path), extra + (graph ? block(graph) : ''), date).replace(
+    '</body>',
+    `${listOf(games, path)}</body>`,
+  );
+
+const games = [
+  {
+    id: 'g',
+    name: 'Juego',
+    expansions: [
+      { id: 'a', name: 'Primera' },
+      { id: 'b', name: 'Segunda' },
+    ],
+  },
+];
+const paths = ['', 'sobre', 'metodologia', 'faq', 'juegos/g', 'juegos/g/a', 'juegos/g/b'];
+
+const writer = (dist) => (file, text) => {
+  mkdirSync(dirname(join(dist, file)), { recursive: true });
+  writeFileSync(join(dist, file), text);
+};
+
+const describedSite = () => {
+  const dist = mkdtempSync(join(tmpdir(), 'dist-'));
+  const write = writer(dist);
+  for (const path of paths) write(join(path, 'index.html'), described(games, path));
+  write('logo.png', '');
+  write('data/games.json', '[]');
+  return { dist, catalog: games };
+};
+const problemsOfPage = (path, options, context = describedSite()) =>
+  checkStructuredData({ path, ...readPage(described(games, path, options)) }, context);
+const changed = (path, change) => {
+  const graph = JSON.parse(JSON.stringify(graphsOf(games)[path]));
+  change(graph);
+  return problemsOfPage(path, { graph });
+};
+const namesFile = (problems, path, text) => {
+  assert.equal(problems.length, 1, problems.join('\n'));
+  assert.ok(problems[0].startsWith(`${path ? `${path}/` : ''}index.html: `), problems[0]);
+  assert.match(problems[0], text);
+};
+
+test('accepts the structured data of each kind of page', () => {
+  const context = describedSite();
+  for (const path of paths) assert.deepEqual(problemsOfPage(path, {}, context), [], path);
+});
+
+test('rejects a forbidden type at any depth and names the page', () => {
+  for (const type of ['Product', 'Offer', 'AggregateRating', 'Review', 'FAQPage', 'SearchAction']) {
+    const problems = changed('sobre', ([node]) => {
+      node.potentialAction = [{ deeper: { '@type': ['Thing', type] } }];
+    });
+    namesFile(problems, 'sobre', new RegExp(`forbidden type ${type}`));
+  }
+});
+
+test('rejects an address that is not published', () => {
+  for (const [path, key] of [
+    ['sobre', 'url'],
+    ['sobre', 'logo'],
+    ['juegos/g/a', 'item'],
+    ['metodologia', 'contentUrl'],
+  ]) {
+    const problems = changed(path, (graph) => {
+      graph[0][key] = `${ORIGIN}/nope/`;
+    });
+    assert.ok(
+      problems.some((problem) => problem.endsWith(`${ORIGIN}/nope/, which is not published`)),
+      `${key}: ${problems}`,
+    );
+  }
+  for (const url of [`${ORIGIN}/juegos`, 'https://other.test/logo.png']) {
+    const problems = changed('sobre', ([node]) => {
+      node.logo = url;
+    });
+    namesFile(problems, 'sobre', /is not published/);
+  }
+});
+
+test('rejects a list with another order or other names than the visible expansions', () => {
+  namesFile(
+    changed('juegos/g', ([, list]) => {
+      list.itemListElement.reverse();
+    }),
+    'juegos/g',
+    /visible expansions/,
+  );
+  namesFile(
+    changed('juegos/g', ([, list]) => {
+      list.itemListElement[0].name = 'Otra';
+    }),
+    'juegos/g',
+    /visible expansions/,
+  );
+});
+
+test('rejects a breadcrumb that does not lead from the home to the page', () => {
+  for (const path of ['juegos/g', 'juegos/g/a']) {
+    namesFile(
+      changed(path, ([trail]) => {
+        trail.itemListElement.shift();
+      }),
+      path,
+      /breadcrumb/,
+    );
+  }
+});
+
+test('rejects a page with other types than its own', () => {
+  namesFile(
+    changed('', (graph) => {
+      graph.pop();
+    }),
+    '',
+    /declares the types/,
+  );
+  namesFile(problemsOfPage('faq', { graph: [organization] }).slice(0, 1), 'faq', /blocks/);
+});
+
+test('rejects a page without its block, with two or with one that is not JSON', () => {
+  namesFile(problemsOfPage('sobre', { graph: null }).slice(0, 1), 'sobre', /0 blocks/);
+  namesFile(
+    problemsOfPage('sobre', { extra: block([organization]) }).slice(0, 1),
+    'sobre',
+    /2 blocks/,
+  );
+  namesFile(
+    problemsOfPage('faq', { extra: '<script type="application/ld+json">{</script>' }),
+    'faq',
+    /not JSON/,
+  );
+});
+
+test('rejects structured data on a page hidden from search engines', () => {
+  const extra = '<meta name="robots" content="noindex">';
+  namesFile(problemsOfPage('sobre', { extra }).slice(0, 1), 'sobre', /blocks/);
+  assert.deepEqual(problemsOfPage('sobre', { extra, graph: null }), []);
+});
+
 const publish = () => {
   const dist = mkdtempSync(join(tmpdir(), 'dist-'));
-  const write = (file, text) => {
-    mkdirSync(dirname(join(dist, file)), { recursive: true });
-    writeFileSync(join(dist, file), text);
-  };
-  const pages = expectedPages(readCatalog(), SITE_PAGES, HOME_UPDATED);
-  for (const { path, lastmod } of pages)
-    write(join(path, 'index.html'), html(address(path), '', lastmod));
+  const write = writer(dist);
+  const published = readCatalog();
+  const pages = expectedPages(published, SITE_PAGES, HOME_UPDATED);
+  const page = (path, options) =>
+    described(published, path, {
+      date: pages.find((entry) => entry.path === path).lastmod,
+      ...options,
+    });
+  for (const { path } of pages) write(join(path, 'index.html'), page(path));
+  write('logo.png', '');
+  write('data/games.json', '[]');
   write('sitemap.xml', sitemapXml(pages));
   write('robots.txt', robots());
-  return { dist, write };
+  return { dist, write, page };
 };
 
 const quiet = (fn) => {
@@ -243,10 +451,9 @@ test('fails a site without list', () => {
 });
 
 test('fails a site without the image of its preview and names it', () => {
-  const { dist, write } = publish();
-  const [{ lastmod }] = expectedPages(readCatalog(), SITE_PAGES, HOME_UPDATED);
+  const { dist, write, page } = publish();
   const image = '<meta property="og:image" content="https://boostermath.com.es/share.png">';
-  write('index.html', html(address(''), image, lastmod));
+  write('index.html', page('', { extra: image }));
   const [code, output] = quiet(() => run({ dist }));
   assert.equal(code, 1);
   assert.equal(
@@ -255,4 +462,15 @@ test('fails a site without the image of its preview and names it', () => {
   );
   write('share.png', '');
   assert.equal(quiet(() => run({ dist }))[0], 0);
+});
+
+test('fails a published site with a forbidden type and names the page', () => {
+  const { dist, write, page } = publish();
+  write(
+    'sobre/index.html',
+    page('sobre', { graph: [{ ...organization, brand: { '@type': 'Offer' } }] }),
+  );
+  const [code, output] = quiet(() => run({ dist }));
+  assert.equal(code, 1);
+  assert.equal(output, 'sobre/index.html: declares the forbidden type Offer');
 });
