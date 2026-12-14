@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { TranslateService } from '@ngx-translate/core';
+import { Announcer } from '@shared/services/announcer/announcer';
 import { catalogOf, expansionOf } from '@testing/catalog-fixture';
 import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
@@ -26,6 +27,7 @@ describe('ProductNotes', () => {
     await firstValueFrom(TestBed.inject(TranslateService).use('es'));
     const store = TestBed.inject(CatalogStore);
     await store.whenLoaded();
+    const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
     const fixture = TestBed.createComponent(ProductNotes);
     fixture.componentRef.setInput('expansion', EXPANSION);
     fixture.componentRef.setInput('product', store.view(EXPANSION).products[0]);
@@ -43,7 +45,7 @@ describe('ProductNotes', () => {
       box.dispatchEvent(new Event('input'));
       await send();
     };
-    return { element, editor, closed, box, write, send };
+    return { element, editor, closed, announce, box, write, send };
   };
 
   it('AC8 saves the trimmed notes and closes', async () => {
@@ -51,6 +53,12 @@ describe('ProductNotes', () => {
     await write('  Comprado en la feria  ');
     expect(editor.setNotes).toHaveBeenCalledWith(EXPANSION, 'base/box', 'Comprado en la feria');
     expect(closed).toHaveBeenCalledOnce();
+  });
+
+  it('AC6 announces the saved notes', async () => {
+    const { announce, write } = await render('saved');
+    await write('Nota');
+    expect(announce).toHaveBeenCalledExactlyOnceWith('saved');
   });
 
   it('AC8 refuses more than 1000 characters and saves nothing', async () => {

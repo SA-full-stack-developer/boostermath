@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmdirSync, symlinkSync, unlinkSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  rmdirSync,
+  symlinkSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -136,6 +145,34 @@ test('reports a host it cannot read instead of skipping it', () => {
     assert.equal(found[0].line, 2, metadata);
     assert.match(found[0].text, /^host cannot be analysed/, metadata);
   }
+});
+
+const runOnTree = (template) => {
+  const directory = mkdtempSync(join(tmpdir(), 'check-i18n-'));
+  const dictionaries = join(directory, 'src/app/core/i18n');
+  const modules = join(directory, 'node_modules');
+  const script = join(directory, 'tools/check-i18n.mjs');
+  mkdirSync(dictionaries, { recursive: true });
+  mkdirSync(join(directory, 'tools'));
+  for (const language of ['es', 'en'])
+    writeFileSync(join(dictionaries, `${language}.json`), '{"a":{"b":"Texto"}}');
+  writeFileSync(join(directory, 'src/app/card.html'), template);
+  copyFileSync(fileURLToPath(new URL('check-i18n.mjs', import.meta.url)), script);
+  symlinkSync(fileURLToPath(new URL('../node_modules', import.meta.url)), modules, 'junction');
+  try {
+    return spawnSync(process.execPath, [script], { encoding: 'utf8' });
+  } finally {
+    unlinkSync(modules);
+    rmSync(directory, { recursive: true });
+  }
+};
+
+test('exits with an error when a source has a text outside the dictionaries', () => {
+  const translated = runOnTree("<p>{{ 'a.b' | translate }}</p>");
+  assert.equal(translated.status, 0, translated.stderr);
+  const literal = runOnTree('<p>Hola</p>');
+  assert.notEqual(literal.status, 0);
+  assert.match(literal.stderr, /src\/app\/card\.html:1 text outside the dictionaries.*"Hola"/);
 });
 
 test('runs when the repository is opened through a link', () => {

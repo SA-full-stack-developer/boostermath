@@ -1,4 +1,4 @@
-import { Page, expect, test as base } from '@playwright/test';
+import { Locator, Page, expect, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { CATALOG_PAGE, FINDING, SEED, backupOf, expansionKey, jsonFile } from './support/backup';
 import { audit, button, dialog, heading } from './support/own-list';
@@ -146,6 +146,17 @@ const unfold = (page: Page) =>
     for (const details of document.querySelectorAll('details')) details.open = true;
   });
 const press = (page: Page, name: string) => button(page, name).click();
+const overflowing = (container: Locator) =>
+  container.evaluate((root) =>
+    [root, ...root.querySelectorAll('*')]
+      .filter(
+        (element) =>
+          !element.matches('input, textarea, select') &&
+          (element === root || ['auto', 'scroll'].includes(getComputedStyle(element).overflowX)) &&
+          element.scrollWidth > element.clientWidth,
+      )
+      .map((element) => `${element.tagName} ${element.className}`),
+  );
 
 interface Screen {
   name: string;
@@ -475,17 +486,18 @@ for (const language of LANGUAGES) {
       });
     }
 
-    test('AC10 the tools panel has no horizontal scroll', async ({ page }) => {
-      await open(page, '/', language);
-      await press(page, t('common.tools'));
-      await expect(dialog(page)).toContainText(t('tools.rates.scope'));
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-        320,
-      );
-      expect(
-        await dialog(page).evaluate((element) => element.scrollWidth - element.clientWidth),
-      ).toBeLessThanOrEqual(0);
-    });
+    for (const { name, path, data, text, show } of dialogs) {
+      test(`AC10 the ${name} dialog has no horizontal scroll`, async ({ page }) => {
+        await page.addInitScript(() => (window.requestIdleCallback = () => 0));
+        await open(page, path, language, data);
+        await show(page, t);
+        await expect(dialog(page)).toContainText(text(t));
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          320,
+        );
+        expect(await overflowing(dialog(page))).toEqual([]);
+      });
+    }
   });
 
   test(`AC8 shows the percentage and the price in ${language}`, async ({ page }) => {

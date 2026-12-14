@@ -17,7 +17,7 @@ const EXPANSION = expansionOf('Box;9;50;;;ES;;;box');
 const CATALOG = catalogOf([EXPANSION]);
 
 describe('ExpansionPage', () => {
-  const render = async (catalog = CATALOG, id = 'base') => {
+  const render = async (catalog = CATALOG, id = 'base', load = () => of(catalog)) => {
     stubShowModal();
     const editor = {
       isEdited: () => true,
@@ -28,7 +28,7 @@ describe('ExpansionPage', () => {
       providers: [
         provideTestTranslate(),
         provideRouter([]),
-        { provide: CatalogRepository, useValue: { load: () => of(catalog) } },
+        { provide: CatalogRepository, useValue: { load } },
         { provide: CatalogEditor, useValue: editor },
       ],
     });
@@ -58,7 +58,7 @@ describe('ExpansionPage', () => {
         ?.click();
       await fixture.whenStable();
     };
-    return { element, announce, click };
+    return { element, announce, click, fixture };
   };
 
   beforeEach(() => localStorage.clear());
@@ -84,11 +84,17 @@ describe('ExpansionPage', () => {
     expect(announce).toHaveBeenCalledExactlyOnceWith('deleted');
   });
 
-  it('AC7 keeps the missing catalog error inside a status region', async () => {
-    const { element } = await render({ ...CATALOG, hasAllExpansions: false });
+  it('AC7 writes the missing catalog error in a status region that was already there', async () => {
+    let catalog = CATALOG;
+    const { element, fixture } = await render(CATALOG, 'base', () => of(catalog));
+    const regions = [...element.querySelectorAll('[role="status"]')];
+    expect(element.textContent).not.toContain(es.data.result.noCatalog);
+    catalog = { ...CATALOG, hasAllExpansions: false };
+    await TestBed.inject(CatalogStore).reload();
+    await fixture.whenStable();
     const notice = [...element.querySelectorAll('.notice')].find((item) =>
       item.textContent?.includes(es.data.result.noCatalog),
     );
-    expect(notice?.closest('[role="status"]')).toBeTruthy();
+    expect(regions).toContain(notice?.closest('[role="status"]'));
   });
 });
