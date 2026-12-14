@@ -62,7 +62,7 @@ export class ProductTransferForm {
   protected readonly model = linkedSignal<ProductTransferValue>(() =>
     untracked(() => ({ ...PRODUCT_TRANSFER_FORM_SCHEMA, gameId: this.expansion().gameId })),
   );
-  protected readonly outcome = new SaveOutcome();
+  protected readonly outcome = new SaveOutcome(null);
   protected readonly entry = form(this.model, productTransferRules);
   private readonly _destinations = computed(() => this._editor.destinations(this.expansion().id));
   private readonly _gone = computed(() => translateKey(this._language(), 'catalog.transfer.gone'));

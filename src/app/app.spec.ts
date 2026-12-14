@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { Announcer } from '@shared/services/announcer/announcer';
 import { InputModality } from '@shared/services/input-modality/input-modality';
 import { catalogOf } from '@testing/catalog-fixture';
 import { of } from 'rxjs';
@@ -111,6 +112,15 @@ describe('App', () => {
     await fixture.whenStable();
     expect(document.activeElement).toBe(element.querySelector('main h1'));
     element.remove();
+  });
+
+  it('AC6 keeps an empty live region that speaks the confirmations', async () => {
+    await start('/');
+    const region = element.lastElementChild;
+    expect(region?.getAttribute('role')).toBe('status');
+    expect(region?.textContent).toBe('');
+    TestBed.inject(Announcer).announce('saved');
+    await vi.waitFor(() => expect(region?.textContent).toBe('Guardado'));
   });
 
   it('AC3 watches the pointer from the start', async () => {

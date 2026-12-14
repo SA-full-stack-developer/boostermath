@@ -23,6 +23,7 @@ import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
+import { Announcer } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { ResetDialog } from '@shared/ui/dialog/reset-dialog/reset-dialog';
 import { Picture } from '@shared/ui/picture/picture';
@@ -77,6 +78,7 @@ export class ExpansionPage {
   private readonly _router = inject(Router);
   protected readonly editor = inject(CatalogEditor);
   private readonly _productRows = inject(ProductRows);
+  private readonly _announcer = inject(Announcer);
 
   protected readonly dialog = signal<'edit' | 'restore' | 'remove' | null>(null);
   protected readonly isAdding = signal(false);
@@ -84,7 +86,7 @@ export class ExpansionPage {
   protected readonly firstFindingId = signal<string | null>(null);
   protected readonly outcome = linkedSignal({
     source: this.expansion,
-    computation: () => new SaveOutcome(),
+    computation: () => new SaveOutcome(this._announcer),
   });
 
   protected readonly gameName = computed(() => this._catalog.findGame(this.game())?.name ?? '');

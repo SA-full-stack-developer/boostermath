@@ -56,7 +56,7 @@ describe('ProductPanel', () => {
     await store.whenLoaded();
     const fixture = TestBed.createComponent(ProductPanel);
     const product = store.view(EXPANSION).products[0];
-    const outcome = new SaveOutcome();
+    const outcome = new SaveOutcome(null);
     fixture.componentRef.setInput('expansion', EXPANSION);
     fixture.componentRef.setInput('row', {
       product,

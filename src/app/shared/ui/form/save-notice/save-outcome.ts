@@ -1,5 +1,6 @@
-import { signal } from '@angular/core';
+import { inject, signal } from '@angular/core';
 import { FieldTree, submit } from '@angular/forms/signals';
+import { Announcer, Confirmation } from '../../../services/announcer/announcer';
 import { SaveResult, SaveSuccess } from './save-notice';
 
 interface Saving {
@@ -11,10 +12,14 @@ export class SaveOutcome {
 
   readonly notice = signal<SaveSuccess | null>(null);
 
-  settle(result: SaveResult, notice: SaveSuccess | null = null) {
+  constructor(private readonly _announcer: Announcer | null = inject(Announcer)) {}
+
+  settle(result: SaveResult, done: Confirmation | SaveSuccess | null = null) {
+    const isSaved = result === 'saved';
     this.result.set(result);
-    this.notice.set(result === 'saved' ? notice : null);
-    return result === 'saved';
+    this.notice.set(isSaved && typeof done !== 'string' ? done : null);
+    if (isSaved && typeof done === 'string') this._announcer?.announce(done);
+    return isSaved;
   }
 
   async save<Attempt extends Saving>(
@@ -32,6 +37,7 @@ export class SaveOutcome {
       saved = done;
       onSaved?.(done);
       closed.emit();
+      this._announcer?.announce('saved');
     });
     return saved;
   }

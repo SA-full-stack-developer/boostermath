@@ -15,6 +15,10 @@
   }
 }
 
+.app__announcer {
+  @include mixins.visually-hidden;
+}
+
 .app__header,
 .app__notices {
   max-width: var(--content-width);

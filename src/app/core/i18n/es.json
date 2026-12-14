@@ -3,6 +3,12 @@
     "euro": "€",
     "brand": "BoosterMath",
     "skipToContent": "Saltar al contenido",
+    "done": {
+      "saved": "Guardado",
+      "deleted": "Borrado",
+      "hidden": "Oculto",
+      "restored": "Restaurado"
+    },
     "languages": "Idioma",
     "currentLanguage": "ES",
     "otherLanguage": "English",
