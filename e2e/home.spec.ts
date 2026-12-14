@@ -27,7 +27,7 @@ const expectTexts = async (page: Page, home: Home) => {
   await expect(page.locator('html')).toHaveAttribute('lang', home.lang);
   await expect(page.getByRole('banner')).toContainText('BoosterMath');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('BoosterMath');
-  await expect(page.getByRole('main').getByRole('paragraph')).toHaveText(home.tagline);
+  await expect(page.getByRole('main').getByRole('paragraph').first()).toHaveText(home.tagline);
 };
 
 const expectHome = async (page: Page, home: Home) => {
