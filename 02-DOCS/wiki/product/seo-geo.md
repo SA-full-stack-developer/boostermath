@@ -6,7 +6,7 @@ tags:
   - prerender
   - json-ld
 estado: aprobada
-actualizado: 2026-12-12
+actualizado: 2026-12-14
 ---
 
 # SEO y GEO — BoosterMath
@@ -67,6 +67,8 @@ La ruta `/calculadora` prevista en ADR-021 queda diferida a `seo-geo-base` (ADR-
 /news
 /settings
 ```
+
+No llevan `Disallow` en `robots.txt`: el bot tiene que poder leer el `noindex` (ADR-062).
 
 ### 3.3 Regla de oro
 
@@ -147,18 +149,7 @@ Validación: Rich Results Test, Schema Markup Validator y test unitario del JSON
 
 ### 7.1 `robots.txt`
 
-```text
-User-agent: *
-Allow: /
-Disallow: /favorites
-Disallow: /wishlist
-Disallow: /obtained
-Disallow: /calendar
-Disallow: /news
-Disallow: /settings
-
-Sitemap: https://boostermath.com.es/sitemap.xml
-```
+Es `public/robots.txt`. Un grupo `Disallow: /` por cada bot de entrenamiento (§7.3), `Allow: /` para los de búsqueda (§7.2) y para `*`, y `Sitemap: https://boostermath.com.es/sitemap.xml`. Las vistas privadas no llevan `Disallow` (§3.2).
 
 ### 7.2 Bots de búsqueda de IA
 
@@ -172,7 +163,7 @@ Permitidos explícitamente:
 
 ### 7.3 Bots de entrenamiento
 
-Decisión separada (ADR-022). Candidatos: `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`.
+Bloqueados (ADR-022): `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`.
 
 > [!important] `Google-Extended`
 > No controla AI Overviews ni la indexación de Google Search. Solo afecta al uso de contenido para entrenamiento/grounding de Gemini. Bloquearlo no mejora el SEO.
@@ -183,6 +174,8 @@ Decisión separada (ADR-022). Candidatos: `GPTBot`, `ClaudeBot`, `CCBot`, `Googl
 - `lastmod` real.
 - Sin parámetros, sin sesiones, sin datos de usuario.
 - Referenciado desde `robots.txt`.
+- Lo genera `tools/write-sitemap.mjs` tras `ng build` (`npm run build:site`) a partir del catálogo publicado y de `core/seo/site-pages.ts`; la fecha sale del contenido, no del reloj.
+- `tools/check-site.mjs`, dentro de `npm run check:meta`, comprueba la lista contra las páginas publicadas y las reglas para bots.
 
 ## 8. Rendimiento y Core Web Vitals
 
