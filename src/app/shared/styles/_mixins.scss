@@ -48,6 +48,11 @@
   font-weight: var(--font-weight-semibold);
 }
 
+@mixin section-heading {
+  margin-bottom: var(--space-small);
+  font-size: 1rem;
+}
+
 @mixin muted-small {
   color: var(--color-muted);
   font-size: var(--font-size-small);
