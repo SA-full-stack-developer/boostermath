@@ -6,7 +6,10 @@ const read = (language: string) =>
   JSON.parse(readFileSync(`src/app/core/i18n/${language}.json`, 'utf8'));
 const ES = read('es');
 const EN = read('en');
+const FOOTER = ['glossary', 'faq', 'methodology', 'about'];
 const PAGES = [
+  { key: 'glossary', path: '/glosario/', related: 'faq', relatedPath: '/faq' },
+  { key: 'faq', path: '/faq/', related: 'glossary', relatedPath: '/glosario' },
   { key: 'methodology', path: '/metodologia/', related: 'about', relatedPath: '/sobre' },
   { key: 'about', path: '/sobre/', related: 'methodology', relatedPath: '/metodologia' },
 ];
@@ -58,3 +61,39 @@ for (const { key, path, related, relatedPath } of PAGES) {
     }
   });
 }
+
+for (const from of ['/', '/favorites']) {
+  test(`AC19 reaches every footer link with Tab from ${from}`, async ({ page }) => {
+    await page.goto(from);
+    await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
+    await expect(heading(page)).toBeVisible();
+    const labels = FOOTER.map((key) => ES.common.footer[key]);
+    const footer = page.getByRole('contentinfo').getByRole('navigation');
+    await expect(footer).toHaveAccessibleName(ES.common.footer.label);
+    await expect(footer.getByRole('link')).toHaveText(labels);
+    const reached: string[] = [];
+    for (let press = 0; press < 200 && reached.length < labels.length; press++) {
+      await page.keyboard.press('Tab');
+      const name = await page.evaluate(() =>
+        document.activeElement?.closest('footer')
+          ? document.activeElement.textContent?.trim()
+          : undefined,
+      );
+      if (name) reached.push(name);
+    }
+    expect(reached).toEqual(labels);
+  });
+}
+
+test('AC19 opens a footer page with the focus on its title and marks it as current', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
+  const link = page.getByRole('contentinfo').getByRole('link', { name: ES.common.footer.glossary });
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await expect(heading(page)).toHaveText(ES.pages.glossary.title);
+  await expect(heading(page)).toBeFocused();
+  await expect(link).toHaveAttribute('aria-current', 'page');
+});

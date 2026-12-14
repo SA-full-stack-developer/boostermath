@@ -5,6 +5,7 @@ import { MARK_VIEWS } from '@core/data/product/marks';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LANGUAGES } from '@core/i18n/language';
 import { LanguageService } from '@core/i18n/language.service';
+import { pageLinks } from '@core/seo/page-links';
 import { StartupService } from '@core/startup/startup.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Announcer } from '@shared/services/announcer/announcer';
@@ -52,6 +53,11 @@ export class App {
         })),
       },
     ];
+  });
+
+  protected readonly footer = computed(() => {
+    const language = this.languageService.language();
+    return { label: DICTIONARIES[language].common.footer.label, links: pageLinks(language) };
   });
 
   constructor() {

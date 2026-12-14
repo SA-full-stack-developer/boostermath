@@ -73,6 +73,9 @@
     "updated": "Updated on",
     "seeAlso": "See also",
     "footer": {
+      "label": "Information",
+      "glossary": "Glossary",
+      "faq": "Frequently asked questions",
       "methodology": "Methodology",
       "about": "About BoosterMath"
     }
@@ -100,6 +103,152 @@
     }
   },
   "pages": {
+    "glossary": {
+      "meta": {
+        "title": "Glossary: BoosterMath terms",
+        "description": "What booster, price per booster, RRP, extras, verdict, finding and the other terms used in BoosterMath mean."
+      },
+      "title": "Glossary",
+      "intro": "The terms BoosterMath uses and what each one means within the app.",
+      "sections": [
+        {
+          "heading": "TCG (trading card game)",
+          "paragraphs": [
+            "Short for “trading card game”, a collectible card game. The BoosterMath catalog is organized by game and, within each game, by expansion."
+          ]
+        },
+        {
+          "heading": "Expansion",
+          "paragraphs": [
+            "A collection of a game that groups its products. Each expansion has its own page and its own Ideal and Maximum limits."
+          ]
+        },
+        {
+          "heading": "Booster",
+          "paragraphs": [
+            "A pack of cards that comes inside a product. The number of boosters is what the price is divided by."
+          ]
+        },
+        {
+          "heading": "Price per booster",
+          "paragraphs": [
+            "What each booster of a product costs: its price minus the value of the extras, divided by the number of boosters."
+          ]
+        },
+        {
+          "heading": "RRP",
+          "paragraphs": [
+            "The recommended retail price recorded on a product. If you do not type a shop price, the calculation on the card uses the RRP in euros."
+          ]
+        },
+        {
+          "heading": "Product extras",
+          "paragraphs": [
+            "What a product includes besides the boosters, such as a promo card, sleeves or a figure. Each extra has a recorded value that can be deducted from the price."
+          ]
+        },
+        {
+          "heading": "Ideal and Maximum",
+          "paragraphs": [
+            "The two price-per-booster limits of an expansion. You can change them on the expansion page and they are stored in your browser."
+          ]
+        },
+        {
+          "heading": "Verdict",
+          "paragraphs": [
+            "The “Buy”, “Acceptable” or “Expensive” label that comes from comparing the price per booster with the limits of the expansion. A product without boosters is compared with its RRP."
+          ]
+        },
+        {
+          "heading": "Finding",
+          "paragraphs": [
+            "A price you have seen in a shop and record on a product, with the shop, the language and, if you wish, a link and notes. You can mark it as unavailable and, if you change its price, the previous one moves to its history."
+          ]
+        },
+        {
+          "heading": "Favorite, wishlist and obtained",
+          "paragraphs": [
+            "Marks you can put on a product. Each one has its own list, you can give favorites a priority and obtained products are shown separately on their expansion page."
+          ]
+        },
+        {
+          "heading": "Exchange rate",
+          "paragraphs": [
+            "Units of a currency per 1 euro. It is used to turn prices in yuan, yen, won, Taiwan dollars or Hong Kong dollars into euros."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "meta": {
+        "title": "Frequently asked questions about BoosterMath",
+        "description": "Answers on how to type prices, record shop offers, where your data is stored and how to move it to another browser."
+      },
+      "title": "Frequently asked questions",
+      "intro": "Answers about what you can do with BoosterMath and what happens to your data.",
+      "sections": [
+        {
+          "heading": "Do I need an account?",
+          "paragraphs": [
+            "No. You can use BoosterMath without signing up: what you type and mark is stored in your browser."
+          ]
+        },
+        {
+          "heading": "Where do the prices come from?",
+          "paragraphs": [
+            "The RRP of the catalog products is published together with the app. You type the shop prices yourself: BoosterMath does not read them from any website."
+          ]
+        },
+        {
+          "heading": "How do I type a price?",
+          "paragraphs": [
+            "With a comma for decimals, for example 17,99, also when you use the app in English."
+          ]
+        },
+        {
+          "heading": "Which price is used if I do not type one?",
+          "paragraphs": [
+            "On a product with boosters, the card calculates with its RRP in euros and says “at RRP”. If the product has no RRP, it asks you to enter a price."
+          ]
+        },
+        {
+          "heading": "How do I save a price I have seen in a shop?",
+          "paragraphs": [
+            "On the product card, open “Findings” and press “Add finding”. You can record the shop, the price, the language, a link and notes."
+          ]
+        },
+        {
+          "heading": "Can I add products that are not in the catalog?",
+          "paragraphs": [
+            "Yes. You can create your own games, expansions and products, as well as edit the catalog ones. They are stored in your browser and can only be seen there."
+          ]
+        },
+        {
+          "heading": "How do I move my data to another browser or device?",
+          "paragraphs": [
+            "On the Data page, press “Export all” to download a file and, in the other browser, press “Import file”. Importing combines the file with what is already there and shows you a summary before you confirm."
+          ]
+        },
+        {
+          "heading": "What happens if I clear my browser data?",
+          "paragraphs": [
+            "What you had typed and marked is lost. If you exported a copy before, you can import it from the Data page."
+          ]
+        },
+        {
+          "heading": "Do exchange rates update on their own?",
+          "paragraphs": [
+            "No. The catalog comes with reference rates and you can type your own in the Tools panel."
+          ]
+        },
+        {
+          "heading": "Can I change the language?",
+          "paragraphs": [
+            "Yes, between Spanish and English, with the buttons in the header. Your choice is stored in your browser."
+          ]
+        }
+      ]
+    },
     "methodology": {
       "meta": {
         "title": "How the price per booster is calculated | BoosterMath",

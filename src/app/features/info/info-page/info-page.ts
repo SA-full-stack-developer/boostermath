@@ -2,8 +2,9 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Dictionary, DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
+import { pageLinks } from '@core/seo/page-links';
 import { SeoService } from '@core/seo/seo.service';
-import { SITE_PAGES, SitePageKey } from '@core/seo/site-pages';
+import { SITE_PAGES } from '@core/seo/site-pages';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 
@@ -19,17 +20,16 @@ export class InfoPage {
   private readonly _seo = inject(SeoService);
 
   protected readonly view = computed(() => {
-    const { common, pages } = DICTIONARIES[this._language()];
-    const labels: Partial<Record<SitePageKey, string>> = common.footer;
+    const { pages } = DICTIONARIES[this._language()];
     const [{ path, updated, related }] = SITE_PAGES.filter(({ key }) => key === this.key());
     return {
       path,
       updated,
       texts: pages[this.key()],
-      related: SITE_PAGES.filter(({ key }) => related.includes(key)).map((page) => ({
-        path: `/${page.path}`,
-        label: labels[page.key],
-      })),
+      related: pageLinks(
+        this._language(),
+        SITE_PAGES.filter(({ key }) => related.includes(key)),
+      ),
     };
   });
 

@@ -20,7 +20,8 @@
 }
 
 .app__header,
-.app__notices {
+.app__notices,
+.app__footer {
   max-width: var(--content-width);
   margin: 0 auto;
   padding-inline: var(--space-medium);
@@ -42,6 +43,19 @@
 
 .app__nav {
   @include mixins.flex($gap: var(--space-medium), $wrap: true);
+}
+
+.app__footer {
+  border-top: variables.$border-line;
+}
+
+.app__footer-list {
+  @include mixins.plain-list;
+  @include mixins.flex($gap: 0 var(--space-medium), $wrap: true);
+}
+
+.app__page-link {
+  display: inline-block;
 }
 
 .app__game-link,

@@ -23,7 +23,9 @@ slug: seo-geo-base
 - Imagen `public/share.png` aprobada por el usuario (2026-12-14); #50 lista para revisar.
 - Tanda 1 integrada (#48, #49, #50). El usuario pidió seguir con la tanda 2.
 - T004: hecha (PR 4, `feature/seo-geo-base-4`). Controles: `check:fast` verde (1403 unitarios, 130 de `tools`), `check:meta` verde (14 páginas), `check:i18n` verde (414 claves), `check:e2e` 331 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 300; sin dependencias ni secretos; trazabilidad AC17, AC18. Revisor tier 1: un should-fix (la regla de texto en `main` no podía fallar), corregido y probado con la página vaciada; sin segunda ronda. ~412 líneas, sin partir.
-- Siguiente: T005 en `feature/seo-geo-base-5`.
+- T004: PR #51. CI: `O6` se agotó a los 15 min porque instalar Chromium tardó 761 s; relanzado.
+- T005: hecha (PR 5, `feature/seo-geo-base-5`). Controles: `check:fast` verde (1403 unitarios, 130 de `tools`), `check:meta` verde (16 páginas), `check:i18n` verde, `check:e2e` 338/339 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 312/312; sin dependencias ni secretos; trazabilidad AC17-AC19 (AC19 completo en PR 8). Sin revisor. Fuera de «Ficheros»: `core/seo/page-links.ts`, `info-page.ts`, `product-edit.spec.ts` (`listitem` acotado a `main`). ~405 líneas, sin partir. Una vez, `route.fetch: Test ended` en `product-copy-move` a 360 px (intermitente, no repetido).
+- Siguiente: T006 en `feature/seo-geo-base-6`.
 
 ## Pendiente del usuario
 

@@ -135,7 +135,7 @@ test('AC2 adds an own product next to the catalog ones', async ({ page }) => {
   await field(page, 'Sobres').fill('10');
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
   await expect(count).toHaveText(`${before + 1} productos`);
-  await expect(page.getByRole('listitem').last()).toContainText('Caja propia');
+  await expect(page.getByRole('main').getByRole('listitem').last()).toContainText('Caja propia');
 });
 
 test('AC3 edits a catalog product, keeps its data and restores it', async ({ page }) => {
