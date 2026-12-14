@@ -77,7 +77,11 @@
       "glossary": "Glosario",
       "faq": "Preguntas frecuentes",
       "methodology": "Metodología",
-      "about": "Sobre BoosterMath"
+      "about": "Sobre BoosterMath",
+      "legal": "Aviso legal",
+      "privacy": "Privacidad",
+      "cookies": "Cookies y almacenamiento",
+      "terms": "Condiciones de uso"
     }
   },
   "home": {
@@ -318,6 +322,150 @@
           "paragraphs": [
             "No hace falta una cuenta. Lo que escribes y marcas se guarda en tu navegador.",
             "Desde la página Datos puedes exportar una copia, importarla o restablecer tus datos."
+          ]
+        }
+      ]
+    },
+    "legal": {
+      "meta": {
+        "title": "Aviso legal | BoosterMath",
+        "description": "Quién es el titular de BoosterMath, qué carácter tiene el proyecto y de quién dependen las fotos y enlaces externos."
+      },
+      "title": "Aviso legal",
+      "intro": "Datos de quien responde de esta web y carácter del proyecto.",
+      "sections": [
+        {
+          "heading": "Titular",
+          "paragraphs": [
+            "Nombre: [PENDIENTE: nombre del titular]",
+            "Correo: [PENDIENTE: correo del titular]"
+          ]
+        },
+        {
+          "heading": "Actividad",
+          "paragraphs": ["BoosterMath es un proyecto sin actividad económica."]
+        },
+        {
+          "heading": "Contenido de terceros",
+          "paragraphs": [
+            "Algunas fotos del catálogo se cargan desde sitios de terceros y algunos enlaces llevan fuera de BoosterMath. Lo que hay en esos sitios depende de cada uno de ellos."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "meta": {
+        "title": "Privacidad | BoosterMath",
+        "description": "BoosterMath no tiene cuentas ni analítica y no envía tus datos a un servidor. Qué terceros reciben una petición al cargar fotos o abrir enlaces."
+      },
+      "title": "Privacidad",
+      "intro": "BoosterMath no tiene cuentas ni analítica, y no envía a ningún servidor lo que escribes o marcas.",
+      "sections": [
+        {
+          "heading": "Qué ocurre con tus datos",
+          "paragraphs": [
+            "Lo que escribes, marcas e importas se guarda en el almacenamiento local de tu navegador. BoosterMath no recibe una copia.",
+            "La página Cookies y almacenamiento local detalla qué se guarda, para qué y cómo borrarlo."
+          ]
+        },
+        {
+          "heading": "Al abrir la web",
+          "paragraphs": [
+            "Para mostrarla, tu navegador pide las páginas y los archivos al servidor que la aloja, que recibe esas peticiones como cualquier servidor web."
+          ]
+        },
+        {
+          "heading": "Fotos de terceros",
+          "paragraphs": [
+            "Algunas fotos y logotipos del catálogo están en sitios de terceros. Al mostrarlos, tu navegador se los pide a esos sitios, que reciben la petición con datos técnicos como tu dirección IP y el navegador que usas. BoosterMath les pide las imágenes sin indicar qué página estás viendo.",
+            "Lo mismo ocurre si pones el enlace de una imagen en un juego, una expansión o un producto: la imagen se pide al sitio de ese enlace. Una imagen que subes desde tu dispositivo se guarda en tu navegador y no se envía."
+          ]
+        },
+        {
+          "heading": "Enlaces a otros sitios",
+          "paragraphs": [
+            "Las webs de noticias y los enlaces de los hallazgos se abren en una pestaña nueva. Al pulsarlos, ese sitio recibe tu visita y se aplican sus propias condiciones."
+          ]
+        },
+        {
+          "heading": "Archivos que exportas",
+          "paragraphs": [
+            "Al exportar, el archivo se crea en tu navegador y se descarga en tu dispositivo. Al importarlo, se lee en tu navegador y no se sube a ningún sitio."
+          ]
+        },
+        {
+          "heading": "Responsable",
+          "paragraphs": ["El titular figura en la página Aviso legal."]
+        }
+      ]
+    },
+    "cookies": {
+      "meta": {
+        "title": "Cookies y almacenamiento local | BoosterMath",
+        "description": "BoosterMath no crea cookies. Qué guarda en el almacenamiento local de tu navegador, para qué lo usa y cómo borrarlo."
+      },
+      "title": "Cookies y almacenamiento local",
+      "intro": "BoosterMath no crea cookies. Para recordar lo que haces usa el almacenamiento local del navegador.",
+      "sections": [
+        {
+          "heading": "Sobre las cookies",
+          "paragraphs": [
+            "La aplicación no crea cookies propias ni usa cookies de analítica o de publicidad.",
+            "Las fotos de terceros del catálogo las envía el servidor de cada tercero, que puede intentar crear sus propias cookies. Eso depende de ese sitio y de los ajustes de tu navegador."
+          ]
+        },
+        {
+          "heading": "Qué se guarda en tu navegador",
+          "paragraphs": [
+            "Tus juegos, expansiones y productos propios, tus cambios sobre el catálogo y las expansiones que has visitado.",
+            "Tus hallazgos, marcas, observaciones, fotos subidas, límites Ideal y Máximo y tipos de cambio.",
+            "Tus cambios en el calendario y en las webs de noticias, los filtros de las listas, el idioma elegido y ajustes internos de la aplicación.",
+            "Las claves empiezan por «boostermath.». Si usaste la aplicación anterior en este navegador, sus datos también están ahí: se copian al formato actual y no se borran."
+          ]
+        },
+        {
+          "heading": "Para qué",
+          "paragraphs": ["Para que al volver encuentres lo que habías escrito, marcado y elegido."]
+        },
+        {
+          "heading": "Cómo borrarlo",
+          "paragraphs": [
+            "En la aplicación puedes borrar lo que has creado y restablecer las expansiones del catálogo desde la página Datos. Restablecer no borra tus juegos y expansiones propios, el calendario, las noticias ni los tipos de cambio.",
+            "Para borrarlo todo, elimina los datos de este sitio desde los ajustes de tu navegador. Antes puedes exportar una copia desde la página Datos."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "meta": {
+        "title": "Condiciones de uso | BoosterMath",
+        "description": "BoosterMath es un servicio informativo y gratuito. Los precios son orientativos y no hay asesoramiento ni garantía."
+      },
+      "title": "Condiciones de uso",
+      "intro": "BoosterMath es un servicio informativo y gratuito para comparar el precio por sobre de productos de juegos de cartas coleccionables.",
+      "sections": [
+        {
+          "heading": "Precios orientativos",
+          "paragraphs": [
+            "Los precios del catálogo, los tipos de cambio y el valor de los extras son orientativos y pueden estar desfasados o equivocados. Comprueba el precio en la tienda antes de comprar."
+          ]
+        },
+        {
+          "heading": "Sin asesoramiento",
+          "paragraphs": [
+            "El veredicto solo compara precios. No es un consejo de compra ni de inversión."
+          ]
+        },
+        {
+          "heading": "Sin garantía",
+          "paragraphs": [
+            "El servicio se ofrece tal como está, sin garantía de que esté siempre disponible o libre de errores. Las decisiones que tomes con sus resultados son tuyas."
+          ]
+        },
+        {
+          "heading": "Tus datos",
+          "paragraphs": [
+            "Lo que guardas está en tu navegador y puede perderse, por ejemplo si borras sus datos. Exporta una copia desde la página Datos si quieres conservarlo."
           ]
         }
       ]

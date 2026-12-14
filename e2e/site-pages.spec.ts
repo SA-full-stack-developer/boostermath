@@ -6,12 +6,16 @@ const read = (language: string) =>
   JSON.parse(readFileSync(`src/app/core/i18n/${language}.json`, 'utf8'));
 const ES = read('es');
 const EN = read('en');
-const FOOTER = ['glossary', 'faq', 'methodology', 'about'];
+const FOOTER = ['glossary', 'faq', 'methodology', 'about', 'legal', 'privacy', 'cookies', 'terms'];
 const PAGES = [
   { key: 'glossary', path: '/glosario/', related: 'faq', relatedPath: '/faq' },
   { key: 'faq', path: '/faq/', related: 'glossary', relatedPath: '/glosario' },
   { key: 'methodology', path: '/metodologia/', related: 'about', relatedPath: '/sobre' },
   { key: 'about', path: '/sobre/', related: 'methodology', relatedPath: '/metodologia' },
+  { key: 'legal', path: '/aviso-legal/', related: 'privacy', relatedPath: '/privacidad' },
+  { key: 'privacy', path: '/privacidad/', related: 'cookies', relatedPath: '/cookies' },
+  { key: 'cookies', path: '/cookies/', related: 'privacy', relatedPath: '/privacidad' },
+  { key: 'terms', path: '/condiciones/', related: 'legal', relatedPath: '/aviso-legal' },
 ];
 
 interface Texts {
@@ -96,4 +100,24 @@ test('AC19 opens a footer page with the focus on its title and marks it as curre
   await expect(heading(page)).toHaveText(ES.pages.glossary.title);
   await expect(heading(page)).toBeFocused();
   await expect(link).toHaveAttribute('aria-current', 'page');
+});
+
+test('AC22 shows no cookie banner and creates no cookie for a new visitor', async ({
+  page,
+  context,
+}) => {
+  await page.route(
+    (url) => url.hostname !== 'localhost',
+    (route) => route.abort(),
+  );
+  for (const path of ['/', '/privacidad/', '/favorites']) {
+    await page.goto(path);
+    await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
+    await expect(heading(page)).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('alertdialog')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /cookie|aceptar|rechazar/i })).toHaveCount(0);
+    expect(await context.cookies()).toEqual([]);
+  }
 });
