@@ -80,6 +80,7 @@ const checkEntry = ({ loc, lastmod }, publishedPages, expected) => {
     [page.canonical.join() === loc, `has the canonical "${page.canonical.join()}"`],
     [content, 'is listed and is not in the catalog or the site pages'],
     [!content || content.lastmod === lastmod, `has the date ${lastmod} in the list`],
+    [page.updated.length, 'shows no date'],
     [page.updated.every((date) => date === lastmod), `shows another date than ${lastmod}`],
   ].flatMap(([isRight, problem]) => (isRight ? [] : [`${loc}: ${problem}`]));
 };

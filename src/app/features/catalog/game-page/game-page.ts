@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { latestUpdate } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { releaseDay } from '@core/data/library/library-view';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
@@ -15,6 +16,7 @@ import { Confirmation } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { GameMark } from '@shared/ui/game-mark/game-mark';
 import { Picture } from '@shared/ui/picture/picture';
+import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../catalog-editor';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { GameForm } from '../game-form/game-form';
@@ -35,6 +37,7 @@ import { ProductCount } from '../product-count/product-count';
     RouterLink,
     TranslatePipe,
     SaveNotice,
+    UpdatedDate,
   ],
   templateUrl: './game-page.html',
   styleUrl: './game-page.scss',
@@ -63,6 +66,16 @@ export class GamePage {
       isLast: this._library().lastExpansions[this.game()] === expansion.id,
     })),
   );
+
+  protected readonly about = computed(() => {
+    const { games, expansions } = this._catalog.source();
+    const game = games.find(({ id }) => id === this.view()?.id);
+    const published = expansions.filter(({ gameId }) => gameId === game?.id);
+    if (!game || !published.length) return null;
+    const updated = latestUpdate(published.map(({ updated = '' }) => updated));
+    const newest = published.find((expansion) => expansion.updated === updated);
+    return { name: game.name, count: published.length, updated, ratesNote: newest?.ratesNote };
+  });
 
   protected readonly ownExpansions = computed(() =>
     this.editor.expansionsLostWith(this.game()).join(', '),

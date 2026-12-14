@@ -92,6 +92,32 @@ const publicChecks = (path, { page }) => {
 const problemsOf = (file, checks) =>
   checks.flatMap(([isRight, problem]) => (isRight ? [] : [`${file}: ${problem}`]));
 
+const firstWords = (main) => {
+  const walker = main.ownerDocument.createTreeWalker(main, 4);
+  const words = [];
+  while (words.length < 200 && walker.nextNode()) {
+    const node = walker.currentNode;
+    for (const word of node.textContent.split(/\s+/).filter(Boolean)) words.push({ word, node });
+  }
+  return words.slice(0, 200);
+};
+
+const introChecks = (document, name) => {
+  const words = firstWords(document.querySelector('main'));
+  const text = words
+    .map(({ word }) => word)
+    .join(' ')
+    .toLowerCase();
+  return [
+    [text.includes('precio por sobre'), 'does not explain the price per pack at the start'],
+    [text.includes(name.toLowerCase()), `does not name "${name}" at the start`],
+    [
+      words.some(({ node }) => node.parentElement.closest('time[data-updated]')),
+      'shows no update date at the start',
+    ],
+  ];
+};
+
 const checkSitePage = ({ path }) => {
   const published = readPublished(`${path}/`);
   const { file, document, headings } = published;
@@ -114,6 +140,7 @@ const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
   const expectedCount = names.length === 1 ? '1 producto' : `${names.length} productos`;
   return problemsOf(file, [
     ...publicChecks(path, published),
+    ...introChecks(document, heading),
     [isDeepStrictEqual(headings, [heading]), `has the headings ${JSON.stringify(headings)}`],
     [isDeepStrictEqual([...listed].sort(), [...names].sort()), 'does not list its catalog'],
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
@@ -142,12 +169,16 @@ const findRepeated = (name) => {
 
 const homeProblems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
   const actual = readPage(readHtml(path));
-  return Object.keys(expected)
-    .filter((name) => !isDeepStrictEqual(actual[name], expected[name]))
-    .map(
-      (name) =>
-        `${path}: ${name} is ${JSON.stringify(actual[name])}, expected ${JSON.stringify(expected[name])}`,
-    );
+  const { document } = new JSDOM(readHtml(path)).window;
+  return [
+    ...Object.keys(expected)
+      .filter((name) => !isDeepStrictEqual(actual[name], expected[name]))
+      .map(
+        (name) =>
+          `${path}: ${name} is ${JSON.stringify(actual[name])}, expected ${JSON.stringify(expected[name])}`,
+      ),
+    ...problemsOf(path, introChecks(document, 'BoosterMath')),
+  ];
 });
 
 const privateProblems = ['favorites', 'wishlist', 'obtained', 'calendar', 'news']

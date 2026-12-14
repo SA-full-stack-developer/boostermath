@@ -344,6 +344,7 @@ for (const path of ['/juegos', '/juegos/nope', '/juegos/pokemon/nope', `${EXPANS
 test('AC10 replaces a photo that does not load', async ({ page }) => {
   await page.route('**/etb-9-sobres.webp', (route) => route.abort());
   await open(page, EXPANSION);
+  await item(page, ETB).scrollIntoViewIfNeeded();
   await expect(item(page, ETB).locator('app-picture')).toHaveText('Sin imagen');
   await expect(item(page, 'Booster Bundle 6 sobres').locator('img')).toBeVisible();
 });

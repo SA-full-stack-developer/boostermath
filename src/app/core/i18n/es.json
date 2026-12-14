@@ -564,6 +564,10 @@
       "noDate": "Sin fecha",
       "lastVisited": "Última visitada"
     },
+    "gameSummary": {
+      "one": "{{name}}: 1 expansión con el precio por sobre de sus productos. Ábrela para verlos.",
+      "many": "{{name}}: {{count}} expansiones con el precio por sobre de sus productos. Elige una para verlos."
+    },
     "gameMeta": {
       "title": "{{game}}: precio por sobre | BoosterMath",
       "description": "Expansiones de {{game}} con el precio por sobre de sus productos. Elige una y descubre si lo que cuesta en tienda compensa."
@@ -578,6 +582,10 @@
       "release": "Salida:",
       "empty": "Esta expansión todavía no tiene productos.",
       "notSaved": "Tus cambios en esta expansión no se pueden guardar en este navegador."
+    },
+    "expansionSummary": {
+      "one": "{{name}}: 1 producto. Precio por sobre: ideal {{ideal}} € y máximo {{max}} €.",
+      "many": "{{name}}: {{count}} productos. Precio por sobre: ideal {{ideal}} € y máximo {{max}} €."
     },
     "expansionMeta": {
       "title": "{{name}} | BoosterMath",
