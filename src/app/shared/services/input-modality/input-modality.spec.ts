@@ -31,6 +31,43 @@ describe('InputModality', () => {
     expect(modality.isByPointer).toBe(false);
   });
 
+  it('AC3 remembers the button under the pointer, also from its content', () => {
+    const label = document.createElement('span');
+    button.append(label);
+    label.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    expect(modality.pressedButton).toBe(button);
+  });
+
+  it('AC3 forgets the pressed button after the keyboard or a press outside a button', () => {
+    button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    document.dispatchEvent(new KeyboardEvent('keydown'));
+    expect(modality.pressedButton).toBeNull();
+    button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    expect(modality.pressedButton).toBeNull();
+  });
+
+  it('AC3 keeps the clicked button when its handler clicks a file picker', () => {
+    const picker = document.createElement('input');
+    picker.type = 'file';
+    document.body.append(picker);
+    button.click();
+    picker.click();
+    picker.remove();
+    expect(modality.pressedButton).toBe(button);
+  });
+
+  it('AC3 does not take the implicit submission of a form as a clicked button', () => {
+    const form = document.createElement('form');
+    const submit = document.createElement('button');
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.append(submit);
+    document.body.append(form);
+    submit.click();
+    form.remove();
+    expect(modality.pressedButton).toBeNull();
+  });
+
   it('focuses without scrolling after a pointer', () => {
     const focus = vi.spyOn(button, 'focus');
     document.dispatchEvent(new PointerEvent('pointerdown'));

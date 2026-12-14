@@ -16,6 +16,7 @@ import {
 import { DictionaryLoader } from '@core/i18n/dictionary-loader';
 import { LanguageService } from '@core/i18n/language.service';
 import { StartupService } from '@core/startup/startup.service';
+import { InputModality } from '@shared/services/input-modality/input-modality';
 import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { routes } from './app.routes';
 
@@ -39,6 +40,7 @@ export const appConfig: ApplicationConfig = {
     provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) }),
     provideAppInitializer(() => {
       inject(LanguageService);
+      inject(InputModality);
       inject(StartupService).start();
     }),
   ],

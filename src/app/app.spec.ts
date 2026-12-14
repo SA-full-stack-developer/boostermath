@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { InputModality } from '@shared/services/input-modality/input-modality';
 import { catalogOf } from '@testing/catalog-fixture';
 import { of } from 'rxjs';
 import { App } from './app';
@@ -72,6 +73,54 @@ describe('App', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
+  });
+
+  it.each([
+    { stored: 'es', label: 'Saltar al contenido' },
+    { stored: 'en', label: 'Skip to content' },
+  ])('AC5 starts with a link to skip to the content in $stored', async ({ stored, label }) => {
+    await start('/', stored);
+    const link = element.firstElementChild;
+    expect(link?.tagName).toBe('A');
+    expect(link?.textContent?.trim()).toBe(label);
+  });
+
+  it('AC5 keeps the skip link on the current route', async () => {
+    await start('/');
+    expect(element.firstElementChild?.getAttribute('href')).toBe('/');
+    await TestBed.inject(Router).navigateByUrl('/nope');
+    await fixture.whenStable();
+    expect(element.firstElementChild?.getAttribute('href')).toBe('/nope');
+  });
+
+  it('AC5 moves the focus to the title, without navigating, when the skip link is used', async () => {
+    await start('/');
+    document.body.append(element);
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    element.firstElementChild?.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(element.querySelector('main h1'));
+    element.remove();
+  });
+
+  it('AC4 moves the focus to the title of the new page, but not on the first load', async () => {
+    await start('/');
+    document.body.append(element);
+    expect(document.activeElement).toBe(document.body);
+    await TestBed.inject(Router).navigateByUrl('/nope');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(element.querySelector('main h1'));
+    element.remove();
+  });
+
+  it('AC3 watches the pointer from the start', async () => {
+    await start('/');
+    document.body.append(element);
+    const button = element.querySelector('header button') as HTMLButtonElement;
+    button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    expect(TestBed.inject(InputModality).pressedButton).toBe(button);
+    document.dispatchEvent(new KeyboardEvent('keydown'));
+    element.remove();
   });
 
   it('shows the home in Spanish by default', async () => {

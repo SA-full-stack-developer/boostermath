@@ -3,6 +3,7 @@ import {
   DOCUMENT,
   DestroyRef,
   ElementRef,
+  EnvironmentInjector,
   afterNextRender,
   inject,
   input,
@@ -10,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { InputModality } from '../../../services/input-modality/input-modality';
+import { PageFocus } from '../../../services/page-focus/page-focus';
 
 @Component({
   selector: 'app-form-modal',
@@ -23,8 +25,10 @@ export class FormModal {
   private readonly _dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _document = inject(DOCUMENT);
-  private readonly _opener = this._document.activeElement;
   private readonly _modality = inject(InputModality);
+  private readonly _opener = this._modality.pressedButton ?? this._document.activeElement;
+  private readonly _pageFocus = inject(PageFocus);
+  private readonly _injector = inject(EnvironmentInjector);
 
   constructor() {
     afterNextRender(() => {
@@ -35,12 +39,14 @@ export class FormModal {
     this._destroyRef.onDestroy(() => {
       if (this._opener instanceof HTMLElement && this._opener.isConnected) {
         this._modality.focus(this._opener);
-        return;
-      }
-      const title = this._document.querySelector('h1');
-      if (!title) return;
-      title.tabIndex = -1;
-      title.focus();
+      } else this._pageFocus.focusTitle();
+      afterNextRender(
+        () => {
+          const { activeElement, body } = this._document;
+          if (activeElement === body || !activeElement?.isConnected) this._pageFocus.focusTitle();
+        },
+        { injector: this._injector },
+      );
     });
   }
 
