@@ -21,7 +21,9 @@ slug: seo-geo-base
 - T003: PR #50.
 - CI: `tools/preview-server.mjs` no daba tipo a `.txt`, `.xml`, `.json` ni `.png` y rompía `product-copy-move.spec.ts`; corregido en la PR 2. #48, #49 y #50 con 12/12 en verde.
 - Imagen `public/share.png` aprobada por el usuario (2026-12-14); #50 lista para revisar.
-- Siguiente: decisión del usuario sobre la tanda 2.
+- Tanda 1 integrada (#48, #49, #50). El usuario pidió seguir con la tanda 2.
+- T004: hecha (PR 4, `feature/seo-geo-base-4`). Controles: `check:fast` verde (1403 unitarios, 130 de `tools`), `check:meta` verde (14 páginas), `check:i18n` verde (414 claves), `check:e2e` 331 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 300; sin dependencias ni secretos; trazabilidad AC17, AC18. Revisor tier 1: un should-fix (la regla de texto en `main` no podía fallar), corregido y probado con la página vaciada; sin segunda ronda. ~412 líneas, sin partir.
+- Siguiente: T005 en `feature/seo-geo-base-5`.
 
 ## Pendiente del usuario
 

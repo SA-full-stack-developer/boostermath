@@ -69,6 +69,12 @@
       "export": "Export first",
       "lost": "This data is damaged or from a newer version and will be deleted: {{items}}.",
       "library": "Your games, expansions and edits cannot be read, so they are left untouched."
+    },
+    "updated": "Updated on",
+    "seeAlso": "See also",
+    "footer": {
+      "methodology": "Methodology",
+      "about": "About BoosterMath"
     }
   },
   "home": {
@@ -91,6 +97,81 @@
     },
     "meta": {
       "title": "Page not found | BoosterMath"
+    }
+  },
+  "pages": {
+    "methodology": {
+      "meta": {
+        "title": "How the price per booster is calculated | BoosterMath",
+        "description": "Price per booster formula, verdict criteria, where prices and exchange rates come from, and the limits of the calculation in BoosterMath."
+      },
+      "title": "How the price per booster is calculated",
+      "intro": "BoosterMath subtracts the value of a product’s extras from its price and divides the result by the number of boosters. That is the price per booster.",
+      "sections": [
+        {
+          "heading": "Formula",
+          "paragraphs": [
+            "Price per booster = (product price − value of the extras) ÷ number of boosters. If the extras are worth more than the price, the result is 0.",
+            "Extras are what the product includes besides the boosters, such as a promo card, sleeves or a figure. Each one has a recorded value, which you can edit, and you can stop deducting them on each product.",
+            "When an extra has a different value per language, the one for the product’s language is used; failing that, the Spanish one and, as a last resort, the first available.",
+            "Without a typed price, the calculation uses the product’s RRP in euros. The calculator in the Tools panel only divides the price by the boosters: it does not deduct extras."
+          ]
+        },
+        {
+          "heading": "Verdict",
+          "paragraphs": [
+            "Each expansion has two limits per booster, Ideal and Maximum, which you can change. The “Buy” cut-off is the midpoint between the two, never above the Maximum.",
+            "“Buy”: the price per booster does not exceed that cut-off. “Acceptable”: it is above it but not above the Maximum. “Expensive”: it is above the Maximum.",
+            "A product without boosters is compared with its RRP: “Buy” up to 10% above it, “Acceptable” up to 30% and “Expensive” beyond that. Without an RRP there is no comparison."
+          ]
+        },
+        {
+          "heading": "Where the data comes from",
+          "paragraphs": [
+            "The catalog of games, expansions and products, with their RRP, extras and limits, is published together with the app.",
+            "You type the shop prices yourself: BoosterMath does not read them from any website. You can also add your own products or edit the catalog ones, and those changes are stored in your browser."
+          ]
+        },
+        {
+          "heading": "Exchange rates",
+          "paragraphs": [
+            "Prices in yuan, yen, won, Taiwan dollars or Hong Kong dollars are turned into euros by dividing the amount by the units of that currency per 1 euro.",
+            "The catalog comes with reference rates, with a note about their source in the Tools panel. They do not update on their own: you can type yours, which apply to the whole app."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "The result depends on the data used: prices are typed by hand and may be outdated or wrong. Exchange rates are indicative and the value of the extras is an estimate.",
+            "The verdict only compares prices. It does not value the cards you may pull from the boosters and it is not buying or investment advice."
+          ]
+        }
+      ]
+    },
+    "about": {
+      "meta": {
+        "title": "About BoosterMath: what it is and what it is for",
+        "description": "BoosterMath is a web app to find out whether a trading card product is expensive or cheap based on its price per booster."
+      },
+      "title": "About BoosterMath",
+      "intro": "BoosterMath is a web app that calculates the price per booster of trading card game (TCG) products to tell whether they are expensive or cheap.",
+      "sections": [
+        {
+          "heading": "What you can do",
+          "paragraphs": [
+            "Browse the catalog by game and expansion, with the price per booster and the verdict of each product.",
+            "Record the prices you find in shops, mark favorites, wishlist and obtained products, and add your own games, expansions and products.",
+            "Calculate a price per booster and convert amounts to euros from the Tools panel, and check the calendar and the news sites."
+          ]
+        },
+        {
+          "heading": "Where your data is stored",
+          "paragraphs": [
+            "No account is needed. What you type and mark is stored in your browser.",
+            "From the Data page you can export a copy, import it or reset your data."
+          ]
+        }
+      ]
     }
   },
   "catalog": {

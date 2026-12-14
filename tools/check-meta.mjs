@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { JSDOM } from 'jsdom';
+import { SITE_PAGES } from '../src/app/core/seo/site-pages.ts';
 import { readPage } from './seo/read-page.mjs';
 import { readCatalog, SITE_ORIGIN } from './seo/site.mjs';
 
@@ -55,25 +56,21 @@ const catalogPages = games.flatMap((game) => [
   })),
 ]);
 
-const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
+const readPublished = (path) => {
   const file = `${path}index.html`;
-  if (!existsSync(new URL(file, DIST))) return [`${file}: missing`];
+  if (!existsSync(new URL(file, DIST))) return { file };
   const html = readHtml(file);
-  const page = readPage(html);
   const { document } = new JSDOM(html).window;
   const headings = [...document.querySelectorAll('h1')].map((item) => item.textContent.trim());
-  const listed = [...document.querySelectorAll('main li h2, main li a > b')].map((item) =>
-    item.textContent.trim(),
-  );
+  return { file, html, document, headings, page: readPage(html) };
+};
+
+const publicChecks = (path, { page }) => {
   const [title = ''] = page.title;
   const [description = ''] = page.description;
   const url = HOME_URL + path;
-  const count = document.getElementById('product-count')?.textContent.trim();
-  const expectedCount = names.length === 1 ? '1 producto' : `${names.length} productos`;
   return [
     [page.lang === 'es', 'is not in Spanish'],
-    [isDeepStrictEqual(headings, [heading]), `has the headings ${JSON.stringify(headings)}`],
-    [isDeepStrictEqual([...listed].sort(), [...names].sort()), 'does not list its catalog'],
     [page.title.length === 1 && title && title.length <= 60, `has the title "${title}"`],
     [
       page.description.length === 1 && description && description.length <= 160,
@@ -89,16 +86,53 @@ const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
     ]),
     [page.robots.length === 0, 'is hidden from search engines'],
     [!/\{\{/.test(title + description), 'has a name without filling in'],
+  ];
+};
+
+const problemsOf = (file, checks) =>
+  checks.flatMap(([isRight, problem]) => (isRight ? [] : [`${file}: ${problem}`]));
+
+const checkSitePage = ({ path }) => {
+  const published = readPublished(`${path}/`);
+  const { file, document, headings } = published;
+  if (!document) return [`${file}: missing`];
+  return problemsOf(file, [
+    ...publicChecks(`${path}/`, published),
+    [headings.length === 1 && headings[0], `has the headings ${JSON.stringify(headings)}`],
+    [document.querySelector('main > p')?.textContent.trim(), 'has no text in main'],
+  ]);
+};
+
+const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
+  const published = readPublished(path);
+  const { file, html, document, headings } = published;
+  if (!document) return [`${file}: missing`];
+  const listed = [...document.querySelectorAll('main li h2, main li a > b')].map((item) =>
+    item.textContent.trim(),
+  );
+  const count = document.getElementById('product-count')?.textContent.trim();
+  const expectedCount = names.length === 1 ? '1 producto' : `${names.length} productos`;
+  return problemsOf(file, [
+    ...publicChecks(path, published),
+    [isDeepStrictEqual(headings, [heading]), `has the headings ${JSON.stringify(headings)}`],
+    [isDeepStrictEqual([...listed].sort(), [...names].sort()), 'does not list its catalog'],
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
     [!html.includes('class="finding-list__item"'), 'publishes findings'],
     [!document.querySelector('main [aria-pressed="true"]'), 'publishes marks'],
     [!isExpansion || isDeepStrictEqual(listed, names), 'does not follow the catalog order'],
     [!isExpansion || !names.length || count === expectedCount, `has the count "${count}"`],
-  ].flatMap(([isRight, problem]) => (isRight ? [] : [`${file}: ${problem}`]));
+  ]);
 };
 
+const publicPaths = [
+  '',
+  ...SITE_PAGES.map(({ path }) => `${path}/`),
+  ...catalogPages.map(({ path }) => path),
+];
+
 const findRepeated = (name) => {
-  const values = ['index.html', ...catalogPages.map(({ path }) => `${path}index.html`)]
+  const values = publicPaths
+    .map((path) => `${path}index.html`)
     .filter((file) => existsSync(new URL(file, DIST)))
     .map((file) => readPage(readHtml(file))[name][0]);
   return values
@@ -123,6 +157,7 @@ const privateProblems = ['favorites', 'wishlist', 'obtained', 'calendar', 'news'
 const problems = [
   ...homeProblems,
   ...privateProblems,
+  ...SITE_PAGES.flatMap(checkSitePage),
   ...catalogPages.flatMap(checkCatalogPage),
   ...findRepeated('title'),
   ...findRepeated('description'),
@@ -132,4 +167,4 @@ if (problems.length > 0) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`The metadata of ${catalogPages.length + 1} pages matches.`);
+console.log(`The metadata of ${publicPaths.length} pages matches.`);

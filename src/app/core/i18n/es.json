@@ -69,6 +69,12 @@
       "export": "Exportar antes",
       "lost": "Estos datos están dañados o son de una versión más nueva y se borrarán: {{items}}.",
       "library": "Los datos de juegos, expansiones y ediciones no se pueden leer, así que no se tocan."
+    },
+    "updated": "Actualizado el",
+    "seeAlso": "Ver también",
+    "footer": {
+      "methodology": "Metodología",
+      "about": "Sobre BoosterMath"
     }
   },
   "home": {
@@ -91,6 +97,81 @@
     },
     "meta": {
       "title": "Página no encontrada | BoosterMath"
+    }
+  },
+  "pages": {
+    "methodology": {
+      "meta": {
+        "title": "Cómo se calcula el precio por sobre | BoosterMath",
+        "description": "Fórmula del precio por sobre, criterios del veredicto, origen de los precios y de los tipos de cambio, y límites del cálculo en BoosterMath."
+      },
+      "title": "Cómo se calcula el precio por sobre",
+      "intro": "BoosterMath resta al precio de un producto el valor de sus extras y divide el resultado entre el número de sobres. Ese es el precio por sobre.",
+      "sections": [
+        {
+          "heading": "Fórmula",
+          "paragraphs": [
+            "Precio por sobre = (precio del producto − valor de los extras) ÷ número de sobres. Si los extras valen más que el precio, el resultado es 0.",
+            "Los extras son lo que trae el producto además de los sobres, como una carta promocional, fundas o una figura. Cada uno tiene un valor anotado, que puedes editar, y puedes dejar de descontarlos en cada producto.",
+            "Si un extra tiene un valor distinto según el idioma, se usa el del idioma del producto; si no lo hay, el español y, en último caso, el primero disponible.",
+            "Sin un precio escrito, el cálculo usa el PVP del producto en euros. La calculadora del panel Herramientas solo divide el precio entre los sobres: no descuenta extras."
+          ]
+        },
+        {
+          "heading": "Veredicto",
+          "paragraphs": [
+            "Cada expansión tiene dos límites por sobre, Ideal y Máximo, que puedes cambiar. El corte de «Compra» es el punto medio entre los dos, sin superar el Máximo.",
+            "«Compra»: el precio por sobre no pasa de ese corte. «Aceptable»: lo supera, pero no pasa del Máximo. «Caro»: supera el Máximo.",
+            "Un producto sin sobres se compara con su PVP: «Compra» hasta un 10 % por encima, «Aceptable» hasta un 30 % y «Caro» si lo supera. Sin PVP no hay comparación."
+          ]
+        },
+        {
+          "heading": "Origen de los datos",
+          "paragraphs": [
+            "El catálogo de juegos, expansiones y productos, con su PVP, sus extras y sus límites, se publica junto con la aplicación.",
+            "Los precios de tienda los escribes tú: BoosterMath no los lee de ninguna web. También puedes añadir productos propios o editar los del catálogo, y esos cambios se guardan en tu navegador."
+          ]
+        },
+        {
+          "heading": "Tipos de cambio",
+          "paragraphs": [
+            "Los precios en yuanes, yenes, wones, dólares de Taiwán o de Hong Kong se pasan a euros dividiendo el importe entre las unidades de esa moneda que equivalen a 1 euro.",
+            "El catálogo trae unos tipos de referencia, con una nota sobre su origen en el panel Herramientas. No se actualizan solos: puedes escribir los tuyos, que valen para toda la aplicación."
+          ]
+        },
+        {
+          "heading": "Límites",
+          "paragraphs": [
+            "El resultado depende de los datos usados: los precios se introducen a mano y pueden estar desfasados o equivocados. Los tipos de cambio son orientativos y el valor de los extras es una estimación.",
+            "El veredicto solo compara precios. No valora las cartas que puedan salir en los sobres ni es un consejo de compra o de inversión."
+          ]
+        }
+      ]
+    },
+    "about": {
+      "meta": {
+        "title": "Sobre BoosterMath: qué es y para qué sirve",
+        "description": "BoosterMath es una aplicación web para saber si un producto de cartas coleccionables está caro o barato según su precio por sobre."
+      },
+      "title": "Sobre BoosterMath",
+      "intro": "BoosterMath es una aplicación web que calcula el precio por sobre de productos de juegos de cartas coleccionables (TCG) para saber si están caros o baratos.",
+      "sections": [
+        {
+          "heading": "Qué puedes hacer",
+          "paragraphs": [
+            "Consultar el catálogo por juego y expansión, con el precio por sobre y el veredicto de cada producto.",
+            "Anotar los precios que encuentres en tiendas, marcar favoritos, wishlist y obtenidos, y añadir tus propios juegos, expansiones y productos.",
+            "Calcular un precio por sobre y convertir importes a euros desde el panel Herramientas, y consultar el calendario y las webs de noticias."
+          ]
+        },
+        {
+          "heading": "Dónde se guardan tus datos",
+          "paragraphs": [
+            "No hace falta una cuenta. Lo que escribes y marcas se guarda en tu navegador.",
+            "Desde la página Datos puedes exportar una copia, importarla o restablecer tus datos."
+          ]
+        }
+      ]
     }
   },
   "catalog": {
