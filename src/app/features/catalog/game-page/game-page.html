@@ -68,19 +68,33 @@
         }
       }
     }
-    <p class="game-page__summary">
-      @switch (expansions().length) {
-        @case (0) {
-          {{ 'catalog.game.empty' | translate }}
+    @if (about(); as about) {
+      <p class="game-page__summary">
+        @if (about.count === 1) {
+          {{ 'catalog.gameSummary.one' | translate: { name: about.name } }}
+        } @else {
+          {{ 'catalog.gameSummary.many' | translate: { name: about.name, count: about.count } }}
         }
-        @case (1) {
-          {{ 'catalog.game.expansionsOne' | translate }}
-        }
-        @default {
-          {{ 'catalog.game.expansionsMany' | translate: { count: expansions().length } }}
-        }
+      </p>
+      <app-updated-date [date]="about.updated" />
+      @if (about.ratesNote) {
+        <p class="game-page__summary">{{ about.ratesNote }}</p>
       }
-    </p>
+    } @else {
+      <p class="game-page__summary">
+        @switch (expansions().length) {
+          @case (0) {
+            {{ 'catalog.game.empty' | translate }}
+          }
+          @case (1) {
+            {{ 'catalog.game.expansionsOne' | translate }}
+          }
+          @default {
+            {{ 'catalog.game.expansionsMany' | translate: { count: expansions().length } }}
+          }
+        }
+      </p>
+    }
     <ul class="game-page__list">
       @for (expansion of expansions(); track expansion.id) {
         <li>

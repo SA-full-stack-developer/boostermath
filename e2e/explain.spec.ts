@@ -20,3 +20,50 @@ test('AC11 AC12 explains the price per booster and dates the home in English', a
   await main.getByRole('link', { name: 'How it is calculated, in detail' }).click();
   await expect(page).toHaveURL('/metodologia');
 });
+
+test('AC11 AC12 summarises and dates a game and its expansion in English', async ({ page }) => {
+  await page.goto('/juegos/pokemon');
+  await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
+  await page.getByRole('button', { name: 'English' }).click();
+
+  const main = page.getByRole('main');
+  const date = main.locator('time[data-updated]');
+  await expect(main).toContainText(
+    /Pokémon: \d+ expansions with the price per booster of their products/,
+  );
+  await expect(main).toContainText('Updated on');
+  await expect(date).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+  await expect(main).toContainText('BCE');
+
+  await main.getByRole('link', { name: /^Megaevolución \(/ }).click();
+  await expect(main).toContainText(
+    /: \d+ products\. Price per booster: ideal \d+,\d{2} € and maximum \d+,\d{2} €\./,
+  );
+  await expect(main).toContainText('Updated on');
+  await expect(date).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+  await expect(main).toContainText('BCE');
+});
+
+test('AC11 shows no summary nor date on an own game and expansion', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
+  const main = page.getByRole('main');
+  const dialog = page.getByRole('dialog');
+
+  await main.getByRole('button', { name: 'Nuevo juego' }).click();
+  await dialog.getByLabel('Nombre', { exact: true }).fill('Mi juego');
+  await dialog.getByRole('button', { name: 'Guardar' }).click();
+  await expect(page).toHaveURL(/\/juegos\/mi-juego$/);
+  await main.getByRole('button', { name: 'Nueva expansión' }).click();
+  await dialog.getByLabel('Nombre', { exact: true }).fill('Mi expansión');
+  await dialog.getByRole('button', { name: 'Guardar' }).click();
+
+  const heading = main.getByRole('heading', { level: 1 });
+  await expect(heading).toHaveText('Mi expansión');
+  await expect(main).not.toContainText('Precio por sobre');
+  await expect(main.locator('time[data-updated]')).toHaveCount(0);
+  await main.getByRole('link', { name: 'Todas las expansiones de Mi juego' }).click();
+  await expect(main.getByRole('link', { name: /Mi expansión/ })).toBeVisible();
+  await expect(main).toContainText('1 expansión. Ábrela');
+  await expect(main.locator('time[data-updated]')).toHaveCount(0);
+});

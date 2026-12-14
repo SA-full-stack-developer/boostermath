@@ -16,10 +16,14 @@ const catalog = () => [
 const sitePages = [{ path: 'sobre', updated: '2026-04-01' }];
 const expected = () => expectedPages(catalog(), sitePages, '2026-01-01');
 
-const html = (url, extra = '') =>
-  `<!doctype html><html lang="es"><head><link rel="canonical" href="${url}">${extra}</head><body></body></html>`;
+const html = (url, extra = '', date = '') =>
+  `<!doctype html><html lang="es"><head><link rel="canonical" href="${url}">${extra}</head><body>${date && `<time data-updated datetime="${date}"></time>`}</body></html>`;
 const address = (path) => `https://boostermath.com.es/${path ? `${path}/` : ''}`;
-const published = () => expected().map(({ path }) => ({ path, ...readPage(html(address(path))) }));
+const published = () =>
+  expected().map(({ path, lastmod }) => ({
+    path,
+    ...readPage(html(address(path), '', lastmod)),
+  }));
 const startingWith = (problems, start) => problems.filter((problem) => problem.startsWith(start));
 
 test('lists the home, the site pages, each game and its expansions with their dates', () => {
@@ -144,6 +148,13 @@ test('rejects a date that differs from the content or from the visible one', () 
   assert.ok(problems[0].startsWith(`${address('sobre')}: `));
 });
 
+test('rejects a listed page without a visible date and names its address', () => {
+  const pages = published();
+  pages[1].updated = [];
+  const problems = checkSitemap(sitemapXml(expected()), pages, expected());
+  assert.deepEqual(problems, [`${address('sobre')}: shows no date`]);
+});
+
 test('rejects addresses outside the site, with parameters or without trailing slash', () => {
   for (const loc of [
     'https://other.test/',
@@ -197,7 +208,8 @@ const publish = () => {
     writeFileSync(join(dist, file), text);
   };
   const pages = expectedPages(readCatalog(), SITE_PAGES, HOME_UPDATED);
-  for (const { path } of pages) write(join(path, 'index.html'), html(address(path)));
+  for (const { path, lastmod } of pages)
+    write(join(path, 'index.html'), html(address(path), '', lastmod));
   write('sitemap.xml', sitemapXml(pages));
   write('robots.txt', robots());
   return { dist, write };
@@ -232,10 +244,9 @@ test('fails a site without list', () => {
 
 test('fails a site without the image of its preview and names it', () => {
   const { dist, write } = publish();
-  write(
-    'index.html',
-    html(address(''), '<meta property="og:image" content="https://boostermath.com.es/share.png">'),
-  );
+  const [{ lastmod }] = expectedPages(readCatalog(), SITE_PAGES, HOME_UPDATED);
+  const image = '<meta property="og:image" content="https://boostermath.com.es/share.png">';
+  write('index.html', html(address(''), image, lastmod));
   const [code, output] = quiet(() => run({ dist }));
   assert.equal(code, 1);
   assert.equal(

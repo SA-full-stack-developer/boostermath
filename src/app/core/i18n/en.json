@@ -561,6 +561,10 @@
       "noDate": "No date",
       "lastVisited": "Last visited"
     },
+    "gameSummary": {
+      "one": "{{name}}: 1 expansion with the price per booster of its products. Open it to see them.",
+      "many": "{{name}}: {{count}} expansions with the price per booster of their products. Choose one to see them."
+    },
     "gameMeta": {
       "title": "{{game}}: price per booster | BoosterMath",
       "description": "{{game}} expansions with the price per booster of their products. Choose one and find out whether the shop price is worth it."
@@ -575,6 +579,10 @@
       "release": "Release:",
       "empty": "This expansion has no products yet.",
       "notSaved": "Your changes to this expansion cannot be saved in this browser."
+    },
+    "expansionSummary": {
+      "one": "{{name}}: 1 product. Price per booster: ideal {{ideal}} € and maximum {{max}} €.",
+      "many": "{{name}}: {{count}} products. Price per booster: ideal {{ideal}} € and maximum {{max}} €."
     },
     "expansionMeta": {
       "title": "{{name}} | BoosterMath",

@@ -12,6 +12,23 @@
     @if (expansion.series) {
       <p class="expansion-page__note">{{ expansion.series }}</p>
     }
+    @if (about(); as about) {
+      @let name = about.name;
+      @let ideal = about.ideal | appAmount;
+      @let max = about.max | appAmount;
+      @let count = about.products.length;
+      <p class="expansion-page__note">
+        @if (count === 1) {
+          {{ 'catalog.expansionSummary.one' | translate: { name, ideal, max } }}
+        } @else {
+          {{ 'catalog.expansionSummary.many' | translate: { name, count, ideal, max } }}
+        }
+      </p>
+      <app-updated-date [date]="about.updated" />
+      @if (about.ratesNote) {
+        <p class="expansion-page__note">{{ about.ratesNote }}</p>
+      }
+    }
     @let isOwn = found()?.isOwn;
     <div class="expansion-page__actions">
       <button type="button" class="button" (click)="dialog.set('edit')">

@@ -22,11 +22,13 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { ResetDialog } from '@shared/ui/dialog/reset-dialog/reset-dialog';
 import { Picture } from '@shared/ui/picture/picture';
+import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../catalog-editor';
 import { injectExpansionBackup } from '../expansion-backup';
 import { FindingForm } from '../finding-form/finding-form';
@@ -46,6 +48,7 @@ const SUBTITLE = /\s*[(·].*$/;
 @Component({
   selector: 'app-expansion-page',
   imports: [
+    AmountPipe,
     LoadErrorDialog,
     ConfirmDialog,
     DayPipe,
@@ -63,6 +66,7 @@ const SUBTITLE = /\s*[(·].*$/;
     TranslatePipe,
     SaveNotice,
     UnsavedNotice,
+    UpdatedDate,
   ],
   templateUrl: './expansion-page.html',
   styleUrl: './expansion-page.scss',
@@ -95,6 +99,9 @@ export class ExpansionPage {
   );
   protected readonly found = this._entry.value;
   protected readonly isLeaving = this._entry.isKept;
+  protected readonly about = computed(() =>
+    this._catalog.source().expansions.find(({ id }) => id === this.found()?.id),
+  );
   protected readonly view = computed(() => {
     const found = this.found();
     return found && this._catalog.view(found);
