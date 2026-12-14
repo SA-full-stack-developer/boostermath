@@ -14,6 +14,7 @@ import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
+import { homeGraph } from '@core/seo/structured-data';
 import { HOME_UPDATED } from '@core/seo/site-pages';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PageFocus } from '@shared/services/page-focus/page-focus';
@@ -70,7 +71,11 @@ export class HomePage {
   constructor() {
     effect(() => {
       const language = this._language();
-      this._seo.describe('/', { texts: DICTIONARIES[language].home.meta, language });
+      this._seo.describe('/', {
+        texts: DICTIONARIES[language].home.meta,
+        language,
+        data: homeGraph(this.updated()),
+      });
     });
   }
 

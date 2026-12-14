@@ -36,12 +36,12 @@ slug: seo-geo-base
 - T009: hecha (PR 9, `feature/seo-geo-base-9`). Controles: `check:fast` verde (1408 unitarios, 133 de `tools`), `check:meta` verde (21 páginas), `check:i18n` verde (548 claves), `check:e2e` 353 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 342/342; sin dependencias ni secretos; `npm audit` no ejecutado; trazabilidad AC11, AC12. Sin revisor. ~135 líneas; `updated` es opcional en `CatalogExpansion` (decisión del usuario, 2026-12-14) para no tocar el conversor antiguo. `e2e/home.spec.ts` cambia un selector (`.first()`), mismo texto esperado. La igualdad fecha visible = `lastmod` la exige la puerta de T014. La spec apunta ahora su `branch` a la rama en curso.
 - T009: PR #56.
 - T014: hecha (PR 9b, `feature/seo-geo-base-9b`). Controles: `check:fast` verde (1410 unitarios, 134 de `tools`), `check:meta` verde (21 páginas), `check:i18n` verde (552 claves), `check:e2e` 355 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 342/342; puertas nuevas vistas fallar con la web anterior; sin dependencias ni secretos; `npm audit` no ejecutado; trazabilidad AC11, AC12. Sin revisor. 13 ficheros (límite 12), ~263 líneas; `e2e/catalog.spec.ts` añade un desplazamiento hasta la foto (carga diferida), misma expectativa.
-- Tanda 3 terminada; parada a la espera del usuario antes de la tanda 4.
+- Tanda 3 integrada (#54 a #57). El usuario pidió seguir con la tanda 4 (2026-12-14).
+- T010: hecha (PR 10, `feature/seo-geo-base-10`). Controles: `check:fast` verde (1424 unitarios, 134 de `tools`), `check:meta` verde (21 páginas), `check:i18n` verde (554 claves), `check:e2e` 355 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 342/342; `check:secrets` no se ejecuta en local (gitleaks sin versión para win32), lo cubre CI; sin dependencias ni secretos; trazabilidad AC5-AC9. Revisor tier 1 (seguridad): aprobada; 1 nit sin corregir (con catálogo parcial, una expansión sin cargar conserva el `<head>` de la página anterior, ya pasaba con el título). 461 líneas y 14 ficheros (límite 400/12), sin partir porque la mitad quedaría sin uso; revisión en dos bloques.
 
 ## Pendiente del usuario
 
 - Revisar los textos (tanda 3).
 - `ratesNote` (fuente de los tipos de cambio) es dato del catálogo en español y sale así en la vista en inglés (AC12): decidir si se acepta o se traduce.
-- Integrar #56 y la PR 9b, en ese orden.
 - Nombre y correo del titular (bloquea publicar).
 - Validadores públicos (cierre).

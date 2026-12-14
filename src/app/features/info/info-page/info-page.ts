@@ -5,9 +5,15 @@ import { LanguageService } from '@core/i18n/language.service';
 import { pageLinks } from '@core/seo/page-links';
 import { SeoService } from '@core/seo/seo.service';
 import { SITE_PAGES } from '@core/seo/site-pages';
+import { aboutGraph, methodologyGraph, StructuredNode } from '@core/seo/structured-data';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TextSections } from '@shared/ui/text-sections/text-sections';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
+
+const GRAPHS: Partial<Record<keyof Dictionary['pages'], (updated: string) => StructuredNode[]>> = {
+  about: aboutGraph,
+  methodology: methodologyGraph,
+};
 
 @Component({
   selector: 'app-info-page',
@@ -36,8 +42,12 @@ export class InfoPage {
 
   constructor() {
     effect(() => {
-      const { path, texts } = this.view();
-      this._seo.describe(`/${path}/`, { texts: texts.meta, language: this._language() });
+      const { path, texts, updated } = this.view();
+      this._seo.describe(`/${path}/`, {
+        texts: texts.meta,
+        language: this._language(),
+        data: GRAPHS[this.key()]?.(updated),
+      });
     });
   }
 }

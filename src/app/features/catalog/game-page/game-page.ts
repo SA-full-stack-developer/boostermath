@@ -7,6 +7,7 @@ import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
+import { gameGraph } from '@core/seo/structured-data';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice';
@@ -77,6 +78,20 @@ export class GamePage {
     return { name: game.name, count: published.length, updated, ratesNote: newest?.ratesNote };
   });
 
+  private readonly _data = computed(() => {
+    const { games, expansions } = this._catalog.source();
+    const game = games.find(({ id }) => id === this.view()?.id);
+    return (
+      game &&
+      gameGraph(
+        game,
+        this.expansions().flatMap(({ id }) =>
+          expansions.filter((published) => published.id === id),
+        ),
+      )
+    );
+  });
+
   protected readonly ownExpansions = computed(() =>
     this.editor.expansionsLostWith(this.game()).join(', '),
   );
@@ -90,6 +105,7 @@ export class GamePage {
         texts: DICTIONARIES[language].catalog.gameMeta,
         params: { game: view.name },
         language,
+        data: this._data(),
       });
     });
   }
