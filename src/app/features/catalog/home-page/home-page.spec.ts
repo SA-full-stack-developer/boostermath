@@ -42,5 +42,15 @@ describe('HomePage', () => {
     await fixture.whenStable();
     const time = (fixture.nativeElement as HTMLElement).querySelector('time[data-updated]');
     expect(time?.getAttribute('datetime')).toBe('2999-01-02');
+    const data: Record<string, string>[] = JSON.parse(
+      document.head.querySelector('script[type="application/ld+json"]')?.textContent ?? '{}',
+    )['@graph'];
+    expect(data.map((node) => node['@type'])).toEqual([
+      'WebSite',
+      'WebApplication',
+      'Organization',
+      'Dataset',
+    ]);
+    expect(data[3]['dateModified']).toBe('2999-01-02');
   });
 });

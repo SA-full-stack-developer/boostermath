@@ -2,6 +2,7 @@ import { DOCUMENT, inject, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { Language, LOCALES } from '@core/i18n/language';
+import { StructuredNode } from './structured-data';
 import { InterpolationParameters, TranslateParser } from '@ngx-translate/core';
 
 export const SITE_ORIGIN = 'https://boostermath.com.es';
@@ -22,11 +23,13 @@ const MANAGED_META = [
   'name="twitter:card"',
 ];
 const CANONICAL_LINK = 'link[rel="canonical"]';
+const STRUCTURED_DATA = 'script[type="application/ld+json"]';
 
 interface Page {
   texts: { title: string; description?: string };
   params?: InterpolationParameters;
   language: Language;
+  data?: StructuredNode[];
 }
 
 @Service()
@@ -56,6 +59,7 @@ export class SeoService {
       { name: 'twitter:card', content: 'summary_large_image' },
     ]);
     this._addCanonical(url);
+    if (page.data) this._addData(page.data);
   }
 
   describeEntry(path: string, isOwn: boolean, page: Page) {
@@ -71,7 +75,9 @@ export class SeoService {
   private _start(page: Page) {
     this._document.documentElement.lang = page.language;
     MANAGED_META.forEach((selector) => this._meta.removeTag(selector));
-    this._document.head.querySelectorAll(CANONICAL_LINK).forEach((link) => link.remove());
+    this._document.head
+      .querySelectorAll(`${CANONICAL_LINK}, ${STRUCTURED_DATA}`)
+      .forEach((element) => element.remove());
     const title = this._fill(page.texts.title, page);
     this._title.setTitle(title);
     return title;
@@ -86,5 +92,15 @@ export class SeoService {
     link.setAttribute('rel', 'canonical');
     link.setAttribute('href', url);
     this._document.head.appendChild(link);
+  }
+
+  private _addData(data: StructuredNode[]) {
+    const script = this._document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': data,
+    }).replaceAll('<', '\\u003c');
+    this._document.head.appendChild(script);
   }
 }

@@ -80,6 +80,24 @@ describe('ExpansionPage', () => {
     );
   });
 
+  it('declares the way to the expansion with catalog names', async () => {
+    const { fixture } = await render();
+    const { library } = TestBed.inject(UserDataRepository);
+    library.save({
+      ...library.value(),
+      expansionEdits: { base: { ...EXPANSION, name: 'Edited' } },
+    });
+    await fixture.whenStable();
+    const [{ itemListElement }] = JSON.parse(
+      document.head.querySelector('script[type="application/ld+json"]')?.textContent ?? '{}',
+    )['@graph'];
+    expect(itemListElement.map(({ name }: { name: string }) => name)).toEqual([
+      'BoosterMath',
+      'Pokémon',
+      'Base',
+    ]);
+  });
+
   it('AC6 renders its own save outcome, outside an injection context', async () => {
     const { element } = await render();
     expect(element.querySelector('h1')).not.toBeNull();

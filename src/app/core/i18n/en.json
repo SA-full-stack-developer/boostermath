@@ -115,6 +115,12 @@
       "description": "BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster."
     }
   },
+  "seo": {
+    "dataset": {
+      "name": "BoosterMath catalog",
+      "description": "Trading card games, expansions and products, with their RRP, extras and per-booster limits."
+    }
+  },
   "notFound": {
     "page": {
       "title": "Page not found",

@@ -115,6 +115,12 @@
       "description": "BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre."
     }
   },
+  "seo": {
+    "dataset": {
+      "name": "Catálogo de BoosterMath",
+      "description": "Juegos, expansiones y productos de cartas coleccionables, con su PVP, sus extras y sus límites por sobre."
+    }
+  },
   "notFound": {
     "page": {
       "title": "Página no encontrada",

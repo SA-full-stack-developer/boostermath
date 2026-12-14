@@ -87,4 +87,50 @@ describe('GamePage', () => {
     );
     localStorage.clear();
   });
+
+  it('AC6 lists in the structured data only catalog names, in the order shown', async () => {
+    localStorage.clear();
+    const expansions = [
+      {
+        ...expansionOf(''),
+        id: 'old',
+        name: 'Old',
+        releases: [{ region: 'ES', date: '2025-01-01' }],
+      },
+      {
+        ...expansionOf(''),
+        id: 'new',
+        name: 'New',
+        releases: [{ region: 'ES', date: '2026-01-01' }],
+      },
+    ];
+    TestBed.configureTestingModule({
+      providers: [
+        provideTestTranslate(),
+        provideRouter([]),
+        { provide: CatalogRepository, useValue: { load: () => of(catalogOf(expansions)) } },
+      ],
+    });
+    const { library } = TestBed.inject(UserDataRepository);
+    library.save({
+      ...library.value(),
+      gameEdits: { [POKEMON.id]: { ...POKEMON, name: 'Edited game' } },
+      expansionEdits: { old: { ...expansions[0], name: 'Edited expansion' } },
+      expansions: [{ ...expansions[0], id: 'own', name: 'Own' }],
+    });
+    await TestBed.inject(CatalogStore).whenLoaded();
+    const fixture = TestBed.createComponent(GamePage);
+    fixture.componentRef.setInput('game', POKEMON.id);
+    await fixture.whenStable();
+    const data = JSON.parse(
+      document.head.querySelector('script[type="application/ld+json"]')?.textContent ?? '{}',
+    )['@graph'];
+    const names = (node: { itemListElement: { name: string }[] }) =>
+      node.itemListElement.map(({ name }) => name);
+    expect(data.map(names)).toEqual([
+      ['BoosterMath', 'Pokémon'],
+      ['New', 'Old'],
+    ]);
+    localStorage.clear();
+  });
 });

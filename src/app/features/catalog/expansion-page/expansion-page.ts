@@ -18,6 +18,7 @@ import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
+import { expansionGraph } from '@core/seo/structured-data';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
@@ -176,6 +177,8 @@ export class ExpansionPage {
     const found = this.found();
     if (!found) return;
     const language = this.language();
+    const published = this.about();
+    const game = this._catalog.source().games.find(({ id }) => id === published?.gameId);
     this._seo.describeEntry(`/juegos/${found.gameId}/${found.id}/`, found.isOwn, {
       texts: DICTIONARIES[language].catalog.expansionMeta,
       params: {
@@ -184,6 +187,7 @@ export class ExpansionPage {
         count: found.products.length,
       },
       language,
+      data: published && game && expansionGraph(game, published),
     });
   }
 

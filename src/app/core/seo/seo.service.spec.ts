@@ -4,6 +4,7 @@ import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { Language } from '@core/i18n/language';
 import { provideTestTranslate } from '@testing/translate';
 import { SeoService } from './seo.service';
+import { StructuredNode } from './structured-data';
 
 const ES_TITLE = 'BoosterMath: precio real por sobre de productos TCG';
 const ES_DESCRIPTION =
@@ -83,6 +84,21 @@ describe('SeoService', () => {
   const hideNotFound = (language: Language) =>
     seo.hide({ texts: DICTIONARIES[language].notFound.meta, language });
 
+  const scripts = () =>
+    [...document.head.querySelectorAll('script[type="application/ld+json"]')].map(
+      (script) => script.textContent ?? '',
+    );
+  const listOf = (name: string): StructuredNode => ({
+    '@type': 'ItemList',
+    itemListElement: [{ '@type': 'ListItem', position: 1, name, url: '/' }],
+  });
+  const describeWithData = (name: string) =>
+    seo.describe('/', {
+      texts: DICTIONARIES.es.home.meta,
+      language: 'es',
+      data: [listOf(name)],
+    });
+
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [provideTestTranslate()],
@@ -160,5 +176,28 @@ describe('SeoService', () => {
     hideNotFound('es');
     expect(preview()).toEqual([]);
     expect(attributes('meta[name="robots"]', 'content')).toEqual(['noindex']);
+  });
+
+  it('AC9 writes the structured data of a page only once', () => {
+    describeWithData('First');
+    describeWithData('Second');
+    expect(scripts().map((text) => JSON.parse(text))).toEqual([
+      { '@context': 'https://schema.org', '@graph': [listOf('Second')] },
+    ]);
+  });
+
+  it('escapes < so the data cannot close its own script', () => {
+    describeWithData('</script><b>');
+    expect(scripts()[0]).not.toContain('<');
+    expect(JSON.parse(scripts()[0])['@graph'][0].itemListElement[0].name).toBe('</script><b>');
+  });
+
+  it.each([
+    ['a hidden page', () => hideNotFound('es')],
+    ['a page without data', () => describeHome('es')],
+  ])('AC8 leaves no structured data on %s', (_, leave) => {
+    describeWithData('First');
+    leave();
+    expect(scripts()).toEqual([]);
   });
 });
