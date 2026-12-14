@@ -22,12 +22,30 @@ export const productSlugs = (csv) =>
     })
     .filter(Boolean);
 
+const expansionsOf = (game, dataDir) =>
+  game.expansions.map((file) => ({ file, expansion: readJson(join(dataDir, file)) }));
+
+const isPastDate = (value) => {
+  const date = new Date(value);
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().startsWith(value) &&
+    value <= new Date().toLocaleDateString('sv-SE')
+  );
+};
+
+export const filesWithoutDate = (dataDir = DATA) =>
+  readJson(join(dataDir, 'games.json'))
+    .flatMap((game) => expansionsOf(game, dataDir))
+    .filter(({ expansion }) => !isPastDate(expansion.updated))
+    .map(({ file }) => file);
+
 export const collectIds = (dataDir = DATA) => {
   const ids = [];
   for (const game of readJson(join(dataDir, 'games.json'))) {
     ids.push(`game:${game.id}`);
-    for (const file of game.expansions) {
-      const expansion = readJson(join(dataDir, file));
+    for (const { expansion } of expansionsOf(game, dataDir)) {
       ids.push(`expansion:${expansion.id}`);
       for (const slug of productSlugs(expansion.csv)) ids.push(`product:${expansion.id}/${slug}`);
     }
@@ -45,6 +63,13 @@ export const compareIds = (current, reference) => {
 };
 
 export const run = ({ dataDir = DATA, referencePath = REFERENCE, update = false } = {}) => {
+  const undated = filesWithoutDate(dataDir);
+  if (undated.length) {
+    console.error(
+      `Catalog files without a real, non-future "updated" date (YYYY-MM-DD): ${undated.join(', ')}`,
+    );
+    return 1;
+  }
   const current = collectIds(dataDir);
   let reference = [];
   if (existsSync(referencePath)) {

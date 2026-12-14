@@ -10,9 +10,11 @@ const CSV = '# header\nBox A;36;100;;;ES;2026-01-01;;box-a\nBox B;1;5;;;ES;2026-
 const fixture = (csv = CSV) => {
   const dir = mkdtempSync(join(tmpdir(), 'catalog-ids-'));
   const write = (name, value) => writeFileSync(join(dir, name), JSON.stringify(value));
+  const writeExpansion = (data = {}) =>
+    write('e.json', { id: 'e', csv, updated: '2026-01-31', ...data });
   write('games.json', [{ id: 'g', name: 'G', expansions: ['e.json'] }]);
-  write('e.json', { id: 'e', csv });
-  return { dir, reference: join(dir, 'reference.json'), write };
+  writeExpansion();
+  return { dir, reference: join(dir, 'reference.json'), writeExpansion };
 };
 
 const quiet = (fn) => {
@@ -44,9 +46,9 @@ test('collects game, expansion and product ids sorted', () => {
 });
 
 test('fails when a reference id disappears', () => {
-  const { dir, reference, write } = fixture();
+  const { dir, reference, writeExpansion } = fixture();
   quiet(() => run({ dataDir: dir, referencePath: reference, update: true }));
-  write('e.json', { id: 'e', csv: CSV.replace('box-b', '') });
+  writeExpansion({ csv: CSV.replace('box-b', '') });
   assert.equal(
     quiet(() => run({ dataDir: dir, referencePath: reference })),
     1,
@@ -59,9 +61,9 @@ test('fails when a reference id disappears', () => {
 });
 
 test('does not fail on a new id', () => {
-  const { dir, reference, write } = fixture();
+  const { dir, reference, writeExpansion } = fixture();
   quiet(() => run({ dataDir: dir, referencePath: reference, update: true }));
-  write('e.json', { id: 'e', csv: `${CSV}Box C;1;5;;;ES;2026-01-01;;box-c\n` });
+  writeExpansion({ csv: `${CSV}Box C;1;5;;;ES;2026-01-01;;box-c\n` });
   assert.equal(
     quiet(() => run({ dataDir: dir, referencePath: reference })),
     0,
@@ -70,9 +72,9 @@ test('does not fail on a new id', () => {
 });
 
 test('--update adds new ids and never removes', () => {
-  const { dir, reference, write } = fixture();
+  const { dir, reference, writeExpansion } = fixture();
   quiet(() => run({ dataDir: dir, referencePath: reference, update: true }));
-  write('e.json', { id: 'e', csv: CSV.replace('box-b', 'box-c') });
+  writeExpansion({ csv: CSV.replace('box-b', 'box-c') });
   quiet(() => run({ dataDir: dir, referencePath: reference, update: true }));
   assert.deepEqual(JSON.parse(readFileSync(reference, 'utf8')), [
     'expansion:e',
@@ -102,4 +104,39 @@ test('--update with a corrupt reference fails and leaves it untouched', () => {
   );
   assert.equal(readFileSync(reference, 'utf8'), '{not json');
   rmSync(dir, { recursive: true });
+});
+
+const runWithDate = (updated, update = false) => {
+  const { dir, reference, writeExpansion } = fixture();
+  quiet(() => run({ dataDir: dir, referencePath: reference, update: true }));
+  writeExpansion({ updated });
+  const errors = [];
+  const { error, log, warn } = console;
+  console.error = (line) => errors.push(line);
+  console.log = console.warn = () => {};
+  try {
+    return { code: run({ dataDir: dir, referencePath: reference, update }), errors };
+  } finally {
+    Object.assign(console, { error, log, warn });
+    rmSync(dir, { recursive: true });
+  }
+};
+
+for (const [title, updated] of [
+  ['is missing', undefined],
+  ['has another format', '31/01/2026'],
+  ['is not a real day', '2026-02-30'],
+  ['is in the future', '9999-01-01'],
+])
+  test(`fails naming the file when updated ${title}, also with --update`, () => {
+    for (const update of [false, true]) {
+      const { code, errors } = runWithDate(updated, update);
+      assert.equal(code, 1);
+      assert.match(errors.join('\n'), /e\.json/);
+    }
+  });
+
+test('passes with a real past date and with today', () => {
+  for (const updated of ['2024-02-29', new Date().toLocaleDateString('sv-SE')])
+    assert.equal(runWithDate(updated).code, 0);
 });

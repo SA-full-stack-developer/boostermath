@@ -79,6 +79,7 @@ actualizado: 2026-12-13
 | ADR-059 | Copiar y mover un producto en una sola escritura de varias claves | aprobada |
 | ADR-060 | Importar combina en vez de reemplazar | aprobada |
 | ADR-061 | Foco al cambiar de página y anuncios propios, sin CDK | aprobada |
+| ADR-062 | Lista de páginas generada, `/calculadora` con el código del panel y JSON-LD en `SeoService` | aprobada |
 
 ---
 
@@ -1058,6 +1059,27 @@ actualizado: 2026-12-13
 **Consecuencias:** sin dependencias nuevas. Si `parseTemplate` cambia entre versiones de Angular, se ajusta la herramienta al actualizar (ADR-051). Los componentes que crean `SaveOutcome` fuera de un contexto de inyección le pasan el `Announcer`.
 
 **Alternativas:** añadir `@angular/cdk` (descartada: dependencia nueva para dos servicios pequeños); anunciar en cada `settle` (descartada: filtros y orden también lo usan); buscar textos con expresiones regulares (descartada: falla con etiquetas en varias líneas y bloques `@if`).
+
+---
+
+## ADR-062 — Lista de páginas generada, `/calculadora` con el código del panel y JSON-LD en `SeoService`
+
+**Estado:** aprobada en piloto automático (2026-12-14), con el [plan](plans/seo-geo-base.md) de `seo-geo-base`. Cambia ADR-058 y cierra la parte abierta de ADR-022.
+
+**Contexto:** la [spec](specs/seo-geo-base.md) pide una lista de páginas que salga de lo publicado y sea igual entre compilaciones, reglas para bots, vista previa, páginas de texto, `/calculadora` con la misma calculadora del panel (P5), datos estructurados que sigan a la navegación y una medida de rendimiento, sin dependencias nuevas.
+
+**Decisión:**
+- Cada expansión del catálogo guarda su fecha (`updated`, `AAAA-MM-DD`). Las páginas públicas que no salen del catálogo, su dirección y su fecha están en `core/seo/site-pages.ts`.
+- `sitemap.xml` se genera tras `ng build` (`build:site`) desde el catálogo y `site-pages.ts`, con la fecha guardada, no la del reloj. `check:meta` lo contrasta con el HTML publicado: cada entrada con su página indexable y cada página indexable con su entrada, y falla nombrándola.
+- `robots.txt` es un fichero fijo: búsqueda permitida; `GPTBot`, `ClaudeBot`, `CCBot` y `Google-Extended` bloqueados (respuesta del usuario, 2026-12-14); las vistas privadas sin `Disallow`, solo con `noindex`.
+- Las siete páginas de texto son un solo componente (`features/info`) con el contenido en los diccionarios, con forma uniforme (`pages.<clave>`).
+- `/calculadora` es una ruta pública de `features/tools` que usa `ToolsCalculator`, sacado del panel; el borrador sigue en `ToolsEditor`. La página no edita tipos de cambio.
+- `SeoService` escribe también Open Graph, Twitter y JSON-LD, y lo borra todo en cada llamada. Los nodos se construyen con funciones puras en `core/seo/structured-data.ts` con una unión cerrada de tipos; no hay `structured-data.service.ts`.
+- `check:release` (hueco del titular) y `check:perf` (Playwright con CDP, sin Lighthouse) quedan fuera de `npm run check`.
+
+**Consecuencias:** `npm run build` deja la web lista para publicar, lista incluida. La fecha de una página de texto se cambia a mano. Los diccionarios crecen en el paquete inicial; se mide. Si Node no importa `site-pages.ts`, pasa a JSON con un guardián de tipo.
+
+**Alternativas:** lista fija a mano (descartada en la spec); lista leída solo del HTML publicado con la fecha visible (descartada: ata la lista a la maquetación); contenido de texto en ficheros por página (descartada: rompe ADR-027 y la paridad de `check:i18n`); Lighthouse (dependencia nueva).
 
 ---
 
