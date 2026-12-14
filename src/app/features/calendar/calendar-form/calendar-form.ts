@@ -28,7 +28,7 @@ export class CalendarForm {
   protected async save() {
     await submit(this.entry, async () => {
       const fields = this.model();
-      if (this.outcome.settle(this._editor.add(fields))) {
+      if (this.outcome.settle(this._editor.add(fields), 'saved')) {
         this.entry().reset({ ...CALENDAR_FORM_SCHEMA, date: this.date() });
         this.added.emit(fields.date);
       }

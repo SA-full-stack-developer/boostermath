@@ -1,0 +1,54 @@
+import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { Router, provideRouter } from '@angular/router';
+import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
+import { Announcer } from '@shared/services/announcer/announcer';
+import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
+import { catalogOf } from '@testing/catalog-fixture';
+import { stubShowModal } from '@testing/dialog';
+import { provideTestTranslate } from '@testing/translate';
+import { of } from 'rxjs';
+import { CatalogEditor } from '../catalog-editor';
+import { GamePage } from './game-page';
+
+const [POKEMON] = catalogOf().games;
+
+describe('GamePage', () => {
+  it.each([
+    [true, 'deleted'],
+    [false, 'hidden'],
+  ])('AC6 announces the removed game (own: %s)', async (isOwn, kind) => {
+    stubShowModal();
+    localStorage.clear();
+    const catalog = catalogOf([], isOwn ? [] : [POKEMON]);
+    const editor = {
+      canRemoveGame: () => true,
+      expansionsLostWith: () => [],
+      hideGame: () => 'saved',
+      deleteGame: () => 'saved',
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        provideTestTranslate(),
+        provideRouter([]),
+        { provide: CatalogRepository, useValue: { load: () => of(catalog) } },
+        { provide: CatalogEditor, useValue: editor },
+      ],
+    });
+    await TestBed.inject(CatalogStore).whenLoaded();
+    const { library } = TestBed.inject(UserDataRepository);
+    if (isOwn) library.save({ ...library.value(), games: [POKEMON] });
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
+    const fixture = TestBed.createComponent(GamePage);
+    fixture.componentRef.setInput('game', POKEMON.id);
+    await fixture.whenStable();
+    const buttons = (fixture.nativeElement as HTMLElement).querySelectorAll('button');
+    buttons[2].click();
+    await fixture.whenStable();
+    fixture.debugElement.query(By.directive(ConfirmDialog)).triggerEventHandler('confirmed');
+    expect(announce).toHaveBeenCalledExactlyOnceWith(kind);
+  });
+});

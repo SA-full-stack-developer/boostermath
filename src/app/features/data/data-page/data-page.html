@@ -18,9 +18,11 @@
       {{ 'data.export.all' | translate }}
     </button>
   </p>
-  @if (editor.isCatalogMissing()) {
-    <p class="notice">{{ 'data.result.noCatalog' | translate }}</p>
-  }
+  <div aria-live="polite">
+    @if (editor.isCatalogMissing()) {
+      <p class="notice">{{ 'data.result.noCatalog' | translate }}</p>
+    }
+  </div>
   <input
     #picker
     type="file"

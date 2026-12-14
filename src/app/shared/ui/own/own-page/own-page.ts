@@ -40,12 +40,12 @@ export class OwnPage {
 
   protected confirm({ isOwn, key }: OwnTarget) {
     const { remove, hide } = this.commits();
-    this.outcome.settle(isOwn ? remove(key) : hide(key));
+    this.outcome.settle(isOwn ? remove(key) : hide(key), isOwn ? 'deleted' : 'hidden');
     this.pending.set(null);
   }
 
   protected restore() {
-    if (this.outcome.settle(this.commits().restore())) this._focusTitle();
+    if (this.outcome.settle(this.commits().restore(), 'restored')) this._focusTitle();
   }
 
   protected async retry() {

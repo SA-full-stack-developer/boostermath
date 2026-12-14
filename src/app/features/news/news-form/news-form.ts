@@ -21,7 +21,7 @@ export class NewsForm {
 
   protected async save() {
     await submit(this.entry, async () => {
-      if (this.outcome.settle(this._editor.add(this.model()))) {
+      if (this.outcome.settle(this._editor.add(this.model()), 'saved')) {
         this.entry().reset(NEWS_FORM_SCHEMA);
       }
     });

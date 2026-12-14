@@ -28,7 +28,7 @@ describe('DataPage', () => {
     token: {} as never,
   });
 
-  const render = async (hasLegacy = false) => {
+  const render = async (hasLegacy = false, canWrite = true) => {
     stubShowModal();
     TestBed.configureTestingModule({
       providers: [
@@ -39,7 +39,7 @@ describe('DataPage', () => {
           useValue: {
             exportAll,
             preview,
-            canWrite: signal(true),
+            canWrite: signal(canWrite),
             hasLegacy: signal(hasLegacy),
           },
         },
@@ -98,6 +98,13 @@ describe('DataPage', () => {
     await press('Exportar todo');
     expect(announced()?.textContent?.trim()).toBe(message);
     expect(announced()).not.toBe(first);
+  });
+
+  it.each([true, false])('AC7 announces the missing catalog (complete: %s)', async (isComplete) => {
+    const { element } = await render(false, isComplete);
+    const region = element.querySelector('[aria-live="polite"]');
+    expect(region).not.toBeNull();
+    expect(region?.textContent?.includes('catálogo')).toBe(!isComplete);
   });
 
   it('warns that the rates in use may be old before downloading', async () => {

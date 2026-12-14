@@ -55,10 +55,10 @@
     </ng-template>
     <div role="status">
       <ng-container [ngTemplateOutlet]="backupOutcome" />
+      @if (!isOwn && backup.isCatalogMissing()) {
+        <p class="notice">{{ 'data.result.noCatalog' | translate }}</p>
+      }
     </div>
-    @if (!isOwn && backup.isCatalogMissing()) {
-      <p class="notice">{{ 'data.result.noCatalog' | translate }}</p>
-    }
     @if (backup.reset(); as reset) {
       <app-reset-dialog
         [heading]="'catalog.expansion.reset' | translate"

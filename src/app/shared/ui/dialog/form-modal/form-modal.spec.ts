@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
+import { Announcer } from '../../../services/announcer/announcer';
 import { FormModal } from './form-modal';
 import { InputModality } from '../../../services/input-modality/input-modality';
 import { stubShowModal } from '@testing/dialog';
@@ -29,6 +31,7 @@ class Host {
 describe('FormModal', () => {
   beforeEach(() => {
     stubShowModal();
+    TestBed.configureTestingModule({ providers: [provideTranslateService()] });
   });
 
   const render = async () => {
@@ -49,6 +52,23 @@ describe('FormModal', () => {
     expect(dialog()?.getAttribute('aria-label')).toBe('Editar juego');
     expect(dialog()?.querySelector('h2')?.textContent?.trim()).toBe('Editar juego');
     expect(dialog()?.querySelector('input')).not.toBeNull();
+  });
+
+  const announced = (dialog: HTMLDialogElement | null) =>
+    dialog?.querySelector('[role="status"]')?.textContent?.trim();
+
+  it('AC6 reads inside the dialog a confirmation that is still pending when it opens', async () => {
+    TestBed.inject(Announcer).announce('saved');
+    const { dialog } = await render();
+    await vi.waitFor(() => expect(announced(dialog())).toBe('Guardado'));
+  });
+
+  it('AC6 does not open showing an earlier confirmation', async () => {
+    const announcer = TestBed.inject(Announcer);
+    announcer.announce('deleted');
+    await vi.waitFor(() => expect(announcer.message()).toBe('Borrado'));
+    const { dialog } = await render();
+    expect(announced(dialog())).toBe('');
   });
 
   it('AC13 closes with Escape and gives the focus back to what opened it', async () => {

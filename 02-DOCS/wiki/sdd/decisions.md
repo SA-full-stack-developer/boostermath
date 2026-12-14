@@ -1051,7 +1051,7 @@ actualizado: 2026-12-13
 
 **Decisión:**
 - Un servicio `PageFocus` en `shared/services` enfoca el `h1` de la página tras cada `NavigationEnd` que cambia la ruta, salvo la primera carga y la recarga de la misma URL, con `preventScroll`. El enlace para saltar y el cierre de un diálogo sin botón de origen usan el mismo servicio.
-- Un servicio `Announcer` en `shared/services` y una región `role="status"` oculta en el armazón; un diálogo modal que confirma sin cerrarse (panel de herramientas) pinta otra dentro, porque lo de fuera queda inerte. Vacía la región y escribe el texto en la siguiente vuelta, para que la misma confirmación se vuelva a oír.
+- Un servicio `Announcer` en `shared/services` y una región `role="status"` oculta en el armazón. Como lo de fuera de un diálogo modal queda inerte, `FormModal` pinta otra dentro de cada diálogo (panel de herramientas, «primer hallazgo») y llama a `Announcer.clear()` antes de abrirlo, para no repetir una confirmación anterior. Vacía la región y escribe el texto en la siguiente vuelta, para que la misma confirmación se vuelva a oír.
 - `SaveOutcome` recibe el `Announcer` y anuncia solo cuando quien llama nombra la confirmación (`saved`, `deleted`, `hidden`, `restored`); un aviso visible con `role="status"` sustituye a la confirmación oculta.
 - `check:i18n` analiza las plantillas con `parseTemplate` de `@angular/compiler`, que ya es dependencia, y falla con texto o nombre accesible escrito fuera de los diccionarios en plantillas. No ve textos escritos en TypeScript; el usuario acepta ese límite (2026-12-14).
 

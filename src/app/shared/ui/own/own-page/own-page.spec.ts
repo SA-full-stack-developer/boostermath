@@ -4,6 +4,7 @@ import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { provideTranslateService } from '@ngx-translate/core';
+import { Announcer } from '../../../services/announcer/announcer';
 import { InputModality } from '../../../services/input-modality/input-modality';
 import { SaveResult } from '../../form/save-notice/save-notice';
 import { OwnPage } from './own-page';
@@ -30,6 +31,7 @@ describe('OwnPage', () => {
       ],
     });
     const focus = vi.spyOn(TestBed.inject(InputModality), 'focus');
+    const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
     const fixture = TestBed.createComponent(OwnPage);
     fixture.componentRef.setInput('texts', {
       title: 'Mis juegos',
@@ -49,7 +51,19 @@ describe('OwnPage', () => {
       await fixture.whenStable();
       return element.textContent;
     };
-    return { fixture, element, button, settle, commits, hasFailed, language, reload, hide, focus };
+    return {
+      fixture,
+      element,
+      button,
+      settle,
+      commits,
+      hasFailed,
+      language,
+      reload,
+      hide,
+      focus,
+      announce,
+    };
   };
 
   it('hides the page from search engines with its own title and language', async () => {
@@ -164,5 +178,25 @@ describe('OwnPage', () => {
     await fixture.whenStable();
     expect(reload).toHaveBeenCalledOnce();
     expect(focus).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [true, 'common.own.remove', 'deleted'],
+    [false, 'common.own.hide', 'hidden'],
+  ])('AC6 announces what was done to an entry (own: %s)', async (isOwn, label, kind) => {
+    const { fixture, button, announce } = await setup();
+    fixture.componentInstance.pending.set({ key: 'k', name: 'N', isOwn });
+    await fixture.whenStable();
+    button(label)?.click();
+    expect(announce).toHaveBeenCalledExactlyOnceWith(kind);
+  });
+
+  it('AC6 announces the restored entries and AC7 stays silent when it fails', async () => {
+    const { button, commits, announce } = await setup();
+    commits.restore.mockReturnValueOnce('failed');
+    button('Restaurar ocultos')?.click();
+    expect(announce).not.toHaveBeenCalled();
+    button('Restaurar ocultos')?.click();
+    expect(announce).toHaveBeenCalledExactlyOnceWith('restored');
   });
 });
