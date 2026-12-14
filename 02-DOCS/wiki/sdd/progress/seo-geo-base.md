@@ -43,10 +43,10 @@ slug: seo-geo-base
 - T011: PR #59.
 - T012: hecha (PR 12, `feature/seo-geo-base-12`). Perfil móvil, LCP 276-332 ms y CLS 0 en las cinco páginas (`check:perf` 6/6); `initial` 470,64 kB (aviso en 500). La medida sustituye las imágenes de terceros por 1 px: su peso no se mide. Controles: estilo, capas, compilación, 143 de `tools`, 1424 unitarios, `check:i18n`, `check:e2e` 357 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 342/342, `check:meta` (21 páginas), `check:ids`, `check:dup` verdes; `check:secrets` no ejecutado en local; `check-release` sale 1 solo por el titular; sin dependencias ni secretos; trazabilidad AC15. ~88 líneas. Sin revisor.
 - T012: PR #60. #58, #59 y #60 integradas.
-- T013: panel de tres revisores hecho (sin bloqueos), correcciones en `feature/seo-geo-base-fix` (PR #61, CI 12/12), registros en `reviews/` y `verifications/`. Decisiones del usuario (2026-12-14): nota de tipos de cambio en inglés y `dateModified` con la fecha de los datos. Falta la revisión en los validadores públicos.
+- T013: panel de tres revisores hecho (sin bloqueos), correcciones en `feature/seo-geo-base-fix` (PR #61, CI 12/12), registros en `reviews/` y `verifications/`. Decisiones del usuario (2026-12-14): nota de tipos de cambio en inglés y `dateModified` con la fecha de los datos.
+- PR #61 integrada. Validador público (2026-12-14, por el usuario): 0 en las cuatro páginas. **Feature cerrada.**
 
 ## Pendiente del usuario
 
 - Revisar los textos: tandas 3 y 4, notas de tipos en inglés (`fxNoteEn`) y privacidad (es y en).
 - Nombre y correo del titular (bloquea publicar).
-- Validadores públicos (cierre).

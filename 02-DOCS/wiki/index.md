@@ -134,6 +134,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Revisión de cierre: búsqueda, filtros y orden](sdd/reviews/search-filter-sort.md) | Tres rondas, 12 hallazgos (L122 a L133); L132 y L133 abiertos y aparcados por el usuario |
 | [Revisión de cierre: SEO y GEO base](sdd/reviews/seo-geo-base.md) | Sin bloqueos; siete correcciones y tres puntos aceptados |
 | [Verificación: SEO y GEO base](sdd/verifications/seo-geo-base-2026-12-14.md) | AC1 a AC22 en verde; faltan los validadores públicos |
+| [Verificación: SEO y GEO base, segunda pasada](sdd/verifications/seo-geo-base-2026-12-14-r2.md) | Validador público con 0 errores; feature cerrada |
 | [Progreso: clases CSS con BEM](sdd/progress/css-bem.md) | Integrado en `develop` (PR #18) |
 | [Sin sincronización de RSC](ftd/sin-knowledge-sync.md) | `/nueva-tarea` compara solo con `develop` |
 | [Documentar antes de la PR](ftd/orden-documentar.md) | Una sola PR por tarea y riesgo frente a `develop` |
