@@ -14,7 +14,9 @@ slug: seo-geo-base
 - Plan (ADR-062), tareas y `analyze`: hechos. Hallazgos de `analyze` (A1, A2, M1-M3) corregidos: son 13 PR.
 - A petición del usuario, en esta tarea no se lanza `/documentar` de OpenCode.
 - T001: hecha (PR 1, rama `feature/seo-geo-base`). Controles: pruebas `check:fast` verde (1395 unitarios, 107 de `tools`), `check:ids` verde; build de `check:fast` verde; seguridad sin dependencias, secretos ni entradas nuevas (`npm audit` no ejecutado); trazabilidad AC1, AC3. Sin revisor (tier 0 previsto; `rsc risk` no ejecutado).
-- Siguiente: T002 en `feature/seo-geo-base-2`.
+- T001: PR #48.
+- T002: hecha (PR 2, `feature/seo-geo-base-2`). Controles: `check:fast` verde (1395 unitarios, 129 de `tools`), `check:meta` verde (12 páginas); la puerta falla con entrada de más y con bot desbloqueado; sin dependencias ni secretos; trazabilidad AC1-AC4, AC14, AC16. Revisor tier 1: aprobada, 3 nits sin corregir (`check-site.mjs` 70 y 126; aviso `MODULE_TYPELESS_PACKAGE_JSON`, sin efecto). Supera 400 líneas (~510, 231 de pruebas); revisión en dos bloques.
+- Siguiente: T003 en `feature/seo-geo-base-3`.
 
 ## Pendiente del usuario
 

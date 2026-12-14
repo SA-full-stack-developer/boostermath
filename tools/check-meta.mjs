@@ -1,9 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { JSDOM } from 'jsdom';
+import { readPage } from './seo/read-page.mjs';
+import { readCatalog, SITE_ORIGIN } from './seo/site.mjs';
 
 const DIST = new URL('../dist/boostermath/browser/', import.meta.url);
-const HOME_URL = 'https://boostermath.com.es/';
+const HOME_URL = `${SITE_ORIGIN}/`;
 const HOME_TITLE = 'BoosterMath: precio real por sobre de productos TCG';
 const HOME_DESCRIPTION =
   'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.';
@@ -22,31 +24,9 @@ const EXPECTED = {
   },
 };
 
-const readPage = (path) => {
-  const { document } = new JSDOM(readFileSync(new URL(path, DIST), 'utf8')).window;
-  const attributes = (selector, name) =>
-    [...document.querySelectorAll(selector)].map((element) => element.getAttribute(name));
-  return {
-    lang: document.documentElement.lang,
-    title: [...document.querySelectorAll('head > title')].map((element) => element.textContent),
-    description: attributes('meta[name="description"]', 'content'),
-    canonical: attributes('link[rel="canonical"]', 'href'),
-    alternates: [...document.querySelectorAll('link[rel="alternate"]')]
-      .map((link) => `${link.getAttribute('hreflang')} ${link.getAttribute('href')}`)
-      .sort(),
-    'og:title': attributes('meta[property="og:title"]', 'content'),
-    'og:description': attributes('meta[property="og:description"]', 'content'),
-    'og:url': attributes('meta[property="og:url"]', 'content'),
-    robots: attributes('meta[name="robots"]', 'content'),
-  };
-};
+const readHtml = (path) => readFileSync(new URL(path, DIST), 'utf8');
 
-const readData = (file) =>
-  JSON.parse(readFileSync(new URL(`../public/data/${file}`, import.meta.url), 'utf8'));
-const games = readData('games.json').map((game) => ({
-  ...game,
-  expansions: game.expansions.map(readData),
-}));
+const games = readCatalog();
 const catalogPages = games.flatMap((game) => [
   {
     path: `juegos/${game.id}/`,
@@ -67,8 +47,8 @@ const catalogPages = games.flatMap((game) => [
 const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
   const file = `${path}index.html`;
   if (!existsSync(new URL(file, DIST))) return [`${file}: missing`];
-  const page = readPage(file);
-  const html = readFileSync(new URL(file, DIST), 'utf8');
+  const html = readHtml(file);
+  const page = readPage(html);
   const { document } = new JSDOM(html).window;
   const headings = [...document.querySelectorAll('h1')].map((item) => item.textContent.trim());
   const listed = [...document.querySelectorAll('main li h2, main li a > b')].map((item) =>
@@ -105,14 +85,14 @@ const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
 const findRepeated = (name) => {
   const values = ['index.html', ...catalogPages.map(({ path }) => `${path}index.html`)]
     .filter((file) => existsSync(new URL(file, DIST)))
-    .map((file) => readPage(file)[name][0]);
+    .map((file) => readPage(readHtml(file))[name][0]);
   return values
     .filter((value, index) => values.indexOf(value) !== index)
     .map((value) => `repeated ${name}: "${value}"`);
 };
 
 const homeProblems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
-  const actual = readPage(path);
+  const actual = readPage(readHtml(path));
   return Object.keys(expected)
     .filter((name) => !isDeepStrictEqual(actual[name], expected[name]))
     .map(
