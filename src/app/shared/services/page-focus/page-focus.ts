@@ -10,7 +10,10 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { distinctUntilChanged, filter, map, skip } from 'rxjs';
+import { distinctUntilChanged, filter } from 'rxjs';
+
+const INITIAL_NAVIGATION_ID = 1;
+const pathOf = ({ urlAfterRedirects }: NavigationEnd) => urlAfterRedirects.split(/[?#]/)[0];
 
 @Service()
 export class PageFocus {
@@ -34,9 +37,8 @@ export class PageFocus {
     this._router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
-        map(({ urlAfterRedirects }) => urlAfterRedirects.split(/[?#]/)[0]),
-        distinctUntilChanged(),
-        skip(1),
+        distinctUntilChanged((previous, current) => pathOf(previous) === pathOf(current)),
+        filter(({ id }) => id > INITIAL_NAVIGATION_ID),
         takeUntilDestroyed(this._destroyRef),
       )
       .subscribe(() =>

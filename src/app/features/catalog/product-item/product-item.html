@@ -78,7 +78,8 @@
         }
         @case ('reference') {
           <b class="product-item__amount">{{
-            'catalog.product.percent' | translate: { percent: offer.percentOverPvp | appPercent }
+            'catalog.product.percent'
+              | translate: { percent: offer.percentOverPvp | appPercent: interfaceLanguage() }
           }}</b>
           <small class="product-item__hint">{{ 'catalog.product.overPvp' | translate }}</small>
         }

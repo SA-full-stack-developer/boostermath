@@ -106,6 +106,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: idioma y accesibilidad](sdd/specs/i18n-a11y.md) | Foco, anuncios, formato por idioma y auditoría que faltan (aprobada en piloto automático) |
 | [Plan: idioma y accesibilidad](sdd/plans/i18n-a11y.md) | Foco al título al cambiar de página, región de anuncios propia, porcentaje por idioma, comprobación de idiomas sobre plantillas y auditoría por pantalla; tres partes, cuatro PR (aprobado en piloto automático; ADR-061) |
 | [Análisis: idioma y accesibilidad](sdd/analysis/i18n-a11y.md) | Contraste previo a implementar (GATE: PASS en la segunda pasada; 1 LOW abierto) |
+| [Revisión manual: idioma y accesibilidad](sdd/verifications/i18n-a11y-manual.md) | Lista por pantalla y diálogo que rellena una persona (AC11); pendiente |
+| [Verificación: idioma y accesibilidad](sdd/verifications/i18n-a11y-2026-12-14.md) | Cierre del 2026-12-14: FAIL solo por la revisión manual pendiente (AC11) |
 | [Spec: exportar e importar](sdd/specs/import-export.md) | Copia de los datos en un archivo, importación validada y restablecer (aprobada; ADR-060) |
 | [Plan: exportar e importar](sdd/plans/import-export.md) | Snapshot en memoria, funciones puras y un solo `saveAll`; validador único para archivos nuevos y antiguos; ocho pasos (aprobado en piloto automático; P6: opción A) |
 | [Análisis: exportar e importar](sdd/analysis/import-export.md) | Contraste de constitución, spec, plan y tareas (GATE: PASS en la segunda pasada; 1 MEDIUM abierto) |

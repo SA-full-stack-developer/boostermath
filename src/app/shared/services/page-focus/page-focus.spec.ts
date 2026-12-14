@@ -1,6 +1,7 @@
 import { ApplicationRef, Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { NEVER } from 'rxjs';
 import { PageFocus } from './page-focus';
 
 @Component({ template: '' })
@@ -17,7 +18,10 @@ describe('PageFocus', () => {
   const setup = (platform = 'browser') => {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([{ path: '**', component: Blank }]),
+        provideRouter([
+          { path: 'slow', component: Blank, canMatch: [() => NEVER] },
+          { path: '**', component: Blank },
+        ]),
         { provide: PLATFORM_ID, useValue: platform },
       ],
     });
@@ -27,7 +31,7 @@ describe('PageFocus', () => {
       await router.navigateByUrl(url);
       await TestBed.inject(ApplicationRef).whenStable();
     };
-    return { pageFocus, go };
+    return { pageFocus, router, go };
   };
 
   afterEach(() => {
@@ -72,6 +76,15 @@ describe('PageFocus', () => {
     expect(document.activeElement?.textContent).toBe('Página');
     await go('/a');
     expect(focus).toHaveBeenCalledTimes(2);
+  });
+
+  it('AC4 moves the focus when another navigation cancels the first one', async () => {
+    add('<main><h1>Página</h1></main>');
+    const { pageFocus, router, go } = setup();
+    pageFocus.watchNavigation();
+    void router.navigateByUrl('/slow');
+    await go('/b');
+    expect(document.activeElement).toBe(document.querySelector('h1'));
   });
 
   it('AC4 retries once when the title is not there yet', async () => {

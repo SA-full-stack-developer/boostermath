@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { TranslateService } from '@ngx-translate/core';
+import { Announcer } from '@shared/services/announcer/announcer';
 import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
 import { firstValueFrom } from 'rxjs';
@@ -44,6 +45,7 @@ describe('ExpansionForm', () => {
       ],
     });
     await firstValueFrom(TestBed.inject(TranslateService).use('es'));
+    const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
     const fixture = TestBed.createComponent(ExpansionForm);
     fixture.componentRef.setInput('gameId', 'pokemon');
     fixture.componentRef.setInput('expansion', expansion);
@@ -77,7 +79,7 @@ describe('ExpansionForm', () => {
       element.querySelector('form')?.dispatchEvent(new Event('submit'));
       await fixture.whenStable();
     };
-    return { element, editor, router, closed, input, write, press, pickGame, send };
+    return { element, editor, router, closed, announce, input, write, press, pickGame, send };
   };
 
   it('adds and removes releases by index', async () => {
@@ -95,6 +97,12 @@ describe('ExpansionForm', () => {
     expect(input('Región 1').value).toBe('JP');
     expect(element.querySelectorAll('input[type="date"]')).toHaveLength(2);
     expect(input('Región 3')).toBeUndefined();
+  });
+
+  it('AC6 announces the saved expansion', async () => {
+    const { announce, send } = await render(OWN);
+    await send();
+    expect(announce).toHaveBeenCalledExactlyOnceWith('saved');
   });
 
   it('trims name, series and region when it saves', async () => {

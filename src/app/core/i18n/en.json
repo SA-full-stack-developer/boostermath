@@ -205,7 +205,7 @@
       "perPack": "{{price}} €/booster",
       "atPvp": "at RRP",
       "atShop": "at your price",
-      "percent": "{{percent}} %",
+      "percent": "{{percent}}%",
       "overPvp": "over RRP",
       "ask": "Enter a price to calculate",
       "invalid": "Invalid price. Example: 17,99",
