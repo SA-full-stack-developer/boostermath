@@ -14,8 +14,9 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'e2e', testIgnore: /a11y\.spec\.ts/ },
+    { name: 'e2e', testIgnore: [/a11y\.spec\.ts/, /perf\.spec\.ts/] },
     { name: 'a11y', testMatch: /a11y\.spec\.ts/ },
+    { name: 'perf', testMatch: /perf\.spec\.ts/, fullyParallel: false, workers: 1 },
   ],
   webServer: {
     command: `node tools/preview-server.mjs ${PORT}`,

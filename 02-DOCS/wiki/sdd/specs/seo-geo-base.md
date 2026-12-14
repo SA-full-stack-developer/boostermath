@@ -6,7 +6,7 @@ tags: [sdd, spec]
 timestamp: 2026-12-14T18:00:00Z
 topic: sdd
 slug: seo-geo-base
-branch: feature/seo-geo-base-11
+branch: feature/seo-geo-base-12
 status: approved
 ---
 

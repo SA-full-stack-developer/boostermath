@@ -24,6 +24,7 @@
     "check:i18n": "node tools/check-i18n.mjs",
     "check:e2e": "ng build && playwright test --project=e2e",
     "check:a11y": "ng build && playwright test --project=a11y",
+    "check:perf": "ng build && playwright test --project=perf",
     "check:meta": "npm run build:site && node tools/check-meta.mjs && node tools/check-site.mjs",
     "check:secrets": "node tools/check-secrets.mjs",
     "check:ids": "node tools/check-catalog-ids.mjs",

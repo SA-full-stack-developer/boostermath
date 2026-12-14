@@ -1,0 +1,84 @@
+import { Page, expect } from '@playwright/test';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { CATALOG_PAGE, test } from './support/backup';
+
+const REPORT = 'test-results/perf.json';
+const MAX_LCP = 2500;
+const MAX_CLS = 0.1;
+const PAGES = ['/', '/juegos/pokemon/', CATALOG_PAGE, '/calculadora/', '/metodologia/'];
+
+test.use({
+  viewport: { width: 412, height: 823 },
+  deviceScaleFactor: 1.75,
+  isMobile: true,
+  hasTouch: true,
+});
+
+const measure = async (page: Page, path: string) => {
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await session.send('Network.enable');
+  await session.send('Network.emulateNetworkConditions', {
+    offline: false,
+    latency: 150,
+    downloadThroughput: 1_600_000 / 8,
+    uploadThroughput: 750_000 / 8,
+  });
+  await page.addInitScript(() => {
+    const vitals = { lcp: 0, cls: 0 };
+    Object.assign(window, { vitals });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) vitals.lcp = entry.startTime;
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        const shift = entry as PerformanceEntry & { value: number; hadRecentInput: boolean };
+        if (!shift.hadRecentInput) vitals.cls += shift.value;
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto(path, { waitUntil: 'load' });
+  await page.waitForTimeout(1000);
+  return page.evaluate(() => ({
+    ...(window as unknown as { vitals: { lcp: number; cls: number } }).vitals,
+    load: performance.getEntriesByType('navigation')[0].duration,
+  }));
+};
+
+const report = (path: string, vitals: object) => {
+  const previous = existsSync(REPORT) ? JSON.parse(readFileSync(REPORT, 'utf8')) : {};
+  mkdirSync('test-results', { recursive: true });
+  writeFileSync(REPORT, JSON.stringify({ ...previous, [path]: vitals }, null, 2));
+};
+
+for (const path of PAGES) {
+  test(`loads ${path} fast and without shifting on a phone`, async ({ page }) => {
+    const vitals = await measure(page, path);
+    report(path, vitals);
+    expect(vitals.lcp).toBeGreaterThan(0);
+    expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(MAX_LCP);
+    expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
+  });
+}
+
+test('notices a slow page whose content jumps', async ({ page }) => {
+  await page.route('**/metodologia/', async (route) => {
+    const response = await route.fetch();
+    const body = await response.text();
+    await new Promise((resolve) => setTimeout(resolve, MAX_LCP));
+    await route.fulfill({
+      response,
+      body: body.replace(
+        '</body>',
+        `<script>addEventListener('load', () => setTimeout(() => {
+          const block = document.createElement('div');
+          block.style.height = '400px';
+          document.body.prepend(block);
+        }, 100))</script></body>`,
+      ),
+    });
+  });
+  const vitals = await measure(page, '/metodologia/');
+  expect(vitals.lcp).toBeGreaterThan(MAX_LCP);
+  expect(vitals.cls).toBeGreaterThan(MAX_CLS);
+});
