@@ -49,13 +49,14 @@ Detalle completo en [App actual](app-actual.md) §10.
 /                              es · inicio
 /juegos/:game                  es · hub de juego
 /juegos/:game/:expansion       es · ficha de expansión
+/calculadora                   es
 /glosario                      es
 /faq                           es
 /metodologia                   es
 /sobre                         es
 ```
 
-La ruta `/calculadora` prevista en ADR-021 queda diferida a `seo-geo-base` (ADR-058): en `tools` la calculadora y el conversor son un panel transversal sin ruta propia. Si se recupera, se añade aquí y al `sitemap`.
+`/calculadora` muestra la misma calculadora y conversor que el panel transversal de herramientas, con el mismo borrador (ADR-058).
 
 ### 3.2 Privadas (`noindex`)
 
@@ -206,7 +207,7 @@ Medidas:
 | Fase | Entregable |
 | --- | --- |
 | 1 | Prerender, rutas, metadatos, canonical, JSON-LD, sitemap, robots, noindex, CWV |
-| 1 | Calculadora (ruta diferida a `seo-geo-base`, ADR-058) y fichas de juego/expansión indexables |
+| 1 | Calculadora (`/calculadora`, ADR-058) y fichas de juego/expansión indexables |
 | 2 | Glosario, FAQ y metodología ampliados |
 | 2 | Guías y comparativas con intención de búsqueda |
 | 2 | Enlaces internos y actualización editorial |

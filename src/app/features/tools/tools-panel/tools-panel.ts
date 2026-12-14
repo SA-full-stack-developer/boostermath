@@ -4,30 +4,17 @@ import { RATE_CURRENCIES, RateCurrency, parseRate } from '@core/data/rates/rates
 import { formatRate } from '@core/domain/pricing/price-format';
 import { keptText } from '@core/utils/kept-text';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
 import { FieldError } from '@shared/ui/form/field-error/field-error';
 import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice';
-import { SelectField } from '@shared/ui/form/select-field/select-field';
-import { TextField } from '@shared/ui/form/text-field/text-field';
-import { StatusTag } from '@shared/ui/status-tag/status-tag';
 import { ToolsEditor } from '../tools-editor';
-import { rateRules, toolsRules } from '../tools.types';
+import { rateRules } from '../tools.types';
+import { ToolsCalculator } from '../tools-calculator/tools-calculator';
 
 @Component({
   selector: 'app-tools-panel',
-  imports: [
-    AmountPipe,
-    FieldError,
-    FormField,
-    FormModal,
-    SaveNotice,
-    SelectField,
-    StatusTag,
-    TextField,
-    TranslatePipe,
-  ],
+  imports: [FieldError, FormField, FormModal, SaveNotice, ToolsCalculator, TranslatePipe],
   templateUrl: './tools-panel.html',
   styleUrl: './tools-panel.scss',
 })
@@ -37,14 +24,6 @@ export class ToolsPanel {
   protected readonly editor = inject(ToolsEditor);
   private readonly _announcer = inject(Announcer);
   protected readonly currencies = RATE_CURRENCIES;
-  protected readonly entry = form(this.editor.draft, toolsRules);
-  protected readonly expansions = computed(() => {
-    const options = this.editor.expansions();
-    return {
-      ids: options.map(({ id }) => id),
-      labels: Object.fromEntries(options.map(({ id, label }) => [id, label])),
-    };
-  });
 
   private readonly _rateTexts = linkedSignal<
     Record<RateCurrency, number>,

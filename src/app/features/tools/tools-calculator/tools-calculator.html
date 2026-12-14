@@ -1,0 +1,46 @@
+<h3 class="tools-calculator__heading">{{ 'tools.calculator.heading' | translate }}</h3>
+<div class="tools-calculator__fields">
+  <app-select-field
+    class="tools-calculator__wide"
+    [label]="'tools.calculator.expansion' | translate"
+    [options]="expansions().ids"
+    [labels]="expansions().labels"
+    [value]="editor.expansionId()"
+    (valueChange)="editor.expansionId.set($event)"
+  />
+  @let limits = editor.limits();
+  <p class="tools-calculator__limits">
+    {{ 'tools.calculator.ideal' | translate }} {{ limits.ideal | appAmount }}
+    {{ 'common.euro' | translate }} · {{ 'tools.calculator.max' | translate }}
+    {{ limits.max | appAmount }} {{ 'common.euro' | translate }}
+  </p>
+  <app-text-field [label]="'tools.calculator.packs' | translate" [formField]="entry.packs" />
+  <app-text-field [label]="'tools.calculator.price' | translate" [formField]="entry.price" />
+</div>
+<p class="tools-calculator__result" role="status">
+  @let calculation = editor.calculation();
+  @if (calculation?.kind === 'per-pack') {
+    <span>
+      {{ calculation.pricePerPack | appAmount }} {{ 'tools.calculator.perPack' | translate }}
+    </span>
+    @if (calculation.verdict) {
+      <app-status-tag [verdict]="calculation.verdict" />
+    }
+  }
+</p>
+
+<h3 class="tools-calculator__heading">{{ 'tools.converter.heading' | translate }}</h3>
+<div class="tools-calculator__fields">
+  <app-text-field [label]="'tools.converter.amount' | translate" [formField]="entry.amount" />
+  <app-select-field
+    [label]="'tools.converter.currency' | translate"
+    [options]="currencies"
+    [formField]="entry.currency"
+  />
+</div>
+<p class="tools-calculator__result" role="status">
+  @let euros = editor.conversion();
+  @if (euros !== null) {
+    {{ euros | appAmount }} {{ 'common.euro' | translate }}
+  }
+</p>

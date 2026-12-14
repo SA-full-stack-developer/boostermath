@@ -27,10 +27,14 @@ slug: seo-geo-base
 - T005: hecha (PR 5, `feature/seo-geo-base-5`). Controles: `check:fast` verde (1403 unitarios, 130 de `tools`), `check:meta` verde (16 páginas), `check:i18n` verde, `check:e2e` 338/339 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 312/312; sin dependencias ni secretos; trazabilidad AC17-AC19 (AC19 completo en PR 8). Sin revisor. Fuera de «Ficheros»: `core/seo/page-links.ts`, `info-page.ts`, `product-edit.spec.ts` (`listitem` acotado a `main`). ~405 líneas, sin partir. Una vez, `route.fetch: Test ended` en `product-copy-move` a 360 px (intermitente, no repetido).
 - T005: PR #52. #51 con 12/12 en verde.
 - T006: hecha (PR 6, `feature/seo-geo-base-6`). Controles: `check:fast` verde (1403 unitarios, 133 de `tools`), `check:meta` verde (20 páginas), `check:i18n` verde (529 claves), `check:e2e` 347 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 336/336, `check-release` sale 1 solo por el titular; sin dependencias ni secretos; trazabilidad AC17-AC19, AC21, AC22. Sin revisor. ~440 líneas (textos y pruebas), sin partir.
-- Siguiente: revisión de los textos por el usuario antes de la tanda 3.
+- Tanda 2 integrada (#51, #52, #53). Imagen y textos de la tanda 2 aprobados por el usuario (2026-12-14). El usuario pidió la tanda 3 en piloto automático, parando al terminarla.
+- T007: hecha (PR 7, `feature/seo-geo-base-7`). Controles: `check:fast` verde (1403 unitarios, 133 de `tools`), `check:e2e` 347 (falla `calendar.spec.ts:140`, previo en Windows; una vez `marks.spec.ts:642` con `ERR_CONNECTION_REFUSED`, no repetido), `check:a11y` 336/336; `npm audit` no ejecutado; sin dependencias ni secretos; trazabilidad AC20. Sin revisor. Fuera de «Ficheros»: `shared/styles/_mixins.scss` (`section-heading`).
+
+- T007: PR #54.
+- T008: hecha (PR 8, `feature/seo-geo-base-8`). Controles: `check:fast` verde (1403 unitarios, 133 de `tools`), `check:meta` verde (21 páginas), `check:i18n` verde (542 claves), `check:e2e` 352 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 342/342; sin dependencias ni secretos; `npm audit` no ejecutado; trazabilidad AC17-AC20, AC22. Revisor tier 1: un should-fix (el formulario publicado borraba lo escrito antes de hidratar), corregido en `shared/ui/form/field-control` con prueba roja y luego verde, y 2 nits; segunda ronda con `finding-verifier`: corregido. Borde aceptado: volver a la primera opción de un orden guardado antes de hidratar no se adopta. 13 ficheros (límite 12), ~315 líneas, sin partir. Fuera de «Ficheros»: `field-control.ts`, `shared/ui/text-sections`, `info-page`.
 
 ## Pendiente del usuario
 
-- Revisar los textos (tandas 2 y 3).
+- Revisar los textos (tanda 3).
 - Nombre y correo del titular (bloquea publicar).
 - Validadores públicos (cierre).

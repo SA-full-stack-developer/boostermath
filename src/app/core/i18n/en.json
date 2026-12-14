@@ -74,6 +74,7 @@
     "seeAlso": "See also",
     "footer": {
       "label": "Information",
+      "calculator": "Calculator",
       "glossary": "Glossary",
       "faq": "Frequently asked questions",
       "methodology": "Methodology",
@@ -859,6 +860,36 @@
     }
   },
   "tools": {
+    "page": {
+      "meta": {
+        "title": "Price per booster pack calculator | BoosterMath",
+        "description": "Work out the price per pack of a TCG product, see whether it is expensive or cheap for its expansion and convert other currencies to euros."
+      },
+      "title": "Price per pack calculator",
+      "intro": "Divide the price of a product by its packs and compare the result with the limits of its expansion. It also converts amounts in other currencies to euros.",
+      "use": "Run your numbers",
+      "sections": [
+        {
+          "heading": "How to work out the price per pack",
+          "paragraphs": [
+            "Choose an expansion and type how many packs the product has and what it costs in euros. You will see the price per pack and the verdict for that expansion’s Ideal and Maximum limits.",
+            "Here the price is only divided by the packs: extras are not deducted."
+          ]
+        },
+        {
+          "heading": "How to convert to euros",
+          "paragraphs": [
+            "Type an amount and choose its currency: yuan, yen, won, Taiwan dollars or Hong Kong dollars. The app’s exchange rates are used, which you can change in the Tools panel."
+          ]
+        },
+        {
+          "heading": "The same calculator as the panel",
+          "paragraphs": [
+            "What you type here also shows in the Tools panel, and the other way round. It is kept when you change page, until you reload."
+          ]
+        }
+      ]
+    },
     "calculator": {
       "heading": "Price per pack",
       "expansion": "Expansion",

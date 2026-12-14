@@ -38,7 +38,7 @@ actualizado: 2026-12-13
 | ADR-018 | `productId` estable en lugar de nombre como clave | aprobada |
 | ADR-019 | Base de datos de fase 2 | abierta |
 | ADR-020 | App antigua solo en `old/`, fuera de la build | aprobada |
-| ADR-021 | Prerender/SSG para rutas públicas | aprobada; `/calculadora` diferida por ADR-058 |
+| ADR-021 | Prerender/SSG para rutas públicas | aprobada; `/calculadora` publicada en `seo-geo-base` (ADR-058) |
 | ADR-022 | Política de bots de IA | aprobada |
 | ADR-023 | Documentación canónica en `02-DOCS` | aprobada |
 | ADR-024 | Alcance de `bootstrap` | aprobada |
@@ -75,7 +75,7 @@ actualizado: 2026-12-13
 | ADR-055 | `core/data` por tema, no por tipo de fichero | aprobada |
 | ADR-056 | `jscpd` comprueba el código repetido (`check:dup`) | aprobada |
 | ADR-057 | Tipos de cambio únicos y unión de los ya editados | aprobada |
-| ADR-058 | Herramientas en un panel transversal; `/calculadora` diferida | aprobada |
+| ADR-058 | Herramientas en un panel transversal; `/calculadora` publicada después | aprobada; cambiada 2026-12-14 |
 | ADR-059 | Copiar y mover un producto en una sola escritura de varias claves | aprobada |
 | ADR-060 | Importar combina en vez de reemplazar | aprobada |
 | ADR-061 | Foco al cambiar de página y anuncios propios, sin CDK | aprobada |
@@ -295,7 +295,7 @@ actualizado: 2026-12-13
 
 ## ADR-021 — Prerender/SSG para rutas públicas
 
-**Estado:** aprobada. ADR-058 difiere la ruta `/calculadora` a `seo-geo-base`.
+**Estado:** aprobada. ADR-058 difirió la ruta `/calculadora` a `seo-geo-base`, que la publica.
 
 **Contexto:** la app actual es una sola URL y depende de JavaScript; los buscadores y muchos agentes de IA no ven el contenido.
 
@@ -986,9 +986,11 @@ actualizado: 2026-12-13
 
 ---
 
-## ADR-058 — Herramientas en un panel transversal; `/calculadora` diferida
+## ADR-058 — Herramientas en un panel transversal; `/calculadora` publicada después
 
 **Estado:** aprobada (2026-12-12), con la [spec](specs/tools.md) (P1 y P5) y el [plan](plans/tools.md). Difiere una parte de ADR-021.
+
+**Cambio (2026-12-14), con la [spec](specs/seo-geo-base.md) y el [plan](plans/seo-geo-base.md) de `seo-geo-base`:** `/calculadora/` entra. Es una página pública prerenderizada (`features/tools/calculator-page`) que usa la misma calculadora que el panel (`ToolsCalculator`) y el mismo borrador; no edita tipos de cambio. El panel no cambia. Sustituye en la decisión y en las consecuencias lo relativo a la falta de ruta.
 
 **Contexto:** ADR-021 y [SEO/GEO](../product/seo-geo.md) §3.1 preveían una página pública `/calculadora`. El usuario pide que la calculadora y el conversor sean transversales: un botón «Herramientas» en la cabecera abre un panel sobre la página, montado una sola vez en el armazón de la app.
 

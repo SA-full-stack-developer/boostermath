@@ -53,7 +53,11 @@ export const routes: Routes = [
     path,
     data: { key },
     loadComponent: () =>
-      import('@features/info/info-page/info-page').then((module) => module.InfoPage),
+      key === 'calculator'
+        ? import('@features/tools/calculator-page/calculator-page').then(
+            (module) => module.CalculatorPage,
+          )
+        : import('@features/info/info-page/info-page').then((module) => module.InfoPage),
   })),
   {
     path: '**',

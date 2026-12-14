@@ -1,0 +1,30 @@
+@use 'mixins';
+
+.tools-calculator__heading {
+  @include mixins.section-heading;
+}
+
+.tools-calculator__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-small);
+  align-items: start;
+}
+
+.tools-calculator__wide,
+.tools-calculator__limits {
+  grid-column: 1 / -1;
+}
+
+.tools-calculator__limits {
+  @include mixins.muted-small;
+
+  margin: 0;
+}
+
+.tools-calculator__result {
+  @include mixins.wrap-row($align: baseline);
+
+  margin: var(--space-small) 0;
+  font-weight: var(--font-weight-semibold);
+}

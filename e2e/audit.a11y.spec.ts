@@ -203,6 +203,7 @@ const screens: Screen[] = [
   },
   { name: 'news', path: '/news', title: (t) => t('news.page.metaTitle'), content: 'Mi tienda' },
   { name: 'data', path: '/data', title: (t) => t('data.page.metaTitle') },
+  { name: 'calculator', path: '/calculadora/', title: (t) => t('tools.page.meta.title') },
   { name: 'glossary', path: '/glosario/', title: (t) => t('pages.glossary.meta.title') },
   { name: 'faq', path: '/faq/', title: (t) => t('pages.faq.meta.title') },
   {

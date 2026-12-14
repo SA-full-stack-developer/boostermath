@@ -6,11 +6,12 @@ import { pageLinks } from '@core/seo/page-links';
 import { SeoService } from '@core/seo/seo.service';
 import { SITE_PAGES } from '@core/seo/site-pages';
 import { TranslatePipe } from '@ngx-translate/core';
+import { TextSections } from '@shared/ui/text-sections/text-sections';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 
 @Component({
   selector: 'app-info-page',
-  imports: [RouterLink, TranslatePipe, UpdatedDate],
+  imports: [RouterLink, TextSections, TranslatePipe, UpdatedDate],
   templateUrl: './info-page.html',
 })
 export class InfoPage {
