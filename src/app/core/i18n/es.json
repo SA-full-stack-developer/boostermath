@@ -73,6 +73,9 @@
     "updated": "Actualizado el",
     "seeAlso": "Ver también",
     "footer": {
+      "label": "Información",
+      "glossary": "Glosario",
+      "faq": "Preguntas frecuentes",
       "methodology": "Metodología",
       "about": "Sobre BoosterMath"
     }
@@ -100,6 +103,152 @@
     }
   },
   "pages": {
+    "glossary": {
+      "meta": {
+        "title": "Glosario: términos de BoosterMath",
+        "description": "Qué significan sobre, precio por sobre, PVP, extras, veredicto, hallazgo y los demás términos que usa BoosterMath."
+      },
+      "title": "Glosario",
+      "intro": "Los términos que usa BoosterMath y lo que significa cada uno dentro de la aplicación.",
+      "sections": [
+        {
+          "heading": "TCG (juego de cartas coleccionables)",
+          "paragraphs": [
+            "Siglas en inglés de «trading card game», juego de cartas coleccionables. El catálogo de BoosterMath se ordena por juego y, dentro de cada juego, por expansión."
+          ]
+        },
+        {
+          "heading": "Expansión",
+          "paragraphs": [
+            "Colección de un juego que agrupa sus productos. Cada expansión tiene su propia página y sus propios límites Ideal y Máximo."
+          ]
+        },
+        {
+          "heading": "Sobre",
+          "paragraphs": [
+            "Paquete de cartas que viene dentro de un producto. El número de sobres es la cifra entre la que se reparte el precio."
+          ]
+        },
+        {
+          "heading": "Precio por sobre",
+          "paragraphs": [
+            "Lo que cuesta cada sobre de un producto: su precio menos el valor de los extras, dividido entre el número de sobres."
+          ]
+        },
+        {
+          "heading": "PVP",
+          "paragraphs": [
+            "Precio de venta al público anotado en un producto. Si no escribes un precio de tienda, el cálculo de la ficha usa el PVP en euros."
+          ]
+        },
+        {
+          "heading": "Extras de un producto",
+          "paragraphs": [
+            "Lo que trae además de los sobres, como una carta promocional, fundas o una figura. Cada extra tiene un valor anotado que se puede descontar del precio."
+          ]
+        },
+        {
+          "heading": "Ideal y Máximo",
+          "paragraphs": [
+            "Los dos límites de precio por sobre de una expansión. Puedes cambiarlos en la página de la expansión y se guardan en tu navegador."
+          ]
+        },
+        {
+          "heading": "Veredicto",
+          "paragraphs": [
+            "La etiqueta «Compra», «Aceptable» o «Caro» que resulta de comparar el precio por sobre con los límites de la expansión. Un producto sin sobres se compara con su PVP."
+          ]
+        },
+        {
+          "heading": "Hallazgo",
+          "paragraphs": [
+            "Precio que has visto en una tienda y que anotas en un producto, con la tienda, el idioma y, si quieres, un enlace y observaciones. Puedes marcarlo como no disponible y, si cambias su precio, el anterior pasa a su historial."
+          ]
+        },
+        {
+          "heading": "Favorito, wishlist y obtenido",
+          "paragraphs": [
+            "Marcas que puedes poner a un producto. Cada una tiene su propia lista, a los favoritos puedes darles prioridad y los obtenidos se muestran aparte en la página de su expansión."
+          ]
+        },
+        {
+          "heading": "Tipo de cambio",
+          "paragraphs": [
+            "Unidades de una moneda que equivalen a 1 euro. Sirve para pasar a euros los precios en yuanes, yenes, wones y dólares de Taiwán o de Hong Kong."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "meta": {
+        "title": "Preguntas frecuentes sobre BoosterMath",
+        "description": "Respuestas sobre cómo escribir precios, anotar ofertas de tiendas, dónde se guardan tus datos y cómo llevarlos a otro navegador."
+      },
+      "title": "Preguntas frecuentes",
+      "intro": "Respuestas sobre lo que puedes hacer con BoosterMath y lo que ocurre con tus datos.",
+      "sections": [
+        {
+          "heading": "¿Necesito una cuenta?",
+          "paragraphs": [
+            "No. Puedes usar BoosterMath sin registrarte: lo que escribes y marcas se guarda en tu navegador."
+          ]
+        },
+        {
+          "heading": "¿De dónde salen los precios?",
+          "paragraphs": [
+            "El PVP de los productos del catálogo se publica junto con la aplicación. Los precios de tienda los escribes tú: BoosterMath no los lee de ninguna web."
+          ]
+        },
+        {
+          "heading": "¿Cómo escribo un precio?",
+          "paragraphs": [
+            "Con coma para los decimales, por ejemplo 17,99, también si usas la aplicación en inglés."
+          ]
+        },
+        {
+          "heading": "¿Qué precio se usa si no escribo ninguno?",
+          "paragraphs": [
+            "En un producto con sobres, la ficha calcula con su PVP en euros y lo indica con «al PVP». Si el producto no tiene PVP, pide que escribas un precio."
+          ]
+        },
+        {
+          "heading": "¿Cómo guardo un precio que he visto en una tienda?",
+          "paragraphs": [
+            "En la ficha del producto, abre «Hallazgos» y pulsa «Añadir hallazgo». Puedes anotar la tienda, el precio, el idioma, un enlace y observaciones."
+          ]
+        },
+        {
+          "heading": "¿Puedo añadir productos que no están en el catálogo?",
+          "paragraphs": [
+            "Sí. Puedes crear juegos, expansiones y productos propios, además de editar los del catálogo. Se guardan en tu navegador y solo se ven en él."
+          ]
+        },
+        {
+          "heading": "¿Cómo paso mis datos a otro navegador o dispositivo?",
+          "paragraphs": [
+            "En la página Datos, pulsa «Exportar todo» para descargar un archivo y, en el otro navegador, pulsa «Importar archivo». La importación combina el archivo con lo que ya haya y antes de confirmar te muestra un resumen."
+          ]
+        },
+        {
+          "heading": "¿Qué pasa si borro los datos del navegador?",
+          "paragraphs": [
+            "Se pierde lo que habías escrito y marcado. Si exportaste una copia antes, puedes importarla desde la página Datos."
+          ]
+        },
+        {
+          "heading": "¿Se actualizan solos los tipos de cambio?",
+          "paragraphs": [
+            "No. El catálogo trae unos tipos de referencia y puedes escribir los tuyos en el panel Herramientas."
+          ]
+        },
+        {
+          "heading": "¿Puedo cambiar de idioma?",
+          "paragraphs": [
+            "Sí, entre español e inglés, con los botones de la cabecera. La elección se guarda en tu navegador."
+          ]
+        }
+      ]
+    },
     "methodology": {
       "meta": {
         "title": "Cómo se calcula el precio por sobre | BoosterMath",

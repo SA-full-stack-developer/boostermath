@@ -81,6 +81,24 @@
   }
 </div>
 <router-outlet />
+<footer class="app__footer">
+  @let menu = footer();
+  <nav class="app__nav" [attr.aria-label]="menu.label">
+    <ul class="app__footer-list">
+      @for (link of menu.links; track link.path) {
+        <li>
+          <a
+            class="app__page-link"
+            [routerLink]="link.path"
+            routerLinkActive="app__page-link--active"
+            ariaCurrentWhenActive="page"
+            >{{ link.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+</footer>
 @defer (when isToolsOpen(); prefetch on idle) {
   @if (isToolsOpen()) {
     <app-tools-panel (closed)="isToolsOpen.set(false)" />
