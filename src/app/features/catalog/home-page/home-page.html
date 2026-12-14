@@ -6,6 +6,13 @@
       'home.page.continue' | translate: { name: expansion.name }
     }}</a>
   }
+  @let about = explain();
+  <p>{{ about.intro }}</p>
+  <app-updated-date [date]="updated()" />
+  <app-text-sections [sections]="about.sections" />
+  <p>
+    <a routerLink="/metodologia">{{ about.methodology }}</a>
+  </p>
   @if (catalog.games().length) {
     <h2 class="home-page__subtitle">{{ 'home.page.games' | translate }}</h2>
     <ul class="home-page__games">

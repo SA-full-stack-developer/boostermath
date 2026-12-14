@@ -92,6 +92,24 @@
       "games": "Elige un juego",
       "continue": "Seguir con {{name}}"
     },
+    "explain": {
+      "intro": "El precio por sobre es lo que te cuesta cada sobre de un producto. BoosterMath resta al precio el valor de los extras y divide el resultado entre el número de sobres.",
+      "sections": [
+        {
+          "heading": "Qué significa el veredicto",
+          "paragraphs": [
+            "Cada expansión tiene dos límites por sobre, Ideal y Máximo. «Compra»: el precio por sobre no pasa del punto medio entre los dos, sin superar el Máximo. «Aceptable»: pasa de ese punto, pero no del Máximo. «Caro»: supera el Máximo."
+          ]
+        },
+        {
+          "heading": "Límites",
+          "paragraphs": [
+            "Los precios se introducen a mano y pueden estar desfasados o equivocados. Los tipos de cambio son orientativos. El veredicto no es asesoramiento de compra ni de inversión."
+          ]
+        }
+      ],
+      "methodology": "Cómo se calcula, en detalle"
+    },
     "meta": {
       "title": "BoosterMath: precio real por sobre de productos TCG",
       "description": "BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre."

@@ -53,6 +53,7 @@ export type ExpansionInfo = Guarded<typeof isInfo>;
 export interface CatalogExpansion extends ExpansionInfo {
   revision: number;
   ratesNote: string;
+  updated?: string;
   products: (ProductFields & { id: string; hasExtras: boolean; asset: string })[];
   findings: Finding[];
 }
@@ -79,6 +80,7 @@ const isRawExpansion = isObjectOf(
     rev: isNumber,
     photos: isBoolean,
     fxNote: isString,
+    updated: isString,
     noex: isRecordOf(isBoolean),
     dates: isRecordOf(isString),
   },
@@ -98,6 +100,7 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
     ...readInfo(raw, gameId),
     revision: raw.rev ?? 1,
     ratesNote: raw.fxNote ?? '',
+    updated: raw.updated ?? '',
     products,
     findings: raw.finds.flatMap((finding) => {
       const product = products.find(({ name }) => name === finding.n);
@@ -105,6 +108,8 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
     }),
   };
 };
+
+export const latestUpdate = (dates: string[]) => [...dates].sort().at(-1) ?? '';
 
 const isRawGames = isArrayOf(
   isObjectOf(

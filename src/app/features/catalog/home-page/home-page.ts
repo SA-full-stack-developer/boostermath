@@ -8,23 +8,36 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { latestUpdate } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
+import { HOME_UPDATED } from '@core/seo/site-pages';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PageFocus } from '@shared/services/page-focus/page-focus';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { GameMark } from '@shared/ui/game-mark/game-mark';
+import { TextSections } from '@shared/ui/text-sections/text-sections';
+import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../catalog-editor';
 import { GameForm } from '../game-form/game-form';
 
 @Component({
   selector: 'app-home-page',
-  imports: [LoadErrorDialog, GameForm, GameMark, RouterLink, TranslatePipe, SaveNotice],
+  imports: [
+    LoadErrorDialog,
+    GameForm,
+    GameMark,
+    RouterLink,
+    TextSections,
+    TranslatePipe,
+    SaveNotice,
+    UpdatedDate,
+  ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -39,6 +52,13 @@ export class HomePage {
 
   protected readonly isCreating = signal(false);
   protected readonly outcome = new SaveOutcome();
+  protected readonly explain = computed(() => DICTIONARIES[this._language()].home.explain);
+  protected readonly updated = computed(() =>
+    latestUpdate([
+      HOME_UPDATED,
+      ...this.catalog.source().expansions.map(({ updated = '' }) => updated),
+    ]),
+  );
   protected readonly last = computed(() => {
     const { expansion } = this._library();
     return this.catalog

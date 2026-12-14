@@ -92,6 +92,24 @@
       "games": "Choose a game",
       "continue": "Continue with {{name}}"
     },
+    "explain": {
+      "intro": "The price per booster is what each booster in a product costs you. BoosterMath subtracts the value of the extras from the price and divides the result by the number of boosters.",
+      "sections": [
+        {
+          "heading": "What the verdict means",
+          "paragraphs": [
+            "Each expansion has two limits per booster, Ideal and Maximum. “Buy”: the price per booster does not exceed the midpoint between the two, never above the Maximum. “Acceptable”: it is above that point but not above the Maximum. “Expensive”: it is above the Maximum."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "Prices are typed by hand and may be outdated or wrong. Exchange rates are indicative. The verdict is not buying or investment advice."
+          ]
+        }
+      ],
+      "methodology": "How it is calculated, in detail"
+    },
     "meta": {
       "title": "BoosterMath: real price per TCG booster",
       "description": "BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster."
