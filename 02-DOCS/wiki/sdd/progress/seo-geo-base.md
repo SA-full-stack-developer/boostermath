@@ -13,7 +13,8 @@ slug: seo-geo-base
 - Spec aprobada por el usuario (2026-12-14): las 10 PR por tandas, parando tras cada una; `/calculadora` con calculadora y conversor.
 - Plan (ADR-062), tareas y `analyze`: hechos. Hallazgos de `analyze` (A1, A2, M1-M3) corregidos: son 13 PR.
 - A petición del usuario, en esta tarea no se lanza `/documentar` de OpenCode.
-- Siguiente: T001 (PR 1, rama `feature/seo-geo-base`).
+- T001: hecha (PR 1, rama `feature/seo-geo-base`). Controles: pruebas `check:fast` verde (1395 unitarios, 107 de `tools`), `check:ids` verde; build de `check:fast` verde; seguridad sin dependencias, secretos ni entradas nuevas (`npm audit` no ejecutado); trazabilidad AC1, AC3. Sin revisor (tier 0 previsto; `rsc risk` no ejecutado).
+- Siguiente: T002 en `feature/seo-geo-base-2`.
 
 ## Pendiente del usuario
 
