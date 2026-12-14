@@ -11,6 +11,7 @@ import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-
 import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { DayPipe } from '@shared/pipes/day.pipe';
+import { Confirmation } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { GameMark } from '@shared/ui/game-mark/game-mark';
 import { Picture } from '@shared/ui/picture/picture';
@@ -81,15 +82,15 @@ export class GamePage {
   }
 
   protected async hide(id: string) {
-    await this._finish(this.editor.hideGame(id));
+    await this._finish(this.editor.hideGame(id), 'hidden');
   }
 
   protected async delete(id: string) {
-    await this._finish(this.editor.deleteGame(id));
+    await this._finish(this.editor.deleteGame(id), 'deleted');
   }
 
-  private async _finish(result: SaveResult) {
+  private async _finish(result: SaveResult, done: Confirmation) {
     this.dialog.set(null);
-    if (this.outcome.settle(result)) await this._router.navigate(['/']);
+    if (this.outcome.settle(result, done)) await this._router.navigate(['/']);
   }
 }

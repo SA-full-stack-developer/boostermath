@@ -6,6 +6,7 @@ import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { Finding } from '@core/data/finding/finding';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { TranslateService } from '@ngx-translate/core';
+import { Announcer } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { catalogOf, expansionOf } from '@testing/catalog-fixture';
@@ -56,7 +57,8 @@ describe('ProductPanel', () => {
     await store.whenLoaded();
     const fixture = TestBed.createComponent(ProductPanel);
     const product = store.view(EXPANSION).products[0];
-    const outcome = new SaveOutcome(null);
+    const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
+    const outcome = new SaveOutcome(TestBed.inject(Announcer));
     fixture.componentRef.setInput('expansion', EXPANSION);
     fixture.componentRef.setInput('row', {
       product,
@@ -68,7 +70,7 @@ describe('ProductPanel', () => {
     fixture.componentRef.setInput('settings', { ideal: 5, max: 7, rates: {} });
     fixture.componentRef.setInput('outcome', outcome);
     await fixture.whenStable();
-    return { fixture, productEditor, findingEditor, outcome, product };
+    return { fixture, productEditor, findingEditor, outcome, product, announce };
   };
   const item = ({ debugElement }: ComponentFixture<ProductPanel>) =>
     debugElement.query(By.directive(ProductItem));
@@ -110,7 +112,7 @@ describe('ProductPanel', () => {
   });
 
   it('settles an availability change without opening a dialog', async () => {
-    const { fixture, findingEditor, outcome } = await render();
+    const { fixture, findingEditor, outcome, announce } = await render();
     await emit(fixture, item(fixture), 'findingAction', {
       kind: 'available',
       target: TARGET,
@@ -118,6 +120,7 @@ describe('ProductPanel', () => {
     });
     expect(findingEditor.setAvailable).toHaveBeenCalledWith(EXPANSION, TARGET, false);
     expect(outcome.result()).toBe('saved');
+    expect(announce).not.toHaveBeenCalled();
     expect(confirm(fixture)).toBeNull();
     expect(findingForm(fixture)).toBeNull();
   });
@@ -163,5 +166,22 @@ describe('ProductPanel', () => {
     expect(productEditor.restoreProduct).toHaveBeenCalledWith(EXPANSION, product.id);
     expect(confirm(fixture)).toBeNull();
     expect(outcome.result()).toBe('saved');
+  });
+
+  it.each([
+    ['remove', 'deleted'],
+    ['restore', 'restored'],
+  ])('AC6 announces the product after %s', async (action, kind) => {
+    const { fixture, announce } = await render();
+    await emit(fixture, item(fixture), 'action', action);
+    await emit(fixture, confirm(fixture), 'confirmed', undefined);
+    expect(announce).toHaveBeenCalledExactlyOnceWith(kind);
+  });
+
+  it('AC6 announces a deleted finding', async () => {
+    const { fixture, announce } = await render();
+    await emit(fixture, item(fixture), 'findingAction', { kind: 'delete', target: TARGET });
+    await emit(fixture, confirm(fixture), 'confirmed', undefined);
+    expect(announce).toHaveBeenCalledExactlyOnceWith('deleted');
   });
 });

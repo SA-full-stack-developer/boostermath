@@ -1,28 +1,94 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { UserDataRepository } from '@core/data/user/user-data.repository';
+import es from '@core/i18n/es.json';
+import { TranslateService } from '@ngx-translate/core';
+import { Announcer } from '@shared/services/announcer/announcer';
 import { catalogOf, expansionOf } from '@testing/catalog-fixture';
+import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
-import { of } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
+import { CatalogEditor } from '../catalog-editor';
 import { ExpansionPage } from './expansion-page';
 
-const CATALOG = catalogOf([expansionOf('Box;9;50;;;ES;;;box')]);
+const EXPANSION = expansionOf('Box;9;50;;;ES;;;box');
+const CATALOG = catalogOf([EXPANSION]);
 
 describe('ExpansionPage', () => {
-  it('AC6 renders its own save outcome, outside an injection context', async () => {
+  const render = async (catalog = CATALOG, id = 'base') => {
+    stubShowModal();
+    const editor = {
+      isEdited: () => true,
+      restoreExpansion: vi.fn(() => 'saved' as const),
+      deleteExpansion: vi.fn(() => 'saved' as const),
+    };
     TestBed.configureTestingModule({
       providers: [
         provideTestTranslate(),
         provideRouter([]),
-        { provide: CatalogRepository, useValue: { load: () => of(CATALOG) } },
+        { provide: CatalogRepository, useValue: { load: () => of(catalog) } },
+        { provide: CatalogEditor, useValue: editor },
       ],
     });
+    await firstValueFrom(TestBed.inject(TranslateService).use('es'));
+    const { library } = TestBed.inject(UserDataRepository);
+    const own = {
+      ...CATALOG.expansions[0],
+      id: 'own',
+      name: 'Own',
+      query: '',
+      releases: [],
+    };
+    library.save({ ...library.value(), expansions: [own] });
     await TestBed.inject(CatalogStore).whenLoaded();
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
     const fixture = TestBed.createComponent(ExpansionPage);
-    fixture.componentRef.setInput('game', CATALOG.games[0].id);
-    fixture.componentRef.setInput('expansion', 'base');
+    fixture.componentRef.setInput('game', catalog.games[0].id);
+    fixture.componentRef.setInput('expansion', id);
     await fixture.whenStable();
-    expect((fixture.nativeElement as HTMLElement).querySelector('h1')).not.toBeNull();
+    const element: HTMLElement = fixture.nativeElement;
+    const click = async (name: string) => {
+      const buttons = [...element.querySelectorAll('button')];
+      buttons
+        .filter((button) => button.textContent?.trim() === name)
+        .at(-1)
+        ?.click();
+      await fixture.whenStable();
+    };
+    return { element, announce, click };
+  };
+
+  beforeEach(() => localStorage.clear());
+
+  afterEach(() => localStorage.clear());
+
+  it('AC6 renders its own save outcome, outside an injection context', async () => {
+    const { element } = await render();
+    expect(element.querySelector('h1')).not.toBeNull();
+  });
+
+  it('AC6 announces the restored expansion', async () => {
+    const { announce, click } = await render();
+    await click('Restaurar');
+    await click('Restaurar');
+    expect(announce).toHaveBeenCalledExactlyOnceWith('restored');
+  });
+
+  it('AC6 announces the deleted expansion', async () => {
+    const { announce, click } = await render(CATALOG, 'own');
+    await click('Borrar expansión');
+    await click('Borrar');
+    expect(announce).toHaveBeenCalledExactlyOnceWith('deleted');
+  });
+
+  it('AC7 keeps the missing catalog error inside a status region', async () => {
+    const { element } = await render({ ...CATALOG, hasAllExpansions: false });
+    const notice = [...element.querySelectorAll('.notice')].find((item) =>
+      item.textContent?.includes(es.data.result.noCatalog),
+    );
+    expect(notice?.closest('[role="status"]')).toBeTruthy();
   });
 });

@@ -5,6 +5,7 @@ import { formatRate } from '@core/domain/pricing/price-format';
 import { keptText } from '@core/utils/kept-text';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
+import { Announcer } from '@shared/services/announcer/announcer';
 import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
 import { FieldError } from '@shared/ui/form/field-error/field-error';
 import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice';
@@ -34,6 +35,7 @@ export class ToolsPanel {
   readonly closed = output();
 
   protected readonly editor = inject(ToolsEditor);
+  private readonly _announcer = inject(Announcer);
   protected readonly currencies = RATE_CURRENCIES;
   protected readonly entry = form(this.editor.draft, toolsRules);
   protected readonly expansions = computed(() => {
@@ -83,8 +85,9 @@ export class ToolsPanel {
   protected writeRate(currency: RateCurrency, text: string) {
     const value = parseRate(text);
     if (value === null) return;
-    this.saveResult.set(
-      value === this.editor.rates()[currency] ? null : this.editor.saveRate(currency, value),
-    );
+    const result =
+      value === this.editor.rates()[currency] ? null : this.editor.saveRate(currency, value);
+    this.saveResult.set(result);
+    if (result === 'saved') this._announcer.announce('saved');
   }
 }

@@ -10,6 +10,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { Announcer } from '../../../services/announcer/announcer';
 import { InputModality } from '../../../services/input-modality/input-modality';
 import { PageFocus } from '../../../services/page-focus/page-focus';
 
@@ -29,12 +30,16 @@ export class FormModal {
   private readonly _opener = this._modality.pressedButton ?? this._document.activeElement;
   private readonly _pageFocus = inject(PageFocus);
   private readonly _injector = inject(EnvironmentInjector);
+  protected readonly announcer = inject(Announcer);
 
   constructor() {
     afterNextRender(() => {
       const dialog = this._dialog().nativeElement;
       if (dialog.closest('[inert]')) this.closed.emit();
-      else dialog.showModal();
+      else {
+        this.announcer.clear();
+        dialog.showModal();
+      }
     });
     this._destroyRef.onDestroy(() => {
       if (this._opener instanceof HTMLElement && this._opener.isConnected) {

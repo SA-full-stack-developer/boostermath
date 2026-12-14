@@ -1,3 +1,5 @@
+@use 'mixins';
+
 .form-modal {
   width: min(32rem, calc(100vw - 2 * var(--space-medium)));
   max-height: calc(100dvh - 2 * var(--space-medium));
@@ -12,6 +14,10 @@
 
 .form-modal::backdrop {
   background: rgb(0 0 0 / 50%);
+}
+
+.form-modal__announcer {
+  @include mixins.visually-hidden;
 }
 
 .form-modal__heading {

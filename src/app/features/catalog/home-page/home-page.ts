@@ -55,7 +55,7 @@ export class HomePage {
   }
 
   protected showHidden() {
-    if (this.outcome.settle(this.editor.showHiddenGames())) {
+    if (this.outcome.settle(this.editor.showHiddenGames(), 'restored')) {
       afterNextRender(() => this._pageFocus.focusTitle(), { injector: this._injector });
     }
   }

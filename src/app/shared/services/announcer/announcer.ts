@@ -14,10 +14,14 @@ export class Announcer {
 
   readonly message = this._message.asReadonly();
 
+  clear() {
+    this._message.set('');
+  }
+
   announce(kind: Confirmation) {
     const text = translateKey(this._language(), `common.done.${kind}`);
     clearTimeout(this._pending);
-    this._message.set('');
+    this.clear();
     this._pending = setTimeout(() => this._message.set(text), DELAY);
   }
 }

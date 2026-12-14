@@ -109,6 +109,7 @@ export class ProductPanel {
     this.dialog.set(null);
     this.outcome().settle(
       this._productEditor.restoreProduct(this.expansion(), this.row().product.id),
+      'restored',
     );
   }
 
@@ -116,6 +117,7 @@ export class ProductPanel {
     this.dialog.set(null);
     this.outcome().settle(
       this._productEditor.deleteProduct(this.expansion(), this.row().product.id),
+      'deleted',
     );
   }
 
@@ -130,7 +132,7 @@ export class ProductPanel {
 
   protected removeFinding(target: FindingTarget) {
     this.findingDialog.set(null);
-    this.outcome().settle(this._findingEditor.remove(this.expansion(), target));
+    this.outcome().settle(this._findingEditor.remove(this.expansion(), target), 'deleted');
   }
 
   private _afterRender(task: () => void) {
