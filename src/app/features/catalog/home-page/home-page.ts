@@ -55,10 +55,7 @@ export class HomePage {
   protected readonly outcome = new SaveOutcome();
   protected readonly explain = computed(() => DICTIONARIES[this._language()].home.explain);
   protected readonly updated = computed(() =>
-    latestUpdate([
-      HOME_UPDATED,
-      ...this.catalog.source().expansions.map(({ updated = '' }) => updated),
-    ]),
+    latestUpdate([HOME_UPDATED, this.catalog.dataUpdated()]),
   );
   protected readonly last = computed(() => {
     const { expansion } = this._library();
@@ -74,7 +71,7 @@ export class HomePage {
       this._seo.describe('/', {
         texts: DICTIONARIES[language].home.meta,
         language,
-        data: homeGraph(this.updated()),
+        data: homeGraph(this.catalog.dataUpdated()),
       });
     });
   }

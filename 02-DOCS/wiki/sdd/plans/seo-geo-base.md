@@ -204,7 +204,7 @@ expansionGraph(game: {id, name}, expansion: {id, name}) -> [BreadcrumbList(porta
 - WebSite: nombre, url, `inLanguage: 'es'`, `publisher` → organización. Sin `potentialAction`.
 - WebApplication: nombre, url, `applicationCategory: 'UtilitiesApplication'`, `operatingSystem: 'Any'`, `isAccessibleForFree: true`, `inLanguage: 'es'`, `publisher`. Sin `offers` ni valoraciones.
 - Organization: nombre «BoosterMath», url, `logo` = `SITE_ORIGIN + '/logo.png'`. Sin `sameAs`, persona, correo ni dirección.
-- Dataset: nombre y descripción (de `DICTIONARIES.es.seo.dataset`), url `/metodologia/`, `dateModified`, `creator` → organización, `isAccessibleForFree: true`, `distribution`: `DataDownload` con `encodingFormat: 'application/json'` y `contentUrl` `/data/games.json`. Sin licencia.
+- Dataset: nombre y descripción (de `DICTIONARIES.es.seo.dataset`), url `/metodologia/`, `dateModified` (la mayor `updated` de las expansiones del catálogo, no la fecha de la página; se omite sin catálogo), `creator` → organización, `isAccessibleForFree: true`, `distribution`: `DataDownload` con `encodingFormat: 'application/json'` y `contentUrl` `/data/games.json`. Sin licencia.
 - ItemList: `ListItem` con `position`, `name` y `url` de cada expansión, **en el orden en que la página las muestra**, con datos del catálogo (nunca nombres editados, ocultos ni propios del usuario).
 - Textos siempre de `DICTIONARIES.es`, aunque el usuario vea inglés.
 - Quién lo pasa: portada (`homeGraph`), juego (`gameGraph`), expansión (`expansionGraph`), `InfoPage` con `about` y `methodology`. El resto de páginas, sin `data`. Lo propio y lo privado usan `hide` y quedan sin JSON-LD.
@@ -618,7 +618,7 @@ Todas contra `develop`. Una tarea y un `developer` por PR. Revisor tier 1 solo d
 - `@id`: `SITE_ORIGIN + '/#website'`, `'/#app'`, `'/#organization'`, `'/#dataset'`. WebSite: nombre, url, `inLanguage: 'es'`, `publisher` → organización, sin `potentialAction`. WebApplication: nombre, url, `applicationCategory: 'UtilitiesApplication'`, `operatingSystem: 'Any'`, `isAccessibleForFree: true`, `inLanguage: 'es'`, `publisher`; sin `offers` ni valoraciones. Organization: «BoosterMath», url, `logo` `SITE_ORIGIN + '/logo.png'`; sin `sameAs`, persona ni correo. Dataset: nombre y descripción de `DICTIONARIES.es.seo.dataset`, url `/metodologia/`, `dateModified`, `creator` → organización, `isAccessibleForFree: true`, `distribution` `DataDownload` (`encodingFormat: 'application/json'`, `contentUrl` `/data/games.json`); sin licencia. ItemList: `ListItem` con `position`, `name`, `url`, en el orden que la página muestra.
 - Siempre en español y con datos del catálogo: nunca nombres editados ni expansiones ocultas o propias.
 - `SeoService`: `Page` gana `data?: StructuredNode[]`; con datos, un único `<script type="application/ld+json">` en `<head>` `{ '@context': 'https://schema.org', '@graph': data }`, `JSON.stringify` con `<` escapado como `<`, `createElement` + `textContent`. Cada `describe` y `hide` borra el anterior.
-- Portada `homeGraph` (fecha = la que muestra), juego, expansión; `InfoPage` solo en `about` y `methodology`. Lo propio y lo privado usan `hide`.
+- Portada `homeGraph` (`dateModified` = último cambio de los datos del catálogo, aunque la fecha visible y el `lastmod` sean los de la página), juego, expansión; `InfoPage` solo en `about` y `methodology`. Lo propio y lo privado usan `hide`.
 
 **Pruebas:** cada grafo; orden del `ItemList`; biblioteca con nombre editado, oculta y propia no aparece; escape de `<`; una sola copia tras navegar; `hide` no deja ninguna.
 

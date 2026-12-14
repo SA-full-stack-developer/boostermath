@@ -182,6 +182,10 @@ test('shows each rate with its own value and the note about their source', async
   ])
     await expect(field(page, currency)).toHaveValue(rate);
   await expect(dialog(page)).toContainText('referencia BCE del 16/10/2026');
+  await closeTools(page);
+  await button(page, 'English').click();
+  await button(page, 'Tools').click();
+  await expect(page.getByRole('dialog')).toContainText('ECB reference rate of 16/10/2026');
 });
 
 test('keeps the rates read-only, with no warning, while the catalog loads', async ({ page }) => {

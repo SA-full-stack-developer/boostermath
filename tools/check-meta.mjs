@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { JSDOM } from 'jsdom';
 import { SITE_PAGES } from '../src/app/core/seo/site-pages.ts';
@@ -38,23 +39,23 @@ const EXPECTED = {
 
 const readHtml = (path) => readFileSync(new URL(path, DIST), 'utf8');
 
-const games = readCatalog();
-const catalogPages = games.flatMap((game) => [
-  {
-    path: `juegos/${game.id}/`,
-    heading: game.name,
-    names: game.expansions.map(({ name }) => name),
-  },
-  ...game.expansions.map(({ id, name, csv }) => ({
-    path: `juegos/${game.id}/${id}/`,
-    heading: name,
-    isExpansion: true,
-    names: csv
-      .split('\n')
-      .filter((line) => line.trim() && !line.startsWith('#'))
-      .map((line) => line.split(';')[0]),
-  })),
-]);
+const readCatalogPages = () =>
+  readCatalog().flatMap((game) => [
+    {
+      path: `juegos/${game.id}/`,
+      heading: game.name,
+      names: game.expansions.map(({ name }) => name),
+    },
+    ...game.expansions.map(({ id, name, csv }) => ({
+      path: `juegos/${game.id}/${id}/`,
+      heading: name,
+      isExpansion: true,
+      names: csv
+        .split('\n')
+        .filter((line) => line.trim() && !line.startsWith('#'))
+        .map((line) => line.split(';')[0]),
+    })),
+  ]);
 
 const readPublished = (path) => {
   const file = `${path}index.html`;
@@ -118,6 +119,9 @@ const introChecks = (document, name) => {
   ];
 };
 
+export const introProblems = (file, document, name) =>
+  problemsOf(file, introChecks(document, name));
+
 const checkSitePage = ({ path }) => {
   const published = readPublished(`${path}/`);
   const { file, document, headings } = published;
@@ -138,9 +142,8 @@ const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
   );
   const count = document.getElementById('product-count')?.textContent.trim();
   const expectedCount = names.length === 1 ? '1 producto' : `${names.length} productos`;
-  return problemsOf(file, [
+  const problems = problemsOf(file, [
     ...publicChecks(path, published),
-    ...introChecks(document, heading),
     [isDeepStrictEqual(headings, [heading]), `has the headings ${JSON.stringify(headings)}`],
     [isDeepStrictEqual([...listed].sort(), [...names].sort()), 'does not list its catalog'],
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
@@ -149,25 +152,17 @@ const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
     [!isExpansion || isDeepStrictEqual(listed, names), 'does not follow the catalog order'],
     [!isExpansion || !names.length || count === expectedCount, `has the count "${count}"`],
   ]);
+  return [...introProblems(file, document, heading), ...problems];
 };
 
-const publicPaths = [
-  '',
-  ...SITE_PAGES.map(({ path }) => `${path}/`),
-  ...catalogPages.map(({ path }) => path),
-];
-
-const findRepeated = (name) => {
-  const values = publicPaths
-    .map((path) => `${path}index.html`)
-    .filter((file) => existsSync(new URL(file, DIST)))
-    .map((file) => readPage(readHtml(file))[name][0]);
+export const findRepeated = (name, pages) => {
+  const values = pages.map((page) => page[name][0]);
   return values
     .filter((value, index) => values.indexOf(value) !== index)
     .map((value) => `repeated ${name}: "${value}"`);
 };
 
-const homeProblems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
+const checkHome = ([path, expected]) => {
   const actual = readPage(readHtml(path));
   const { document } = new JSDOM(readHtml(path)).window;
   return [
@@ -177,25 +172,38 @@ const homeProblems = Object.entries(EXPECTED).flatMap(([path, expected]) => {
         (name) =>
           `${path}: ${name} is ${JSON.stringify(actual[name])}, expected ${JSON.stringify(expected[name])}`,
       ),
-    ...problemsOf(path, introChecks(document, 'BoosterMath')),
+    ...introProblems(path, document, 'BoosterMath'),
   ];
-});
+};
 
-const privateProblems = ['favorites', 'wishlist', 'obtained', 'calendar', 'news']
-  .filter((path) => existsSync(new URL(path, DIST)))
-  .map((path) => `${path}: is prerendered`);
+const run = () => {
+  const catalogPages = readCatalogPages();
+  const publicPaths = [
+    '',
+    ...SITE_PAGES.map(({ path }) => `${path}/`),
+    ...catalogPages.map(({ path }) => path),
+  ];
+  const published = publicPaths
+    .map((path) => `${path}index.html`)
+    .filter((file) => existsSync(new URL(file, DIST)))
+    .map((file) => readPage(readHtml(file)));
+  const privateProblems = ['favorites', 'wishlist', 'obtained', 'calendar', 'news']
+    .filter((path) => existsSync(new URL(path, DIST)))
+    .map((path) => `${path}: is prerendered`);
+  const problems = [
+    ...Object.entries(EXPECTED).flatMap(checkHome),
+    ...privateProblems,
+    ...SITE_PAGES.flatMap(checkSitePage),
+    ...catalogPages.flatMap(checkCatalogPage),
+    ...findRepeated('title', published),
+    ...findRepeated('description', published),
+  ];
+  if (problems.length > 0) {
+    console.error(problems.join('\n'));
+    return 1;
+  }
+  console.log(`The metadata of ${publicPaths.length} pages matches.`);
+  return 0;
+};
 
-const problems = [
-  ...homeProblems,
-  ...privateProblems,
-  ...SITE_PAGES.flatMap(checkSitePage),
-  ...catalogPages.flatMap(checkCatalogPage),
-  ...findRepeated('title'),
-  ...findRepeated('description'),
-];
-
-if (problems.length > 0) {
-  console.error(problems.join('\n'));
-  process.exit(1);
-}
-console.log(`The metadata of ${publicPaths.length} pages matches.`);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) process.exit(run());

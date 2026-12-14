@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { Dictionary, DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { pageLinks } from '@core/seo/page-links';
@@ -25,6 +26,7 @@ export class InfoPage {
 
   private readonly _language = inject(LanguageService).language;
   private readonly _seo = inject(SeoService);
+  private readonly _catalog = inject(CatalogStore);
 
   protected readonly view = computed(() => {
     const { pages } = DICTIONARIES[this._language()];
@@ -42,11 +44,11 @@ export class InfoPage {
 
   constructor() {
     effect(() => {
-      const { path, texts, updated } = this.view();
+      const { path, texts } = this.view();
       this._seo.describe(`/${path}/`, {
         texts: texts.meta,
         language: this._language(),
-        data: GRAPHS[this.key()]?.(updated),
+        data: GRAPHS[this.key()]?.(this._catalog.dataUpdated()),
       });
     });
   }

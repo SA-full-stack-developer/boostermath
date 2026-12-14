@@ -8,6 +8,7 @@ import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { formatAmount } from '@core/domain/pricing/price-format';
 import { catalogOf } from '@testing/catalog-fixture';
 import { savedData } from '@testing/storage';
+import { provideTestTranslate } from '@testing/translate';
 import { ToolsEditor } from './tools-editor';
 
 @Component({ template: '' })
@@ -28,6 +29,7 @@ describe('ToolsEditor', () => {
   const start = async ({ url = '/', catalog = catalogOf(EXPANSIONS) } = {}) => {
     TestBed.configureTestingModule({
       providers: [
+        provideTestTranslate(),
         { provide: CatalogRepository, useValue: { load: () => of(catalog) } },
         provideRouter([
           { path: '', component: Page },
@@ -171,6 +173,7 @@ describe('ToolsEditor', () => {
   it('saves no rate while the catalog loads', () => {
     TestBed.configureTestingModule({
       providers: [
+        provideTestTranslate(),
         { provide: CatalogRepository, useValue: { load: () => NEVER } },
         provideRouter([]),
       ],

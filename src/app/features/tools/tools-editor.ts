@@ -5,6 +5,7 @@ import { distinctUntilChanged, filter, map, startWith } from 'rxjs';
 import { DEFAULT_LIMITS } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { RateCurrency, withRate } from '@core/data/rates/rates';
+import { LanguageService } from '@core/i18n/language.service';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { parsePrice } from '@core/domain/pricing/price-format';
 import { evaluatePrice } from '@core/domain/pricing/price-rule';
@@ -18,6 +19,7 @@ export class ToolsEditor {
   private readonly _catalog = inject(CatalogStore);
   private readonly _store = inject(UserDataRepository).rates;
   private readonly _router = inject(Router);
+  private readonly _language = inject(LanguageService).language;
 
   private readonly _url = toSignal(
     this._router.events.pipe(
@@ -59,7 +61,7 @@ export class ToolsEditor {
     return { ideal, max };
   });
   readonly rates = this._catalog.rates;
-  readonly ratesNote = this._catalog.ratesNote;
+  readonly ratesNote = computed(() => this._catalog.ratesNote(this._language()));
   readonly hasFailed = this._catalog.hasFailed;
   readonly canEditRates = computed(() => !this._catalog.isLoading() && !this.hasFailed());
 

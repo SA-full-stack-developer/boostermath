@@ -23,7 +23,7 @@ const CATALOG = {
   hasAllExpansions: true,
 };
 
-const released = (id: string, date: string, cny: number, fxNote = id) =>
+const released = (id: string, date: string, cny: number, fxNote = id, fxNoteEn = id) =>
   readExpansion(
     {
       id,
@@ -33,13 +33,14 @@ const released = (id: string, date: string, cny: number, fxNote = id) =>
       rel: date ? [['Europa', date]] : [],
       fx: { CNY: cny },
       fxNote,
+      fxNoteEn,
     },
     'g',
   ) as CatalogExpansion;
 const RELEASES = [
   released('undated', '', 7.11),
   released('megaevolucion', '2025-10-10', 7.22),
-  released('dominio-delta', '2026-11-06', 7.524, 'BCE 16/10/2026'),
+  released('dominio-delta', '2026-11-06', 7.524, 'BCE 16/10/2026', 'ECB 16/10/2026'),
 ];
 const saveCny = (id: string, CNY: number) =>
   localStorage.setItem(
@@ -146,7 +147,8 @@ describe('CatalogStore', () => {
   it('AC12 takes the rates and the note of the newest expansion of the catalog', async () => {
     const store = await startReleases();
     expect(store.rates()).toEqual({ CNY: 7.524, JPY: 177.5, KRW: 1499, TWD: 36.8, HKD: 8.83 });
-    expect(store.ratesNote()).toBe('BCE 16/10/2026');
+    expect(store.ratesNote('es')).toBe('BCE 16/10/2026');
+    expect(store.ratesNote('en')).toBe('ECB 16/10/2026');
   });
 
   it.each([
@@ -201,7 +203,7 @@ describe('CatalogStore', () => {
   it('AC12 takes no reference rates or note from a newer own expansion', async () => {
     const store = await startWithOwn(DEFAULT_RATES);
     expect(store.rates().CNY).toBe(7.524);
-    expect(store.ratesNote()).toBe('BCE 16/10/2026');
+    expect(store.ratesNote('es')).toBe('BCE 16/10/2026');
   });
 
   it('AC12 keeps the rate that an own expansion brings with it', async () => {
@@ -233,7 +235,21 @@ describe('CatalogStore', () => {
   it('gives the default rates without a catalog', async () => {
     const store = await startReleases([]);
     expect(store.rates().CNY).toBe(7.5);
-    expect(store.ratesNote()).toBe('');
+    expect(store.ratesNote('es')).toBe('');
+    expect(store.ratesNote('en')).toBe('');
+  });
+
+  it('dates the data of the catalog with its newest change, not with an own one', async () => {
+    const store = await startReleases(
+      ['2026-01-02', '2026-03-04', '2026-02-01'].map((updated, index) => ({
+        ...RELEASES[index],
+        updated,
+      })),
+    );
+    const { library } = TestBed.inject(UserDataRepository);
+    const own = { ...RELEASES[0], id: 'mine', updated: '2999-01-01' };
+    library.save({ ...library.value(), expansions: [own] });
+    expect(store.dataUpdated()).toBe('2026-03-04');
   });
 
   it('AC9 follows the data of the user', async () => {

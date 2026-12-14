@@ -35,11 +35,17 @@ const isPastDate = (value) => {
   );
 };
 
-export const filesWithoutDate = (dataDir = DATA) =>
+const filesWith = (dataDir, isWrong) =>
   readJson(join(dataDir, 'games.json'))
     .flatMap((game) => expansionsOf(game, dataDir))
-    .filter(({ expansion }) => !isPastDate(expansion.updated))
+    .filter(({ expansion }) => isWrong(expansion))
     .map(({ file }) => file);
+
+export const filesWithoutDate = (dataDir = DATA) =>
+  filesWith(dataDir, ({ updated }) => !isPastDate(updated));
+
+export const filesWithoutEnglishNote = (dataDir = DATA) =>
+  filesWith(dataDir, ({ fxNote, fxNoteEn }) => fxNote && !fxNoteEn?.trim());
 
 export const collectIds = (dataDir = DATA) => {
   const ids = [];
@@ -68,6 +74,11 @@ export const run = ({ dataDir = DATA, referencePath = REFERENCE, update = false 
     console.error(
       `Catalog files without a real, non-future "updated" date (YYYY-MM-DD): ${undated.join(', ')}`,
     );
+    return 1;
+  }
+  const untranslated = filesWithoutEnglishNote(dataDir);
+  if (untranslated.length) {
+    console.error(`Catalog files with "fxNote" and no "fxNoteEn": ${untranslated.join(', ')}`);
     return 1;
   }
   const current = collectIds(dataDir);

@@ -28,8 +28,11 @@ describe('HomePage', () => {
     expect(announce).toHaveBeenCalledExactlyOnceWith('restored');
   });
 
-  it('AC11 dates the home with the newest change, its own or of the catalog', async () => {
-    const dates = [`${HOME_UPDATED.slice(0, 4)}-01-01`, '2999-01-02'];
+  it.each([
+    ['of the catalog', '2999-01-02', '2999-01-02'],
+    ['its own', '2000-01-02', HOME_UPDATED],
+  ])('AC11 dates the home with the newest change, %s', async (_, newest, shown) => {
+    const dates = ['2000-01-01', newest];
     const expansions = dates.map((updated) => ({ ...expansionOf(''), updated }));
     TestBed.configureTestingModule({
       providers: [
@@ -41,7 +44,7 @@ describe('HomePage', () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const time = (fixture.nativeElement as HTMLElement).querySelector('time[data-updated]');
-    expect(time?.getAttribute('datetime')).toBe('2999-01-02');
+    expect(time?.getAttribute('datetime')).toBe(shown);
     const data: Record<string, string>[] = JSON.parse(
       document.head.querySelector('script[type="application/ld+json"]')?.textContent ?? '{}',
     )['@graph'];
@@ -51,6 +54,6 @@ describe('HomePage', () => {
       'Organization',
       'Dataset',
     ]);
-    expect(data[3]['dateModified']).toBe('2999-01-02');
+    expect(data[3]['dateModified']).toBe(newest);
   });
 });
