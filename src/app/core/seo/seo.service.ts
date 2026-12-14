@@ -1,6 +1,7 @@
 import { DOCUMENT, inject, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { Language } from '@core/i18n/language';
+import { DICTIONARIES } from '@core/i18n/dictionaries';
+import { Language, LOCALES } from '@core/i18n/language';
 import { InterpolationParameters, TranslateParser } from '@ngx-translate/core';
 
 export const SITE_ORIGIN = 'https://boostermath.com.es';
@@ -11,6 +12,14 @@ const MANAGED_META = [
   'property="og:title"',
   'property="og:description"',
   'property="og:url"',
+  'property="og:type"',
+  'property="og:site_name"',
+  'property="og:locale"',
+  'property="og:image"',
+  'property="og:image:width"',
+  'property="og:image:height"',
+  'property="og:image:alt"',
+  'name="twitter:card"',
 ];
 const CANONICAL_LINK = 'link[rel="canonical"]';
 
@@ -31,11 +40,20 @@ export class SeoService {
     const url = SITE_ORIGIN + path;
     const title = this._start(page);
     const description = this._fill(page.texts.description ?? '', page);
+    const { brand, shareImageAlt } = DICTIONARIES[page.language].common;
     this._meta.addTags([
       { name: 'description', content: description },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:url', content: url },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: brand },
+      { property: 'og:locale', content: LOCALES[page.language].replace('-', '_') },
+      { property: 'og:image', content: `${SITE_ORIGIN}/share.png` },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: shareImageAlt },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ]);
     this._addCanonical(url);
   }

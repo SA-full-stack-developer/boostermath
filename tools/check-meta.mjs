@@ -9,6 +9,16 @@ const HOME_URL = `${SITE_ORIGIN}/`;
 const HOME_TITLE = 'BoosterMath: precio real por sobre de productos TCG';
 const HOME_DESCRIPTION =
   'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.';
+const SHARE_PREVIEW = {
+  'og:type': ['website'],
+  'og:site_name': ['BoosterMath'],
+  'og:locale': ['es_ES'],
+  'og:image': [`${SITE_ORIGIN}/share.png`],
+  'og:image:width': ['1200'],
+  'og:image:height': ['630'],
+  'og:image:alt': ['Logotipo de BoosterMath junto a su nombre'],
+  'twitter:card': ['summary_large_image'],
+};
 
 const EXPECTED = {
   'index.html': {
@@ -20,6 +30,7 @@ const EXPECTED = {
     'og:title': [HOME_TITLE],
     'og:description': [HOME_DESCRIPTION],
     'og:url': [HOME_URL],
+    ...SHARE_PREVIEW,
     robots: [],
   },
 };
@@ -72,6 +83,10 @@ const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
     [isDeepStrictEqual(page['og:title'], [title]), 'has another og:title'],
     [isDeepStrictEqual(page['og:description'], [description]), 'has another og:description'],
     [isDeepStrictEqual(page['og:url'], [url]), 'has another og:url'],
+    ...Object.entries(SHARE_PREVIEW).map(([tag, value]) => [
+      isDeepStrictEqual(page[tag], value),
+      `has another ${tag}`,
+    ]),
     [page.robots.length === 0, 'is hidden from search engines'],
     [!/\{\{/.test(title + description), 'has a name without filling in'],
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],

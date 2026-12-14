@@ -56,6 +56,8 @@ export const checkRobots = (text) => {
   ];
 };
 
+const fileOf = (path) => `${path ? `${path}/` : ''}index.html`;
+
 const isHidden = ({ robots }) => robots.some((value) => value.includes('noindex'));
 
 const readEntries = (xml) =>
@@ -91,12 +93,20 @@ export const checkSitemap = (xml, publishedPages, expected) => {
       .filter(
         (page) => page.canonical.length && !isHidden(page) && !listed.has(addressOf(page.path)),
       )
-      .map(
-        ({ path }) => `${path ? `${path}/` : ''}index.html: is indexable and not in sitemap.xml`,
-      ),
+      .map(({ path }) => `${fileOf(path)}: is indexable and not in sitemap.xml`),
     ...(xml === sitemapXml(expected) ? [] : ['sitemap.xml: differs from a freshly generated one']),
   ];
 };
+
+const isPublished = (url, dist) =>
+  url.startsWith(`${SITE_ORIGIN}/`) && existsSync(join(dist, url.slice(SITE_ORIGIN.length)));
+
+const checkImages = (publishedPages, dist) =>
+  publishedPages.flatMap((page) =>
+    page['og:image']
+      .filter((url) => !isPublished(url, dist))
+      .map((url) => `${fileOf(page.path)}: the image ${url} is not published`),
+  );
 
 const readPublished = (dist) =>
   readdirSync(dist, { recursive: true })
@@ -111,9 +121,11 @@ export const run = ({ dist = DIST } = {}) => {
     existsSync(join(dist, file)) ? readFileSync(join(dist, file), 'utf8') : '';
   const xml = read('sitemap.xml');
   const expected = expectedPages(readCatalog(), SITE_PAGES, HOME_UPDATED);
+  const published = readPublished(dist);
   const problems = [
     ...checkRobots(read('robots.txt')),
-    ...(xml ? checkSitemap(xml, readPublished(dist), expected) : ['sitemap.xml: missing']),
+    ...(xml ? checkSitemap(xml, published, expected) : ['sitemap.xml: missing']),
+    ...checkImages(published, dist),
   ];
   if (problems.length) {
     console.error(problems.join('\n'));

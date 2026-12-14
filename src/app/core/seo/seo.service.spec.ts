@@ -59,6 +59,25 @@ describe('SeoService', () => {
     robots: [],
   };
 
+  const preview = () =>
+    [...document.head.querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]')]
+      .map((meta) => [
+        meta.getAttribute('property') ?? meta.getAttribute('name'),
+        meta.getAttribute('content'),
+      ])
+      .filter(([key]) => !['og:title', 'og:description', 'og:url'].includes(key ?? ''))
+      .sort();
+  const sharePreview = (locale: string, alt: string) => [
+    ['og:image', 'https://boostermath.com.es/share.png'],
+    ['og:image:alt', alt],
+    ['og:image:height', '630'],
+    ['og:image:width', '1200'],
+    ['og:locale', locale],
+    ['og:site_name', 'BoosterMath'],
+    ['og:type', 'website'],
+    ['twitter:card', 'summary_large_image'],
+  ];
+
   const describeHome = (language: Language) =>
     seo.describe('/', { texts: DICTIONARIES[language].home.meta, language });
   const hideNotFound = (language: Language) =>
@@ -125,5 +144,21 @@ describe('SeoService', () => {
       ogTitle: ['G | X'],
       ogUrl: ['https://boostermath.com.es/juegos/g/'],
     });
+  });
+
+  it.each([
+    ['es', 'es_ES', 'Logotipo de BoosterMath junto a su nombre'],
+    ['en', 'en_GB', 'BoosterMath logo next to its name'],
+  ] as const)('AC10 writes each %s share preview tag once', (language, locale, alt) => {
+    describeHome(language);
+    describeHome(language);
+    expect(preview()).toEqual(sharePreview(locale, alt));
+  });
+
+  it('AC8 leaves no share preview on a hidden page', () => {
+    describeHome('es');
+    hideNotFound('es');
+    expect(preview()).toEqual([]);
+    expect(attributes('meta[name="robots"]', 'content')).toEqual(['noindex']);
   });
 });
