@@ -23,4 +23,8 @@ export const SITE_PAGES: readonly SitePage[] = [
   { key: 'faq', path: 'faq', updated: '2026-12-14', related: ['glossary', 'methodology'] },
   { key: 'methodology', path: 'metodologia', updated: '2026-12-14', related: ['about'] },
   { key: 'about', path: 'sobre', updated: '2026-12-14', related: ['methodology'] },
+  { key: 'legal', path: 'aviso-legal', updated: '2026-12-14', related: ['privacy', 'terms'] },
+  { key: 'privacy', path: 'privacidad', updated: '2026-12-14', related: ['cookies', 'legal'] },
+  { key: 'cookies', path: 'cookies', updated: '2026-12-14', related: ['privacy'] },
+  { key: 'terms', path: 'condiciones', updated: '2026-12-14', related: ['legal', 'methodology'] },
 ];

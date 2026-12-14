@@ -211,6 +211,10 @@ const screens: Screen[] = [
     title: (t) => t('pages.methodology.meta.title'),
   },
   { name: 'about', path: '/sobre/', title: (t) => t('pages.about.meta.title') },
+  { name: 'legal', path: '/aviso-legal/', title: (t) => t('pages.legal.meta.title') },
+  { name: 'privacy', path: '/privacidad/', title: (t) => t('pages.privacy.meta.title') },
+  { name: 'cookies', path: '/cookies/', title: (t) => t('pages.cookies.meta.title') },
+  { name: 'terms', path: '/condiciones/', title: (t) => t('pages.terms.meta.title') },
   { name: 'not found', path: '/no-existe', title: (t) => t('notFound.meta.title') },
 ];
 
