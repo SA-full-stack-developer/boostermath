@@ -78,6 +78,7 @@ actualizado: 2026-12-13
 | ADR-058 | Herramientas en un panel transversal; `/calculadora` diferida | aprobada |
 | ADR-059 | Copiar y mover un producto en una sola escritura de varias claves | aprobada |
 | ADR-060 | Importar combina en vez de reemplazar | aprobada |
+| ADR-061 | Foco al cambiar de página y anuncios propios, sin CDK | aprobada |
 
 ---
 
@@ -1039,6 +1040,24 @@ actualizado: 2026-12-13
 **Consecuencias:** cambian RF-093 (`product/documentacion.md`), F19 y el caso límite de importar (`product/app-actual.md`). Importar dos veces el mismo archivo no duplica nada. Para empezar de cero, se restablece antes de importar.
 
 **Alternativas:** reemplazar como dice RF-093 (descartada: pierde lo local); preguntar en cada importación (descartada por el usuario en P1); quitar los productos propios locales que no estén en el archivo, como la app antigua (descartada por el usuario en P5).
+
+---
+
+## ADR-061 — Foco al cambiar de página y anuncios propios, sin CDK
+
+**Estado:** aprobada en piloto automático (2026-12-14), con el [plan](plans/i18n-a11y.md) de `i18n-a11y`.
+
+**Contexto:** la spec `i18n-a11y` pide mover el foco al título al cambiar de página, un enlace «Saltar al contenido» y confirmaciones solo para lector de pantalla que se repiten si la acción se repite. Angular CDK trae `LiveAnnouncer` y `FocusMonitor`, pero no es dependencia del proyecto (ADR-034: componentes propios). La comprobación de idiomas solo mira claves, no textos escritos en las plantillas.
+
+**Decisión:**
+- Un servicio `PageFocus` en `shared/services` enfoca el `h1` de la página tras cada `NavigationEnd` que cambia la ruta, salvo la primera carga y la recarga de la misma URL, con `preventScroll`. El enlace para saltar y el cierre de un diálogo sin botón de origen usan el mismo servicio.
+- Un servicio `Announcer` en `shared/services` y una región `role="status"` oculta en el armazón; un diálogo modal que confirma sin cerrarse (panel de herramientas) pinta otra dentro, porque lo de fuera queda inerte. Vacía la región y escribe el texto en la siguiente vuelta, para que la misma confirmación se vuelva a oír.
+- `SaveOutcome` recibe el `Announcer` y anuncia solo cuando quien llama nombra la confirmación (`saved`, `deleted`, `hidden`, `restored`); un aviso visible con `role="status"` sustituye a la confirmación oculta.
+- `check:i18n` analiza las plantillas con `parseTemplate` de `@angular/compiler`, que ya es dependencia, y falla con texto o nombre accesible escrito fuera de los diccionarios en plantillas. No ve textos escritos en TypeScript; el usuario acepta ese límite (2026-12-14).
+
+**Consecuencias:** sin dependencias nuevas. Si `parseTemplate` cambia entre versiones de Angular, se ajusta la herramienta al actualizar (ADR-051). Los componentes que crean `SaveOutcome` fuera de un contexto de inyección le pasan el `Announcer`.
+
+**Alternativas:** añadir `@angular/cdk` (descartada: dependencia nueva para dos servicios pequeños); anunciar en cada `settle` (descartada: filtros y orden también lo usan); buscar textos con expresiones regulares (descartada: falla con etiquetas en varias líneas y bloques `@if`).
 
 ---
 
