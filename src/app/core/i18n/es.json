@@ -2,6 +2,7 @@
   "common": {
     "euro": "€",
     "brand": "BoosterMath",
+    "skipToContent": "Saltar al contenido",
     "languages": "Idioma",
     "currentLanguage": "ES",
     "otherLanguage": "English",

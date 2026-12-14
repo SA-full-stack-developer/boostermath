@@ -7,6 +7,7 @@ import { LANGUAGES } from '@core/i18n/language';
 import { LanguageService } from '@core/i18n/language.service';
 import { StartupService } from '@core/startup/startup.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { PageFocus } from '@shared/services/page-focus/page-focus';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { ToolsPanel } from './features/tools/tools-panel/tools-panel';
 
@@ -22,6 +23,11 @@ export class App {
   protected readonly catalog = inject(CatalogStore);
   protected readonly hasPostponed = inject(StartupService).hasPostponed;
   private readonly _router = inject(Router);
+  private readonly _pageFocus = inject(PageFocus);
+
+  protected readonly currentUrl = computed(
+    () => this._router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? '/',
+  );
 
   protected readonly isToolsOpen = signal(false);
 
@@ -45,6 +51,15 @@ export class App {
       },
     ];
   });
+
+  constructor() {
+    this._pageFocus.watchNavigation();
+  }
+
+  protected skipToContent(event: Event) {
+    event.preventDefault();
+    this._pageFocus.focusTitle();
+  }
 
   protected async retry() {
     await this.catalog.reload();

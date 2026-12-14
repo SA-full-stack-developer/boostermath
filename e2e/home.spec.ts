@@ -4,6 +4,7 @@ const SPANISH = {
   lang: 'es',
   tagline: 'Descubre el precio real de cada sobre.',
   options: ['ES', 'English'],
+  skip: 'Saltar al contenido',
   title: 'BoosterMath: precio real por sobre de productos TCG',
   description:
     'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.',
@@ -12,6 +13,7 @@ const ENGLISH = {
   lang: 'en',
   tagline: 'Find out the real price of every booster.',
   options: ['Español', 'EN'],
+  skip: 'Skip to content',
   title: 'BoosterMath: real price per TCG booster',
   description:
     'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster.',
@@ -103,6 +105,8 @@ for (const [home, other] of [
     await page.reload();
     await waitForApp(page);
     const target = button(page, other);
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: home.skip })).toBeFocused();
     for (const link of await page.getByRole('banner').getByRole('link').all()) {
       await page.keyboard.press('Tab');
       await expect(link).toBeFocused();

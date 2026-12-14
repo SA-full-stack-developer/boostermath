@@ -1,6 +1,20 @@
 @use 'mixins';
 @use 'variables';
 
+.app__skip {
+  position: absolute;
+  top: var(--space-small);
+  left: var(--space-small);
+  z-index: 1;
+  padding: var(--space-small) var(--space-medium);
+  background: var(--color-surface);
+  color: var(--color-link);
+
+  &:not(:focus) {
+    @include mixins.visually-hidden;
+  }
+}
+
 .app__header,
 .app__notices {
   max-width: var(--content-width);

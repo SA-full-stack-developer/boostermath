@@ -1,3 +1,6 @@
+<a class="app__skip" [attr.href]="currentUrl()" (click)="skipToContent($event)">{{
+  'common.skipToContent' | translate
+}}</a>
 <header class="app__header">
   <a class="app__brand" routerLink="/">{{ 'common.brand' | translate }}</a>
   @if (catalog.games().length) {

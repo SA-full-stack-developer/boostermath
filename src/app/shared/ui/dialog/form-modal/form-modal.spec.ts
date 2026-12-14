@@ -1,21 +1,29 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormModal } from './form-modal';
+import { InputModality } from '../../../services/input-modality/input-modality';
 import { stubShowModal } from '@testing/dialog';
 
 @Component({
   imports: [FormModal],
   template: `
-    <button type="button" (click)="isOpen.set(true)">Abrir</button>
+    @if (hasOpener()) {
+      <button type="button" (click)="isOpen.set(true)">Abrir</button>
+    }
     @if (isOpen()) {
       <app-form-modal heading="Editar juego" (closed)="isOpen.set(false)">
         <input aria-label="Nombre" />
       </app-form-modal>
     }
+    @if (hasLateOpener()) {
+      <button type="button" (click)="isOpen.set(true)">Restaurar</button>
+    }
   `,
 })
 class Host {
   readonly isOpen = signal(false);
+  readonly hasOpener = signal(true);
+  readonly hasLateOpener = signal(true);
 }
 
 describe('FormModal', () => {
@@ -51,6 +59,40 @@ describe('FormModal', () => {
     expect(document.activeElement).toBe(opener);
   });
 
+  it('AC3 gives the focus back to the clicked button when the click did not focus it', async () => {
+    TestBed.inject(InputModality);
+    const fixture = TestBed.createComponent(Host);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    const opener = element.querySelector('button') as HTMLButtonElement;
+    opener.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    opener.click();
+    await fixture.whenStable();
+    element.querySelector('dialog')?.dispatchEvent(new Event('cancel', { cancelable: true }));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(opener);
+    document.dispatchEvent(new KeyboardEvent('keydown'));
+    fixture.nativeElement.remove();
+  });
+
+  it('AC3 gives the focus back to the last clicked button when no pointer pressed it', async () => {
+    TestBed.inject(InputModality);
+    const fixture = TestBed.createComponent(Host);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    const [other, opener] = element.querySelectorAll('button');
+    other.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    opener.click();
+    await fixture.whenStable();
+    element.querySelector('dialog')?.dispatchEvent(new Event('cancel', { cancelable: true }));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(opener);
+    document.dispatchEvent(new KeyboardEvent('keydown'));
+    fixture.nativeElement.remove();
+  });
+
   it('AC13 gives the focus to the page title when what opened it is gone', async () => {
     const title = document.createElement('h1');
     title.textContent = 'Pokémon';
@@ -58,6 +100,24 @@ describe('FormModal', () => {
     const { fixture, dialog, opener } = await render();
     opener.remove();
     dialog()?.dispatchEvent(new Event('cancel', { cancelable: true }));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(title);
+    title.remove();
+  });
+
+  it('AC2 gives the focus to the page title when what opened it goes away as it closes', async () => {
+    const title = document.createElement('h1');
+    title.textContent = 'Pokémon';
+    document.body.appendChild(title);
+    const { fixture, element, dialog } = await render();
+    dialog()?.dispatchEvent(new Event('cancel', { cancelable: true }));
+    await fixture.whenStable();
+    const restore = element.querySelectorAll('button')[1];
+    restore.focus();
+    restore.click();
+    await fixture.whenStable();
+    fixture.componentInstance.isOpen.set(false);
+    fixture.componentInstance.hasLateOpener.set(false);
     await fixture.whenStable();
     expect(document.activeElement).toBe(title);
     title.remove();

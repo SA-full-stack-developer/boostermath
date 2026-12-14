@@ -1,4 +1,12 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  Injector,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
@@ -6,6 +14,7 @@ import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { PageFocus } from '@shared/services/page-focus/page-focus';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
@@ -25,6 +34,8 @@ export class HomePage {
   private readonly _library = inject(UserDataRepository).library.value;
   private readonly _language = inject(LanguageService).language;
   private readonly _seo = inject(SeoService);
+  private readonly _pageFocus = inject(PageFocus);
+  private readonly _injector = inject(Injector);
 
   protected readonly isCreating = signal(false);
   protected readonly outcome = new SaveOutcome();
@@ -44,6 +55,8 @@ export class HomePage {
   }
 
   protected showHidden() {
-    this.outcome.settle(this.editor.showHiddenGames());
+    if (this.outcome.settle(this.editor.showHiddenGames())) {
+      afterNextRender(() => this._pageFocus.focusTitle(), { injector: this._injector });
+    }
   }
 }
