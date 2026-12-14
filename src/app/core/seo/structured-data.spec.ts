@@ -74,6 +74,11 @@ describe('structured data', () => {
     expect(methodologyGraph('2026-01-02')).toEqual([DATASET]);
   });
 
+  it('declares no date for the dataset while the catalog is unknown', () => {
+    const [dataset] = methodologyGraph('');
+    expect(dataset).not.toHaveProperty('dateModified');
+  });
+
   it('AC6 leads from the home to the game and lists its expansions in the given order', () => {
     const expansions = [
       { id: 'b', name: 'Second' },

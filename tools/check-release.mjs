@@ -25,18 +25,18 @@ export const findPending = ({ dictionaries, pages }) => [
 const readAll = (dir, files, parse = (text) => text) =>
   Object.fromEntries(files.map((file) => [file, parse(readFileSync(join(dir, file), 'utf8'))]));
 
-const publishedFiles = () =>
-  existsSync(DIST)
-    ? readdirSync(DIST, { recursive: true })
+const publishedFiles = (distDir) =>
+  existsSync(distDir)
+    ? readdirSync(distDir, { recursive: true })
         .filter((file) => basename(file) === 'index.html')
         .map((file) => file.replaceAll('\\', '/'))
         .sort()
     : [];
 
-const run = () => {
+export const run = ({ dictionariesDir = DICTIONARIES, distDir = DIST } = {}) => {
   const pending = findPending({
-    dictionaries: readAll(DICTIONARIES, ['es.json', 'en.json'], JSON.parse),
-    pages: readAll(DIST, publishedFiles()),
+    dictionaries: readAll(dictionariesDir, ['es.json', 'en.json'], JSON.parse),
+    pages: readAll(distDir, publishedFiles(distDir)),
   });
   if (pending.length) {
     console.error(`The site cannot be published yet:\n${pending.join('\n')}`);

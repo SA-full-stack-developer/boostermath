@@ -33,7 +33,8 @@ test('AC11 AC12 summarises and dates a game and its expansion in English', async
   );
   await expect(main).toContainText('Updated on');
   await expect(date).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
-  await expect(main).toContainText('BCE');
+  await expect(main).toContainText('CNY, HKD and KRW: ECB reference rate of');
+  await expect(main).not.toContainText('referencia BCE');
 
   await main.getByRole('link', { name: /^Megaevolución \(/ }).click();
   await expect(main).toContainText(
@@ -41,7 +42,8 @@ test('AC11 AC12 summarises and dates a game and its expansion in English', async
   );
   await expect(main).toContainText('Updated on');
   await expect(date).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
-  await expect(main).toContainText('BCE');
+  await expect(main).toContainText('CNY, HKD and KRW: ECB reference rate of 16/10/2026.');
+  await expect(main).not.toContainText('referencia BCE');
 });
 
 test('AC11 shows no summary nor date on an own game and expansion', async ({ page }) => {

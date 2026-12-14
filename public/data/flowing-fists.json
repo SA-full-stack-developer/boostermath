@@ -16,6 +16,7 @@
     "HKD": 8.8316
   },
   "fxNote": "CNY, HKD y KRW: referencia BCE del 16/10/2026. JPY y TWD: aproximados (mercado, mediados de octubre). Editables.",
+  "fxNoteEn": "CNY, HKD and KRW: ECB reference rate of 16/10/2026. JPY and TWD: approximate (market, mid-October). Editable.",
   "csv": "# nombre;sobres;pvp;extras (descripcion:valor|descripcion:valor);origen;idioma;fecha(AAAA-MM-DD)\n# Con 0 sobres el producto es solo referencia: se compara contra su PVP en euros\n# --- Japón (Aura Seeker, M7) ---\nCaja 30 sobres JP;30;6000 JPY;;200 yenes por sobre (5 cartas), caja de 30 sobres. Aura Seeker es la versión japonesa de Flowing Fists;JP;2026-11-27;;caja-30-sobres-jp",
   "finds": [],
   "noex": {},

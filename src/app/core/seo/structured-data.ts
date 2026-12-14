@@ -55,7 +55,7 @@ interface DatasetNode {
   name: string;
   description: string;
   url: string;
-  dateModified: string;
+  dateModified?: string;
   creator: Reference;
   isAccessibleForFree: boolean;
   distribution: { '@type': 'DataDownload'; encodingFormat: string; contentUrl: string };
@@ -119,7 +119,7 @@ export const methodologyGraph = (updated: string): StructuredNode[] => [
     '@id': `${SITE_ORIGIN}/#dataset`,
     ...seo.dataset,
     url: `${SITE_ORIGIN}/metodologia/`,
-    dateModified: updated,
+    ...(updated && { dateModified: updated }),
     creator: PUBLISHER,
     isAccessibleForFree: true,
     distribution: {

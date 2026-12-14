@@ -25,8 +25,8 @@
         }
       </p>
       <app-updated-date [date]="about.updated" />
-      @if (about.ratesNote) {
-        <p class="expansion-page__note">{{ about.ratesNote }}</p>
+      @if (ratesNote()) {
+        <p class="expansion-page__note">{{ ratesNote() }}</p>
       }
     }
     @let isOwn = found()?.isOwn;

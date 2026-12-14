@@ -42,11 +42,11 @@ slug: seo-geo-base
 - T011: hecha (PR 11, `feature/seo-geo-base-11`). Controles: `check:fast` verde (1424 unitarios, 143 de `tools`), `check:meta` verde (21 páginas, con datos estructurados), `check:e2e` 357 (falla `calendar.spec.ts:140`, previo en Windows); puerta vista fallar con `Offer` y una URL inexistente, y el e2e sin el borrado; sin dependencias ni secretos; trazabilidad AC5-AC9, AC13, AC16. Sin revisor (panel de cierre). ~401 líneas, 4 ficheros. Fuera de «Ficheros»: `tools/seo/read-page.mjs`. `check:i18n` y `check:a11y` no se ejecutaron: no toca textos ni la app.
 - T011: PR #59.
 - T012: hecha (PR 12, `feature/seo-geo-base-12`). Perfil móvil, LCP 276-332 ms y CLS 0 en las cinco páginas (`check:perf` 6/6); `initial` 470,64 kB (aviso en 500). La medida sustituye las imágenes de terceros por 1 px: su peso no se mide. Controles: estilo, capas, compilación, 143 de `tools`, 1424 unitarios, `check:i18n`, `check:e2e` 357 (falla `calendar.spec.ts:140`, previo en Windows), `check:a11y` 342/342, `check:meta` (21 páginas), `check:ids`, `check:dup` verdes; `check:secrets` no ejecutado en local; `check-release` sale 1 solo por el titular; sin dependencias ni secretos; trazabilidad AC15. ~88 líneas. Sin revisor.
-- Siguiente: T013, cierre (panel de tres revisores una vez y validadores públicos), en ventana nueva.
+- T012: PR #60. #58, #59 y #60 integradas.
+- T013: panel de tres revisores hecho (sin bloqueos), correcciones en `feature/seo-geo-base-fix` (PR #61, CI 12/12), registros en `reviews/` y `verifications/`. Decisiones del usuario (2026-12-14): nota de tipos de cambio en inglés y `dateModified` con la fecha de los datos. Falta la revisión en los validadores públicos.
 
 ## Pendiente del usuario
 
-- Revisar los textos (tanda 3).
-- `ratesNote` (fuente de los tipos de cambio) es dato del catálogo en español y sale así en la vista en inglés (AC12): decidir si se acepta o se traduce.
+- Revisar los textos: tandas 3 y 4, notas de tipos en inglés (`fxNoteEn`) y privacidad (es y en).
 - Nombre y correo del titular (bloquea publicar).
 - Validadores públicos (cierre).

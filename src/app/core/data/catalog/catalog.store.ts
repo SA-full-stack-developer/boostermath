@@ -1,8 +1,9 @@
 import { computed, inject, Service } from '@angular/core';
 import { rxResource, toObservable } from '@angular/core/rxjs-interop';
 import { filter, firstValueFrom } from 'rxjs';
-import { CatalogExpansion } from './catalog';
+import { CatalogExpansion, latestUpdate, ratesNoteIn } from './catalog';
 import { CatalogRepository } from './catalog.repository';
+import { Language } from '@core/i18n/language';
 import { viewExpansion } from '@core/data/library/expansion-view';
 import { viewExpansions, viewGames } from '@core/data/library/library-view';
 import { PUBLISHED_RATES, effectiveRates } from '@core/data/rates/rates';
@@ -21,6 +22,9 @@ export class CatalogStore {
     games: this._catalog()?.games ?? [],
     expansions: this._catalog()?.expansions ?? [],
   }));
+  readonly dataUpdated = computed(() =>
+    latestUpdate(this.source().expansions.map(({ updated = '' }) => updated)),
+  );
   readonly calendar = computed(() => this._catalog()?.calendar ?? []);
   readonly news = computed(() => this._catalog()?.news ?? []);
   readonly hasCalendarFailed = computed(() => !!this._catalog()?.hasCalendarFailed);
@@ -47,9 +51,12 @@ export class CatalogStore {
       [...PUBLISHED_RATES, ...this.source().expansions.map(({ rates }) => rates)],
     ),
   );
-  readonly ratesNote = computed(() => this._newest()?.ratesNote ?? '');
 
   private readonly _isLoading$ = toObservable(this.isLoading);
+
+  ratesNote(language: Language) {
+    return ratesNoteIn(language, this._newest());
+  }
 
   findGame(gameId: string) {
     return this.games().find(({ id }) => id === gameId);

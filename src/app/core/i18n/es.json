@@ -381,15 +381,15 @@
     "privacy": {
       "meta": {
         "title": "Privacidad | BoosterMath",
-        "description": "BoosterMath no tiene cuentas ni analítica y no envía tus datos a un servidor. Qué terceros reciben una petición al cargar fotos o abrir enlaces."
+        "description": "BoosterMath no tiene cuentas ni analítica y guarda tus datos en el navegador. Qué reciben el alojamiento y los terceros al abrir páginas, fotos y enlaces."
       },
       "title": "Privacidad",
-      "intro": "BoosterMath no tiene cuentas ni analítica, y no envía a ningún servidor lo que escribes o marcas.",
+      "intro": "BoosterMath no tiene cuentas ni analítica. Lo que escribes o marcas se guarda en tu navegador, sin envío a un servidor, con una excepción: el nombre de un juego o de una expansión que creas forma parte de la dirección de su página, y el servidor que aloja la web lo recibe cuando recargas o abres esa dirección.",
       "sections": [
         {
           "heading": "Qué ocurre con tus datos",
           "paragraphs": [
-            "Lo que escribes, marcas e importas se guarda en el almacenamiento local de tu navegador. BoosterMath no recibe una copia.",
+            "Lo que escribes, marcas e importas se guarda en el almacenamiento local de tu navegador. BoosterMath no recibe una copia, salvo el nombre propio que va en la dirección de su página.",
             "La página Cookies y almacenamiento local detalla qué se guarda, para qué y cómo borrarlo."
           ]
         },

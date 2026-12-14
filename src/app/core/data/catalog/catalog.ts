@@ -8,6 +8,7 @@ import {
   isRecordOf,
   isString,
 } from '@core/utils/type-guards';
+import { Language } from '@core/i18n/language';
 import { safeImage, safeLink } from '@core/utils/safe-url';
 import { DEFAULT_ENTRY_COLOR } from '@core/data/lists/entry-color';
 import { Finding, isRawFinding, readFinding } from '@core/data/finding/finding';
@@ -53,6 +54,7 @@ export type ExpansionInfo = Guarded<typeof isInfo>;
 export interface CatalogExpansion extends ExpansionInfo {
   revision: number;
   ratesNote: string;
+  ratesNoteEn?: string;
   updated?: string;
   products: (ProductFields & { id: string; hasExtras: boolean; asset: string })[];
   findings: Finding[];
@@ -80,6 +82,7 @@ const isRawExpansion = isObjectOf(
     rev: isNumber,
     photos: isBoolean,
     fxNote: isString,
+    fxNoteEn: isString,
     updated: isString,
     noex: isRecordOf(isBoolean),
     dates: isRecordOf(isString),
@@ -100,6 +103,7 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
     ...readInfo(raw, gameId),
     revision: raw.rev ?? 1,
     ratesNote: raw.fxNote ?? '',
+    ratesNoteEn: raw.fxNoteEn ?? '',
     updated: raw.updated ?? '',
     products,
     findings: raw.finds.flatMap((finding) => {
@@ -108,6 +112,11 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
     }),
   };
 };
+
+export const ratesNoteIn = (
+  language: Language,
+  expansion?: Pick<CatalogExpansion, 'ratesNote' | 'ratesNoteEn'>,
+) => (language === 'en' ? expansion?.ratesNoteEn : expansion?.ratesNote) ?? '';
 
 export const latestUpdate = (dates: string[]) => [...dates].sort().at(-1) ?? '';
 

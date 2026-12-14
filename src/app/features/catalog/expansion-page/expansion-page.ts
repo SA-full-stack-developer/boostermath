@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
+import { ratesNoteIn } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { splitObtained } from '@core/data/product/marks';
 import { productFacts } from '@core/data/product/product-filter';
@@ -103,6 +104,7 @@ export class ExpansionPage {
   protected readonly about = computed(() =>
     this._catalog.source().expansions.find(({ id }) => id === this.found()?.id),
   );
+  protected readonly ratesNote = computed(() => ratesNoteIn(this.language(), this.about()));
   protected readonly view = computed(() => {
     const found = this.found();
     return found && this._catalog.view(found);

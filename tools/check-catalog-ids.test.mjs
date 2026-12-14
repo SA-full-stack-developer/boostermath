@@ -106,10 +106,10 @@ test('--update with a corrupt reference fails and leaves it untouched', () => {
   rmSync(dir, { recursive: true });
 });
 
-const runWithDate = (updated, update = false) => {
+const runWith = (data, update = false) => {
   const { dir, reference, writeExpansion } = fixture();
   quiet(() => run({ dataDir: dir, referencePath: reference, update: true }));
-  writeExpansion({ updated });
+  writeExpansion(data);
   const errors = [];
   const { error, log, warn } = console;
   console.error = (line) => errors.push(line);
@@ -130,7 +130,7 @@ for (const [title, updated] of [
 ])
   test(`fails naming the file when updated ${title}, also with --update`, () => {
     for (const update of [false, true]) {
-      const { code, errors } = runWithDate(updated, update);
+      const { code, errors } = runWith({ updated }, update);
       assert.equal(code, 1);
       assert.match(errors.join('\n'), /e\.json/);
     }
@@ -138,5 +138,22 @@ for (const [title, updated] of [
 
 test('passes with a real past date and with today', () => {
   for (const updated of ['2024-02-29', new Date().toLocaleDateString('sv-SE')])
-    assert.equal(runWithDate(updated).code, 0);
+    assert.equal(runWith({ updated }).code, 0);
+});
+
+for (const [title, fxNoteEn] of [
+  ['is missing', undefined],
+  ['is blank', ' '],
+])
+  test(`fails naming the file when the English rates note ${title}, also with --update`, () => {
+    for (const update of [false, true]) {
+      const { code, errors } = runWith({ fxNote: 'Nota', fxNoteEn }, update);
+      assert.equal(code, 1);
+      assert.match(errors.join('\n'), /fxNoteEn.*e\.json/);
+    }
+  });
+
+test('passes with a rates note in both languages and without any', () => {
+  assert.equal(runWith({ fxNote: 'Nota', fxNoteEn: 'Note' }).code, 0);
+  assert.equal(runWith({}).code, 0);
 });

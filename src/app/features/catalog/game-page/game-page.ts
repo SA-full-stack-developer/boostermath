@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { latestUpdate } from '@core/data/catalog/catalog';
+import { latestUpdate, ratesNoteIn } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { releaseDay } from '@core/data/library/library-view';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
@@ -75,7 +75,12 @@ export class GamePage {
     if (!game || !published.length) return null;
     const updated = latestUpdate(published.map(({ updated = '' }) => updated));
     const newest = published.find((expansion) => expansion.updated === updated);
-    return { name: game.name, count: published.length, updated, ratesNote: newest?.ratesNote };
+    return {
+      name: game.name,
+      count: published.length,
+      updated,
+      ratesNote: ratesNoteIn(this.language(), newest),
+    };
   });
 
   private readonly _data = computed(() => {
