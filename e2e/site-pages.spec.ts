@@ -1,0 +1,60 @@
+import { Page, expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { heading } from './support/own-list';
+
+const read = (language: string) =>
+  JSON.parse(readFileSync(`src/app/core/i18n/${language}.json`, 'utf8'));
+const ES = read('es');
+const EN = read('en');
+const PAGES = [
+  { key: 'methodology', path: '/metodologia/', related: 'about', relatedPath: '/sobre' },
+  { key: 'about', path: '/sobre/', related: 'methodology', relatedPath: '/metodologia' },
+];
+
+interface Texts {
+  title: string;
+  intro: string;
+  sections: { heading: string; paragraphs: string[] }[];
+}
+
+const shown = ({ title, intro, sections }: Texts) => [
+  title,
+  intro,
+  ...sections.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs]),
+];
+
+const sectionCount = (page: Page) => page.getByRole('main').getByRole('heading', { level: 2 });
+
+for (const { key, path, related, relatedPath } of PAGES) {
+  test(`AC17 shows ${key} with its title, date and related page`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
+    await expect(heading(page)).toHaveText(ES.pages[key].title);
+    await expect(page).toHaveTitle(ES.pages[key].meta.title);
+    await expect(page.getByRole('main').getByText(ES.common.updated)).toBeVisible();
+    await expect(page.getByRole('main').locator('time')).toHaveAttribute(
+      'datetime',
+      /^\d{4}-\d{2}-\d{2}$/,
+    );
+    await page.getByRole('main').getByRole('link', { name: ES.common.footer[related] }).click();
+    await expect(page).toHaveURL(relatedPath);
+    await expect(heading(page)).toHaveText(ES.pages[related].title);
+    await expect(page).toHaveTitle(ES.pages[related].meta.title);
+  });
+
+  test(`AC18 shows ${key} wholly in English, with the same sections`, async ({ page }) => {
+    await page.goto(path);
+    await expect(heading(page)).toHaveText(ES.pages[key].title);
+    const count = await sectionCount(page).count();
+    await page.locator('button[lang="en"]').click();
+    await expect(heading(page)).toHaveText(EN.pages[key].title);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(sectionCount(page)).toHaveCount(count);
+    const main = page.getByRole('main');
+    for (const text of shown(EN.pages[key])) await expect(main).toContainText(text);
+    for (const text of [...shown(ES.pages[key]), ES.common.updated, ES.common.seeAlso]) {
+      await expect(main).not.toContainText(text);
+    }
+  });
+}

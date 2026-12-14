@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MARK_VIEWS } from '@core/data/product/marks';
 import { catalogGuard } from '@core/guards/catalog.guard';
+import { SITE_PAGES } from '@core/seo/site-pages';
 
 export const routes: Routes = [
   {
@@ -48,6 +49,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('@features/data/data-page/data-page').then((module) => module.DataPage),
   },
+  ...SITE_PAGES.map(({ key, path }) => ({
+    path,
+    data: { key },
+    loadComponent: () =>
+      import('@features/info/info-page/info-page').then((module) => module.InfoPage),
+  })),
   {
     path: '**',
     loadComponent: () =>
