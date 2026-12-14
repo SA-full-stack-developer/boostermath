@@ -2,6 +2,7 @@
   "common": {
     "euro": "€",
     "brand": "BoosterMath",
+    "shareImageAlt": "BoosterMath logo next to its name",
     "skipToContent": "Skip to content",
     "done": {
       "saved": "Saved",

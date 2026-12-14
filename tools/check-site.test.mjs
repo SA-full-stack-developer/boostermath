@@ -229,3 +229,19 @@ test('fails a site without list', () => {
   assert.equal(code, 1);
   assert.match(output, /sitemap\.xml: missing/);
 });
+
+test('fails a site without the image of its preview and names it', () => {
+  const { dist, write } = publish();
+  write(
+    'index.html',
+    html(address(''), '<meta property="og:image" content="https://boostermath.com.es/share.png">'),
+  );
+  const [code, output] = quiet(() => run({ dist }));
+  assert.equal(code, 1);
+  assert.equal(
+    output,
+    'index.html: the image https://boostermath.com.es/share.png is not published',
+  );
+  write('share.png', '');
+  assert.equal(quiet(() => run({ dist }))[0], 0);
+});
