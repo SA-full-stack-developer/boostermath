@@ -18,6 +18,8 @@ slug: seo-geo-base
 - T002: hecha (PR 2, `feature/seo-geo-base-2`). Controles: `check:fast` verde (1395 unitarios, 129 de `tools`), `check:meta` verde (12 páginas); la puerta falla con entrada de más y con bot desbloqueado; sin dependencias ni secretos; trazabilidad AC1-AC4, AC14, AC16. Revisor tier 1: aprobada, 3 nits sin corregir (`check-site.mjs` 70 y 126; aviso `MODULE_TYPELESS_PACKAGE_JSON`, sin efecto). Supera 400 líneas (~510, 231 de pruebas); revisión en dos bloques.
 - T002: PR #49.
 - T003: hecha (PR 3, `feature/seo-geo-base-3`, borrador). Controles: `check:fast` verde (1398 unitarios, 130 de `tools`), `check:meta` verde, `check:i18n` verde (377 claves); sin dependencias ni secretos; trazabilidad AC8, AC10. Sin revisor (tier 0 previsto). Toca además `tools/seo/read-page.mjs`.
+- T003: PR #50.
+- CI: `tools/preview-server.mjs` no daba tipo a `.txt`, `.xml`, `.json` ni `.png` y rompía `product-copy-move.spec.ts`; corregido en la PR 2. #48, #49 y #50 con 12/12 en verde.
 - Siguiente: aprobación de la imagen `public/share.png` y decisión sobre la tanda 2.
 
 ## Pendiente del usuario
