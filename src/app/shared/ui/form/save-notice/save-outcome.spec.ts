@@ -1,11 +1,15 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form, required } from '@angular/forms/signals';
+import { provideTranslateService } from '@ngx-translate/core';
+import { Announcer } from '../../../services/announcer/announcer';
 import { SaveOutcome } from './save-outcome';
 
 describe('SaveOutcome', () => {
+  const announcer = () => ({ announce: vi.fn() }) as unknown as Announcer;
+
   it('AC10 keeps the result to announce it and tells whether it saved', () => {
-    const outcome = new SaveOutcome();
+    const outcome = new SaveOutcome(null);
     expect(outcome.result()).toBeNull();
     expect(outcome.settle('failed')).toBe(false);
     expect(outcome.result()).toBe('failed');
@@ -16,7 +20,7 @@ describe('SaveOutcome', () => {
   });
 
   it('AC9 keeps the success notice only while the last result saved it', () => {
-    const outcome = new SaveOutcome();
+    const outcome = new SaveOutcome(announcer());
     const notice = { message: 'm', params: { name: 'Box' }, link: ['/x'], linkLabel: 'l' };
     expect(outcome.notice()).toBeNull();
     outcome.settle('saved', notice);
@@ -30,14 +34,64 @@ describe('SaveOutcome', () => {
     expect(outcome.notice()).toBeNull();
   });
 
+  it.each(['saved', 'deleted', 'hidden', 'restored'] as const)(
+    'AC6 announces %s when it saved, without a visible notice',
+    (done) => {
+      const spoken = announcer();
+      const outcome = new SaveOutcome(spoken);
+      outcome.settle('saved', done);
+      expect(spoken.announce).toHaveBeenCalledExactlyOnceWith(done);
+      expect(outcome.notice()).toBeNull();
+    },
+  );
+
+  it.each(['failed', 'blocked'] as const)('AC7 announces no confirmation when %s', (result) => {
+    const spoken = announcer();
+    const outcome = new SaveOutcome(spoken);
+    outcome.settle(result, 'deleted');
+    expect(spoken.announce).not.toHaveBeenCalled();
+    expect(outcome.notice()).toBeNull();
+  });
+
+  it('AC6 does not announce what already has a visible notice or no name', () => {
+    const spoken = announcer();
+    const outcome = new SaveOutcome(spoken);
+    outcome.settle('saved', { message: 'm', params: {}, link: ['/x'], linkLabel: 'l' });
+    outcome.settle('saved');
+    expect(spoken.announce).not.toHaveBeenCalled();
+  });
+
   describe('save', () => {
     const setup = (name: string) =>
       TestBed.runInInjectionContext(() => {
         const model = signal({ name });
         const entry = form(model, (path) => required(path.name));
-        return { entry, outcome: new SaveOutcome(), closed: { emit: vi.fn() } };
+        const spoken = vi.spyOn(TestBed.inject(Announcer), 'announce').mockReturnValue(undefined);
+        return { entry, outcome: new SaveOutcome(), spoken, closed: { emit: vi.fn() } };
       });
     const submitEvent = () => new Event('submit', { cancelable: true });
+
+    beforeEach(() => {
+      TestBed.configureTestingModule({ providers: [provideTranslateService()] });
+    });
+
+    it.each(['saved', 'unchanged'] as const)(
+      'AC6 announces the save once when it closes after %s',
+      async (result) => {
+        const { entry, outcome, spoken, closed } = setup('Base');
+        await outcome.save(submitEvent(), entry, closed, () => ({ result }));
+        expect(spoken).toHaveBeenCalledExactlyOnceWith('saved');
+      },
+    );
+
+    it.each(['failed', 'blocked'] as const)(
+      'AC7 announces no confirmation when it is %s',
+      async (result) => {
+        const { entry, outcome, spoken, closed } = setup('Base');
+        await outcome.save(submitEvent(), entry, closed, () => ({ result }));
+        expect(spoken).not.toHaveBeenCalled();
+      },
+    );
 
     it('closes and returns the attempt when it saved', async () => {
       const { entry, outcome, closed } = setup('Base');
@@ -62,7 +116,7 @@ describe('SaveOutcome', () => {
       expect(closed.emit).not.toHaveBeenCalled();
     });
 
-    it('closes without announcing anything when nothing changed', async () => {
+    it('closes without keeping a result when nothing changed', async () => {
       const { entry, outcome, closed } = setup('Base');
       const saved = await outcome.save(submitEvent(), entry, closed, () => ({
         result: 'unchanged' as const,
