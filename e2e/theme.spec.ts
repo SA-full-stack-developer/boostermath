@@ -147,6 +147,37 @@ for (const text of ['{"v":1,"data":"azul"}', 'light']) {
   });
 }
 
+for (const { theme, weight, decoration } of [
+  { theme: 'light', weight: '400', decoration: 'underline' },
+  { theme: 'dark', weight: '700', decoration: 'none' },
+] as const) {
+  test(`antes de que llegue la app, el control ya refleja el tema ${theme}`, async ({ page }) => {
+    await seed(page, `{"v":1,"data":"${theme}"}`);
+    await page.route(/\.js$/, (route) => route.abort());
+    for (const path of PAGES) {
+      await page.goto(path);
+      await expect(toggle(page)).toHaveAttribute('aria-pressed', String(theme === 'dark'));
+      await expect(toggle(page)).toHaveCSS('font-weight', weight);
+      await expect(toggle(page)).toHaveCSS('text-decoration-line', decoration);
+    }
+  });
+
+  test(`el control no cambia de sitio ni de tamaño al llegar la app en ${theme}`, async ({
+    page,
+  }) => {
+    await seed(page, `{"v":1,"data":"${theme}"}`);
+    const app = /\.js$/;
+    await page.route(app, (route) => route.abort());
+    await page.goto('/cookies/');
+    await page.waitForLoadState('networkidle');
+    const before = await toggle(page).boundingBox();
+    await page.unroute(app);
+    await open(page, '/cookies/');
+    await expectTheme(page, theme);
+    expect(await toggle(page).boundingBox()).toEqual(before);
+  });
+}
+
 test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

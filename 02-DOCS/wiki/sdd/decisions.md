@@ -1096,6 +1096,7 @@ actualizado: 2026-12-13
 - Cada token de color de `_tokens.scss` es `light-dark(<claro>, <oscuro>)` y `:root` declara `color-scheme: dark`. Los valores del claro son los de antes.
 - El control es un único botón conmutador «Tema oscuro» con `aria-pressed` en la cabecera (aceptado por el usuario el 2026-12-16); no un grupo de dos botones.
 - Un script en línea en el `<head>` de `src/index.html` lee `boostermath.v2.theme` y, solo si es `{"v":1,"data":"light"}`, pone `color-scheme: light` en el estilo en línea de `<html>`. Cualquier otro caso queda oscuro.
+- El botón prerenderizado sale con `aria-pressed="true"`. Con el claro guardado, el mismo script lo pone en `false` en cuanto el botón entra en el documento (`MutationObserver` sobre `[data-theme-toggle]`), para que aspecto y estado accesible sean los reales antes de que llegue Angular.
 - `ThemeService` (`core/theme`, `@Service()`) abre la clave con `StorageService.open()`, guarda con `isConfirmed: true` como el idioma y refleja el tema en `color-scheme` de `<html>`. La clave no entra en exportar, importar ni restablecer.
 
 **Consecuencias:** desplegables, selector de fecha y barras de desplazamiento siguen al tema sin más reglas. La clave y el formato se repiten en `index.html` y en `core/theme/theme.ts`, porque el script corre antes que Angular; una prueba e2e con los bundles abortados falla si divergen. Navegadores sin `light-dark()` (anteriores a 2024) quedan fuera, igual que fuera del `browserslist` de Angular 22.

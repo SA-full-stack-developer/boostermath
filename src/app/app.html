@@ -41,6 +41,7 @@
   <button
     class="app__link-button app__theme"
     type="button"
+    data-theme-toggle
     [attr.aria-pressed]="isDark"
     (click)="themeService.use(isDark ? 'light' : 'dark')"
   >

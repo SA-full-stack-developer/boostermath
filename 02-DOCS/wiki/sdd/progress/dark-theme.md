@@ -20,3 +20,7 @@
   - Controles: `check:fast` verde (106 ficheros y 1444 unitarios, 156 de `tools`), `check:i18n` verde (556 claves), `check:meta` verde (21 páginas), e2e 371 pasan y falla `calendar.spec.ts:140` (previo en Windows), a11y 358/358 con `--workers=4` (con 14 procesos, 16 fallos por tiempo agotado y caídas del navegador).
   - `check:perf` no ejecutado; `rsc risk` no ejecutado (no está instalado en local). Sin dependencias nuevas.
   - Trazabilidad: AC5, AC6, AC10, AC11.
+- Arreglo pedido por el usuario (nit de la revisión de T002): con el claro guardado, el botón prerenderizado salía pulsado hasta hidratar. El script de `src/index.html` lo deja en `aria-pressed="false"` antes de pintar (`data-theme-toggle`).
+  - Rojo: e2e con el claro guardado y el JavaScript de la app abortado, fallan 2 (estado `true`; el botón cambia de tamaño al llegar la app). Los 2 del oscuro pasan.
+  - Verde: `e2e/theme.spec.ts` 18/18, tres veces seguidas; sin cambio de sitio ni de tamaño al llegar la app en los dos temas.
+  - Controles: `check:fast` verde (106 ficheros y 1444 unitarios, 156 de `tools`), `check:meta` verde (21 páginas), e2e 375 pasan y falla `calendar.spec.ts:140` (previo en Windows), a11y 358/358, ambos con `--workers=4` (con 14 procesos fallan además 6 e2e por tiempo agotado). `check:secrets` no ejecutado (gitleaks no está fijado para win32_x64); `npm audit` 0 vulnerabilidades. ADR-063 y `arquitectura.md` §7.2 actualizados.
