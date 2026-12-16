@@ -166,7 +166,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-056 registran el alcance y el diseño de las features de la fase 1, el papel de OpenCode, la URL única por página, los componentes propios de `catalog`, la pirámide de tests, BEM, la regla de trabajar con la última versión estable de Angular (ADR-051), la división de `core/data` por tema (ADR-055) y el control del código repetido con `jscpd` (ADR-056).
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida.
-- RSC Harness 4.2.4 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
+- RSC Harness 4.2.8 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
