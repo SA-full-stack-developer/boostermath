@@ -26,6 +26,6 @@ export const SITE_PAGES: readonly SitePage[] = [
   { key: 'about', path: 'sobre', updated: '2026-12-14', related: ['methodology'] },
   { key: 'legal', path: 'aviso-legal', updated: '2026-12-14', related: ['privacy', 'terms'] },
   { key: 'privacy', path: 'privacidad', updated: '2026-12-14', related: ['cookies', 'legal'] },
-  { key: 'cookies', path: 'cookies', updated: '2026-12-14', related: ['privacy'] },
+  { key: 'cookies', path: 'cookies', updated: '2026-12-16', related: ['privacy'] },
   { key: 'terms', path: 'condiciones', updated: '2026-12-14', related: ['legal', 'methodology'] },
 ];

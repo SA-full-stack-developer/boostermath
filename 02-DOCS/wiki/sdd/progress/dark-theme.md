@@ -14,3 +14,9 @@
   - `check:secrets` no ejecutado (gitleaks no está fijado para win32_x64); `check:perf` no ejecutado; `rsc risk` no ejecutado (no está instalado en local). Sin dependencias nuevas.
   - Seguridad: `npm audit` 0 vulnerabilidades; el valor de `localStorage` se valida con `isValid` y solo llega a `color-scheme`.
   - Trazabilidad: AC2, AC7, AC8, AC9.
+- T003: hecha (cookies es/en y `updated`, `e2e/theme.a11y.spec.ts`, línea del TO-DO). ADR-063 sigue «propuesta» hasta que el usuario integre la PR.
+  - Rojo: `e2e/theme.a11y.spec.ts`, fallan los 2 de cookies (AC10) y 14 pasan (AC5, AC6 y AC11 ya los cumplían T001 y T002). Control: con `--color-muted` claro alterado fallan AC11 y la auditoría de dos pantallas.
+  - Verde: `theme.a11y.spec.ts` 16/16 y 10 capturas en `test-results/` (se copian al cerrar). AC11 compara los 14 colores, en los dos temas.
+  - Controles: `check:fast` verde (106 ficheros y 1444 unitarios, 156 de `tools`), `check:i18n` verde (556 claves), `check:meta` verde (21 páginas), e2e 371 pasan y falla `calendar.spec.ts:140` (previo en Windows), a11y 358/358 con `--workers=4` (con 14 procesos, 16 fallos por tiempo agotado y caídas del navegador).
+  - `check:perf` no ejecutado; `rsc risk` no ejecutado (no está instalado en local). Sin dependencias nuevas.
+  - Trazabilidad: AC5, AC6, AC10, AC11.
