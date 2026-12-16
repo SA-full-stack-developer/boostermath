@@ -14,7 +14,7 @@
   - `check:secrets` no ejecutado (gitleaks no está fijado para win32_x64); `check:perf` no ejecutado; `rsc risk` no ejecutado (no está instalado en local). Sin dependencias nuevas.
   - Seguridad: `npm audit` 0 vulnerabilidades; el valor de `localStorage` se valida con `isValid` y solo llega a `color-scheme`.
   - Trazabilidad: AC2, AC7, AC8, AC9.
-- T003: hecha (cookies es/en y `updated`, `e2e/theme.a11y.spec.ts`, línea del TO-DO). ADR-063 sigue «propuesta» hasta que el usuario integre la PR.
+- T003: hecha (cookies es/en y `updated`, `e2e/theme.a11y.spec.ts`, línea del TO-DO). ADR-063 aprobada por el usuario el 2026-12-16.
   - Rojo: `e2e/theme.a11y.spec.ts`, fallan los 2 de cookies (AC10) y 14 pasan (AC5, AC6 y AC11 ya los cumplían T001 y T002). Control: con `--color-muted` claro alterado fallan AC11 y la auditoría de dos pantallas.
   - Verde: `theme.a11y.spec.ts` 16/16 y 10 capturas en `test-results/` (se copian al cerrar). AC11 compara los 14 colores, en los dos temas.
   - Controles: `check:fast` verde (106 ficheros y 1444 unitarios, 156 de `tools`), `check:i18n` verde (556 claves), `check:meta` verde (21 páginas), e2e 371 pasan y falla `calendar.spec.ts:140` (previo en Windows), a11y 358/358 con `--workers=4` (con 14 procesos, 16 fallos por tiempo agotado y caídas del navegador).
@@ -24,3 +24,6 @@
   - Rojo: e2e con el claro guardado y el JavaScript de la app abortado, fallan 2 (estado `true`; el botón cambia de tamaño al llegar la app). Los 2 del oscuro pasan.
   - Verde: `e2e/theme.spec.ts` 18/18, tres veces seguidas; sin cambio de sitio ni de tamaño al llegar la app en los dos temas.
   - Controles: `check:fast` verde (106 ficheros y 1444 unitarios, 156 de `tools`), `check:meta` verde (21 páginas), e2e 375 pasan y falla `calendar.spec.ts:140` (previo en Windows), a11y 358/358, ambos con `--workers=4` (con 14 procesos fallan además 6 e2e por tiempo agotado). `check:secrets` no ejecutado (gitleaks no está fijado para win32_x64); `npm audit` 0 vulnerabilidades. ADR-063 y `arquitectura.md` §7.2 actualizados.
+- Arreglo de un hallazgo de revisión: sin prerender, si el tema guardado cambiaba antes de que Angular creara el botón, el script lo dejaba no pulsado sobre la página oscura. Ahora lee el tema pintado.
+  - Rojo: e2e en `/favorites` con el guardado cambiado a oscuro antes del arranque, falla (`aria-pressed` `false`). Verde: `e2e/theme.spec.ts` 19/19, tres veces.
+  - Controles: `check:fast` verde (1444 unitarios, 156 de `tools`), `theme.a11y.spec.ts` 16/16. e2e y a11y completos no ejecutados en este cambio.

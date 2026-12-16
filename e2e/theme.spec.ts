@@ -178,6 +178,20 @@ for (const { theme, weight, decoration } of [
   });
 }
 
+test('sin prerender, el control no arrastra un claro que ya no está guardado', async ({ page }) => {
+  await seed(page, '{"v":1,"data":"light"}');
+  let change: Promise<unknown> | undefined;
+  await page.route(/\.js$/, async (route) => {
+    change ??= page
+      .waitForFunction(() => document.documentElement.style.colorScheme === 'light')
+      .then(() => page.evaluate((key) => localStorage.setItem(key, '{"v":1,"data":"dark"}'), KEY));
+    await change;
+    await route.continue();
+  });
+  await open(page, '/favorites');
+  await expectTheme(page, 'dark');
+});
+
 test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

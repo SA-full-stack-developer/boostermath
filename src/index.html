@@ -13,7 +13,8 @@
           new MutationObserver((_, observer) => {
             const toggle = document.querySelector('[data-theme-toggle]');
             if (!toggle) return;
-            toggle.setAttribute('aria-pressed', 'false');
+            const isDark = document.documentElement.style.colorScheme !== 'light';
+            toggle.setAttribute('aria-pressed', String(isDark));
             observer.disconnect();
           }).observe(document.documentElement, { childList: true, subtree: true });
         }
