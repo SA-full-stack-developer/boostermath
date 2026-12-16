@@ -285,7 +285,7 @@ actualizado: 2026-12-12
 
 > Para más adelante, a petición del usuario (2026-12-08).
 
-- [ ] Tema oscuro por defecto `[CREAR]`
+- [x] Tema oscuro por defecto `[CREAR]`
 - [ ] Revisar los estilos finales en conjunto y sacar de ahí una o varias tareas de mejora visual `[CREAR]`
 
 ### 1.15 PWA y entrega

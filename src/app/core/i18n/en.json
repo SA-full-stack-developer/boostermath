@@ -14,6 +14,8 @@
     "currentLanguage": "EN",
     "otherLanguage": "Español",
     "languageNotSaved": "Your language could not be saved in this browser.",
+    "themeDark": "Dark theme",
+    "themeNotSaved": "The theme could not be saved in this browser.",
     "games": "Games",
     "marks": "My marks",
     "loading": "Loading…",
@@ -441,7 +443,7 @@
           "paragraphs": [
             "Your own games, expansions and products, your changes to the catalog and the expansions you have visited.",
             "Your findings, marks, notes, uploaded photos, Ideal and Maximum limits and exchange rates.",
-            "Your changes to the calendar and the news websites, the list filters, the chosen language and internal settings of the application.",
+            "Your changes to the calendar and the news websites, the list filters, the chosen language, the chosen theme and internal settings of the application.",
             "The keys start with \"boostermath.\". If you used the previous application in this browser, its data is there too: it is copied to the current format and not deleted."
           ]
         },

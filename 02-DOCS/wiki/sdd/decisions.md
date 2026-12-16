@@ -80,6 +80,7 @@ actualizado: 2026-12-13
 | ADR-060 | Importar combina en vez de reemplazar | aprobada |
 | ADR-061 | Foco al cambiar de página y anuncios propios, sin CDK | aprobada |
 | ADR-062 | Lista de páginas generada, `/calculadora` con el código del panel y JSON-LD en `SeoService` | aprobada |
+| ADR-063 | Tema por `color-scheme` y `light-dark()`, con script en línea antes de pintar | aprobada |
 
 ---
 
@@ -1082,6 +1083,25 @@ actualizado: 2026-12-13
 **Consecuencias:** `npm run build` deja la web lista para publicar, lista incluida. La fecha de una página de texto se cambia a mano. Los diccionarios crecen en el paquete inicial; se mide. Si Node no importa `site-pages.ts`, pasa a JSON con un guardián de tipo.
 
 **Alternativas:** lista fija a mano (descartada en la spec); lista leída solo del HTML publicado con la fecha visible (descartada: ata la lista a la maquetación); contenido de texto en ficheros por página (descartada: rompe ADR-027 y la paridad de `check:i18n`); Lighthouse (dependencia nueva).
+
+---
+
+## ADR-063 — Tema por `color-scheme` y `light-dark()`, con script en línea antes de pintar
+
+**Estado:** aprobada (2026-12-16) por el usuario, con el [plan](plans/dark-theme.md) de `dark-theme`.
+
+**Contexto:** la spec `dark-theme` pide oscuro por defecto (también con el sistema en claro), opción de claro recordada en el navegador y ningún destello del otro tema al abrir una página prerenderizada. La compilación inlina el CSS crítico con Beasties, que solo conserva las reglas cuyo selector coincide con el HTML publicado; el CSS completo llega después.
+
+**Decisión:**
+- Cada token de color de `_tokens.scss` es `light-dark(<claro>, <oscuro>)` y `:root` declara `color-scheme: dark`. Los valores del claro son los de antes.
+- El control es un único botón conmutador «Tema oscuro» con `aria-pressed` en la cabecera (aceptado por el usuario el 2026-12-16); no un grupo de dos botones.
+- Un script en línea en el `<head>` de `src/index.html` lee `boostermath.v2.theme` y, solo si es `{"v":1,"data":"light"}`, pone `color-scheme: light` en el estilo en línea de `<html>`. Cualquier otro caso queda oscuro.
+- El botón prerenderizado sale con `aria-pressed="true"`. Con el claro guardado, el mismo script lo ajusta al tema pintado (`color-scheme` de `<html>`) en cuanto el botón entra en el documento (`MutationObserver` sobre `[data-theme-toggle]`), para que aspecto y estado accesible sean los reales antes de que llegue Angular.
+- `ThemeService` (`core/theme`, `@Service()`) abre la clave con `StorageService.open()`, guarda con `isConfirmed: true` como el idioma y refleja el tema en `color-scheme` de `<html>`. La clave no entra en exportar, importar ni restablecer.
+
+**Consecuencias:** desplegables, selector de fecha y barras de desplazamiento siguen al tema sin más reglas. La clave y el formato se repiten en `index.html` y en `core/theme/theme.ts`, porque el script corre antes que Angular; una prueba e2e con los bundles abortados falla si divergen. Navegadores sin `light-dark()` (anteriores a 2024) quedan fuera, igual que fuera del `browserslist` de Angular 22.
+
+**Alternativas:** atributo `data-theme` con un bloque de tokens claro (descartada: Beasties lo deja fuera del CSS crítico y el claro guardado destella en oscuro); apagar `inlineCritical` (descartada: empeora el LCP); script externo bloqueante (descartada: una petición más antes de pintar); seguir `prefers-color-scheme` (descartada: la spec pide oscuro siempre en la primera visita).
 
 ---
 

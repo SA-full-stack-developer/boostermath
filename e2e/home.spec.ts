@@ -113,6 +113,7 @@ for (const [home, other] of [
     }
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
     if (other === ENGLISH) await page.keyboard.press('Tab');
     await expect(target).toBeFocused();
     await expect(target).toHaveCSS('outline-style', 'solid');

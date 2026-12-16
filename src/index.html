@@ -5,6 +5,21 @@
     <title>BoosterMath</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        const stored = JSON.parse(localStorage.getItem('boostermath.v2.theme'));
+        if (stored.v === 1 && stored.data === 'light') {
+          document.documentElement.style.colorScheme = 'light';
+          new MutationObserver((_, observer) => {
+            const toggle = document.querySelector('[data-theme-toggle]');
+            if (!toggle) return;
+            const isDark = document.documentElement.style.colorScheme !== 'light';
+            toggle.setAttribute('aria-pressed', String(isDark));
+            observer.disconnect();
+          }).observe(document.documentElement, { childList: true, subtree: true });
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
   </head>
   <body>
