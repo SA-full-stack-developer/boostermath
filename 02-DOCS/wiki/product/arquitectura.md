@@ -220,6 +220,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 ### 7.2 Tema
 
 - Tokens en `shared/styles/_tokens.scss`: propiedades CSS de tema (colores, tamaños y pesos de letra, espacios, radios). Lo que cambie con el tema vive aquí.
+- Tema por `color-scheme` (ADR-063): `:root` declara `color-scheme: dark` y cada color es `light-dark(claro, oscuro)`; el claro se activa con `color-scheme: light` en `<html>`, sin segundo bloque de tokens. Un script en línea de `src/index.html` lo pone antes de la primera pintura cuando la elección guardada (`boostermath.v2.theme`) es el claro.
 - Variables de compilación en `shared/styles/_variables.scss`: lo que no puede ser propiedad CSS, como el punto de corte de las media queries, y los valores compuestos que usan un token de color (`$border-line`), para que `var()` se resuelva en cada elemento y siga al tema. Se importan con `@use 'variables';`.
 - Mixins en `shared/styles/_mixins.scss`: `flex`, `wrap-row`, `stack`, `plain-list`, `plain-fieldset`, `group-legend`, `muted-small`, `separated` y `from-medium`. Se importan con `@use 'mixins';`.
 - Bloques BEM globales en `src/styles.scss` para piezas con el mismo papel en varias páginas (`back-link`, `notice`), junto a la base global por etiqueta.

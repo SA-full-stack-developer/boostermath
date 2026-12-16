@@ -5,6 +5,14 @@
     <title>BoosterMath</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        const stored = JSON.parse(localStorage.getItem('boostermath.v2.theme'));
+        if (stored.v === 1 && stored.data === 'light') {
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
   </head>
   <body>
