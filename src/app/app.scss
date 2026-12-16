@@ -90,7 +90,8 @@
   text-decoration: underline;
   cursor: pointer;
 
-  &[aria-current] {
+  &[aria-current],
+  &[aria-pressed='true'] {
     color: inherit;
     font-weight: var(--font-weight-bold);
     text-decoration: none;
@@ -99,6 +100,7 @@
 
 @media (scripting: none) {
   .app__tools,
+  .app__theme,
   .app__languages {
     display: none;
   }

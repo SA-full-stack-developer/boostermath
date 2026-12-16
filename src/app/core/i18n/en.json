@@ -14,6 +14,8 @@
     "currentLanguage": "EN",
     "otherLanguage": "Español",
     "languageNotSaved": "Your language could not be saved in this browser.",
+    "themeDark": "Dark theme",
+    "themeNotSaved": "The theme could not be saved in this browser.",
     "games": "Games",
     "marks": "My marks",
     "loading": "Loading…",

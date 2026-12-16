@@ -4,6 +4,7 @@ const KEY = 'boostermath.v2.theme';
 const DARK = 'rgb(20, 20, 19)';
 const LIGHT = 'rgb(255, 255, 255)';
 const PAGES = ['/', '/cookies/'];
+const CALCULATOR = '/calculadora/';
 
 const seed = (page: Page, text: string) =>
   page.addInitScript(([key, value]) => localStorage.setItem(key, value), [KEY, text]);
@@ -15,6 +16,23 @@ const expectBackground = async (page: Page, color: string) => {
     await page.goto(path);
     await expect(page.locator('body')).toHaveCSS('background-color', color);
   }
+};
+
+const toggle = (page: Page, name = 'Tema oscuro') =>
+  page.getByRole('button', { name, exact: true });
+
+const open = async (page: Page, path: string) => {
+  await page.goto(path);
+  await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
+  await page.waitForLoadState('networkidle');
+};
+
+const stored = (page: Page) => page.evaluate((key) => localStorage.getItem(key), KEY);
+
+const expectTheme = async (page: Page, theme: 'dark' | 'light') => {
+  await expect(toggle(page)).toHaveAttribute('aria-pressed', String(theme === 'dark'));
+  await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
+  await expect(page.locator('body')).toHaveCSS('background-color', theme === 'dark' ? DARK : LIGHT);
 };
 
 test.use({ colorScheme: 'light' });
@@ -46,10 +64,94 @@ for (const text of ['{"v":1,"data":"azul"}', '{"v":2,"data":"light"}', 'light', 
   });
 }
 
+test('cambia sin recargar, conserva lo escrito y se recuerda', async ({ page }) => {
+  await open(page, CALCULATOR);
+  const price = page.getByRole('textbox', { name: 'Precio €', exact: true });
+  const result = page.getByRole('status').filter({ hasText: '€/sobre' });
+  await page
+    .getByRole('combobox', { name: 'Expansión', exact: true })
+    .selectOption('30-aniversario');
+  await page.getByRole('textbox', { name: 'Sobres', exact: true }).fill('9');
+  await price.fill('67,50');
+  await expect(result).toContainText('7,50 €/sobre');
+  await expectTheme(page, 'dark');
+  await page.evaluate(() => {
+    document.body.dataset['visit'] = 'first';
+  });
+  const url = page.url();
+
+  await toggle(page).click();
+
+  await expectTheme(page, 'light');
+  await expect(price).toHaveValue('67,50');
+  await expect(result).toContainText('7,50 €/sobre');
+  await expect(page.locator('body')).toHaveAttribute('data-visit', 'first');
+  expect(page.url()).toBe(url);
+  expect(await stored(page)).toBe('{"v":1,"data":"light"}');
+
+  await page.reload();
+  await expectTheme(page, 'light');
+  await toggle(page).click();
+  await expectTheme(page, 'dark');
+  expect(await stored(page)).toBe('{"v":1,"data":"dark"}');
+});
+
+test('el nombre del control está en inglés con el idioma inglés', async ({ page }) => {
+  await open(page, '/');
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await expect(toggle(page, 'Dark theme')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('se usa con teclado y el foco sigue visible', async ({ page }) => {
+  await open(page, '/');
+  for (let step = 0; step < 40; step++) {
+    await page.keyboard.press('Tab');
+    if (await toggle(page).evaluate((button) => button === document.activeElement)) break;
+  }
+  for (const [key, theme] of [
+    ['Enter', 'light'],
+    ['Space', 'dark'],
+  ] as const) {
+    await expect(toggle(page)).toBeFocused();
+    await page.keyboard.press(key);
+    await expectTheme(page, theme);
+    await expect(toggle(page)).toBeFocused();
+    await expect(toggle(page)).toHaveCSS('outline-style', 'solid');
+  }
+});
+
+test('si no se puede guardar, el tema cambia y se avisa', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+  await open(page, '/');
+  const notice = page
+    .getByRole('status')
+    .filter({ hasText: 'No se ha podido guardar el tema en este navegador.' });
+  await expect(notice).toHaveCount(0);
+  await toggle(page).click();
+  await expectTheme(page, 'light');
+  await expect(notice).toBeVisible();
+});
+
+for (const text of ['{"v":1,"data":"azul"}', 'light']) {
+  test(`con el valor guardado ${text}, la app queda en oscuro y deja elegir`, async ({ page }) => {
+    await seed(page, text);
+    await open(page, '/');
+    await expectTheme(page, 'dark');
+    await toggle(page).click();
+    await expectTheme(page, 'light');
+    expect(await stored(page)).toBe('{"v":1,"data":"light"}');
+  });
+}
+
 test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('las páginas publicadas se ven en oscuro', async ({ page }) => {
     await expectBackground(page, DARK);
+    await expect(toggle(page)).toBeHidden();
   });
 });

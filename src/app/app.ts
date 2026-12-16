@@ -7,6 +7,7 @@ import { LANGUAGES } from '@core/i18n/language';
 import { LanguageService } from '@core/i18n/language.service';
 import { pageLinks } from '@core/seo/page-links';
 import { StartupService } from '@core/startup/startup.service';
+import { ThemeService } from '@core/theme/theme.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { PageFocus } from '@shared/services/page-focus/page-focus';
@@ -22,6 +23,7 @@ import { ToolsPanel } from './features/tools/tools-panel/tools-panel';
 export class App {
   protected readonly languages = LANGUAGES;
   protected readonly languageService = inject(LanguageService);
+  protected readonly themeService = inject(ThemeService);
   protected readonly catalog = inject(CatalogStore);
   protected readonly hasPostponed = inject(StartupService).hasPostponed;
   protected readonly announcer = inject(Announcer);
