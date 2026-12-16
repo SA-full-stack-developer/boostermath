@@ -13,7 +13,7 @@ Rama `feature/calendar-e2e-locale`. [FTD](../../ftd/calendar-e2e-locale.md). Sin
 
 ## Estado — 2026-12-16
 
-- **Lista para integrar** (sin PR abierta; no hay commit ni push en esta sesión).
+- **Lista para integrar** (PR #64, con la CI en verde).
 - Cambio acotado a `e2e/calendar.spec.ts` para fijar el idioma del navegador en el E2E del calendario.
 
 ## Hecho
@@ -30,10 +30,7 @@ Rama `feature/calendar-e2e-locale`. [FTD](../../ftd/calendar-e2e-locale.md). Sin
 
 ## Pendiente de confirmar
 
-- Comprobar en Linux (CI de la PR): no ejecutado.
-- `rsc risk`: no ejecutado (el FTD indica que `npx --no` no encontró el paquete y no se descargó). Sin revisor.
-- `npm run check:secrets`: no ejecutado (gitleaks no está fijado para `win32_x64`, según el FTD).
-- Validación en CI de la PR.
+- `rsc risk`: no ejecutado (`npx --no` no encontró el paquete). Sin revisor.
 
 ## Decision queue
 
@@ -48,4 +45,4 @@ Sin entradas abiertas.
 
 ## Siguiente paso
 
-- Cuando el usuario lo pida: commit y PR contra `develop`, y comprobar el E2E en la CI (Linux).
+- Integrar la PR #64 (usuario).

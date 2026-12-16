@@ -1,7 +1,7 @@
 ---
 author: SA-full-stack-developer
 branch: feature/calendar-e2e-locale
-status: in-progress
+status: done
 ---
 # calendar-e2e-locale
 
@@ -20,7 +20,7 @@ Fuera: código de la app y otras pruebas.
 - [x] Reproducir el fallo: `npx playwright test e2e/calendar.spec.ts` en rojo.
 - [x] Fijar el idioma del navegador: la misma orden en verde.
 - [x] Sin regresiones: `npm run check:fast` en verde.
-- [ ] Comprobar en Linux (CI de la PR): no ejecutado.
+- [x] Comprobar en Linux: job «O6 Recorridos» de la PR #64 en verde (2026-12-16).
 
 ## Evidence
 
@@ -28,8 +28,8 @@ Fuera: código de la app y otras pruebas.
 - Después: 14 pasan.
 - `npm run check:fast`: en verde; 156 pruebas de `tools` y 1444 unitarias.
 - `rsc risk`: no ejecutado; `npx --no` no encontró el paquete y no se descargó. Sin revisor.
-- `npm run check:secrets`: no ejecutado; gitleaks no está fijado para `win32_x64`.
+- `npm run check:secrets`: no ejecutado en local (gitleaks no está fijado para `win32_x64`); job «O9 Secretos» de la PR #64 en verde.
 
 ## Next
 
-Commit y PR contra `develop` cuando el usuario lo pida; mirar el E2E en la CI.
+PR #64 lista para integrar.
