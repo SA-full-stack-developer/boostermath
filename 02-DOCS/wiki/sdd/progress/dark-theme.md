@@ -27,3 +27,16 @@
 - Arreglo de un hallazgo de revisión: sin prerender, si el tema guardado cambiaba antes de que Angular creara el botón, el script lo dejaba no pulsado sobre la página oscura. Ahora lee el tema pintado.
   - Rojo: e2e en `/favorites` con el guardado cambiado a oscuro antes del arranque, falla (`aria-pressed` `false`). Verde: `e2e/theme.spec.ts` 19/19, tres veces.
   - Controles: `check:fast` verde (1444 unitarios, 156 de `tools`), `theme.a11y.spec.ts` 16/16. e2e y a11y completos no ejecutados en este cambio.
+
+## Estado (2026-12-16)
+
+- Rama `feature/dark-theme` sobre `origin/develop` (`88dc06a`), sin integrar en `develop`; lista para integrar (sin PR).
+- Hecho: T001-T003 implementadas y con controles locales; arreglos posteriores aplicados (estado del botón antes de hidratar con claro guardado; lectura del tema pintado cuando el tema guardado cambia antes del arranque). ADR-063 marcada como aprobada por el usuario (2026-12-16) y línea del TO-DO marcada.
+- Verificación `02-DOCS/wiki/sdd/verifications/dark-theme-2026-12-16.md`: done-checks de T001-T003 y AC1-AC11 con evidencia. `npm run check` no queda en verde en local por dos causas registradas: `check:secrets` no ejecutado (`gitleaks` no fijado para win32_x64) y `calendar.spec.ts:140` falla en Windows (fallo previo, reproducido también sobre `origin/develop` `88dc06a`; la rama no toca calendario). En repetición con `--workers=4`, e2e queda en 376 pasan y 1 falla (ese mismo); a11y 358/358.
+- Capturas: `02-DOCS/wiki/sdd/verifications/dark-theme/` (10 imágenes, 5 pantallas × 2 temas).
+- Pendiente de confirmar: `check:secrets` en verde en CI/Linux; revisión visual de las capturas por el usuario; apertura de PR contra `develop` (commit/push/PR los hace el coordinador, fuera de esta sesión).
+
+## Revisión de cierre — 2026-12-16
+
+- Panel tier 2 sobre `763d7c8`: corrección, seguridad y pruebas, 0 hallazgos.
+- Mutantes ejecutados en `src/index.html`: los dos detectados. Observación: las pruebas de primera pintura no detectan un script diferido; lo detectan las del botón en claro.
