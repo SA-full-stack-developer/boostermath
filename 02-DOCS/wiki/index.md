@@ -118,6 +118,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: copiar y mover producto](sdd/plans/product-copy-move.md) | Acción pura, una escritura conjunta de origen, destino y biblioteca (ADR-059), cuatro tareas |
 | [Progreso: copiar y mover producto](sdd/progress/product-copy-move.md) | `tasks` y `analyze` hechos (hallazgos corregidos); siguiente T001 |
 | [Spec: calendario y noticias](sdd/specs/calendar-news.md) | Calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto (aprobada) |
+| [Spec: tema oscuro](sdd/specs/dark-theme.md) | Oscuro por defecto con opción de claro (aprobada en piloto automático) |
+| [Plan: tema oscuro](sdd/plans/dark-theme.md) | Tokens con `light-dark()`, `color-scheme` en `<html>` puesto antes de pintar por un script en línea y `ThemeService` en `core/theme`; tres tareas (borrador; ADR-063) |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | Lógica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
 | [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementación, verificación y revisión de cierre hechas; integrada en `develop` (PR #31) |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
