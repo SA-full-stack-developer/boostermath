@@ -158,6 +158,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: revisión de código](sdd/progress/revision-codigo.md) | Rama local `feature/revision-codigo`, sin push ni PR; `npm run check` en verde (829 tests), lista para integrar |
 | [Cobertura: revisión de código](sdd/progress/revision-codigo-cobertura.md) | Cobertura medida de `src/app` (68,91 % de líneas) por fichero |
 | [Duplicados: revisión de código](sdd/progress/revision-codigo-duplicados.md) | Auditoría de código repetido (24 hallazgos) y qué se descartó |
+| [E2E del calendario en Windows](ftd/calendar-e2e-locale.md) | Idioma del navegador con `--lang` para el campo fecha |
 
 ## Estado
 
