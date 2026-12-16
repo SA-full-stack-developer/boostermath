@@ -21,8 +21,11 @@ const OWN = { id: 'm1', date: '2026-11-09', title: 'Recoger reserva', color: '#7
 const HIDDEN = 's|2026-11-06|Caja especial';
 
 const test = ownListTest(FILE, CATALOG);
-// Chromium orders the date input segments by the browser process language, not by `locale`.
-test.use({ launchOptions: { env: { ...process.env, LANGUAGE: 'es_ES' } } });
+// Chromium orders the date input segments by the browser process language, not by `locale`:
+// `--lang` sets it on Windows and `LANGUAGE` on Linux.
+test.use({
+  launchOptions: { args: ['--lang=es-ES'], env: { ...process.env, LANGUAGE: 'es_ES' } },
+});
 
 const open = async (page: Page, path = '/calendar') => {
   await page.clock.setFixedTime(new Date('2026-11-06T12:00:00'));
