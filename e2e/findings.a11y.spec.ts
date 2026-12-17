@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -156,7 +157,7 @@ test('AC15 the section and the forms follow the language and keep shops and note
   page,
 }) => {
   await open(page);
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   const section = card(page).getByText('Findings (3)', { exact: true });
   await section.click();
   const first = card(page).getByRole('listitem').filter({ hasText: 'Tienda A' }).first();
@@ -168,6 +169,6 @@ test('AC15 the section and the forms follow the language and keep shops and note
   await dialog(page).getByRole('button', { name: 'Save' }).click();
   await expect(dialog(page).getByText('This field is required.').first()).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.locator('button[lang="es"]').click();
+  await chooseLanguage(page, 'es');
   await expect(card(page).getByText('Hallazgos (3)', { exact: true })).toBeVisible();
 });

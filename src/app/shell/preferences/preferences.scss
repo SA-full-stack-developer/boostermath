@@ -1,0 +1,34 @@
+@use 'mixins';
+
+:host {
+  @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
+}
+
+.preferences__theme {
+  @include mixins.flex($gap: var(--space-small), $align: center, $justify: center);
+
+  position: relative;
+  min-width: var(--control-height);
+}
+
+.preferences__theme[aria-pressed='false'] .preferences__check {
+  display: none;
+}
+
+.preferences__text--compact {
+  @include mixins.visually-hidden;
+}
+
+.preferences__languages {
+  @include mixins.flex($gap: var(--space-small));
+}
+
+.preferences__language {
+  min-width: var(--control-height);
+}
+
+@media (scripting: none) {
+  :host {
+    display: none;
+  }
+}

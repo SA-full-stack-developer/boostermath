@@ -22,6 +22,7 @@ import {
   test,
 } from './support/backup';
 import { button, dialog, heading, stored } from './support/own-list';
+import { navLink } from './support/nav';
 
 const RESET_ALL = 'Restablecer todas las expansiones';
 const TODAY = /\d{4}-\d{2}-\d{2}\.json$/;
@@ -29,12 +30,10 @@ const TODAY = /\d{4}-\d{2}-\d{2}\.json$/;
 const isInjected = (page: Page) => page.evaluate(() => 'isInjected' in window);
 const item = (page: Page, name: string) =>
   page.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
-const nav = (page: Page, name: string) =>
-  page.getByRole('banner').getByRole('link', { name, exact: true });
 
 test('AC11 AC13 reaches the private data page and offers no old data', async ({ page }) => {
   await open(page, '/');
-  await nav(page, 'Datos').click();
+  await (await navLink(page, 'Datos')).click();
   await expect(page).toHaveURL(/\/data$/);
   await expect(heading(page)).toHaveText('Datos');
   await expect(page).toHaveTitle('Datos | BoosterMath');
@@ -92,7 +91,7 @@ test('AC2 AC3 AC6 exports everything, clears the browser and imports it back', a
     expect(await stored(page, key)).toEqual(SEED[key]);
   }
 
-  await nav(page, 'Noticias').click();
+  await (await navLink(page, 'Noticias')).click();
   await expect(page.getByRole('main')).toContainText('Mi tienda');
   await open(page, CATALOG_PAGE);
   await expect(heading(page)).toHaveText('Mi aniversario');

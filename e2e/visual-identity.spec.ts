@@ -125,10 +125,10 @@ test('AC6 filtro y tema ponen un icono solo con aria-pressed', async ({ page }) 
   await expect(option.locator('svg')).toHaveCount(1);
   await expect(option).toHaveAccessibleName('Favoritos');
   await expect(theme).toHaveAttribute('aria-pressed', 'true');
-  await expect(theme.locator('svg')).toHaveCount(1);
+  await expect(theme.locator('svg:visible')).toHaveCount(2);
   await theme.click();
   await expect(theme).toHaveAttribute('aria-pressed', 'false');
-  await expect(theme.locator('svg')).toHaveCount(0);
+  await expect(theme.locator('svg:visible')).toHaveCount(1);
   await expect(theme).toHaveAccessibleName('Tema oscuro');
   expect(await pressedContent(option)).not.toContain('✓');
 });
@@ -164,9 +164,12 @@ for (const language of ['es', 'en'] as const) {
       await expect(control).toHaveAccessibleName(`${name} ${ETB}`);
       await expect(control.locator('svg')).toHaveCount(1);
     }
-    for (const name of [names.filters, names.theme]) {
+    for (const [name, drawings] of [
+      [names.filters, 1],
+      [names.theme, 2],
+    ] as const) {
       await expect(button(page, name)).toHaveAccessibleName(name);
-      await expect(button(page, name).locator('svg')).toHaveCount(1);
+      await expect(button(page, name).locator('svg')).toHaveCount(drawings);
     }
     await button(page, names.filters).click();
     await expect(button(page, names.option)).toBeVisible();

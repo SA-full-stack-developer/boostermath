@@ -1,0 +1,30 @@
+@let isDark = themeService.theme() === 'dark';
+<button
+  class="button preferences__theme"
+  type="button"
+  data-theme-toggle
+  [attr.aria-pressed]="isDark"
+  (click)="themeService.use(isDark ? 'light' : 'dark')"
+>
+  <app-icon name="moon" />
+  <span [class.preferences__text--compact]="isCompact()">{{ 'common.themeDark' | translate }}</span>
+  <app-icon class="preferences__check" name="check" />
+</button>
+<div class="preferences__languages" role="group" [attr.aria-label]="'common.languages' | translate">
+  @for (option of languages; track option) {
+    @let isCurrent = option === languageService.language();
+    <button
+      class="button preferences__language"
+      type="button"
+      [lang]="option"
+      [attr.aria-current]="isCurrent ? 'true' : null"
+      (click)="languageService.use(option)"
+    >
+      @if (isCurrent) {
+        {{ 'common.currentLanguage' | translate }}
+      } @else {
+        {{ 'common.otherLanguage' | translate }}
+      }
+    </button>
+  }
+</div>

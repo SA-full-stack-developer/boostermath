@@ -2,6 +2,7 @@ import { Locator, Page, expect, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { CATALOG_PAGE, FINDING, SEED, backupOf, expansionKey, jsonFile } from './support/backup';
 import { audit, button, dialog, heading } from './support/own-list';
+import { chooseLanguage, openTools } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const LANGUAGES = ['es', 'en'] as const;
@@ -254,7 +255,7 @@ const dialogs: Dialog[] = [
     name: 'tools panel',
     path: '/',
     text: (t) => t('tools.rates.scope'),
-    show: (page, t) => press(page, t('common.tools')),
+    show: (page) => openTools(page),
   },
   {
     name: 'game form',
@@ -534,7 +535,7 @@ test.describe('with an English browser', () => {
     await load(page, '/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page).toHaveTitle(translator('es')('home.meta.title'));
-    await page.locator('button[lang="en"]').click();
+    await chooseLanguage(page, 'en');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await load(page, '/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');

@@ -11,7 +11,15 @@ export type IconName =
   | 'plus'
   | 'pencil'
   | 'trash-2'
-  | 'chevron-left';
+  | 'chevron-left'
+  | 'calendar'
+  | 'newspaper'
+  | 'database'
+  | 'wrench'
+  | 'chevron-down'
+  | 'moon'
+  | 'square-plus'
+  | 'ellipsis';
 
 @Component({
   selector: 'app-icon',

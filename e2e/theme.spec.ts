@@ -1,4 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
+import { resolvedColors } from './support/visual';
 
 const KEY = 'boostermath.v2.theme';
 const DARK = 'rgb(8, 19, 12)';
@@ -31,6 +32,9 @@ const stored = (page: Page) => page.evaluate((key) => localStorage.getItem(key),
 
 const expectTheme = async (page: Page, theme: 'dark' | 'light') => {
   await expect(toggle(page)).toHaveAttribute('aria-pressed', String(theme === 'dark'));
+  for (const control of await page.locator('[data-theme-toggle]').all()) {
+    await expect(control).toHaveAttribute('aria-pressed', String(theme === 'dark'));
+  }
   await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
   await expect(page.locator('body')).toHaveCSS('background-color', theme === 'dark' ? DARK : LIGHT);
 };
@@ -147,18 +151,23 @@ for (const text of ['{"v":1,"data":"azul"}', 'light']) {
   });
 }
 
-for (const { theme, weight, decoration } of [
-  { theme: 'light', weight: '400', decoration: 'underline' },
-  { theme: 'dark', weight: '700', decoration: 'none' },
+for (const { theme, weight, fill } of [
+  { theme: 'light', weight: '400', fill: 'surface' },
+  { theme: 'dark', weight: '700', fill: 'brand' },
 ] as const) {
   test(`antes de que llegue la app, el control ya refleja el tema ${theme}`, async ({ page }) => {
     await seed(page, `{"v":1,"data":"${theme}"}`);
     await page.route(/\.js$/, (route) => route.abort());
     for (const path of PAGES) {
       await page.goto(path);
-      await expect(toggle(page)).toHaveAttribute('aria-pressed', String(theme === 'dark'));
-      await expect(toggle(page)).toHaveCSS('font-weight', weight);
-      await expect(toggle(page)).toHaveCSS('text-decoration-line', decoration);
+      const { [fill]: background } = await resolvedColors(page, [fill]);
+      const toggles = page.locator('[data-theme-toggle]');
+      await expect(toggles).toHaveCount(2);
+      for (const control of await toggles.all()) {
+        await expect(control).toHaveAttribute('aria-pressed', String(theme === 'dark'));
+        await expect(control).toHaveCSS('font-weight', weight);
+        await expect(control).toHaveCSS('background-color', background);
+      }
     }
   });
 

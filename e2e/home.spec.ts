@@ -1,7 +1,8 @@
 import { Page, expect, test } from '@playwright/test';
+import { chooseLanguage, languageButton, languageGroup, mainNav } from './support/nav';
 
 const SPANISH = {
-  lang: 'es',
+  lang: 'es' as const,
   tagline: 'Descubre el precio real de cada sobre.',
   options: ['ES', 'English'],
   skip: 'Saltar al contenido',
@@ -10,7 +11,7 @@ const SPANISH = {
     'BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre.',
 };
 const ENGLISH = {
-  lang: 'en',
+  lang: 'en' as const,
   tagline: 'Find out the real price of every booster.',
   options: ['Español', 'EN'],
   skip: 'Skip to content',
@@ -18,9 +19,7 @@ const ENGLISH = {
   description:
     'BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster.',
 };
-type Home = typeof SPANISH;
-
-const button = (page: Page, home: Home) => page.locator(`button[lang="${home.lang}"]`);
+type Home = typeof SPANISH | typeof ENGLISH;
 
 const expectTexts = async (page: Page, home: Home) => {
   await expect(page).toHaveURL('/');
@@ -32,9 +31,11 @@ const expectTexts = async (page: Page, home: Home) => {
 
 const expectHome = async (page: Page, home: Home) => {
   await expectTexts(page, home);
-  await expect(page.getByRole('group').getByRole('button')).toHaveText(home.options);
-  await expect(button(page, home)).toHaveAttribute('aria-current', 'true');
-  await expect(page.locator('[aria-current]')).toHaveCount(1);
+  await expect(languageGroup(page).getByRole('button', { includeHidden: true })).toHaveText(
+    home.options,
+  );
+  await expect(languageButton(page, home.lang)).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('[aria-current]')).toHaveCount(2);
 };
 
 const expectMetadata = async (page: Page, home: Home) => {
@@ -54,7 +55,7 @@ const waitForApp = (page: Page) => expect(page.locator('app-root')).not.toHaveAt
 const openIn = async (page: Page, home: Home) => {
   await page.goto('/');
   await waitForApp(page);
-  if (home === ENGLISH) await button(page, home).click();
+  if (home === ENGLISH) await chooseLanguage(page, home.lang);
   await expectHome(page, home);
 };
 
@@ -81,7 +82,7 @@ test('CA-05 keeps a choice made before the app starts', async ({ page }) => {
     await route.continue();
   });
   await page.goto('/', { waitUntil: 'commit' });
-  await button(page, ENGLISH).click();
+  await chooseLanguage(page, ENGLISH.lang);
   await expectTexts(page, SPANISH);
   release();
   await expectHome(page, ENGLISH);
@@ -94,7 +95,7 @@ for (const [home, other] of [
   test(`CA-05 switches from ${home.lang} to ${other.lang} without reloading`, async ({ page }) => {
     await openIn(page, home);
     await page.evaluate(() => document.documentElement.setAttribute('data-kept', 'yes'));
-    await button(page, other).click();
+    await chooseLanguage(page, other.lang);
     await expectHome(page, other);
     await expectMetadata(page, other);
     await expect(page.locator('html')).toHaveAttribute('data-kept', 'yes');
@@ -104,7 +105,7 @@ for (const [home, other] of [
     await openIn(page, home);
     await page.reload();
     await waitForApp(page);
-    const target = button(page, other);
+    const target = languageButton(page, other.lang);
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: home.skip })).toBeFocused();
     for (const link of await page.getByRole('banner').getByRole('link').all()) {
@@ -112,7 +113,11 @@ for (const [home, other] of [
       await expect(link).toBeFocused();
     }
     await page.keyboard.press('Tab');
+    await expect(mainNav(page).getByRole('button', { name: /^(Más|More)$/ })).toBeFocused();
     await page.keyboard.press('Tab');
+    await expect(
+      page.getByRole('banner').getByRole('button', { name: /^(Tema oscuro|Dark theme)$/ }),
+    ).toBeFocused();
     await page.keyboard.press('Tab');
     if (other === ENGLISH) await page.keyboard.press('Tab');
     await expect(target).toBeFocused();
@@ -132,8 +137,8 @@ test.describe('without JavaScript', () => {
     await expectTexts(page, SPANISH);
     await expectMetadata(page, SPANISH);
     const languages = page.getByRole('group', { name: 'Idioma', includeHidden: true });
-    await expect(languages).toHaveCount(1);
-    await expect(languages).toBeHidden();
+    await expect(languages).toHaveCount(2);
+    for (const group of await languages.all()) await expect(group).toBeHidden();
   });
 });
 

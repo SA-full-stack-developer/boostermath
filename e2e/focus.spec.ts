@@ -11,6 +11,7 @@ import {
   test,
 } from './support/backup';
 import { button, dialog, heading } from './support/own-list';
+import { mainNav, navLink, panel } from './support/nav';
 
 const LIBRARY = {
   ...SEED[LIBRARY_KEY],
@@ -88,10 +89,9 @@ test('AC2 leaves the focus on the title after deleting an own expansion and game
 const closings = [
   { name: 'the expansion form', path: '/juegos/pokemon/', opener: 'Nueva expansión' },
   { name: 'the product form', path: CATALOG_PAGE, opener: 'Añadir producto' },
-  { name: 'the tools panel', path: '/', opener: 'Herramientas', cancel: 'Cerrar' },
 ];
 
-for (const { name, path, opener, cancel = 'Cancelar' } of closings) {
+for (const { name, path, opener } of closings) {
   test(`AC3 gives the focus back when ${name} closes`, async ({ page }) => {
     await open(page, path);
     const source = button(page, opener);
@@ -101,11 +101,25 @@ for (const { name, path, opener, cancel = 'Cancelar' } of closings) {
     await expect(dialog(page)).toHaveCount(0);
     await expect(source).toBeFocused();
     await page.keyboard.press('Enter');
-    await press(page, button(page, cancel));
+    await press(page, button(page, 'Cancelar'));
     await expect(dialog(page)).toHaveCount(0);
     await expect(source).toBeFocused();
   });
 }
+
+test('AC3 gives the focus back to More when the tools panel closes', async ({ page }) => {
+  await open(page, '/');
+  const more = mainNav(page).getByRole('button', { name: 'Más' });
+  for (const close of ['Escape', 'Cerrar']) {
+    await press(page, more);
+    await press(page, panel(page, 'Más').getByRole('button', { name: 'Herramientas' }));
+    await expect(dialog(page)).toBeVisible();
+    if (close === 'Escape') await page.keyboard.press('Escape');
+    else await press(page, button(page, close));
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(more).toBeFocused();
+  }
+});
 
 test('AC3 gives the focus back when a confirmation closes with Escape', async ({ page }) => {
   await openSeeded(page, '/juegos/mio/', { [LIBRARY_KEY]: LIBRARY });
@@ -161,7 +175,7 @@ test('AC1 keeps the focus after deleting a finding', async ({ page }) => {
 test('AC4 moves the focus to the title on a link, not on the first load', async ({ page }) => {
   await open(page, '/');
   await expect(heading(page)).not.toBeFocused();
-  await press(page, page.getByRole('banner').getByRole('link', { name: 'Noticias', exact: true }));
+  await press(page, await navLink(page, 'Noticias'));
   await expect(page).toHaveURL(/\/news\/?$/);
   await expect(heading(page)).toBeFocused();
 });

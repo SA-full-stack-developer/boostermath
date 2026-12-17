@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 
-const SPANISH = { lang: 'es', heading: 'Página no encontrada', link: 'Ir a la portada' };
-const ENGLISH = { lang: 'en', heading: 'Page not found', link: 'Go to the home page' };
+const SPANISH = { lang: 'es' as const, heading: 'Página no encontrada', link: 'Ir a la portada' };
+const ENGLISH = { lang: 'en' as const, heading: 'Page not found', link: 'Go to the home page' };
 
 for (const { path, lang, heading, link } of [
   { path: '/nope', ...SPANISH },
@@ -11,7 +12,7 @@ for (const { path, lang, heading, link } of [
 ]) {
   test(`CA-10 warns at ${path} in ${lang} and links to the home`, async ({ page }) => {
     await page.goto('/');
-    await page.locator(`button[lang="${lang}"]`).click();
+    await chooseLanguage(page, lang);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);

@@ -74,3 +74,6 @@ test-results
 .env.*
 !.env.example
 *.local
+
+# originals kept outside git
+/design/

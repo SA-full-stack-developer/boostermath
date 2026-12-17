@@ -1,6 +1,7 @@
 import { Page, expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { readExpansion } from '@core/data/catalog/catalog';
+import { navLink } from './support/nav';
 
 const DONE = 'boostermath.v2.migration';
 const SUMMARY = {
@@ -150,6 +151,6 @@ test('AC16 shows the old calendar entries and sites and keeps the hidden ones', 
   await waitUntilDone(page);
   const rows = page.getByRole('main').getByRole('listitem');
   await expect(rows).toHaveText([/Dominio Delta.*Catálogo/, /Recoger reserva.*Tuya/]);
-  await page.getByRole('banner').getByRole('link', { name: 'Noticias' }).click();
+  await (await navLink(page, 'Noticias')).click();
   await expect(rows).toHaveText([/Pokeguardian.*Catálogo/, /Mi tienda.*Tuya/]);
 });

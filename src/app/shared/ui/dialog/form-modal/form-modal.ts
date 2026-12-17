@@ -27,7 +27,9 @@ export class FormModal {
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _document = inject(DOCUMENT);
   private readonly _modality = inject(InputModality);
-  private readonly _opener = this._modality.pressedButton ?? this._document.activeElement;
+  private readonly _openers = [this._modality.pressedButton, this._document.activeElement].filter(
+    (candidate) => candidate instanceof HTMLElement,
+  );
   private readonly _pageFocus = inject(PageFocus);
   private readonly _injector = inject(EnvironmentInjector);
   protected readonly announcer = inject(Announcer);
@@ -42,9 +44,11 @@ export class FormModal {
       }
     });
     this._destroyRef.onDestroy(() => {
-      if (this._opener instanceof HTMLElement && this._opener.isConnected) {
-        this._modality.focus(this._opener);
-      } else this._pageFocus.focusTitle();
+      const opener = this._openers.find(
+        (candidate) => candidate.isConnected && candidate.checkVisibility(),
+      );
+      if (opener) this._modality.focus(opener);
+      else this._pageFocus.focusTitle();
       afterNextRender(
         () => {
           const { activeElement, body } = this._document;

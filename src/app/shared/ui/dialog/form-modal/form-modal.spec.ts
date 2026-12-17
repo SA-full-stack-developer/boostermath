@@ -113,6 +113,25 @@ describe('FormModal', () => {
     fixture.nativeElement.remove();
   });
 
+  it('AC5 gives the focus to the focused element when the pressed button is no longer visible', async () => {
+    TestBed.inject(InputModality);
+    const fixture = TestBed.createComponent(Host);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    const [pressed, focused] = element.querySelectorAll('button');
+    pressed.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    focused.focus();
+    fixture.componentInstance.isOpen.set(true);
+    await fixture.whenStable();
+    pressed.dataset['isInvisible'] = '';
+    element.querySelector('dialog')?.dispatchEvent(new Event('cancel', { cancelable: true }));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(focused);
+    document.dispatchEvent(new KeyboardEvent('keydown'));
+    fixture.nativeElement.remove();
+  });
+
   it('AC13 gives the focus to the page title when what opened it is gone', async () => {
     const title = document.createElement('h1');
     title.textContent = 'Pokémon';

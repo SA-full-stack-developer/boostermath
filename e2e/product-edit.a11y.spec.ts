@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -122,7 +123,7 @@ test('AC11 the product forms follow the language and keep what the user wrote', 
     .click();
   await dialog(page).getByRole('textbox').fill('Comprada en la feria');
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await expect(item(page, ETB)).toContainText('Your notes: Comprada en la feria');
   await page.getByRole('button', { name: 'Add product' }).click();
   await expect(dialog(page).getByRole('heading')).toHaveText('New product');

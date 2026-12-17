@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -48,7 +49,7 @@ const header = (page: Page, name: string) =>
   page.getByRole('banner').getByRole('link', { name, exact: true });
 const heading = (page: Page, name: string, level = 1) =>
   page.getByRole('heading', { level, name, exact: true });
-const english = (page: Page) => page.locator('button[lang="en"]').click();
+const english = (page: Page) => chooseLanguage(page, 'en');
 
 for (const width of [360, 1280]) {
   test(`AC20c AC20d an expansion with marks passes the audit at ${width} px`, async ({ page }) => {
@@ -142,7 +143,7 @@ test('AC19 a view changes language without reloading and keeps the names', async
   await english(page);
   await expect(page.locator('body[data-same-page]')).toBeAttached();
   await expect(page).toHaveTitle('Wishlist | BoosterMath');
-  await expect(page.getByRole('navigation', { name: 'My marks' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Main', exact: true })).toBeVisible();
   for (const name of ['Favorites', 'Wishlist', 'Obtained'])
     await expect(header(page, name)).toBeVisible();
   for (const name of ['Favorite', 'Wishlist', 'Obtained'])

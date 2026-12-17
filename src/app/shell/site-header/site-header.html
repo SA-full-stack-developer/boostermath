@@ -1,0 +1,103 @@
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="site-header__brand" routerLink="/">
+      <img
+        class="site-header__logo"
+        src="logo-header-1x.png"
+        srcset="logo-header-1x.png 1x, logo-header-2x.png 2x"
+        width="31"
+        height="40"
+        alt=""
+        decoding="async"
+      />
+      {{ 'common.brand' | translate }}
+    </a>
+    <nav class="site-header__nav" [attr.aria-label]="'common.nav.main' | translate">
+      @let games = gameTab();
+      @if (games?.kind === 'panel') {
+        <app-nav-panel
+          panelId="panel-games"
+          icon="square-plus"
+          [isLabelClamped]="true"
+          [label]="games.current?.name ?? ('common.games' | translate)"
+          [isCurrent]="section() === 'games'"
+        >
+          <ul class="site-header__list">
+            @for (game of games.games; track game.id) {
+              <li>
+                <a
+                  class="site-header__link"
+                  [routerLink]="['/juegos', game.id]"
+                  routerLinkActive
+                  ariaCurrentWhenActive="page"
+                  >{{ game.name }}</a
+                >
+              </li>
+            }
+          </ul>
+        </app-nav-panel>
+      } @else if (games?.kind === 'link') {
+        <a
+          class="tab"
+          [routerLink]="['/juegos', games.game.id]"
+          routerLinkActive
+          #gameLink="routerLinkActive"
+          ariaCurrentWhenActive="page"
+        >
+          <app-icon name="square-plus" [isFilled]="gameLink.isActive" />
+          <span class="tab__label">{{ 'common.games' | translate }}</span>
+        </a>
+      }
+      @for (mark of marks(); track mark.path) {
+        <a
+          class="tab"
+          [routerLink]="mark.path"
+          routerLinkActive
+          #markLink="routerLinkActive"
+          ariaCurrentWhenActive="page"
+        >
+          <app-icon [name]="mark.icon" [isFilled]="markLink.isActive" />
+          <span class="tab__label">{{ mark.label }}</span>
+        </a>
+      }
+      <app-nav-panel
+        #more
+        panelId="panel-more"
+        icon="ellipsis"
+        [label]="'common.nav.more' | translate"
+        [isCurrent]="section() === 'more'"
+      >
+        <h3 class="site-header__heading">{{ 'common.sections' | translate }}</h3>
+        <ul class="site-header__list">
+          @for (item of sections(); track item.path) {
+            <li>
+              <a
+                class="site-header__link"
+                [routerLink]="'/' + item.path"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+              >
+                <app-icon [name]="item.icon" />
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+        <button
+          class="button site-header__tools"
+          type="button"
+          (click)="more.close(true); toolsRequested.emit()"
+        >
+          <app-icon name="wrench" />
+          {{ 'common.tools' | translate }}
+        </button>
+        <div class="site-header__more-preferences">
+          <app-preferences />
+        </div>
+      </app-nav-panel>
+    </nav>
+    <div class="site-header__preferences">
+      <app-preferences [isCompact]="true" />
+    </div>
+  </div>
+</header>

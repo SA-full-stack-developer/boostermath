@@ -69,3 +69,15 @@
     @content;
   }
 }
+
+@mixin from-large {
+  @media (width >= variables.$breakpoint-large) {
+    @content;
+  }
+}
+
+@mixin until-large {
+  @media (width < variables.$breakpoint-large) {
+    @content;
+  }
+}

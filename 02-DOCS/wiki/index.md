@@ -124,6 +124,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: tema oscuro](sdd/progress/dark-theme.md) | T001-T003 hechas, con arreglos; verificación con AC1-AC11 en verde; lista para integrar (sin PR) |
 | [Verificación: tema oscuro](sdd/verifications/dark-theme-2026-12-16.md) | AC1 a AC11 en verde y 10 capturas; FAIL solo por `check:secrets` sin ejecutar y el fallo previo del calendario en Windows |
 | [Spec: revisión visual](sdd/specs/visual-review.md) | Identidad del logo y rediseño en cinco trozos, con boceto de tres direcciones (aprobada; dirección A · Sobre) |
+| [Spec: revisión visual, trozo 2](sdd/specs/visual-review-header.md) | Cabecera y pie: barra superior, pestañas inferiores en móvil, panel «Más», pie en tres bloques (aprobada 2026-12-17; boceto dirección 2) |
+| [Plan: revisión visual, trozo 2](sdd/plans/visual-review-header.md) | Cabecera y pie: armazón en `src/app/shell`, pestañas con un `<dialog>` modal o no modal, pie con acordeón en móvil y logo ligero derivado del original (borrador; ADR-065 propuesta) |
 | [Plan: revisión visual](sdd/plans/visual-review.md) | Trozo 1: paleta A en los tokens, Barlow Condensed autoalojada, `app-icon` con dibujos Lucide y veredicto como sello (aprobado; ADR-064 aprobada) |
 | [Progreso: revisión visual](sdd/progress/visual-review.md) | Trozo 1 implementado en `feature/visual-review`; verificación T007 NO APTO (2 e2e arreglados después, `check:secrets` sin ejecutar); pendiente revisión humana de capturas (T006). Lista para integrar solo tras verde y visto bueno |
 | [Verificación: revisión visual](sdd/verifications/visual-review-2026-12-17.md) | Cierre T007: NO APTO (`check:secrets` no ejecutado en Windows; 2 e2e rojos por texto del sello, luego ajustados) |

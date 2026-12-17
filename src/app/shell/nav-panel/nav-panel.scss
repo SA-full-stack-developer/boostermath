@@ -1,0 +1,84 @@
+@use 'mixins';
+@use 'variables';
+
+:host {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.nav-panel__dialog {
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-top: variables.$border-line;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: var(--color-backdrop);
+  }
+
+  @include mixins.from-large {
+    position: absolute;
+    inset: 100% 0 auto auto;
+    width: 21rem;
+    max-height: calc(100dvh - 5rem);
+    margin: 0;
+    border: variables.$border-line;
+    border-radius: var(--radius);
+  }
+}
+
+:host(:not(:last-child)) .nav-panel__dialog {
+  @include mixins.from-large {
+    inset: 100% auto auto 0;
+  }
+}
+
+.nav-panel__body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-small);
+  padding: var(--space-medium);
+  padding-bottom: calc(var(--space-medium) + env(safe-area-inset-bottom));
+
+  @include mixins.from-large {
+    padding-bottom: var(--space-medium);
+  }
+}
+
+.nav-panel__title {
+  margin: 0;
+  font-size: var(--font-size-subtitle);
+}
+
+.nav-panel__content {
+  @include mixins.stack($gap: var(--space-small));
+
+  grid-column: 1 / -1;
+}
+
+@media (scripting: none) {
+  .nav-panel__tab,
+  .nav-panel__close {
+    display: none;
+  }
+
+  .nav-panel__dialog {
+    position: static;
+    display: block;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    background: none;
+  }
+}

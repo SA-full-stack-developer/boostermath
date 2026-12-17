@@ -82,6 +82,7 @@ actualizado: 2026-12-13
 | ADR-062 | Lista de páginas generada, `/calculadora` con el código del panel y JSON-LD en `SeoService` | aprobada |
 | ADR-063 | Tema por `color-scheme` y `light-dark()`, con script en línea antes de pintar | aprobada |
 | ADR-064 | Identidad visual A · Sobre: paleta verde, letra de títulos autoalojada e iconos Lucide en plantilla | aprobada |
+| ADR-065 | Armazón en `src/app/shell/` y paneles de navegación con un `<dialog>` modal o no modal según el ancho | aprobada |
 
 ---
 
@@ -1121,6 +1122,24 @@ actualizado: 2026-12-13
 **Consecuencias:** la identidad llega a toda la web con dos ficheros de estilo y un componente; sin peticiones a otros dominios. Un `.woff2` (grosor 800) de unos 20–50 KB cada uno, con tope de 50 KB por fichero; solo el grosor de la primera pantalla se precarga.
 
 **Alternativas:** paquete npm de iconos o de letra (descartada: dependencia nueva); Google Fonts (descartada: otro dominio); sprite `icons.svg` con `<use>` (descartada: una petición más y dibujo tardío); segundo bloque de tokens por tema (descartada por ADR-063).
+
+---
+
+## ADR-065 — Armazón en `src/app/shell/` y paneles de navegación con un `<dialog>` modal o no modal según el ancho
+
+**Estado:** aprobada por el usuario (2026-12-17), con el [plan](plans/visual-review-header.md) de `visual-review-header` (trozo 2 de `visual-review`).
+
+**Contexto:** la [spec](specs/visual-review-header.md) pide barra superior con logo, cinco pestañas (abajo en móvil, arriba en escritorio), paneles «Juegos» y «Más» (modal en móvil, desplegable no modal en escritorio, P4), tema e idioma fijos en escritorio y dentro de «Más» en móvil (P2), pie en tres bloques, HTML inicial con todos los enlaces y nada de dependencias. Hoy todo el armazón está en `app.{html,ts,scss}`.
+
+**Decisión:**
+- Los componentes del armazón viven en `src/app/shell/` (`site-header`, `nav-panel`, `preferences`, `site-footer`). La capa `shell` de `eslint.layers.config.mjs` ya cubre `src/app`; no cambia la regla. `App` conserva el enlace para saltar, los avisos, el `router-outlet`, el `@defer` de Herramientas y la región del `Announcer`.
+- Una sola `nav` principal dentro de `<header>`, recolocada por CSS: fija abajo por debajo de `64rem`, en la barra superior desde `64rem` (`$breakpoint-large`).
+- Cada panel es un único `<dialog>` con su contenido en el HTML prerenderizado: `showModal()` por debajo de `64rem`, `show()` desde `64rem`. Foco, Escape, cierre al sacar el foco y clic fuera son propios (sin CDK, ADR-061).
+- Solo las preferencias se pintan dos veces (cabecera de escritorio y dentro de «Más»), ocultas por CSS; el script de ADR-063 ajusta todos los `[data-theme-toggle]`.
+
+**Consecuencias:** `arquitectura.md` §1 añade `src/app/shell/`. La consulta de escritorio existe en SCSS y en una constante de TypeScript, y una e2e a 1023 y 1024 px vigila que coincidan. Las e2e que buscan enlaces de sección o el botón Herramientas abren antes «Más».
+
+**Alternativas:** dos navegaciones (arriba y abajo) como el boceto (descartada: enlaces e ids duplicados y foco doble); `popover` para los paneles (descartada: no es modal y obligaría a dos mecanismos); componentes en `shared/ui/` (descartada: no se reutilizan en 2+ features) o en `features/shell/` (descartada: no es un dominio con ruta y no podría abrir Herramientas sin importar otra feature).
 
 ---
 

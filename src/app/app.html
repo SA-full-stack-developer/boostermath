@@ -1,73 +1,7 @@
 <a class="app__skip" [attr.href]="currentUrl()" (click)="skipToContent($event)">{{
   'common.skipToContent' | translate
 }}</a>
-<header class="app__header">
-  <a class="app__brand" routerLink="/">{{ 'common.brand' | translate }}</a>
-  @if (catalog.games().length) {
-    <nav class="app__nav" [attr.aria-label]="'common.games' | translate">
-      @for (game of catalog.games(); track game.id) {
-        <a
-          class="app__game-link"
-          [routerLink]="['/juegos', game.id]"
-          routerLinkActive="app__game-link--active"
-          [ariaCurrentWhenActive]="true"
-          >{{ game.name }}</a
-        >
-      }
-    </nav>
-  }
-  @for (group of linkGroups(); track $index) {
-    <nav class="app__nav" [attr.aria-label]="group.label">
-      @for (link of group.links; track link.path) {
-        <a
-          class="app__page-link"
-          [routerLink]="link.path"
-          routerLinkActive="app__page-link--active"
-          ariaCurrentWhenActive="page"
-          >{{ link.label }}</a
-        >
-      }
-    </nav>
-  }
-  <button
-    class="app__link-button app__tools"
-    type="button"
-    [attr.aria-expanded]="isToolsOpen()"
-    (click)="isToolsOpen.set(true)"
-  >
-    {{ 'common.tools' | translate }}
-  </button>
-  @let isDark = themeService.theme() === 'dark';
-  <button
-    class="app__link-button app__theme"
-    type="button"
-    data-theme-toggle
-    [attr.aria-pressed]="isDark"
-    (click)="themeService.use(isDark ? 'light' : 'dark')"
-  >
-    @if (isDark) {
-      <app-icon class="app__theme-icon" name="check" />
-    }
-    {{ 'common.themeDark' | translate }}
-  </button>
-  <div class="app__languages" role="group" [attr.aria-label]="'common.languages' | translate">
-    @for (option of languages; track option) {
-      <button
-        class="app__link-button"
-        type="button"
-        [lang]="option"
-        [attr.aria-current]="option === languageService.language() ? 'true' : null"
-        (click)="languageService.use(option)"
-      >
-        @if (option === languageService.language()) {
-          {{ 'common.currentLanguage' | translate }}
-        } @else {
-          {{ 'common.otherLanguage' | translate }}
-        }
-      </button>
-    }
-  </div>
-</header>
+<app-site-header (toolsRequested)="isToolsOpen.set(true)" />
 <div class="app__notices" role="status">
   @if (languageService.hasSaveFailed()) {
     <p class="notice app__notice">{{ 'common.languageNotSaved' | translate }}</p>
@@ -97,24 +31,7 @@
   }
 </div>
 <router-outlet />
-<footer class="app__footer">
-  @let menu = footer();
-  <nav class="app__nav" [attr.aria-label]="menu.label">
-    <ul class="app__footer-list">
-      @for (link of menu.links; track link.path) {
-        <li>
-          <a
-            class="app__page-link"
-            [routerLink]="link.path"
-            routerLinkActive="app__page-link--active"
-            ariaCurrentWhenActive="page"
-            >{{ link.label }}</a
-          >
-        </li>
-      }
-    </ul>
-  </nav>
-</footer>
+<app-site-footer />
 @defer (when isToolsOpen(); prefetch on idle) {
   @if (isToolsOpen()) {
     <app-tools-panel (closed)="isToolsOpen.set(false)" />

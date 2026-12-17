@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test as base } from '@playwright/test';
+import { chooseLanguage, mainNav, openPanel, panel } from './support/nav';
 
 const GAME = '/juegos/pokemon/';
 const EXPANSION = `${GAME}30-aniversario/`;
@@ -222,7 +223,8 @@ test('AC9 shows what the user owns', async ({ page, errors }) => {
   });
   await open(page, EXPANSION);
   await expect(item(page, 'Mi ETB')).toContainText('9 sobres');
-  await page.getByRole('navigation').getByRole('link', { name: 'Mi juego' }).click();
+  await openPanel(page, 'Juegos');
+  await panel(page, 'Juegos').getByRole('link', { name: 'Mi juego' }).click();
   await page.getByRole('main').getByRole('link', { name: 'Mi expansión' }).click();
   await expect(item(page, 'Mi producto').locator('img')).toHaveAttribute('src', photo);
   await expect(result(page, 'Mi producto')).toContainText('Escribe un precio');
@@ -237,14 +239,15 @@ test('AC9 hides the hidden games', async ({ page }) => {
   await seed(page, { 'boostermath.v2.library': { ...LIBRARY, hiddenGames: ['pokemon'] } });
   await page.goto(GAME);
   await expect(heading(page)).toHaveText('Página no encontrada');
-  await expect(page.getByRole('navigation', { name: 'Juegos' })).toHaveCount(0);
+  await expect(mainNav(page).getByRole('button', { name: 'Juegos' })).toHaveCount(0);
+  await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).toHaveCount(0);
 });
 
 test('AC10 tells which part is missing and recovers', async ({ page }) => {
   await page.route('**/data/gem-pack.json', (route) => route.abort());
   await open(page, '/nope');
   await expect(page.getByText('Alguna expansión no se ha podido cargar.')).toBeVisible();
-  await page.getByRole('navigation').getByRole('link', { name: 'Pokémon' }).click();
+  await mainNav(page).getByRole('link', { name: 'Juegos' }).click();
   await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(9);
   await page.unroute('**/data/gem-pack.json');
   await page.getByRole('button', { name: 'Reintentar' }).click();
@@ -362,7 +365,7 @@ test.describe('without JavaScript', () => {
 test('AC12 changes to English without reloading', async ({ page, errors }) => {
   await open(page, EXPANSION);
   await price(page, ETB).fill('80');
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await expect(result(page, ETB)).toContainText('Acceptable');
   await expect(result(page, ETB)).toContainText('7,39 €/booster');
   await expect(heading(page)).toContainText('Celebración 30.º Aniversario');
@@ -401,8 +404,8 @@ for (const path of ['/', GAME, EXPANSION]) {
       await open(page, path);
       await page.addStyleTag({ content: '* { letter-spacing: 0.12em !important }' });
       for (const summary of await page.locator('summary').all()) await summary.click();
-      for (const language of ['es', 'en']) {
-        await page.locator(`button[lang="${language}"]`).click();
+      for (const language of ['es', 'en'] as const) {
+        await chooseLanguage(page, language);
         await expect(page.locator('html')).toHaveAttribute('lang', language);
         const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
         expect(scrollWidth).toBeLessThanOrEqual(width);

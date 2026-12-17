@@ -10,6 +10,7 @@ import {
   test,
 } from './support/backup';
 import { audit, button, dialog } from './support/own-list';
+import { chooseLanguage } from './support/nav';
 
 const DAMAGED = { ...SEED, [expansionKey('30-aniversario')]: { seedRevision: 'x' } };
 
@@ -105,7 +106,7 @@ for (const width of [360, 1280]) {
 
     test('AC12 translates the page and its dialogs', async ({ page }) => {
       await openSeeded(page);
-      await page.locator('button[lang="en"]').click();
+      await chooseLanguage(page, 'en');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Data');
       await chooseByKeyboard(page, button(page, 'Import file'), backupOf(FINDING));
       await expect(dialog(page)).toContainText('Findings that are added: ');

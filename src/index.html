@@ -4,19 +4,24 @@
     <meta charset="utf-8" />
     <title>BoosterMath</title>
     <base href="/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script>
       try {
         const stored = JSON.parse(localStorage.getItem('boostermath.v2.theme'));
         if (stored.v === 1 && stored.data === 'light') {
           document.documentElement.style.colorScheme = 'light';
-          new MutationObserver((_, observer) => {
-            const toggle = document.querySelector('[data-theme-toggle]');
-            if (!toggle) return;
+          const sync = () => {
             const isDark = document.documentElement.style.colorScheme !== 'light';
-            toggle.setAttribute('aria-pressed', String(isDark));
+            for (const toggle of document.querySelectorAll('[data-theme-toggle]')) {
+              toggle.setAttribute('aria-pressed', String(isDark));
+            }
+          };
+          const observer = new MutationObserver(sync);
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+          document.addEventListener('DOMContentLoaded', () => {
+            sync();
             observer.disconnect();
-          }).observe(document.documentElement, { childList: true, subtree: true });
+          });
         }
       } catch {}
     </script>

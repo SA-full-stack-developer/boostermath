@@ -1,6 +1,7 @@
 import { Page, expect } from '@playwright/test';
 import { EXPANSIONS, LIBRARY_KEY, SEED, expansionKey, openSeeded } from './backup';
 import { button, dialog, heading } from './own-list';
+import { openTools } from './nav';
 
 export const THEME_KEY = 'boostermath.v2.theme';
 export const LANGUAGE_KEY = 'boostermath.v2.language';
@@ -98,7 +99,7 @@ export const SCREENS = [
     path: '/',
     isDialog: true,
     show: async (page: Page) => {
-      await button(page, 'Herramientas').click();
+      await openTools(page);
       await expect(dialog(page)).toContainText('Se guardan en este navegador.');
     },
   },

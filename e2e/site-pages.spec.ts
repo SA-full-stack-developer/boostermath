@@ -1,6 +1,7 @@
 import { Page, expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { heading } from './support/own-list';
+import { chooseLanguage } from './support/nav';
 
 const read = (language: string) =>
   JSON.parse(readFileSync(`src/app/core/i18n/${language}.json`, 'utf8'));
@@ -63,7 +64,7 @@ for (const { key, path, related, relatedPath } of PAGES) {
     await page.goto(path);
     await expect(heading(page)).toHaveText(ES.pages[key].title);
     const count = await sectionCount(page).count();
-    await page.locator('button[lang="en"]').click();
+    await chooseLanguage(page, 'en');
     await expect(heading(page)).toHaveText(EN.pages[key].title);
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -83,7 +84,7 @@ for (const from of ['/', '/favorites']) {
     await expect(heading(page)).toBeVisible();
     const labels = FOOTER.map((key) => ES.common.footer[key]);
     const footer = page.getByRole('contentinfo').getByRole('navigation');
-    await expect(footer).toHaveAccessibleName(ES.common.footer.label);
+    await expect(footer).toHaveAccessibleName(ES.common.footer.nav);
     await expect(footer.getByRole('link')).toHaveText(labels);
     const reached: string[] = [];
     for (let press = 0; press < 200 && reached.length < labels.length; press++) {
