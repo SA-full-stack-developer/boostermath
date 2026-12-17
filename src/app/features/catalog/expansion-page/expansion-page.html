@@ -1,8 +1,10 @@
 <main [inert]="isLeaving()">
   @if (view(); as expansion) {
-    <a class="back-link" [routerLink]="['/juegos', game()]">{{
-      'catalog.expansion.back' | translate: { name: gameName() }
-    }}</a>
+    <a class="back-link" [routerLink]="['/juegos', game()]"
+      ><app-icon name="chevron-left" />{{
+        'catalog.expansion.back' | translate: { name: gameName() }
+      }}</a
+    >
     <div class="expansion-page__heading">
       @if (expansion.logo) {
         <app-picture class="expansion-page__logo" [sources]="[expansion.logo]" />
@@ -32,7 +34,9 @@
     @let isOwn = found()?.isOwn;
     <div class="expansion-page__actions">
       <button type="button" class="button" (click)="dialog.set('edit')">
-        {{ 'catalog.edit.expansion.edit' | translate }}
+        <app-icon class="button__icon" name="pencil" />{{
+          'catalog.edit.expansion.edit' | translate
+        }}
       </button>
       @if (!isOwn && editor.isEdited(expansion.id)) {
         <button type="button" class="button" (click)="dialog.set('restore')">
@@ -41,11 +45,13 @@
       }
       @if (isOwn) {
         <button type="button" class="button" (click)="dialog.set('remove')">
-          {{ 'catalog.edit.expansion.delete' | translate }}
+          <app-icon class="button__icon" name="trash-2" />{{
+            'catalog.edit.expansion.delete' | translate
+          }}
         </button>
       }
       <button type="button" class="button" (click)="isAdding.set(true)">
-        {{ 'catalog.edit.product.add' | translate }}
+        <app-icon class="button__icon" name="plus" />{{ 'catalog.edit.product.add' | translate }}
       </button>
       <button type="button" class="button" (click)="backup.export()">
         {{ 'catalog.expansion.export' | translate }}

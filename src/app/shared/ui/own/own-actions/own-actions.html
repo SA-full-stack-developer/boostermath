@@ -14,8 +14,8 @@
   (click)="page.pending.set({ key: key(), name: name(), isOwn: isOwn() })"
 >
   @if (isOwn()) {
-    {{ 'common.own.remove' | translate }}
+    <app-icon class="button__icon" name="trash-2" />{{ 'common.own.remove' | translate }}
   } @else {
-    {{ 'common.own.hide' | translate }}
+    <app-icon class="button__icon" name="x" />{{ 'common.own.hide' | translate }}
   }
 </button>

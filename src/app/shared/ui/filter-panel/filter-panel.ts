@@ -1,4 +1,5 @@
 import { Component, input, output, signal } from '@angular/core';
+import { Icon } from '../icon/icon';
 
 export interface FilterGroup {
   readonly id: string;
@@ -12,6 +13,7 @@ export interface FilterGroup {
 
 @Component({
   selector: 'app-filter-panel',
+  imports: [Icon],
   templateUrl: './filter-panel.html',
   styleUrl: './filter-panel.scss',
 })

@@ -1,8 +1,8 @@
 import { Page, expect, test } from '@playwright/test';
 
 const KEY = 'boostermath.v2.theme';
-const DARK = 'rgb(20, 20, 19)';
-const LIGHT = 'rgb(255, 255, 255)';
+const DARK = 'rgb(8, 19, 12)';
+const LIGHT = 'rgb(238, 243, 238)';
 const PAGES = ['/', '/cookies/'];
 const CALCULATOR = '/calculadora/';
 

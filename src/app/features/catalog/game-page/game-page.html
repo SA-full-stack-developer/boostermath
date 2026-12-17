@@ -1,15 +1,17 @@
 <main [inert]="isLeaving()">
   @if (view(); as game) {
-    <a class="back-link" routerLink="/">{{ 'catalog.game.back' | translate }}</a>
+    <a class="back-link" routerLink="/"
+      ><app-icon name="chevron-left" />{{ 'catalog.game.back' | translate }}</a
+    >
     <h1 class="game-page__title">
       <app-game-mark [icon]="game.icon" [image]="game.image" />{{ game.name }}
     </h1>
     <div class="game-page__actions">
       <button type="button" class="button" (click)="dialog.set('expansion')">
-        {{ 'catalog.edit.expansion.new' | translate }}
+        <app-icon class="button__icon" name="plus" />{{ 'catalog.edit.expansion.new' | translate }}
       </button>
       <button type="button" class="button" (click)="dialog.set('edit')">
-        {{ 'catalog.edit.game.edit' | translate }}
+        <app-icon class="button__icon" name="pencil" />{{ 'catalog.edit.game.edit' | translate }}
       </button>
       @if (editor.canRemoveGame()) {
         <button type="button" class="button" (click)="dialog.set('remove')">

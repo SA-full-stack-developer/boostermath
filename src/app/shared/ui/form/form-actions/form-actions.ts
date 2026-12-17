@@ -1,10 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Icon } from '../../icon/icon';
 import { SaveNotice, SaveResult } from '../save-notice/save-notice';
 
 @Component({
   selector: 'app-form-actions',
-  imports: [SaveNotice, TranslatePipe],
+  imports: [Icon, SaveNotice, TranslatePipe],
   templateUrl: './form-actions.html',
 })
 export class FormActions {

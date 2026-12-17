@@ -1,13 +1,16 @@
 :root {
   color-scheme: dark;
-  --color-background: light-dark(#ffffff, #141413);
-  --color-surface: light-dark(#f4f5fa, #1e1e1c);
-  --color-text: light-dark(#1a1a2e, #f0f0ea);
-  --color-muted: light-dark(#5a5a6e, #9a9a92);
-  --color-border: light-dark(#dcdce6, #33332f);
-  --color-control: light-dark(#85859a, #6e6e68);
-  --color-link: light-dark(#1d4ed8, #8ab4f8);
-  --color-focus: light-dark(#1d4ed8, #8ab4f8);
+  --color-background: light-dark(#eef3ee, #08130c);
+  --color-surface: light-dark(#ffffff, #0f2216);
+  --color-text: light-dark(#0b1a10, #eef8ef);
+  --color-muted: light-dark(#46584a, #a3bba8);
+  --color-border: light-dark(#b9cdbc, #2a4a34);
+  --color-control: light-dark(#5f7a65, #668a70);
+  --color-brand: light-dark(#1c6b31, #5ed36a);
+  --color-on-brand: light-dark(#ffffff, #04200b);
+  --color-brand-text: light-dark(#1c6b31, #74d983);
+  --color-focus: light-dark(#0b1a10, #d6ffdc);
+  --color-on-verdict: light-dark(#ffffff, #101211);
   --color-ok: light-dark(#14713c, #4cc982);
   --color-ok-soft: light-dark(#bfe6cd, #12301f);
   --color-wa: light-dark(#8a5200, #f0b04a);
@@ -15,16 +18,19 @@
   --color-ko: light-dark(#b42323, #ff7b7b);
   --color-ko-soft: light-dark(#f5bcbc, #3a1616);
   --font-family: system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif-condensed, var(--font-family);
   --font-size-small: 0.9rem;
   --font-size-base: 1rem;
   --font-size-subtitle: 1.1rem;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --font-weight-heavy: 800;
   --space-small: 0.5rem;
   --space-compact: 0.75rem;
   --space-medium: 1rem;
   --space-large: 2rem;
   --radius: 0.75rem;
+  --radius-control: 3px;
   --control-height: 2.75rem;
   --content-width: 72rem;
 }

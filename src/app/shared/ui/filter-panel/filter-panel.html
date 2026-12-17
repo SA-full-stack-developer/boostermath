@@ -6,7 +6,7 @@
   [attr.aria-expanded]="isOpen()"
   (click)="isOpen.set(!isOpen())"
 >
-  {{ label() }}
+  <app-icon class="button__icon" name="sliders-horizontal" />{{ label() }}
 </button>
 <div [id]="regionId" [hidden]="!isOpen()">
   @for (group of groups(); track group.id) {
@@ -20,6 +20,9 @@
             [attr.aria-pressed]="option.isPressed"
             (click)="toggled.emit({ group: group.id, value: option.value })"
           >
+            @if (option.isPressed) {
+              <app-icon class="button__icon" name="check" />
+            }
             {{ option.label }}
           </button>
         }

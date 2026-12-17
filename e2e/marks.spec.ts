@@ -154,7 +154,7 @@ test('AC5 starts without priority after removing and marking the favorite again'
 test('AC12 moves the obtained under its title and back to its place', async ({ page }) => {
   await open(page, POKEMON_30);
   await expect(obtainedTitle(page)).toHaveCount(0);
-  const names = await headings(page).allInnerTexts();
+  const names = await headings(page).allTextContents();
   const [first, ...rest] = names;
   await mark(page, 'Obtenido', first).click();
   await expect(headings(page)).toHaveText([...rest, 'Obtenidos', first]);
@@ -174,7 +174,7 @@ for (const { name, isPressed } of [
   test(`AC16 warns and keeps ${name} as saved when it cannot save`, async ({ page }) => {
     await seed(page, { isFavorite: true, priority: 2 });
     await open(page, POKEMON_30);
-    const names = await headings(page).allInnerTexts();
+    const names = await headings(page).allTextContents();
     await fillStorage(page);
     await expect(page.getByText(SAVE_FAILED, { exact: false })).toHaveCount(0);
     await mark(page, name).click();

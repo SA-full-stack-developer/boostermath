@@ -31,6 +31,7 @@
 .calendar-page__day {
   @include mixins.flex($align: center, $justify: center);
 
+  position: relative;
   flex-direction: column;
   width: 100%;
   min-height: var(--control-height);
@@ -49,8 +50,15 @@
 
   &[aria-pressed='true'] {
     padding: 0;
-    border: 2px solid var(--color-link);
+    border: 2px solid var(--color-brand-text);
   }
+}
+
+.calendar-page__chosen {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  font-size: 0.75rem;
 }
 
 .calendar-page__dots {

@@ -12,11 +12,20 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { PageFocus } from '@shared/services/page-focus/page-focus';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
+import { Icon } from '@shared/ui/icon/icon';
 import { ToolsPanel } from './features/tools/tools-panel/tools-panel';
 
 @Component({
   selector: 'app-root',
-  imports: [LoadErrorDialog, RouterLink, RouterLinkActive, RouterOutlet, ToolsPanel, TranslatePipe],
+  imports: [
+    Icon,
+    LoadErrorDialog,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    ToolsPanel,
+    TranslatePipe,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

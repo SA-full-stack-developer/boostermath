@@ -8,7 +8,7 @@
   z-index: 1;
   padding: var(--space-small) var(--space-medium);
   background: var(--color-surface);
-  color: var(--color-link);
+  color: var(--color-brand-text);
 
   &:not(:focus) {
     @include mixins.visually-hidden;
@@ -69,7 +69,7 @@
 
 .app__game-link--active,
 .app__page-link--active {
-  border-color: var(--color-link);
+  border-color: var(--color-brand-text);
 }
 
 .app__tools {
@@ -85,7 +85,7 @@
   padding: var(--space-small);
   border: 0;
   background: none;
-  color: var(--color-link);
+  color: var(--color-brand-text);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
@@ -96,6 +96,10 @@
     font-weight: var(--font-weight-bold);
     text-decoration: none;
   }
+}
+
+.app__theme[aria-pressed='false'] .app__theme-icon {
+  display: none;
 }
 
 @media (scripting: none) {

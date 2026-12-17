@@ -57,6 +57,9 @@
                   "
                   (click)="chosen.set(cell.date)"
                 >
+                  @if (cell.date === chosen()) {
+                    <app-icon class="calendar-page__chosen" name="check" />
+                  }
                   {{ cell.number }}
                   <span class="calendar-page__dots" aria-hidden="true">
                     @for (color of cell.colors; track color) {

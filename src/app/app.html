@@ -45,6 +45,9 @@
     [attr.aria-pressed]="isDark"
     (click)="themeService.use(isDark ? 'light' : 'dark')"
   >
+    @if (isDark) {
+      <app-icon class="app__theme-icon" name="check" />
+    }
     {{ 'common.themeDark' | translate }}
   </button>
   <div class="app__languages" role="group" [attr.aria-label]="'common.languages' | translate">

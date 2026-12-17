@@ -108,6 +108,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Análisis: idioma y accesibilidad](sdd/analysis/i18n-a11y.md) | Contraste previo a implementar (GATE: PASS en la segunda pasada; 1 LOW abierto) |
 | [Revisión manual: idioma y accesibilidad](sdd/verifications/i18n-a11y-manual.md) | Lista por pantalla y diálogo que rellena una persona (AC11); pendiente |
 | [Verificación: idioma y accesibilidad](sdd/verifications/i18n-a11y-2026-12-14.md) | Cierre del 2026-12-14: FAIL solo por la revisión manual pendiente (AC11) |
+| [Progreso: idioma y accesibilidad](sdd/progress/i18n-a11y.md) | PR 1 a 3 integradas (#44, #45, #46); PR 4 (`feature/i18n-a11y-4`) con verificación y panel hechos, lista para integrar tras la revisión manual AC11 |
 | [Spec: SEO y GEO base](sdd/specs/seo-geo-base.md) | Descubrimiento, datos estructurados, páginas de ayuda, calculadora y legales (aprobada en piloto automático) |
 | [Plan: SEO y GEO base](sdd/plans/seo-geo-base.md) | Fecha en el catálogo, lista generada y contrastada con lo publicado, páginas de texto desde los diccionarios, `/calculadora` con el código del panel y JSON-LD en `SeoService`; doce PR en cuatro tandas (borrador; ADR-062) |
 | [Spec: exportar e importar](sdd/specs/import-export.md) | Copia de los datos en un archivo, importación validada y restablecer (aprobada; ADR-060) |
@@ -122,6 +123,11 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: tema oscuro](sdd/plans/dark-theme.md) | Tokens con `light-dark()`, `color-scheme` en `<html>` puesto antes de pintar por un script en línea y `ThemeService` en `core/theme`; tres tareas (borrador; ADR-063) |
 | [Progreso: tema oscuro](sdd/progress/dark-theme.md) | T001-T003 hechas, con arreglos; verificación con AC1-AC11 en verde; lista para integrar (sin PR) |
 | [Verificación: tema oscuro](sdd/verifications/dark-theme-2026-12-16.md) | AC1 a AC11 en verde y 10 capturas; FAIL solo por `check:secrets` sin ejecutar y el fallo previo del calendario en Windows |
+| [Spec: revisión visual](sdd/specs/visual-review.md) | Identidad del logo y rediseño en cinco trozos, con boceto de tres direcciones (aprobada; dirección A · Sobre) |
+| [Plan: revisión visual](sdd/plans/visual-review.md) | Trozo 1: paleta A en los tokens, Barlow Condensed autoalojada, `app-icon` con dibujos Lucide y veredicto como sello (aprobado; ADR-064 aprobada) |
+| [Progreso: revisión visual](sdd/progress/visual-review.md) | Trozo 1 implementado en `feature/visual-review`; verificación T007 NO APTO (2 e2e arreglados después, `check:secrets` sin ejecutar); pendiente revisión humana de capturas (T006). Lista para integrar solo tras verde y visto bueno |
+| [Verificación: revisión visual](sdd/verifications/visual-review-2026-12-17.md) | Cierre T007: NO APTO (`check:secrets` no ejecutado en Windows; 2 e2e rojos por texto del sello, luego ajustados) |
+| [Verificación: revisión visual, ronda 2](sdd/verifications/visual-review-ronda2-2026-12-17.md) | Ronda 2 de cierre: hallazgos confirmados como arreglados; límite sin mutación real |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | Lógica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
 | [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementación, verificación y revisión de cierre hechas; integrada en `develop` (PR #31) |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |
