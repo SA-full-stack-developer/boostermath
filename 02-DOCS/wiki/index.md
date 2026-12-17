@@ -122,6 +122,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: tema oscuro](sdd/plans/dark-theme.md) | Tokens con `light-dark()`, `color-scheme` en `<html>` puesto antes de pintar por un script en línea y `ThemeService` en `core/theme`; tres tareas (borrador; ADR-063) |
 | [Progreso: tema oscuro](sdd/progress/dark-theme.md) | T001-T003 hechas, con arreglos; verificación con AC1-AC11 en verde; lista para integrar (sin PR) |
 | [Verificación: tema oscuro](sdd/verifications/dark-theme-2026-12-16.md) | AC1 a AC11 en verde y 10 capturas; FAIL solo por `check:secrets` sin ejecutar y el fallo previo del calendario en Windows |
+| [Spec: revisión visual](sdd/specs/visual-review.md) | Identidad del logo y rediseño en cinco trozos, con boceto de tres direcciones (aprobada; dirección A · Sobre) |
+| [Plan: revisión visual](sdd/plans/visual-review.md) | Trozo 1: paleta A en los tokens, Barlow Condensed autoalojada, `app-icon` con dibujos Lucide y veredicto como sello; cuatro tramos (borrador; ADR-064 propuesto) |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | Lógica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
 | [Progreso: calendario y noticias](sdd/progress/calendar-news.md) | Implementación, verificación y revisión de cierre hechas; integrada en `develop` (PR #31) |
 | [Verificación: clases CSS con BEM](sdd/verifications/css-bem-2026-12-09.md) | AC1 a AC11 (PASS) |

@@ -287,6 +287,7 @@ actualizado: 2026-12-12
 
 - [x] Tema oscuro por defecto `[CREAR]`
 - [ ] Revisar los estilos finales en conjunto y sacar de ahí una o varias tareas de mejora visual `[CREAR]`
+- [ ] Pendiente del usuario: conseguir el logo y la llama en vectorial o más grandes que 395 × 512 (`visual-review` avanza con el actual)
 
 ### 1.15 PWA y entrega
 

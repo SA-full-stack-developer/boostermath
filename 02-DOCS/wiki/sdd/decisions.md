@@ -81,6 +81,7 @@ actualizado: 2026-12-13
 | ADR-061 | Foco al cambiar de página y anuncios propios, sin CDK | aprobada |
 | ADR-062 | Lista de páginas generada, `/calculadora` con el código del panel y JSON-LD en `SeoService` | aprobada |
 | ADR-063 | Tema por `color-scheme` y `light-dark()`, con script en línea antes de pintar | aprobada |
+| ADR-064 | Identidad visual A · Sobre: paleta verde, letra de títulos autoalojada e iconos Lucide en plantilla | aprobada |
 
 ---
 
@@ -1102,6 +1103,24 @@ actualizado: 2026-12-13
 **Consecuencias:** desplegables, selector de fecha y barras de desplazamiento siguen al tema sin más reglas. La clave y el formato se repiten en `index.html` y en `core/theme/theme.ts`, porque el script corre antes que Angular; una prueba e2e con los bundles abortados falla si divergen. Navegadores sin `light-dark()` (anteriores a 2024) quedan fuera, igual que fuera del `browserslist` de Angular 22.
 
 **Alternativas:** atributo `data-theme` con un bloque de tokens claro (descartada: Beasties lo deja fuera del CSS crítico y el claro guardado destella en oscuro); apagar `inlineCritical` (descartada: empeora el LCP); script externo bloqueante (descartada: una petición más antes de pintar); seguir `prefers-color-scheme` (descartada: la spec pide oscuro siempre en la primera visita).
+
+---
+
+## ADR-064 — Identidad visual A · Sobre: paleta verde, letra de títulos autoalojada e iconos Lucide en plantilla
+
+**Estado:** aprobada por el usuario (2026-12-17), con el [plan](plans/visual-review.md) de `visual-review`, trozo 1.
+
+**Contexto:** la spec `visual-review` (aprobada el 2026-12-16) elige la dirección A · Sobre con fondo teñido de verde, una letra libre para títulos servida desde la web, iconos sueltos tipo Lucide y ninguna dependencia nueva. Cambia a propósito dos puntos de `dark-theme`.
+
+**Decisión:**
+- Los tokens de color de `_tokens.scss` pasan a la paleta A (plan §2.1), siguen siendo `light-dark()` y el mecanismo de ADR-063 no cambia. `--color-link` se renombra a `--color-brand-text`. Los colores del veredicto no cambian.
+- **Modifica ADR-063** en «Los valores del claro son los de antes» y la spec `dark-theme` en P3 («grises neutros de la web antigua»): claro y oscuro pasan a la paleta verde.
+- Letra de títulos: Barlow Condensed 600 y 800, subconjunto latino, en `public/fonts/` con `OFL.txt` (SIL Open Font License 1.1), descargada a mano del repositorio oficial; `font-display: swap` y `preload`. Origen y fecha se anotan aquí al descargarla.
+- Iconos: dibujos de Lucide (licencia ISC) copiados a mano, solo los usados, dibujados por `app-icon` en su plantilla con `@switch`; sin `innerHTML` ni sprite externo. Licencia en `shared/ui/icon/LICENSE-lucide.txt`.
+
+**Consecuencias:** la identidad llega a toda la web con dos ficheros de estilo y un componente; sin peticiones a otros dominios. Dos `.woff2` (grosores 600 y 800) de unos 20–50 KB cada uno, con tope de 50 KB por fichero; solo el grosor de la primera pantalla se precarga.
+
+**Alternativas:** paquete npm de iconos o de letra (descartada: dependencia nueva); Google Fonts (descartada: otro dominio); sprite `icons.svg` con `<use>` (descartada: una petición más y dibujo tardío); segundo bloque de tokens por tema (descartada por ADR-063).
 
 ---
 
