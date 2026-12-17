@@ -1,15 +1,32 @@
 .status-tag {
-  font-weight: var(--font-weight-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.875rem 0.25rem 0.625rem;
+  color: var(--color-on-verdict);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.2;
+  text-transform: uppercase;
+  clip-path: polygon(
+    0.5rem 0,
+    100% 0,
+    100% calc(100% - 0.5rem),
+    calc(100% - 0.5rem) 100%,
+    0 100%,
+    0 0.5rem
+  );
 }
 
 .status-tag--ok {
-  color: var(--color-ok);
+  background: var(--color-ok);
 }
 
 .status-tag--wa {
-  color: var(--color-wa);
+  background: var(--color-wa);
 }
 
 .status-tag--ko {
-  color: var(--color-ko);
+  background: var(--color-ko);
 }

@@ -16,6 +16,7 @@ import { DayPipe } from '@shared/pipes/day.pipe';
 import { Confirmation } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { GameMark } from '@shared/ui/game-mark/game-mark';
+import { Icon } from '@shared/ui/icon/icon';
 import { Picture } from '@shared/ui/picture/picture';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../catalog-editor';
@@ -33,6 +34,7 @@ import { ProductCount } from '../product-count/product-count';
     ExpansionForm,
     GameForm,
     GameMark,
+    Icon,
     Picture,
     ProductCount,
     RouterLink,

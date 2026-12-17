@@ -1115,10 +1115,10 @@ actualizado: 2026-12-13
 **Decisión:**
 - Los tokens de color de `_tokens.scss` pasan a la paleta A (plan §2.1), siguen siendo `light-dark()` y el mecanismo de ADR-063 no cambia. `--color-link` se renombra a `--color-brand-text`. Los colores del veredicto no cambian.
 - **Modifica ADR-063** en «Los valores del claro son los de antes» y la spec `dark-theme` en P3 («grises neutros de la web antigua»): claro y oscuro pasan a la paleta verde.
-- Letra de títulos: Barlow Condensed 600 y 800, subconjunto latino, en `public/fonts/` con `OFL.txt` (SIL Open Font License 1.1), descargada a mano del repositorio oficial; `font-display: swap` y `preload`. Origen y fecha se anotan aquí al descargarla.
+- Letra de títulos: Barlow Condensed solo en 800 (ningún estilo usaba el 600; revisado 2026-12-17), subconjunto latino, en `public/fonts/` con `OFL.txt` (SIL Open Font License 1.1), descargada a mano del repositorio oficial; `font-display: swap` y `preload`. **Excepción aprobada por el usuario (2026-12-17):** los `.woff2` completos de jpt/barlow pesan 60 KB, sobre el tope; se usa el subconjunto latino que sirve Google Fonts (`fonts.gstatic.com/s/barlowcondensed/v13/`, bloque `/* latin */`, 22 KB cada uno), descargado a mano el 2026-12-17, misma licencia OFL; `OFL.txt` es el de `github.com/jpt/barlow`. La web no pide nada a otro dominio.
 - Iconos: dibujos de Lucide (licencia ISC) copiados a mano, solo los usados, dibujados por `app-icon` en su plantilla con `@switch`; sin `innerHTML` ni sprite externo. Licencia en `shared/ui/icon/LICENSE-lucide.txt`.
 
-**Consecuencias:** la identidad llega a toda la web con dos ficheros de estilo y un componente; sin peticiones a otros dominios. Dos `.woff2` (grosores 600 y 800) de unos 20–50 KB cada uno, con tope de 50 KB por fichero; solo el grosor de la primera pantalla se precarga.
+**Consecuencias:** la identidad llega a toda la web con dos ficheros de estilo y un componente; sin peticiones a otros dominios. Un `.woff2` (grosor 800) de unos 20–50 KB cada uno, con tope de 50 KB por fichero; solo el grosor de la primera pantalla se precarga.
 
 **Alternativas:** paquete npm de iconos o de letra (descartada: dependencia nueva); Google Fonts (descartada: otro dominio); sprite `icons.svg` con `<use>` (descartada: una petición más y dibujo tardío); segundo bloque de tokens por tema (descartada por ADR-063).
 

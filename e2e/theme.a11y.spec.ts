@@ -7,14 +7,17 @@ const LANGUAGE_KEY = 'boostermath.v2.language';
 
 const COLORS = {
   light: {
-    background: '#ffffff',
-    surface: '#f4f5fa',
-    text: '#1a1a2e',
-    muted: '#5a5a6e',
-    border: '#dcdce6',
-    control: '#85859a',
-    link: '#1d4ed8',
-    focus: '#1d4ed8',
+    background: '#eef3ee',
+    surface: '#ffffff',
+    text: '#0b1a10',
+    muted: '#46584a',
+    border: '#b9cdbc',
+    control: '#5f7a65',
+    brand: '#1c6b31',
+    'on-brand': '#ffffff',
+    'brand-text': '#1c6b31',
+    focus: '#0b1a10',
+    'on-verdict': '#ffffff',
     ok: '#14713c',
     'ok-soft': '#bfe6cd',
     wa: '#8a5200',
@@ -23,14 +26,17 @@ const COLORS = {
     'ko-soft': '#f5bcbc',
   },
   dark: {
-    background: '#141413',
-    surface: '#1e1e1c',
-    text: '#f0f0ea',
-    muted: '#9a9a92',
-    border: '#33332f',
-    control: '#6e6e68',
-    link: '#8ab4f8',
-    focus: '#8ab4f8',
+    background: '#08130c',
+    surface: '#0f2216',
+    text: '#eef8ef',
+    muted: '#a3bba8',
+    border: '#2a4a34',
+    control: '#668a70',
+    brand: '#5ed36a',
+    'on-brand': '#04200b',
+    'brand-text': '#74d983',
+    focus: '#d6ffdc',
+    'on-verdict': '#101211',
     ok: '#4cc982',
     'ok-soft': '#12301f',
     wa: '#f0b04a',
@@ -148,7 +154,7 @@ for (const theme of THEMES) {
       ),
     );
 
-    test('los 14 colores son los de la spec', async ({ page }) => {
+    test('los 17 colores son los de la paleta A', async ({ page }) => {
       await openSeeded(page, '/', DATA);
       const expected = Object.entries(COLORS[theme]).map(([token, hex]) => [token, rgb(hex)]);
       expect(await resolvedColors(page, Object.keys(COLORS[theme]))).toEqual(
@@ -156,13 +162,13 @@ for (const theme of THEMES) {
       );
     });
 
-    test('cada veredicto se distingue por texto y color', async ({ page }) => {
+    test('cada veredicto es un sello con texto, icono y color', async ({ page }) => {
       await openSeeded(page, '/juegos/mio/propia/', DATA);
       await showVerdicts(page);
       for (const { text, color } of VERDICTS) {
         const verdict = page.getByRole('main').getByText(text, { exact: true });
-        await expect(verdict).toHaveCSS('color', rgb(COLORS[theme][color]));
-        await expect(verdict).not.toHaveCSS('color', rgb(COLORS[theme].text));
+        await expect(verdict).toHaveCSS('background-color', rgb(COLORS[theme][color]));
+        await expect(verdict).toHaveCSS('color', rgb(COLORS[theme]['on-verdict']));
       }
     });
 

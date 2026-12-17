@@ -16,6 +16,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
+import { Icon } from '@shared/ui/icon/icon';
 import { Picture } from '@shared/ui/picture/picture';
 import { StatusTag } from '@shared/ui/status-tag/status-tag';
 import { FindingAction, FindingEntry, FindingList } from '../finding-list/finding-list';
@@ -25,9 +26,9 @@ import { PriorityChange, PriorityField } from '../priority-field/priority-field'
 export type ProductAction = 'edit' | 'restore' | 'remove' | 'photo' | 'notes' | 'copy' | 'move';
 
 const MARKS = [
-  { mark: 'favorite', labelKey: 'catalog.marks.button.favorite' },
-  { mark: 'wished', labelKey: 'catalog.marks.button.wished' },
-  { mark: 'obtained', labelKey: 'catalog.marks.button.obtained' },
+  { mark: 'favorite', icon: 'heart', labelKey: 'catalog.marks.button.favorite' },
+  { mark: 'wished', icon: 'bookmark', labelKey: 'catalog.marks.button.wished' },
+  { mark: 'obtained', icon: 'package', labelKey: 'catalog.marks.button.obtained' },
 ] as const;
 
 @Component({
@@ -36,6 +37,7 @@ const MARKS = [
     AmountPipe,
     DayPipe,
     FindingList,
+    Icon,
     PercentPipe,
     Picture,
     PriorityField,
@@ -81,8 +83,9 @@ export class ProductItem {
   protected readonly marks = computed(() => {
     const product = this.product();
     const language = this.interfaceLanguage();
-    return MARKS.map(({ mark, labelKey }) => ({
+    return MARKS.map(({ mark, icon, labelKey }) => ({
       mark,
+      icon,
       label: translateKey(language, labelKey),
       isOn: isMarked(product, mark),
     }));

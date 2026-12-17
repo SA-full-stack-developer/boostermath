@@ -38,7 +38,7 @@ const calculate = async (container: Locator) => {
   await textbox(container, 'Precio €').fill('67,50');
   await expect(result(container)).toContainText('7,50 €/sobre');
   await expect(result(container)).toContainText('Aceptable');
-  return result(container).innerText();
+  return ((await result(container).textContent()) ?? '').replace(/\s+/g, ' ').trim();
 };
 
 test.beforeEach(async ({ page }) => {

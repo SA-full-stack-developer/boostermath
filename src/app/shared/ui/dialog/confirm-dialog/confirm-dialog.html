@@ -3,10 +3,10 @@
   <ng-content />
   <div class="form-actions">
     <button type="button" class="button" (click)="closed.emit()">
-      {{ 'common.form.cancel' | translate }}
+      <app-icon class="button__icon" name="x" />{{ 'common.form.cancel' | translate }}
     </button>
     <button type="button" class="button button--danger" (click)="confirmed.emit()">
-      {{ confirmLabel() }}
+      <app-icon class="button__icon" name="check" />{{ confirmLabel() }}
     </button>
   </div>
 </app-form-modal>

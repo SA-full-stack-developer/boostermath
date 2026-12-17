@@ -240,7 +240,9 @@
       [attr.aria-pressed]="toggle.isOn"
       (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
     >
-      {{ toggle.label }}
+      <app-icon class="button__icon" [name]="toggle.icon" [isFilled]="toggle.isOn" />{{
+        toggle.label
+      }}
     </button>
   }
   @if (item.isFavorite) {

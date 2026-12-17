@@ -6,13 +6,14 @@ import { FilterPanel } from '@shared/ui/filter-panel/filter-panel';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { SelectField } from '@shared/ui/form/select-field/select-field';
 import { TextField } from '@shared/ui/form/text-field/text-field';
+import { Icon } from '@shared/ui/icon/icon';
 import { injectPacksLabel } from '../packs-key';
 import { ProductCount } from '../product-count/product-count';
 import { FilterGroupName, ProductQuery } from '../product-query';
 
 @Component({
   selector: 'app-product-filter',
-  imports: [FilterPanel, ProductCount, SelectField, TextField, TranslatePipe],
+  imports: [FilterPanel, Icon, ProductCount, SelectField, TextField, TranslatePipe],
   templateUrl: './product-filter.html',
   styleUrl: './product-filter.scss',
 })

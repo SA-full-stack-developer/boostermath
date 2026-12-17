@@ -411,7 +411,7 @@ test('AC16 applies what is saved over a published expansion', async ({ page }) =
   await seed(page, { filter: { sort: 'name' } });
   await open(page, POKEMON_30);
   await expect(sort(page)).toHaveValue('name');
-  const names = await headings(page).allInnerTexts();
+  const names = await headings(page).allTextContents();
   expect(names).toEqual([...names].sort(new Intl.Collator('es').compare));
   await expect(count(page)).toHaveText(`${names.length} productos`);
 });
@@ -487,10 +487,13 @@ test('marks a pressed filter with an icon, not only with color', async ({ page }
   await open(page);
   await panel(page).click();
   const japanese = option(page, 'Idioma', 'Japonés');
-  const icon = () => japanese.evaluate((element) => getComputedStyle(element, '::before').content);
-  expect(await icon()).not.toContain('✓');
+  const icon = japanese.locator('svg');
+  await expect(icon).toHaveCount(0);
+  await expect(japanese).toHaveAccessibleName('Japonés');
   await japanese.click();
-  await expect.poll(icon).toContain('✓');
+  await expect(japanese).toHaveAttribute('aria-pressed', 'true');
+  await expect(icon).toHaveCount(1);
+  await expect(japanese).toHaveAccessibleName('Japonés');
 });
 
 test('AC16c asks for all the chosen kinds of extra', async ({ page }) => {

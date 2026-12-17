@@ -80,9 +80,10 @@ test('AC1 lists the available first and each group from the cheapest', async ({ 
   await expect(rows(page)).toContainText(['Tienda C', 'Tienda A', 'Tienda D', 'Tienda B']);
   await expect(rows(page).first()).toContainText('25,00 €');
   await price(page).fill('25');
-  const verdict = (await card(page).locator('.product-item__verdict').innerText()).trim();
+  const stamp = card(page).locator('app-status-tag').first();
+  const verdict = ((await stamp.textContent()) ?? '').trim();
   expect(verdict).toMatch(/^(Compra|Aceptable|Caro)$/);
-  await expect(rows(page).first().locator('.finding-list__verdict')).toHaveText(verdict);
+  await expect(rows(page).first().locator('app-status-tag')).toHaveText(verdict);
   await expect(page.getByRole('button', { name: /^Ver todos/ })).toHaveCount(0);
 });
 

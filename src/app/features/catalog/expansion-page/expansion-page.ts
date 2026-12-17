@@ -29,6 +29,7 @@ import { DayPipe } from '@shared/pipes/day.pipe';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { ResetDialog } from '@shared/ui/dialog/reset-dialog/reset-dialog';
+import { Icon } from '@shared/ui/icon/icon';
 import { Picture } from '@shared/ui/picture/picture';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../catalog-editor';
@@ -56,6 +57,7 @@ const SUBTITLE = /\s*[(·].*$/;
     DayPipe,
     ExpansionForm,
     FindingForm,
+    Icon,
     LimitField,
     ListFocus,
     NgTemplateOutlet,

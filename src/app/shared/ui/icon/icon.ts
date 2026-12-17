@@ -1,0 +1,24 @@
+import { Component, input } from '@angular/core';
+
+export type IconName =
+  | 'check'
+  | 'equal-approximately'
+  | 'x'
+  | 'heart'
+  | 'bookmark'
+  | 'package'
+  | 'sliders-horizontal'
+  | 'plus'
+  | 'pencil'
+  | 'trash-2'
+  | 'chevron-left';
+
+@Component({
+  selector: 'app-icon',
+  templateUrl: './icon.html',
+  styleUrl: './icon.scss',
+})
+export class Icon {
+  readonly name = input.required<IconName>();
+  readonly isFilled = input(false);
+}

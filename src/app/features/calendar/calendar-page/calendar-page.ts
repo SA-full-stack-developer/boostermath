@@ -17,6 +17,7 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { InputModality } from '@shared/services/input-modality/input-modality';
+import { Icon } from '@shared/ui/icon/icon';
 import { OwnActions } from '@shared/ui/own/own-actions/own-actions';
 import { OwnPage } from '@shared/ui/own/own-page/own-page';
 import { CalendarEditor } from '../calendar-editor';
@@ -24,7 +25,7 @@ import { CalendarForm } from '../calendar-form/calendar-form';
 
 @Component({
   selector: 'app-calendar-page',
-  imports: [CalendarForm, DayPipe, OwnActions, OwnPage, TranslatePipe],
+  imports: [CalendarForm, DayPipe, Icon, OwnActions, OwnPage, TranslatePipe],
   templateUrl: './calendar-page.html',
   styleUrl: './calendar-page.scss',
 })
