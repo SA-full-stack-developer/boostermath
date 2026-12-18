@@ -16,6 +16,14 @@
   box-sizing: border-box;
 }
 
+html {
+  @include mixins.until-large {
+    @media (scripting: enabled) {
+      scroll-padding-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+    }
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-background);
@@ -100,7 +108,8 @@ input[inputmode='decimal'] {
   color: var(--color-background);
 }
 
-.button[aria-pressed='true'] {
+.button[aria-pressed='true'],
+.button[aria-current='true'] {
   border-color: var(--color-brand);
   background: var(--color-brand);
   color: var(--color-on-brand);
@@ -110,6 +119,68 @@ input[inputmode='decimal'] {
 .button__icon {
   margin-inline-end: var(--space-small);
   vertical-align: middle;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  width: 100%;
+  min-height: var(--tab-bar-height);
+  padding: 0.25rem 0.125rem;
+  border: 0;
+  border-top: 3px solid transparent;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &[aria-current],
+  &[aria-expanded='true'] {
+    border-top-color: var(--color-brand-text);
+    background: var(--color-surface);
+    color: var(--color-brand-text);
+  }
+
+  @include mixins.from-large {
+    flex-direction: row;
+    gap: var(--space-small);
+    width: auto;
+    min-height: var(--control-height);
+    padding: 0 var(--space-compact);
+    border-top: 0;
+    border-bottom: 3px solid transparent;
+    font-size: var(--font-size-small);
+
+    &[aria-current],
+    &[aria-expanded='true'] {
+      border-top-color: transparent;
+      border-bottom-color: var(--color-brand-text);
+    }
+  }
+}
+
+.tab__label {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.tab__label--clamped {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include mixins.from-large {
+    max-width: 12rem;
+  }
 }
 
 .product-list {

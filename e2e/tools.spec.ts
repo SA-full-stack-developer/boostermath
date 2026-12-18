@@ -1,5 +1,6 @@
 import { Page, expect, test as base } from '@playwright/test';
 import { breakStorage, button, dialog, stored } from './support/own-list';
+import { chooseLanguage, navLink, openTools } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const POKEMON_30 = '/juegos/pokemon/30-aniversario';
@@ -39,8 +40,8 @@ const holdCatalog = async (page: Page) => {
     await Promise.all(held.map((resume) => resume()));
   };
 };
-const openTools = async (page: Page) => {
-  await button(page, 'Herramientas').click();
+const showTools = async (page: Page) => {
+  await openTools(page);
   await expect(dialog(page)).toBeVisible();
 };
 const closeTools = async (page: Page) => {
@@ -65,14 +66,12 @@ const product = (page: Page, name: string) =>
     .filter({ has: page.getByRole('heading', { level: 2, name, exact: true }) });
 const announced = (page: Page, text: string) =>
   dialog(page).getByRole('status').filter({ hasText: text });
-const pageLink = (page: Page, name: string) =>
-  page.getByRole('banner').getByRole('link', { name, exact: true });
 
 test('AC1 opens one tool over the home and over an expansion, without moving', async ({ page }) => {
   for (const path of ['/', POKEMON_30]) {
     await open(page, path);
     await expect(dialog(page)).toHaveCount(0);
-    await openTools(page);
+    await showTools(page);
     await expect(dialog(page)).toHaveCount(1);
     await expect(page).toHaveURL(path);
     await closeTools(page);
@@ -81,14 +80,14 @@ test('AC1 opens one tool over the home and over an expansion, without moving', a
 
 test('AC2 keeps what was written and the chosen expansion between pages', async ({ page }) => {
   await open(page, POKEMON_30);
-  await openTools(page);
+  await showTools(page);
   await expect(select(page, 'Expansión')).toHaveValue('30-aniversario');
   await select(page, 'Expansión').selectOption('gem-pack');
   await field(page, 'Sobres').fill('9');
   await field(page, 'Importe').fill('68');
   await closeTools(page);
-  await pageLink(page, 'Noticias').click();
-  await openTools(page);
+  await (await navLink(page, 'Noticias')).click();
+  await showTools(page);
   await expect(dialog(page)).toHaveCount(1);
   await expect(select(page, 'Expansión')).toHaveValue('gem-pack');
   await expect(field(page, 'Sobres')).toHaveValue('9');
@@ -96,14 +95,14 @@ test('AC2 keeps what was written and the chosen expansion between pages', async 
   await closeTools(page);
   await page.goBack();
   await expect(page).toHaveURL(POKEMON_30);
-  await openTools(page);
+  await showTools(page);
   await expect(select(page, 'Expansión')).toHaveValue('30-aniversario');
   await expect(field(page, 'Sobres')).toHaveValue('9');
 });
 
 test('AC3 AC4 AC6 AC7 calculates and converts to euros', async ({ page }) => {
   await open(page, POKEMON_30);
-  await openTools(page);
+  await showTools(page);
   await field(page, 'Sobres').fill('9');
   await field(page, 'Precio €').fill('54,00');
   await expect(announced(page, '6,00 €/sobre')).toContainText('Compra');
@@ -127,7 +126,7 @@ test('AC3 AC4 AC6 AC7 calculates and converts to euros', async ({ page }) => {
 test('AC8 AC9 AC10 a new rate reaches two expansions and survives a reload', async ({ page }) => {
   await open(page, POKEMON_30);
   await expect(product(page, 'Caja 20 sobres CN')).toContainText('PVP 47,85 €');
-  await openTools(page);
+  await showTools(page);
   await convert(page, '360', 'CNY');
   await field(page, 'CNY').clear();
   await field(page, 'CNY').pressSequentially('10,00');
@@ -140,14 +139,14 @@ test('AC8 AC9 AC10 a new rate reaches two expansions and survives a reload', asy
   await expect(product(page, 'Caja 20 sobres CN')).toContainText('PVP 36,00 €');
   await open(page, GEM_PACK);
   await expect(product(page, 'Gem Pack Badge Set (chino)')).toContainText('PVP 3,90 €');
-  await openTools(page);
+  await showTools(page);
   await expect(field(page, 'CNY')).toHaveValue('10');
   expect(await stored(page, KEY)).toEqual({ edits: { CNY: 10 } });
 });
 
 test('AC11 does not save a rate that is not valid', async ({ page }) => {
   await open(page, '/news');
-  await openTools(page);
+  await showTools(page);
   await field(page, 'CNY').fill('x');
   await field(page, 'CNY').blur();
   await expect(field(page, 'CNY')).toHaveAttribute('aria-invalid', 'true');
@@ -159,7 +158,7 @@ test('AC11 does not save a rate that is not valid', async ({ page }) => {
 
 test('keeps the previous rate when a field is erased and left', async ({ page }) => {
   await open(page, '/news');
-  await openTools(page);
+  await showTools(page);
   await field(page, 'KRW').press('End');
   for (let left = '1.499,01'.length; left; left--) await field(page, 'KRW').press('Backspace');
   await field(page, 'KRW').blur();
@@ -172,7 +171,7 @@ test('keeps the previous rate when a field is erased and left', async ({ page })
 
 test('shows each rate with its own value and the note about their source', async ({ page }) => {
   await open(page, '/news');
-  await openTools(page);
+  await showTools(page);
   for (const [currency, rate] of [
     ['CNY', '7,524'],
     ['JPY', '177,58'],
@@ -183,15 +182,15 @@ test('shows each rate with its own value and the note about their source', async
     await expect(field(page, currency)).toHaveValue(rate);
   await expect(dialog(page)).toContainText('referencia BCE del 16/10/2026');
   await closeTools(page);
-  await button(page, 'English').click();
-  await button(page, 'Tools').click();
+  await chooseLanguage(page, 'en');
+  await showTools(page);
   await expect(page.getByRole('dialog')).toContainText('ECB reference rate of 16/10/2026');
 });
 
 test('keeps the rates read-only, with no warning, while the catalog loads', async ({ page }) => {
   const releaseCatalog = await holdCatalog(page);
   await page.goto('/news');
-  await openTools(page);
+  await showTools(page);
   await expect(field(page, 'CNY')).toHaveAttribute('readonly');
   await expect(dialog(page)).not.toContainText('los tipos son de solo lectura');
   await releaseCatalog();
@@ -201,7 +200,7 @@ test('keeps the rates read-only, with no warning, while the catalog loads', asyn
 
 test('AC13 clears the save warning on the rate that already applies', async ({ page }) => {
   await open(page, '/news');
-  await openTools(page);
+  await showTools(page);
   await breakStorage(page);
   await enter(page, 'CNY', '8');
   await expect(dialog(page)).toContainText('No se ha podido guardar');
@@ -212,7 +211,7 @@ test('AC13 clears the save warning on the rate that already applies', async ({ p
 test('tells that the catalog failed and leaves the rates read-only', async ({ page }) => {
   await page.route('**/data/*.json', (route) => route.abort());
   await page.goto('/news');
-  await openTools(page);
+  await showTools(page);
   await expect(dialog(page)).toContainText('los tipos son de solo lectura');
   await expect(field(page, 'CNY')).toHaveAttribute('readonly');
   await field(page, 'Sobres').fill('9');
@@ -222,12 +221,12 @@ test('tells that the catalog failed and leaves the rates read-only', async ({ pa
 
 test('AC14 changes the texts of the open tool with the language', async ({ page, context }) => {
   await open(page, POKEMON_30);
-  await openTools(page);
+  await showTools(page);
   await field(page, 'Sobres').fill('9');
   await field(page, 'Precio €').fill('54');
   const other = await context.newPage();
   await open(other, '/news');
-  await other.locator('button[lang="en"]').click();
+  await chooseLanguage(other, 'en');
   await expect(dialog(page).getByRole('heading', { name: 'Price per pack' })).toBeVisible();
   await expect(dialog(page)).toContainText('6,00 €/pack');
   await expect(dialog(page)).toContainText('Buy');

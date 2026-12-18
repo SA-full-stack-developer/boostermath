@@ -253,16 +253,23 @@ const seedWithProduct = (page: Page) =>
     },
     { library: LIBRARY, product: PRODUCT, key: EXPANSION_KEY },
   );
+const releases: (() => void)[] = [];
+test.afterEach(async ({ page }) => {
+  for (const release of releases.splice(0)) release();
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
 const hold = async (page: Page, selector: string) => {
   let release: () => void = () => undefined;
   const held = new Promise<void>((resolve) => {
     release = resolve;
   });
+  releases.push(release);
   await page.route('**/*.js', async (route) => {
     const response = await route.fetch();
-    if (!(await response.text()).match(`\\[\\[.${selector}.\\]\\]`)) return route.fallback();
+    const body = await response.text();
+    if (!body.match(`\\[\\[.${selector}.\\]\\]`)) return route.fallback();
     await held;
-    await route.fulfill({ response });
+    await route.fulfill({ response, body });
   });
   return release;
 };

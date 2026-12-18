@@ -13,7 +13,7 @@
 }
 
 .form-modal::backdrop {
-  background: rgb(0 0 0 / 50%);
+  background: var(--color-backdrop);
 }
 
 .form-modal__announcer {

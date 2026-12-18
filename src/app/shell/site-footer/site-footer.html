@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <nav class="site-footer__nav" [attr.aria-label]="'common.footer.nav' | translate">
+    @for (group of groups(); track group.key) {
+      @let isOpen = openGroups().has(group.key);
+      <div class="site-footer__group">
+        <h2 class="site-footer__heading">
+          <span class="site-footer__title">{{ group.label }}</span>
+          <button
+            class="site-footer__toggle"
+            type="button"
+            [attr.aria-expanded]="isOpen"
+            [attr.aria-controls]="'site-footer-' + group.key"
+            (click)="toggle(group.key)"
+          >
+            {{ group.label }}
+            <app-icon class="site-footer__chevron" name="chevron-down" />
+          </button>
+        </h2>
+        <ul
+          class="site-footer__list"
+          [class.site-footer__list--open]="isOpen"
+          [id]="'site-footer-' + group.key"
+        >
+          @for (link of group.links; track link.path) {
+            <li>
+              <a
+                class="site-footer__link"
+                [routerLink]="link.path"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                >{{ link.label }}</a
+              >
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </nav>
+</footer>

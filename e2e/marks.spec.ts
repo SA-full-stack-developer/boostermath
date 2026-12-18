@@ -418,7 +418,7 @@ test('AC6 sorts the favorites of two games by priority and then by name', async 
   await open(page, '/favorites');
   await expect(title(page, 'Favoritos')).toBeVisible();
   await expect(headings(page)).toHaveText([OWN, ETB, BLISTER, MINI]);
-  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(4);
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveCount(4);
 });
 
 for (const { title: name, flag } of VIEWS.slice(1)) {

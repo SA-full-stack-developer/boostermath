@@ -55,6 +55,10 @@
       }
     },
     "sections": "Secciones",
+    "nav": {
+      "main": "Principal",
+      "more": "Más"
+    },
     "own": {
       "localOnly": "Lo que añadas u ocultes se guarda solo en este navegador.",
       "catalog": "Catálogo",
@@ -76,6 +80,8 @@
     "seeAlso": "Ver también",
     "footer": {
       "label": "Información",
+      "nav": "Enlaces del sitio",
+      "legalGroup": "Legal",
       "calculator": "Calculadora",
       "glossary": "Glosario",
       "faq": "Preguntas frecuentes",

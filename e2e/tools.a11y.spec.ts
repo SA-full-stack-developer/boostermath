@@ -1,5 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
-import { audit, button, dialog } from './support/own-list';
+import { audit, dialog } from './support/own-list';
+import { mainNav, panel } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
@@ -20,8 +21,10 @@ for (const width of [360, 1280]) {
     page,
   }) => {
     await open(page, width);
-    const opener = button(page, 'Herramientas');
-    await opener.focus();
+    const more = mainNav(page).getByRole('button', { name: 'Más' });
+    await more.focus();
+    await page.keyboard.press('Enter');
+    await panel(page, 'Más').getByRole('button', { name: 'Herramientas' }).focus();
     await page.keyboard.press('Enter');
     await expect(dialog(page)).toBeVisible();
     await audit(page, width);
@@ -48,6 +51,6 @@ for (const width of [360, 1280]) {
     await audit(page, width);
     await page.keyboard.press('Escape');
     await expect(dialog(page)).toHaveCount(0);
-    await expect(opener).toBeFocused();
+    await expect(more).toBeFocused();
   });
 }

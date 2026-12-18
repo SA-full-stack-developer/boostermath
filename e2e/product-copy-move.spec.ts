@@ -1,5 +1,6 @@
 import { Page, expect, test as base } from '@playwright/test';
 import { button, dialog, stored } from './support/own-list';
+import { chooseLanguage } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const PHOTO =
@@ -450,7 +451,7 @@ for (const width of WIDTHS) {
       await choose(page, 'Mi juego', 'Destino');
       await confirm(page);
       await expect(notice(page)).toContainText(`«${NAME}» se ha copiado a Mi juego · Destino.`);
-      await page.locator('button[lang="en"]').click();
+      await chooseLanguage(page, 'en');
       await expect(page.getByRole('main')).toContainText(
         `“${NAME}” was copied to Mi juego · Destino.`,
       );

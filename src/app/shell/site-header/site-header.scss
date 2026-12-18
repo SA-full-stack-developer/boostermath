@@ -1,0 +1,127 @@
+@use 'mixins';
+@use 'variables';
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  border-bottom: variables.$border-line;
+  background: var(--color-background);
+}
+
+.site-header__bar {
+  @include mixins.flex($gap: var(--space-medium), $align: center, $wrap: true);
+
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0.25rem var(--space-medium);
+
+  @include mixins.from-large {
+    flex-wrap: nowrap;
+  }
+}
+
+.site-header__brand {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
+  min-height: var(--control-height);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-header__logo {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 40px;
+}
+
+.site-header__nav {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+
+  @include mixins.from-large {
+    flex: 1;
+    flex-wrap: nowrap;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+
+  @include mixins.until-large {
+    @media (scripting: enabled) {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 2;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--color-background);
+      box-shadow: 0 -1px 0 var(--color-border);
+    }
+  }
+}
+
+.site-header__preferences {
+  display: none;
+
+  @include mixins.from-large {
+    display: block;
+  }
+}
+
+.site-header__more-preferences {
+  @include mixins.from-large {
+    display: none;
+  }
+}
+
+.site-header__heading {
+  @include mixins.muted-small;
+
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.site-header__list {
+  @include mixins.plain-list;
+  @include mixins.stack($gap: var(--space-small));
+}
+
+.site-header__link {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
+  min-height: var(--control-height);
+  padding: 0 var(--space-compact);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &[aria-current] {
+    border-color: var(--color-brand-text);
+    color: var(--color-brand-text);
+  }
+}
+
+.site-header__tools {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
+  width: 100%;
+}
+
+@media (scripting: none) {
+  .site-header__tools {
+    display: none;
+  }
+}

@@ -1,4 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 
 const KEY = 'boostermath.v2.language';
 
@@ -6,7 +7,6 @@ const open = async (page: Page) => {
   await page.goto('/');
   await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
 };
-const choose = (page: Page, language: string) => page.locator(`button[lang="${language}"]`).click();
 const expectLanguage = (page: Page, language: string) =>
   expect(page.locator('html')).toHaveAttribute('lang', language);
 
@@ -22,7 +22,7 @@ test('AC8 AC9 shares the language between tabs without writing it again', async 
   });
   await open(first);
   await open(second);
-  await choose(first, 'en');
+  await chooseLanguage(first, 'en');
   await expectLanguage(second, 'en');
   await expect(second.getByRole('main')).toContainText('Find out the real price');
   await second.evaluate(() =>
@@ -54,7 +54,7 @@ test('AC10 AC11 keeps the current language and the data of the old app', async (
   );
   await open(page);
   await expectLanguage(page, 'en');
-  await choose(page, 'es');
+  await chooseLanguage(page, 'es');
   await expectLanguage(page, 'es');
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
     ...old,

@@ -11,6 +11,7 @@
   --color-brand-text: light-dark(#1c6b31, #74d983);
   --color-focus: light-dark(#0b1a10, #d6ffdc);
   --color-on-verdict: light-dark(#ffffff, #101211);
+  --color-backdrop: rgb(0 0 0 / 50%);
   --color-ok: light-dark(#14713c, #4cc982);
   --color-ok-soft: light-dark(#bfe6cd, #12301f);
   --color-wa: light-dark(#8a5200, #f0b04a);
@@ -33,4 +34,5 @@
   --radius-control: 3px;
   --control-height: 2.75rem;
   --content-width: 72rem;
+  --tab-bar-height: 3.5rem;
 }

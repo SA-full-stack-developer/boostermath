@@ -1,10 +1,12 @@
 import { Page, expect } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { CATALOG_PAGE, test } from './support/backup';
+import { closePanel, openPanel } from './support/nav';
 
 const REPORT = 'test-results/perf.json';
 const MAX_LCP = 2500;
 const MAX_CLS = 0.1;
+const MAX_INP = 200;
 const PAGES = ['/', '/juegos/pokemon/', CATALOG_PAGE, '/calculadora/', '/metodologia/'];
 
 test.use({
@@ -25,7 +27,7 @@ const measure = async (page: Page, path: string) => {
     uploadThroughput: 750_000 / 8,
   });
   await page.addInitScript(() => {
-    const vitals = { lcp: 0, cls: 0 };
+    const vitals = { lcp: 0, cls: 0, inp: 0 };
     Object.assign(window, { vitals });
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) vitals.lcp = entry.startTime;
@@ -36,11 +38,25 @@ const measure = async (page: Page, path: string) => {
         if (!shift.hadRecentInput) vitals.cls += shift.value;
       }
     }).observe({ type: 'layout-shift', buffered: true });
+    const options: PerformanceObserverInit & { durationThreshold: number } = {
+      type: 'event',
+      durationThreshold: 16,
+      buffered: true,
+    };
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        const interaction = entry as PerformanceEntry & { interactionId: number };
+        if (interaction.interactionId) vitals.inp = Math.max(vitals.inp, entry.duration);
+      }
+    }).observe(options);
   });
   await page.goto(path, { waitUntil: 'load' });
   await page.waitForTimeout(1000);
+  await openPanel(page, 'Más');
+  await closePanel(page, 'Más');
+  await page.waitForTimeout(500);
   return page.evaluate(() => ({
-    ...(window as unknown as { vitals: { lcp: number; cls: number } }).vitals,
+    ...(window as unknown as { vitals: { lcp: number; cls: number; inp: number } }).vitals,
     load: performance.getEntriesByType('navigation')[0].duration,
   }));
 };
@@ -58,6 +74,7 @@ for (const path of PAGES) {
     expect(vitals.lcp).toBeGreaterThan(0);
     expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(MAX_LCP);
     expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
+    expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
   });
 }
 
@@ -81,4 +98,17 @@ test('notices a slow page whose content jumps', async ({ page }) => {
   const vitals = await measure(page, '/metodologia/');
   expect(vitals.lcp).toBeGreaterThan(MAX_LCP);
   expect(vitals.cls).toBeGreaterThan(MAX_CLS);
+});
+
+test('notices a page that answers a tap slowly', async ({ page }) => {
+  await page.addInitScript(() => {
+    addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('click', () => {
+        const end = performance.now() + 400;
+        while (performance.now() < end);
+      });
+    });
+  });
+  const vitals = await measure(page, '/metodologia/');
+  expect(vitals.inp).toBeGreaterThan(MAX_INP);
 });

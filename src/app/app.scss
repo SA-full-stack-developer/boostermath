@@ -1,11 +1,20 @@
 @use 'mixins';
-@use 'variables';
+
+:host {
+  display: block;
+
+  @include mixins.until-large {
+    @media (scripting: enabled) {
+      padding-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+    }
+  }
+}
 
 .app__skip {
   position: absolute;
   top: var(--space-small);
   left: var(--space-small);
-  z-index: 1;
+  z-index: 3;
   padding: var(--space-small) var(--space-medium);
   background: var(--color-surface);
   color: var(--color-brand-text);
@@ -19,65 +28,10 @@
   @include mixins.visually-hidden;
 }
 
-.app__header,
-.app__notices,
-.app__footer {
+.app__notices {
   max-width: var(--content-width);
   margin: 0 auto;
   padding-inline: var(--space-medium);
-}
-
-.app__header {
-  @include mixins.flex($gap: 0 var(--space-medium), $align: center, $wrap: true);
-
-  border-bottom: variables.$border-line;
-}
-
-.app__brand {
-  padding-block: var(--space-medium);
-  color: inherit;
-  font-size: 1.15rem;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.app__nav {
-  @include mixins.flex($gap: var(--space-medium), $wrap: true);
-}
-
-.app__footer {
-  border-top: variables.$border-line;
-}
-
-.app__footer-list {
-  @include mixins.plain-list;
-  @include mixins.flex($gap: 0 var(--space-medium), $wrap: true);
-}
-
-.app__page-link {
-  display: inline-block;
-}
-
-.app__game-link,
-.app__page-link {
-  padding-block: var(--space-medium);
-  border-bottom: 3px solid transparent;
-  color: inherit;
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
-}
-
-.app__game-link--active,
-.app__page-link--active {
-  border-color: var(--color-brand-text);
-}
-
-.app__tools {
-  margin-left: auto;
-}
-
-.app__languages {
-  @include mixins.flex;
 }
 
 .app__link-button {
@@ -89,25 +43,6 @@
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
-
-  &[aria-current],
-  &[aria-pressed='true'] {
-    color: inherit;
-    font-weight: var(--font-weight-bold);
-    text-decoration: none;
-  }
-}
-
-.app__theme[aria-pressed='false'] .app__theme-icon {
-  display: none;
-}
-
-@media (scripting: none) {
-  .app__tools,
-  .app__theme,
-  .app__languages {
-    display: none;
-  }
 }
 
 .app__notice {

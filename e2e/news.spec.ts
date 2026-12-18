@@ -9,6 +9,7 @@ import {
   seed,
   stored,
 } from './support/own-list';
+import { chooseLanguage, navLink } from './support/nav';
 
 const KEY = 'boostermath.v2.news';
 const FILE = '**/data/noticias.json';
@@ -36,10 +37,8 @@ test('AC1 AC11 AC12 AC19 reaches the news from the header and opens sites safely
 }) => {
   await seed(page, KEY, { mine: [OWN] });
   await open(page, '/favorites');
-  const header = page.getByRole('banner').getByRole('link', { name: 'Noticias' });
-  await header.click();
+  await (await navLink(page, 'Noticias')).click();
   await expect(page).toHaveURL(/\/news$/);
-  await expect(header).toHaveAttribute('aria-current', 'page');
   await expect(heading(page)).toHaveText('Noticias');
   await expect(page).toHaveTitle('Noticias | BoosterMath');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
@@ -53,6 +52,7 @@ test('AC1 AC11 AC12 AC19 reaches the news from the header and opens sites safely
   await expect(link).toHaveAttribute('href', 'https://www.pokeguardian.com/');
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(await navLink(page, 'Noticias')).toHaveAttribute('aria-current', 'page');
 });
 
 test('AC12 AC15 links to the normalized address and removes by the saved one', async ({ page }) => {
@@ -161,7 +161,7 @@ test('AC15 keeps apart an own site and a restored catalog site with the same lin
 test('AC17 follows the language without reloading and keeps the names', async ({ page }) => {
   await seed(page, KEY, { mine: [OWN], hidden: [CATALOG[0].u] });
   await open(page);
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await expect(heading(page)).toHaveText('News');
   await expect(page).toHaveTitle('News | BoosterMath');
   await expect(rows(page)).toHaveText([/Stock TCG.*Catalogue/, /Mi tienda.*Yours/]);

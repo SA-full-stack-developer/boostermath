@@ -1,5 +1,6 @@
 import { Locator, Page, expect, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { chooseLanguage } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const MINE = '/juegos/mio/mia/';
@@ -1115,7 +1116,7 @@ test('AC18 changes language without reloading and keeps search and filters', asy
   await search(page).fill('nada');
   await expect(page.getByText(NO_RESULTS)).toBeVisible();
   await page.evaluate(() => document.body.setAttribute('data-same-page', ''));
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await expect(page.locator('body[data-same-page]')).toBeAttached();
   const englishSearch = main(page).getByRole('searchbox', { name: 'Search product' });
   const englishSort = main(page).getByRole('combobox', { name: 'Sort' });
@@ -1167,7 +1168,7 @@ test('AC18 sorts by name again with the alphabet of the new language', async ({ 
   await seed(page, { products: [product('Nz'), product('Ñu')], filter: { sort: 'name' } });
   await open(page);
   await expect(headings(page)).toHaveText(['Nz', 'Ñu']);
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await expect(headings(page)).toHaveText(['Ñu', 'Nz']);
 });
 

@@ -1,5 +1,6 @@
 import { Page, expect, test as base } from '@playwright/test';
 import { audit, button, dialog, stored } from './support/own-list';
+import { chooseLanguage } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const SOURCE = '/juegos/mio/origen/';
@@ -162,7 +163,7 @@ for (const width of [360, 1280]) {
 
     test('AC10 translates the form and the notice, not what the user wrote', async ({ page }) => {
       await open(page, owned(NAME));
-      await page.locator('button[lang="en"]').click();
+      await chooseLanguage(page, 'en');
       await item(page, NAME).getByText('Details').click();
       await button(page, `Move to… ${NAME}`).click();
       await expect(dialog(page)).toContainText(`Move “${NAME}”`);

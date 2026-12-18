@@ -54,6 +54,7 @@ describe('App', () => {
     button.click();
     await fixture.whenStable();
   };
+  const preferences = () => element.querySelectorAll('header [role="group"]');
   const text = (selector: string) => element.querySelector(selector)?.textContent?.trim();
   const texts = (selector: string) =>
     [...element.querySelectorAll(selector)].map((part) => part.textContent?.trim());
@@ -62,17 +63,21 @@ describe('App', () => {
     return {
       language: document.documentElement.lang,
       tagline: text('main p'),
-      options: texts('header [role="group"] button'),
-      current: texts('header [aria-current="true"]'),
-      group: element.querySelector('header [role="group"]')?.getAttribute('aria-label'),
+      options: texts('header [role="group"] button').slice(-2),
+      current: texts('header [aria-current="true"]').slice(-1),
+      group: preferences()[0]?.getAttribute('aria-label'),
       title: document.title,
       canonical: document.head.querySelector('link[rel="canonical"]')?.getAttribute('href'),
     };
   };
 
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    vi.stubGlobal('matchMedia', () => new EventTarget());
+  });
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
     localStorage.clear();
   });
 
@@ -135,7 +140,7 @@ describe('App', () => {
 
   it('shows the home in Spanish by default', async () => {
     await start('/');
-    expect(text('header > :first-child')).toBe('BoosterMath');
+    expect(text('header a[href="/"]')).toBe('BoosterMath');
     expect(text('h1')).toBe('BoosterMath');
     expect(state()).toEqual(SPANISH);
   });
@@ -169,14 +174,14 @@ describe('App', () => {
 
   it('keeps the chosen button in place so it does not lose the focus', async () => {
     await start('/');
-    const button = element.querySelectorAll('header [role="group"] button')[1];
+    const button = preferences()[0]?.querySelectorAll('button')[1];
     await choose('English');
-    expect(element.querySelectorAll('header [role="group"] button')[1]).toBe(button);
+    expect(preferences()[0]?.querySelectorAll('button')[1]).toBe(button);
   });
 
   it('names each language option in its own language', async () => {
     await start('/');
-    const languages = [...element.querySelectorAll('header [role="group"] button')].map((button) =>
+    const languages = [...(preferences()[0]?.querySelectorAll('button') ?? [])].map((button) =>
       button.getAttribute('lang'),
     );
     expect(languages).toEqual(['es', 'en']);

@@ -1,6 +1,7 @@
 import { Locator, Page, expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { button, dialog, heading } from './support/own-list';
+import { dialog, heading } from './support/own-list';
+import { chooseLanguage, openTools } from './support/nav';
 
 const read = (language: string) =>
   JSON.parse(readFileSync(`src/app/core/i18n/${language}.json`, 'utf8'));
@@ -68,7 +69,7 @@ test('AC18 shows the calculator wholly in English, with the same sections', asyn
   const sections = main.getByRole('heading', { level: 2 });
   await expect(heading(page)).toHaveText(ES.tools.page.title);
   const count = await sections.count();
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await expect(heading(page)).toHaveText(EN.tools.page.title);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -84,7 +85,7 @@ test('AC18 shows the calculator wholly in English, with the same sections', asyn
 test('AC20 calculates the same on the page and in the panel', async ({ page, browser }) => {
   await open(page, PATH);
   const onPage = await calculate(page.getByRole('main'));
-  await button(page, 'Herramientas').click();
+  await openTools(page);
   await expect(textbox(dialog(page), 'Sobres')).toHaveValue('9');
   await expect(textbox(dialog(page), 'Precio €')).toHaveValue('67,50');
   await expect(result(dialog(page))).toHaveText(onPage);
@@ -92,7 +93,7 @@ test('AC20 calculates the same on the page and in the panel', async ({ page, bro
   const context = await browser.newContext();
   const other = await context.newPage();
   await open(other, '/');
-  await button(other, 'Herramientas').click();
+  await openTools(other);
   expect(await calculate(dialog(other))).toBe(onPage);
   await context.close();
 });
@@ -124,7 +125,7 @@ test('AC20 keeps what was written before the page is interactive', async ({ page
   await expect(textbox(main, 'Importe')).toHaveValue('68');
   await expect(currency).toHaveValue('JPY');
   await expect(result(main)).toContainText('7,50 €/sobre');
-  await button(page, 'Herramientas').click();
+  await openTools(page);
   await expect(textbox(dialog(page), 'Precio €')).toHaveValue('67,50');
 });
 

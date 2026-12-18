@@ -1,0 +1,34 @@
+<button
+  #tab
+  class="tab nav-panel__tab"
+  type="button"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="panelId()"
+  [attr.aria-current]="isCurrent() ? 'page' : null"
+  (click)="isOpen() ? close(true) : open()"
+>
+  <app-icon [name]="icon()" [isFilled]="isCurrent()" />
+  <span class="tab__label" [class.tab__label--clamped]="isLabelClamped()">{{ label() }}</span>
+</button>
+<dialog
+  #dialog
+  class="nav-panel__dialog"
+  [id]="panelId()"
+  [attr.aria-labelledby]="panelId() + '-title'"
+  (cancel)="dismiss($event)"
+>
+  <div class="nav-panel__body">
+    <h2 class="nav-panel__title" [id]="panelId() + '-title'">{{ label() }}</h2>
+    <button
+      class="button nav-panel__close"
+      type="button"
+      [attr.aria-label]="'common.form.close' | translate"
+      (click)="close(true)"
+    >
+      <app-icon name="x" />
+    </button>
+    <div #content class="nav-panel__content">
+      <ng-content />
+    </div>
+  </div>
+</dialog>

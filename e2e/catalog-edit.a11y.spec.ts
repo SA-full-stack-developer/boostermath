@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -75,7 +76,7 @@ test('AC12 the forms and their errors follow the chosen language', async ({ page
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
   await expect(dialog(page).getByText('Este campo es obligatorio.')).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await page.getByRole('button', { name: 'New game' }).click();
   await dialog(page).getByRole('textbox', { name: 'Name' }).fill('lorcana');
   await dialog(page).getByRole('button', { name: 'Save' }).click();

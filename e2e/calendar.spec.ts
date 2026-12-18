@@ -9,6 +9,7 @@ import {
   seed,
   stored,
 } from './support/own-list';
+import { chooseLanguage, closePanel, navLink } from './support/nav';
 
 const KEY = 'boostermath.v2.calendar';
 const FILE = '**/data/calendario.json';
@@ -35,7 +36,8 @@ const open = async (page: Page, path = '/calendar') => {
 const month = (page: Page) => page.getByRole('table');
 const day = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 const dots = (cell: Locator) => cell.locator('[aria-hidden="true"] > *');
-const listHeading = (page: Page) => page.getByRole('heading', { level: 2 }).first();
+const listHeading = (page: Page) =>
+  page.getByRole('main').getByRole('heading', { level: 2 }).first();
 const dateField = (page: Page) => page.getByLabel('Fecha', { exact: true });
 const titleField = (page: Page) => page.getByRole('textbox', { name: 'Título' });
 const add = (page: Page) => button(page, 'Añadir');
@@ -43,10 +45,8 @@ const restore = (page: Page) => page.getByRole('button', { name: /^Restaurar ent
 
 test('AC1 AC2 AC19 reaches the current month from the header', async ({ page }) => {
   await open(page, '/favorites');
-  const header = page.getByRole('banner').getByRole('link', { name: 'Calendario' });
-  await header.click();
+  await (await navLink(page, 'Calendario')).click();
   await expect(page).toHaveURL(/\/calendar$/);
-  await expect(header).toHaveAttribute('aria-current', 'page');
   await expect(heading(page)).toHaveText('Calendario');
   await expect(page).toHaveTitle('Calendario | BoosterMath');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
@@ -55,6 +55,7 @@ test('AC1 AC2 AC19 reaches the current month from the header', async ({ page }) 
   await expect(day(page, 'viernes, 6 de noviembre')).toHaveAttribute('aria-current', 'date');
   await expect(page.getByRole('columnheader').first()).toHaveAccessibleName('lunes');
   await expect(page.getByRole('columnheader').last()).toHaveAccessibleName('domingo');
+  await expect(await navLink(page, 'Calendario')).toHaveAttribute('aria-current', 'page');
 });
 
 test('AC3 moves between months and years and comes back to today', async ({ page }) => {
@@ -217,11 +218,11 @@ test('AC10 hides a catalog entry until it is restored', async ({ page }) => {
 test('AC17 follows the language without reloading and keeps the titles', async ({ page }) => {
   await seed(page, KEY, { mine: [OWN], hidden: [HIDDEN] });
   await open(page);
-  await page.locator('button[lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await expect(heading(page)).toHaveText('Calendar');
-  const header = page.getByRole('banner');
-  await expect(header.getByRole('link', { name: 'Calendar', exact: true })).toBeVisible();
-  await expect(header.getByRole('link', { name: 'News', exact: true })).toBeVisible();
+  await expect(await navLink(page, 'Calendar')).toBeVisible();
+  await expect(await navLink(page, 'News')).toBeVisible();
+  await closePanel(page, 'Más');
   await expect(page).toHaveTitle('Calendar | BoosterMath');
   await expect(month(page)).toHaveAccessibleName('November 2026');
   await expect(listHeading(page)).toHaveText('November');
