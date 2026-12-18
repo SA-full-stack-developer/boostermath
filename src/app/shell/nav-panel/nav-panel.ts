@@ -10,8 +10,8 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
 import { InputModality } from '@shared/services/input-modality/input-modality';
+import { CloseButton } from '@shared/ui/dialog/close-button/close-button';
 import { Icon, IconName } from '@shared/ui/icon/icon';
 import { filter, fromEvent } from 'rxjs';
 
@@ -19,7 +19,7 @@ export const DESKTOP_QUERY = '(min-width: 64rem)';
 
 @Component({
   selector: 'app-nav-panel',
-  imports: [Icon, TranslatePipe],
+  imports: [CloseButton, Icon],
   templateUrl: './nav-panel.html',
   styleUrl: './nav-panel.scss',
   host: {

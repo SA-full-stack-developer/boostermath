@@ -83,6 +83,7 @@ actualizado: 2026-12-13
 | ADR-063 | Tema por `color-scheme` y `light-dark()`, con script en línea antes de pintar | aprobada |
 | ADR-064 | Identidad visual A · Sobre: paleta verde, letra de títulos autoalojada e iconos Lucide en plantilla | aprobada |
 | ADR-065 | Armazón en `src/app/shell/` y paneles de navegación con un `<dialog>` modal o no modal según el ancho | aprobada |
+| ADR-066 | Carta de producto con dos caras en el DOM e `inert`, modal de hallazgos con edición en el sitio y X de cierre en `FormModal` | aceptada |
 
 ---
 
@@ -1140,6 +1141,24 @@ actualizado: 2026-12-13
 **Consecuencias:** `arquitectura.md` §1 añade `src/app/shell/`. La consulta de escritorio existe en SCSS y en una constante de TypeScript, y una e2e a 1023 y 1024 px vigila que coincidan. Las e2e que buscan enlaces de sección o el botón Herramientas abren antes «Más».
 
 **Alternativas:** dos navegaciones (arriba y abajo) como el boceto (descartada: enlaces e ids duplicados y foco doble); `popover` para los paneles (descartada: no es modal y obligaría a dos mecanismos); componentes en `shared/ui/` (descartada: no se reutilizan en 2+ features) o en `features/shell/` (descartada: no es un dominio con ruta y no podría abrir Herramientas sin importar otra feature).
+
+---
+
+## ADR-066 — Carta de producto con dos caras en el DOM e `inert`, modal de hallazgos con edición en el sitio y X de cierre en `FormModal`
+
+**Estado:** aceptada el 2026-12-18, con el [plan](plans/visual-review-product.md) de `visual-review-product` (trozo 3 de `visual-review`).
+
+**Contexto:** la [spec](specs/visual-review-product.md) convierte la ficha en carta con anverso y reverso que gira, resume los hallazgos en el reverso y los gestiona en un modal con edición en el sitio, y pide una X en círculo para cerrar todos los modales. Sin dependencias, giro en CSS y accesible sin depender de la animación.
+
+**Decisión:**
+- Las dos caras están siempre en el DOM; la oculta lleva `inert`. El anverso, en flujo, da el alto (mínimo 5:10,7); el reverso se superpone y desplaza su contenido. Giro solo con CSS (`preserve-3d`, `rotateY`), sin transición con `prefers-reduced-motion: reduce`. Al girar, el foco va al botón de girar de la cara visible; cada cara es un `group` con nombre.
+- `FindingList` pasa a ser el modal (sobre `FormModal`) con todos los hallazgos; `FindingForm` deja de ser un modal y se pinta en el sitio de la fila.
+- `FormModal` lleva en su cabecera un `CloseButton` (`shared/ui/dialog/close-button`), que también usa `NavPanel`. El foco al abrir va al primer control del contenido.
+- `verdictOf` en `core/domain/pricing/product-price` saca de las plantillas la condición del veredicto.
+
+**Consecuencias:** las e2e que abrían «Detalles» o «Hallazgos (N)» giran la carta o abren el modal (`e2e/support/card.ts`). Desaparecen «Detalles», «Ver todos» y los botones de texto «Cerrar». `FormModal` decide el foco cuando se cierra un diálogo apilado sobre otro.
+
+**Alternativas:** pintar solo la cara visible con `@if` (rompe el giro, el foco y el campo de precio); apilar las caras en una celda para que mande la más alta (cartas mucho más altas); `FindingForm` como modal encima del modal de hallazgos (no es «en el sitio» y apila dos formularios).
 
 ---
 

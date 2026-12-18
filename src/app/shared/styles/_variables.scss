@@ -1,3 +1,8 @@
 $breakpoint-medium: 48rem;
 $breakpoint-large: 64rem;
 $border-line: 1px solid var(--color-border);
+$card-min: 10rem;
+$card-max: 13.75rem;
+$card-gap-large: 1.125rem;
+$card-gap-small: 0.5rem;
+$card-frame: 4 * $card-max + 3 * $card-gap-large;

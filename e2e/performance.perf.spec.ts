@@ -16,7 +16,12 @@ test.use({
   hasTouch: true,
 });
 
-const measure = async (page: Page, path: string) => {
+const openAndCloseMore = async (page: Page) => {
+  await openPanel(page, 'Más');
+  await closePanel(page, 'Más');
+};
+
+const measure = async (page: Page, path: string, interact = openAndCloseMore) => {
   const session = await page.context().newCDPSession(page);
   await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await session.send('Network.enable');
@@ -52,8 +57,7 @@ const measure = async (page: Page, path: string) => {
   });
   await page.goto(path, { waitUntil: 'load' });
   await page.waitForTimeout(1000);
-  await openPanel(page, 'Más');
-  await closePanel(page, 'Más');
+  await interact(page);
   await page.waitForTimeout(500);
   return page.evaluate(() => ({
     ...(window as unknown as { vitals: { lcp: number; cls: number; inp: number } }).vitals,
@@ -77,6 +81,19 @@ for (const path of PAGES) {
     expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
   });
 }
+
+test('answers a tap on a product on a phone', async ({ page }) => {
+  const vitals = await measure(page, CATALOG_PAGE, async (target) => {
+    const summary = target.getByText('Detalles').first();
+    await summary.click();
+    await summary.click();
+  });
+  report(`${CATALOG_PAGE}#tap`, vitals);
+  expect(vitals.lcp).toBeGreaterThan(0);
+  expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(MAX_LCP);
+  expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
+  expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
+});
 
 test('notices a slow page whose content jumps', async ({ page }) => {
   await page.route('**/metodologia/', async (route) => {

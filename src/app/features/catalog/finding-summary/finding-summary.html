@@ -1,0 +1,40 @@
+@let item = product();
+@let count = findings().length;
+<button
+  type="button"
+  class="finding-summary"
+  [attr.aria-label]="'catalog.finding.open' | translate: { count, name: item.name }"
+  [attr.aria-describedby]="describedBy()"
+  (click)="opened.emit()"
+>
+  <span class="finding-summary__heading">{{
+    'catalog.finding.summary' | translate: { count }
+  }}</span>
+  @for (line of lines(); track line.id) {
+    <span class="finding-summary__line" [id]="line.id">
+      <span class="finding-summary__shop">{{ line.shop }}</span>
+      <b>{{ line.price | appAmount }} {{ 'common.euro' | translate }}</b>
+      @if (!line.isAvailable) {
+        <span class="finding-summary__note">{{
+          'catalog.finding.unavailableShort' | translate
+        }}</span>
+      }
+      @if (line.verdict && line.verdictText) {
+        <span
+          class="finding-summary__verdict"
+          [class.finding-summary__verdict--ok]="line.verdict === 'ok'"
+          [class.finding-summary__verdict--wa]="line.verdict === 'wa'"
+          [class.finding-summary__verdict--ko]="line.verdict === 'ko'"
+          >{{ line.verdictText }}</span
+        >
+      }
+    </span>
+  }
+  @if (rest() > 0) {
+    <span class="finding-summary__more">{{
+      'catalog.finding.more' | translate: { count: rest() }
+    }}</span>
+  } @else if (count === 0) {
+    <span class="finding-summary__more">{{ 'catalog.finding.addFirst' | translate }}</span>
+  }
+</button>

@@ -1,6 +1,7 @@
 {
   "common": {
     "euro": "€",
+    "newTab": "(se abre en una pestaña nueva)",
     "brand": "BoosterMath",
     "shareImageAlt": "Logotipo de BoosterMath junto a su nombre",
     "skipToContent": "Saltar al contenido",
@@ -615,6 +616,12 @@
       "error": "Escribe un precio mayor que cero, por ejemplo 7,50.",
       "order": "El Ideal no puede ser mayor que el Máximo."
     },
+    "card": {
+      "front": "Anverso de {{name}}",
+      "back": "Reverso de {{name}}",
+      "showBack": "Ver el reverso de {{name}}",
+      "showFront": "Ver el anverso de {{name}}"
+    },
     "product": {
       "packsNone": "Sin sobres",
       "packsOne": "1 sobre",
@@ -633,15 +640,14 @@
       "noPacks": "Sin sobres: se compara con el PVP",
       "buyUpTo": "Compra hasta",
       "maximum": "Máximo",
-      "details": "Detalles",
-      "detailsExtras": "Detalles · extras por {{price}} €",
       "onlyPacks": "No trae extras.",
       "useExtras": "Descontar los extras del precio",
       "origin": "Origen del PVP: {{text}}",
-      "notes": "Tus observaciones: {{text}}"
+      "notes": "Tus observaciones: {{text}}",
+      "extras": "Extras",
+      "extrasDetail": "Ver extras"
     },
     "finding": {
-      "title": "Hallazgos ({{count}})",
       "empty": "Este producto todavía no tiene hallazgos.",
       "add": "Añadir hallazgo",
       "edit": "Editar",
@@ -655,8 +661,12 @@
       "trendSame": "Antes {{price}} €",
       "history": "Historial de precios",
       "unknownDate": "fecha desconocida",
-      "showAll": "Ver todos ({{count}})",
-      "showLess": "Ver menos"
+      "summary": "Hallazgos · {{count}}",
+      "open": "Hallazgos · {{count}} de {{name}}",
+      "more": "+ {{count}} más…",
+      "addFirst": "Añadir hallazgo…",
+      "unavailableShort": "no disp.",
+      "dialogTitle": "Hallazgos · {{name}}"
     },
     "edit": {
       "delete": "Borrar",
@@ -829,7 +839,6 @@
       "failed": "No se han podido cargar las webs del catálogo."
     },
     "list": {
-      "newTab": "(se abre en una pestaña nueva)",
       "restore": "Restaurar webs ocultas ({{count}})"
     },
     "form": {

@@ -1,0 +1,79 @@
+@let item = product();
+<div class="product-back__extras">
+  @if (extras().length) {
+    <p class="product-back__line">
+      <span>{{ 'catalog.product.extras' | translate }}</span>
+      @if (item.packs > 0) {
+        <b>{{ extrasTotal() | appAmount }} {{ 'common.euro' | translate }}</b>
+      }
+    </p>
+    <button
+      type="button"
+      class="button"
+      [attr.aria-expanded]="isExtrasOpen()"
+      (click)="isExtrasOpen.set(!isExtrasOpen())"
+    >
+      {{ 'catalog.product.extrasDetail' | translate }}
+    </button>
+    @if (isExtrasOpen()) {
+      <ul class="product-back__list">
+        @for (extra of extras(); track $index) {
+          <li class="product-back__extra">
+            <span>{{ extra.description }}</span>
+            @if (item.packs > 0) {
+              <span>{{ extra.euros | appAmount }} {{ 'common.euro' | translate }}</span>
+            }
+          </li>
+        }
+      </ul>
+    }
+    @if (item.packs > 0) {
+      <label class="product-back__use">
+        <input
+          #box
+          class="product-back__checkbox"
+          type="checkbox"
+          [checked]="item.hasExtras"
+          (change)="toggleExtras(box)"
+        />
+        {{ 'catalog.product.useExtras' | translate }}
+      </label>
+    }
+  } @else {
+    <p class="product-back__line">{{ 'catalog.product.onlyPacks' | translate }}</p>
+  }
+</div>
+@if (item.origin) {
+  <p class="product-back__text">
+    {{ 'catalog.product.origin' | translate: { text: item.origin } }}
+  </p>
+}
+@if (item.notes) {
+  <p class="product-back__text">
+    {{ 'catalog.product.notes' | translate: { text: item.notes } }}
+  </p>
+}
+@if (item.isFavorite) {
+  <app-priority-field
+    [productId]="item.id"
+    [value]="item.priority"
+    [label]="'catalog.marks.priority.label' | translate"
+    (valueChange)="priorityChange.emit($event)"
+  />
+}
+<div class="product-back__actions">
+  @for (entry of actions(); track entry.action) {
+    @if (entry.isShown) {
+      @let actionId = item.id + ':' + entry.action;
+      <button
+        type="button"
+        class="button"
+        [id]="actionId"
+        [attr.aria-labelledby]="actionId + ' ' + item.id"
+        (click)="action.emit(entry.action)"
+      >
+        {{ entry.label }}
+      </button>
+    }
+  }
+</div>

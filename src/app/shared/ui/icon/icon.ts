@@ -19,7 +19,8 @@ export type IconName =
   | 'chevron-down'
   | 'moon'
   | 'square-plus'
-  | 'ellipsis';
+  | 'ellipsis'
+  | 'rotate-cw';
 
 @Component({
   selector: 'app-icon',

@@ -14,7 +14,7 @@ import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
 import { firstValueFrom, of } from 'rxjs';
 import { FindingEditor } from '../finding-editor';
-import { FindingForm } from '../finding-form/finding-form';
+import { FindingAction, FindingList } from '../finding-list/finding-list';
 import { ProductEditor } from '../product-editor';
 import { ProductItem } from '../product-item/product-item';
 import { ProductPanel } from './product-panel';
@@ -83,10 +83,32 @@ describe('ProductPanel', () => {
     from.triggerEventHandler(name, value);
     await fixture.whenStable();
   };
+  const listAction = async (fixture: ComponentFixture<ProductPanel>, action: FindingAction) => {
+    await emit(fixture, item(fixture), 'findingsOpened', undefined);
+    await emit(
+      fixture,
+      fixture.debugElement.query(By.directive(FindingList)),
+      'findingAction',
+      action,
+    );
+  };
   const confirm = ({ debugElement }: ComponentFixture<ProductPanel>) =>
     debugElement.query(By.directive(ConfirmDialog));
-  const findingForm = ({ debugElement }: ComponentFixture<ProductPanel>) =>
-    debugElement.query(By.directive(FindingForm));
+
+  it('AC11 opens the findings only when the card asks for them and tells the card its collection', async () => {
+    const { fixture } = await render();
+    expect(fixture.debugElement.query(By.directive(FindingList))).toBeNull();
+    expect(item(fixture).componentInstance.collection()).toBe(EXPANSION.name);
+    await emit(fixture, item(fixture), 'findingsOpened', undefined);
+    expect(fixture.debugElement.query(By.directive(FindingList))).not.toBeNull();
+  });
+
+  it('AC12 closes the findings when the list asks to close', async () => {
+    const { fixture } = await render();
+    await emit(fixture, item(fixture), 'findingsOpened', undefined);
+    await emit(fixture, fixture.debugElement.query(By.directive(FindingList)), 'closed', undefined);
+    expect(fixture.debugElement.query(By.directive(FindingList))).toBeNull();
+  });
 
   it('saves the extras flag and keeps the rest of the product', async () => {
     const { fixture, product } = await render();
@@ -113,7 +135,7 @@ describe('ProductPanel', () => {
 
   it('settles an availability change without opening a dialog', async () => {
     const { fixture, findingEditor, outcome, announce } = await render();
-    await emit(fixture, item(fixture), 'findingAction', {
+    await listAction(fixture, {
       kind: 'available',
       target: TARGET,
       isAvailable: false,
@@ -122,32 +144,17 @@ describe('ProductPanel', () => {
     expect(outcome.result()).toBe('saved');
     expect(announce).not.toHaveBeenCalled();
     expect(confirm(fixture)).toBeNull();
-    expect(findingForm(fixture)).toBeNull();
   });
 
   it('asks for confirmation before deleting a finding and then removes it', async () => {
     const { fixture, findingEditor, outcome } = await render();
-    await emit(fixture, item(fixture), 'findingAction', { kind: 'delete', target: TARGET });
+    await listAction(fixture, { kind: 'delete', target: TARGET });
     expect(findingEditor.remove).not.toHaveBeenCalled();
     expect(outcome.result()).toBeNull();
     await emit(fixture, confirm(fixture), 'confirmed', undefined);
     expect(findingEditor.remove).toHaveBeenCalledWith(EXPANSION, TARGET);
     expect(confirm(fixture)).toBeNull();
     expect(outcome.result()).toBe('saved');
-  });
-
-  it('opens the finding form on the target when it edits', async () => {
-    const { fixture, findingEditor } = await render();
-    await emit(fixture, item(fixture), 'findingAction', { kind: 'edit', target: TARGET });
-    expect(findingForm(fixture).componentInstance.target()).toBe(TARGET);
-    expect(findingEditor.setAvailable).not.toHaveBeenCalled();
-    expect(confirm(fixture)).toBeNull();
-  });
-
-  it('opens the finding form without a target when it adds', async () => {
-    const { fixture } = await render();
-    await emit(fixture, item(fixture), 'findingAction', { kind: 'add' });
-    expect(findingForm(fixture).componentInstance.target()).toBeNull();
   });
 
   it('closes the dialog and removes the product', async () => {
@@ -180,7 +187,7 @@ describe('ProductPanel', () => {
 
   it('AC6 announces a deleted finding', async () => {
     const { fixture, announce } = await render();
-    await emit(fixture, item(fixture), 'findingAction', { kind: 'delete', target: TARGET });
+    await listAction(fixture, { kind: 'delete', target: TARGET });
     await emit(fixture, confirm(fixture), 'confirmed', undefined);
     expect(announce).toHaveBeenCalledExactlyOnceWith('deleted');
   });

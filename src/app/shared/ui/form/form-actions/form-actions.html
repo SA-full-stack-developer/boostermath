@@ -1,5 +1,5 @@
 <app-save-notice [result]="result()" />
-<div class="form-actions">
+<div class="form-actions" [class.form-actions--split]="isSplit()">
   <button type="button" class="button" (click)="cancelled.emit()">
     <app-icon class="button__icon" name="x" />{{ 'common.form.cancel' | translate }}
   </button>

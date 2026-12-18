@@ -1,10 +1,23 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  EnvironmentInjector,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { Finding } from '@core/data/finding/finding';
 import { FindingTarget, priceTrend } from '@core/data/finding/finding-edit';
 import {
   PriceSettings,
   PricedProduct,
   evaluateWrittenPrice,
+  verdictOf,
 } from '@core/domain/pricing/product-price';
 import { LanguageService } from '@core/i18n/language.service';
 import { safeLink } from '@core/utils/safe-url';
@@ -12,9 +25,10 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
+import { InputModality } from '@shared/services/input-modality/input-modality';
+import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
 import { StatusTag } from '@shared/ui/status-tag/status-tag';
-
-const VISIBLE_FINDINGS = 10;
+import { FindingForm } from '../finding-form/finding-form';
 
 export interface FindingEntry {
   readonly index: number;
@@ -22,8 +36,7 @@ export interface FindingEntry {
 }
 
 export type FindingAction =
-  | { kind: 'add' }
-  | { kind: 'edit' | 'delete'; target: FindingTarget }
+  | { kind: 'delete'; target: FindingTarget }
   | { kind: 'available'; target: FindingTarget; isAvailable: boolean };
 
 const dayOf = (at: number) => {
@@ -33,43 +46,79 @@ const dayOf = (at: number) => {
 
 @Component({
   selector: 'app-finding-list',
-  imports: [AmountPipe, DayPipe, PercentPipe, StatusTag, TranslatePipe],
+  imports: [AmountPipe, DayPipe, FindingForm, FormModal, PercentPipe, StatusTag, TranslatePipe],
   templateUrl: './finding-list.html',
   styleUrl: './finding-list.scss',
 })
 export class FindingList {
-  readonly product = input.required<PricedProduct & { id: string }>();
+  readonly expansion = input.required<CatalogExpansion>();
+  readonly product = input.required<PricedProduct & { id: string; name: string }>();
   readonly settings = input.required<PriceSettings>();
   readonly findings = input.required<readonly FindingEntry[]>();
   readonly findingAction = output<FindingAction>();
+  readonly closed = output();
+
+  private readonly _document = inject(DOCUMENT);
+  private readonly _modality = inject(InputModality);
+  private readonly _injector = inject(EnvironmentInjector);
+  private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly interfaceLanguage = inject(LanguageService).language;
-  protected readonly isAll = signal(false);
-  protected readonly isTruncated = computed(() => this.findings().length > VISIBLE_FINDINGS);
+  protected readonly editing = signal<number | 'new' | null>(null);
   protected readonly rows = computed(() => {
     const product = this.product();
     const settings = this.settings();
     const entries = this.findings();
-    return (this.isAll() ? entries : entries.slice(0, VISIBLE_FINDINGS)).map(
-      ({ index, finding }) => {
-        const trend = priceTrend(finding);
-        return {
-          index,
-          finding,
-          id: `${product.id}:finding-${index}`,
-          url: safeLink(finding.url),
-          result: evaluateWrittenPrice(product, settings, finding.price),
-          previous: trend?.previous ?? null,
-          direction: !trend
-            ? null
-            : trend.isDown
-              ? ('down' as const)
-              : trend.previous < finding.price
-                ? ('up' as const)
-                : null,
-          past: [...finding.history].reverse().map(({ price, at }) => ({ price, day: dayOf(at) })),
-        };
-      },
-    );
+    return entries.map(({ index, finding }) => {
+      const trend = priceTrend(finding);
+      const result = evaluateWrittenPrice(product, settings, finding.price);
+      return {
+        index,
+        finding,
+        id: `${product.id}:finding-${index}`,
+        url: safeLink(finding.url),
+        result,
+        verdict: verdictOf(result),
+        previous: trend?.previous ?? null,
+        direction: !trend
+          ? null
+          : trend.isDown
+            ? ('down' as const)
+            : trend.previous < finding.price
+              ? ('up' as const)
+              : null,
+        past: [...finding.history].reverse().map(({ price, at }) => ({ price, day: dayOf(at) })),
+      };
+    });
   });
+
+  protected startEdit(editing: number | 'new') {
+    this.editing.set(editing);
+    afterNextRender(
+      () => {
+        this._modality.focus(
+          this._host.nativeElement.querySelector<HTMLElement>('app-finding-form input'),
+        );
+      },
+      { injector: this._injector },
+    );
+  }
+
+  protected endEdit({ isSaved }: { isSaved: boolean }) {
+    const editing = this.editing();
+    this.editing.set(null);
+    afterNextRender(
+      () => {
+        const prefix = `${this.product().id}:finding-`;
+        const row =
+          editing === 'new' ? Math.max(...this.findings().map(({ index }) => index)) : editing;
+        this._modality.focus(
+          this._document.getElementById(
+            editing === 'new' && !isSaved ? `${prefix}add` : `${prefix}${row}:edit`,
+          ),
+        );
+      },
+      { injector: this._injector },
+    );
+  }
 }

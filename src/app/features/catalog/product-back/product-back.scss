@@ -1,0 +1,47 @@
+@use 'mixins';
+
+:host {
+  @include mixins.stack($gap: var(--space-small));
+}
+
+.product-back__extras {
+  @include mixins.stack($gap: var(--space-small));
+}
+
+.product-back__line,
+.product-back__text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.product-back__line {
+  @include mixins.flex($gap: var(--space-small), $justify: space-between, $align: baseline);
+}
+
+.product-back__list {
+  @include mixins.plain-list;
+}
+
+.product-back__extra {
+  @include mixins.flex($gap: var(--space-small), $justify: space-between);
+
+  padding-block: 0.25rem;
+  font-size: var(--font-size-small);
+}
+
+.product-back__use {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
+  min-height: var(--control-height);
+}
+
+.product-back__checkbox {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.product-back__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-small);
+}

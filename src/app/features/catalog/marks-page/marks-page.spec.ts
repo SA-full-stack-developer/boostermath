@@ -11,6 +11,7 @@ import { catalogOf, expansionOf } from '@testing/catalog-fixture';
 import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
 import { firstValueFrom, of } from 'rxjs';
+import { FindingList } from '../finding-list/finding-list';
 import { ProductItem } from '../product-item/product-item';
 import { MarksPage } from './marks-page';
 
@@ -50,7 +51,7 @@ describe('MarksPage', () => {
     fixture.componentRef.setInput('kind', 'favorite');
     await fixture.whenStable();
     const trigger = async (
-      type: typeof ProductItem | typeof ConfirmDialog,
+      type: typeof ProductItem | typeof FindingList | typeof ConfirmDialog,
       name: string,
       value?: unknown,
     ) => {
@@ -66,7 +67,8 @@ describe('MarksPage', () => {
 
   it('AC6 announces a finding deleted from the list', async () => {
     const { announce, trigger } = await render();
-    await trigger(ProductItem, 'findingAction', {
+    await trigger(ProductItem, 'findingsOpened');
+    await trigger(FindingList, 'findingAction', {
       kind: 'delete',
       target: { index: 0, finding: FINDING },
     });

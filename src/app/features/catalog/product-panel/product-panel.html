@@ -7,14 +7,31 @@
   [isEdited]="entry.isEdited"
   [isOwn]="entry.isOwn"
   [findings]="entry.findings"
+  [collection]="parent.name"
   [origin]="source()"
   [headingLevel]="headingLevel()"
   (extrasChange)="saveExtras($event)"
   (action)="dialog.set($event)"
-  (findingAction)="changeFinding($event)"
+  (findingsOpened)="isFindingsOpen.set(true)"
   (markChange)="changeMark($event)"
   (priorityChange)="changePriority($event)"
 />
+@defer (when isFindingsOpen(); prefetch on idle) {
+  @if (isFindingsOpen()) {
+    <app-finding-list
+      [expansion]="parent"
+      [product]="item"
+      [settings]="settings()"
+      [findings]="entry.findings"
+      (findingAction)="changeFinding($event)"
+      (closed)="isFindingsOpen.set(false)"
+    />
+  }
+} @error {
+  @if (isFindingsOpen()) {
+    <app-load-error-dialog (closed)="isFindingsOpen.set(false)" />
+  }
+}
 @let isEditing = dialog() === 'edit';
 @defer (when isEditing; prefetch on idle) {
   @if (isEditing) {
@@ -79,21 +96,6 @@
       (confirmed)="removeProduct()"
       (closed)="dialog.set(null)"
     />
-  }
-}
-@defer (when !!findingForm(); prefetch on idle) {
-  @if (findingForm(); as editing) {
-    <app-finding-form
-      [expansion]="parent"
-      [productId]="item.id"
-      [language]="item.language"
-      [target]="editing.target"
-      (closed)="findingForm.set(null)"
-    />
-  }
-} @error {
-  @if (findingForm()) {
-    <app-load-error-dialog (closed)="findingForm.set(null)" />
   }
 }
 @if (findingDialog(); as target) {

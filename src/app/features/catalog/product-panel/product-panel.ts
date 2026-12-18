@@ -21,12 +21,12 @@ import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { InputModality } from '@shared/services/input-modality/input-modality';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { FindingEditor } from '../finding-editor';
-import { FindingForm } from '../finding-form/finding-form';
-import { FindingAction } from '../finding-list/finding-list';
+import { FindingAction, FindingList } from '../finding-list/finding-list';
 import { PriorityChange } from '../priority-field/priority-field';
 import { ProductEditForm } from '../product-edit-form/product-edit-form';
 import { ProductEditor } from '../product-editor';
-import { ProductAction, ProductItem } from '../product-item/product-item';
+import { ProductAction } from '../product-back/product-back';
+import { ProductItem } from '../product-item/product-item';
 import { ProductNotes } from '../product-notes/product-notes';
 import { ProductPhoto } from '../product-photo/product-photo';
 import { ProductRow } from '../product-rows';
@@ -38,7 +38,7 @@ import { ProductTransferForm } from '../product-transfer-form/product-transfer-f
     LoadErrorDialog,
     AmountPipe,
     ConfirmDialog,
-    FindingForm,
+    FindingList,
     ProductEditForm,
     ProductItem,
     ProductNotes,
@@ -71,8 +71,8 @@ export class ProductPanel {
     const dialog = this.dialog();
     return dialog === 'copy' || dialog === 'move' ? dialog : null;
   });
+  protected readonly isFindingsOpen = signal(false);
   protected readonly findingDialog = signal<FindingTarget | null>(null);
-  protected readonly findingForm = signal<{ target: FindingTarget | null } | null>(null);
   protected readonly source = computed(() => {
     const origin = this.origin();
     const { gameId, id, name } = this.expansion();
@@ -122,12 +122,11 @@ export class ProductPanel {
   }
 
   protected changeFinding(action: FindingAction) {
-    if (action.kind === 'available')
+    if (action.kind === 'delete') this.findingDialog.set(action.target);
+    else
       this.outcome().settle(
         this._findingEditor.setAvailable(this.expansion(), action.target, action.isAvailable),
       );
-    else if (action.kind === 'delete') this.findingDialog.set(action.target);
-    else this.findingForm.set({ target: action.kind === 'edit' ? action.target : null });
   }
 
   protected removeFinding(target: FindingTarget) {
