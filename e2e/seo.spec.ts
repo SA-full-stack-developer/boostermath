@@ -1,5 +1,14 @@
 import { Page, expect } from '@playwright/test';
-import { LIBRARY_KEY, MARKUP, OWN_PAGE, SEED, openSeeded, test } from './support/backup';
+import {
+  CATALOG_PAGE,
+  ETB,
+  LIBRARY_KEY,
+  MARKUP,
+  OWN_PAGE,
+  SEED,
+  openSeeded,
+  test,
+} from './support/backup';
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const data = (page: Page) => page.locator('script[type="application/ld+json"]');
@@ -46,4 +55,23 @@ test('hides an own game and an own expansion, without structured data', async ({
     .locator(`a[href="${OWN_PAGE.slice(0, -1)}"]`)
     .click();
   await expectHidden(page, MARKUP);
+});
+
+test.describe('AC21 a public expansion without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('reads every product as a heading, with the back inert and no controls', async ({
+    page,
+  }) => {
+    await page.goto(CATALOG_PAGE);
+    const cards = page.locator('app-product-item');
+    await expect(cards).toHaveCount(29);
+    await expect(page.getByRole('heading', { level: 2, name: ETB, exact: true })).toBeVisible();
+    await expect(cards.getByRole('heading', { level: 2 })).toHaveCount(29);
+    const backs = cards.getByRole('group', { name: /^(Reverso de|Back of) /, includeHidden: true });
+    await expect(backs).toHaveCount(29);
+    for (const back of await backs.all()) await expect(back).toHaveAttribute('inert', '');
+    await expect(cards.getByRole('button')).toHaveCount(0);
+    await expect(cards.locator('[aria-pressed="true"]')).toHaveCount(0);
+  });
 });

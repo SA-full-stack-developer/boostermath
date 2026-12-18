@@ -7,16 +7,40 @@
 .finding-summary {
   @include mixins.stack($gap: 0.25rem);
 
-  width: 100%;
+  position: relative;
   min-height: var(--control-height);
   padding: var(--space-small);
   border: 1px solid var(--color-control);
   border-radius: var(--radius-control);
   background: var(--color-surface);
+  cursor: pointer;
+}
+
+.finding-summary__open {
+  @include mixins.stack($gap: 0.25rem);
+
+  min-height: var(--control-height);
+  margin: calc(-1 * var(--space-small)) calc(-1 * var(--space-small)) 0;
+  padding: var(--space-small);
+  border: 0;
+  background: none;
   color: inherit;
   font: inherit;
   text-align: start;
   cursor: pointer;
+  outline: none;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-control);
+    content: '';
+  }
+
+  &:focus-visible::after {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+  }
 }
 
 .finding-summary__heading {
@@ -27,7 +51,7 @@
 }
 
 .finding-summary__line {
-  @include mixins.flex($gap: var(--space-small), $align: baseline);
+  @include mixins.flex($gap: 0 var(--space-small), $align: baseline, $wrap: true);
 
   min-width: 0;
   font-size: var(--font-size-small);
@@ -35,7 +59,7 @@
 }
 
 .finding-summary__shop {
-  flex: 1 1 0;
+  flex: 1 1 5rem;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

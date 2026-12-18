@@ -40,6 +40,12 @@ Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review
 | T023 | e2e parte (b) | hecho en e2e y capture (S-D1): las 7 e2e verdes; `visual-review.capture` 22 pruebas sin error (PNG regenerados descartados con `git checkout`); a11y `findings`, `data`, `search-filter-sort`, `tools`, `catalog-edit` verdes; `audit.a11y` verde salvo el defecto de `finding-summary` |
 | T024 | Proyectos completos | hecho (S-D1, 2026-12-18): `check:e2e` 480 pasan, 0 fallos; `check:a11y` 440 pasan, 0 fallos; 0 `test.fixme` |
 | T025 | Cierre de S-D1 | hecho (S-D1, 2026-12-18): `check:fast` verde (113 ficheros, 1.505 pruebas, cobertura 100 %); `check:i18n` 567 claves; `npm run build` ok; `package*.json` y `old` sin cambios |
+| T026 | `e2e/product-card.spec.ts` | hecho (S-D2, 2026-12-18): 77 pruebas verdes (es y en; rejilla 320/360/375/768/1280, anverso, veredictos, giro, reverso, resumen 0/3/6, modal, enlace, borrar, X en 8 modales con cruz y Escape). Defectos que sacó y se corrigieron: botón «Editar observaciones» cortado en 160 px, marcas 2 px más anchas que la carta, tienda del resumen invisible a 160 px, sello «Acceptable» 4 px más ancho que su caja en inglés |
+| T027 | `product-card.a11y.spec.ts` y `control-contrast.a11y.spec.ts` | hecho (S-D2): 24 pruebas axe nuevas (anverso, reverso, modal; claro y oscuro; es y en; 360 y 1280) y 5 pruebas de contraste por tema (bordes de carta, resumen, modal con X, foco, texto de la placa a 4,5:1). Defectos corregidos: `label-content-name-mismatch` del resumen con hallazgos (ahora la caja es un `div` con el botón estirado por `::after` y las líneas fuera del botón); borde del botón de volver sobre la placa a 1,5:1 (ahora `--plate-ink`) |
+| T028 | `seo.spec.ts` | hecho (S-D2): prueba sin JavaScript en la expansión pública: 29 encabezados, 29 reversos `inert`, 0 botones, 0 marcas activas; 3 pruebas verdes |
+| T029 | `visual-review-product.capture.spec.ts` | hecho (S-D2): 12 pruebas sin error; capturas en `02-DOCS/wiki/sdd/verifications/visual-review-product/` (sin añadir a git) |
+| T030 | Medida final de rendimiento | hecho (S-D2): `check:perf` 8/8 verde, tres pasadas; ver «Medidas de rendimiento». `content-visibility` no hizo falta (CLS no sube, INP < 200) |
+| T031 | Cierre de S-D2 | hecho (S-D2, 2026-12-18): `check:fast` verde (113 ficheros, 1.505 pruebas, cobertura 100 %), `check:i18n` 567 claves, `project e2e` 558 verdes, `a11y` 474 verdes, 0 `test.fixme`; `package*.json` y `old` sin cambios |
 
 ## Cambios fuera del plan
 
@@ -60,6 +66,7 @@ Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review
 | Momento | CLS | LCP | INP |
 | --- | --- | --- | --- |
 | Antes (T001, 2026-12-18) | `/` 0, `/juegos/pokemon/` 0, ficha 0,024, `/calculadora/` 0,057, `/metodologia/` 0,027, toque en producto (ficha) 0,024 | 472, 440, 476, 448, 444 ms (mismo orden), toque en producto 476 ms | 40, 32, 40, 24, 32 ms (mismo orden), toque en producto 40 ms (tope 200) |
+| Después (T030, 2026-12-18, 3 pasadas) | `/` 0, `/juegos/pokemon/` 0, ficha 0,024, `/calculadora/` 0,057, `/metodologia/` 0,027, giro de la carta (ficha) 0,024 | 436-456, 448-456, 496-544, 440-460, 416-424 ms (mismo orden), giro 516-536 ms | 32, 32, 112-120, 24, 32-40 ms (mismo orden), giro y vuelta 32-40 ms (tope 200) |
 
 - Revisión S-C: 3 correcciones (T018–T020). Nombre accesible de Disponible/Editar/Borrar sin «se abre en una pestaña nueva» (prueba roja antes, verde después); argumentos de editor.edit/add comprobados, pruebas de Añadir+Editar, tercer hallazgo y URL `javascript:`; `_saved` en línea y `?.` sobrante quitado. `check:fast` 112 ficheros, 1500 pruebas verdes, cobertura 100 
 - Revisión S-C: 3 correcciones (T018–T020). Nombre accesible de Disponible/Editar/Borrar sin «se abre en una pestaña nueva» (prueba roja antes, verde después); argumentos de editor.edit/add comprobados, pruebas de Añadir+Editar, tercer hallazgo y URL `javascript:`; `_saved` en línea y `?.` sobrante quitado. `check:fast` 112 ficheros, 1500 pruebas verdes, cobertura 100 %; `check:i18n` 567 claves.
@@ -84,3 +91,5 @@ Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review
 - Paso 2 hecho: `marks.spec` sin `fixme`; el camino gira la carta (`showFrontButton`) antes de ir al precio o la marca.
 - Paso 3 hecho: AC15b de `search-filter-sort` reescrito (modal con 11 hallazgos, sin «Ver todos»); nota en la spec bajo el criterio 13.
 - Paso 4 hecho (T024, T025): `check:fast` verde (113 ficheros, 1.505 pruebas, cobertura 100 %), `check:i18n` 567 claves, `build` ok, `check:e2e` 480 verdes, `check:a11y` 440 verdes, 0 `test.fixme`; `package*.json` y `old` sin cambios.
+
+Nota T030: el INP de abrir y cerrar «Más» en la página de la expansión sube de 40 a 112-120 ms (más DOM por las dos caras de 29 cartas); sigue bajo el tope de 200 ms. El gesto de la ficha (de «Detalles» a girar y volver) pasa de 40 a 32-40 ms.

@@ -67,7 +67,7 @@
       @let actionId = item.id + ':' + entry.action;
       <button
         type="button"
-        class="button"
+        class="button product-back__action"
         [id]="actionId"
         [attr.aria-labelledby]="actionId + ' ' + item.id"
         (click)="action.emit(entry.action)"

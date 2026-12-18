@@ -1,7 +1,7 @@
 import { Page, expect } from '@playwright/test';
 import { SEED, openSeeded, test } from './support/backup';
 import { closePanel, openPanel } from './support/nav';
-import { SCREENS, THEMES, openScreen, useTheme } from './support/visual';
+import { SCREENS, THEMES, VERDICTS, openScreen, useTheme } from './support/visual';
 
 const MIN_RATIO = 3;
 const FOCUSED_STEPS = 12;
@@ -200,6 +200,126 @@ for (const theme of THEMES) {
       const edges = await collectSides(page);
       expect(edges.filter(({ control }) => control.startsWith('button Bottom'))).not.toEqual([]);
       expect(weak(edges)).toEqual([]);
+    });
+  });
+}
+
+const MIN_TEXT_RATIO = 4.5;
+const CARD = SCREENS[1];
+
+const collectBoxes = (page: Page) =>
+  page.evaluate(() => {
+    const isOpaque = (color: string) => {
+      const parts = color.match(/[\d.]+/g) ?? [];
+      return parts.length === 3 || Number(parts[3]) === 1;
+    };
+    const backgroundBehind = (element: Element) => {
+      for (let node = element.parentElement; node; node = node.parentElement) {
+        const color = getComputedStyle(node).backgroundColor;
+        if (isOpaque(color)) return color;
+      }
+      return getComputedStyle(document.documentElement).backgroundColor;
+    };
+    return [
+      ...document.querySelectorAll('app-product-item [role="group"], app-finding-summary > div'),
+    ]
+      .filter((element) => element.checkVisibility() && !element.closest('[inert]'))
+      .map((element) => ({
+        control: `${element.tagName.toLowerCase()} ${(element.getAttribute('aria-label') ?? element.textContent ?? '').trim().slice(0, 40)}`,
+        color: getComputedStyle(element).borderTopColor,
+        background: backgroundBehind(element),
+      }));
+  });
+
+const collectPlates = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('app-product-item [role="group"]:not([inert]) h2')].map(
+      (heading) => ({
+        control: heading.textContent?.trim() ?? '',
+        color: getComputedStyle(heading).color,
+        background: getComputedStyle(heading.parentElement as Element).backgroundColor,
+      }),
+    ),
+  );
+
+const flipFirst = async (page: Page) => {
+  await page
+    .getByRole('button', { name: /^(Ver el reverso de|Show the back of) / })
+    .first()
+    .click();
+  await expect(
+    page.getByRole('button', { name: /^(Ver el anverso de|Show the front of) / }).first(),
+  ).toBeFocused();
+};
+
+for (const theme of THEMES) {
+  test.describe(`carta en tema ${theme}`, () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test(`los bordes de la carta, sus marcas y el giro llegan a ${MIN_RATIO}:1`, async ({
+      page,
+    }) => {
+      await openScreen(page, CARD, theme);
+      const edges = [...(await collectEdges(page, false)), ...(await collectBoxes(page))];
+      expect(edges.length).toBeGreaterThan(VERDICTS.length * 4);
+      expect(weak(edges)).toEqual([]);
+    });
+
+    test(`el reverso y su resumen llegan a ${MIN_RATIO}:1`, async ({ page }) => {
+      await openScreen(page, CARD, theme);
+      await flipFirst(page);
+      const edges = [...(await collectEdges(page, false)), ...(await collectBoxes(page))];
+      expect(edges.some(({ control }) => control.startsWith('app-finding-summary'))).toBe(false);
+      expect(edges.some(({ control }) => control.startsWith('div Hallazgos'))).toBe(true);
+      expect(weak(edges)).toEqual([]);
+    });
+
+    test(`el modal de hallazgos y su X llegan a ${MIN_RATIO}:1`, async ({ page }) => {
+      await openScreen(page, CARD, theme);
+      await flipFirst(page);
+      await page
+        .getByRole('button', { name: /^(Hallazgos|Findings) · 0/ })
+        .first()
+        .click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      const edges = await collectEdges(page, false);
+      expect(edges.some(({ control }) => control.includes('Cerrar'))).toBe(true);
+      expect(weak(edges)).toEqual([]);
+    });
+
+    test(`el foco con Tab en la carta llega a ${MIN_RATIO}:1`, async ({ page }) => {
+      await openScreen(page, CARD, theme);
+      const card = page
+        .getByRole('listitem')
+        .filter({ has: page.getByRole('heading', { name: VERDICTS[0].product }) });
+      await card.getByRole('textbox').focus();
+      const edges: Edge[] = [];
+      for (let step = 0; step < 5; step++) {
+        await page.keyboard.press('Tab');
+        edges.push(...(await collectEdges(page, true)));
+      }
+      await flipFirst(page);
+      await page.keyboard.press('Tab');
+      edges.push(...(await collectEdges(page, true)));
+      expect(edges.length).toBeGreaterThan(5);
+      expect(weak(edges)).toEqual([]);
+    });
+
+    test(`el texto de la placa llega a ${MIN_TEXT_RATIO}:1 en los cuatro tonos`, async ({
+      page,
+    }) => {
+      await openScreen(page, CARD, theme);
+      const plates = await collectPlates(page);
+      expect(plates).toHaveLength(VERDICTS.length);
+      const weakText = plates
+        .map(({ control, color, background }) => ({
+          control,
+          color,
+          background,
+          ratio: ratio(color, background),
+        }))
+        .filter(({ ratio: value }) => value < MIN_TEXT_RATIO);
+      expect(weakText).toEqual([]);
     });
   });
 }

@@ -1,6 +1,7 @@
 import { Page, expect } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { CATALOG_PAGE, test } from './support/backup';
+import { flipCard, unflipCard } from './support/card';
 import { closePanel, openPanel } from './support/nav';
 
 const REPORT = 'test-results/perf.json';
@@ -84,9 +85,9 @@ for (const path of PAGES) {
 
 test('answers a tap on a product on a phone', async ({ page }) => {
   const vitals = await measure(page, CATALOG_PAGE, async (target) => {
-    const summary = target.getByText('Detalles').first();
-    await summary.click();
-    await summary.click();
+    const name = (await target.getByRole('heading', { level: 2 }).first().textContent()) ?? '';
+    await flipCard(target, name);
+    await unflipCard(target, name);
   });
   report(`${CATALOG_PAGE}#tap`, vitals);
   expect(vitals.lcp).toBeGreaterThan(0);

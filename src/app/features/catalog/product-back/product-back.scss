@@ -45,3 +45,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-small);
 }
+
+.product-back__action {
+  padding-inline: var(--space-small);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
