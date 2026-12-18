@@ -7,8 +7,8 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
   output,
-  signal,
 } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { Finding } from '@core/data/finding/finding';
@@ -56,6 +56,7 @@ export class FindingList {
   readonly settings = input.required<PriceSettings>();
   readonly findings = input.required<readonly FindingEntry[]>();
   readonly findingAction = output<FindingAction>();
+  readonly startAdding = input(false);
   readonly closed = output();
 
   private readonly _document = inject(DOCUMENT);
@@ -64,7 +65,9 @@ export class FindingList {
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly interfaceLanguage = inject(LanguageService).language;
-  protected readonly editing = signal<number | 'new' | null>(null);
+  protected readonly editing = linkedSignal<number | 'new' | null>(() =>
+    this.startAdding() ? 'new' : null,
+  );
   protected readonly rows = computed(() => {
     const product = this.product();
     const settings = this.settings();
@@ -92,19 +95,22 @@ export class FindingList {
     });
   });
 
+  constructor() {
+    afterNextRender(() => {
+      if (this.startAdding()) this._focusForm();
+    });
+  }
+
   protected startEdit(editing: number | 'new') {
     this.editing.set(editing);
-    afterNextRender(
-      () => {
-        this._modality.focus(
-          this._host.nativeElement.querySelector<HTMLElement>('app-finding-form input'),
-        );
-      },
-      { injector: this._injector },
-    );
+    afterNextRender(() => this._focusForm(), { injector: this._injector });
   }
 
   protected endEdit({ isSaved }: { isSaved: boolean }) {
+    if (this.startAdding()) {
+      this.closed.emit();
+      return;
+    }
     const editing = this.editing();
     this.editing.set(null);
     afterNextRender(
@@ -119,6 +125,12 @@ export class FindingList {
         );
       },
       { injector: this._injector },
+    );
+  }
+
+  private _focusForm() {
+    this._modality.focus(
+      this._host.nativeElement.querySelector<HTMLElement>('app-finding-form input'),
     );
   }
 }

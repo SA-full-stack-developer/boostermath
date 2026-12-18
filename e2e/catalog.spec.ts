@@ -1,6 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test as base } from '@playwright/test';
 import { chooseLanguage, mainNav, openPanel, panel } from './support/nav';
+import { flipCard, productCard } from './support/card';
 
 const GAME = '/juegos/pokemon/';
 const EXPANSION = `${GAME}30-aniversario/`;
@@ -100,9 +101,9 @@ test('AC3 AC4 tells whether a price is worth it', async ({ page, errors }) => {
   await expect(result(page, ETB)).toContainText('Compra');
   await expect(result(page, ETB)).toContainText('5,16 €/sobre');
   await expect(result(page, ETB)).toContainText('al PVP');
-  await expect(item(page, ETB)).toContainText('Compra hasta 76,50 €');
-  await expect(item(page, ETB)).toContainText('Máximo 85,50 €');
-  await expect(item(page, ETB).getByRole('checkbox')).toBeHidden();
+  await expect(item(page, ETB)).toContainText(/Compra hasta\s*76,50 €/);
+  await expect(item(page, ETB)).toContainText(/Máximo\s*85,50 €/);
+  await expect(productCard(page, ETB).getByRole('checkbox')).toBeHidden();
   await price(page, ETB).fill('80');
   await expect(result(page, ETB)).toContainText('Aceptable');
   await expect(result(page, ETB)).toContainText('7,39 €/sobre');
@@ -119,7 +120,7 @@ test('AC5 keeps the choice about the extras and the other data', async ({ page }
   const key = 'boostermath.v2.expansion.30-aniversario';
   await seed(page, { [key]: { ...DATA, products: { [id]: { notes: 'Mi nota' } } } });
   await open(page, EXPANSION);
-  await item(page, ETB).getByText('Detalles').click();
+  await flipCard(page, ETB);
   await expect(item(page, ETB)).toContainText('Mi nota');
   await item(page, ETB).getByRole('checkbox').click();
   await expect(result(page, ETB)).toContainText('6,66 €/sobre');
@@ -226,7 +227,7 @@ test('AC9 shows what the user owns', async ({ page, errors }) => {
   await openPanel(page, 'Juegos');
   await panel(page, 'Juegos').getByRole('link', { name: 'Mi juego' }).click();
   await page.getByRole('main').getByRole('link', { name: 'Mi expansión' }).click();
-  await expect(item(page, 'Mi producto').locator('img')).toHaveAttribute('src', photo);
+  await expect(item(page, 'Mi producto').locator('app-picture img')).toHaveAttribute('src', photo);
   await expect(result(page, 'Mi producto')).toContainText('Escribe un precio');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
@@ -281,7 +282,7 @@ test('AC10 keeps working when it cannot save', async ({ page, errors }) => {
   await open(page, EXPANSION);
   const warning = page.getByText('no se pueden guardar en este navegador');
   await expect(warning).toHaveCount(0);
-  await item(page, ETB).getByText('Detalles').click();
+  await flipCard(page, ETB);
   await item(page, ETB).getByRole('checkbox').click();
   await expect(warning).toBeVisible();
   await expect(result(page, ETB)).toContainText('6,66 €/sobre');
@@ -297,7 +298,7 @@ test('AC10 does not write over damaged data', async ({ page }) => {
   await max.focus();
   await page.keyboard.type('3');
   await expect(max).toHaveValue('8,00');
-  await item(page, ETB).getByText('Detalles').click();
+  await flipCard(page, ETB);
   await item(page, ETB).getByRole('checkbox').click();
   await expect(item(page, ETB).getByRole('checkbox')).toBeChecked();
   expect(await page.evaluate((name) => localStorage.getItem(name), key)).toBe('damaged');
@@ -349,7 +350,7 @@ test('AC10 replaces a photo that does not load', async ({ page }) => {
   await open(page, EXPANSION);
   await item(page, ETB).scrollIntoViewIfNeeded();
   await expect(item(page, ETB).locator('app-picture')).toHaveText('Sin imagen');
-  await expect(item(page, 'Booster Bundle 6 sobres').locator('img')).toBeVisible();
+  await expect(item(page, 'Booster Bundle 6 sobres').locator('app-picture img')).toBeVisible();
 });
 
 test.describe('without JavaScript', () => {
@@ -386,12 +387,25 @@ test('AC13 works with the keyboard', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Filtros' })).toBeFocused();
   await page.keyboard.press('Tab');
   const first = 'Blíster 2 sobres (Knock Out)';
+  await expect(
+    productCard(page, first).getByRole('button', { name: `Ver el reverso de ${first}` }),
+  ).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(price(page, first)).toBeFocused();
   await page.keyboard.type('30');
   await expect(result(page, first)).toContainText('Caro');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab');
+  await expect(productCard(page, first, 'back')).toBeVisible();
+  for (let step = 0; step < 6; step++) {
+    if (
+      await item(page, first)
+        .getByRole('checkbox')
+        .evaluate((box) => box === document.activeElement)
+    )
+      break;
+    await page.keyboard.press('Tab');
+  }
   await expect(item(page, first).getByRole('checkbox')).toBeFocused();
   await page.keyboard.press('Space');
   await expect(item(page, first).getByRole('checkbox')).not.toBeChecked();

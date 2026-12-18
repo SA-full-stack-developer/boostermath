@@ -3,7 +3,9 @@
 <button
   type="button"
   class="finding-summary"
-  [attr.aria-label]="'catalog.finding.open' | translate: { count, name: item.name }"
+  [attr.aria-label]="
+    count ? ('catalog.finding.open' | translate: { count, name: item.name }) : null
+  "
   [attr.aria-describedby]="describedBy()"
   (click)="opened.emit()"
 >

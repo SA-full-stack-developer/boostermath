@@ -1,7 +1,8 @@
 import { Locator, Page, expect, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { CATALOG_PAGE, FINDING, SEED, backupOf, expansionKey, jsonFile } from './support/backup';
-import { audit, button, dialog, heading } from './support/own-list';
+import { audit, button, dialog as anyDialog, heading } from './support/own-list';
+import { flipCard, openFindings } from './support/card';
 import { chooseLanguage, openTools } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -140,12 +141,9 @@ const open = async (
   await load(page, path);
   await expect(page.locator('html')).toHaveAttribute('lang', language);
 };
+const dialog = (page: Page) => anyDialog(page).last();
 const item = (page: Page, name: string) =>
   page.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
-const unfold = (page: Page) =>
-  page.evaluate(() => {
-    for (const details of document.querySelectorAll('details')) details.open = true;
-  });
 const press = (page: Page, name: string) => button(page, name).click();
 const overflowing = (container: Locator) =>
   container.evaluate((root) =>
@@ -283,10 +281,10 @@ const dialogs: Dialog[] = [
   {
     name: 'finding form',
     path: CATALOG_PAGE,
-    text: (t) => t('catalog.edit.finding.new'),
+    text: (t) => t('catalog.edit.finding.url'),
     show: async (page, t) => {
-      await unfold(page);
-      await item(page, ETB)
+      await openFindings(page, ETB);
+      await dialog(page)
         .getByRole('button', { name: t('catalog.finding.add') })
         .click();
       await save(page, t);
@@ -298,7 +296,7 @@ const dialogs: Dialog[] = [
     path: CATALOG_PAGE,
     text: (t) => t('catalog.edit.product.notesField'),
     show: async (page, t) => {
-      await unfold(page);
+      await flipCard(page, ETB);
       await productAction(page, ETB, t('catalog.edit.product.editNotes'));
     },
   },
@@ -307,7 +305,7 @@ const dialogs: Dialog[] = [
     path: CATALOG_PAGE,
     text: (t) => t('catalog.edit.product.photoField'),
     show: async (page, t) => {
-      await unfold(page);
+      await flipCard(page, ETB);
       await productAction(page, ETB, t('catalog.edit.product.photo'));
     },
   },
@@ -316,7 +314,7 @@ const dialogs: Dialog[] = [
     path: OWN_PAGE,
     text: (t) => t('catalog.transfer.copyHeading', { name: OWN_PRODUCT }),
     show: async (page, t) => {
-      await unfold(page);
+      await flipCard(page, OWN_PRODUCT);
       await productAction(page, OWN_PRODUCT, t('catalog.transfer.copy'));
     },
   },
@@ -325,7 +323,7 @@ const dialogs: Dialog[] = [
     path: OWN_PAGE,
     text: (t) => t('catalog.transfer.moveHeading', { name: OWN_PRODUCT }),
     show: async (page, t) => {
-      await unfold(page);
+      await flipCard(page, OWN_PRODUCT);
       await productAction(page, OWN_PRODUCT, t('catalog.transfer.move'));
     },
   },
@@ -359,7 +357,7 @@ const dialogs: Dialog[] = [
     path: OWN_PAGE,
     text: (t) => t('catalog.edit.product.deleteMessage', { name: OWN_PRODUCT }),
     show: async (page, t) => {
-      await unfold(page);
+      await flipCard(page, OWN_PRODUCT);
       await productAction(page, OWN_PRODUCT, t('catalog.edit.product.delete'));
     },
   },
@@ -368,7 +366,7 @@ const dialogs: Dialog[] = [
     path: CATALOG_PAGE,
     text: (t) => t('catalog.edit.product.restoreMessage', { name: ETB }),
     show: async (page, t) => {
-      await unfold(page);
+      await flipCard(page, ETB);
       await productAction(page, ETB, t('catalog.edit.product.edit'));
       await dialog(page)
         .getByRole('textbox', { name: t('catalog.edit.product.packs'), exact: true })
@@ -383,7 +381,7 @@ const dialogs: Dialog[] = [
     path: CATALOG_PAGE,
     text: (t) => t('catalog.finding.deleteMessage', { shop: 'Tienda', price: '17,99' }),
     show: async (page, t) => {
-      await unfold(page);
+      await openFindings(page, ETB);
       await press(page, `${t('catalog.finding.delete')} Tienda`);
     },
   },
@@ -469,7 +467,6 @@ for (const language of LANGUAGES) {
             await expect(
               page.getByRole('main').getByText(content, { exact: true }).first(),
             ).toBeVisible();
-          await unfold(page);
           await audit(page, width);
         });
       }
@@ -493,7 +490,6 @@ for (const language of LANGUAGES) {
       test(`AC10 the ${name} screen has no horizontal scroll`, async ({ page }) => {
         await open(page, path, language);
         await expect(heading(page)).toBeVisible();
-        await unfold(page);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
           320,
         );
@@ -521,8 +517,8 @@ for (const language of LANGUAGES) {
     await product.getByRole('textbox').first().fill('12445');
     await expect(product.getByRole('status')).toContainText(typed);
     await expect(product).toContainText(t('catalog.product.pvp', { price: '100,00' }));
-    await unfold(page);
-    const finding = product.getByRole('listitem').filter({ hasText: FINDING.shop });
+    await openFindings(page, OWN_PRODUCT);
+    const finding = dialog(page).getByRole('listitem').filter({ hasText: FINDING.shop });
     await expect(finding).toContainText(found);
     await expect(finding).toContainText('1.334,00');
   });

@@ -35,6 +35,11 @@ Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review
 | T018 | `FindingForm` en línea | hecho (S-C, 2026-12-18): `finding-form.spec.ts` rojo (`closed` sin `isSaved`) y luego verde (4 pruebas, incluida la de enlace `javascript:`); sin `FormModal`; Tienda y Precio en fila; `FormActions` con `isSplit` (`.form-actions--split`, dos columnas); el puente de `ProductPanel` compilaba sin cambios |
 | T019 | `FindingList` modal y `ProductPanel` definitivo | hecho (S-C, 2026-12-18): `finding-list.spec.ts` nuevo, rojo (7 pruebas) y luego verde; puente y `findingForm` fuera de `ProductPanel`, que monta la lista con `@defer` y `@error`; recortados los dos casos de editar y añadir de `product-panel.spec.ts` y añadido uno de `closed`; claves `title`, `showAll` y `showLess` borradas (`grep` sin resultados); `check:i18n` 567 claves; 22 pruebas de los cuatro specs verdes |
 | T020 | Cierre de S-C | hecho (S-C, 2026-12-18): `check:fast` verde (112 ficheros, 1.496 pruebas), `build:site` compila y prerenderiza (21 páginas), `git diff --stat package.json package-lock.json` vacío; e2e no ejecutadas (rojas a propósito hasta S-D1) |
+| T021 | `e2e/support/card.ts` | hecho (S-D1, 2026-12-18): `productCard`, `flipCard`, `unflipCard`, `cardDialog`, `openFindings` por rol y nombre; `nav.ts` y `visual.ts` no necesitaron cambios (la X se llama «Cerrar» igual) |
+| T022 | e2e parte (a) | hecho en e2e (S-D1, 2026-12-18): las 8 e2e y el proyecto `e2e` completo en verde (471 pasan, 9 `test.fixme`, 0 fallan); a11y parte (a): `marks`, `product-copy-move`, `product-edit` y `theme` verdes salvo 4 pruebas con el defecto de `finding-summary` (ver Dudas) |
+| T023 | e2e parte (b) | hecho en e2e y capture (S-D1): las 7 e2e verdes; `visual-review.capture` 22 pruebas sin error (PNG regenerados descartados con `git checkout`); a11y `findings`, `data`, `search-filter-sort`, `tools`, `catalog-edit` verdes; `audit.a11y` verde salvo el defecto de `finding-summary` |
+| T024 | Proyectos completos | hecho (S-D1, 2026-12-18): `check:e2e` 480 pasan, 0 fallos; `check:a11y` 440 pasan, 0 fallos; 0 `test.fixme` |
+| T025 | Cierre de S-D1 | hecho (S-D1, 2026-12-18): `check:fast` verde (113 ficheros, 1.505 pruebas, cobertura 100 %); `check:i18n` 567 claves; `npm run build` ok; `package*.json` y `old` sin cambios |
 
 ## Cambios fuera del plan
 
@@ -58,3 +63,24 @@ Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review
 
 - Revisión S-C: 3 correcciones (T018–T020). Nombre accesible de Disponible/Editar/Borrar sin «se abre en una pestaña nueva» (prueba roja antes, verde después); argumentos de editor.edit/add comprobados, pruebas de Añadir+Editar, tercer hallazgo y URL `javascript:`; `_saved` en línea y `?.` sobrante quitado. `check:fast` 112 ficheros, 1500 pruebas verdes, cobertura 100 
 - Revisión S-C: 3 correcciones (T018–T020). Nombre accesible de Disponible/Editar/Borrar sin «se abre en una pestaña nueva» (prueba roja antes, verde después); argumentos de editor.edit/add comprobados, pruebas de Añadir+Editar, tercer hallazgo y URL `javascript:`; `_saved` en línea y `?.` sobrante quitado. `check:fast` 112 ficheros, 1500 pruebas verdes, cobertura 100 %; `check:i18n` 567 claves.
+
+## Dudas S-D1
+
+- `marks.spec` (4 pruebas ETB de 338/351 y 2 táctiles de 381): el puntero no puede ir de la prioridad (reverso) al precio o a las marcas (anverso) de la misma carta sin girarla; `test.fixme` con motivo. Hace falta una decisión.
+- `search-filter-sort.spec` (2 pruebas AC15b «botón ya no está»): el modal lista todos los hallazgos, el botón nunca sale de pantalla; `test.fixme`.
+- `findings.spec` AC11 «primer hallazgo»: regresión de S-C, `expansion-page` pinta `app-finding-form` sin modal tras crear un producto; `test.fixme`.
+- `control-contrast.a11y` (borde de controles a 3:1): botones nuevos de la carta (girar, «Hallazgos · N») con borde a 1,4-1,7:1.
+
+## Defectos de S-D1 corregidos
+
+- Primer hallazgo (AC11): `ProductPanel` recibe `addFinding` y abre `FindingList` con `startAdding` (formulario en línea al abrir; al guardar o cancelar cierra el modal y avisa con `findingsClosed`). `expansion-page` ya no pinta `app-finding-form` suelto. `e2e/findings.spec.ts` sin `fixme`: 15 pruebas en verde. Pruebas unitarias nuevas en `finding-list.spec.ts` y `product-panel.spec.ts` (rojas antes).
+- `label-content-name-mismatch`: el texto de ayuda «Añadir hallazgo…» del resumen vacío salía de `aria-label`; ahora se pinta con `::before` desde `data-hint`, así el nombre `Hallazgos · 0 de X` (que las e2e exigen exacto) contiene el texto visible. marks, product-copy-move y product-edit a11y en verde.
+- Contraste 3:1 (AC8, AC19): borde de los botones de girar y de `finding-summary` pasa de `--color-border`/`--edge-color` a `--color-control`; `control-contrast.a11y` en verde en claro y oscuro (65 pruebas a11y verdes).
+- Código muerto: quitados `FindingForm` y el `@defer` de `expansion-page`; revisadas las clases de los .scss tocados contra su .html, sin huérfanas. `check:fast` y `check:i18n` verdes.
+
+## S-D1 cierre (decisiones del usuario, 2026-12-18)
+
+- Paso 1 hecho: `finding-summary` vacío ya no usa `aria-label` ni `::before`/`data-hint`; el nombre es el texto visible «Hallazgos · 0 Añadir hallazgo…». Prueba nueva `finding-summary.spec.ts` (roja antes). Aserciones e2e cambiadas: nombre del botón con 0 hallazgos (`findingsButton` en `e2e/support/card.ts`, usado por `findings.spec`).
+- Paso 2 hecho: `marks.spec` sin `fixme`; el camino gira la carta (`showFrontButton`) antes de ir al precio o la marca.
+- Paso 3 hecho: AC15b de `search-filter-sort` reescrito (modal con 11 hallazgos, sin «Ver todos»); nota en la spec bajo el criterio 13.
+- Paso 4 hecho (T024, T025): `check:fast` verde (113 ficheros, 1.505 pruebas, cobertura 100 %), `check:i18n` 567 claves, `build` ok, `check:e2e` 480 verdes, `check:a11y` 440 verdes, 0 `test.fixme`; `package*.json` y `old` sin cambios.

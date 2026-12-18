@@ -1,4 +1,5 @@
 import { Page, expect, test as base } from '@playwright/test';
+import { cardDialog, findingsButton, openFindings } from './support/card';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
@@ -50,7 +51,10 @@ const seed = (page: Page, findings: unknown[]) =>
   );
 const stored = async (page: Page) =>
   JSON.parse((await page.evaluate((name) => localStorage.getItem(name), KEY)) ?? '{}').data;
-const dialog = (page: Page) => page.getByRole('dialog');
+const dialog = (page: Page) => cardDialog(page, ETB);
+const confirmDialog = (page: Page) =>
+  page.getByRole('dialog', { name: 'Borrar hallazgo', exact: true });
+const anyDialog = (page: Page) => page.getByRole('dialog');
 const card = (page: Page) =>
   page
     .getByRole('listitem')
@@ -58,13 +62,12 @@ const card = (page: Page) =>
 const price = (page: Page) =>
   card(page).getByRole('textbox', { name: `Precio en tienda (€) ${ETB}`, exact: true });
 const rows = (page: Page) =>
-  card(page)
+  dialog(page)
     .getByRole('listitem')
     .filter({ has: page.getByRole('button', { name: /^Borrar hallazgo / }) });
-const section = (page: Page, count: number) =>
-  card(page).getByText(`Hallazgos (${count})`, { exact: true });
+const section = (page: Page, count: number) => findingsButton(page, ETB, count);
 const openSection = async (page: Page, count: number) => {
-  await section(page, count).click();
+  await openFindings(page, ETB, count);
   await expect(rows(page).first()).toBeVisible();
 };
 
@@ -76,10 +79,10 @@ test('AC1 lists the available first and each group from the cheapest', async ({ 
     finding('Tienda D', 10, { isAvailable: false }),
   ]);
   await open(page, POKEMON_30);
+  await price(page).fill('25');
   await openSection(page, 4);
   await expect(rows(page)).toContainText(['Tienda C', 'Tienda A', 'Tienda D', 'Tienda B']);
   await expect(rows(page).first()).toContainText('25,00 €');
-  await price(page).fill('25');
   const stamp = card(page).locator('app-status-tag').first();
   const verdict = ((await stamp.textContent()) ?? '').trim();
   expect(verdict).toMatch(/^(Compra|Aceptable|Caro)$/);
@@ -89,9 +92,9 @@ test('AC1 lists the available first and each group from the cheapest', async ({ 
 
 test('AC1 says there are none and offers to add one', async ({ page }) => {
   await open(page, POKEMON_30);
-  await section(page, 0).click();
-  await expect(card(page).getByText('Este producto todavía no tiene hallazgos.')).toBeVisible();
-  await expect(card(page).getByRole('button', { name: 'Añadir hallazgo' })).toBeVisible();
+  await openFindings(page, ETB, 0);
+  await expect(dialog(page).getByText('Este producto todavía no tiene hallazgos.')).toBeVisible();
+  await expect(dialog(page).getByRole('button', { name: 'Añadir hallazgo' })).toBeVisible();
 });
 
 test('AC7 marks a finding as unavailable and moves it back without touching the rest', async ({
@@ -105,7 +108,7 @@ test('AC7 marks a finding as unavailable and moves it back without touching the 
   ]);
   await open(page, POKEMON_30);
   await openSection(page, 2);
-  await card(page).getByRole('button', { name: 'Marcar no disponible Tienda C' }).click();
+  await dialog(page).getByRole('button', { name: 'Marcar no disponible Tienda C' }).click();
   await expect(section(page, 2)).toBeVisible();
   await expect(rows(page)).toContainText(['Tienda A', 'Tienda C']);
   await expect(rows(page).nth(1)).toContainText('No disponible');
@@ -117,7 +120,7 @@ test('AC7 marks a finding as unavailable and moves it back without touching the 
   await page.reload();
   await openSection(page, 2);
   await expect(rows(page).nth(1)).toContainText('No disponible');
-  await card(page).getByRole('button', { name: 'Marcar disponible Tienda C' }).click();
+  await dialog(page).getByRole('button', { name: 'Marcar disponible Tienda C' }).click();
   await expect(rows(page)).toContainText(['Tienda C', 'Tienda A']);
   const restored = await stored(page);
   expect(restored.findings[2]).toEqual(finding('Tienda C', 25, { updatedAt: expect.any(Number) }));
@@ -157,7 +160,7 @@ test('AC5c shows a saved price of 0 and does not save it until it is fixed', asy
   await expect(field(page, 'Precio (€)')).toHaveValue('0');
   await expect(dialog(page).getByRole('combobox', { name: 'Idioma' })).toHaveValue('FR');
   await save(page);
-  await expect(dialog(page)).toBeVisible();
+  await expect(field(page, 'Precio (€)')).toBeVisible();
   expect(await stored(page)).toEqual(before);
 });
 
@@ -165,15 +168,15 @@ test('AC8 asks before deleting and names the shop and the price', async ({ page 
   await seed(page, [finding('Tienda A', 30), finding('Tienda C', 25)]);
   await open(page, POKEMON_30);
   await openSection(page, 2);
-  await card(page).getByRole('button', { name: 'Borrar hallazgo Tienda A' }).click();
-  await expect(dialog(page)).toContainText('«Tienda A» a 30,00 €');
-  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
-  await expect(dialog(page)).toHaveCount(0);
+  await dialog(page).getByRole('button', { name: 'Borrar hallazgo Tienda A' }).click();
+  await expect(confirmDialog(page)).toContainText('«Tienda A» a 30,00 €');
+  await confirmDialog(page).getByRole('button', { name: 'Cancelar' }).click();
+  await expect(confirmDialog(page)).toHaveCount(0);
   await expect(section(page, 2)).toBeVisible();
   expect((await stored(page)).findings).toHaveLength(2);
-  await card(page).getByRole('button', { name: 'Borrar hallazgo Tienda A' }).click();
-  await dialog(page).getByRole('button', { name: 'Borrar', exact: true }).click();
-  await expect(dialog(page)).toHaveCount(0);
+  await dialog(page).getByRole('button', { name: 'Borrar hallazgo Tienda A' }).click();
+  await confirmDialog(page).getByRole('button', { name: 'Borrar', exact: true }).click();
+  await expect(confirmDialog(page)).toHaveCount(0);
   await expect(section(page, 1)).toBeVisible();
   await expect(rows(page)).toHaveCount(1);
   expect((await stored(page)).findings.map(({ shop }: { shop: string }) => shop)).toEqual([
@@ -202,8 +205,8 @@ test('AC9 a deleted catalog finding does not come back', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   await openSection(page, 1);
   await expect(rows(page)).toContainText('Tienda catálogo');
-  await card(page).getByRole('button', { name: 'Borrar hallazgo Tienda catálogo' }).click();
-  await dialog(page).getByRole('button', { name: 'Borrar', exact: true }).click();
+  await dialog(page).getByRole('button', { name: 'Borrar hallazgo Tienda catálogo' }).click();
+  await confirmDialog(page).getByRole('button', { name: 'Borrar', exact: true }).click();
   await expect(section(page, 0)).toBeVisible();
   const data = await stored(page);
   expect(data.findings).toEqual([]);
@@ -212,20 +215,14 @@ test('AC9 a deleted catalog finding does not come back', async ({ page }) => {
   await expect(section(page, 0)).toBeVisible();
 });
 
-test('AC10 shows ten findings and the rest on demand', async ({ page }) => {
+test('AC10 shows every finding in the window, with no Show all', async ({ page }) => {
   await seed(
     page,
     Array.from({ length: 12 }, (_, index) => finding(`Tienda ${index + 1}`, 20 + index)),
   );
   await open(page, POKEMON_30);
   await openSection(page, 12);
-  await expect(rows(page)).toHaveCount(10);
-  const all = card(page).getByRole('button', { name: 'Ver todos (12)' });
-  await expect(all).toHaveAttribute('aria-expanded', 'false');
-  await all.click();
   await expect(rows(page)).toHaveCount(12);
-  await card(page).getByRole('button', { name: 'Ver menos' }).click();
-  await expect(rows(page)).toHaveCount(10);
 });
 
 test('AC12 opens the shop link in another tab and keeps plain text without one', async ({
@@ -237,7 +234,10 @@ test('AC12 opens the shop link in another tab and keeps plain text without one',
   ]);
   await open(page, POKEMON_30);
   await openSection(page, 2);
-  const link = rows(page).getByRole('link', { name: 'Tienda A', exact: true });
+  const link = rows(page).getByRole('link', {
+    name: 'Tienda A (se abre en una pestaña nueva)',
+    exact: true,
+  });
   await expect(link).toHaveAttribute('href', 'https://shop.test/a');
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -249,14 +249,14 @@ const field = (page: Page, name: string) =>
   dialog(page).getByRole('textbox', { name, exact: true });
 const save = (page: Page) => dialog(page).getByRole('button', { name: 'Guardar' }).click();
 const editRow = (page: Page, shop: string) =>
-  card(page)
+  dialog(page)
     .getByRole('button', { name: `Editar ${shop}`, exact: true })
     .click();
 
 test('AC3 adds a finding with every field and keeps it after reloading', async ({ page }) => {
   await open(page, POKEMON_30);
-  await section(page, 0).click();
-  await card(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
+  await openFindings(page, ETB, 0);
+  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await expect(dialog(page).getByRole('combobox', { name: 'Idioma' })).toHaveValue('ES');
   await field(page, 'Tienda').fill('  Tienda Nueva ');
   await field(page, 'Precio (€)').fill('17,99');
@@ -264,14 +264,17 @@ test('AC3 adds a finding with every field and keeps it after reloading', async (
   await field(page, 'Enlace (opcional)').fill('https://shop.test/nueva');
   await field(page, 'Observaciones (opcional)').fill('Última unidad');
   await save(page);
-  await expect(dialog(page)).toHaveCount(0);
-  await expect(section(page, 1)).toBeVisible();
+  await expect(field(page, 'Tienda')).toHaveCount(0);
   for (const text of ['Tienda Nueva', '17,99 €', 'JP', 'Última unidad'])
     await expect(rows(page)).toContainText(text);
-  await expect(rows(page).getByRole('link', { name: 'Tienda Nueva' })).toHaveAttribute(
-    'href',
-    'https://shop.test/nueva',
-  );
+  await expect(
+    rows(page).getByRole('link', {
+      name: 'Tienda Nueva (se abre en una pestaña nueva)',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', 'https://shop.test/nueva');
+  await dialog(page).getByRole('button', { name: 'Cerrar' }).click();
+  await expect(section(page, 1)).toBeVisible();
   expect((await stored(page)).findings).toEqual([
     finding('Tienda Nueva', 17.99, {
       url: 'https://shop.test/nueva',
@@ -288,8 +291,8 @@ test('AC3 adds a finding with every field and keeps it after reloading', async (
 
 test('AC4 does not save invalid fields and announces each error', async ({ page }) => {
   await open(page, POKEMON_30);
-  await section(page, 0).click();
-  await card(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
+  await openFindings(page, ETB, 0);
+  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await save(page);
   await expect(dialog(page)).toContainText('Este campo es obligatorio.');
   await expect(dialog(page)).toContainText('Escribe un importe mayor que 0.');
@@ -308,7 +311,7 @@ test('AC4 does not save invalid fields and announces each error', async ({ page 
     await expect(dialog(page)).toContainText('Escribe un enlace http o https válido');
     await expect(field(page, 'Enlace (opcional)')).toHaveAttribute('aria-invalid', 'true');
   }
-  await expect(dialog(page)).toBeVisible();
+  await expect(field(page, 'Precio (€)')).toBeVisible();
   expect(await stored(page)).toBeUndefined();
 });
 
@@ -323,7 +326,7 @@ test('AC5 AC5b changes the price and keeps the previous one in the history', asy
   await expect(field(page, 'Precio (€)')).toHaveValue('19,99');
   await field(page, 'Precio (€)').fill('17,99');
   await save(page);
-  await expect(dialog(page)).toHaveCount(0);
+  await expect(field(page, 'Precio (€)')).toHaveCount(0);
   const first = rows(page).filter({ hasText: 'Tienda A' });
   await expect(first).toContainText('17,99 €');
   await expect(first).toContainText('Antes 19,99 €, ha bajado');
@@ -384,7 +387,7 @@ test('AC13 keeps the form and the saved data when it cannot save', async ({ page
       throw new DOMException('full', 'QuotaExceededError');
     };
   });
-  await card(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
+  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await field(page, 'Tienda').fill('Tienda Nueva');
   await field(page, 'Precio (€)').fill('12');
   await save(page);
@@ -404,23 +407,26 @@ test('AC13 keeps the form and the saved data when it cannot save', async ({ page
 test('AC11 offers the first finding after creating a product', async ({ page }) => {
   await open(page, POKEMON_30);
   await page.getByRole('button', { name: 'Añadir producto' }).click();
-  await field(page, 'Nombre').fill('Caja nueva');
-  await field(page, 'Sobres').fill('10');
-  await save(page);
-  await expect(dialog(page).getByText('Añadir su primer hallazgo').first()).toBeVisible();
-  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
-  await expect(dialog(page)).toHaveCount(0);
+  const form = anyDialog(page);
+  await form.getByRole('textbox', { name: 'Nombre', exact: true }).fill('Caja nueva');
+  await form.getByRole('textbox', { name: 'Sobres', exact: true }).fill('10');
+  await form.getByRole('button', { name: 'Guardar' }).click();
+  await expect(form.getByText('Añadir su primer hallazgo').first()).toBeVisible();
+  await form.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(form).toHaveCount(0);
   await page.getByRole('button', { name: 'Añadir producto' }).click();
-  await field(page, 'Nombre').fill('Caja segunda');
-  await field(page, 'Sobres').fill('10');
-  await save(page);
-  await dialog(page).getByRole('button', { name: 'Añadir su primer hallazgo' }).click();
-  await field(page, 'Tienda').fill('Tienda Primera');
-  await field(page, 'Precio (€)').fill('30');
-  await save(page);
-  await expect(dialog(page)).toHaveCount(0);
+  await form.getByRole('textbox', { name: 'Nombre', exact: true }).fill('Caja segunda');
+  await form.getByRole('textbox', { name: 'Sobres', exact: true }).fill('10');
+  await form.getByRole('button', { name: 'Guardar' }).click();
+  await form.getByRole('button', { name: 'Añadir su primer hallazgo' }).click();
+  await form.getByRole('textbox', { name: 'Tienda', exact: true }).fill('Tienda Primera');
+  await form.getByRole('textbox', { name: 'Precio (€)', exact: true }).fill('30');
+  await form.getByRole('button', { name: 'Guardar' }).click();
+  await expect(form).toHaveCount(0);
   const own = page
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { level: 2, name: 'Caja segunda', exact: true }) });
-  await expect(own.getByText('Hallazgos (1)', { exact: true })).toBeVisible();
+  await expect(
+    own.getByRole('button', { name: 'Hallazgos · 1 de Caja segunda', exact: true }),
+  ).toBeVisible();
 });

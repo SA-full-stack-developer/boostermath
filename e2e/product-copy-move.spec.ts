@@ -1,6 +1,7 @@
 import { Page, expect, test as base } from '@playwright/test';
 import { button, dialog, stored } from './support/own-list';
 import { chooseLanguage } from './support/nav';
+import { flipCard } from './support/card';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const PHOTO =
@@ -118,7 +119,7 @@ const snapshot = (page: Page) => page.evaluate(() => JSON.stringify({ ...localSt
 const item = (page: Page, name: string) =>
   page.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
 const act = async (page: Page, name: string, action: string) => {
-  await item(page, name).getByText('Detalles').click();
+  await flipCard(page, name);
   await button(page, `${action} ${name}`).click();
 };
 const select = (page: Page, name: string) => dialog(page).getByRole('combobox', { name });
@@ -184,7 +185,7 @@ for (const width of WIDTHS) {
         },
       });
       await open(page, SOURCE);
-      await item(page, 'ETB editada').getByText('Detalles').click();
+      await flipCard(page, 'ETB editada');
       await expect(button(page, 'Copiar a… ETB editada')).toBeVisible();
       await expect(button(page, 'Mover a… ETB editada')).toHaveCount(0);
       await button(page, 'Copiar a… ETB editada').click();
@@ -200,7 +201,7 @@ for (const width of WIDTHS) {
         [ETB_ID]: { edits: { name: 'ETB editada', packs: 12 } },
       });
       await open(page, TARGET);
-      await item(page, 'ETB editada').getByText('Detalles').click();
+      await flipCard(page, 'ETB editada');
       await expect(button(page, 'Mover a… ETB editada')).toBeVisible();
       await expect(button(page, 'Borrar producto ETB editada')).toBeVisible();
       await expect(button(page, 'Restaurar producto ETB editada')).toHaveCount(0);
@@ -322,7 +323,7 @@ for (const width of WIDTHS) {
     test('AC7 changes nothing on cancel or Escape', async ({ page }) => {
       await seed(page, owned);
       await open(page, SOURCE);
-      await item(page, NAME).getByText('Detalles').click();
+      await flipCard(page, NAME);
       const before = await snapshot(page);
       for (const close of [
         () => dialog(page).getByRole('button', { name: 'Cancelar' }).click(),

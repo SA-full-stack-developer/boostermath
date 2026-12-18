@@ -28,7 +28,7 @@ const FINDINGS: readonly FindingEntry[] = [
 ];
 
 describe('FindingList', () => {
-  const render = async (entries: readonly FindingEntry[] = FINDINGS) => {
+  const render = async (entries: readonly FindingEntry[] = FINDINGS, startAdding = false) => {
     stubShowModal();
     const created: ComponentFixture<FindingList>[] = [];
     const editor = {
@@ -57,6 +57,7 @@ describe('FindingList', () => {
     fixture.componentRef.setInput('product', store.view(EXPANSION).products[0]);
     fixture.componentRef.setInput('settings', { ideal: 5, max: 7, rates: {} });
     fixture.componentRef.setInput('findings', entries);
+    fixture.componentRef.setInput('startAdding', startAdding);
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
     const button = (label: string, within: ParentNode = element) =>
@@ -155,6 +156,29 @@ describe('FindingList', () => {
     await click(button('Cancelar'));
     expect(forms()).toHaveLength(0);
     expect(document.activeElement).toBe(button('Añadir hallazgo'));
+  });
+
+  it('AC11 opens with the add form and closes the modal when that form is cancelled', async () => {
+    const { fixture, button, click, forms } = await render([], true);
+    const closed = vi.fn();
+    fixture.componentInstance.closed.subscribe(closed);
+    expect(forms()).toHaveLength(1);
+    await click(button('Cancelar'));
+    expect(closed).toHaveBeenCalledOnce();
+  });
+
+  it('AC11 closes the modal once the first finding is saved', async () => {
+    const { fixture, editor, forms, submit } = await render([], true);
+    const closed = vi.fn();
+    fixture.componentInstance.closed.subscribe(closed);
+    const fields = forms()[0].querySelectorAll('input');
+    fields[0].value = 'Gamma';
+    fields[0].dispatchEvent(new Event('input'));
+    fields[1].value = '9';
+    fields[1].dispatchEvent(new Event('input'));
+    await submit();
+    expect(editor.add).toHaveBeenCalledOnce();
+    expect(closed).toHaveBeenCalledOnce();
   });
 
   it('AC13 emits only delete and availability to the panel', async () => {

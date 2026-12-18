@@ -103,6 +103,19 @@ describe('ProductPanel', () => {
     expect(fixture.debugElement.query(By.directive(FindingList))).not.toBeNull();
   });
 
+  it('AC11 opens the findings in add mode when asked to add the first finding, and tells the page when they close', async () => {
+    const { fixture } = await render();
+    const closed = vi.fn();
+    fixture.componentInstance.findingsClosed.subscribe(closed);
+    fixture.componentRef.setInput('addFinding', true);
+    await fixture.whenStable();
+    const list = fixture.debugElement.query(By.directive(FindingList));
+    expect(list.componentInstance.startAdding()).toBe(true);
+    await emit(fixture, list, 'closed', undefined);
+    expect(fixture.debugElement.query(By.directive(FindingList))).toBeNull();
+    expect(closed).toHaveBeenCalledOnce();
+  });
+
   it('AC12 closes the findings when the list asks to close', async () => {
     const { fixture } = await render();
     await emit(fixture, item(fixture), 'findingsOpened', undefined);

@@ -23,13 +23,14 @@
       [product]="item"
       [settings]="settings()"
       [findings]="entry.findings"
+      [startAdding]="addFinding()"
       (findingAction)="changeFinding($event)"
-      (closed)="isFindingsOpen.set(false)"
+      (closed)="closeFindings()"
     />
   }
 } @error {
   @if (isFindingsOpen()) {
-    <app-load-error-dialog (closed)="isFindingsOpen.set(false)" />
+    <app-load-error-dialog (closed)="closeFindings()" />
   }
 }
 @let isEditing = dialog() === 'edit';

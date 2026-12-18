@@ -7,6 +7,8 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
+  output,
   signal,
 } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
@@ -57,6 +59,8 @@ export class ProductPanel {
   readonly outcome = input.required<SaveOutcome>();
   readonly origin = input<{ gameName: string } | null>(null);
   readonly headingLevel = input<2 | 3>(2);
+  readonly addFinding = input(false);
+  readonly findingsClosed = output();
 
   private readonly _userData = inject(UserDataRepository);
   private readonly _productEditor = inject(ProductEditor);
@@ -71,7 +75,7 @@ export class ProductPanel {
     const dialog = this.dialog();
     return dialog === 'copy' || dialog === 'move' ? dialog : null;
   });
-  protected readonly isFindingsOpen = signal(false);
+  protected readonly isFindingsOpen = linkedSignal(() => this.addFinding());
   protected readonly findingDialog = signal<FindingTarget | null>(null);
   protected readonly source = computed(() => {
     const origin = this.origin();
@@ -119,6 +123,11 @@ export class ProductPanel {
       this._productEditor.deleteProduct(this.expansion(), this.row().product.id),
       'deleted',
     );
+  }
+
+  protected closeFindings() {
+    this.isFindingsOpen.set(false);
+    this.findingsClosed.emit();
   }
 
   protected changeFinding(action: FindingAction) {

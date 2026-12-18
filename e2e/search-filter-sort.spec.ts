@@ -1,6 +1,7 @@
 import { Locator, Page, expect, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { chooseLanguage } from './support/nav';
+import { flipCard, openFindings } from './support/card';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const MINE = '/juegos/mio/mia/';
@@ -163,7 +164,7 @@ const stored = async (page: Page) =>
   JSON.parse((await page.evaluate((key) => localStorage.getItem(key), FILTERS_KEY)) ?? '{}').data;
 
 const main = (page: Page) => page.getByRole('main');
-const headings = (page: Page) => main(page).locator('h2, h3');
+const headings = (page: Page) => main(page).locator(':is(h2, h3):not(dialog *)');
 const count = (page: Page) =>
   main(page)
     .getByRole('status')
@@ -729,7 +730,7 @@ test('AC15 moves the focus to the count when renaming takes the card out', async
   await seed(page, { products: [ELITE, SINGLE] });
   await open(page);
   await search(page).fill('élite');
-  await card(page, ELITE.name).getByText('Detalles').click();
+  await flipCard(page, ELITE.name);
   await main(page)
     .getByRole('button', { name: `Editar producto ${ELITE.name}`, exact: true })
     .click();
@@ -748,7 +749,7 @@ test('AC15 moves the focus to the count when availability takes the card out', a
     filter: { statuses: ['available'] },
   });
   await open(page);
-  await card(page, ELITE.name).getByText('Hallazgos (1)').click();
+  await openFindings(page, ELITE.name, 1);
   await card(page, ELITE.name)
     .getByRole('button', { name: /^Marcar no disponible/ })
     .focus();
@@ -766,7 +767,7 @@ test('AC15 moves the focus to the count after confirming in a card that leaves',
     filter: { statuses: ['findings'] },
   });
   await open(page);
-  await card(page, ELITE.name).getByText('Hallazgos (1)').click();
+  await openFindings(page, ELITE.name, 1);
   await card(page, ELITE.name)
     .getByRole('button', { name: /^Borrar hallazgo/ })
     .click();
@@ -778,7 +779,7 @@ test('AC15 moves the focus to the count after confirming in a card that leaves',
 test('AC15 moves the focus to the title when the expansion is left empty', async ({ page }) => {
   await seed(page, { products: [ELITE] });
   await open(page);
-  await card(page, ELITE.name).getByText('Detalles').click();
+  await flipCard(page, ELITE.name);
   await main(page)
     .getByRole('button', { name: `Borrar producto ${ELITE.name}`, exact: true })
     .click();
@@ -815,7 +816,7 @@ test('AC15 leaves the focus on the search when typing hides the last used card',
 }) => {
   await seed(page, { products: [ELITE, SINGLE] });
   await open(page);
-  await card(page, ELITE.name).getByText('Detalles').click();
+  await flipCard(page, ELITE.name);
   await search(page).fill('sobre');
   await expect(card(page, ELITE.name)).toHaveCount(0);
   await expect(search(page)).toBeFocused();
@@ -823,8 +824,7 @@ test('AC15 leaves the focus on the search when typing hides the last used card',
 
 const BOOSTER = product('Sobre intermedio');
 const sortedByPrice = { sort: 'bestPerPack' };
-const showFindings = (page: Page, name: string, total: number) =>
-  card(page, name).getByText(`Hallazgos (${total})`).click();
+const showFindings = (page: Page, name: string, total: number) => openFindings(page, name, total);
 
 test('AC15b keeps the focus on the button that moves its card', async ({ page }) => {
   await seed(page, {
@@ -852,7 +852,7 @@ test('AC15b keeps the focus on the extras box that moves its card', async ({ pag
   });
   await open(page);
   await expect(headings(page)).toHaveText([gift.name, SINGLE.name, BOOSTER.name]);
-  await card(page, gift.name).getByText('Detalles').click();
+  await flipCard(page, gift.name);
   const box = card(page, gift.name).getByRole('checkbox');
   await box.focus();
   await page.keyboard.press('Space');
@@ -860,7 +860,7 @@ test('AC15b keeps the focus on the extras box that moves its card', async ({ pag
   await expect(box).toBeFocused();
 });
 
-test('AC15b moves the focus to the count when the button of a moved card is gone', async ({
+test('AC15b lists every finding with no Show all and keeps the focus on the button of a moved card', async ({
   page,
 }) => {
   const others = Array.from({ length: 10 }, (_, index) => finding(ELITE, 360 + index));
@@ -871,9 +871,15 @@ test('AC15b moves the focus to the count when the button of a moved card is gone
   });
   await open(page);
   await showFindings(page, ELITE.name, 11);
+  await expect(page.getByRole('button', { name: /^(Ver todos|Show all)/ })).toHaveCount(0);
+  await expect(
+    page.getByRole('dialog').getByRole('button', { name: /^Marcar no disponible / }),
+  ).toHaveCount(11);
   await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
   await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
-  await expect(count(page)).toBeFocused();
+  await expect(
+    main(page).getByRole('button', { name: 'Marcar disponible Tienda 36', exact: true }),
+  ).toBeFocused();
 });
 
 test('AC15b returns the focus to the button that opened the form of a moved card', async ({
@@ -900,7 +906,7 @@ const elevenFindings = () => [
   ...Array.from({ length: 10 }, (_, index) => finding(ELITE, 360 + index)),
 ];
 
-test('AC15b moves the focus to the count when saving a form removes the button', async ({
+test('AC15b lists every finding and returns the focus to the button that opened the form when saving moves the card', async ({
   page,
 }) => {
   await seed(page, {
@@ -914,12 +920,18 @@ test('AC15b moves the focus to the count when saving a form removes the button',
   });
   await open(page);
   await showFindings(page, ELITE.name, 11);
+  await expect(page.getByRole('button', { name: /^(Ver todos|Show all)/ })).toHaveCount(0);
+  await expect(
+    page.getByRole('dialog').getByRole('button', { name: /^Editar Tienda / }),
+  ).toHaveCount(11);
   await pressWithKeyboard(page, 'Editar Tienda 36');
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Precio').fill('999');
   await dialog.getByRole('button', { name: 'Guardar' }).press('Enter');
   await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
-  await expect(count(page)).toBeFocused();
+  await expect(
+    main(page).getByRole('button', { name: 'Editar Tienda 36', exact: true }),
+  ).toBeFocused();
 });
 
 test('AC15b moves the focus to the count when confirming removes the button', async ({ page }) => {
@@ -1035,12 +1047,13 @@ test('AC15b does not scroll after a priority left with the mouse moves a card', 
     ]),
   });
   await open(page, '/favorites');
-  const summary = card(page, ELITE.name).locator('summary').first();
+  await flipCard(page, ELITE.name);
   await card(page, ELITE.name)
     .getByRole('textbox', { name: /^Prioridad/ })
     .fill('9');
-  await summary.scrollIntoViewIfNeeded();
-  await expectStillScreen(page, () => summary.click(), summary);
+  const other = card(page, BOOSTER.name).getByRole('textbox', { name: /^Precio en tienda/ });
+  await other.scrollIntoViewIfNeeded();
+  await expectStillScreen(page, () => other.click(), other);
 });
 
 test.describe('on a touch screen', () => {

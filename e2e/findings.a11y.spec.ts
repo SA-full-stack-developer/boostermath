@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
+import { cardDialog, flipCard, openFindings } from './support/card';
 import { chooseLanguage } from './support/nav';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -55,17 +56,19 @@ const audit = async (page: Page, width = 360) => {
   const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(scroll).toBeLessThanOrEqual(width);
 };
-const dialog = (page: Page) => page.getByRole('dialog');
+const dialog = (page: Page) => cardDialog(page, ETB);
+const confirmDialog = (page: Page) =>
+  page.getByRole('dialog', { name: /^(Borrar hallazgo|Delete finding)$/ });
 const card = (page: Page) =>
   page
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { level: 2, name: ETB, exact: true }) });
 const rows = (page: Page) =>
-  card(page)
+  dialog(page)
     .getByRole('listitem')
     .filter({ has: page.getByRole('button', { name: /^Borrar hallazgo / }) });
 const openSection = async (page: Page) => {
-  await card(page).getByText('Hallazgos (3)', { exact: true }).click();
+  await openFindings(page, ETB, 3);
   await expect(rows(page).first()).toBeVisible();
   await rows(page).first().getByText('Historial de precios').click();
 };
@@ -88,7 +91,7 @@ test('AC16c AC16d the section passes the audit at 1280 px', async ({ page }) => 
 test('AC16c AC16d the finding form and its errors pass the audit at 360 px', async ({ page }) => {
   await open(page);
   await openSection(page);
-  await card(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
+  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await audit(page);
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
   await expect(dialog(page).getByText('Este campo es obligatorio.').first()).toBeVisible();
@@ -98,15 +101,15 @@ test('AC16c AC16d the finding form and its errors pass the audit at 360 px', asy
 test('AC16c AC16d the delete confirmation passes the audit at 360 px', async ({ page }) => {
   await open(page);
   await openSection(page);
-  await card(page).getByRole('button', { name: 'Borrar hallazgo Tienda A' }).click();
-  await expect(dialog(page)).toContainText('«Tienda A»');
+  await dialog(page).getByRole('button', { name: 'Borrar hallazgo Tienda A' }).click();
+  await expect(confirmDialog(page)).toContainText('«Tienda A»');
   await audit(page);
 });
 
 test('AC16b the form errors are announced', async ({ page }) => {
   await open(page);
   await openSection(page);
-  await card(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
+  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
   const shop = dialog(page).getByRole('textbox', { name: 'Tienda', exact: true });
   await expect(shop).toHaveAttribute('aria-invalid', 'true');
@@ -120,7 +123,11 @@ test('AC16a the section, the form, the confirmation and the history work with th
   page,
 }) => {
   await open(page);
-  const summary = card(page).getByText('Hallazgos (3)', { exact: true });
+  await flipCard(page, ETB);
+  const summary = card(page).getByRole('button', {
+    name: `Hallazgos · 3 de ${ETB}`,
+    exact: true,
+  });
   await summary.focus();
   await page.keyboard.press('Enter');
   await expect(rows(page).first()).toBeVisible();
@@ -129,27 +136,27 @@ test('AC16a the section, the form, the confirmation and the history work with th
   await page.keyboard.press('Enter');
   await expect(rows(page).first().getByText('19,99 € · 5 mar 2026')).toBeVisible();
 
-  const add = card(page).getByRole('button', { name: 'Añadir hallazgo' });
+  const add = dialog(page).getByRole('button', { name: 'Añadir hallazgo' });
   await add.focus();
   await page.keyboard.press('Enter');
   await expect(dialog(page).getByRole('textbox', { name: 'Tienda', exact: true })).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(dialog(page)).toHaveCount(0);
+  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
+  await expect(dialog(page).getByRole('textbox', { name: 'Tienda', exact: true })).toHaveCount(0);
   await expect(add).toBeFocused();
 
-  const edit = card(page).getByRole('button', { name: 'Editar Tienda A', exact: true });
+  const edit = dialog(page).getByRole('button', { name: 'Editar Tienda A', exact: true });
   await edit.focus();
   await page.keyboard.press('Enter');
-  await expect(dialog(page)).toBeVisible();
+  await expect(dialog(page).getByRole('button', { name: 'Guardar' })).toBeVisible();
   await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
   await expect(edit).toBeFocused();
 
-  const remove = card(page).getByRole('button', { name: 'Borrar hallazgo Tienda A' });
+  const remove = dialog(page).getByRole('button', { name: 'Borrar hallazgo Tienda A' });
   await remove.focus();
   await page.keyboard.press('Enter');
-  await expect(dialog(page)).toContainText('«Tienda A»');
+  await expect(confirmDialog(page)).toContainText('«Tienda A»');
   await page.keyboard.press('Escape');
-  await expect(dialog(page)).toHaveCount(0);
+  await expect(confirmDialog(page)).toHaveCount(0);
   await expect(remove).toBeFocused();
 });
 
@@ -158,17 +165,18 @@ test('AC15 the section and the forms follow the language and keep shops and note
 }) => {
   await open(page);
   await chooseLanguage(page, 'en');
-  const section = card(page).getByText('Findings (3)', { exact: true });
-  await section.click();
-  const first = card(page).getByRole('listitem').filter({ hasText: 'Tienda A' }).first();
+  await openFindings(page, ETB, 3);
+  const first = dialog(page).getByRole('listitem').filter({ hasText: 'Tienda A' }).first();
   await expect(first).toBeVisible();
   await expect(first).toContainText('Última unidad');
   await expect(first).toContainText('Before 19,99 €');
-  await card(page).getByRole('button', { name: 'Add finding' }).click();
+  await dialog(page).getByRole('button', { name: 'Add finding' }).click();
   await expect(dialog(page).getByRole('textbox', { name: 'Shop', exact: true })).toBeVisible();
   await dialog(page).getByRole('button', { name: 'Save' }).click();
   await expect(dialog(page).getByText('This field is required.').first()).toBeVisible();
-  await page.keyboard.press('Escape');
+  await dialog(page).getByRole('button', { name: 'Close' }).click();
   await chooseLanguage(page, 'es');
-  await expect(card(page).getByText('Hallazgos (3)', { exact: true })).toBeVisible();
+  await expect(
+    card(page).getByRole('button', { name: `Hallazgos · 3 de ${ETB}`, exact: true }),
+  ).toBeVisible();
 });

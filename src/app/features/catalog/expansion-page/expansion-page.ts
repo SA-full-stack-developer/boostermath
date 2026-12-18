@@ -34,7 +34,6 @@ import { Picture } from '@shared/ui/picture/picture';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../catalog-editor';
 import { injectExpansionBackup } from '../expansion-backup';
-import { FindingForm } from '../finding-form/finding-form';
 import { injectKeptWhileNavigating } from '../kept-while-navigating';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
@@ -56,7 +55,6 @@ const SUBTITLE = /\s*[(·].*$/;
     ConfirmDialog,
     DayPipe,
     ExpansionForm,
-    FindingForm,
     Icon,
     LimitField,
     ListFocus,

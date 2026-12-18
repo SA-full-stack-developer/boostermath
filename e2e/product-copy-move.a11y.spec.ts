@@ -1,6 +1,7 @@
 import { Page, expect, test as base } from '@playwright/test';
 import { audit, button, dialog, stored } from './support/own-list';
 import { chooseLanguage } from './support/nav';
+import { flipCard } from './support/card';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const SOURCE = '/juegos/mio/origen/';
@@ -94,7 +95,7 @@ const press = async (page: Page, target: ReturnType<Page['locator']>) => {
   await page.keyboard.press('Enter');
 };
 const fillByKeyboard = async (page: Page, action: 'copy' | 'move') => {
-  await item(page, NAME).getByText('Detalles').click();
+  await flipCard(page, NAME);
   const opener = button(page, `${action === 'copy' ? 'Copiar a…' : 'Mover a…'} ${NAME}`);
   await press(page, opener);
   const target = dialog(page).getByRole('combobox', { name: 'Expansión de destino' });
@@ -135,7 +136,7 @@ for (const width of [360, 1280]) {
 
     test('AC11 closes with Escape and gives the focus back to the button', async ({ page }) => {
       await open(page, owned(NAME));
-      await item(page, NAME).getByText('Detalles').click();
+      await flipCard(page, NAME);
       const opener = button(page, `Mover a… ${NAME}`);
       await press(page, opener);
       await expect(dialog(page)).toBeVisible();
@@ -146,7 +147,7 @@ for (const width of [360, 1280]) {
 
     test('AC11 fits long names without spaces', async ({ page }) => {
       await open(page, owned(LONG, LONG));
-      await item(page, LONG).getByText('Detalles').click();
+      await flipCard(page, LONG);
       await button(page, `Mover a… ${LONG}`).click();
       await dialog(page)
         .getByRole('combobox', { name: 'Expansión de destino' })
@@ -164,7 +165,7 @@ for (const width of [360, 1280]) {
     test('AC10 translates the form and the notice, not what the user wrote', async ({ page }) => {
       await open(page, owned(NAME));
       await chooseLanguage(page, 'en');
-      await item(page, NAME).getByText('Details').click();
+      await flipCard(page, NAME);
       await button(page, `Move to… ${NAME}`).click();
       await expect(dialog(page)).toContainText(`Move “${NAME}”`);
       await expect(dialog(page)).toContainText('The product will no longer be in “Origen”.');
