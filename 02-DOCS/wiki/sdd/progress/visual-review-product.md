@@ -1,7 +1,7 @@
 ---
 type: progress
 title: Progreso — Revisión visual, trozo 3 (producto)
-description: Estado de la feature visual-review-product — sesión S-A (base y modales) en curso.
+description: Estado de la feature visual-review-product — sesiones S-A a S-D2 hechas; cierre en curso.
 tags: [sdd, progress]
 topic: sdd
 slug: visual-review-product
@@ -10,6 +10,17 @@ slug: visual-review-product
 # Progreso — Revisión visual, trozo 3 (producto)
 
 Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review-product.md) · [Plan](../plans/visual-review-product.md) (`## Tasks`).
+
+## Estado
+
+Sesiones S-A (base y modales), S-B (carta), S-C (modal de hallazgos), S-D1 (camino de las e2e) y S-D2 (pruebas, a11y, SEO y capturas) hechas y commiteadas. Cierre (T032 a T034) en curso: `check` completo con una sola excepción por entorno (`secrets`, ver abajo); revisión final y `/documentar` pendientes.
+
+## Aplazados y borrados
+
+- **Tipo de producto:** aplazado a la fase 2, cuando los datos pasen a base de datos; se guardará como dato opcional, en blanco si falta (plan Q1). La carta muestra «idioma · PVP» por ahora.
+- **Claves i18n borradas:** `catalog.product.details`, `catalog.product.detailsExtras`, `catalog.finding.title`, `catalog.finding.showAll` y `catalog.finding.showLess`.
+- **`secrets`:** `gitleaks` no está fijado para Windows; se comprueba en la CI de GitHub (Linux) al abrir la PR.
+- **a11y:** en esta máquina, con 3 workers cae el navegador; se usa `--workers=2`.
 
 ## Tareas
 
@@ -43,7 +54,7 @@ Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review
 | T026 | `e2e/product-card.spec.ts` | hecho (S-D2, 2026-12-18): 77 pruebas verdes (es y en; rejilla 320/360/375/768/1280, anverso, veredictos, giro, reverso, resumen 0/3/6, modal, enlace, borrar, X en 8 modales con cruz y Escape). Defectos que sacó y se corrigieron: botón «Editar observaciones» cortado en 160 px, marcas 2 px más anchas que la carta, tienda del resumen invisible a 160 px, sello «Acceptable» 4 px más ancho que su caja en inglés |
 | T027 | `product-card.a11y.spec.ts` y `control-contrast.a11y.spec.ts` | hecho (S-D2): 24 pruebas axe nuevas (anverso, reverso, modal; claro y oscuro; es y en; 360 y 1280) y 5 pruebas de contraste por tema (bordes de carta, resumen, modal con X, foco, texto de la placa a 4,5:1). Defectos corregidos: `label-content-name-mismatch` del resumen con hallazgos (ahora la caja es un `div` con el botón estirado por `::after` y las líneas fuera del botón); borde del botón de volver sobre la placa a 1,5:1 (ahora `--plate-ink`) |
 | T028 | `seo.spec.ts` | hecho (S-D2): prueba sin JavaScript en la expansión pública: 29 encabezados, 29 reversos `inert`, 0 botones, 0 marcas activas; 3 pruebas verdes |
-| T029 | `visual-review-product.capture.spec.ts` | hecho (S-D2): 12 pruebas sin error; capturas en `02-DOCS/wiki/sdd/verifications/visual-review-product/` (sin añadir a git) |
+| T029 | `visual-review-product.capture.spec.ts` | hecho (S-D2): 12 pruebas sin error; capturas en `02-DOCS/wiki/sdd/verifications/visual-review-product/` (en git, como las de otras features) |
 | T030 | Medida final de rendimiento | hecho (S-D2): `check:perf` 8/8 verde, tres pasadas; ver «Medidas de rendimiento». `content-visibility` no hizo falta (CLS no sube, INP < 200) |
 | T031 | Cierre de S-D2 | hecho (S-D2, 2026-12-18): `check:fast` verde (113 ficheros, 1.505 pruebas, cobertura 100 %), `check:i18n` 567 claves, `project e2e` 558 verdes, `a11y` 474 verdes, 0 `test.fixme`; `package*.json` y `old` sin cambios |
 
@@ -93,3 +104,24 @@ Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review
 - Paso 4 hecho (T024, T025): `check:fast` verde (113 ficheros, 1.505 pruebas, cobertura 100 %), `check:i18n` 567 claves, `build` ok, `check:e2e` 480 verdes, `check:a11y` 440 verdes, 0 `test.fixme`; `package*.json` y `old` sin cambios.
 
 Nota T030: el INP de abrir y cerrar «Más» en la página de la expansión sube de 40 a 112-120 ms (más DOM por las dos caras de 29 cartas); sigue bajo el tope de 200 ms. El gesto de la ficha (de «Detalles» a girar y volver) pasa de 40 a 32-40 ms.
+
+## T034 check completo
+
+Fecha: 2026-12-18. Medición, sin cambios en `src/` ni `e2e/`. Se ejecutaron los once pasos de `npm run check` uno a uno con `VITEST_MAX_WORKERS=2` (el script encadenado con `&&` habría cortado en el primer fallo).
+
+| Paso | Resultado |
+| --- | --- |
+| style (eslint, prettier, stylelint, BEM) | verde, BEM 269 ficheros |
+| layers | verde |
+| build (tsc spec y e2e, `ng build` + sitemap) | verde, 21 páginas en el sitemap |
+| unit (node --test y `ng test`) | verde, 113 ficheros, 1.505 pruebas, cobertura 100 % |
+| i18n | verde, 567 claves es/en |
+| e2e | verde, 558 |
+| a11y | 1.ª pasada ROJA: 461 verdes, 13 rojas por entorno (navegador caído: `worker process exited unexpectedly`, `Target crashed`, timeouts de 30 s en axe, en `product-card.a11y`, `product-edit.a11y` y `site-header.a11y`). Repetido con `npm run check:a11y -- --workers=2`: verde, 474 |
+| meta | verde, 21 páginas |
+| secrets | ROJO por entorno: `gitleaks is not pinned for win32_x64` (`tools/check-secrets.mjs`). No se ha podido ejecutar; no se marca verde |
+| ids | verde, 182 ids de catálogo |
+| dup | verde, 0 clones |
+
+`git diff --stat package.json package-lock.json`: vacío.
+`git diff --stat -- old`: vacío.
