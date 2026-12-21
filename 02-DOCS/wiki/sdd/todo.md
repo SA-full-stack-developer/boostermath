@@ -289,6 +289,13 @@ actualizado: 2026-12-12
 - [ ] Revisar los estilos finales en conjunto y sacar de ahí una o varias tareas de mejora visual `[CREAR]`
 - [ ] Pendiente del usuario: conseguir el logo y la llama en vectorial o más grandes que 395 × 512 (`visual-review` avanza con el actual)
 
+### 1.14 ter Agrupar `catalog` por tema
+
+> Pedida el 2026-12-21. Se hace cuando la PR de `visual-review-product` esté integrada en `develop`, en `refactor/catalog-folders`. Sin cambios de comportamiento.
+
+- [ ] Agrupar `features/catalog` en `games/`, `expansions/`, `products/`, `findings/`, `marks/` y `shared/`; comprobar antes quién importa cada fichero; `npm run check` y actualizar arquitectura §2 `[ADAPTAR]`
+- [ ] Desde entonces, todo lo nuevo se agrupa por tema (arquitectura §2) `[ADAPTAR]`
+
 ### 1.15 PWA y entrega
 
 - [ ] Manifest e iconos `[CREAR]`

@@ -60,6 +60,7 @@ features/<feature>/
 - El servicio `<feature>-editor.ts` va junto a las carpetas de componentes, no dentro de una de ellas, porque lo usan la página y el formulario. Se declara con `@Service()` y delega en `core/data`.
 - La lógica pura y los datos viven en `core/data`; la feature solo los compone.
 - Los ficheros de apoyo compartidos por varios componentes de la feature (`product-query`, `list-focus`) van en la raíz de la feature.
+- Cuando una feature crece, sus carpetas y ficheros se agrupan en subcarpetas por tema (juegos, expansiones, productos, hallazgos…), y lo nuevo nace ya agrupado. `features/catalog` se reorganiza en `refactor/catalog-folders` (TO-DO §1.14 ter); hasta entonces vale lo anterior.
 
 ## 3. Formularios y schemas
 

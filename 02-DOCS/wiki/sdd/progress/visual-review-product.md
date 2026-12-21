@@ -15,6 +15,8 @@ Rama `feature/visual-review-product`. Modo manual. [Spec](../specs/visual-review
 
 Sesiones S-A (base y modales), S-B (carta), S-C (modal de hallazgos), S-D1 (camino de las e2e) y S-D2 (pruebas, a11y, SEO y capturas) hechas y commiteadas. Cierre (T032 a T034) en curso: `check` completo con una sola excepción por entorno (`secrets`, ver abajo); revisión final y `/documentar` pendientes.
 
+**PR (2026-12-21):** sin `/documentar`, por decisión del usuario; la documentación de producto y el vault quedan para otra PR.
+
 ## Aplazados y borrados
 
 - **Tipo de producto:** aplazado a la fase 2, cuando los datos pasen a base de datos; se guardará como dato opcional, en blanco si falta (plan Q1). La carta muestra «idioma · PVP» por ahora.
