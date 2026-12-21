@@ -65,6 +65,15 @@ describe('ExpansionPage', () => {
 
   afterEach(() => localStorage.clear());
 
+  it('4a-7 remembers the visit only where the game page reads it', async () => {
+    await render();
+    const saved = TestBed.inject(UserDataRepository).library.value();
+    const game = CATALOG.games[0].id;
+    expect(saved.lastExpansions).toEqual({ [game]: 'base' });
+    expect(saved.game).toBe(game);
+    expect(saved.expansion).toBe('');
+  });
+
   it('AC11 summarises the catalog data, not the limits the user changed', async () => {
     const expansion = { ...EXPANSION, updated: '2026-02-01', ratesNote: 'Note' };
     const { element, fixture } = await render(catalogOf([expansion]));

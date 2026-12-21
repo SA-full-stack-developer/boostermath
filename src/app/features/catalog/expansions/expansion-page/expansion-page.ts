@@ -206,11 +206,10 @@ export class ExpansionPage {
   private _remember(game: string, expansion: string) {
     const { library } = this._userData;
     const saved = library.value();
-    if (saved.expansion === expansion && saved.lastExpansions[game] === expansion) return;
+    if (saved.game === game && saved.lastExpansions[game] === expansion) return;
     library.save({
       ...saved,
       game,
-      expansion,
       lastExpansions: { ...saved.lastExpansions, [game]: expansion },
     });
   }

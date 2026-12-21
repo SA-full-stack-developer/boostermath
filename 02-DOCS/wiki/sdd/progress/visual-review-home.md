@@ -100,3 +100,11 @@ Tras S-D (T024, mismas condiciones; el sobre es ahora parte de la primera pintur
 - **Nombre del sobre en `<b>`:** `check:meta` exige que la página del juego liste sus expansiones en `main li … a > b`; el `span` del sobre lo rompía desde S-B (no se corrió entonces). Con los mismos estilos, sin cambio visual.
 - **`tools/seo/read-page.mjs`:** el selector pasa de `main li > a > b` a `main li a > b`, porque entre el `li` y el enlace está ahora `app-booster-pack`; prueba nueva en `check-site.test.mjs` (roja y luego verde). Es un segundo cambio en `tools/`, no previsto en el plan; la comprobación afirma lo mismo.
 
+
+## Panel de cierre
+
+- Pruebas nuevas, cada una roja con su mutante: números de los pasos (`empty-state.spec.ts`), elección actual sobre la guardada, portada vacía ni cargando ni con el catálogo fallado, `fetchpriority` solo en el primer sobre.
+- 4a-6: sin código nuevo. La cabecera ya pinta en el HTML un enlace por juego, también con el panel cerrado; prueba en `seo.spec.ts` con dos juegos (el segundo, propio: el catálogo publicado solo tiene uno, así que se comprueba en el navegador y no sobre el HTML prerenderizado).
+- `library.expansion`: ya no se escribe al visitar. El campo se queda: es obligatorio en el formato guardado `boostermath.v2.library` v1 y lo rellena la migración desde la app antigua. No entra en la copia de seguridad.
+- `library.game` tampoco tiene lectores (ya pasaba en `develop`); no se ha tocado.
+- Elegir juego conserva la consulta y el fragmento de la dirección.

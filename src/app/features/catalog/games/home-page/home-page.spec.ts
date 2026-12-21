@@ -6,7 +6,7 @@ import { HOME_UPDATED } from '@core/seo/site-pages';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { catalogOf, expansionOf } from '@testing/catalog-fixture';
 import { provideTestTranslate } from '@testing/translate';
-import { of } from 'rxjs';
+import { NEVER, of } from 'rxjs';
 import { CatalogEditor } from '../../shared/catalog-editor';
 import { HomePage } from './home-page';
 
@@ -28,6 +28,44 @@ describe('HomePage', () => {
       .find((button) => button.textContent?.includes('Mostrar juegos ocultos'))
       ?.click();
     expect(announce).toHaveBeenCalledExactlyOnceWith('restored');
+  });
+
+  const render = (load: () => unknown) => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideTestTranslate(),
+        provideRouter([]),
+        { provide: CatalogRepository, useValue: { load } },
+      ],
+    });
+    const fixture = TestBed.createComponent(HomePage);
+    const element: HTMLElement = fixture.nativeElement;
+    return { fixture, element };
+  };
+
+  it.each([
+    { state: 'is loading', load: () => NEVER, isShown: false },
+    {
+      state: 'has failed',
+      load: () => of({ ...catalogOf([], []), hasGames: false }),
+      isShown: false,
+    },
+    { state: 'has no games', load: () => of(catalogOf([], [])), isShown: true },
+  ])('4a-9 offers the empty pack only when the catalog $state: $isShown', async (row) => {
+    const { fixture, element } = render(row.load);
+    for (let turn = 0; turn < 3; turn++) {
+      fixture.detectChanges();
+      await new Promise((done) => setTimeout(done));
+    }
+    expect(element.textContent?.includes('Sobre vacío')).toBe(row.isShown);
+  });
+
+  it('4a-11 asks first for the image of the first pack only', async () => {
+    const expansions = ['one', 'two'].map((id) => ({ ...expansionOf(''), id }));
+    const { fixture, element } = render(() => of(catalogOf(expansions)));
+    await fixture.whenStable();
+    const packs = [...element.querySelectorAll('img[src="/booster.webp"]')];
+    expect(packs.map((pack) => pack.getAttribute('fetchpriority'))).toEqual(['high', null]);
   });
 
   it.each([

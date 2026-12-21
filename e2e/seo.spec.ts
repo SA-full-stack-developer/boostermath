@@ -46,6 +46,13 @@ test('leaves no metadata on a private view and restores it once on a public one'
   await expectPublicHome(page);
 });
 
+test('4a-6 links every game of two from the home before anything is opened', async ({ page }) => {
+  await openSeeded(page, '/', { [LIBRARY_KEY]: SEED[LIBRARY_KEY] });
+  for (const id of ['pokemon', OWN_PAGE.split('/')[2]]) {
+    await expect(page.locator(`a[href="/juegos/${id}"]`).first()).toBeAttached();
+  }
+});
+
 test('hides an own game and an own expansion, without structured data', async ({ page }) => {
   await openSeeded(page, '/', { [LIBRARY_KEY]: SEED[LIBRARY_KEY] });
   await expectPublicHome(page);

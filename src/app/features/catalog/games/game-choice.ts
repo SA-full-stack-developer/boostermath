@@ -17,7 +17,7 @@ export const injectGameChoice = (games: Signal<readonly { id: string }[]>) => {
     chosen: chosen.asReadonly(),
     choose(id: string) {
       chosen.set(id);
-      location.replaceState('/', '', { ...state(), game: id });
+      location.replaceState(location.path(true), '', { ...state(), game: id });
     },
   };
 };
