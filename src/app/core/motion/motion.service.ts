@@ -10,6 +10,8 @@ export class MotionService {
   private readonly _stored = inject(StorageService).open(STORED_MOTION);
   private readonly _isSystemReduced = this._watchSystem();
 
+  readonly hasSaveFailed = this._stored.hasSaveFailed;
+
   readonly isReduced = computed(() => {
     const motion = this._stored.value();
     return motion === 'system' ? this._isSystemReduced() : motion === 'reduced';

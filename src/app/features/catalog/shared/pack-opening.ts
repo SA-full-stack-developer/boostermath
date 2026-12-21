@@ -9,10 +9,19 @@ interface Opening {
   expansion: PackExpansion;
   name: string;
   origin: HTMLElement;
+  at?: Press;
+}
+
+interface Press {
+  x: number;
+  y: number;
+  time: number;
 }
 
 const CUT_TIMEOUT = 550;
 const SCROLL_TIMEOUT = 1000;
+const ECHO_TIME = 600;
+const ECHO_DISTANCE = 12;
 
 @Service()
 export class PackOpening {
@@ -92,6 +101,15 @@ export class PackOpening {
     if (this._current() !== opening) return;
     if (isThere) this._reset();
     else this._close();
+  }
+
+  isEcho({ clientX, clientY, timeStamp }: PointerEvent) {
+    const at = this._current()?.at;
+    return (
+      !!at &&
+      timeStamp - at.time < ECHO_TIME &&
+      Math.hypot(clientX - at.x, clientY - at.y) < ECHO_DISTANCE
+    );
   }
 
   takeDeal(gameId: string, expansionId: string) {

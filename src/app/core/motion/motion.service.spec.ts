@@ -31,6 +31,7 @@ describe('MotionService', () => {
   beforeEach(() => localStorage.clear());
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
     localStorage.clear();
     document.documentElement.removeAttribute('data-motion');
@@ -79,6 +80,19 @@ describe('MotionService', () => {
     TestBed.tick();
     expect(service.isReduced()).toBe(isReduced);
     expect(attribute()).toBe(isReduced ? 'reduced' : null);
+  });
+
+  it('4b-7 says when the choice could not be saved, and the choice still applies', () => {
+    stubSystem(false);
+    const service = start();
+    expect(service.hasSaveFailed()).toBe(false);
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    service.use(true);
+    TestBed.tick();
+    expect(service.hasSaveFailed()).toBe(true);
+    expect(service.isReduced()).toBe(true);
   });
 
   it('4b-7 takes a damaged value as nothing chosen', () => {

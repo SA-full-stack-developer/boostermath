@@ -135,6 +135,52 @@ test('4b-2 a single click on the enlarged pack cuts it', async ({ page }) => {
   await expectExpansion(page);
 });
 
+for (const { how, from, to } of [
+  { how: 'from the pack to the veil', from: 'pack', to: 'veil' },
+  { how: 'from the veil to the pack', from: 'veil', to: 'pack' },
+] as const) {
+  test(`4b-3 a drag ${how} leaves the dialog open`, async ({ page }) => {
+    await open(page, '/');
+    await openPack(page, packLink(page, FIRST));
+    const { x, y, width, height } = await boxOf(packButton(page));
+    const at = { pack: { x: x + width / 2, y: y + height / 2 }, veil: { x: 5, y: 5 } };
+    await page.mouse.move(at[from].x, at[from].y);
+    await page.mouse.down();
+    await page.mouse.move(at[to].x, at[to].y, { steps: 8 });
+    await page.mouse.up();
+    await nextFrames(page);
+    await expect(openingDialog(page)).toBeVisible();
+    await expect(packButton(page)).toHaveAttribute('aria-disabled', 'false');
+  });
+}
+
+test('4b-3 a click on the veil still closes the dialog', async ({ page }) => {
+  await open(page, '/');
+  await openPack(page, packLink(page, FIRST));
+  await page.mouse.click(5, 5);
+  await expect(openingDialog(page)).toHaveCount(0);
+});
+
+test('4b-2 a click with the right button does not cut the pack', async ({ page }) => {
+  await open(page, '/');
+  await openPack(page, packLink(page, FIRST));
+  await packButton(page).click({ button: 'right' });
+  await nextFrames(page);
+  await expect(packButton(page)).toHaveAttribute('aria-disabled', 'false');
+  await expect(openingDialog(page)).toBeVisible();
+});
+
+test('4b-1 a double click opens the dialog and leaves it open and whole', async ({ page }) => {
+  await open(page, '/');
+  await packLink(page, FIRST).dblclick();
+  await expect(packButton(page)).toBeFocused();
+  await nextFrames(page);
+  await page.waitForTimeout(700);
+  await expect(openingDialog(page)).toBeVisible();
+  await expect(packButton(page)).toHaveAttribute('aria-disabled', 'false');
+  expect(pathOf(page)).toBe('/');
+});
+
 test('a short swipe leaves the pack whole', async ({ page }) => {
   await open(page, '/');
   await openPack(page, packLink(page, FIRST));
@@ -267,6 +313,16 @@ test('a click with Control opens a new tab and no dialog', async ({ page, contex
   await expect(openingDialog(page)).toHaveCount(0);
   expect(pathOf(page)).toBe('/');
 });
+
+for (const modifier of ['Shift', 'Meta', 'Alt'] as const) {
+  test(`a click with ${modifier} opens no dialog`, async ({ page, context }) => {
+    await open(page, '/');
+    context.on('page', (tab) => void tab.close());
+    await packLink(page, FIRST).click({ modifiers: [modifier] });
+    await nextFrames(page);
+    await expect(openingDialog(page)).toHaveCount(0);
+  });
+}
 
 test.describe('the deal', () => {
   test.beforeEach(({ page }) => recordAnimations(page));
@@ -426,6 +482,28 @@ test('no animations also stops the fade and the turn of a card', async ({ page }
   expect(await turn()).toBe('0s');
   await motionButton(page).click();
   await expect.poll(turn).not.toBe('0s');
+});
+
+test('4b-7 warns when the choice cannot be saved and still applies it', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+  await open(page, '/');
+  const notice = page
+    .getByRole('status')
+    .filter({ hasText: 'No se ha podido guardar tu elección de animaciones en este navegador.' });
+  await expect(notice).toHaveCount(0);
+  await motionButton(page).click();
+  await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
+  await expect(notice).toBeVisible();
+  await chooseLanguage(page, 'en');
+  await expect(
+    page
+      .getByRole('status')
+      .filter({ hasText: 'Your animation choice could not be saved in this browser.' }),
+  ).toBeVisible();
 });
 
 test('the cookies page names the saved choice in both languages', async ({ page }) => {

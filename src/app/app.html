@@ -9,6 +9,9 @@
   @if (themeService.hasSaveFailed()) {
     <p class="notice app__notice">{{ 'common.themeNotSaved' | translate }}</p>
   }
+  @if (motionService.hasSaveFailed()) {
+    <p class="notice app__notice">{{ 'common.motionNotSaved' | translate }}</p>
+  }
 </div>
 <div class="app__notices" role="status">
   @if (hasPostponed()) {

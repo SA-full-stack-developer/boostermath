@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { LanguageService } from '@core/i18n/language.service';
+import { MotionService } from '@core/motion/motion.service';
 import { StartupService } from '@core/startup/startup.service';
 import { ThemeService } from '@core/theme/theme.service';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -21,6 +22,7 @@ import { SiteHeader } from './shell/site-header/site-header';
 export class App {
   protected readonly languageService = inject(LanguageService);
   protected readonly themeService = inject(ThemeService);
+  protected readonly motionService = inject(MotionService);
   protected readonly catalog = inject(CatalogStore);
   protected readonly hasPostponed = inject(StartupService).hasPostponed;
   protected readonly announcer = inject(Announcer);

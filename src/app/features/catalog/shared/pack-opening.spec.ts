@@ -51,8 +51,9 @@ const setup = ({ isReady = true } = {}) => {
     calls.push(`focus:${opening.phase()}`);
   });
   if (isReady) opening.ready();
-  const open = () => {
+  const open = (at?: { x: number; y: number; time: number }) => {
     opening.open({
+      at,
       gameId: 'pokemon',
       expansion: { id: 'x', name: 'Flowing Fists' },
       name: 'Fists',
@@ -86,6 +87,23 @@ describe('PackOpening', () => {
     expect(location.go).toHaveBeenCalledExactlyOnceWith('/', '', { ...PAGE_STATE, packOpen: 'x' });
     expect(opening.phase()).toBe('open');
     expect(opening.current()?.name).toBe('Fists');
+  });
+
+  it.each([
+    { how: 'right on the spot just after', x: 103, y: 104, time: 1200, isEcho: true },
+    { how: 'too late', x: 100, y: 100, time: 2000, isEcho: false },
+    { how: 'far away', x: 160, y: 100, time: 1200, isEcho: false },
+  ])('4b-1 takes a press $how the opening click as its echo: $isEcho', (press) => {
+    const { opening, open } = setup();
+    open({ x: 100, y: 100, time: 1000 });
+    const event = { clientX: press.x, clientY: press.y, timeStamp: press.time } as PointerEvent;
+    expect(opening.isEcho(event)).toBe(press.isEcho);
+  });
+
+  it('4b-1 has no echo when the pack was opened with the keyboard', () => {
+    const { opening, open } = setup();
+    open();
+    expect(opening.isEcho({ clientX: 0, clientY: 0, timeStamp: 0 } as PointerEvent)).toBe(false);
   });
 
   it('4b-1 does not open without a dialog on the page', () => {

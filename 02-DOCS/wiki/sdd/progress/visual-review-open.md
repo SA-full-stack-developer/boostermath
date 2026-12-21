@@ -133,3 +133,11 @@ Inicial final: 502,02 kB (135,18 kB transferidos; antes 499,64 / 134,46; aviso e
 - **Marco blanco del corte:** era el anillo de `:focus-visible` del botón del sobre, porque la captura cortaba con Intro. En Chromium (sonda con ratón, toque y deslizamiento) no sale sin teclado; con teclado se mantiene (WCAG 2.4.7). CSS sin cambios; la captura `corte` corta ahora con un clic y dos pruebas de puntero y una de teclado lo fijan (verdes de entrada). Sin probar: WebKit (no instalado).
 - **Velo:** `--color-scrim` pasa del 82 % al 94 % (prueba roja antes, en los dos temas).
 - **Capturas:** regeneradas las de `visual-review-open` afectadas.
+
+## Panel de cierre
+
+- **Velo:** solo cierra un clic cuyo `pointerdown` y `pointerup` caen ambos en el velo; un arrastre del velo al sobre ya no cierra (prueba roja antes). El arrastre desde el sobre afuera ya estaba cubierto por la captura del puntero; queda la prueba.
+- **Doble clic:** el segundo clic caía en el enlace aún sin diálogo (navegaba) o en el sobre ya abierto (cortaba). Ahora `booster-pack` traga el clic mientras hay una apertura, y `PackOpening.isEcho` ignora un `pointerdown` a menos de 12 px y 600 ms del clic que abrió (prueba roja antes).
+- **Aviso de guardado:** `MotionService.hasSaveFailed` y aviso `common.motionNotSaved` (es/en) en `app.html`, como el tema y el idioma. La página de cookies no cambia.
+- **Mutantes muertos:** `isLastBlock` (unitaria con un bloque de obtenidos), `event.button` (clic derecho) y Mayús/Meta/Alt (comprobados reintroduciendo cada mutante).
+- Verde: `check:fast`, `check:e2e` 699/699.

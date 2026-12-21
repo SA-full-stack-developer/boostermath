@@ -20,6 +20,8 @@ const percent = (fraction: number) => `${Math.round(fraction * 100)}%`;
   templateUrl: './pack-dialog.html',
   styleUrl: './pack-dialog.scss',
   host: {
+    '(pointerdown)': 'markVeil($event)',
+    '(pointerup)': 'releaseVeil($event)',
     '(click)': 'dismiss($event)',
     '[style.--cut-start]': 'line.y1',
     '[style.--cut-end]': 'line.y2',
@@ -37,6 +39,7 @@ export class PackDialog {
     y2: percent(CUT_LINE.to.y),
   };
   protected readonly progress = signal(0);
+  private _isVeilPressed = false;
   private _gesture?: { id: number; start: number; points: { x: number; y: number }[] };
 
   constructor() {
@@ -58,12 +61,29 @@ export class PackDialog {
     this.opening.cancel();
   }
 
+  protected markVeil(event: PointerEvent) {
+    this._isVeilPressed =
+      event.target === this._dialog()?.nativeElement && !this.opening.isEcho(event);
+  }
+
+  protected releaseVeil({ target }: Event) {
+    if (target !== this._dialog()?.nativeElement) this._isVeilPressed = false;
+  }
+
   protected dismiss({ target }: Event) {
-    if (target === this._dialog()?.nativeElement) this.opening.cancel();
+    const isVeil = this._isVeilPressed && target === this._dialog()?.nativeElement;
+    this._isVeilPressed = false;
+    if (isVeil) this.opening.cancel();
   }
 
   protected press(event: PointerEvent, pack: HTMLElement) {
-    if (this.opening.phase() !== 'open' || !event.isPrimary || event.button) return;
+    if (
+      this.opening.phase() !== 'open' ||
+      !event.isPrimary ||
+      event.button ||
+      this.opening.isEcho(event)
+    )
+      return;
     pack.setPointerCapture(event.pointerId);
     this._gesture = {
       id: event.pointerId,

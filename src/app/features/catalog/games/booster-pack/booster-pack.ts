@@ -49,15 +49,17 @@ export class BoosterPack {
     const { button, ctrlKey, metaKey, shiftKey, altKey } = event;
     const origin = this._host.querySelector('a');
     const isPlain = !button && !ctrlKey && !metaKey && !shiftKey && !altKey;
-    const isFree = this._opening.isReady() && !this._opening.current();
-    if (!origin || !isPlain || !isFree || !this.canOpen() || this._motion.isReduced()) return;
+    if (!origin || !isPlain || !this._opening.isReady() || !this.canOpen()) return;
+    if (this._motion.isReduced()) return;
     event.preventDefault();
     event.stopPropagation();
+    if (this._opening.current()) return;
     this._opening.open({
       gameId: this.gameId(),
       expansion: this.expansion(),
       name: this.name(),
       origin,
+      at: event.detail ? { x: event.clientX, y: event.clientY, time: event.timeStamp } : undefined,
     });
   }
 }

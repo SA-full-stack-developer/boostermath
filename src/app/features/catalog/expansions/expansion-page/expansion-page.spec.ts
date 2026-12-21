@@ -11,13 +11,19 @@ import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
 import { firstValueFrom, of } from 'rxjs';
 import { CatalogEditor } from '../../shared/catalog-editor';
+import { PackOpening } from '../../shared/pack-opening';
 import { ExpansionPage } from './expansion-page';
 
 const EXPANSION = expansionOf('Box;9;50;;;ES;;;box');
 const CATALOG = catalogOf([EXPANSION]);
 
 describe('ExpansionPage', () => {
-  const render = async (catalog = CATALOG, id = 'base', load = () => of(catalog)) => {
+  const render = async (
+    catalog = CATALOG,
+    id = 'base',
+    load = () => of(catalog),
+    isDealt = false,
+  ) => {
     stubShowModal();
     const editor = {
       isEdited: () => true,
@@ -33,6 +39,7 @@ describe('ExpansionPage', () => {
       ],
     });
     await firstValueFrom(TestBed.inject(TranslateService).use('es'));
+    if (isDealt) vi.spyOn(TestBed.inject(PackOpening), 'takeDeal').mockReturnValue(true);
     const { library } = TestBed.inject(UserDataRepository);
     const own = {
       ...CATALOG.expansions[0],
@@ -64,6 +71,23 @@ describe('ExpansionPage', () => {
   beforeEach(() => localStorage.clear());
 
   afterEach(() => localStorage.clear());
+
+  it('4b-4 ends the deal with the last card of the last block, not of the first', async () => {
+    const two = catalogOf([expansionOf('Box;9;50;;;ES;;;box\nTin;4;20;;;ES;;;tin')]);
+    const { element, fixture } = await render(two, 'base', () => of(two), true);
+    const data = TestBed.inject(UserDataRepository).expansion('base');
+    data.save({ ...data.value(), products: { 'base/tin': { isObtained: true } } });
+    await fixture.whenStable();
+    const deck = element.querySelector('.expansion-page__deck');
+    const [pending, obtained] = [...element.querySelectorAll<HTMLElement>('.product-list__item')];
+    expect(deck?.classList).toContain('expansion-page__deck--dealing');
+    pending.dispatchEvent(new Event('animationend'));
+    await fixture.whenStable();
+    expect(deck?.classList).toContain('expansion-page__deck--dealing');
+    obtained.dispatchEvent(new Event('animationend'));
+    await fixture.whenStable();
+    expect(deck?.classList).not.toContain('expansion-page__deck--dealing');
+  });
 
   it('4a-7 remembers the visit only where the game page reads it', async () => {
     await render();
