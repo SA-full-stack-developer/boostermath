@@ -8,21 +8,21 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () =>
-      import('@features/catalog/home-page/home-page').then((module) => module.HomePage),
+      import('@features/catalog/games/home-page/home-page').then((module) => module.HomePage),
   },
   {
     path: 'juegos/:game',
     pathMatch: 'full',
     canMatch: [catalogGuard],
     loadComponent: () =>
-      import('@features/catalog/game-page/game-page').then((module) => module.GamePage),
+      import('@features/catalog/games/game-page/game-page').then((module) => module.GamePage),
   },
   {
     path: 'juegos/:game/:expansion',
     pathMatch: 'full',
     canMatch: [catalogGuard],
     loadComponent: () =>
-      import('@features/catalog/expansion-page/expansion-page').then(
+      import('@features/catalog/expansions/expansion-page/expansion-page').then(
         (module) => module.ExpansionPage,
       ),
   },
@@ -30,7 +30,7 @@ export const routes: Routes = [
     path,
     data: { kind },
     loadComponent: () =>
-      import('@features/catalog/marks-page/marks-page').then((module) => module.MarksPage),
+      import('@features/catalog/marks/marks-page/marks-page').then((module) => module.MarksPage),
   })),
   {
     path: 'calendar',

@@ -59,8 +59,17 @@ features/<feature>/
 
 - El servicio `<feature>-editor.ts` va junto a las carpetas de componentes, no dentro de una de ellas, porque lo usan la página y el formulario. Se declara con `@Service()` y delega en `core/data`.
 - La lógica pura y los datos viven en `core/data`; la feature solo los compone.
-- Los ficheros de apoyo compartidos por varios componentes de la feature (`product-query`, `list-focus`) van en la raíz de la feature.
-- Cuando una feature crece, sus carpetas y ficheros se agrupan en subcarpetas por tema (juegos, expansiones, productos, hallazgos…), y lo nuevo nace ya agrupado. `features/catalog` se reorganiza en `refactor/catalog-folders` (TO-DO §1.14 ter); hasta entonces vale lo anterior.
+- Los ficheros de apoyo compartidos por varios componentes de la feature van en la raíz de la feature; si está agrupada por tema, en la carpeta de su tema, y en `shared/` los que usan varios temas.
+- Cuando una feature crece, sus carpetas y ficheros se agrupan en subcarpetas por tema, y lo nuevo nace ya agrupado. Sin ficheros barrel. `features/catalog` está agrupada así:
+
+| Subcarpeta | Contiene |
+| --- | --- |
+| `games/` | Inicio, página del juego, formulario de juego y selector de icono. |
+| `expansions/` | Página de la expansión, su formulario, su copia y el campo de límite. |
+| `products/` | La carta del producto y su panel, formularios, foto, notas, prioridad, extras y los servicios de edición y traspaso. |
+| `findings/` | Formulario, lista, resumen, tipos y servicio de hallazgos. |
+| `marks/` | Página de marcas. |
+| `shared/` | Lo que usan varios temas: `catalog-editor` y sus tipos, filtros, filas y recuento de productos, foco de lista, avisos y estado conservado. |
 
 ## 3. Formularios y schemas
 
