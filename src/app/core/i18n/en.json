@@ -92,6 +92,9 @@
       "privacy": "Privacy",
       "cookies": "Cookies and storage",
       "terms": "Terms of use"
+    },
+    "empty": {
+      "title": "Empty pack"
     }
   },
   "home": {
@@ -99,7 +102,9 @@
       "title": "BoosterMath",
       "tagline": "Find out the real price of every booster.",
       "games": "Choose a game",
-      "continue": "Continue with {{name}}"
+      "continue": "Continue with {{name}}",
+      "gameLink": "Go to the {{name}} page",
+      "expansions": "{{name}} expansions"
     },
     "explain": {
       "intro": "The price per booster is what each booster in a product costs you. BoosterMath subtracts the value of the extras from the price and divides the result by the number of boosters.",
@@ -122,6 +127,19 @@
     "meta": {
       "title": "BoosterMath: real price per TCG booster",
       "description": "BoosterMath helps you tell whether a TCG product is cheap or expensive by its real price per booster."
+    },
+    "picker": {
+      "expansionsNone": "No expansions",
+      "expansionsOne": "1 expansion",
+      "expansionsMany": "{{count}} expansions"
+    },
+    "empty": {
+      "message": "There are no games in the list.",
+      "steps": [
+        "Create a game with the “New game” button.",
+        "Add its first expansion.",
+        "Add its products and check the price per pack."
+      ]
     }
   },
   "seo": {
@@ -574,7 +592,13 @@
       "expansionsMany": "{{count}} expansions. Choose one to see its products.",
       "empty": "This game has no expansions yet.",
       "noDate": "No date",
-      "lastVisited": "Last visited"
+      "lastVisited": "Last visited",
+      "emptySteps": [
+        "Add an expansion with its name and logo.",
+        "Open it and add its products.",
+        "Record prices and see what each pack costs."
+      ],
+      "emptyAction": "Add the first expansion"
     },
     "gameSummary": {
       "one": "{{name}}: 1 expansion with the price per booster of its products. Open it to see them.",
@@ -593,7 +617,13 @@
       "back": "All {{name}} expansions",
       "release": "Release:",
       "empty": "This expansion has no products yet.",
-      "notSaved": "Your changes to this expansion cannot be saved in this browser."
+      "notSaved": "Your changes to this expansion cannot be saved in this browser.",
+      "emptySteps": [
+        "Add a product with its number of packs.",
+        "Enter its RRP or the value of its extras.",
+        "Record a finding to see the price per pack."
+      ],
+      "emptyAction": "Add the first product"
     },
     "expansionSummary": {
       "one": "{{name}}: 1 product. Price per booster: ideal {{ideal}} € and maximum {{max}} €.",
@@ -783,19 +813,35 @@
       "obtained": {
         "title": "Obtained",
         "empty": "You have no obtained products yet. Press “Obtained” on a product card to see it here.",
-        "metaTitle": "Obtained | BoosterMath"
+        "metaTitle": "Obtained | BoosterMath",
+        "steps": [
+          "Choose a game and open an expansion.",
+          "Press “Obtained” on the products you already own.",
+          "Come back to see what you have collected."
+        ]
       },
       "favorite": {
         "title": "Favorites",
         "empty": "You have no favorites. Press “Favorite” on a product card to see it here.",
-        "metaTitle": "Favorites | BoosterMath"
+        "metaTitle": "Favorites | BoosterMath",
+        "steps": [
+          "Choose a game and open an expansion.",
+          "Press “Favorite” on a product card.",
+          "Come back to keep your favorites at hand."
+        ]
       },
       "wished": {
         "title": "Wishlist",
         "empty": "Your wishlist is empty. Press “Wishlist” on a product card to see it here.",
-        "metaTitle": "Wishlist | BoosterMath"
+        "metaTitle": "Wishlist | BoosterMath",
+        "steps": [
+          "Choose a game and open an expansion.",
+          "Press “Wishlist” on the product you want to buy.",
+          "Come back to review your list."
+        ]
       },
-      "notSaved": "Some of your changes cannot be saved in this browser."
+      "notSaved": "Some of your changes cannot be saved in this browser.",
+      "emptyAction": "Choose an expansion"
     }
   },
   "calendar": {
@@ -833,7 +879,13 @@
       "title": "News",
       "metaTitle": "News | BoosterMath",
       "empty": "There are no sites in the list.",
-      "failed": "The catalogue sites could not be loaded."
+      "failed": "The catalogue sites could not be loaded.",
+      "emptySteps": [
+        "Copy the link of a news site.",
+        "Paste it into “Link” and name it if you like.",
+        "Save it to open it from this list."
+      ],
+      "emptyAction": "Add a site"
     },
     "list": {
       "restore": "Restore hidden sites ({{count}})"

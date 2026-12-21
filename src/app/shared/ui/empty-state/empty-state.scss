@@ -1,0 +1,56 @@
+@use 'mixins';
+
+:host {
+  display: block;
+}
+
+.empty-state {
+  @include mixins.stack;
+
+  overflow-wrap: anywhere;
+}
+
+.empty-state__pack {
+  padding: var(--space-large) var(--space-medium);
+  border: 2px dashed var(--color-control);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.empty-state__ghost {
+  opacity: 0.6;
+}
+
+.empty-state__title {
+  margin: var(--space-small) 0 0;
+}
+
+.empty-state__message {
+  margin: var(--space-small) 0 0;
+  color: var(--color-muted);
+}
+
+.empty-state__steps {
+  @include mixins.plain-list;
+  @include mixins.stack($gap: var(--space-compact));
+}
+
+.empty-state__step {
+  @include mixins.flex($gap: var(--space-compact), $align: center);
+}
+
+.empty-state__number {
+  color: var(--color-brand-text);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1;
+}
+
+.empty-state__action {
+  @include mixins.stack($gap: var(--space-small));
+
+  @include mixins.from-medium {
+    align-items: flex-start;
+  }
+}

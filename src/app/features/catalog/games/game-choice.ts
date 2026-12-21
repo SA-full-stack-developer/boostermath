@@ -1,0 +1,23 @@
+import { Location } from '@angular/common';
+import { Signal, inject, linkedSignal } from '@angular/core';
+
+export const chosenGame = (games: readonly { id: string }[], ...preferred: unknown[]) =>
+  (preferred.find((id) => games.some((game) => game.id === id)) as string | undefined) ??
+  games.at(0)?.id;
+
+export const injectGameChoice = (games: Signal<readonly { id: string }[]>) => {
+  const location = inject(Location);
+  const state = () => location.getState() as { game?: unknown } | null | undefined;
+  const saved = state()?.game;
+  const chosen = linkedSignal<readonly { id: string }[], string | undefined>({
+    source: games,
+    computation: (list, previous) => chosenGame(list, previous?.value, saved),
+  });
+  return {
+    chosen: chosen.asReadonly(),
+    choose(id: string) {
+      chosen.set(id);
+      location.replaceState('/', '', { ...state(), game: id });
+    },
+  };
+};
