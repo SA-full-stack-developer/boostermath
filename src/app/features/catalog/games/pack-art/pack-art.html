@@ -1,0 +1,17 @@
+<img
+  class="pack-art__image"
+  src="/booster.webp"
+  width="400"
+  height="673"
+  alt=""
+  decoding="async"
+  draggable="false"
+  [attr.fetchpriority]="isPriority() ? 'high' : null"
+/>
+<span class="pack-art__hole">
+  @if (isEager() || isNear() || !expansion().logo) {
+    <app-picture class="pack-art__logo" [sources]="[expansion().logo ?? '']">
+      <span class="pack-art__fallback" aria-hidden="true">{{ name() }}</span>
+    </app-picture>
+  }
+</span>

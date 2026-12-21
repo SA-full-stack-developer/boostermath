@@ -16,6 +16,7 @@
     "otherLanguage": "English",
     "languageNotSaved": "No se ha podido guardar el idioma en este navegador.",
     "themeDark": "Tema oscuro",
+    "motionOff": "Sin animaciones",
     "themeNotSaved": "No se ha podido guardar el tema en este navegador.",
     "games": "Juegos",
     "marks": "Mis marcas",
@@ -470,7 +471,7 @@
           "paragraphs": [
             "Tus juegos, expansiones y productos propios, tus cambios sobre el catálogo y las expansiones que has visitado.",
             "Tus hallazgos, marcas, observaciones, fotos subidas, límites Ideal y Máximo y tipos de cambio.",
-            "Tus cambios en el calendario y en las webs de noticias, los filtros de las listas, el idioma elegido, el tema elegido y ajustes internos de la aplicación.",
+            "Tus cambios en el calendario y en las webs de noticias, los filtros de las listas, el idioma elegido, el tema elegido, si has activado o desactivado «Sin animaciones» y ajustes internos de la aplicación.",
             "Las claves empiezan por «boostermath.». Si usaste la aplicación anterior en este navegador, sus datos también están ahí: se copian al formato actual y no se borran."
           ]
         },

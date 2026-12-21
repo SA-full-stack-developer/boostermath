@@ -15,6 +15,7 @@ import {
 } from '@angular/router';
 import { DictionaryLoader } from '@core/i18n/dictionary-loader';
 import { LanguageService } from '@core/i18n/language.service';
+import { MotionService } from '@core/motion/motion.service';
 import { StartupService } from '@core/startup/startup.service';
 import { ThemeService } from '@core/theme/theme.service';
 import { InputModality } from '@shared/services/input-modality/input-modality';
@@ -42,6 +43,7 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => {
       inject(LanguageService);
       inject(ThemeService);
+      inject(MotionService);
       inject(InputModality);
       inject(StartupService).start();
     }),

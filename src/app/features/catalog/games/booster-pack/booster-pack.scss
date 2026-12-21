@@ -1,5 +1,3 @@
-@use 'variables';
-
 :host {
   display: block;
 }
@@ -11,44 +9,6 @@
   text-decoration: none;
   overflow-wrap: anywhere;
   hyphens: auto;
-}
-
-.booster-pack__art {
-  display: block;
-  position: relative;
-  aspect-ratio: variables.$pack-ratio;
-}
-
-.booster-pack__image {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.booster-pack__hole {
-  position: absolute;
-  top: 30%;
-  right: 13%;
-  left: 13%;
-  height: 36%;
-}
-
-.booster-pack__logo {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  height: 100%;
-  filter: drop-shadow(0 2px 6px var(--color-backdrop));
-}
-
-.booster-pack__fallback {
-  align-self: center;
-  padding: var(--space-small);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  font-family: var(--font-display);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-heavy);
-  line-height: 1.15;
 }
 
 .booster-pack__name {

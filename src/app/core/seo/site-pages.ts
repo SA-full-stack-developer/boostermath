@@ -65,7 +65,7 @@ export const SITE_PAGES: readonly SitePage[] = [
     updated: '2026-12-14',
     related: ['cookies', 'legal'],
   },
-  { key: 'cookies', group: 'legal', path: 'cookies', updated: '2026-12-16', related: ['privacy'] },
+  { key: 'cookies', group: 'legal', path: 'cookies', updated: '2026-12-21', related: ['privacy'] },
   {
     key: 'terms',
     group: 'legal',

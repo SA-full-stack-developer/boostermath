@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
-import { BoosterPack } from './booster-pack';
+import { BoosterPack } from '../booster-pack/booster-pack';
+import { PackArt } from './pack-art';
 
 const LOGO = 'https://a.test/logo.png';
 
@@ -54,7 +55,7 @@ describe('BoosterPack', () => {
     const { fixture, element, logoImage } = await render(LOGO);
     const [observer] = observers;
     expect(element.querySelector('a')?.getAttribute('href')).toBe('/juegos/pokemon/x');
-    expect(observer.observe).toHaveBeenCalledWith(element);
+    expect(observer.observe).toHaveBeenCalledWith(element.querySelector('app-pack-art'));
     expect(observer.options.rootMargin).toBe('0px 0px 25% 0px');
     observer.cross(false);
     await fixture.whenStable();
@@ -92,6 +93,29 @@ describe('BoosterPack', () => {
       const { element } = await render(undefined, row);
       expect(fallbackText(element)).toBe(row.shown);
       expect(element.querySelector('b')?.textContent?.trim()).toBe(row.shown);
+    },
+  );
+});
+
+describe('PackArt', () => {
+  beforeEach(() => vi.stubGlobal('IntersectionObserver', FakeObserver));
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    { isEager: false, images: 0 },
+    { isEager: true, images: 1 },
+  ])(
+    '4b-1 shows $images logo before getting near when isEager is $isEager',
+    async ({ isEager, images }) => {
+      TestBed.configureTestingModule({ providers: [provideTranslateService()] });
+      const fixture = TestBed.createComponent(PackArt);
+      fixture.componentRef.setInput('expansion', { id: 'x', name: 'Flowing Fists', logo: LOGO });
+      fixture.componentRef.setInput('name', 'Flowing Fists');
+      fixture.componentRef.setInput('isEager', isEager);
+      await fixture.whenStable();
+      const element: HTMLElement = fixture.nativeElement;
+      expect(element.querySelectorAll(`img[src="${LOGO}"]`)).toHaveLength(images);
     },
   );
 });

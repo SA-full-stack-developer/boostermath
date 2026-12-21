@@ -10,6 +10,16 @@
   <span [class.preferences__text--compact]="isCompact()">{{ 'common.themeDark' | translate }}</span>
   <app-icon class="preferences__check" name="check" />
 </button>
+<button
+  class="button preferences__motion"
+  type="button"
+  [attr.aria-pressed]="motionService.isReduced()"
+  (click)="motionService.use(!motionService.isReduced())"
+>
+  <app-icon name="zap-off" />
+  <span [class.preferences__text--compact]="isCompact()">{{ 'common.motionOff' | translate }}</span>
+  <app-icon class="preferences__check" name="check" />
+</button>
 <div class="preferences__languages" role="group" [attr.aria-label]="'common.languages' | translate">
   @for (option of languages; track option) {
     @let isCurrent = option === languageService.language();
