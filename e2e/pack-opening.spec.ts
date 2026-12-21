@@ -22,7 +22,7 @@ import {
 } from './support/opening';
 import { button, heading } from './support/own-list';
 import { FIRST, FIRST_FULL, FIRST_ID, OWN_EXPANSION, OWN_GAME, library } from './support/packs';
-import { DATA, VERDICTS } from './support/visual';
+import { DATA, THEMES, VERDICTS, useTheme } from './support/visual';
 
 const EXPANSION_URL = new RegExp(`/juegos/pokemon/${FIRST_ID}/?$`);
 const HINT = 'Desliza por la línea de corte, toca el sobre o pulsa Intro para abrirlo.';
@@ -148,6 +148,32 @@ test('a short swipe leaves the pack whole', async ({ page }) => {
   ).toBe(0);
   expect(pathOf(page)).toBe('/');
 });
+
+for (const theme of THEMES) {
+  test(`the veil hides what is behind the pack in the ${theme} theme`, async ({ page }) => {
+    await useTheme(page, theme);
+    await open(page, '/');
+    await openPack(page, packLink(page, FIRST));
+    await expect(openingDialog(page)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.94)');
+  });
+}
+
+for (const { how, act, ring } of [
+  { how: 'a click', act: (page: Page) => packButton(page).click(), ring: 'none' },
+  { how: 'a swipe', act: (page: Page) => swipeWithMouse(page), ring: 'none' },
+  { how: 'Enter', act: cut, ring: 'solid' },
+]) {
+  test(`the pack cut with ${how} has a ${ring} focus ring`, async ({ page }) => {
+    await open(page, '/');
+    await openPack(page, packLink(page, FIRST));
+    const session = await page.context().newCDPSession(page);
+    await session.send('Animation.enable');
+    await session.send('Animation.setPlaybackRate', { playbackRate: 0.1 });
+    await act(page);
+    await expect(packButton(page)).toHaveAttribute('aria-disabled', 'true');
+    await expect(packButton(page)).toHaveCSS('outline-style', ring);
+  });
+}
 
 test.describe('with a finger', () => {
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });

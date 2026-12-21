@@ -79,7 +79,7 @@ for (const { name: width, size } of VIEWPORTS) {
         test('captura corte a medias', async ({ page }) => {
           await freeze(page, 'pack-dialog', 220);
           await show(page, FIRST);
-          await cut(page);
+          await packButton(page).click();
           await expect(packButton(page)).toHaveAttribute('aria-disabled', 'true');
           await page.screenshot({ path: file('corte') });
         });

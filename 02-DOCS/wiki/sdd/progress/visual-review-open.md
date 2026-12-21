@@ -127,3 +127,9 @@ Inicial final: 502,02 kB (135,18 kB transferidos; antes 499,64 / 134,46; aviso e
 - **4b-4, 4b-5 y 4b-10:** las animaciones se registran en `animationstart`, para no depender de llegar a tiempo; el salto se prueba con la animación a 0,1x.
 - **LCP:** el margen sobre el tope es estrecho (12 ms en la peor pasada); en una máquina lenta la prueba de `perf` puede fallar.
 
+
+## Retoques visuales (sin commit)
+
+- **Marco blanco del corte:** era el anillo de `:focus-visible` del botón del sobre, porque la captura cortaba con Intro. En Chromium (sonda con ratón, toque y deslizamiento) no sale sin teclado; con teclado se mantiene (WCAG 2.4.7). CSS sin cambios; la captura `corte` corta ahora con un clic y dos pruebas de puntero y una de teclado lo fijan (verdes de entrada). Sin probar: WebKit (no instalado).
+- **Velo:** `--color-scrim` pasa del 82 % al 94 % (prueba roja antes, en los dos temas).
+- **Capturas:** regeneradas las de `visual-review-open` afectadas.
