@@ -8,7 +8,7 @@
   margin: 0;
   padding: var(--space-medium);
   border: 0;
-  background: transparent;
+  background: var(--color-scrim);
   color: var(--color-on-scrim);
   text-align: center;
   overflow-wrap: anywhere;
@@ -24,7 +24,7 @@
 }
 
 .pack-dialog::backdrop {
-  background: var(--color-scrim);
+  background: transparent;
 }
 
 .pack-dialog__title,
@@ -45,6 +45,10 @@
   cursor: pointer;
   touch-action: none;
   user-select: none;
+}
+
+.pack-dialog__cancel {
+  color: var(--color-text);
 }
 
 .pack-dialog__pack:focus-visible,

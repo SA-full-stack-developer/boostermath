@@ -1,7 +1,7 @@
 ---
 type: progress
 title: Progreso — Revisión visual, trozo 4b (apertura del sobre)
-description: Estado de la feature visual-review-open, entrega 4b — sesiones S-A (base), S-B (apertura) y S-C (reparto y e2e).
+description: Estado de la feature visual-review-open, entrega 4b — sesiones S-A (base), S-B (apertura), S-C (reparto y e2e) y S-D (pruebas, capturas y cierre).
 tags: [sdd, progress]
 topic: sdd
 slug: visual-review-open
@@ -13,7 +13,7 @@ Rama `feature/visual-review-open`. [Spec](../specs/visual-review-home.md) · [Pl
 
 ## Estado
 
-Sesiones S-A (T001 a T006, commit `21e8cc3`), S-B (T007 a T012, commit `352e59e`) y S-C (T013 a T015, sin commit) hechas el 2026-12-21. Siguiente: S-D (T016).
+Sesiones S-A (T001 a T006, commit `21e8cc3`), S-B (T007 a T012, commit `352e59e`) S-C (T013 a T015, commit `1c358aa`) y S-D (T016 a T021, sin commit) hechas el 2026-12-21. Siguiente: revisión de cierre.
 
 ## Tareas
 
@@ -34,6 +34,12 @@ Sesiones S-A (T001 a T006, commit `21e8cc3`), S-B (T007 a T012, commit `352e59e`
 | T013 | Reparto en `expansion-page` | hecho (S-C): `check:fast` y `build` verdes; sonda en Chromium: 29 cartas, fin escalonado de 450 a 1000 ms, termina solo o al pulsar; specs sin cambios |
 | T014 | Camino en las e2e (B1 a B9) | hecho (S-C): ver «Caminos cambiados» |
 | T015 | Proyectos completos | hecho (S-C): `check:e2e` 647/647, `check:a11y` 500/500, `check:fast` verde |
+| T016 | `pack-opening.spec.ts` y `support/opening.ts` | hecho (S-D): 4b-1, 4b-2, 4b-3, 4b-9, 4b-11 y Ctrl+clic |
+| T017 | Reparto, ajuste, cookies y letra ancha | hecho (S-D): 38 pruebas, 114/114 con `--repeat-each=3`; quitando la reposición del desplazamiento fallan las 8 de 4b-3, y quitando el salto por tecla falla 4b-10 |
+| T018 | a11y de la apertura y contraste | hecho (S-D): 68/68; rojo antes de los dos arreglos de «Defectos de S-D» |
+| T019 | Rendimiento | hecho (S-D): `perf` 11/11; ver «Medidas S-D» |
+| T020 | Capturas | hecho (S-D): 28 en `verifications/visual-review-open/`, pendientes de que las mire el usuario |
+| T021 | Cierre | hecho (S-D): ver «Cierre» |
 
 ## Medidas base
 
@@ -92,4 +98,32 @@ Ningún `expect(` se quita ni cambia (`git diff -w -U0 -- e2e`).
 ## Notas de S-C
 
 - **Reparto:** el tope 11 se aplica en CSS (`min(var(--deal-order), 11)`); `takeDeal` solo es verdadero si el sobre se abrió, así que no se comprueba aparte que haya productos; sin mixin `reduced-motion`, porque con «Sin animaciones» no hay aviso de reparto y pulsar el botón ya lo termina.
+
+## Defectos de S-D (arreglados en `pack-dialog.scss`)
+
+- **«Cancelar» invisible en tema claro:** heredaba el blanco del diálogo sobre su fondo blanco (1:1). Ahora usa `--color-text`.
+- **Velo:** pasa de `::backdrop` al fondo del propio diálogo (mismo token y mismo aspecto, el diálogo ocupa toda la ventana). Se aparta del plan §2.5: axe no ve `::backdrop` y daba 1,12:1 en título y ayuda a 360 px en claro.
+
+## Medidas S-D
+
+| `/` (móvil, `perf`) | T001 | S-D (tres pasadas) |
+| --- | --- | --- |
+| LCP | 1268 ms | 1280 a 1320 ms (tope 1332) |
+| CLS | 0,0001 | 0,0001, también con apertura y reparto |
+| INP | 32 ms | 32 a 40 ms; al abrir y cortar, 40 a 56 ms |
+
+Inicial final: 502,02 kB (135,18 kB transferidos; antes 499,64 / 134,46; aviso en 505, Q4). `home-page` 9,82 kB, `game-page` 9,57 kB.
+
+## Cierre
+
+- `check:style`, `check:layers`, `check:build`, `check:unit` (1587 pruebas y 157 de `tools`), `check:i18n` (601 claves), `check:e2e` 685/685, `check:a11y` 520/520, `check:meta`, `check:ids` y `check:dup`: verdes.
+- `check:secrets`: **no ejecutado**, `gitleaks is not pinned for win32_x64`; lo cubre la CI.
+- `package.json` y `package-lock.json` sin cambios contra `develop`; `git grep` de `prefers-reduced-motion` sale 1.
+- La dependencia del `Scroll` del router queda apuntada en `progress/angular-22.md`.
+
+## Notas de S-D
+
+- **4b-8:** las fotos de las cartas son perezosas y la fila crece 87 px cuando cargan, con o sin reparto (también por enlace directo). La prueba las carga todas antes de medir.
+- **4b-4, 4b-5 y 4b-10:** las animaciones se registran en `animationstart`, para no depender de llegar a tiempo; el salto se prueba con la animación a 0,1x.
+- **LCP:** el margen sobre el tope es estrecho (12 ms en la peor pasada); en una máquina lenta la prueba de `perf` puede fallar.
 
