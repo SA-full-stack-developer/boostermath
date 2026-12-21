@@ -32,6 +32,7 @@ import { injectGameChoice } from '../game-choice';
 import { GameEmpty } from '../game-empty/game-empty';
 import { GameForm } from '../game-form/game-form';
 import { GamePicker } from '../game-picker/game-picker';
+import { PackDialog } from '../pack-dialog/pack-dialog';
 
 @Component({
   selector: 'app-home-page',
@@ -44,6 +45,7 @@ import { GamePicker } from '../game-picker/game-picker';
     EmptyState,
     ExpansionDialog,
     NgTemplateOutlet,
+    PackDialog,
     RouterLink,
     TextSections,
     TranslatePipe,
@@ -66,6 +68,14 @@ export class HomePage {
   protected readonly explain = computed(() => DICTIONARIES[this._language()].home.explain);
   protected readonly choice = injectGameChoice(this.catalog.games);
   protected readonly chosenGame = computed(() => this.catalog.findGame(this.choice.chosen() ?? ''));
+  protected readonly openable = computed(
+    () =>
+      new Set(
+        this.chosenGame()?.expansions.flatMap((expansion) =>
+          this.catalog.view(expansion).products.length ? [expansion.id] : [],
+        ),
+      ),
+  );
   protected readonly isEmpty = computed(
     () => !this.catalog.isLoading() && !this.catalog.hasFailed() && !this.catalog.games().length,
   );

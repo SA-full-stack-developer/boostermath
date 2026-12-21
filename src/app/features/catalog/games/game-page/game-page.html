@@ -93,7 +93,12 @@
       <ul class="booster-list">
         @for (expansion of expansions(); track expansion.id) {
           <li class="booster-list__item">
-            <app-booster-pack [gameId]="game.id" [expansion]="expansion" [isPriority]="$first">
+            <app-booster-pack
+              [gameId]="game.id"
+              [expansion]="expansion"
+              [isPriority]="$first"
+              [canOpen]="!!expansion.count"
+            >
               <span class="game-page__meta">
                 {{ (expansion.date | appDay: language()) || ('catalog.game.noDate' | translate) }} ·
                 <app-product-count [count]="expansion.count" />
@@ -111,4 +116,5 @@
   } @else {
     <h1>{{ 'catalog.unavailable.title' | translate }}</h1>
   }
+  <app-pack-dialog />
 </main>

@@ -1,0 +1,148 @@
+@use 'variables';
+
+.pack-dialog {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--space-medium);
+  border: 0;
+  background: transparent;
+  color: var(--color-on-scrim);
+  text-align: center;
+  overflow-wrap: anywhere;
+  overflow: hidden auto;
+}
+
+.pack-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: var(--space-medium);
+}
+
+.pack-dialog::backdrop {
+  background: var(--color-scrim);
+}
+
+.pack-dialog__title,
+.pack-dialog__hint {
+  margin: 0;
+}
+
+.pack-dialog__pack {
+  position: relative;
+  flex: none;
+  width: variables.$pack-dialog-width;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  aspect-ratio: variables.$pack-ratio;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.pack-dialog__pack:focus-visible,
+.pack-dialog__cancel:focus-visible {
+  outline-color: var(--color-on-scrim);
+}
+
+.pack-dialog__half,
+.pack-dialog__line,
+.pack-dialog__card {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pack-dialog__half--top {
+  clip-path: polygon(0 0, 100% 0, 100% var(--cut-end), 0 var(--cut-start));
+}
+
+.pack-dialog__half--bottom {
+  clip-path: polygon(0 var(--cut-start), 100% var(--cut-end), 100% 100%, 0 100%);
+}
+
+.pack-dialog__card {
+  inset: 16% 13% 40%;
+  border: 2px solid var(--color-brand);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  opacity: 0;
+
+  --tilt: 0deg;
+}
+
+.pack-dialog__card--left {
+  --tilt: -9deg;
+}
+
+.pack-dialog__card--right {
+  --tilt: 9deg;
+}
+
+.pack-dialog__line {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pack-dialog__guide {
+  stroke: var(--color-on-scrim);
+  stroke-dasharray: 8 6;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 2px var(--color-scrim));
+}
+
+.pack-dialog__trace {
+  stroke: var(--color-on-scrim);
+  stroke-dasharray: var(--cut-progress) 1;
+  stroke-width: 6;
+}
+
+.pack-dialog--cutting .pack-dialog__line {
+  opacity: 0;
+}
+
+.pack-dialog--cutting .pack-dialog__half--top {
+  animation: pack-dialog-top variables.$pack-cut-duration ease-in forwards;
+}
+
+.pack-dialog--cutting .pack-dialog__half--bottom {
+  animation: pack-dialog-bottom variables.$pack-cut-duration ease-in forwards;
+}
+
+.pack-dialog--cutting .pack-dialog__card {
+  animation: pack-dialog-card variables.$pack-cut-duration ease-out forwards;
+}
+
+@keyframes pack-dialog-top {
+  to {
+    opacity: 0;
+    transform: translate(35%, -45%) rotate(24deg);
+  }
+}
+
+@keyframes pack-dialog-bottom {
+  to {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+}
+
+@keyframes pack-dialog-card {
+  from {
+    opacity: 0;
+    transform: translateY(0) rotate(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-22%) rotate(var(--tilt));
+  }
+}

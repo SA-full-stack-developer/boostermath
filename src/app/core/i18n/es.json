@@ -524,6 +524,10 @@
     }
   },
   "catalog": {
+    "opening": {
+      "open": "Abrir el sobre",
+      "hint": "Desliza por la línea de corte, toca el sobre o pulsa Intro para abrirlo."
+    },
     "count": {
       "one": "1 producto",
       "many": "{{count}} productos",

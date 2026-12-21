@@ -1,7 +1,7 @@
 ---
 type: progress
 title: Progreso — Revisión visual, trozo 4b (apertura del sobre)
-description: Estado de la feature visual-review-open, entrega 4b — sesión S-A (base).
+description: Estado de la feature visual-review-open, entrega 4b — sesiones S-A (base) y S-B (apertura).
 tags: [sdd, progress]
 topic: sdd
 slug: visual-review-open
@@ -13,7 +13,7 @@ Rama `feature/visual-review-open`. [Spec](../specs/visual-review-home.md) · [Pl
 
 ## Estado
 
-Sesión S-A (T001 a T006) hecha el 2026-12-21, sin commit. Siguiente: S-B (T007). Dos dudas abiertas en «Notas de S-A».
+Sesiones S-A (T001 a T006, commit `21e8cc3`) y S-B (T007 a T012, sin commit) hechas el 2026-12-21. Siguiente: prueba del usuario en el móvil y S-C (T013). Las e2e antiguas que pulsan un sobre quedan en rojo hasta T014.
 
 ## Tareas
 
@@ -25,6 +25,12 @@ Sesión S-A (T001 a T006) hecha el 2026-12-21, sin commit. Siguiente: S-B (T007)
 | T004 | Fundido y giro obedecen a `data-motion` | hecho (S-A): mixin `reduced-motion`; `git grep` de `prefers-reduced-motion` sale 1; e2e `product-card` y `page-transitions` 105/105 sin cambios; inicial 501,62 kB |
 | T005 | `pack-cut.ts` | hecho (S-A): spec rojo (sin módulo) y verde; el 70 % exacto falló por coma flotante y se admite con margen de `8 × Number.EPSILON` |
 | T006 | `games/pack-art` | hecho (S-A): spec rojo (sin módulo) y verde; `git grep` sale 1; spec viejo borrado; `ng build` sin avisos; e2e `home-packs` 29/29 sin cambios |
+| T007 | `catalog/shared/pack-opening.ts` | hecho (S-B): spec rojo (sin módulo) y verde, 16 pruebas |
+| T008 | `canOpen` y clic en captura en `BoosterPack` | hecho (S-B): `check:fast` y `npm run build` verdes |
+| T009 | `games/pack-dialog` | hecho (S-B): `check:i18n` 601 claves; `git grep` de `32%` y `14%` sale 1; `ng build` sin avisos |
+| T010 | Gesto y corte | hecho (S-B): sin aviso de `anyComponentStyle` |
+| T011 | `HomePage` y `GamePage` conectadas | hecho (S-B): `build:site` verde; un `<app-pack-dialog` por página; specs sin cambios |
+| T012 | Medida y decisión de `@defer` | hecho (S-B): sin `@defer`; ver «Medidas S-B» |
 
 ## Medidas base
 
@@ -52,3 +58,23 @@ Tras T006 (S-A): inicial 501,62 kB (134,99 kB transferidos), `home-page` 9,58 kB
 - **`MotionService.hasSaveFailed` (duda abierta):** el plan §3.1 lo pide, pero no tiene quién lo lea y §4.2 no prevé texto de aviso. No se ha creado (código muerto). Si se quiere aviso como el del tema, falta una clave nueva.
 - **Sin clase `booster-pack__art`:** sus estilos pasan al `:host` de `PackArt`; la clase quedaba sin ninguna regla.
 - **Fines de línea:** código y progreso en LF, como los ficheros vecinos.
+
+## Medidas S-B
+
+| Trozo | T001 (bruto / transferido) | Tras S-B |
+| --- | --- | --- |
+| Inicial | 499,64 / 134,46 kB | 502,02 / 135,02 kB (aviso en 505) |
+| `home-page` | 9,58 / 3,22 kB | 9,80 / 3,32 kB |
+| `game-page` | 9,46 / 3,03 kB | 9,55 / 3,06 kB |
+| Compartido del sobre | 5,98 / 2,09 kB | 17,31 / 5,16 kB |
+
+La portada crece unos 3,2 kB transferidos, menos de 8: `PackDialog` queda sin `@defer`.
+
+## Notas de S-B
+
+- **Velo:** cierra con `click` sobre el propio `dialog`, no con `pointerdown` (plan §2.5). Así un deslizamiento que empieza fuera del sobre no cierra, y el clic de un toque no cae en la página de debajo.
+- **Gesto:** solo cuenta el que empieza sobre el sobre, como dice el plan. Si al usuario le cuesta en el móvil, ampliar la zona al diálogo entero.
+- **`PackOpening`:** `leave()` acompaña a `ready()` (N4) y devuelve el estado a `idle`; un segundo `cancel()` no retrocede otra vez (doble Escape); `Opening` no repite `expansionId` (está en `expansion.id`); la posición solo se repone si «atrás» deja la misma ruta.
+- **Reparto:** el aviso ya se deja (`takeDeal`), pero nadie lo lee hasta T013.
+- **Comprobado en Chromium** (390 × 664 táctil, portada y juego): «Cancelar», «atrás», Escape, doble Escape y velo cierran con el mismo `scrollY` y el foco en el sobre; deslizamiento corto no corta; largo (en los dos sentidos), toque e Intro llegan a la expansión con el foco en el `h1`, y un solo «atrás» vuelve; «atrás» a mitad de corte no navega; con menos movimiento el sobre es un enlace; 320 × 568 sin desplazamiento; sin errores en consola. Sin probar: apaisado, iOS y un móvil real.
+

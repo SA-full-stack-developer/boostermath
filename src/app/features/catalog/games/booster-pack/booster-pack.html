@@ -1,6 +1,5 @@
-@let name = (isShort() && expansion().shortName) || expansion().name;
 <a class="booster-pack" [routerLink]="['/juegos', gameId(), expansion().id]">
-  <app-pack-art [expansion]="expansion()" [name]="name" [isPriority]="isPriority()" />
-  <b class="booster-pack__name">{{ name }}</b>
+  <app-pack-art [expansion]="expansion()" [name]="name()" [isPriority]="isPriority()" />
+  <b class="booster-pack__name">{{ name() }}</b>
   <ng-content />
 </a>

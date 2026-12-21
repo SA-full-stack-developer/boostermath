@@ -521,6 +521,10 @@
     }
   },
   "catalog": {
+    "opening": {
+      "open": "Open the pack",
+      "hint": "Swipe along the cut line, tap the pack or press Enter to open it."
+    },
     "count": {
       "one": "1 product",
       "many": "{{count}} products",

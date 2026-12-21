@@ -23,6 +23,7 @@ import { ExpansionDialog } from '../../expansions/expansion-dialog/expansion-dia
 import { BoosterPack } from '../booster-pack/booster-pack';
 import { GameEmpty } from '../game-empty/game-empty';
 import { GameForm } from '../game-form/game-form';
+import { PackDialog } from '../pack-dialog/pack-dialog';
 import { injectKeptWhileNavigating } from '../../shared/kept-while-navigating';
 import { ProductCount } from '../../shared/product-count/product-count';
 
@@ -38,6 +39,7 @@ import { ProductCount } from '../../shared/product-count/product-count';
     GameForm,
     GameMark,
     Icon,
+    PackDialog,
     ProductCount,
     RouterLink,
     TranslatePipe,

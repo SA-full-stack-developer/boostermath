@@ -1,0 +1,68 @@
+@if (opening.current(); as current) {
+  @let isCutting = opening.phase() === 'cutting';
+  <dialog
+    #dialog
+    class="pack-dialog"
+    [class.pack-dialog--cutting]="isCutting"
+    aria-labelledby="pack-dialog-title"
+    aria-describedby="pack-dialog-hint"
+    (cancel)="cancel($event)"
+  >
+    <h2 class="pack-dialog__title" id="pack-dialog-title">{{ current.name }}</h2>
+    <p class="pack-dialog__hint" id="pack-dialog-hint">
+      {{ 'catalog.opening.hint' | translate }}
+    </p>
+    <button
+      #pack
+      type="button"
+      class="pack-dialog__pack"
+      autofocus
+      [attr.aria-label]="'catalog.opening.open' | translate"
+      aria-describedby="pack-dialog-hint"
+      [attr.aria-disabled]="isCutting"
+      [style.--cut-progress]="progress()"
+      (pointerdown)="press($event, pack)"
+      (pointermove)="slide($event, pack)"
+      (pointerup)="release($event, pack)"
+      (pointercancel)="drop()"
+      (click)="$event.detail === 0 && opening.cut()"
+    >
+      <span class="pack-dialog__card pack-dialog__card--left" aria-hidden="true"></span>
+      <span class="pack-dialog__card pack-dialog__card--right" aria-hidden="true"></span>
+      <span class="pack-dialog__card" aria-hidden="true"></span>
+      <app-pack-art
+        class="pack-dialog__half pack-dialog__half--top"
+        [expansion]="current.expansion"
+        [name]="current.name"
+        [isEager]="true"
+      />
+      <app-pack-art
+        class="pack-dialog__half pack-dialog__half--bottom"
+        [expansion]="current.expansion"
+        [name]="current.name"
+        [isEager]="true"
+        (animationend)="opening.finishCut()"
+      />
+      <svg class="pack-dialog__line" aria-hidden="true">
+        <line
+          class="pack-dialog__guide"
+          [attr.x1]="line.x1"
+          [attr.y1]="line.y1"
+          [attr.x2]="line.x2"
+          [attr.y2]="line.y2"
+        />
+        <line
+          class="pack-dialog__trace"
+          pathLength="1"
+          [attr.x1]="line.x1"
+          [attr.y1]="line.y1"
+          [attr.x2]="line.x2"
+          [attr.y2]="line.y2"
+        />
+      </svg>
+    </button>
+    <button type="button" class="button pack-dialog__cancel" (click)="opening.cancel()">
+      {{ 'common.form.cancel' | translate }}
+    </button>
+  </dialog>
+}

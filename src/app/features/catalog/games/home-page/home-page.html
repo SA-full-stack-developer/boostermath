@@ -58,6 +58,7 @@
               [expansion]="expansion"
               [isShort]="true"
               [isPriority]="$first"
+              [canOpen]="openable().has(expansion.id)"
             />
           </li>
         }
@@ -82,4 +83,5 @@
   <p>
     <a routerLink="/metodologia">{{ about.methodology }}</a>
   </p>
+  <app-pack-dialog />
 </main>
