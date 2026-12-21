@@ -203,7 +203,11 @@
         [outcome]="outcome()"
       />
     } @else {
-      <p>{{ 'catalog.expansion.empty' | translate }}</p>
+      <app-empty-state [message]="'catalog.expansion.empty' | translate" [steps]="emptySteps()">
+        <button type="button" class="button button--primary" (click)="isAdding.set(true)">
+          {{ 'catalog.expansion.emptyAction' | translate }}
+        </button>
+      </app-empty-state>
     }
     <div [appListFocus]="shownIds()">
       @if (found(); as source) {

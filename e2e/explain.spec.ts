@@ -13,9 +13,10 @@ test('AC11 AC12 explains the price per booster and dates the home in English', a
     /^\d{4}-\d{2}-\d{2}$/,
   );
   await expect(main.getByRole('heading', { level: 2 })).toHaveText([
+    'Choose a game',
+    'Pokémon expansions',
     'What the verdict means',
     'Limits',
-    'Choose a game',
   ]);
   await main.getByRole('link', { name: 'How it is calculated, in detail' }).click();
   await expect(page).toHaveURL('/metodologia');

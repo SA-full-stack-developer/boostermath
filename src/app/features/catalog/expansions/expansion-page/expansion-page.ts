@@ -18,6 +18,7 @@ import { splitObtained } from '@core/data/product/marks';
 import { productFacts } from '@core/data/product/product-filter';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { DICTIONARIES } from '@core/i18n/dictionaries';
+import { injectTexts } from '@core/i18n/inject-texts';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { expansionGraph } from '@core/seo/structured-data';
@@ -25,6 +26,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { Announcer } from '@shared/services/announcer/announcer';
@@ -56,6 +58,7 @@ const SUBTITLE = /\s*[(·].*$/;
     LoadErrorDialog,
     ConfirmDialog,
     DayPipe,
+    EmptyState,
     ExpansionForm,
     Icon,
     LimitField,
@@ -97,6 +100,7 @@ export class ExpansionPage {
     computation: () => new SaveOutcome(this._announcer),
   });
 
+  protected readonly emptySteps = injectTexts(({ catalog }) => catalog.expansion.emptySteps);
   protected readonly gameName = computed(() => this._catalog.findGame(this.game())?.name ?? '');
   private readonly _entry = injectKeptWhileNavigating(() =>
     this._catalog.findExpansion(this.game(), this.expansion()),

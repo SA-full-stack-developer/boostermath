@@ -73,6 +73,18 @@ describe('viewGames', () => {
     expect(first.expansions.map(({ name }) => name)).toEqual(['Edited', 'NEW']);
   });
 
+  it('ignores a logo edit that only repeats the former logo of the catalog', () => {
+    const catalog = {
+      ...CATALOG,
+      expansions: [{ ...expansion('old', 'g'), logo: 'new.webp', formerLogo: 'https://a.test/x' }],
+    };
+    const logo = (edited: string) =>
+      view({ expansionEdits: { old: { name: 'Mine', logo: edited } } }, catalog)[0].expansions[0];
+    expect(logo('https://a.test/x')).toMatchObject({ name: 'Mine', logo: 'new.webp' });
+    expect(logo('https://b.test/y')).toMatchObject({ logo: 'https://b.test/y' });
+    expect(logo('')).toMatchObject({ logo: '' });
+  });
+
   it('AC9 keeps the hidden games hidden, with their expansions', () => {
     expect(ids(view({ hiddenGames: ['g'], expansions: [info('a', 'g')] }))).toEqual([['h']]);
   });

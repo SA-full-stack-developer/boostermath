@@ -494,7 +494,7 @@ for (const { path, title: name, button, flag } of VIEWS) {
     ).toBeFocused();
     await expect(empty).toHaveCount(0);
     await mark(page, button, CHAOS).click();
-    await expect(headings(page)).toHaveCount(0);
+    await expect(headings(page).filter({ hasNotText: 'Sobre vacío' })).toHaveCount(0);
     await expect(empty).toContainText(`«${button}»`);
     await expect(title(page, name)).toBeFocused();
   });
@@ -586,7 +586,7 @@ test('AC13 drops a deleted own product from every view', async ({ page }) => {
   for (const { title: name } of VIEWS) {
     await header(page, name).click();
     await expect(title(page, name)).toBeVisible();
-    await expect(headings(page)).toHaveCount(0);
+    await expect(headings(page).filter({ hasNotText: 'Sobre vacío' })).toHaveCount(0);
   }
 });
 

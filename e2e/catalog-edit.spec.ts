@@ -1,5 +1,6 @@
 import { Page, expect, test as base } from '@playwright/test';
 import { mainNav, openPanel, panel } from './support/nav';
+import { gamePicker } from './support/home';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const BASE = 'http://localhost';
@@ -243,9 +244,9 @@ test.describe('games', () => {
     await open(page, '/juegos/pokemon/30-aniversario/');
     await expect(heading(page)).toHaveText('Página no encontrada');
     await open(page, '/');
-    await expect(page.getByRole('link', { name: /^Seguir con/ })).toHaveCount(0);
+    await expect(gamePicker(page).getByRole('button', { name: 'Pokémon' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Mostrar juegos ocultos (1)' }).click();
-    await expect(page.getByRole('link', { name: /^Seguir con/ })).toBeVisible();
+    await expect(gamePicker(page).getByRole('button', { name: 'Pokémon' })).toBeVisible();
     await open(page, '/juegos/pokemon/30-aniversario/');
     await expect(heading(page)).not.toHaveText('Página no encontrada');
   });

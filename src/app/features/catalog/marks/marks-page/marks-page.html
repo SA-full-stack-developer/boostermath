@@ -34,6 +34,10 @@
     }
   </div>
   @if (isEmpty()) {
-    <p>{{ texts().empty }}</p>
+    <app-empty-state [message]="texts().empty" [steps]="texts().steps">
+      <a class="button button--primary" routerLink="/">
+        {{ 'catalog.marks.emptyAction' | translate }}
+      </a>
+    </app-empty-state>
   }
 </main>

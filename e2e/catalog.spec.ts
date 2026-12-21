@@ -2,6 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test as base } from '@playwright/test';
 import { chooseLanguage, mainNav, openPanel, panel } from './support/nav';
 import { flipCard, productCard } from './support/card';
+import { openGamePage } from './support/home';
 
 const GAME = '/juegos/pokemon/';
 const EXPANSION = `${GAME}30-aniversario/`;
@@ -66,13 +67,13 @@ const FIELDS = { packs: 2, pvp: null, extras: [], origin: '', language: 'ES', da
 
 test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
   await open(page, '/');
-  await page.getByRole('main').getByRole('link', { name: 'Pokémon' }).click();
+  await openGamePage(page, 'Pokémon');
   await expect(heading(page)).toHaveText('Pokémon');
   const links = page.getByRole('main').getByRole('listitem').getByRole('link');
   await expect(links).toHaveCount(10);
   let total = 0;
   for (let index = 0; index < 10; index++) {
-    const name = await links.nth(index).locator('b').innerText();
+    const [name] = (await links.nth(index).innerText()).split('\n');
     await links.nth(index).click();
     await expect(heading(page)).toHaveText(name);
     total += await page.locator('app-product-item').count();
@@ -92,8 +93,7 @@ test('AC2 remembers the last expansion', async ({ page }) => {
     page.getByRole('main').getByRole('link').filter({ hasText: 'Última visitada' }),
   ).toContainText('30.º Aniversario');
   await open(page, '/');
-  await page.getByRole('link', { name: /^Seguir con Celebración 30/ }).click();
-  await expect(page).toHaveURL(/30-aniversario\/?$/);
+  await expect(page.getByRole('link', { name: /^Seguir con/ })).toHaveCount(0);
 });
 
 test('AC3 AC4 tells whether a price is worth it', async ({ page, errors }) => {

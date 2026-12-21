@@ -167,7 +167,7 @@ Referencia visual aprobada: el [prototipo](https://claude.ai/artifact/VgrQUp1exM
 ## Points to clarify
 
 - **suposición tomada** — El ajuste «Sin animaciones» va junto a tema e idioma (cabecera en ordenador, «Más» en móvil). *Base:* ahí están las preferencias. *Riesgo:* si se quiere junto a los sobres, cambia 4b.
-- **suposición tomada** — Los logos son los del catálogo, también los de otras webs, y solo se sustituyen por el nombre si fallan. *Base:* el usuario rellenará los logos. *Riesgo:* la portada pasa a pedir imágenes ajenas al entrar, que pueden tardar o caer.
+- **decidido (2026-12-21)** — Los logos del catálogo se guardan en la app; la portada no pide imágenes a otro dominio. Un logo que falla se sustituye por el nombre. (Usuario; antes era una suposición.)
 - **suposición tomada** — Límites de 150 KB, 2,5 s y 2 s. *Base:* el original pesa 1,3 MB y los umbrales de Core Web Vitals. *Riesgo:* si el sobre pierde calidad a ese peso, se sube.
 - **suposición tomada** — Los textos de los tres pasos los propone la implementación y los revisa el usuario en las capturas. *Base:* dependen de cada pantalla. *Riesgo:* cambios de texto al final.
 - **decisión diferida** — Cuántas expansiones mostrar cuando sean muchas.

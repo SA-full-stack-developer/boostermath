@@ -1,7 +1,7 @@
 ---
 type: progress
 title: Progreso — Revisión visual, trozo 4a (portada y pantallas vacías)
-description: Estado de la feature visual-review-home, entrega 4a — sesiones S-A (base y piezas) y S-B (portada y página del juego) hechas.
+description: Estado de la feature visual-review-home, entrega 4a — sesiones S-A y S-B hechas; S-C hecha.
 tags: [sdd, progress]
 topic: sdd
 slug: visual-review-home
@@ -13,7 +13,7 @@ Rama `feature/visual-review-home`. [Spec](../specs/visual-review-home.md) · [Pl
 
 ## Estado
 
-Sesiones S-A (T001, T002, T027, T003 a T008; commit b64042f) y S-B (T009, T010, T028, T011, T012, T013; sin commit) hechas el 2026-12-21. Siguiente: S-C. Las e2e que pasan por la portada quedan en rojo hasta el final de S-C (no se han ejecutado).
+Sesiones S-A (T001, T002, T027, T003 a T008; commit b64042f) y S-B (T009, T010, T028, T011, T012, T013; commit 6e69ce6) hechas el 2026-12-21. S-C (T014 a T019) hecha, sin commit. Siguiente: S-D.
 
 ## Tareas
 
@@ -34,6 +34,18 @@ Sesiones S-A (T001, T002, T027, T003 a T008; commit b64042f) y S-B (T009, T010, 
 | T011 | Vacíos de la portada | hecho (S-B): humo rojo y verde, retirado; `@defer` de `ExpansionForm` en `expansions/expansion-dialog`; `check:dup` 0 clones; `git grep --untracked` de restos sale 1 tras renombrar el título de una prueba de `game-choice.spec.ts` («first game» era falso positivo) |
 | T012 | Página del juego con sobres | hecho (S-B): humo rojo y verde, retirado; `game-page.spec.ts` sin cambios y verde; `git grep --untracked` sale 1 |
 | T013 | Prerender de la portada | hecho (S-B): `npm run build:site` verde; 10 enlaces de sobre distintos en `dist/boostermath/browser/index.html` (salida 0) |
+| T014 | Vacío de la expansión | hecho (S-C): humo e2e rojo y verde, retirado |
+| T015 | Vacío de Favoritos, Wishlist y Obtenidos | hecho (S-C): humo rojo y verde, retirado |
+| T016 | Vacío de noticias y `NewsForm.focus()` | hecho (S-C): humo rojo y verde, retirado |
+| T017 | `e2e/support/home.ts` y caminos | hecho (S-C): `gamePicker`, `chooseGame`, `openGamePage` (`packLink` sin uso todavía: lo añade T020 si lo necesita); el enlace de Megaevolución de `explain` no ha necesitado cambio |
+| T018 | A1, A2 y A3 | hecho (S-C): page-transitions, seo, catalog, catalog-edit y explain verdes |
+| T019 | Proyectos completos | hecho (S-C): `check:fast` 1.526 pruebas, `build`, e2e 575 y a11y 474 verdes |
+
+## Desbloqueo de T019 (decisiones del usuario, 2026-12-21)
+
+- **Logos guardados en la app:** los siete logos remotos están en `public/assets/expansiones/<id>.webp` (máximo 480 px de ancho, WebP 0,82, de 10 a 33 KB) y su `logo` apunta ahí. Sin cambio de `rev` (solo vuelve a sembrar hallazgos) ni de `updated` (los datos no cambian, solo dónde está la misma imagen). Los datos de la app antigua guardan el logo remoto como edición: cada JSON lleva `formerLogo` y una edición igual a él no cuenta (ADR-068).
+- **A4:** `marks.spec` AC9 y AC13 excluyen el título «Sobre vacío».
+- **Crear expansión desde la portada:** se queda como hoy (navega a la expansión).
 
 **Cierre de S-B:** `VITEST_MAX_WORKERS=2 npm run check:fast` verde (115 ficheros, 1.525 pruebas, 0 duplicados); `check:i18n` 598 claves; `package.json`, `package-lock.json` y `old/` sin cambios. E2E no ejecutadas.
 
@@ -53,11 +65,10 @@ Línea base (T001, antes de tocar código; móvil 412x823, CPU x4, red simulada;
 - **Proporción del sobre:** la caja con alfa > 0 mide (116, 0, 683, 1149), no (118, 10, 680, 1138): hay un halo casi transparente arriba. Se siguió el contrato del §2.6 (usar la medida), así que el activo es 400x673 y `$pack-ratio` y los `width`/`height` del `img` usan 673, no 669.
 - **`a.button` en `src/styles.scss`:** las acciones de vacío que son enlaces (T011) necesitan el alto mínimo y el texto centrado; antes no había ningún enlace con `.button`.
 - **Id del título de `EmptyState`:** fijo (`empty-state-title`), como `own-form-heading`; cada página muestra un solo bloque vacío.
-- **Aún sin uso:** `EmptyState`, `BoosterPack`, `injectGameChoice`, `.booster-list` y las claves nuevas se conectan en S-B y S-C.
 
 ## Notas de S-B
 
 - **Done-check de T013:** con `node -e`, el shim de Volta en Windows se come el `^` del argumento (`[^\"]` llega como `["]`) y da 0. El mismo código por entrada estándar da 10.
-- **Alta de expansión desde la portada:** `ExpansionForm` lleva a la página de la expansión nueva al guardar, como hoy en la página del juego; no se ha cambiado. El sobre se ve en la portada al volver atrás. El plan §2.1 dice «aparece como sobre y el juego sigue elegido»: a confirmar antes de T020.
+- **Alta de expansión desde la portada (resuelto, se queda así):** `ExpansionForm` lleva a la página de la expansión nueva al guardar, como hoy en la página del juego; no se ha cambiado. El sobre se ve en la portada al volver atrás. El plan §2.1 dice «aparece como sobre y el juego sigue elegido»: a confirmar antes de T020.
 - **Portada sin juegos:** el bloque vacío no se pinta mientras carga ni si el catálogo ha fallado (ya hay aviso propio).
 - **`GamePicker.chosen`** es `model.required<string>()`: la portada solo pinta el selector cuando hay juego elegido.

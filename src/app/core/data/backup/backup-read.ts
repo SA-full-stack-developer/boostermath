@@ -1,4 +1,4 @@
-import { viewExpansions } from '@core/data/library/library-view';
+import { viewExpansions, withoutFormerLogo } from '@core/data/library/library-view';
 import { changedFields } from '@core/data/product/product';
 import { PUBLISHED_RATES, RATE_CURRENCIES } from '@core/data/rates/rates';
 import { convertLegacy } from '@core/migration/convert-legacy';
@@ -22,7 +22,7 @@ const parse = (text: string): unknown => {
 const catalogEdits = (edits: BackupFile['expansionEdits'], { expansions }: Catalog) =>
   Object.fromEntries(
     expansions.flatMap((expansion) => {
-      const changed = changedFields(edits[expansion.id] ?? {}, expansion);
+      const changed = changedFields(withoutFormerLogo(expansion, edits[expansion.id]), expansion);
       return Object.keys(changed).length ? [[expansion.id, changed]] : [];
     }),
   );

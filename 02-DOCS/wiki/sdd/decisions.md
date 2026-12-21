@@ -85,6 +85,7 @@ actualizado: 2026-12-13
 | ADR-065 | Armazón en `src/app/shell/` y paneles de navegación con un `<dialog>` modal o no modal según el ancho | aprobada |
 | ADR-066 | Carta de producto con dos caras en el DOM e `inert`, modal de hallazgos con edición en el sitio y X de cierre en `FormModal` | aceptada |
 | ADR-067 | Portada con juego elegido en el estado del historial, sobres `BoosterPack` y bloque `EmptyState` | aceptada |
+| ADR-068 | Logos del catálogo dentro de la app y `formerLogo` para las ediciones que repetían el antiguo | aceptada |
 
 ---
 
@@ -1178,6 +1179,20 @@ actualizado: 2026-12-13
 **Consecuencias:** desaparece «Seguir con» de la portada; el juego deja de ser un enlace de la portada (se elige con un botón y se va a su página con «Ir a la página de…»). Una recarga con un juego propio elegido repinta los sobres al hidratar.
 
 **Alternativas:** `?juego=` en la URL (direcciones nuevas y salto al hidratar); `localStorage`/`sessionStorage` (una entrada nueva no elegiría el primero); enlaces a la página del juego como selector (sale de la portada, contra P1).
+
+---
+
+## ADR-068 — Logos del catálogo dentro de la app y `formerLogo` para las ediciones que repetían el antiguo
+
+**Estado:** aprobada (2026-12-21) por el usuario la parte de guardar los logos; `formerLogo`, decisión de implementación.
+
+**Contexto:** la portada pinta los sobres y pedía logos a otros dominios. Además, los datos traídos de la app antigua guardan en `expansionEdits` la dirección remota del logo aunque el usuario no la cambiara, y esa edición taparía el fichero local.
+
+**Decisión:** los logos viven en `public/assets/expansiones/<id>.webp`. Cada expansión cuyo logo se movió lleva `formerLogo` con la dirección anterior; una edición de logo igual a ella no cuenta (vista del catálogo e importación de ficheros antiguos). Los datos guardados no se reescriben. Sin cambio de `rev` ni de `updated`.
+
+**Consecuencias:** quien cambió el logo por otra dirección conserva la suya. Un logo que se mueva en el futuro y ya tenga `formerLogo` necesitará admitir varios.
+
+**Alternativas:** reescribir `localStorage` (toca datos guardados); comparar por nombre de dominio (borraría ediciones del usuario).
 
 ---
 

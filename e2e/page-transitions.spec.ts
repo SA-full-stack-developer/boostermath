@@ -1,4 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
+import { openGamePage } from './support/home';
 
 declare global {
   interface Window {
@@ -45,7 +46,7 @@ const open = async (page: Page, path: string) => {
   await page.waitForLoadState('networkidle');
 };
 const openGame = async (page: Page) => {
-  await page.getByRole('main').getByRole('link', { name: 'Pokémon' }).click();
+  await openGamePage(page, 'Pokémon');
   await expect(heading(page)).toHaveText('Pokémon');
 };
 

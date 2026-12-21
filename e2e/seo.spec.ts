@@ -9,6 +9,7 @@ import {
   openSeeded,
   test,
 } from './support/backup';
+import { chooseGame, openGamePage } from './support/home';
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const data = (page: Page) => page.locator('script[type="application/ld+json"]');
@@ -48,7 +49,8 @@ test('leaves no metadata on a private view and restores it once on a public one'
 test('hides an own game and an own expansion, without structured data', async ({ page }) => {
   await openSeeded(page, '/', { [LIBRARY_KEY]: SEED[LIBRARY_KEY] });
   await expectPublicHome(page);
-  await page.getByRole('main').getByRole('link', { name: 'Mi juego' }).first().click();
+  await chooseGame(page, 'Mi juego');
+  await openGamePage(page, 'Mi juego');
   await expectHidden(page, 'Mi juego');
   await page
     .getByRole('main')
