@@ -25,6 +25,8 @@ import {
   library,
 } from './support/packs';
 
+test.use({ reducedMotion: 'reduce' });
+
 const POKEMON_EXPANSIONS = 10;
 const FIRST_HEADING = 'Celebración 30';
 const gameButton = (page: Page, name: string) => gamePicker(page).getByRole('button', { name });

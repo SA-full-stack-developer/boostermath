@@ -12,7 +12,7 @@ status: approved
 
 # Spec — Revisión visual, trozo 4: portada y pantallas vacías
 
-> Slug: `visual-review-home` · Status: aprobada por el usuario el 2026-12-21 (clarify hecho, P1 y P2 resueltas); plan de la entrega 4a en [plans/visual-review-home](../plans/visual-review-home.md) · Created: 2026-12-21 · Prototipo aprobado por el usuario: [artefacto privado](https://claude.ai/artifact/VgrQUp1exMZM9Zsjrh7Tvq)
+> Slug: `visual-review-home` · Status: aprobada por el usuario el 2026-12-21 (clarify hecho, P1 y P2 resueltas); plan de la entrega 4a en [plans/visual-review-home](../plans/visual-review-home.md) y de la 4b en [plans/visual-review-open](../plans/visual-review-open.md) · Created: 2026-12-21 · Prototipo aprobado por el usuario: [artefacto privado](https://claude.ai/artifact/VgrQUp1exMZM9Zsjrh7Tvq)
 > Inherits: [spec madre `visual-review`](visual-review.md) (trozo 4 de 5), [trozo 3](visual-review-product.md), [constitution](../constitution.md), ADR-064 (identidad A · Sobre).
 
 ## Problem & why
@@ -173,6 +173,9 @@ Referencia visual aprobada: el [prototipo](https://claude.ai/artifact/VgrQUp1exM
 - **decisión diferida** — Cuántas expansiones mostrar cuando sean muchas.
 
 ## Clarifications
+
+- **2026-12-21 — 4b, alcance de «Sin animaciones».** Apaga todas las animaciones: apertura y reparto, fundido entre páginas y giro de la carta. (Usuario.)
+- **2026-12-21 — 4b, dónde se abre el sobre.** En la portada y en la página del juego. Plan de 4b y ADR-070 aprobados. (Usuario.)
 
 - **2026-12-21 — P1. ¿Qué pasa al elegir otro juego?** Cambian los sobres sin salir de la portada; la página de cada juego se mantiene para gestionarlo, con los mismos sobres, y la portada enlaza a ella. *Motivo:* elegir es inmediato y la gestión no se mueve. (Usuario.)
 - **2026-12-21 — P2. ¿Qué pantallas llevan el bloque «sobre vacío» con tres pasos?** Favoritos, Wishlist, Obtenidos, juego sin expansiones, expansión sin productos, portada sin juegos y noticias sin webs. Hallazgos sigue como línea; calendario va al trozo 5. (Usuario.)

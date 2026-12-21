@@ -99,6 +99,7 @@ test('restores the scroll when going back', async ({ page }) => {
   const position = await page.evaluate(() => scrollY);
   expect(position).toBeGreaterThan(0);
   await links.last().click();
+  await page.getByRole('button', { name: 'Abrir el sobre' }).press('Enter');
   await expect(page.getByRole('link', { name: 'Todas las expansiones de Pokémon' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.goBack();

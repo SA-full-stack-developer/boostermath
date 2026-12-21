@@ -18,6 +18,7 @@ export type IconName =
   | 'wrench'
   | 'chevron-down'
   | 'moon'
+  | 'zap-off'
   | 'square-plus'
   | 'ellipsis'
   | 'rotate-cw';

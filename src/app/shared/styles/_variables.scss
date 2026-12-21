@@ -13,3 +13,8 @@ $pack-gap-row: 1.25rem;
 $breakpoint-pack-four: 47.5rem;
 $breakpoint-pack-five: 68.75rem;
 $pack-ratio: math.div(400, 673);
+$pack-dialog-width: min(80vw, 22rem, $pack-ratio * 62vh);
+$pack-cut-duration: 450ms;
+$deal-duration: 450ms;
+$deal-step: 50ms;
+$deal-max-order: 11;

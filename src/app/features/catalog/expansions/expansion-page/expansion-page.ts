@@ -1,5 +1,6 @@
 import {
   Component,
+  DOCUMENT,
   afterRenderEffect,
   computed,
   effect,
@@ -39,6 +40,7 @@ import { CatalogEditor } from '../../shared/catalog-editor';
 import { injectExpansionBackup } from '../expansion-backup';
 import { heldWhileModalOpen } from '../../shared/held-while-modal-open';
 import { injectKeptWhileNavigating } from '../../shared/kept-while-navigating';
+import { PackOpening } from '../../shared/pack-opening';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
 import { ListFocus } from '../../shared/list-focus';
@@ -50,6 +52,7 @@ import { ProductRows } from '../../shared/product-rows';
 import { UnsavedNotice } from '../../shared/unsaved-notice/unsaved-notice';
 
 const SUBTITLE = /\s*[(·].*$/;
+const DEAL_TIMEOUT = 2000;
 
 @Component({
   selector: 'app-expansion-page',
@@ -90,11 +93,17 @@ export class ExpansionPage {
   protected readonly editor = inject(CatalogEditor);
   private readonly _productRows = inject(ProductRows);
   private readonly _announcer = inject(Announcer);
+  private readonly _opening = inject(PackOpening);
+  private readonly _document = inject(DOCUMENT);
 
   protected readonly dialog = signal<'edit' | 'restore' | 'remove' | null>(null);
   protected readonly isAdding = signal(false);
   protected readonly createdId = signal<string | null>(null);
   protected readonly firstFindingId = signal<string | null>(null);
+  protected readonly isDealing = linkedSignal({
+    source: this.expansion,
+    computation: (expansion) => this._opening.takeDeal(this.game(), expansion),
+  });
   protected readonly outcome = linkedSignal({
     source: this.expansion,
     computation: () => new SaveOutcome(this._announcer),
@@ -144,8 +153,8 @@ export class ExpansionPage {
   protected readonly blocks = computed(() => {
     const { pending, obtained } = splitObtained(this._shownRows());
     return [
-      { isObtained: false, rows: pending },
-      { isObtained: true, rows: obtained },
+      { isObtained: false, rows: pending, offset: 0 },
+      { isObtained: true, rows: obtained, offset: pending.length },
     ].filter(({ rows }) => rows.length > 0);
   });
   protected readonly backup = injectExpansionBackup(
@@ -157,6 +166,18 @@ export class ExpansionPage {
 
   constructor() {
     effect(() => this._describe());
+    effect((onCleanup) => {
+      if (!this.isDealing()) return;
+      const end = () => this.isDealing.set(false);
+      const timeout = setTimeout(end, DEAL_TIMEOUT);
+      this._document.addEventListener('pointerdown', end, true);
+      this._document.addEventListener('keydown', end, true);
+      onCleanup(() => {
+        clearTimeout(timeout);
+        this._document.removeEventListener('pointerdown', end, true);
+        this._document.removeEventListener('keydown', end, true);
+      });
+    });
     afterRenderEffect(() => {
       const found = this.found();
       if (found) untracked(() => this._remember(found.gameId, found.id));
@@ -166,6 +187,10 @@ export class ExpansionPage {
   protected saveLimits(limits: { ideal?: number; max?: number }) {
     const data = this._data();
     data.save({ ...data.value(), ...limits });
+  }
+
+  protected endDeal({ target, currentTarget }: Event) {
+    if (target === currentTarget) this.isDealing.set(false);
   }
 
   protected showCreated(id: string) {

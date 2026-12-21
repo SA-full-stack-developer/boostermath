@@ -1,7 +1,8 @@
 import { Page, expect } from '@playwright/test';
 import { SEED, openSeeded, test } from './support/backup';
-import { gamePicker } from './support/home';
+import { gamePicker, packLink } from './support/home';
 import { closePanel, openPanel } from './support/nav';
+import { cancelButton, motionButton, openPack, openingDialog } from './support/opening';
 import { FIRST, OWN_GAME, library } from './support/packs';
 import { SCREENS, THEMES, VERDICTS, openScreen, useTheme } from './support/visual';
 
@@ -360,6 +361,64 @@ for (const theme of THEMES) {
       );
       expect(borders).toHaveLength(1);
       expect(weak(borders)).toEqual([]);
+    });
+  });
+}
+
+const overPage = (page: Page) =>
+  openingDialog(page).evaluate((dialog) => {
+    const channelsOf = (color: string) => (color.match(/[\d.]+/g) ?? []).map(Number);
+    const [red, green, blue, alpha] = channelsOf(getComputedStyle(dialog).backgroundColor);
+    const behind = channelsOf(getComputedStyle(document.body).backgroundColor);
+    const mixed = [red, green, blue].map((value, index) =>
+      Math.round(value * alpha + behind[index] * (1 - alpha)),
+    );
+    return `rgb(${mixed.join(', ')})`;
+  });
+
+for (const theme of THEMES) {
+  test.describe(`apertura en tema ${theme}`, () => {
+    test.use({ reducedMotion: 'no-preference' });
+
+    test(`el ajuste sin animaciones llega a ${MIN_RATIO}:1 apagado y encendido`, async ({
+      page,
+    }) => {
+      await useTheme(page, theme);
+      await openSeeded(page, '/calendar', SEED);
+      const borders = async () =>
+        (await collectSides(page)).filter(({ control }) => control.includes('Sin animaciones'));
+      const off = await borders();
+      await motionButton(page).click();
+      await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
+      const on = await borders();
+      expect(off).not.toEqual([]);
+      expect(on).not.toEqual([]);
+      expect(weak([...off, ...on])).toEqual([]);
+    });
+
+    test(`«Cancelar» se ve sobre el velo`, async ({ page }) => {
+      await useTheme(page, theme);
+      await openSeeded(page, '/', {});
+      await openPack(page, packLink(page, FIRST));
+      await page.keyboard.press('Tab');
+      await expect(cancelButton(page)).toBeFocused();
+      const { color, background, border, outline } = await cancelButton(page).evaluate(
+        (element) => {
+          const style = getComputedStyle(element);
+          return {
+            color: style.color,
+            background: style.backgroundColor,
+            border: style.borderTopColor,
+            outline: style.outlineColor,
+          };
+        },
+      );
+      const veil = await overPage(page);
+      expect(ratio(color, background)).toBeGreaterThanOrEqual(MIN_TEXT_RATIO);
+      expect(Math.max(ratio(background, veil), ratio(border, veil))).toBeGreaterThanOrEqual(
+        MIN_RATIO,
+      );
+      expect(ratio(outline, veil)).toBeGreaterThanOrEqual(MIN_RATIO);
     });
   });
 }

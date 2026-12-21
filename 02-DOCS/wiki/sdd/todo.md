@@ -296,6 +296,12 @@ actualizado: 2026-12-12
 - [x] Agrupar `features/catalog` en `games/`, `expansions/`, `products/`, `findings/`, `marks/` y `shared/`; comprobar antes quién importa cada fichero; `npm run check` y actualizar arquitectura §2 `[ADAPTAR]`
 - [x] Desde entonces, todo lo nuevo se agrupa por tema (arquitectura §2) `[ADAPTAR]`
 
+### 1.14 quater Optimizar peso antes de la versión final
+
+> Pedida el 2026-12-21, al subir el aviso del paquete inicial de 500 a 505 kB en la entrega 4b. Va antes de dar la app por terminada.
+
+- [ ] Medir el paquete inicial y las imágenes; pasar a WebP las que pesen de más y recortar código para volver a 500 kB o menos `[ADAPTAR]`
+
 ### 1.15 PWA y entrega
 
 - [ ] Manifest e iconos `[CREAR]`

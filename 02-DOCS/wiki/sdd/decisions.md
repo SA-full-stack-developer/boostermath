@@ -87,6 +87,7 @@ actualizado: 2026-12-13
 | ADR-067 | Portada con juego elegido en el estado del historial, sobres `BoosterPack` y bloque `EmptyState` | aceptada |
 | ADR-068 | Logos del catálogo dentro de la app y `formerLogo` para las ediciones que repetían el antiguo | aceptada |
 | ADR-069 | Nombre corto opcional del catálogo (`shortName`) para los sobres de la portada | aprobada |
+| ADR-070 | Apertura del sobre en un `<dialog>` con entrada propia en el historial, reparto avisado en memoria y ajuste «Sin animaciones» en `boostermath.v2.motion` | aceptada |
 
 ---
 
@@ -1208,6 +1209,26 @@ actualizado: 2026-12-13
 **Consecuencias:** una expansión sin el campo muestra su nombre completo. Sin traducción, como el nombre.
 
 **Alternativas:** recortar el nombre por reglas (falla con nombres nuevos); guardarlo en los datos del usuario (exigiría migrar).
+
+---
+
+## ADR-070 — Apertura del sobre en un `<dialog>` con entrada propia en el historial, reparto avisado en memoria y ajuste «Sin animaciones» en `boostermath.v2.motion`
+
+**Estado:** aceptada (2026-12-21), aprobada por el usuario con el [plan](plans/visual-review-open.md) de la entrega 4b de `visual-review-home` (D1–D7). «Sin animaciones» apaga todas: apertura, fundido entre páginas y giro de la carta.
+
+**Contexto:** la [spec](specs/visual-review-home.md) (4b) pide que tocar un sobre lo agrande sobre la pantalla de partida, que «atrás» lo cancele y devuelva el foco al sobre, que la apertura se vea cada vez que se entra desde un sobre y nunca por enlace, recarga o «atrás», y un ajuste «Sin animaciones» que sigue al sistema hasta que la persona elige. Sin rutas ni dependencias nuevas; los sobres siguen siendo enlaces reales.
+
+**Decisión:**
+- El sobre agrandado es un `<dialog>` modal nativo (`PackDialog`, uno por página) sobre la página de partida. `BoosterPack` se queda con el clic simple en fase de captura antes que `RouterLink`, solo si la expansión tiene productos y no hay «Sin animaciones»; el clic con modificador o con el botón central navega como siempre.
+- Abrir añade una entrada con `Location.go` a la misma URL, mezclando `packOpen` con el estado actual (sin perder `navigationId`, `ɵrouterPageId` ni `game`). «Atrás» la quita y cierra; cancelar llama a `Location.back()`; cortar navega con `replaceUrl`.
+- Cerrar sin cortar sigue un orden fijo: `dialog.close()`, estado a cero y foco al enlace del sobre (con el diálogo modal abierto el enlace está inerte y `focus()` no hace nada). El router salta el `popstate` a la misma URL pero su `RouterScroller` lleva la página arriba; `PackOpening` guarda la posición al abrir y la repone tras el evento `Scroll` del router, en una microtarea. Comprobado en Chromium el 2026-12-21 (sin fotograma a 0). Al cortar, el diálogo sigue hasta que termina la navegación.
+- `BoosterPack` solo intercepta si hay un `PackDialog` creado (`PackOpening.isReady()`); así, si el diálogo va con `@defer (on idle)` y aún no ha cargado o falla, el sobre navega como enlace.
+- El aviso de reparto lo guarda `PackOpening` (`features/catalog/shared`) en memoria y lo lee una sola vez `ExpansionPage`. No va en la URL ni en `history.state`.
+- El ajuste vive en `boostermath.v2.motion` (`'system' | 'reduced' | 'full'`), abierto por `MotionService` (`core/motion`). `MotionService` pone `data-motion="reduced"` en `<html>` y el fundido de página y el giro de la carta dejan de mirar `prefers-reduced-motion` directamente.
+
+**Consecuencias:** las e2e que pulsan sobres para navegar corren con «menos movimiento» del sistema o cortan el sobre (B1–B9 del plan, aprobadas). La reposición del desplazamiento depende de que el router emita `Scroll` para `NavigationSkipped`; se revisa al subir de versión de Angular. La página de cookies nombra el ajuste. Una recarga con el diálogo abierto deja una entrada repetida de la portada en el historial.
+
+**Alternativas:** parámetro `?abrir=` o ruta propia (dirección nueva; repetiría la apertura al recargar); aviso de reparto en `history.state` o `NavigationExtras.state` (vuelve con la recarga y con «atrás»); diálogo dentro de la página de la expansión (la expansión ya estaría a la vista); `@angular/animations` (dependencia de más; CSS basta); el ajuste dentro de `boostermath.v2.preferences` (exigiría subir su versión).
 
 ---
 

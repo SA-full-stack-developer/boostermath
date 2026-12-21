@@ -4,14 +4,16 @@
   @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
 }
 
-.preferences__theme {
+.preferences__theme,
+.preferences__motion {
   @include mixins.flex($gap: var(--space-small), $align: center, $justify: center);
 
   position: relative;
   min-width: var(--control-height);
 }
 
-.preferences__theme[aria-pressed='false'] .preferences__check {
+.preferences__theme[aria-pressed='false'] .preferences__check,
+.preferences__motion[aria-pressed='false'] .preferences__check {
   display: none;
 }
 

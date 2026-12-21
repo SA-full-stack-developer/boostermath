@@ -209,9 +209,14 @@
         </button>
       </app-empty-state>
     }
-    <div [appListFocus]="shownIds()">
+    <div
+      class="expansion-page__deck"
+      [class.expansion-page__deck--dealing]="isDealing()"
+      [appListFocus]="shownIds()"
+    >
       @if (found(); as source) {
         @for (block of blocks(); track block.isObtained) {
+          @let isLastBlock = $last;
           @if (block.isObtained) {
             <h2 class="product-list__title">
               {{ 'catalog.marks.obtained.title' | translate }}
@@ -219,7 +224,11 @@
           }
           <ul class="product-list">
             @for (row of block.rows; track row.product.id) {
-              <li class="product-list__item">
+              <li
+                class="product-list__item"
+                [style.--deal-order]="block.offset + $index"
+                (animationend)="isLastBlock && $last && endDeal($event)"
+              >
                 <app-product-panel
                   [expansion]="source"
                   [row]="row"

@@ -120,6 +120,10 @@ Seis commits de trabajo más los del cierre (`e83fb18` y el de documentación) s
 - Firefox, Safari y la revisión visual a ojo no se han hecho; queda anotado en la verificación.
 - Al borrar una expansión con productos propios, la página que se va muestra «todavía no tiene productos» hasta llegar al destino. Aceptado en el cierre.
 
+## Vigilar al subir de versión (2026-12-21)
+
+- `PackOpening` (apertura del sobre) repone el desplazamiento tras el evento `Scroll` que el router emite después de un `NavigationSkipped` (`popstate` a la misma URL). Si una versión deja de emitirlo, la suscripción se suelta en 1 s; si lo retrasa, lo detecta la prueba 4b-3 de `pack-opening.spec.ts` (plan `visual-review-open` §2.4).
+
 ## Fuentes
 
 - <https://github.com/angular/angular/blob/main/CHANGELOG.md>

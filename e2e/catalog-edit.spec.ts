@@ -294,6 +294,7 @@ test.describe('expansions', () => {
   });
 
   test('AC3 edits a catalog expansion and restores it', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page, POKEMON_30);
     await expect(page.getByRole('button', { name: 'Restaurar' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Borrar expansión' })).toHaveCount(0);

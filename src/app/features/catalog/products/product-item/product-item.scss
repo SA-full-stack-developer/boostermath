@@ -27,7 +27,7 @@ $edge: max(4px, 2.5cqw);
   transition: transform 0.65s cubic-bezier(0.3, 0.7, 0.2, 1);
   transform-style: preserve-3d;
 
-  @media (prefers-reduced-motion: reduce) {
+  @include mixins.reduced-motion {
     transition: none;
   }
 }

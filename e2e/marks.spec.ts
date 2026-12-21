@@ -64,6 +64,7 @@ const expectPressed = async (page: Page, isPressed: boolean) => {
 };
 
 test('AC1 keeps the three marks after reloading and changing expansion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, POKEMON_30);
   await expectPressed(page, false);
   for (const name of BUTTONS) await mark(page, name).click();

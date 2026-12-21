@@ -2,13 +2,17 @@ import { Page, expect } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { CATALOG_PAGE, open, test } from './support/backup';
 import { flipCard, unflipCard } from './support/card';
-import { packLinks } from './support/home';
+import { packLink, packLinks } from './support/home';
 import { closePanel, openPanel } from './support/nav';
+import { cardAnimations, deals, packButton, recordAnimations } from './support/opening';
+import { heading } from './support/own-list';
+import { FIRST, FIRST_FULL } from './support/packs';
 
 const REPORT = 'test-results/perf.json';
 const MAX_LCP = 2500;
 const MAX_CLS = 0.1;
 const MAX_INP = 200;
+const MAX_HOME_LCP = 1332;
 const MAX_PACK_BYTES = 153_600;
 const LOGOS = 9;
 const PAGES = ['/', '/juegos/pokemon/', CATALOG_PAGE, '/calculadora/', '/metodologia/'];
@@ -96,6 +100,23 @@ test('answers a tap on a product on a phone', async ({ page }) => {
   expect(vitals.lcp).toBeGreaterThan(0);
   expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(MAX_LCP);
   expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
+  expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
+});
+
+test('opens a pack fast and deals without shifting on a phone', async ({ page }) => {
+  await recordAnimations(page);
+  const vitals = await measure(page, '/', async (target) => {
+    await packLink(target, FIRST).tap();
+    await packButton(target).tap();
+    await expect(heading(target)).toHaveText(FIRST_FULL);
+    await expect.poll(() => deals(target)).toBeGreaterThan(0);
+    await expect.poll(() => cardAnimations(target)).toBe(0);
+  });
+  report('/#opening', vitals);
+  expect(vitals.lcp).toBeGreaterThan(0);
+  expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(MAX_HOME_LCP);
+  expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
+  expect(vitals.inp).toBeGreaterThan(0);
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
 });
 

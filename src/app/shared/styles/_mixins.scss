@@ -64,6 +64,12 @@
   }
 }
 
+@mixin reduced-motion {
+  :host-context([data-motion='reduced']) & {
+    @content;
+  }
+}
+
 @mixin from-medium {
   @media (min-width: variables.$breakpoint-medium) {
     @content;

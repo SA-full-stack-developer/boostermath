@@ -165,6 +165,7 @@ test('AC19 a view changes language without reloading and keeps the names', async
 });
 
 test('AC19 the empty views and the sheet title follow the language', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/obtained', {});
   await expect(page.getByText('Todavía no tienes productos obtenidos.')).toBeVisible();
   await english(page);
