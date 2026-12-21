@@ -1,0 +1,24 @@
+@let name = (isShort() && expansion().shortName) || expansion().name;
+<a class="booster-pack" [routerLink]="['/juegos', gameId(), expansion().id]">
+  <span class="booster-pack__art">
+    <img
+      class="booster-pack__image"
+      src="/booster.webp"
+      width="400"
+      height="673"
+      alt=""
+      decoding="async"
+      draggable="false"
+      [attr.fetchpriority]="isPriority() ? 'high' : null"
+    />
+    <span class="booster-pack__hole">
+      @if (isNear() || !expansion().logo) {
+        <app-picture class="booster-pack__logo" [sources]="[expansion().logo ?? '']">
+          <span class="booster-pack__fallback" aria-hidden="true">{{ name }}</span>
+        </app-picture>
+      }
+    </span>
+  </span>
+  <b class="booster-pack__name">{{ name }}</b>
+  <ng-content />
+</a>

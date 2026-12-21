@@ -6,7 +6,9 @@ import { productFacts } from '@core/data/product/product-filter';
 import { injectTexts } from '@core/i18n/inject-texts';
 import { LanguageService } from '@core/i18n/language.service';
 import { injectHiddenPage } from '@core/seo/inject-hidden-page';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { heldWhileModalOpen } from '../../shared/held-while-modal-open';
@@ -19,7 +21,16 @@ import { UnsavedNotice } from '../../shared/unsaved-notice/unsaved-notice';
 
 @Component({
   selector: 'app-marks-page',
-  imports: [ListFocus, ProductFilter, ProductPanel, SaveNotice, TranslatePipe, UnsavedNotice],
+  imports: [
+    EmptyState,
+    ListFocus,
+    ProductFilter,
+    ProductPanel,
+    RouterLink,
+    SaveNotice,
+    TranslatePipe,
+    UnsavedNotice,
+  ],
   templateUrl: './marks-page.html',
 })
 export class MarksPage {

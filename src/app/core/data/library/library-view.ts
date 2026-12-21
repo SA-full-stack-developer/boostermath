@@ -12,12 +12,25 @@ export const releaseDay = ({ releases }: ExpansionInfo) => {
   return isDay(date) ? date : '';
 };
 
+export const withoutFormerLogo = (
+  { formerLogo }: CatalogExpansion,
+  edit: Library['expansionEdits'][string] = {},
+) => {
+  const { logo, ...rest } = edit;
+  return logo && logo === formerLogo ? rest : edit;
+};
+
+const withEdit = (expansion: CatalogExpansion, edit?: Library['expansionEdits'][string]) => {
+  const changes = withoutFormerLogo(expansion, edit);
+  const isRenamed = !!changes.name && changes.name !== expansion.name;
+  return { ...expansion, ...changes, shortName: isRenamed ? undefined : expansion.shortName };
+};
+
 export const viewExpansions = ({ expansions }: Pick<Catalog, 'expansions'>, library: Library) => {
   const expansionIds = new Set(expansions.map(({ id }) => id));
   return [
     ...expansions.map((expansion) => ({
-      ...expansion,
-      ...library.expansionEdits[expansion.id],
+      ...withEdit(expansion, library.expansionEdits[expansion.id]),
       isOwn: false,
     })),
     ...library.expansions

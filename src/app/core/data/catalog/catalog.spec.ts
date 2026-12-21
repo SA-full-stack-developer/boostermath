@@ -10,6 +10,12 @@ describe('readExpansion', () => {
   it('leaves the date empty when the file has none', () => {
     expect(readExpansion(RAW, 'pokemon')?.updated).toBe('');
   });
+
+  it('reads the short name, which only some files have', () => {
+    expect(readExpansion({ ...RAW, shortName: 'B' }, 'pokemon')?.shortName).toBe('B');
+    expect(readExpansion(RAW, 'pokemon')?.shortName).toBeUndefined();
+    expect(readExpansion({ ...RAW, shortName: 1 }, 'pokemon')).toBeNull();
+  });
 });
 
 describe('latestUpdate', () => {

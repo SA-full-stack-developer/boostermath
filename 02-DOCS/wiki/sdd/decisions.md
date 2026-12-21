@@ -84,6 +84,9 @@ actualizado: 2026-12-13
 | ADR-064 | Identidad visual A · Sobre: paleta verde, letra de títulos autoalojada e iconos Lucide en plantilla | aprobada |
 | ADR-065 | Armazón en `src/app/shell/` y paneles de navegación con un `<dialog>` modal o no modal según el ancho | aprobada |
 | ADR-066 | Carta de producto con dos caras en el DOM e `inert`, modal de hallazgos con edición en el sitio y X de cierre en `FormModal` | aceptada |
+| ADR-067 | Portada con juego elegido en el estado del historial, sobres `BoosterPack` y bloque `EmptyState` | aceptada |
+| ADR-068 | Logos del catálogo dentro de la app y `formerLogo` para las ediciones que repetían el antiguo | aceptada |
+| ADR-069 | Nombre corto opcional del catálogo (`shortName`) para los sobres de la portada | aprobada |
 
 ---
 
@@ -1159,6 +1162,52 @@ actualizado: 2026-12-13
 **Consecuencias:** las e2e que abrían «Detalles» o «Hallazgos (N)» giran la carta o abren el modal (`e2e/support/card.ts`). Desaparecen «Detalles», «Ver todos» y los botones de texto «Cerrar». `FormModal` decide el foco cuando se cierra un diálogo apilado sobre otro.
 
 **Alternativas:** pintar solo la cara visible con `@if` (rompe el giro, el foco y el campo de precio); apilar las caras en una celda para que mande la más alta (cartas mucho más altas); `FindingForm` como modal encima del modal de hallazgos (no es «en el sitio» y apila dos formularios).
+
+---
+
+## ADR-067 — Portada con juego elegido en el estado del historial, sobres `BoosterPack` y bloque `EmptyState`
+
+**Estado:** aceptada por el usuario el 2026-12-21 (D1–D6), con el [plan](plans/visual-review-home.md) de `visual-review-home` (trozo 4a de `visual-review`).
+
+**Contexto:** la [spec](specs/visual-review-home.md) pide elegir juego en la portada sin salir de ella, que «atrás» deje elegido el juego del que se venía y que una entrada nueva elija el primero; las expansiones se ven como sobres en la portada y en la página del juego, y siete pantallas sin datos llevan un bloque «sobre vacío» con tres pasos. Sin rutas nuevas ni dependencias.
+
+**Decisión:**
+- El juego elegido se guarda en `history.state.game` con `Location.replaceState`, mezclado con el estado del router (sin borrar `navigationId` ni `ɵrouterPageId`). No va en la URL ni en `localStorage`. Si cambia la lista de juegos, se conserva la elección mientras siga visible.
+- El sobre es `BoosterPack` (`features/catalog/games/booster-pack`), un enlace real a la expansión; pinta el logo solo cuando se acerca a la pantalla (`IntersectionObserver`), porque `loading="lazy"` pide demasiado pronto. La rejilla es el bloque global `.booster-list` de `src/styles.scss`, que usan portada y página del juego.
+- `EmptyState` (`shared/ui/empty-state`) recibe mensaje y pasos y proyecta su acción; lo usan `catalog` y `news`. `GameEmpty` (`features/catalog/games/game-empty`) agrupa el caso «juego sin expansiones» que comparten portada y página del juego. En la portada sin juegos, la acción es el mismo botón «Nuevo juego».
+- El sobre se sirve como `public/booster.webp` (400 × 669), generado una vez desde el original con Chromium de Playwright.
+
+**Consecuencias:** desaparece «Seguir con» de la portada; el juego deja de ser un enlace de la portada (se elige con un botón y se va a su página con «Ir a la página de…»). Una recarga con un juego propio elegido repinta los sobres al hidratar.
+
+**Alternativas:** `?juego=` en la URL (direcciones nuevas y salto al hidratar); `localStorage`/`sessionStorage` (una entrada nueva no elegiría el primero); enlaces a la página del juego como selector (sale de la portada, contra P1).
+
+---
+
+## ADR-068 — Logos del catálogo dentro de la app y `formerLogo` para las ediciones que repetían el antiguo
+
+**Estado:** aprobada (2026-12-21) por el usuario la parte de guardar los logos; `formerLogo`, decisión de implementación.
+
+**Contexto:** la portada pinta los sobres y pedía logos a otros dominios. Además, los datos traídos de la app antigua guardan en `expansionEdits` la dirección remota del logo aunque el usuario no la cambiara, y esa edición taparía el fichero local.
+
+**Decisión:** los logos viven en `public/assets/expansiones/<id>.webp`. Cada expansión cuyo logo se movió lleva `formerLogo` con la dirección anterior; una edición de logo igual a ella no cuenta (vista del catálogo e importación de ficheros antiguos). Los datos guardados no se reescriben. Sin cambio de `rev` ni de `updated`.
+
+**Consecuencias:** quien cambió el logo por otra dirección conserva la suya. Un logo que se mueva en el futuro y ya tenga `formerLogo` necesitará admitir varios.
+
+**Alternativas:** reescribir `localStorage` (toca datos guardados); comparar por nombre de dominio (borraría ediciones del usuario).
+
+---
+
+## ADR-069 — Nombre corto opcional del catálogo (`shortName`) para los sobres de la portada
+
+**Estado:** aprobada (2026-12-21) por el usuario los nombres; el resto, decisión de implementación.
+
+**Contexto:** los nombres completos no caben bien bajo un sobre.
+
+**Decisión:** cada JSON de expansión puede llevar `shortName`; solo la portada lo usa. No entra en `ExpansionInfo`: no se guarda en el navegador ni se exporta, así que llega a todos al cargar el catálogo, sin subir `rev`. Una edición de nombre distinta del nombre del catálogo lo anula.
+
+**Consecuencias:** una expansión sin el campo muestra su nombre completo. Sin traducción, como el nombre.
+
+**Alternativas:** recortar el nombre por reglas (falla con nombres nuevos); guardarlo en los datos del usuario (exigiría migrar).
 
 ---
 

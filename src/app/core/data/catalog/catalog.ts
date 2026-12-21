@@ -56,6 +56,8 @@ export interface CatalogExpansion extends ExpansionInfo {
   ratesNote: string;
   ratesNoteEn?: string;
   updated?: string;
+  formerLogo?: string;
+  shortName?: string;
   products: (ProductFields & { id: string; hasExtras: boolean; asset: string })[];
   findings: Finding[];
 }
@@ -84,6 +86,8 @@ const isRawExpansion = isObjectOf(
     fxNote: isString,
     fxNoteEn: isString,
     updated: isString,
+    formerLogo: isString,
+    shortName: isString,
     noex: isRecordOf(isBoolean),
     dates: isRecordOf(isString),
   },
@@ -105,6 +109,8 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
     ratesNote: raw.fxNote ?? '',
     ratesNoteEn: raw.fxNoteEn ?? '',
     updated: raw.updated ?? '',
+    formerLogo: raw.formerLogo,
+    shortName: raw.shortName,
     products,
     findings: raw.finds.flatMap((finding) => {
       const product = products.find(({ name }) => name === finding.n);

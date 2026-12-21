@@ -3,6 +3,7 @@
   "id": "megaevolucion",
   "updated": "2026-12-08",
   "name": "Megaevolución (Mega Evolution, MEG) · Mega Brave y Mega Symphonia (M1L, M1S)",
+  "shortName": "Megaevolución",
   "q": "Pokemon Mega Evolution",
   "rel": [
     ["Europa", "2025-10-10"],
@@ -27,5 +28,6 @@
   "noex": {},
   "dates": {},
   "serie": "Megaevolución",
-  "logo": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/98/latest/20250711220820/Logo_Megaevoluci%C3%B3n_%28TCG%29.png/640px-Logo_Megaevoluci%C3%B3n_%28TCG%29.png"
+  "logo": "assets/expansiones/megaevolucion.webp",
+  "formerLogo": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/9/98/latest/20250711220820/Logo_Megaevoluci%C3%B3n_%28TCG%29.png/640px-Logo_Megaevoluci%C3%B3n_%28TCG%29.png"
 }

@@ -1,0 +1,27 @@
+<section class="empty-state" aria-labelledby="empty-state-title">
+  <div class="empty-state__pack">
+    <img
+      class="empty-state__ghost"
+      src="/brand-ghost.png"
+      width="44"
+      height="64"
+      alt=""
+      decoding="async"
+    />
+    <h2 class="empty-state__title" id="empty-state-title">
+      {{ 'common.empty.title' | translate }}
+    </h2>
+    <p class="empty-state__message">{{ message() }}</p>
+  </div>
+  <ol class="empty-state__steps">
+    @for (step of steps(); track $index) {
+      <li class="empty-state__step">
+        <span class="empty-state__number" aria-hidden="true">{{ $index + 1 }}</span>
+        <span>{{ step }}</span>
+      </li>
+    }
+  </ol>
+  <div class="empty-state__action">
+    <ng-content />
+  </div>
+</section>

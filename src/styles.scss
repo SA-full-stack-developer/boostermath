@@ -96,6 +96,13 @@ input[inputmode='decimal'] {
   cursor: pointer;
 }
 
+a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 .button--primary {
   border-color: var(--color-brand);
   background: var(--color-brand);
@@ -218,6 +225,28 @@ input[inputmode='decimal'] {
 .product-list__title {
   font-size: var(--font-size-subtitle);
   overflow-wrap: anywhere;
+}
+
+.booster-list {
+  @include mixins.plain-list;
+  @include mixins.flex(
+    $gap: variables.$pack-gap-row variables.$pack-gap,
+    $wrap: true,
+    $justify: center
+  );
+}
+
+.booster-list__item {
+  width: calc((100% - variables.$pack-gap) / 2);
+  min-width: 0;
+
+  @media (width >= variables.$breakpoint-pack-four) {
+    width: calc((100% - 3 * variables.$pack-gap) / 4);
+  }
+
+  @media (width >= variables.$breakpoint-pack-five) {
+    width: calc((100% - 4 * variables.$pack-gap) / 5);
+  }
 }
 
 .own-list {

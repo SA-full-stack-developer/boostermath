@@ -14,6 +14,7 @@ const CONTENT_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.txt': 'text/plain; charset=utf-8',
+  '.webp': 'image/webp',
   '.xml': 'application/xml; charset=utf-8',
 };
 
@@ -26,6 +27,7 @@ const kindOf = (path) => {
 const send = (response, status, path) => {
   response.writeHead(status, {
     'content-type': CONTENT_TYPES[extname(path)] ?? 'application/octet-stream',
+    'content-length': statSync(path).size,
   });
   createReadStream(path).pipe(response);
 };

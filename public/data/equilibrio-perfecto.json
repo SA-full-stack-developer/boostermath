@@ -3,6 +3,7 @@
   "id": "equilibrio-perfecto",
   "updated": "2026-12-08",
   "name": "Megaevolución: Equilibrio Perfecto (Perfect Order) · Nihil Zero (M3)",
+  "shortName": "Equilibrio Perfecto",
   "q": "Pokemon Perfect Order",
   "rel": [
     ["Europa", "2026-03-27"],
@@ -27,5 +28,6 @@
   "noex": {},
   "dates": {},
   "serie": "Megaevolución",
-  "logo": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/7/74/latest/20260522144126/Logo_Equilibrio_Perfecto_%28TCG%29.png/640px-Logo_Equilibrio_Perfecto_%28TCG%29.png"
+  "logo": "assets/expansiones/equilibrio-perfecto.webp",
+  "formerLogo": "https://images.wikidexcdn.net/mwuploads/wikidex/thumb/7/74/latest/20260522144126/Logo_Equilibrio_Perfecto_%28TCG%29.png/640px-Logo_Equilibrio_Perfecto_%28TCG%29.png"
 }

@@ -17,10 +17,11 @@ import { Confirmation } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { GameMark } from '@shared/ui/game-mark/game-mark';
 import { Icon } from '@shared/ui/icon/icon';
-import { Picture } from '@shared/ui/picture/picture';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../../shared/catalog-editor';
-import { ExpansionForm } from '../../expansions/expansion-form/expansion-form';
+import { ExpansionDialog } from '../../expansions/expansion-dialog/expansion-dialog';
+import { BoosterPack } from '../booster-pack/booster-pack';
+import { GameEmpty } from '../game-empty/game-empty';
 import { GameForm } from '../game-form/game-form';
 import { injectKeptWhileNavigating } from '../../shared/kept-while-navigating';
 import { ProductCount } from '../../shared/product-count/product-count';
@@ -31,11 +32,12 @@ import { ProductCount } from '../../shared/product-count/product-count';
     LoadErrorDialog,
     ConfirmDialog,
     DayPipe,
-    ExpansionForm,
+    ExpansionDialog,
+    BoosterPack,
+    GameEmpty,
     GameForm,
     GameMark,
     Icon,
-    Picture,
     ProductCount,
     RouterLink,
     TranslatePipe,

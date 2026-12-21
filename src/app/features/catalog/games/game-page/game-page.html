@@ -34,16 +34,11 @@
         <app-load-error-dialog (closed)="dialog.set(null)" />
       }
     }
-    @let isAddingExpansion = dialog() === 'expansion';
-    @defer (when isAddingExpansion; prefetch on idle) {
-      @if (isAddingExpansion) {
-        <app-expansion-form [gameId]="game.id" (closed)="dialog.set(null)" />
-      }
-    } @error {
-      @if (isAddingExpansion) {
-        <app-load-error-dialog (closed)="dialog.set(null)" />
-      }
-    }
+    <app-expansion-dialog
+      [gameId]="game.id"
+      [isOpen]="dialog() === 'expansion'"
+      (closed)="dialog.set(null)"
+    />
     @switch (dialog()) {
       @case ('remove') {
         @if (game.isOwn) {
@@ -82,12 +77,9 @@
       @if (about.ratesNote) {
         <p class="game-page__summary">{{ about.ratesNote }}</p>
       }
-    } @else {
+    } @else if (expansions().length) {
       <p class="game-page__summary">
         @switch (expansions().length) {
-          @case (0) {
-            {{ 'catalog.game.empty' | translate }}
-          }
           @case (1) {
             {{ 'catalog.game.expansionsOne' | translate }}
           }
@@ -97,27 +89,25 @@
         }
       </p>
     }
-    <ul class="game-page__list">
-      @for (expansion of expansions(); track expansion.id) {
-        <li>
-          <a
-            class="game-page__card"
-            [routerLink]="['/juegos', game.id, expansion.id]"
-            [class.game-page__card--last]="expansion.isLast"
-          >
-            <app-picture class="game-page__picture" [sources]="[expansion.logo]" />
-            <b class="game-page__name">{{ expansion.name }}</b>
-            <span class="game-page__meta">
-              {{ (expansion.date | appDay: language()) || ('catalog.game.noDate' | translate) }} ·
-              <app-product-count [count]="expansion.count" />
-            </span>
-            @if (expansion.isLast) {
-              <span class="game-page__meta">{{ 'catalog.game.lastVisited' | translate }}</span>
-            }
-          </a>
-        </li>
-      }
-    </ul>
+    @if (expansions().length) {
+      <ul class="booster-list">
+        @for (expansion of expansions(); track expansion.id) {
+          <li class="booster-list__item">
+            <app-booster-pack [gameId]="game.id" [expansion]="expansion" [isPriority]="$first">
+              <span class="game-page__meta">
+                {{ (expansion.date | appDay: language()) || ('catalog.game.noDate' | translate) }} ·
+                <app-product-count [count]="expansion.count" />
+              </span>
+              @if (expansion.isLast) {
+                <span class="game-page__meta">{{ 'catalog.game.lastVisited' | translate }}</span>
+              }
+            </app-booster-pack>
+          </li>
+        }
+      </ul>
+    } @else {
+      <app-game-empty (added)="dialog.set('expansion')" />
+    }
   } @else {
     <h1>{{ 'catalog.unavailable.title' | translate }}</h1>
   }

@@ -3,6 +3,7 @@
   "id": "fuegos-fantasmales",
   "updated": "2026-12-08",
   "name": "Megaevolución: Fuegos Fantasmales (Phantasmal Flames) · Inferno X (M2)",
+  "shortName": "Fuegos Fantasmales",
   "q": "Pokemon Phantasmal Flames",
   "rel": [
     ["Europa", "2025-11-14"],
@@ -27,5 +28,6 @@
   "noex": {},
   "dates": {},
   "serie": "Megaevolución",
-  "logo": "https://imgs.search.brave.com/6Y0wXSfZ-boIVv-JT6_6RLQJq4w7FDFFzOp0eWu2398/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jYXJk/em9uZS5lcy9jZG4v/c2hvcC9maWxlcy9E/aXNlbm9fc2luX3Rp/dHVsb18tXzIwMjUt/MTEtMTdUMjMzNDM0/LjE5NC5wbmc_dj0x/NzYzNDE4ODkyJndp/ZHRoPTU3NjA"
+  "logo": "assets/expansiones/fuegos-fantasmales.webp",
+  "formerLogo": "https://imgs.search.brave.com/6Y0wXSfZ-boIVv-JT6_6RLQJq4w7FDFFzOp0eWu2398/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jYXJk/em9uZS5lcy9jZG4v/c2hvcC9maWxlcy9E/aXNlbm9fc2luX3Rp/dHVsb18tXzIwMjUt/MTEtMTdUMjMzNDM0/LjE5NC5wbmc_dj0x/NzYzNDE4ODkyJndp/ZHRoPTU3NjA"
 }

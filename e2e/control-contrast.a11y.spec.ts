@@ -1,6 +1,8 @@
 import { Page, expect } from '@playwright/test';
 import { SEED, openSeeded, test } from './support/backup';
+import { gamePicker } from './support/home';
 import { closePanel, openPanel } from './support/nav';
+import { FIRST, OWN_GAME, library } from './support/packs';
 import { SCREENS, THEMES, VERDICTS, openScreen, useTheme } from './support/visual';
 
 const MIN_RATIO = 3;
@@ -320,6 +322,44 @@ for (const theme of THEMES) {
         }))
         .filter(({ ratio: value }) => value < MIN_TEXT_RATIO);
       expect(weakText).toEqual([]);
+    });
+  });
+}
+
+for (const theme of THEMES) {
+  test.describe(`sobres en tema ${theme}`, () => {
+    test(`el selector de juegos y el foco del sobre llegan a ${MIN_RATIO}:1`, async ({ page }) => {
+      await useTheme(page, theme);
+      await openSeeded(page, '/', library());
+      const games = gamePicker(page).getByRole('button');
+      const edges = await collectEdges(page, false);
+      expect(edges.filter(({ control }) => control.includes(OWN_GAME))).toHaveLength(1);
+      expect(edges.filter(({ control }) => control.includes('Pokémon'))).toHaveLength(1);
+      expect(weak(edges)).toEqual([]);
+      await games.first().focus();
+      const focused: Edge[] = [];
+      for (let step = 0; step < FOCUSED_STEPS; step++) {
+        await page.keyboard.press('Tab');
+        focused.push(...(await collectEdges(page, true)));
+      }
+      expect(focused.filter(({ control }) => control.includes(FIRST.slice(0, 20)))).not.toEqual([]);
+      expect(weak(focused)).toEqual([]);
+    });
+
+    test(`el borde del sobre vacío llega a ${MIN_RATIO}:1`, async ({ page }) => {
+      await useTheme(page, theme);
+      await openSeeded(page, '/favorites', {});
+      const borders = await page.getByRole('region', { name: 'Sobre vacío' }).evaluate((region) =>
+        [...region.querySelectorAll('*')]
+          .filter((element) => getComputedStyle(element).borderTopStyle === 'dashed')
+          .map((element) => ({
+            control: 'sobre vacío',
+            color: getComputedStyle(element).borderTopColor,
+            background: getComputedStyle(document.body).backgroundColor,
+          })),
+      );
+      expect(borders).toHaveLength(1);
+      expect(weak(borders)).toEqual([]);
     });
   });
 }

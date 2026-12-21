@@ -92,6 +92,9 @@
       "privacy": "Privacidad",
       "cookies": "Cookies y almacenamiento",
       "terms": "Condiciones de uso"
+    },
+    "empty": {
+      "title": "Sobre vacío"
     }
   },
   "home": {
@@ -99,7 +102,8 @@
       "title": "BoosterMath",
       "tagline": "Descubre el precio real de cada sobre.",
       "games": "Elige un juego",
-      "continue": "Seguir con {{name}}"
+      "gameLink": "Ir a la página de {{name}}",
+      "expansions": "Expansiones de {{name}}"
     },
     "explain": {
       "intro": "El precio por sobre es lo que te cuesta cada sobre de un producto. BoosterMath resta al precio el valor de los extras y divide el resultado entre el número de sobres.",
@@ -122,6 +126,19 @@
     "meta": {
       "title": "BoosterMath: precio real por sobre de productos TCG",
       "description": "BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre."
+    },
+    "picker": {
+      "expansionsNone": "Sin expansiones",
+      "expansionsOne": "1 expansión",
+      "expansionsMany": "{{count}} expansiones"
+    },
+    "empty": {
+      "message": "No hay ningún juego en la lista.",
+      "steps": [
+        "Crea un juego con el botón «Nuevo juego».",
+        "Añade su primera expansión.",
+        "Apunta sus productos y mira el precio por sobre."
+      ]
     }
   },
   "seo": {
@@ -577,7 +594,13 @@
       "expansionsMany": "{{count}} expansiones. Elige una para ver sus productos.",
       "empty": "Este juego todavía no tiene expansiones.",
       "noDate": "Sin fecha",
-      "lastVisited": "Última visitada"
+      "lastVisited": "Última visitada",
+      "emptySteps": [
+        "Añade una expansión con su nombre y su logo.",
+        "Ábrela y añade sus productos.",
+        "Apunta precios y mira cuánto cuesta cada sobre."
+      ],
+      "emptyAction": "Añadir la primera expansión"
     },
     "gameSummary": {
       "one": "{{name}}: 1 expansión con el precio por sobre de sus productos. Ábrela para verlos.",
@@ -596,7 +619,13 @@
       "back": "Todas las expansiones de {{name}}",
       "release": "Salida:",
       "empty": "Esta expansión todavía no tiene productos.",
-      "notSaved": "Tus cambios en esta expansión no se pueden guardar en este navegador."
+      "notSaved": "Tus cambios en esta expansión no se pueden guardar en este navegador.",
+      "emptySteps": [
+        "Añade un producto con su número de sobres.",
+        "Indica su PVP o el valor de sus extras.",
+        "Apunta un hallazgo para ver el precio por sobre."
+      ],
+      "emptyAction": "Añadir el primer producto"
     },
     "expansionSummary": {
       "one": "{{name}}: 1 producto. Precio por sobre: ideal {{ideal}} € y máximo {{max}} €.",
@@ -786,19 +815,35 @@
       "obtained": {
         "title": "Obtenidos",
         "empty": "Todavía no tienes productos obtenidos. Pulsa «Obtenido» en la tarjeta de un producto para verlo aquí.",
-        "metaTitle": "Obtenidos | BoosterMath"
+        "metaTitle": "Obtenidos | BoosterMath",
+        "steps": [
+          "Elige un juego y abre una expansión.",
+          "Pulsa «Obtenido» en los productos que ya tengas.",
+          "Vuelve aquí para ver lo que has conseguido."
+        ]
       },
       "favorite": {
         "title": "Favoritos",
         "empty": "No tienes favoritos. Pulsa «Favorito» en la tarjeta de un producto para verlo aquí.",
-        "metaTitle": "Favoritos | BoosterMath"
+        "metaTitle": "Favoritos | BoosterMath",
+        "steps": [
+          "Elige un juego y abre una expansión.",
+          "Pulsa «Favorito» en la tarjeta de un producto.",
+          "Vuelve aquí para tener a mano tus favoritos."
+        ]
       },
       "wished": {
         "title": "Wishlist",
         "empty": "No tienes productos en la wishlist. Pulsa «Wishlist» en la tarjeta de un producto para verlo aquí.",
-        "metaTitle": "Wishlist | BoosterMath"
+        "metaTitle": "Wishlist | BoosterMath",
+        "steps": [
+          "Elige un juego y abre una expansión.",
+          "Pulsa «Wishlist» en el producto que quieras comprar.",
+          "Vuelve aquí para repasar tu lista."
+        ]
       },
-      "notSaved": "Parte de tus cambios no se pueden guardar en este navegador."
+      "notSaved": "Parte de tus cambios no se pueden guardar en este navegador.",
+      "emptyAction": "Elegir una expansión"
     }
   },
   "calendar": {
@@ -836,7 +881,13 @@
       "title": "Noticias",
       "metaTitle": "Noticias | BoosterMath",
       "empty": "No hay ninguna web en la lista.",
-      "failed": "No se han podido cargar las webs del catálogo."
+      "failed": "No se han podido cargar las webs del catálogo.",
+      "emptySteps": [
+        "Copia el enlace de una web de noticias.",
+        "Pégalo en «Enlace» y ponle un nombre si quieres.",
+        "Guárdala para abrirla desde esta lista."
+      ],
+      "emptyAction": "Añadir una web"
     },
     "list": {
       "restore": "Restaurar webs ocultas ({{count}})"
