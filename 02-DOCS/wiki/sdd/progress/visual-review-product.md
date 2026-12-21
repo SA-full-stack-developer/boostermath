@@ -148,3 +148,11 @@ E2E adaptadas en `search-filter-sort.spec.ts` (AC15 y AC15b con acciones dentro 
 Sin tocar: el foco inicial del modal en el enlace externo (`form-modal.ts:50`) y el nit de `marks.spec`.
 
 Verificaciones: `check:fast` verde (113 ficheros, 1.512 pruebas, cobertura 100 %); `check:i18n` 567 claves; `build` ok (21 páginas); `check:e2e` 562 verdes y 1 roja (`tools.spec` AC2, panel «Más» sin abrir), que pasa 5 de 5 repetida aislada; `check:a11y` 474 verdes.
+
+## CI de la PR #68 (Linux, O6)
+
+Fecha: 2026-12-21. Fallaban AC13 (`/juegos/pokemon/30-aniversario/` a 360 px, 365 > 360) y `grid in en, 360 px`: `system-ui` es más ancha en Linux. Reproducido en Windows forzando Verdana y `letter-spacing: 0.12em` (6 de 6 en rojo antes del cambio).
+
+- Causa: el importe de la carta no partía línea (`nowrap`) y las filas de límites y de precio no saltaban; la etiqueta «Acceptable» era más ancha que la carta; a 320 px el desplegable «Ordenar» ensanchaba la página.
+- Cambio: `product-item.scss` (las filas saltan de línea, el importe parte, etiqueta de veredicto a `8.8cqw`) y `select-field.scss` (`width: 100%`, `min-width: 0`). No se recorta ni se oculta texto.
+- Prueba: `product-card.spec.ts`, `AC18 fits a wide system font` (es y en; 320, 360 y 375 px; sin precio y los tres veredictos). Con letra ancha, para que se vea también en Windows. Con un precio de cinco cifras la marca de la escala sobresale 3 px y el campo desplaza su texto; no se ha cambiado.

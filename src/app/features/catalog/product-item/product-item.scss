@@ -195,7 +195,12 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__label {
-  @include mixins.flex($gap: var(--space-small), $align: center, $justify: space-between);
+  @include mixins.flex(
+    $gap: var(--space-small),
+    $align: center,
+    $justify: space-between,
+    $wrap: true
+  );
 
   font-weight: var(--font-weight-semibold);
 }
@@ -204,13 +209,14 @@ $edge: max(4px, 2.5cqw);
   width: 38cqw;
   min-width: 4.5rem;
   min-height: $tap;
+  margin-inline-start: auto;
   font-size: 1rem;
   font-weight: var(--font-weight-bold);
   outline-offset: -3px;
 }
 
 .product-item__limit {
-  @include mixins.flex($gap: var(--space-small), $align: baseline, $justify: space-between);
+  @include mixins.flex($gap: 0 var(--space-small), $align: baseline, $wrap: true);
 
   margin: 0;
   padding-block: 0.15rem;
@@ -218,6 +224,7 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__limit-value {
+  margin-inline-start: auto;
   white-space: nowrap;
 }
 
@@ -278,15 +285,16 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__verdict {
-  --status-tag-size: min(1.125rem, 9.5cqw);
+  --status-tag-size: min(1.125rem, 8.8cqw);
 
   font-weight: var(--font-weight-bold);
 }
 
 .product-item__amount {
+  min-width: 0;
   font-size: 1.4em;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .product-item__hint {

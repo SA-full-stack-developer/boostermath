@@ -713,3 +713,39 @@ test('AC17 closes the More panel at 360 px with a cross', async ({ page }) => {
   await close.click();
   await expect(panel(page, 'Más')).toBeHidden();
 });
+
+const WIDE_FONT = `
+  :root { --font-family: Verdana, 'DejaVu Sans', sans-serif !important }
+  * { letter-spacing: 0.12em !important }
+`;
+const expectWideFontToFit = async (page: Page, width: number) => {
+  await page.addStyleTag({ content: WIDE_FONT });
+  await expect(page.locator('app-product-item').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    width,
+  );
+  expect(await clipped(page)).toEqual([]);
+};
+
+for (const language of LANGUAGES) {
+  for (const width of [320, 360, 375]) {
+    test(`AC18 fits a wide system font in ${language} at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await visit(page, { findings: THREE, language });
+      await expectWideFontToFit(page, width);
+    });
+
+    test(`AC18 fits the three verdicts in a wide system font in ${language} at ${width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await visitOwn(page, language);
+      await expectWideFontToFit(page, width);
+      for (const [index, { product, price }] of VERDICTS.entries()) {
+        await front(page, product).getByRole('textbox').fill(price);
+        await expect(front(page, product)).toContainText(TEXT[language].verdicts[index]);
+      }
+      await expectWideFontToFit(page, width);
+    });
+  }
+}

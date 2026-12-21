@@ -11,5 +11,7 @@
 }
 
 .select-field__select {
+  width: 100%;
+  min-width: 0;
   min-height: var(--control-height);
 }
