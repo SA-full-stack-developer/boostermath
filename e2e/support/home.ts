@@ -9,5 +9,16 @@ export const chooseGame = (page: Page, name: string) =>
 export const openGamePage = (page: Page, name: string) =>
   page
     .getByRole('main')
-    .getByRole('link', { name: `Ir a la página de ${name}` })
+    .getByRole('link', { name: new RegExp(`^(Ir a la página de ${name}|Go to the ${name} page)$`) })
     .click();
+
+export const packList = (page: Page) =>
+  page
+    .getByRole('main')
+    .getByRole('list')
+    .filter({ has: page.getByRole('link') });
+
+export const packLinks = (page: Page) => packList(page).getByRole('link');
+
+export const packLink = (page: Page, name: string) =>
+  packList(page).getByRole('link', { name, exact: true });

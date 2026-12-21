@@ -28,7 +28,7 @@ export const readPage = (html) => {
     structuredData: [...document.querySelectorAll('script[type="application/ld+json"]')].map(
       (script) => script.textContent,
     ),
-    listed: [...document.querySelectorAll('main li > a > b')].map((name) => ({
+    listed: [...document.querySelectorAll('main li a > b')].map((name) => ({
       name: name.textContent.trim(),
       href: name.parentElement.getAttribute('href'),
     })),

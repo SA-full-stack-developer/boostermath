@@ -1,13 +1,16 @@
 import { Page, expect } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { CATALOG_PAGE, test } from './support/backup';
+import { CATALOG_PAGE, open, test } from './support/backup';
 import { flipCard, unflipCard } from './support/card';
+import { packLinks } from './support/home';
 import { closePanel, openPanel } from './support/nav';
 
 const REPORT = 'test-results/perf.json';
 const MAX_LCP = 2500;
 const MAX_CLS = 0.1;
 const MAX_INP = 200;
+const MAX_PACK_BYTES = 153_600;
+const LOGOS = 9;
 const PAGES = ['/', '/juegos/pokemon/', CATALOG_PAGE, '/calculadora/', '/metodologia/'];
 
 test.use({
@@ -129,4 +132,38 @@ test('notices a page that answers a tap slowly', async ({ page }) => {
   });
   const vitals = await measure(page, '/metodologia/');
   expect(vitals.inp).toBeGreaterThan(MAX_INP);
+});
+
+test('serves a light pack picture', async ({ page }) => {
+  const [response] = await Promise.all([page.waitForResponse('**/booster.webp'), page.goto('/')]);
+  const body = await response.body();
+  expect(body.length).toBeLessThanOrEqual(MAX_PACK_BYTES);
+  expect(response.headers()['content-type']).toBe('image/webp');
+  expect(Number(response.headers()['content-length'])).toBe(body.length);
+});
+
+test.describe('on a small phone', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  test('asks only for the logos of the packs near the screen', async ({ page }) => {
+    const requested = new Set<string>();
+    page.on('request', (request) => {
+      const logo = /\/assets\/expansiones\/(.+)\.webp$/.exec(request.url());
+      if (logo) requested.add(logo[1]);
+    });
+    await open(page, '/');
+    const packs = await packLinks(page).evaluateAll((links) =>
+      links.map((link) => ({
+        id: (link.getAttribute('href') ?? '').replace(/^.*\//, ''),
+        top: link.getBoundingClientRect().top + window.scrollY,
+      })),
+    );
+    const near = packs.filter(({ top }) => top < 740 * 1.25).map(({ id }) => id);
+    const atLoad = [...requested];
+    expect(atLoad.length).toBeGreaterThan(0);
+    expect(atLoad.length).toBeLessThan(LOGOS);
+    expect(atLoad.filter((id) => !near.includes(id))).toEqual([]);
+    for (const link of await packLinks(page).all()) await link.scrollIntoViewIfNeeded();
+    await expect.poll(() => requested.size).toBe(LOGOS);
+  });
 });

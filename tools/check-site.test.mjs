@@ -313,6 +313,16 @@ test('accepts the structured data of each kind of page', () => {
   for (const path of paths) assert.deepEqual(problemsOfPage(path, {}, context), [], path);
 });
 
+test('reads a list whose links live in a component inside each item', () => {
+  const { listed } = readPage(
+    html(address('juegos/g'), '', '').replace(
+      '</body>',
+      '<main><ul><li><app-booster-pack><a href="/juegos/g/a"><b>Primera</b></a></app-booster-pack></li></ul></main></body>',
+    ),
+  );
+  assert.deepEqual(listed, [{ name: 'Primera', href: '/juegos/g/a' }]);
+});
+
 test('rejects a forbidden type at any depth and names the page', () => {
   for (const type of ['Product', 'Offer', 'AggregateRating', 'Review', 'FAQPage', 'SearchAction']) {
     const problems = changed('sobre', ([node]) => {

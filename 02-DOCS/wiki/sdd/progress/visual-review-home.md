@@ -1,7 +1,7 @@
 ---
 type: progress
 title: Progreso — Revisión visual, trozo 4a (portada y pantallas vacías)
-description: Estado de la feature visual-review-home, entrega 4a — sesiones S-A y S-B hechas; S-C hecha.
+description: Estado de la feature visual-review-home, entrega 4a — sesiones S-A a S-D hechas; pendiente la revisión de cierre.
 tags: [sdd, progress]
 topic: sdd
 slug: visual-review-home
@@ -13,7 +13,7 @@ Rama `feature/visual-review-home`. [Spec](../specs/visual-review-home.md) · [Pl
 
 ## Estado
 
-Sesiones S-A (T001, T002, T027, T003 a T008; commit b64042f) y S-B (T009, T010, T028, T011, T012, T013; commit 6e69ce6) hechas el 2026-12-21. S-C (T014 a T019) hecha, sin commit. Siguiente: S-D.
+Sesiones S-A (T001, T002, T027, T003 a T008; commit b64042f) y S-B (T009, T010, T028, T011, T012, T013; commit 6e69ce6) hechas el 2026-12-21. S-C (T014 a T019) commit 517f3d8. S-D (T020 a T026) hecha, sin commit. Siguiente: el usuario mira las capturas; revisión de cierre.
 
 ## Tareas
 
@@ -40,12 +40,21 @@ Sesiones S-A (T001, T002, T027, T003 a T008; commit b64042f) y S-B (T009, T010, 
 | T017 | `e2e/support/home.ts` y caminos | hecho (S-C): `gamePicker`, `chooseGame`, `openGamePage` (`packLink` sin uso todavía: lo añade T020 si lo necesita); el enlace de Megaevolución de `explain` no ha necesitado cambio |
 | T018 | A1, A2 y A3 | hecho (S-C): page-transitions, seo, catalog, catalog-edit y explain verdes |
 | T019 | Proyectos completos | hecho (S-C): `check:fast` 1.526 pruebas, `build`, e2e 575 y a11y 474 verdes |
+| T020 | `e2e/home-packs.spec.ts` | hecho (S-D): 28 pruebas verdes; apoyo en `e2e/support/{home,fit,packs}.ts` |
+| T021 | `e2e/empty-state.spec.ts` | hecho (S-D): 41 pruebas verdes; casos en `e2e/support/empty.ts` |
+| T022 | Portada sin JavaScript en `seo.spec.ts` | hecho (S-D) |
+| T023 | a11y de sobres y vacíos | hecho (S-D): `home-packs.a11y.spec.ts` y `control-contrast` ampliada, 70 verdes |
+| T024 | Peso y carga de logos | hecho (S-D): `perf` 10/10 verde; ver «Medidas de rendimiento» |
+| T025 | Capturas | hecho (S-D): 48 en `verifications/visual-review-home/`; pendiente que el usuario las mire y revise los textos de los pasos |
+| T026 | Cierre | hecho (S-D), salvo `check:secrets`, que no corre en Windows: ver «Cierre de S-D» |
 
 ## Desbloqueo de T019 (decisiones del usuario, 2026-12-21)
 
 - **Logos guardados en la app:** los siete logos remotos están en `public/assets/expansiones/<id>.webp` (máximo 480 px de ancho, WebP 0,82, de 10 a 33 KB) y su `logo` apunta ahí. Sin cambio de `rev` (solo vuelve a sembrar hallazgos) ni de `updated` (los datos no cambian, solo dónde está la misma imagen). Los datos de la app antigua guardan el logo remoto como edición: cada JSON lleva `formerLogo` y una edición igual a él no cuenta (ADR-068).
 - **A4:** `marks.spec` AC9 y AC13 excluyen el título «Sobre vacío».
 - **Crear expansión desde la portada:** se queda como hoy (navega a la expansión).
+
+**Cierre de S-D:** `check:style`, `check:layers`, `check:build`, `check:unit` (157 de `tools/` y 1.526 unitarias), `check:i18n` (598 claves), `check:e2e` (645), `check:a11y` (500), `check:meta`, `check:ids` y `check:dup` verdes. `check:secrets` no corre en Windows (`gitleaks is not pinned for win32_x64`): lo cubre la CI. `package.json`, `package-lock.json` y `old/` sin cambios; `public/booster.png` no existe. En una primera pasada de e2e falló una vez `tools.spec` AC2 «keeps what was written…»; 10 repeticiones y la segunda pasada completa en verde.
 
 **Cierre de S-B:** `VITEST_MAX_WORKERS=2 npm run check:fast` verde (115 ficheros, 1.525 pruebas, 0 duplicados); `check:i18n` 598 claves; `package.json`, `package-lock.json` y `old/` sin cambios. E2E no ejecutadas.
 
@@ -72,3 +81,18 @@ Línea base (T001, antes de tocar código; móvil 412x823, CPU x4, red simulada;
 - **Alta de expansión desde la portada (resuelto, se queda así):** `ExpansionForm` lleva a la página de la expansión nueva al guardar, como hoy en la página del juego; no se ha cambiado. El sobre se ve en la portada al volver atrás. El plan §2.1 dice «aparece como sobre y el juego sigue elegido»: a confirmar antes de T020.
 - **Portada sin juegos:** el bloque vacío no se pinta mientras carga ni si el catálogo ha fallado (ya hay aviso propio).
 - **`GamePicker.chosen`** es `model.required<string>()`: la portada solo pinta el selector cuando hay juego elegido.
+
+Tras S-D (T024, mismas condiciones; el sobre es ahora parte de la primera pintura):
+
+| Ruta | LCP | CLS | INP |
+| --- | --- | --- | --- |
+| `/` | 1232 | 0,0009 | 32 |
+| `/juegos/pokemon/` | 1304 | 0,0009 | 32 |
+
+`booster.webp`: 33.316 bytes (tope 153.600). Topes de la spec (LCP 2500, CLS 0,1) cumplidos.
+
+## Notas de S-D
+
+- **Nombre del sobre en `<b>`:** `check:meta` exige que la página del juego liste sus expansiones en `main li … a > b`; el `span` del sobre lo rompía desde S-B (no se corrió entonces). Con los mismos estilos, sin cambio visual.
+- **`tools/seo/read-page.mjs`:** el selector pasa de `main li > a > b` a `main li a > b`, porque entre el `li` y el enlace está ahora `app-booster-pack`; prueba nueva en `check-site.test.mjs` (roja y luego verde). Es un segundo cambio en `tools/`, no previsto en el plan; la comprobación afirma lo mismo.
+

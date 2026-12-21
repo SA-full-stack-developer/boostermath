@@ -9,7 +9,7 @@ import {
   openSeeded,
   test,
 } from './support/backup';
-import { chooseGame, openGamePage } from './support/home';
+import { chooseGame, openGamePage, packLinks, packList } from './support/home';
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const data = (page: Page) => page.locator('script[type="application/ld+json"]');
@@ -75,5 +75,36 @@ test.describe('AC21 a public expansion without JavaScript', () => {
     for (const back of await backs.all()) await expect(back).toHaveAttribute('inert', '');
     await expect(cards.getByRole('button')).toHaveCount(0);
     await expect(cards.locator('[aria-pressed="true"]')).toHaveCount(0);
+  });
+});
+
+test.describe('4a-6 the home without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('links every game and every expansion and explains the calculation', async ({
+    page,
+    request,
+  }) => {
+    const games: { id: string; name: string; expansions: string[] }[] = await (
+      await request.get('/data/games.json')
+    ).json();
+    await page.goto('/');
+    for (const { id } of games) {
+      await expect(page.locator(`a[href="/juegos/${id}"]`).first()).toBeAttached();
+    }
+    for (const file of games[0].expansions) {
+      const href = `/juegos/${games[0].id}/${file.replace('.json', '')}`;
+      await expect(packList(page).locator(`a[href="${href}"]`)).toBeVisible();
+    }
+    await expect(packLinks(page)).toHaveCount(games[0].expansions.length);
+    await expect(
+      page.getByRole('main').getByRole('link', { name: `Ir a la página de ${games[0].name}` }),
+    ).toBeVisible();
+    for (const title of ['Qué significa el veredicto', 'Límites']) {
+      await expect(page.getByRole('heading', { level: 2, name: title })).toBeVisible();
+    }
+    await expect(page.getByRole('main')).toContainText(
+      'BoosterMath resta al precio el valor de los extras',
+    );
   });
 });
