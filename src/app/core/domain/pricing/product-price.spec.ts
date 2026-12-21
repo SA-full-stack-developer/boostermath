@@ -6,6 +6,7 @@ import {
   priceLimits,
   pvpInEuros,
   scaleOf,
+  verdictOf,
 } from './product-price';
 
 const SETTINGS = { ideal: 6, max: 8, rates: { JPY: 180, BAD: 0 } };
@@ -197,5 +198,24 @@ describe('priceFacts', () => {
       perPack: null,
       isIdeal: false,
     });
+  });
+});
+
+describe('verdictOf', () => {
+  it.each([
+    ['a per-pack price in the ideal range', {}, '5', 'ok'],
+    ['a per-pack price over the maximum', {}, '90', 'ko'],
+    ['a reference against the PVP', { packs: 0 }, '59,95', 'ok'],
+    ['a reference far over the PVP', { packs: 0 }, '120', 'ko'],
+    ['nothing written', { pvp: null }, '', null],
+    ['an invalid price', {}, 'abc', null],
+    ['only the PVP', { packs: 0 }, '', null],
+    ['no comparison', { packs: 0, pvp: null }, '10', null],
+  ])('AC4 gives the verdict of %s', (_, change, text, expected) => {
+    expect(verdictOf(evaluate(change, text))).toBe(expected);
+  });
+
+  it('AC4 gives a warning verdict for a price near the maximum', () => {
+    expect(verdictOf(evaluate({ extras: [], hasExtras: false }, '70'))).toBe('wa');
   });
 });

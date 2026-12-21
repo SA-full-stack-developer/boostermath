@@ -1,6 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
 import { chooseLanguage } from './support/nav';
+import { flipCard, unflipCard } from './support/card';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -79,6 +80,7 @@ for (const { path, title } of VIEWS) {
 
 test('AC20c AC20d the priority error passes the audit at 360 px', async ({ page }) => {
   await open(page, '/favorites');
+  await flipCard(page, ETB);
   await priority(page).fill('0');
   await priority(page).press('Enter');
   await expect(priority(page)).toHaveAttribute('aria-invalid', 'true');
@@ -96,12 +98,13 @@ test('AC20a AC20b marks and priority work with the keyboard on an expansion', as
   await expect(mark(page, 'Wishlist', true)).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(mark(page, 'Obtenido', false)).toBeFocused();
-  await page.keyboard.press('Tab');
+  await flipCard(page, ETB);
+  await priority(page).focus();
   await expect(priority(page)).toBeFocused();
   await page.keyboard.type('4');
   await page.keyboard.press('Enter');
-  await page.keyboard.press('Shift+Tab');
-  await expect(mark(page, 'Obtenido', false)).toBeFocused();
+  await unflipCard(page, ETB);
+  await mark(page, 'Obtenido', false).focus();
   await page.keyboard.press('Space');
   await expect(heading(page, 'Obtenidos', 2)).toBeVisible();
   await expect(mark(page, 'Obtenido', true)).toBeFocused();
@@ -121,11 +124,13 @@ test('AC20a the views open and are used with the keyboard', async ({ page }) => 
   }
   await header(page, 'Favoritos').focus();
   await page.keyboard.press('Enter');
+  await flipCard(page, ETB);
   await priority(page).focus();
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('3');
   await page.keyboard.press('Enter');
   await expect(priority(page)).toHaveValue('3');
+  await unflipCard(page, ETB);
   await mark(page, 'Favorito', true).focus();
   await page.keyboard.press('Space');
   await expect(heading(page, ETB, 2)).toHaveCount(0);
@@ -179,13 +184,14 @@ test('AC19 the empty views and the sheet title follow the language', async ({ pa
 
 test('AC19 the warnings on a view follow the language', async ({ page }) => {
   await open(page, '/favorites');
+  await flipCard(page, ETB);
   await priority(page).fill('0');
   await priority(page).press('Enter');
   await expect(page.getByText('Escribe un número entero igual o mayor que 1.')).toBeVisible();
   const card = page
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { name: ETB, exact: true }) });
-  await card.getByText('Detalles').click();
+  await unflipCard(page, ETB);
   await page.evaluate(() => {
     Storage.prototype.setItem = () => {
       throw new DOMException('full', 'QuotaExceededError');
@@ -193,6 +199,7 @@ test('AC19 the warnings on a view follow the language', async ({ page }) => {
   });
   await mark(page, 'Wishlist', true).click();
   await expect(page.getByText('No se ha podido guardar.', { exact: false })).toBeVisible();
+  await flipCard(page, ETB);
   await card.getByRole('checkbox').click();
   await expect(page.getByText('Parte de tus cambios no se pueden guardar')).toBeVisible();
   await english(page);

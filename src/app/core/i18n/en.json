@@ -1,6 +1,7 @@
 {
   "common": {
     "euro": "€",
+    "newTab": "(opens in a new tab)",
     "brand": "BoosterMath",
     "shareImageAlt": "BoosterMath logo next to its name",
     "skipToContent": "Skip to content",
@@ -612,6 +613,12 @@
       "error": "Enter a price above zero, for example 7,50.",
       "order": "The Ideal cannot be above the Maximum."
     },
+    "card": {
+      "front": "Front of {{name}}",
+      "back": "Back of {{name}}",
+      "showBack": "Show the back of {{name}}",
+      "showFront": "Show the front of {{name}}"
+    },
     "product": {
       "packsNone": "No boosters",
       "packsOne": "1 booster",
@@ -630,15 +637,14 @@
       "noPacks": "No boosters: compared with the RRP",
       "buyUpTo": "Buy up to",
       "maximum": "Maximum",
-      "details": "Details",
-      "detailsExtras": "Details · extras worth {{price}} €",
       "onlyPacks": "It has no extras.",
       "useExtras": "Subtract the extras from the price",
       "origin": "RRP source: {{text}}",
-      "notes": "Your notes: {{text}}"
+      "notes": "Your notes: {{text}}",
+      "extras": "Extras",
+      "extrasDetail": "Show extras"
     },
     "finding": {
-      "title": "Findings ({{count}})",
       "empty": "This product has no findings yet.",
       "add": "Add finding",
       "edit": "Edit",
@@ -652,8 +658,12 @@
       "trendSame": "Before {{price}} €",
       "history": "Price history",
       "unknownDate": "date unknown",
-      "showAll": "Show all ({{count}})",
-      "showLess": "Show less"
+      "summary": "Findings · {{count}}",
+      "open": "Findings · {{count}} for {{name}}",
+      "more": "+ {{count}} more…",
+      "addFirst": "Add a finding…",
+      "unavailableShort": "n/a",
+      "dialogTitle": "Findings · {{name}}"
     },
     "edit": {
       "delete": "Delete",
@@ -826,7 +836,6 @@
       "failed": "The catalogue sites could not be loaded."
     },
     "list": {
-      "newTab": "(opens in a new tab)",
       "restore": "Restore hidden sites ({{count}})"
     },
     "form": {

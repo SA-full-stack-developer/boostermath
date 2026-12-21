@@ -1,7 +1,6 @@
 @use 'mixins';
 @use 'variables';
 
-.finding-list__summary,
 .finding-list__history-summary {
   min-height: var(--control-height);
   align-content: center;
@@ -28,6 +27,11 @@
   border-bottom: variables.$border-line;
 }
 
+.finding-list__form {
+  flex: 1 1 100%;
+  margin-block: var(--space-small);
+}
+
 .finding-list__main {
   flex: 1 1 12rem;
   min-width: 0;
@@ -44,6 +48,10 @@
   margin-inline-end: var(--space-small);
   font-weight: var(--font-weight-semibold);
   overflow-wrap: anywhere;
+}
+
+.finding-list__new-tab {
+  @include mixins.visually-hidden;
 }
 
 .finding-list__fact {
@@ -94,13 +102,8 @@
   padding-block: 0.2rem;
 }
 
-.finding-list__actions,
-.finding-list__footer {
+.finding-list__actions {
   @include mixins.wrap-row;
 
   flex: 1 1 100%;
-}
-
-.finding-list__footer {
-  margin-block-start: var(--space-small);
 }

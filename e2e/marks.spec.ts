@@ -1,4 +1,5 @@
 import { Locator, Page, expect, test as base } from '@playwright/test';
+import { cardDialog, flipCard, openFindings, showFrontButton } from './support/card';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
@@ -105,6 +106,7 @@ test('AC3 shows the priority only on a favorite', async ({ page }) => {
 test('AC4 rejects what is not a whole number from 1 and announces it', async ({ page }) => {
   await seed(page, { isFavorite: true, priority: 2 });
   await open(page, POKEMON_30);
+  await flipCard(page, ETB);
   await expect(priority(page)).toHaveValue('2');
   for (const text of ['0', '-1', '1,5', 'abc']) {
     await priority(page).fill(text);
@@ -127,6 +129,7 @@ test('AC4 saves on leaving or Enter, not on each key, and ignores the same value
 }) => {
   await seed(page, { isFavorite: true });
   await open(page, POKEMON_30);
+  await flipCard(page, ETB);
   await priority(page).pressSequentially('12');
   expect((await stored(page)).priority).toBeUndefined();
   await priority(page).press('Enter');
@@ -187,6 +190,7 @@ for (const { name, isPressed } of [
 test('AC16 warns and shows the saved priority when it cannot save', async ({ page }) => {
   await seed(page, { isFavorite: true, priority: 2 });
   await open(page, POKEMON_30);
+  await flipCard(page, ETB);
   await fillStorage(page);
   await expect(page.getByText(SAVE_FAILED, { exact: false })).toHaveCount(0);
   await priority(page).fill('5');
@@ -301,6 +305,7 @@ for (const { from, to, key, expected } of [
     });
     await open(page, '/favorites');
     await expect(headings(page)).toHaveText(from < 2 ? [ETB, MINI] : [MINI, ETB]);
+    await flipCard(page, ETB);
     await priority(page).fill(to);
     await priority(page).press(key);
     await expect(headings(page)).toHaveText(expected);
@@ -319,6 +324,9 @@ const seedPair = (page: Page, from: number) =>
   });
 const priceOf = (page: Page, product: string) =>
   page.getByRole('textbox', { name: `Precio en tienda (€) ${product}`, exact: true });
+const toFront = async (page: Page, product: string) => {
+  if (product === ETB) await slowClick(page, showFrontButton(page, ETB));
+};
 const slowClick = async (page: Page, target: Locator) => {
   await target.hover();
   await page.mouse.down();
@@ -337,7 +345,9 @@ for (const { from, to, product } of [
   test(`AC5b leaves the focus where the pointer goes, ${where}`, async ({ page }) => {
     await seedPair(page, from);
     await open(page, '/favorites');
+    await flipCard(page, ETB);
     await priority(page).fill(to);
+    await toFront(page, product);
     await slowClick(page, priceOf(page, product));
     await expect(headings(page)).toHaveText(from < 2 ? [MINI, ETB] : [ETB, MINI]);
     await nextFrames(page);
@@ -350,7 +360,9 @@ for (const { from, to, product } of [
   test(`AC5b completes the click on a mark before reordering, ${where}`, async ({ page }) => {
     await seedPair(page, from);
     await open(page, '/favorites');
+    await flipCard(page, ETB);
     await priority(page).fill(to);
+    await toFront(page, product);
     await slowClick(page, mark(page, 'Wishlist', product));
     await expect(headings(page)).toHaveText(from < 2 ? [MINI, ETB] : [ETB, MINI]);
     await expect(mark(page, 'Wishlist', product)).toHaveAttribute('aria-pressed', 'true');
@@ -363,6 +375,7 @@ for (const { from, to, product } of [
 test('AC5b keeps the focus on the field after leaving with Shift+Tab', async ({ page }) => {
   await seedPair(page, 1);
   await open(page, '/favorites');
+  await flipCard(page, ETB);
   await priority(page).click();
   await priority(page).fill('3');
   await priority(page).press('Shift+Tab');
@@ -380,8 +393,10 @@ test.describe('on a touch screen', () => {
     test(`AC5b leaves the focus where the finger taps, from ${from} to ${to}`, async ({ page }) => {
       await seedPair(page, from);
       await open(page, '/favorites');
+      await flipCard(page, ETB);
       await priority(page).tap();
       await priority(page).fill(to);
+      await showFrontButton(page, ETB).tap();
       await priceOf(page, ETB).tap();
       await expect(headings(page)).toHaveText(from < 2 ? [MINI, ETB] : [ETB, MINI]);
       await nextFrames(page);
@@ -394,11 +409,14 @@ for (const path of ['/favorites', POKEMON_30]) {
   test(`AC5b does not trap Tab on ${path} when nothing moves`, async ({ page }) => {
     await seed(page, { isFavorite: true, priority: 2 });
     await open(page, path);
+    await flipCard(page, ETB);
     await priority(page).fill('4');
     await priority(page).press('Tab');
     await expect.poll(async () => (await stored(page)).priority).toBe(4);
     await nextFrames(page);
-    await expect(card(page, ETB).locator('summary', { hasText: 'Hallazgos' })).toBeFocused();
+    await expect(
+      card(page, ETB).getByRole('button', { name: `Editar producto ${ETB}`, exact: true }),
+    ).toBeFocused();
   });
 }
 
@@ -500,26 +518,30 @@ test('AC11 calculates, adds a finding and edits from a view', async ({ page }) =
   await expect(item.getByRole('status').first()).toHaveText(
     /^\s*Compra\s*3,50 €\/sobre con tu precio\s*$/,
   );
-  await item.getByText('Hallazgos (0)', { exact: true }).click();
-  await item.getByRole('button', { name: 'Añadir hallazgo' }).click();
-  const dialog = page.getByRole('dialog');
+  await openFindings(page, ETB);
+  const dialog = cardDialog(page, ETB);
+  await dialog.getByRole('button', { name: 'Añadir hallazgo' }).click();
   await dialog.getByRole('textbox', { name: 'Tienda', exact: true }).fill('Tienda Nueva');
   await dialog.getByRole('textbox', { name: 'Precio (€)', exact: true }).fill('45');
   await dialog.getByRole('button', { name: 'Guardar' }).click();
+  await expect(dialog.getByText('Tienda Nueva')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Cerrar' }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(item.getByText('Hallazgos (1)', { exact: true })).toBeVisible();
+  await expect(
+    item.getByRole('button', { name: `Hallazgos · 1 de ${ETB}`, exact: true }),
+  ).toBeVisible();
   await expect(item.getByText('Tienda Nueva')).toBeVisible();
-  await item.getByText('Detalles').click();
   await item.getByRole('button', { name: `Editar producto ${ETB}`, exact: true }).click();
-  await dialog.getByRole('textbox', { name: 'Nombre', exact: true }).fill('ETB renombrada');
-  await dialog.getByRole('button', { name: 'Guardar' }).click();
+  const editor = page.getByRole('dialog');
+  await editor.getByRole('textbox', { name: 'Nombre', exact: true }).fill('ETB renombrada');
+  await editor.getByRole('button', { name: 'Guardar' }).click();
   await expect(card(page, 'ETB renombrada')).toBeVisible();
 });
 
 test('AC11 warns on a view when a card cannot save', async ({ page }) => {
   await seed(page, { isWished: true });
   await open(page, '/wishlist');
-  await card(page, ETB).getByText('Detalles').click();
+  await flipCard(page, ETB);
   await fillStorage(page);
   const warning = page.getByRole('main').getByText('no se pueden guardar', { exact: false });
   await expect(warning).toHaveCount(0);
@@ -555,7 +577,7 @@ test('AC13 drops a deleted own product from every view', async ({ page }) => {
     await expect(card(page, OWN)).toBeVisible();
   }
   await open(page, POKEMON_30);
-  await card(page, OWN).getByText('Detalles').click();
+  await flipCard(page, OWN);
   await card(page, OWN)
     .getByRole('button', { name: `Borrar producto ${OWN}`, exact: true })
     .click();

@@ -12,6 +12,7 @@ import {
 } from './support/backup';
 import { button, dialog, heading } from './support/own-list';
 import { mainNav, navLink, panel } from './support/nav';
+import { cardDialog } from './support/card';
 
 const LIBRARY = {
   ...SEED[LIBRARY_KEY],
@@ -155,7 +156,7 @@ test('AC1 keeps the focus after restoring a product', async ({ page }) => {
     },
   });
   const product = page.getByRole('listitem').filter({ hasText: 'ETB grande' });
-  await press(page, product.locator('summary', { hasText: 'Detalles' }));
+  await press(page, product.getByRole('button', { name: /^Ver el reverso de / }));
   const restore = button(page, 'Restaurar producto ETB grande');
   await confirm(page, restore, 'Restaurar');
   await expectKept(page, restore);
@@ -166,10 +167,15 @@ test('AC1 keeps the focus after deleting a finding', async ({ page }) => {
     [expansionKey('30-aniversario')]: { ...EXPANSION, findings: [FINDING] },
   });
   const product = page.getByRole('listitem').filter({ hasText: ETB });
-  await press(page, product.locator('summary', { hasText: 'Hallazgos' }));
+  await press(page, product.getByRole('button', { name: /^Ver el reverso de / }));
+  await press(page, product.getByRole('button', { name: /^Hallazgos · \d+ de / }));
   const remove = button(page, 'Borrar hallazgo Tienda');
-  await confirm(page, remove, 'Borrar');
-  await expectKept(page, remove);
+  const sure = page.getByRole('dialog', { name: 'Borrar hallazgo', exact: true });
+  await press(page, remove);
+  await press(page, sure.getByRole('button', { name: 'Borrar', exact: true }));
+  await expect(sure).toHaveCount(0);
+  await expect(remove).toHaveCount(0);
+  await expect(cardDialog(page, ETB).locator(':focus')).toHaveCount(1);
 });
 
 test('AC4 moves the focus to the title on a link, not on the first load', async ({ page }) => {

@@ -23,6 +23,7 @@ import {
 } from './support/backup';
 import { button, dialog, heading, stored } from './support/own-list';
 import { navLink } from './support/nav';
+import { flipCard } from './support/card';
 
 const RESET_ALL = 'Restablecer todas las expansiones';
 const TODAY = /\d{4}-\d{2}-\d{2}\.json$/;
@@ -96,7 +97,7 @@ test('AC2 AC3 AC6 exports everything, clears the browser and imports it back', a
   await open(page, CATALOG_PAGE);
   await expect(heading(page)).toHaveText('Mi aniversario');
   await expect(item(page, ETB).locator('app-picture img')).toHaveAttribute('src', PHOTO);
-  await item(page, ETB).getByText('Detalles').click();
+  await flipCard(page, ETB);
   await expect(item(page, ETB)).toContainText(`Tus observaciones: ${MARKUP}`);
   await open(page, OWN_PAGE);
   await expect(heading(page)).toHaveText(MARKUP);

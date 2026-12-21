@@ -13,9 +13,14 @@ import {
 import { Announcer } from '../../../services/announcer/announcer';
 import { InputModality } from '../../../services/input-modality/input-modality';
 import { PageFocus } from '../../../services/page-focus/page-focus';
+import { CloseButton } from '../close-button/close-button';
+
+const CONTROLS =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 @Component({
   selector: 'app-form-modal',
+  imports: [CloseButton],
   templateUrl: './form-modal.html',
   styleUrl: './form-modal.scss',
 })
@@ -24,6 +29,7 @@ export class FormModal {
   readonly closed = output();
 
   private readonly _dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly _content = viewChild.required<ElementRef<HTMLElement>>('content');
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _document = inject(DOCUMENT);
   private readonly _modality = inject(InputModality);
@@ -41,6 +47,10 @@ export class FormModal {
       else {
         this.announcer.clear();
         dialog.showModal();
+        this._modality.focus(
+          this._content().nativeElement.querySelector<HTMLElement>(CONTROLS) ??
+            dialog.querySelector('button'),
+        );
       }
     });
     this._destroyRef.onDestroy(() => {
@@ -48,15 +58,27 @@ export class FormModal {
         (candidate) => candidate.isConnected && candidate.checkVisibility(),
       );
       if (opener) this._modality.focus(opener);
-      else this._pageFocus.focusTitle();
+      else this._focusBelow();
       afterNextRender(
         () => {
           const { activeElement, body } = this._document;
-          if (activeElement === body || !activeElement?.isConnected) this._pageFocus.focusTitle();
+          if (activeElement === body || !activeElement?.isConnected) this._focusBelow();
         },
         { injector: this._injector },
       );
     });
+  }
+
+  private _focusBelow() {
+    const own = this._dialog().nativeElement;
+    const below = [...this._document.querySelectorAll('dialog[open]')]
+      .filter((dialog) => dialog !== own)
+      .at(-1);
+    const control = (
+      below?.querySelector('.form-modal__content') ?? below
+    )?.querySelector<HTMLElement>(CONTROLS);
+    if (control) this._modality.focus(control);
+    else this._pageFocus.focusTitle();
   }
 
   protected cancel(event: Event) {

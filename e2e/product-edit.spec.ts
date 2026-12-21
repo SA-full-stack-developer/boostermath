@@ -1,4 +1,5 @@
 import { Page, expect, test as base } from '@playwright/test';
+import { flipCard } from './support/card';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
@@ -96,7 +97,7 @@ const price = (page: Page, name: string) =>
   item(page, name).getByRole('textbox', { name: `Precio en tienda (€) ${name}`, exact: true });
 const field = (page: Page, name: string) =>
   dialog(page).getByRole('textbox', { name, exact: true });
-const details = (page: Page, name: string) => item(page, name).getByText('Detalles').click();
+const details = (page: Page, name: string) => flipCard(page, name);
 
 test('AC1 AC1b creates a product in an empty expansion and keeps it', async ({ page }) => {
   await seed(page, { [LIBRARY_KEY]: LIBRARY });

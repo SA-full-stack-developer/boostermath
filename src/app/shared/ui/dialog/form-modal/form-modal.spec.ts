@@ -28,6 +28,36 @@ class Host {
   readonly hasLateOpener = signal(true);
 }
 
+@Component({
+  imports: [FormModal],
+  template: `
+    <button type="button" (click)="isOpen.set(true)">Abrir</button>
+    @if (isOpen()) {
+      <app-form-modal heading="Editar hallazgo" (closed)="isOpen.set(false)">
+        @if (hasControls()) {
+          <input aria-label="Tienda" />
+          @if (hasDelete()) {
+            <button type="button" (click)="isConfirming.set(true); hasDelete.set(false)">
+              Borrar
+            </button>
+          }
+        }
+      </app-form-modal>
+    }
+    @if (isConfirming()) {
+      <app-form-modal heading="Confirmar" (closed)="isConfirming.set(false)">
+        <button type="button">Cancelar</button>
+      </app-form-modal>
+    }
+  `,
+})
+class Stack {
+  readonly isOpen = signal(false);
+  readonly isConfirming = signal(false);
+  readonly hasControls = signal(true);
+  readonly hasDelete = signal(true);
+}
+
 describe('FormModal', () => {
   beforeEach(() => {
     stubShowModal();
@@ -160,5 +190,54 @@ describe('FormModal', () => {
     await fixture.whenStable();
     expect(document.activeElement).toBe(title);
     title.remove();
+  });
+
+  describe('with a close button', () => {
+    const open = async (change: (stack: Stack) => void = () => undefined) => {
+      const fixture = TestBed.createComponent(Stack);
+      change(fixture.componentInstance);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      const element: HTMLElement = fixture.nativeElement;
+      element.querySelector('button')?.click();
+      await fixture.whenStable();
+      return { fixture, element };
+    };
+
+    afterEach(() => document.body.replaceChildren());
+
+    it('AC17 closes from the X like Escape', async () => {
+      const { fixture, element } = await open();
+      const close = element.querySelector<HTMLButtonElement>('dialog button[aria-label]');
+      expect(close?.getAttribute('aria-label')).toBeTruthy();
+      close?.click();
+      await fixture.whenStable();
+      expect(element.querySelector('dialog')).toBeNull();
+    });
+
+    it('AC17 opens with the focus on the first control of the content, not on the X', async () => {
+      const { element } = await open();
+      expect(document.activeElement).toBe(element.querySelector('input'));
+    });
+
+    it('AC17 opens with the focus on the X when the content has no control', async () => {
+      const { element } = await open((stack) => stack.hasControls.set(false));
+      expect(document.activeElement).toBe(element.querySelector('dialog button[aria-label]'));
+    });
+
+    it('AC17 gives the focus to the first control of the dialog below when what opened it is gone', async () => {
+      const title = document.createElement('h1');
+      document.body.appendChild(title);
+      const { fixture, element } = await open();
+      const remove = element.querySelectorAll('dialog')[0].querySelectorAll('button')[1];
+      remove.focus();
+      remove.click();
+      await fixture.whenStable();
+      const [, confirm] = element.querySelectorAll('dialog');
+      confirm.querySelector<HTMLButtonElement>('button[aria-label]')?.click();
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(element.querySelector('dialog input'));
+      expect(document.activeElement).not.toBe(title);
+    });
   });
 });

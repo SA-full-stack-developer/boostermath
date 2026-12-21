@@ -69,6 +69,10 @@ export function evaluateProduct(product: PricedProduct, settings: PriceSettings,
   return evaluateAt(product, settings, price, isWritten ? 'shop' : 'pvp');
 }
 
+export function verdictOf(evaluation: ReturnType<typeof evaluateProduct>) {
+  return 'verdict' in evaluation ? evaluation.verdict : null;
+}
+
 export function priceFacts(
   product: PricedProduct,
   prices: readonly number[],

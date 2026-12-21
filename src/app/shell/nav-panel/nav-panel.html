@@ -19,14 +19,7 @@
 >
   <div class="nav-panel__body">
     <h2 class="nav-panel__title" [id]="panelId() + '-title'">{{ label() }}</h2>
-    <button
-      class="button nav-panel__close"
-      type="button"
-      [attr.aria-label]="'common.form.close' | translate"
-      (click)="close(true)"
-    >
-      <app-icon name="x" />
-    </button>
+    <app-close-button class="nav-panel__close" (pressed)="close(true)" />
     <div #content class="nav-panel__content">
       <ng-content />
     </div>

@@ -1,9 +1,4 @@
 <app-form-modal [heading]="'common.tools' | translate" (closed)="closed.emit()">
-  <div class="form-actions">
-    <button type="button" class="button" (click)="closed.emit()">
-      {{ 'common.form.close' | translate }}
-    </button>
-  </div>
   <app-tools-calculator />
 
   <h3 class="tools-panel__heading">{{ 'tools.rates.heading' | translate }}</h3>

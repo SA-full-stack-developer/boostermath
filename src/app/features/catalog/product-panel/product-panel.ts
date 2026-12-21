@@ -7,6 +7,8 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
+  output,
   signal,
 } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
@@ -21,12 +23,12 @@ import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { InputModality } from '@shared/services/input-modality/input-modality';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { FindingEditor } from '../finding-editor';
-import { FindingForm } from '../finding-form/finding-form';
-import { FindingAction } from '../finding-list/finding-list';
+import { FindingAction, FindingList } from '../finding-list/finding-list';
 import { PriorityChange } from '../priority-field/priority-field';
 import { ProductEditForm } from '../product-edit-form/product-edit-form';
 import { ProductEditor } from '../product-editor';
-import { ProductAction, ProductItem } from '../product-item/product-item';
+import { ProductAction } from '../product-back/product-back';
+import { ProductItem } from '../product-item/product-item';
 import { ProductNotes } from '../product-notes/product-notes';
 import { ProductPhoto } from '../product-photo/product-photo';
 import { ProductRow } from '../product-rows';
@@ -38,7 +40,7 @@ import { ProductTransferForm } from '../product-transfer-form/product-transfer-f
     LoadErrorDialog,
     AmountPipe,
     ConfirmDialog,
-    FindingForm,
+    FindingList,
     ProductEditForm,
     ProductItem,
     ProductNotes,
@@ -57,6 +59,8 @@ export class ProductPanel {
   readonly outcome = input.required<SaveOutcome>();
   readonly origin = input<{ gameName: string } | null>(null);
   readonly headingLevel = input<2 | 3>(2);
+  readonly addFinding = input(false);
+  readonly findingsClosed = output();
 
   private readonly _userData = inject(UserDataRepository);
   private readonly _productEditor = inject(ProductEditor);
@@ -71,8 +75,9 @@ export class ProductPanel {
     const dialog = this.dialog();
     return dialog === 'copy' || dialog === 'move' ? dialog : null;
   });
+  protected readonly isFindingsOpen = linkedSignal(() => this.addFinding());
   protected readonly findingDialog = signal<FindingTarget | null>(null);
-  protected readonly findingForm = signal<{ target: FindingTarget | null } | null>(null);
+  readonly hasModal = computed(() => this.dialog() !== null || this.isFindingsOpen());
   protected readonly source = computed(() => {
     const origin = this.origin();
     const { gameId, id, name } = this.expansion();
@@ -121,13 +126,24 @@ export class ProductPanel {
     );
   }
 
+  protected closeFindings() {
+    this.isFindingsOpen.set(false);
+    this.findingsClosed.emit();
+  }
+
   protected changeFinding(action: FindingAction) {
-    if (action.kind === 'available')
-      this.outcome().settle(
-        this._findingEditor.setAvailable(this.expansion(), action.target, action.isAvailable),
-      );
-    else if (action.kind === 'delete') this.findingDialog.set(action.target);
-    else this.findingForm.set({ target: action.kind === 'edit' ? action.target : null });
+    if (action.kind === 'delete') {
+      this.findingDialog.set(action.target);
+      return;
+    }
+    const id = `${this.row().product.id}:finding-${action.target.index}:available`;
+    const result = this._findingEditor.setAvailable(
+      this.expansion(),
+      action.target,
+      action.isAvailable,
+    );
+    if (this.outcome().settle(result))
+      this._afterRender(() => this._modality.focus(this._document.getElementById(id)));
   }
 
   protected removeFinding(target: FindingTarget) {

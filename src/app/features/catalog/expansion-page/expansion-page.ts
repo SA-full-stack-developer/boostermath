@@ -8,6 +8,7 @@ import {
   linkedSignal,
   signal,
   untracked,
+  viewChildren,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -34,7 +35,7 @@ import { Picture } from '@shared/ui/picture/picture';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../catalog-editor';
 import { injectExpansionBackup } from '../expansion-backup';
-import { FindingForm } from '../finding-form/finding-form';
+import { heldWhileModalOpen } from '../held-while-modal-open';
 import { injectKeptWhileNavigating } from '../kept-while-navigating';
 import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
@@ -56,7 +57,6 @@ const SUBTITLE = /\s*[(·].*$/;
     ConfirmDialog,
     DayPipe,
     ExpansionForm,
-    FindingForm,
     Icon,
     LimitField,
     ListFocus,
@@ -129,8 +129,12 @@ export class ExpansionPage {
     () => this._rows().map(({ facts }) => facts),
     () => this.expansion(),
   );
-  private readonly _shownRows = computed(() =>
-    this.query.refine(this._rows(), ({ facts }) => facts),
+  private readonly _panels = viewChildren(ProductPanel);
+  private readonly _shownRows = heldWhileModalOpen(
+    this._panels,
+    () => this.query.refine(this._rows(), ({ facts }) => facts),
+    this._rows,
+    ({ product }) => product.id,
   );
   protected readonly shownIds = computed(() => this._shownRows().map(({ product }) => product.id));
   protected readonly blocks = computed(() => {

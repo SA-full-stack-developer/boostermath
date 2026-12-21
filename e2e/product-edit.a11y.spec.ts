@@ -1,6 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test } from '@playwright/test';
 import { chooseLanguage } from './support/nav';
+import { flipCard } from './support/card';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -53,7 +54,7 @@ test('AC12 the details, photo, notes and confirmation pass the audit at 360 px',
   page,
 }) => {
   await open(page, POKEMON_30);
-  await item(page, ETB).getByText('Detalles').click();
+  await flipCard(page, ETB);
   await audit(page);
   await item(page, ETB)
     .getByRole('button', { name: `Cambiar foto ${ETB}` })
@@ -117,7 +118,7 @@ test('AC11 the product forms follow the language and keep what the user wrote', 
   page,
 }) => {
   await open(page, POKEMON_30);
-  await item(page, ETB).getByText('Detalles').click();
+  await flipCard(page, ETB);
   await item(page, ETB)
     .getByRole('button', { name: `Editar observaciones ${ETB}` })
     .click();

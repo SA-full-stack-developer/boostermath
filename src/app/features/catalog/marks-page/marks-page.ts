@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, viewChildren } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { Mark, groupMarked, isMarked, sortFavorites } from '@core/data/product/marks';
@@ -9,6 +9,7 @@ import { injectHiddenPage } from '@core/seo/inject-hidden-page';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
+import { heldWhileModalOpen } from '../held-while-modal-open';
 import { ListFocus } from '../list-focus';
 import { ProductFilter } from '../product-filter/product-filter';
 import { ProductPanel } from '../product-panel/product-panel';
@@ -59,11 +60,18 @@ export class MarksPage {
     () => this.kind(),
     () => this._cardsInView().map(({ facts }) => facts),
   );
+  private readonly _panels = viewChildren(ProductPanel);
+  private readonly _shownCards = heldWhileModalOpen(
+    this._panels,
+    () => this._sections().flatMap(({ cards }) => this.query.refine(cards, ({ facts }) => facts)),
+    this._cardsInView,
+    ({ row }) => row.product.id,
+  );
   protected readonly sections = computed(() =>
     this._sections()
       .map((section) => ({
         ...section,
-        cards: this.query.refine(section.cards, ({ facts }) => facts),
+        cards: this._shownCards().filter((card) => section.cards.includes(card)),
       }))
       .filter(({ cards }) => cards.length > 0),
   );

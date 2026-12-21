@@ -183,13 +183,36 @@ input[inputmode='decimal'] {
   }
 }
 
+.page--cards {
+  @include mixins.from-large {
+    max-width: calc(#{variables.$card-frame} + 2 * var(--space-medium));
+  }
+}
+
 .product-list {
   @include mixins.plain-list;
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(variables.$card-min, calc((100% - 3 * variables.$card-gap-small) / 4)), 1fr)
+  );
+  gap: variables.$card-gap-small;
+  max-width: variables.$card-frame;
+  margin-inline: auto;
+
+  @include mixins.from-large {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(variables.$card-min, calc((100% - 3 * variables.$card-gap-large) / 4)), 1fr)
+    );
+    gap: variables.$card-gap-large;
+  }
 }
 
 .product-list__item {
-  padding-block: 1.25rem;
-  border-top: variables.$border-line;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-list__title {
@@ -230,6 +253,11 @@ input[inputmode='decimal'] {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-small);
+}
+
+.form-actions--split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .form-message {
