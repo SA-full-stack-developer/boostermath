@@ -53,7 +53,12 @@
       <ul class="booster-list">
         @for (expansion of game.expansions; track expansion.id) {
           <li class="booster-list__item">
-            <app-booster-pack [gameId]="game.id" [expansion]="expansion" [isPriority]="$first" />
+            <app-booster-pack
+              [gameId]="game.id"
+              [expansion]="expansion"
+              [isShort]="true"
+              [isPriority]="$first"
+            />
           </li>
         }
       </ul>

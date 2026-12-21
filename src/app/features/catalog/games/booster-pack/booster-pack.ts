@@ -18,7 +18,13 @@ import { Picture } from '@shared/ui/picture/picture';
 })
 export class BoosterPack {
   readonly gameId = input.required<string>();
-  readonly expansion = input.required<{ id: string; name: string; logo?: string }>();
+  readonly expansion = input.required<{
+    id: string;
+    name: string;
+    shortName?: string;
+    logo?: string;
+  }>();
+  readonly isShort = input(false);
   readonly isPriority = input(false);
 
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

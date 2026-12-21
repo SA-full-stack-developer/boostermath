@@ -54,6 +54,10 @@ Sesiones S-A (T001, T002, T027, T003 a T008; commit b64042f) y S-B (T009, T010, 
 - **A4:** `marks.spec` AC9 y AC13 excluyen el título «Sobre vacío».
 - **Crear expansión desde la portada:** se queda como hoy (navega a la expansión).
 
+## Nombres cortos en la portada (cambio del usuario tras S-D, sin commit)
+
+Campo opcional `shortName` en cada `public/data/<expansión>.json` (ADR-069). Pruebas en rojo (3) y luego verde. `check:fast` (1.531), `build`, e2e (646), a11y (500), `check:meta` y `check:ids` verdes; capturas regeneradas.
+
 **Cierre de S-D:** `check:style`, `check:layers`, `check:build`, `check:unit` (157 de `tools/` y 1.526 unitarias), `check:i18n` (598 claves), `check:e2e` (645), `check:a11y` (500), `check:meta`, `check:ids` y `check:dup` verdes. `check:secrets` no corre en Windows (`gitleaks is not pinned for win32_x64`): lo cubre la CI. `package.json`, `package-lock.json` y `old/` sin cambios; `public/booster.png` no existe. En una primera pasada de e2e falló una vez `tools.spec` AC2 «keeps what was written…»; 10 repeticiones y la segunda pasada completa en verde.
 
 **Cierre de S-B:** `VITEST_MAX_WORKERS=2 npm run check:fast` verde (115 ficheros, 1.525 pruebas, 0 duplicados); `check:i18n` 598 claves; `package.json`, `package-lock.json` y `old/` sin cambios. E2E no ejecutadas.

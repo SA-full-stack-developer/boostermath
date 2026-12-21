@@ -85,6 +85,15 @@ describe('viewGames', () => {
     expect(logo('')).toMatchObject({ logo: '' });
   });
 
+  it('drops the short name of the catalog when the user renames the expansion', () => {
+    const catalog = { ...CATALOG, expansions: [{ ...expansion('old', 'g'), shortName: 'O' }] };
+    const shown = (name?: string) =>
+      view({ expansionEdits: name ? { old: { name } } : {} }, catalog)[0].expansions[0];
+    expect(shown()).toMatchObject({ name: 'OLD', shortName: 'O' });
+    expect(shown('OLD')).toMatchObject({ shortName: 'O' });
+    expect(shown('Mine')).toMatchObject({ name: 'Mine', shortName: undefined });
+  });
+
   it('AC9 keeps the hidden games hidden, with their expansions', () => {
     expect(ids(view({ hiddenGames: ['g'], expansions: [info('a', 'g')] }))).toEqual([['h']]);
   });

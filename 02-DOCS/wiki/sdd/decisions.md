@@ -86,6 +86,7 @@ actualizado: 2026-12-13
 | ADR-066 | Carta de producto con dos caras en el DOM e `inert`, modal de hallazgos con edición en el sitio y X de cierre en `FormModal` | aceptada |
 | ADR-067 | Portada con juego elegido en el estado del historial, sobres `BoosterPack` y bloque `EmptyState` | aceptada |
 | ADR-068 | Logos del catálogo dentro de la app y `formerLogo` para las ediciones que repetían el antiguo | aceptada |
+| ADR-069 | Nombre corto opcional del catálogo (`shortName`) para los sobres de la portada | aprobada |
 
 ---
 
@@ -1193,6 +1194,20 @@ actualizado: 2026-12-13
 **Consecuencias:** quien cambió el logo por otra dirección conserva la suya. Un logo que se mueva en el futuro y ya tenga `formerLogo` necesitará admitir varios.
 
 **Alternativas:** reescribir `localStorage` (toca datos guardados); comparar por nombre de dominio (borraría ediciones del usuario).
+
+---
+
+## ADR-069 — Nombre corto opcional del catálogo (`shortName`) para los sobres de la portada
+
+**Estado:** aprobada (2026-12-21) por el usuario los nombres; el resto, decisión de implementación.
+
+**Contexto:** los nombres completos no caben bien bajo un sobre.
+
+**Decisión:** cada JSON de expansión puede llevar `shortName`; solo la portada lo usa. No entra en `ExpansionInfo`: no se guarda en el navegador ni se exporta, así que llega a todos al cargar el catálogo, sin subir `rev`. Una edición de nombre distinta del nombre del catálogo lo anula.
+
+**Consecuencias:** una expansión sin el campo muestra su nombre completo. Sin traducción, como el nombre.
+
+**Alternativas:** recortar el nombre por reglas (falla con nombres nuevos); guardarlo en los datos del usuario (exigiría migrar).
 
 ---
 

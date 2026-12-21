@@ -1,3 +1,4 @@
+@let name = (isShort() && expansion().shortName) || expansion().name;
 <a class="booster-pack" [routerLink]="['/juegos', gameId(), expansion().id]">
   <span class="booster-pack__art">
     <img
@@ -13,11 +14,11 @@
     <span class="booster-pack__hole">
       @if (isNear() || !expansion().logo) {
         <app-picture class="booster-pack__logo" [sources]="[expansion().logo ?? '']">
-          <span class="booster-pack__fallback" aria-hidden="true">{{ expansion().name }}</span>
+          <span class="booster-pack__fallback" aria-hidden="true">{{ name }}</span>
         </app-picture>
       }
     </span>
   </span>
-  <b class="booster-pack__name">{{ expansion().name }}</b>
+  <b class="booster-pack__name">{{ name }}</b>
   <ng-content />
 </a>

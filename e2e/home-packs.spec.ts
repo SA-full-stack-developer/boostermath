@@ -14,6 +14,7 @@ import { button, dialog, heading } from './support/own-list';
 import {
   BARE_GAME,
   FIRST,
+  FIRST_FULL,
   FIRST_ID,
   FIRST_LOGO,
   LONG_GAME,
@@ -140,6 +141,18 @@ test('4a-4 shows the logo, or the name in the middle of the pack, and the name b
   await expect(packLink(page, FIRST).getByText(FIRST, { exact: true })).toHaveCount(1);
   await packLink(page, WITHOUT_LOGO).scrollIntoViewIfNeeded();
   await expectFallback(page, WITHOUT_LOGO);
+});
+
+test('4a-4 keeps the full name on the game page, and the name the user gives', async ({ page }) => {
+  await open(page, '/juegos/pokemon/');
+  await expect(packList(page).getByText(FIRST_FULL, { exact: true })).toBeVisible();
+  await openSeeded(
+    page,
+    '/',
+    library({ expansionEdits: { [FIRST_ID]: { name: 'Mi aniversario' } } }),
+  );
+  await expect(packLink(page, 'Mi aniversario')).toBeVisible();
+  await expect(packLink(page, FIRST)).toHaveCount(0);
 });
 
 test('4a-4 shows the name when the logo fails', async ({ page }) => {

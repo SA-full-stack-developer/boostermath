@@ -77,7 +77,7 @@ Cualquier visitante, sin cuenta:
 Referencia visual aprobada: el [prototipo](https://claude.ai/artifact/VgrQUp1exMZM9Zsjrh7Tvq) y la imagen del sobre aportada por el usuario (`public/booster.png`).
 
 - **Portada**, de arriba abajo: título y lema, selector de juegos, «Nuevo juego», enlace a la página del juego elegido, sobres, y debajo el texto explicativo de hoy (precio por sobre, veredicto, límites, fecha y enlace a la metodología). Desaparece «Seguir con <expansión>».
-- **Sobre**: la imagen alargada con el logo de la expansión en el centro; sin logo, el nombre en el centro. Debajo, siempre, el nombre. Detalle aprobado para el plan: el hueco del logo empieza al 30 % del alto del sobre. Dos por fila en móvil; cuatro o cinco centrados en ordenador.
+- **Sobre**: la imagen alargada con el logo de la expansión en el centro; sin logo, el nombre en el centro. Debajo, siempre, el nombre. En la portada es el nombre corto (ver Clarifications). Detalle aprobado para el plan: el hueco del logo empieza al 30 % del alto del sobre. Dos por fila en móvil; cuatro o cinco centrados en ordenador.
 - **Pantalla vacía**: bloque de borde discontinuo «sobre vacío» con la llama fantasma; debajo, tres pasos numerados y un botón.
 - **Apertura**: el sobre se agranda con una línea discontinua en diagonal; se corta, las dos mitades se separan, salen las cartas y se colocan en la rejilla de la página de la expansión.
 
@@ -179,3 +179,4 @@ Referencia visual aprobada: el [prototipo](https://claude.ai/artifact/VgrQUp1exM
 - **2026-12-21 — Línea bajo el sobre.** La página del juego mantiene «fecha · N productos» y «Última visitada»; la portada muestra sobre y nombre. (Usuario.)
 - **2026-12-21 — Botón de alta de juego.** Se llama «Nuevo juego», como hoy. (Usuario.)
 - **2026-12-21 — Hueco del logo.** Empieza al 30 % del alto del sobre. (Usuario; detalle para el plan.)
+- **2026-12-21 — Nombres cortos en la portada.** Bajo el sobre, y en su centro si no hay logo, la portada escribe el nombre corto: Gem Pack, Megaevolución, Fuegos Fantasmales, Héroes Ascendentes, Equilibrio Perfecto, Caos Creciente, Oscuridad Absoluta, 30.º Aniversario, Dominio Delta y Flowing Fists. La página del juego y la de la expansión siguen con el completo. Sin nombre corto (expansión propia) o con el nombre cambiado por el usuario, sale su nombre. No se traducen, como el resto de nombres. (Usuario.)
