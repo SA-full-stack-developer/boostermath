@@ -66,6 +66,7 @@ const DATA = { seedRevision: 1, seedKeys: [], findings: [], products: {}, rates:
 const FIELDS = { packs: 2, pvp: null, extras: [], origin: '', language: 'ES', date: '', image: '' };
 
 test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
   await openGamePage(page, 'Pokémon');
   await expect(heading(page)).toHaveText('Pokémon');
@@ -193,6 +194,7 @@ test('AC8 converts with the rates of the user', async ({ page }) => {
 });
 
 test('AC9 shows what the user owns', async ({ page, errors }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const photo = `data:image/gif;base64,${PIXEL.toString('base64')}`;
   await seed(page, {
     'boostermath.v2.library': {

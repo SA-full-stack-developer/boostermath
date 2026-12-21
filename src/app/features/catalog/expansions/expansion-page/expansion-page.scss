@@ -1,4 +1,5 @@
 @use 'mixins';
+@use 'variables';
 
 .expansion-page__note {
   color: var(--color-muted);
@@ -35,4 +36,18 @@
   @include mixins.wrap-row;
 
   margin-block: var(--space-medium);
+}
+
+.expansion-page__deck--dealing .product-list__item {
+  animation: expansion-page-deal variables.$deal-duration ease-out backwards;
+  animation-delay: calc(
+    min(var(--deal-order), #{variables.$deal-max-order}) * #{variables.$deal-step}
+  );
+}
+
+@keyframes expansion-page-deal {
+  from {
+    opacity: 0;
+    transform: translateY(-40vh) rotate(-6deg) scale(0.7);
+  }
 }

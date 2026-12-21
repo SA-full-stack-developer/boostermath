@@ -23,6 +23,7 @@ test('AC11 AC12 explains the price per booster and dates the home in English', a
 });
 
 test('AC11 AC12 summarises and dates a game and its expansion in English', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/juegos/pokemon');
   await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
   await page.getByRole('button', { name: 'English' }).click();

@@ -1,7 +1,7 @@
 ---
 type: progress
 title: Progreso — Revisión visual, trozo 4b (apertura del sobre)
-description: Estado de la feature visual-review-open, entrega 4b — sesiones S-A (base) y S-B (apertura).
+description: Estado de la feature visual-review-open, entrega 4b — sesiones S-A (base), S-B (apertura) y S-C (reparto y e2e).
 tags: [sdd, progress]
 topic: sdd
 slug: visual-review-open
@@ -13,7 +13,7 @@ Rama `feature/visual-review-open`. [Spec](../specs/visual-review-home.md) · [Pl
 
 ## Estado
 
-Sesiones S-A (T001 a T006, commit `21e8cc3`) y S-B (T007 a T012, sin commit) hechas el 2026-12-21. Siguiente: prueba del usuario en el móvil y S-C (T013). Las e2e antiguas que pulsan un sobre quedan en rojo hasta T014.
+Sesiones S-A (T001 a T006, commit `21e8cc3`), S-B (T007 a T012, commit `352e59e`) y S-C (T013 a T015, sin commit) hechas el 2026-12-21. Siguiente: S-D (T016).
 
 ## Tareas
 
@@ -31,6 +31,9 @@ Sesiones S-A (T001 a T006, commit `21e8cc3`) y S-B (T007 a T012, sin commit) hec
 | T010 | Gesto y corte | hecho (S-B): sin aviso de `anyComponentStyle` |
 | T011 | `HomePage` y `GamePage` conectadas | hecho (S-B): `build:site` verde; un `<app-pack-dialog` por página; specs sin cambios |
 | T012 | Medida y decisión de `@defer` | hecho (S-B): sin `@defer`; ver «Medidas S-B» |
+| T013 | Reparto en `expansion-page` | hecho (S-C): `check:fast` y `build` verdes; sonda en Chromium: 29 cartas, fin escalonado de 450 a 1000 ms, termina solo o al pulsar; specs sin cambios |
+| T014 | Camino en las e2e (B1 a B9) | hecho (S-C): ver «Caminos cambiados» |
+| T015 | Proyectos completos | hecho (S-C): `check:e2e` 647/647, `check:a11y` 500/500, `check:fast` verde |
 
 ## Medidas base
 
@@ -77,4 +80,16 @@ La portada crece unos 3,2 kB transferidos, menos de 8: `PackDialog` queda sin `@
 - **`PackOpening`:** `leave()` acompaña a `ready()` (N4) y devuelve el estado a `idle`; un segundo `cancel()` no retrocede otra vez (doble Escape); `Opening` no repite `expansionId` (está en `expansion.id`); la posición solo se repone si «atrás» deja la misma ruta.
 - **Reparto:** el aviso ya se deja (`takeDeal`), pero nadie lo lee hasta T013.
 - **Comprobado en Chromium** (390 × 664 táctil, portada y juego): «Cancelar», «atrás», Escape, doble Escape y velo cierran con el mismo `scrollY` y el foco en el sobre; deslizamiento corto no corta; largo (en los dos sentidos), toque e Intro llegan a la expansión con el foco en el `h1`, y un solo «atrás» vuelve; «atrás» a mitad de corte no navega; con menos movimiento el sobre es un enlace; 320 × 568 sin desplazamiento; sin errores en consola. Sin probar: apaisado, iOS y un móvil real.
+
+## Caminos cambiados (S-C, amplía §5.3 del plan)
+
+Ningún `expect(` se quita ni cambia (`git diff -w -U0 -- e2e`).
+
+- **`reducedMotion: 'reduce'`:** `home-packs.spec.ts` (fichero entero, `test.use`); con `emulateMedia` al principio de la prueba (N3, sin reindentar): `catalog.spec.ts` AC1 y AC9, `catalog-edit.spec.ts` AC3, `explain.spec.ts` AC11/AC12 (resumen en inglés), `marks.spec.ts` AC1, `marks.a11y.spec.ts` AC19 (vistas vacías), `search-filter-sort.spec.ts` AC16 (otra expansión).
+- **Cortar con Intro:** `page-transitions.spec.ts` «restores the scroll when going back».
+- **Fuera de la lista, otra causa:** `home.spec.ts` CA-07 (dos sentidos) necesita un Tab más: el botón «Sin animaciones» queda entre el tema y el idioma (§2.1). Desde T003; S-A no corrió `home.spec`.
+
+## Notas de S-C
+
+- **Reparto:** el tope 11 se aplica en CSS (`min(var(--deal-order), 11)`); `takeDeal` solo es verdadero si el sobre se abrió, así que no se comprueba aparte que haya productos; sin mixin `reduced-motion`, porque con «Sin animaciones» no hay aviso de reparto y pulsar el botón ya lo termina.
 
