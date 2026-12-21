@@ -136,6 +136,20 @@ const edge = (face: Locator) =>
     const style = getComputedStyle(element);
     return `${style.borderTopColor} ${style.borderTopWidth}`;
   });
+const token = (face: Locator, name: string) =>
+  face.evaluate((element, property) => {
+    const probe = document.createElement('i');
+    probe.style.color = `var(${property})`;
+    element.append(probe);
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  }, name);
+const sealFilter = (face: Locator) =>
+  face
+    .locator('img[src="/brand-ghost.png"]')
+    .first()
+    .evaluate((element) => getComputedStyle(element).filter);
 const dialogs = (page: Page) => page.getByRole('dialog');
 const dialog = (page: Page, name = ETB) => cardDialog(page, name);
 const rows = (page: Page, name = ETB) =>
@@ -287,6 +301,26 @@ test('AC4 tells the three verdicts apart on own products without a PVP', async (
     tones.push(await edge(card));
   }
   expect(new Set(tones).size).toBe(4);
+});
+
+test('AC4 ties each verdict to its own edge color and seal tint', async ({ page }) => {
+  await visit(page);
+  const card = front(page);
+  const input = card.getByRole('textbox', { name: TEXT.es.price(ETB), exact: true });
+  const seals: string[] = [];
+  for (const [price, word, color] of [
+    ['60', TEXT.es.verdicts[0], '--color-ok'],
+    ['80', TEXT.es.verdicts[1], '--color-wa'],
+    ['120', TEXT.es.verdicts[2], '--color-ko'],
+  ]) {
+    await input.fill(price);
+    await expect(card.getByRole('status')).toContainText(word);
+    await expect(card).toHaveCSS('border-top-color', await token(card, color));
+    seals.push(await sealFilter(card));
+  }
+  expect(seals[0]).toBe('none');
+  expect(seals[1]).toContain('hue-rotate(-78deg)');
+  expect(seals[2]).toContain('hue-rotate(-125deg)');
 });
 
 test('AC5 stamps the card with the logo ghost and not with the verdict icons', async ({ page }) => {

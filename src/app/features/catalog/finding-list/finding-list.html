@@ -8,18 +8,18 @@
     <p class="finding-list__empty">{{ 'catalog.finding.empty' | translate }}</p>
   }
   <ul class="finding-list__items">
-    @for (row of rows(); track row.index) {
+    @for (row of rows(); track row.key) {
       @let found = row.finding;
       @let offer = row.result;
       <li class="finding-list__item">
-        @if (editing() === row.index) {
+        @if (editing() === row.key) {
           <app-finding-form
             class="finding-list__form"
             [expansion]="expansion()"
             [productId]="item.id"
             [language]="item.language"
             [target]="{ index: row.index, finding: found }"
-            (closed)="endEdit($event)"
+            (closed)="endEdit($event, row.index)"
           />
         } @else {
           <div class="finding-list__main">
@@ -131,7 +131,7 @@
               class="button"
               [id]="row.id + ':edit'"
               [attr.aria-labelledby]="row.id + ':edit ' + row.id + ':shop'"
-              (click)="startEdit(row.index)"
+              (click)="startEdit(row.key)"
             >
               {{ 'catalog.finding.edit' | translate }}
             </button>

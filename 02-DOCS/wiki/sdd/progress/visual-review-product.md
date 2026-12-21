@@ -125,3 +125,24 @@ Fecha: 2026-12-18. Medición, sin cambios en `src/` ni `e2e/`. Se ejecutaron los
 
 `git diff --stat package.json package-lock.json`: vacío.
 `git diff --stat -- old`: vacío.
+
+## Panel de cierre
+
+Fecha: 2026-12-21. Prueba en rojo antes del cambio en todos los hallazgos de código.
+
+| Hallazgo | Corregido | Evidencia observada |
+| --- | --- | --- |
+| La edición pasaba a otro hallazgo al borrar uno anterior | La fila se identifica por `findingKey` (más un ordinal para copias idénticas), no por índice; `FindingForm` solo se reinicia si cambia el contenido del hallazgo; `endEdit` recibe el índice de la plantilla | `finding-list.spec`: 2 pruebas rojas antes (`Delta` en lugar de `Beta nueva`; formulario abierto tras borrar el editado) |
+| El `<dialog>` perdía el top layer al reordenarse la carta | `held-while-modal-open.ts` mantiene orden y pertenencia mientras un panel tiene un modal (`ProductPanel.hasModal`), en `expansion-page` y `marks-page` | Reproducido en Chromium: `matches(':modal')` daba `false` al guardar en la carta que Angular mueve |
+| La carta y el modal desaparecían con un filtro de hallazgos | El mismo cambio; el filtro y el orden se aplican al cerrar (decisión del usuario) | Reproducido: el diálogo dejaba de existir al borrar el último y al marcar no disponible |
+| (Sale de lo anterior) El botón de disponibilidad perdía el foco al moverse su fila dentro del modal | `ProductPanel.changeFinding` devuelve el foco | `product-panel.spec` y `search-filter-sort` rojas antes |
+| Mutantes vivos | Pruebas de color de borde y sello por veredicto (estilo computado), palabra por línea, marca «no disp.», foco del alta que queda primera y reapertura tras el alta | Los 5 mutantes aplicados a mano caen |
+| Código muerto | Quitado el `afterNextRender` del constructor de `FindingList` | El foco sigue en «Tienda» al añadir el primer hallazgo (`findings.spec` AC11) |
+
+El foco del alta más barata no tenía fallo (el índice máximo identifica al nuevo); solo se añadió la prueba.
+
+E2E adaptadas en `search-filter-sort.spec.ts` (AC15 y AC15b con acciones dentro del modal): ahora cierran el modal antes de comprobar el reordenado o la salida de la carta. Dos cambian lo que se espera: al confirmar un borrado que mueve la carta, el foco vuelve a «Hallazgos · 0» y no al contador; y la prueba del botón olvidado pasa a comprobar que un cambio de otra pestaña se aplica al cerrar.
+
+Sin tocar: el foco inicial del modal en el enlace externo (`form-modal.ts:50`) y el nit de `marks.spec`.
+
+Verificaciones: `check:fast` verde (113 ficheros, 1.512 pruebas, cobertura 100 %); `check:i18n` 567 claves; `build` ok (21 páginas); `check:e2e` 562 verdes y 1 roja (`tools.spec` AC2, panel «Más» sin abrir), que pasa 5 de 5 repetida aislada; `check:a11y` 474 verdes.

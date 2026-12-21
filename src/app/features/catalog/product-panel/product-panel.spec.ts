@@ -159,6 +159,16 @@ describe('ProductPanel', () => {
     expect(confirm(fixture)).toBeNull();
   });
 
+  it('AC14 gives the focus back to the availability button after the list moves its row', async () => {
+    const { fixture } = await render();
+    const target = document.createElement('button');
+    target.id = 'base/box:finding-0:available';
+    document.body.append(target);
+    await listAction(fixture, { kind: 'available', target: TARGET, isAvailable: false });
+    expect(document.activeElement).toBe(target);
+    target.remove();
+  });
+
   it('asks for confirmation before deleting a finding and then removes it', async () => {
     const { fixture, findingEditor, outcome } = await render();
     await listAction(fixture, { kind: 'delete', target: TARGET });

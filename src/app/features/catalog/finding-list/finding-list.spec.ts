@@ -232,4 +232,61 @@ describe('FindingList', () => {
     expect(element.textContent).toContain('Alfa');
     expect(nameOf(edit('Alfa'))).toContain('Alfa');
   });
+
+  const third = { index: 2, finding: finding('Delta') };
+  const reindexed = (...entries: readonly FindingEntry[]) =>
+    entries.map(({ finding: saved }, index) => ({ index, finding: structuredClone(saved) }));
+
+  it('AC14 keeps editing the same finding when an earlier one is deleted', async () => {
+    const entries = [...FINDINGS, third];
+    const { fixture, element, editor, click, forms, submit } = await render(entries);
+    await click(element.querySelector('button[id$=":finding-1:edit"]') as HTMLElement);
+    const shop = forms()[0].querySelector('input') as HTMLInputElement;
+    shop.value = 'Beta nueva';
+    shop.dispatchEvent(new Event('input'));
+    fixture.componentRef.setInput('findings', reindexed(FINDINGS[1], third));
+    await fixture.whenStable();
+    expect(forms()).toHaveLength(1);
+    expect((forms()[0].querySelector('input') as HTMLInputElement).value).toBe('Beta nueva');
+    await submit();
+    expect(editor.edit).toHaveBeenCalledExactlyOnceWith(
+      EXPANSION,
+      { index: 0, finding: FINDINGS[1].finding },
+      expect.objectContaining({ shop: 'Beta nueva' }),
+    );
+  });
+
+  it('AC14 closes the edition when the edited finding is deleted', async () => {
+    const { fixture, element, click, forms } = await render([...FINDINGS, third]);
+    await click(element.querySelector('button[id$=":finding-1:edit"]') as HTMLElement);
+    fixture.componentRef.setInput('findings', reindexed(FINDINGS[0], third));
+    await fixture.whenStable();
+    expect(forms()).toHaveLength(0);
+  });
+
+  it('AC14 edits one of two identical findings alone', async () => {
+    const twin = { index: 1, finding: finding('Alfa') };
+    const { element, click, forms } = await render([FINDINGS[0], twin]);
+    await click(element.querySelector('button[id$=":finding-1:edit"]') as HTMLElement);
+    expect(forms()).toHaveLength(1);
+  });
+
+  it('AC14 sends the focus to an added finding that sorts first', async () => {
+    const { fixture, element, editor, button, click, forms, submit } = await render();
+    editor.add.mockImplementation(() => {
+      fixture.componentRef.setInput('findings', [
+        { index: 2, finding: finding('Gamma') },
+        ...FINDINGS,
+      ]);
+      return 'saved' as const;
+    });
+    await click(button('Añadir hallazgo'));
+    const fields = forms()[0].querySelectorAll('input');
+    fields[0].value = 'Gamma';
+    fields[0].dispatchEvent(new Event('input'));
+    fields[1].value = '1';
+    fields[1].dispatchEvent(new Event('input'));
+    await submit();
+    expect(document.activeElement).toBe(element.querySelector('button[id$=":finding-2:edit"]'));
+  });
 });

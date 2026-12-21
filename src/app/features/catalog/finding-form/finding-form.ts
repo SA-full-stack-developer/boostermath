@@ -1,4 +1,4 @@
-import { Component, inject, input, linkedSignal, output } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { FindingTarget } from '@core/data/finding/finding-edit';
@@ -33,11 +33,12 @@ export class FindingForm {
   private readonly _editor = inject(FindingEditor);
 
   protected readonly languages = PRODUCT_LANGUAGES;
+  private readonly _saved = computed(() => this.target()?.finding, {
+    equal: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+  });
   protected readonly model = linkedSignal<FindingFormValue>(() => {
-    const target = this.target();
-    return target
-      ? toFindingForm(target.finding)
-      : { ...FINDING_FORM_SCHEMA, language: this.language() };
+    const saved = this._saved();
+    return saved ? toFindingForm(saved) : { ...FINDING_FORM_SCHEMA, language: this.language() };
   });
   protected readonly outcome = new SaveOutcome();
   protected readonly entry = form(this.model, findingRules);

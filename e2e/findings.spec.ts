@@ -419,6 +419,7 @@ test('AC11 offers the first finding after creating a product', async ({ page }) 
   await form.getByRole('textbox', { name: 'Sobres', exact: true }).fill('10');
   await form.getByRole('button', { name: 'Guardar' }).click();
   await form.getByRole('button', { name: 'Añadir su primer hallazgo' }).click();
+  await expect(form.getByRole('textbox', { name: 'Tienda', exact: true })).toBeFocused();
   await form.getByRole('textbox', { name: 'Tienda', exact: true }).fill('Tienda Primera');
   await form.getByRole('textbox', { name: 'Precio (€)', exact: true }).fill('30');
   await form.getByRole('button', { name: 'Guardar' }).click();
@@ -429,4 +430,8 @@ test('AC11 offers the first finding after creating a product', async ({ page }) 
   await expect(
     own.getByRole('button', { name: 'Hallazgos · 1 de Caja segunda', exact: true }),
   ).toBeVisible();
+  await openFindings(page, 'Caja segunda', 1);
+  const reopened = cardDialog(page, 'Caja segunda');
+  await expect(reopened.getByRole('button', { name: 'Añadir hallazgo' })).toBeVisible();
+  await expect(reopened.getByRole('textbox')).toHaveCount(0);
 });

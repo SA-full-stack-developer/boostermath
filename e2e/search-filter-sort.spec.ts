@@ -1,7 +1,7 @@
 import { Locator, Page, expect, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { chooseLanguage } from './support/nav';
-import { flipCard, openFindings } from './support/card';
+import { cardDialog, findingsButton, flipCard, openFindings } from './support/card';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const MINE = '/juegos/mio/mia/';
@@ -127,7 +127,14 @@ const seed = (
     findings = [],
     others = [],
     filter,
-  }: { products?: Entry[]; findings?: unknown[]; others?: Entry[]; filter?: object },
+    favorite,
+  }: {
+    products?: Entry[];
+    findings?: unknown[];
+    others?: Entry[];
+    filter?: object;
+    favorite?: object;
+  },
 ) =>
   page.addInitScript(
     (entries) => {
@@ -140,13 +147,13 @@ const seed = (
       ['boostermath.v2.library', LIBRARY],
       ['boostermath.v2.expansion.mia', expansionData('mia', products, findings)],
       ['boostermath.v2.expansion.otra', expansionData('otra', others)],
-      ...(filter
+      ...(filter || favorite
         ? [
             [
               FILTERS_KEY,
               {
                 expansion: { ...NO_FILTER, ...filter },
-                favorite: NO_FILTER,
+                favorite: { ...NO_FILTER, ...favorite },
                 wished: NO_FILTER,
                 obtained: NO_FILTER,
               },
@@ -742,6 +749,11 @@ test('AC15 moves the focus to the count when renaming takes the card out', async
   await expect(count(page)).toBeFocused();
 });
 
+const closeModal = async (page: Page) => {
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+};
+
 test('AC15 moves the focus to the count when availability takes the card out', async ({ page }) => {
   await seed(page, {
     products: [ELITE, SINGLE],
@@ -754,6 +766,10 @@ test('AC15 moves the focus to the count when availability takes the card out', a
     .getByRole('button', { name: /^Marcar no disponible/ })
     .focus();
   await page.keyboard.press('Space');
+  await expect(
+    card(page, ELITE.name).getByRole('button', { name: /^Marcar disponible/ }),
+  ).toBeVisible();
+  await closeModal(page);
   await expect(card(page, ELITE.name)).toHaveCount(0);
   await expect(count(page)).toBeFocused();
 });
@@ -772,6 +788,11 @@ test('AC15 moves the focus to the count after confirming in a card that leaves',
     .getByRole('button', { name: /^Borrar hallazgo/ })
     .click();
   await page.getByRole('dialog').getByRole('button', { name: 'Borrar', exact: true }).click();
+  await expect(cardDialog(page, ELITE.name)).toContainText(
+    'Este producto todavía no tiene hallazgos.',
+  );
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  await closeModal(page);
   await expect(card(page, ELITE.name)).toHaveCount(0);
   await expect(count(page)).toBeFocused();
 });
@@ -835,10 +856,10 @@ test('AC15b keeps the focus on the button that moves its card', async ({ page })
   await open(page);
   await showFindings(page, ELITE.name, 2);
   await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
+  await expect(available(page)).toBeFocused();
+  await closeModal(page);
   await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
-  await expect(
-    main(page).getByRole('button', { name: 'Marcar disponible Tienda 36', exact: true }),
-  ).toBeFocused();
+  await expect(findingsButton(page, ELITE.name, 2)).toBeFocused();
 });
 
 test('AC15b keeps the focus on the extras box that moves its card', async ({ page }) => {
@@ -876,10 +897,10 @@ test('AC15b lists every finding with no Show all and keeps the focus on the butt
     page.getByRole('dialog').getByRole('button', { name: /^Marcar no disponible / }),
   ).toHaveCount(11);
   await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
+  await expect(available(page)).toBeFocused();
+  await closeModal(page);
   await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
-  await expect(
-    main(page).getByRole('button', { name: 'Marcar disponible Tienda 36', exact: true }),
-  ).toBeFocused();
+  await expect(findingsButton(page, ELITE.name, 11)).toBeFocused();
 });
 
 test('AC15b returns the focus to the button that opened the form of a moved card', async ({
@@ -897,8 +918,10 @@ test('AC15b returns the focus to the button that opened the form of a moved card
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Precio').fill('360');
   await dialog.getByRole('button', { name: 'Guardar' }).click();
-  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
   await expect(edit).toBeFocused();
+  await closeModal(page);
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
+  await expect(findingsButton(page, ELITE.name, 1)).toBeFocused();
 });
 
 const elevenFindings = () => [
@@ -928,13 +951,17 @@ test('AC15b lists every finding and returns the focus to the button that opened 
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Precio').fill('999');
   await dialog.getByRole('button', { name: 'Guardar' }).press('Enter');
-  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
   await expect(
     main(page).getByRole('button', { name: 'Editar Tienda 36', exact: true }),
   ).toBeFocused();
+  await closeModal(page);
+  await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
+  await expect(findingsButton(page, ELITE.name, 11)).toBeFocused();
 });
 
-test('AC15b moves the focus to the count when confirming removes the button', async ({ page }) => {
+test('AC15b returns the focus to the card when confirming removes the button and moves it', async ({
+  page,
+}) => {
   const box = product('Caja sin precio', { packs: 36 });
   await seed(page, {
     products: [box, SINGLE, BOOSTER],
@@ -950,13 +977,16 @@ test('AC15b moves the focus to the count when confirming removes the button', as
     .getByRole('dialog')
     .getByRole('button', { name: 'Borrar', exact: true })
     .press('Enter');
+  await expect(cardDialog(page, box.name)).toContainText(
+    'Este producto todavía no tiene hallazgos.',
+  );
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  await closeModal(page);
   await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, box.name]);
-  await expect(count(page)).toBeFocused();
+  await expect(findingsButton(page, box.name, 0)).toBeFocused();
 });
 
-test('AC15b forgets a removed button before its card moves for another reason', async ({
-  page,
-}) => {
+test('AC15b holds a change made elsewhere until the findings modal closes', async ({ page }) => {
   await seed(page, {
     products: [ELITE, SINGLE],
     findings: elevenFindings(),
@@ -965,12 +995,15 @@ test('AC15b forgets a removed button before its card moves for another reason', 
   await open(page);
   await showFindings(page, ELITE.name, 11);
   await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
-  await expect(page.locator('body')).toBeFocused();
+  await expect(available(page)).toBeFocused();
   const other = await page.context().newPage();
   await open(other);
   await addProduct(other, 'Alfa');
+  await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
+  await expect(available(page)).toBeFocused();
+  await closeModal(page);
   await expect(headings(page)).toHaveText(['Alfa', ELITE.name, SINGLE.name]);
-  await expect(page.locator('body')).toBeFocused();
+  await expect(findingsButton(page, ELITE.name, 11)).toBeFocused();
 });
 
 const scrollOf = (page: Page) => page.evaluate(() => scrollY);
@@ -1008,19 +1041,27 @@ const unavailable = (page: Page) =>
   main(page).getByRole('button', { name: 'Marcar no disponible Tienda 36', exact: true });
 const available = (page: Page) =>
   main(page).getByRole('button', { name: 'Marcar disponible Tienda 36', exact: true });
+const closeButton = (page: Page) =>
+  page.getByRole('dialog').getByRole('button', { name: 'Cerrar' });
 
 test('AC15b does not scroll after a card moved with the mouse', async ({ page }) => {
   await openMovingCard(page);
   await unavailable(page).scrollIntoViewIfNeeded();
-  await expectStillScreen(page, () => unavailable(page).click(), available(page));
+  await unavailable(page).click();
+  await expectStillScreen(
+    page,
+    () => closeButton(page).click(),
+    findingsButton(page, ELITE.name, 2),
+  );
 });
 
 test('AC15b scrolls to a card moved with the keyboard', async ({ page }) => {
   await openMovingCard(page);
   await pressWithKeyboard(page, 'Marcar no disponible Tienda 36');
+  await closeModal(page);
   await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, ELITE.name]);
-  await expect(available(page)).toBeFocused();
-  await expect(available(page)).toBeInViewport();
+  await expect(findingsButton(page, ELITE.name, 2)).toBeFocused();
+  await expect(findingsButton(page, ELITE.name, 2)).toBeInViewport();
 });
 
 test('AC15b does not scroll after a form saved with the mouse moves a card', async ({ page }) => {
@@ -1029,10 +1070,12 @@ test('AC15b does not scroll after a form saved with the mouse moves a card', asy
   await edit.click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Precio').fill('999');
+  await dialog.getByRole('button', { name: 'Guardar' }).click();
+  await expect(edit).toBeFocused();
   await expectStillScreen(
     page,
-    () => dialog.getByRole('button', { name: 'Guardar' }).click(),
-    edit,
+    () => closeButton(page).click(),
+    findingsButton(page, ELITE.name, 2),
   );
 });
 
@@ -1062,7 +1105,12 @@ test.describe('on a touch screen', () => {
   test('AC15b does not scroll after a card moved with a tap', async ({ page }) => {
     await openMovingCard(page);
     await unavailable(page).scrollIntoViewIfNeeded();
-    await expectStillScreen(page, () => unavailable(page).tap(), available(page));
+    await unavailable(page).tap();
+    await expectStillScreen(
+      page,
+      () => closeButton(page).tap(),
+      findingsButton(page, ELITE.name, 2),
+    );
   });
 });
 
@@ -1256,3 +1304,81 @@ for (const { path } of VIEWS) {
     expect(typing).toBeLessThan(200);
   });
 }
+
+const stayingModal = async (page: Page, name: string) => {
+  const modal = cardDialog(page, name);
+  await expect(modal).toBeVisible();
+  expect(await modal.evaluate((element) => element.matches(':modal'))).toBe(true);
+  return modal;
+};
+
+for (const [edited, price, after] of [
+  [ELITE, '900', [SINGLE.name, ELITE.name]],
+  [SINGLE, '1', [SINGLE.name, ELITE.name]],
+] as const) {
+  test(`AC13 keeps the findings modal modal while saving ${edited.name} reorders the list`, async ({
+    page,
+  }) => {
+    await seed(page, {
+      products: [ELITE, SINGLE],
+      findings: [finding(ELITE, 180), finding(SINGLE, 9)],
+      filter: { sort: 'bestPerPack' },
+    });
+    await open(page);
+    await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
+    await openFindings(page, edited.name, 1);
+    const modal = cardDialog(page, edited.name);
+    await modal.getByRole('button', { name: /^Editar Tienda/ }).click();
+    await modal.getByRole('textbox', { name: 'Precio (€)' }).fill(price);
+    await modal.getByRole('combobox', { name: 'Idioma' }).selectOption('ES');
+    await modal.getByRole('button', { name: 'Guardar' }).click();
+    await expect(modal.getByRole('button', { name: /^Editar Tienda/ })).toBeVisible();
+    await stayingModal(page, edited.name);
+    await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
+    await page.keyboard.press('Escape');
+    await expect(modal).toHaveCount(0);
+    await expect(headings(page)).toHaveText([...after]);
+  });
+}
+
+test('AC13 keeps card and modal when the last finding is deleted, and filters on close', async ({
+  page,
+}) => {
+  await seed(page, {
+    products: [ELITE, SINGLE],
+    findings: [finding(ELITE, 180), finding(SINGLE, 9)],
+    filter: { statuses: ['findings'] },
+  });
+  await open(page);
+  await openFindings(page, ELITE.name, 1);
+  const modal = cardDialog(page, ELITE.name);
+  await modal.getByRole('button', { name: 'Borrar hallazgo Tienda 180' }).click();
+  await page.getByRole('button', { name: 'Borrar', exact: true }).click();
+  await expect(modal).toContainText('Este producto todavía no tiene hallazgos.');
+  await stayingModal(page, ELITE.name);
+  await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
+  await expect(count(page)).toHaveText('2 de 2 productos');
+  await page.keyboard.press('Escape');
+  await expect(modal).toHaveCount(0);
+  await expect(headings(page)).toHaveText([SINGLE.name]);
+  await expect(count(page)).toHaveText('1 de 2 productos');
+  await expect(count(page)).toBeFocused();
+});
+
+test('AC13 keeps card and modal on a marks page until the modal is closed', async ({ page }) => {
+  await seed(page, {
+    products: [[ELITE, { isFavorite: true }]],
+    findings: [finding(ELITE, 180)],
+    favorite: { statuses: ['available'] },
+  });
+  await open(page, '/favorites/');
+  await openFindings(page, ELITE.name, 1);
+  const modal = cardDialog(page, ELITE.name);
+  await modal.getByRole('button', { name: 'Marcar no disponible Tienda 180' }).click();
+  await expect(modal).toContainText('No disponible');
+  await stayingModal(page, ELITE.name);
+  await expect(headings(page).filter({ hasText: ELITE.name })).toHaveCount(1);
+  await modal.getByRole('button', { name: 'Cerrar' }).click();
+  await expect(modal).toHaveCount(0);
+  await expect(headings(page).filter({ hasText: ELITE.name })).toHaveCount(0);
+});

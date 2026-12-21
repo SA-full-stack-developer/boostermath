@@ -77,6 +77,7 @@ export class ProductPanel {
   });
   protected readonly isFindingsOpen = linkedSignal(() => this.addFinding());
   protected readonly findingDialog = signal<FindingTarget | null>(null);
+  readonly hasModal = computed(() => this.dialog() !== null || this.isFindingsOpen());
   protected readonly source = computed(() => {
     const origin = this.origin();
     const { gameId, id, name } = this.expansion();
@@ -131,11 +132,18 @@ export class ProductPanel {
   }
 
   protected changeFinding(action: FindingAction) {
-    if (action.kind === 'delete') this.findingDialog.set(action.target);
-    else
-      this.outcome().settle(
-        this._findingEditor.setAvailable(this.expansion(), action.target, action.isAvailable),
-      );
+    if (action.kind === 'delete') {
+      this.findingDialog.set(action.target);
+      return;
+    }
+    const id = `${this.row().product.id}:finding-${action.target.index}:available`;
+    const result = this._findingEditor.setAvailable(
+      this.expansion(),
+      action.target,
+      action.isAvailable,
+    );
+    if (this.outcome().settle(result))
+      this._afterRender(() => this._modality.focus(this._document.getElementById(id)));
   }
 
   protected removeFinding(target: FindingTarget) {

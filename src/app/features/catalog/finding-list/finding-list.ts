@@ -11,7 +11,7 @@ import {
   output,
 } from '@angular/core';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
-import { Finding } from '@core/data/finding/finding';
+import { Finding, findingKey } from '@core/data/finding/finding';
 import { FindingTarget, priceTrend } from '@core/data/finding/finding-edit';
 import {
   PriceSettings,
@@ -65,17 +65,22 @@ export class FindingList {
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly interfaceLanguage = inject(LanguageService).language;
-  protected readonly editing = linkedSignal<number | 'new' | null>(() =>
+  protected readonly editing = linkedSignal<string | null>(() =>
     this.startAdding() ? 'new' : null,
   );
   protected readonly rows = computed(() => {
     const product = this.product();
     const settings = this.settings();
     const entries = this.findings();
+    const seen = new Map<string, number>();
     return entries.map(({ index, finding }) => {
+      const identity = findingKey(finding);
+      const copy = seen.get(identity) ?? 0;
+      seen.set(identity, copy + 1);
       const trend = priceTrend(finding);
       const result = evaluateWrittenPrice(product, settings, finding.price);
       return {
+        key: `${identity}${copy}`,
         index,
         finding,
         id: `${product.id}:finding-${index}`,
@@ -95,32 +100,24 @@ export class FindingList {
     });
   });
 
-  constructor() {
-    afterNextRender(() => {
-      if (this.startAdding()) this._focusForm();
-    });
-  }
-
-  protected startEdit(editing: number | 'new') {
+  protected startEdit(editing: string) {
     this.editing.set(editing);
     afterNextRender(() => this._focusForm(), { injector: this._injector });
   }
 
-  protected endEdit({ isSaved }: { isSaved: boolean }) {
+  protected endEdit({ isSaved }: { isSaved: boolean }, edited?: number) {
     if (this.startAdding()) {
       this.closed.emit();
       return;
     }
-    const editing = this.editing();
     this.editing.set(null);
     afterNextRender(
       () => {
         const prefix = `${this.product().id}:finding-`;
-        const row =
-          editing === 'new' ? Math.max(...this.findings().map(({ index }) => index)) : editing;
+        const row = edited ?? Math.max(...this.findings().map(({ index }) => index));
         this._modality.focus(
           this._document.getElementById(
-            editing === 'new' && !isSaved ? `${prefix}add` : `${prefix}${row}:edit`,
+            edited === undefined && !isSaved ? `${prefix}add` : `${prefix}${row}:edit`,
           ),
         );
       },
