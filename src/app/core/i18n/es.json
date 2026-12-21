@@ -102,7 +102,6 @@
       "title": "BoosterMath",
       "tagline": "Descubre el precio real de cada sobre.",
       "games": "Elige un juego",
-      "continue": "Seguir con {{name}}",
       "gameLink": "Ir a la página de {{name}}",
       "expansions": "Expansiones de {{name}}"
     },

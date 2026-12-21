@@ -102,7 +102,6 @@
       "title": "BoosterMath",
       "tagline": "Find out the real price of every booster.",
       "games": "Choose a game",
-      "continue": "Continue with {{name}}",
       "gameLink": "Go to the {{name}} page",
       "expansions": "{{name}} expansions"
     },

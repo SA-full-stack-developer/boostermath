@@ -24,7 +24,9 @@ describe('HomePage', () => {
     const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
-    (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('button')[1].click();
+    [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')]
+      .find((button) => button.textContent?.includes('Mostrar juegos ocultos'))
+      ?.click();
     expect(announce).toHaveBeenCalledExactlyOnceWith('restored');
   });
 

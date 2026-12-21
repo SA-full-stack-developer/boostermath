@@ -1,0 +1,33 @@
+<h2 class="game-picker__title" id="game-picker-title">{{ 'home.page.games' | translate }}</h2>
+<div class="game-picker__list" role="group" aria-labelledby="game-picker-title">
+  @for (game of games(); track game.id) {
+    @let isChosen = game.id === chosen();
+    <button
+      type="button"
+      class="game-picker__button"
+      [attr.aria-pressed]="isChosen"
+      (click)="chosen.set(game.id)"
+    >
+      @if (isChosen) {
+        <app-icon class="game-picker__check" name="check" />
+      }
+      <app-game-mark [icon]="game.icon" [image]="game.image" />
+      <span class="game-picker__text">
+        <span class="game-picker__name">{{ game.name }}</span>
+        <span class="game-picker__count">
+          @switch (game.expansions.length) {
+            @case (0) {
+              {{ 'home.picker.expansionsNone' | translate }}
+            }
+            @case (1) {
+              {{ 'home.picker.expansionsOne' | translate }}
+            }
+            @default {
+              {{ 'home.picker.expansionsMany' | translate: { count: game.expansions.length } }}
+            }
+          }
+        </span>
+      </span>
+    </button>
+  }
+</div>

@@ -1,27 +1,7 @@
 @use 'mixins';
-@use 'variables';
 
 .home-page__subtitle {
   font-size: var(--font-size-subtitle);
-}
-
-.home-page__games {
-  @include mixins.plain-list;
-  @include mixins.flex($gap: var(--space-medium), $wrap: true);
-}
-
-.home-page__game {
-  @include mixins.flex($gap: var(--space-small), $align: center);
-
-  padding: var(--space-medium) var(--space-large);
-  border: variables.$border-line;
-  border-radius: var(--radius);
-  font-weight: var(--font-weight-bold);
-}
-
-.home-page__continue {
-  display: inline-block;
-  padding-block: var(--space-small);
 }
 
 .home-page__actions {

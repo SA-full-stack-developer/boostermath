@@ -18,7 +18,7 @@ describe('game choice', () => {
     expect(chosenGame(games('a', 'b'), undefined, 'b')).toBe('b');
   });
 
-  it('4a-2 falls to the first game when the saved one is hidden or is not text', () => {
+  it('4a-2 falls back to the top game when the saved one is hidden or is not text', () => {
     expect(chosenGame(games('a', 'b'), undefined, 'c')).toBe('a');
     expect(chosenGame(games('a', 'b'), undefined, 2)).toBe('a');
   });
