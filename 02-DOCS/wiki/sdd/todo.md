@@ -293,8 +293,8 @@ actualizado: 2026-12-12
 
 > Pedida el 2026-12-21. Se hace cuando la PR de `visual-review-product` esté integrada en `develop`, en `refactor/catalog-folders`. Sin cambios de comportamiento.
 
-- [ ] Agrupar `features/catalog` en `games/`, `expansions/`, `products/`, `findings/`, `marks/` y `shared/`; comprobar antes quién importa cada fichero; `npm run check` y actualizar arquitectura §2 `[ADAPTAR]`
-- [ ] Desde entonces, todo lo nuevo se agrupa por tema (arquitectura §2) `[ADAPTAR]`
+- [x] Agrupar `features/catalog` en `games/`, `expansions/`, `products/`, `findings/`, `marks/` y `shared/`; comprobar antes quién importa cada fichero; `npm run check` y actualizar arquitectura §2 `[ADAPTAR]`
+- [x] Desde entonces, todo lo nuevo se agrupa por tema (arquitectura §2) `[ADAPTAR]`
 
 ### 1.15 PWA y entrega
 
