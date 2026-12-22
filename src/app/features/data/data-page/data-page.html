@@ -13,11 +13,6 @@
   <div role="status">
     <ng-container [ngTemplateOutlet]="outcome" />
   </div>
-  <p>
-    <button type="button" class="button button--primary" (click)="editor.exportAll()">
-      {{ 'data.export.all' | translate }}
-    </button>
-  </p>
   <div aria-live="polite">
     @if (editor.isCatalogMissing()) {
       <p class="notice">{{ 'data.result.noCatalog' | translate }}</p>
@@ -31,27 +26,35 @@
     [attr.aria-label]="'data.import.file' | translate"
     (change)="import(picker)"
   />
-  <p>
-    <button type="button" class="button" [disabled]="!editor.canWrite()" (click)="picker.click()">
-      {{ 'data.import.file' | translate }}
-    </button>
-  </p>
-  <p>
+  <section class="data-page__zone" aria-labelledby="data-backup">
+    <h2 id="data-backup" class="data-page__title">{{ texts().backup }}</h2>
+    <div class="data-page__row">
+      <button type="button" class="button button--primary" (click)="editor.exportAll()">
+        {{ 'data.export.all' | translate }}
+      </button>
+      <button type="button" class="button" [disabled]="!editor.canWrite()" (click)="picker.click()">
+        {{ 'data.import.file' | translate }}
+      </button>
+    </div>
+    @if (editor.hasLegacy()) {
+      <p class="data-page__text">{{ 'data.legacy.message' | translate }}</p>
+      <button type="button" class="button" (click)="editor.downloadLegacy()">
+        {{ 'data.legacy.download' | translate }}
+      </button>
+    }
+  </section>
+  <section class="data-page__zone" aria-labelledby="data-danger">
+    <h2 id="data-danger" class="data-page__title">{{ texts().danger }}</h2>
+    <p class="data-page__text">{{ 'data.reset.message' | translate }}</p>
     <button
       type="button"
-      class="button button--danger"
+      class="button data-page__reset"
       [disabled]="!editor.canWrite()"
       (click)="editor.askReset()"
     >
       {{ 'data.reset.all' | translate }}
     </button>
-  </p>
-  @if (editor.hasLegacy()) {
-    <p>{{ 'data.legacy.message' | translate }}</p>
-    <button type="button" class="button" (click)="editor.downloadLegacy()">
-      {{ 'data.legacy.download' | translate }}
-    </button>
-  }
+  </section>
   @if (editor.summary(); as summary) {
     <app-confirm-dialog
       [heading]="'data.import.heading' | translate"

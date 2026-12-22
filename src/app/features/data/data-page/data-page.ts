@@ -12,6 +12,7 @@ import { DataEditor } from '../data-editor';
   selector: 'app-data-page',
   imports: [ConfirmDialog, NgTemplateOutlet, ResetDialog, TranslatePipe],
   templateUrl: './data-page.html',
+  styleUrl: './data-page.scss',
   providers: [DataEditor],
 })
 export class DataPage {

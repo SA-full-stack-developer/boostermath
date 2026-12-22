@@ -24,6 +24,8 @@ import {
 import { button, dialog, heading, stored } from './support/own-list';
 import { navLink } from './support/nav';
 import { flipCard } from './support/card';
+import { NARROW_WIDTHS, expectFits, useWideFont } from './support/fit';
+import { LANGUAGE_KEY } from './support/visual';
 
 const RESET_ALL = 'Restablecer todas las expansiones';
 const TODAY = /\d{4}-\d{2}-\d{2}\.json$/;
@@ -194,4 +196,140 @@ test('AC9 offers no reset in an own expansion', async ({ page }) => {
   await openSeeded(page, OWN_PAGE);
   await expect(button(page, 'Exportar expansión')).toBeVisible();
   await expect(button(page, 'Restablecer expansión')).toHaveCount(0);
+});
+
+const ZONES = {
+  es: {
+    backup: 'Copia de seguridad',
+    danger: 'Zona delicada',
+    export: 'Exportar todo',
+    pick: 'Importar archivo',
+    reset: RESET_ALL,
+    old: 'Descargar datos antiguos',
+    phrase: 'Esta acción no se puede deshacer.',
+  },
+  en: {
+    backup: 'Backup',
+    danger: 'Danger zone',
+    export: 'Export all',
+    pick: 'Import file',
+    reset: 'Reset all expansions',
+    old: 'Download old data',
+    phrase: 'This cannot be undone.',
+  },
+};
+const OLD_KEY = 'boostermath.v1.cal';
+const region = (page: Page, name: string) => page.getByRole('region', { name, exact: true });
+const background = (locator: ReturnType<Page['locator']>) =>
+  locator.evaluate((element) => getComputedStyle(element).backgroundColor);
+const colorsOf = (locator: ReturnType<Page['locator']>) =>
+  locator.evaluate((element) => {
+    const { color, borderTopColor } = getComputedStyle(element);
+    return { color, border: borderTopColor };
+  });
+const useLanguage = (page: Page, language: 'es' | 'en') =>
+  page.addInitScript(
+    ([key, value]) => localStorage.setItem(key, JSON.stringify({ v: 1, data: value })),
+    [LANGUAGE_KEY, language],
+  );
+const openWithOldData = async (page: Page) => {
+  await page.addInitScript((key) => localStorage.setItem(key, '{}'), OLD_KEY);
+  await openSeeded(page);
+};
+const openWithoutCatalog = async (page: Page) => {
+  await page.route('**/data/gem-pack.json', (route) => route.abort());
+  await open(page);
+};
+
+for (const language of ['es', 'en'] as const) {
+  const text = ZONES[language];
+
+  test(`5c-1 5c-11 puts each button in its own titled zone, ${language}`, async ({ page }) => {
+    await useLanguage(page, language);
+    await openWithOldData(page);
+    const backup = region(page, text.backup);
+    const danger = region(page, text.danger);
+    await expect(backup.getByRole('heading', { level: 2, name: text.backup })).toBeVisible();
+    await expect(danger.getByRole('heading', { level: 2, name: text.danger })).toBeVisible();
+    for (const name of [text.export, text.pick, text.old]) {
+      await expect(backup.getByRole('button', { name, exact: true })).toBeVisible();
+      await expect(danger.getByRole('button', { name, exact: true })).toHaveCount(0);
+    }
+    await expect(danger.getByRole('button', { name: text.reset, exact: true })).toBeVisible();
+    await expect(backup.getByRole('button', { name: text.reset, exact: true })).toHaveCount(0);
+    await expect(danger).toContainText(text.phrase);
+    await expect(backup).not.toContainText(text.phrase);
+  });
+
+  for (const width of NARROW_WIDTHS) {
+    test(`5c-1 fits the zones with a wide font at ${width} px, ${language}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 740 });
+      await useLanguage(page, language);
+      await openWithOldData(page);
+      await useWideFont(page);
+      await expectFits(page, width, [
+        region(page, text.backup),
+        region(page, text.danger),
+        page.getByRole('button'),
+      ]);
+    });
+  }
+}
+
+test('5c-2 the reset button is an outline, not a filled button', async ({ page }) => {
+  await openSeeded(page);
+  const danger = region(page, ZONES.es.danger);
+  const reset = danger.getByRole('button', { name: RESET_ALL, exact: true });
+  const filled = await background(button(page, 'Exportar todo'));
+  expect(filled).not.toBe('rgba(0, 0, 0, 0)');
+  expect(await background(button(page, 'Importar archivo'))).not.toBe('rgba(0, 0, 0, 0)');
+  expect(await background(reset)).toBe('rgba(0, 0, 0, 0)');
+  expect(await background(reset)).not.toBe(filled);
+  const zone = await background(danger);
+  const rest = await colorsOf(reset);
+  expect(rest.color).not.toBe(zone);
+  expect(rest.border).not.toBe(zone);
+  await reset.hover();
+  expect(await background(reset)).toBe('rgba(0, 0, 0, 0)');
+  expect(await colorsOf(reset)).toEqual(rest);
+  await reset.click();
+  await expect(dialog(page)).toBeVisible();
+});
+
+test('5c-2 3 the reset button keeps its outline when it is disabled', async ({ page }) => {
+  await openWithoutCatalog(page);
+  const reset = region(page, ZONES.es.danger).getByRole('button', { name: RESET_ALL });
+  await expect(reset).toBeDisabled();
+  expect(await background(reset)).toBe('rgba(0, 0, 0, 0)');
+  const zone = await background(region(page, ZONES.es.danger));
+  const { color, border } = await colorsOf(reset);
+  expect(color).not.toBe(zone);
+  expect(border).not.toBe(zone);
+});
+
+test('5c-3 5c-1 without the full catalog, import and reset are disabled and announced', async ({
+  page,
+}) => {
+  await openWithoutCatalog(page);
+  const notice = page.getByText('El catálogo no se ha cargado entero', { exact: false });
+  await expect(notice).toBeVisible();
+  await expect(page.locator('[aria-live="polite"]').filter({ has: notice })).toHaveCount(1);
+  await expect(region(page, ZONES.es.backup)).not.toContainText('El catálogo no se ha cargado');
+  await expect(region(page, ZONES.es.danger)).not.toContainText('El catálogo no se ha cargado');
+  await expect(button(page, 'Importar archivo')).toBeDisabled();
+  await expect(button(page, RESET_ALL)).toBeDisabled();
+  await expect(button(page, 'Exportar todo')).toBeEnabled();
+});
+
+test('5c-4 keeps the old data notice and download inside the backup zone', async ({ page }) => {
+  await openWithOldData(page);
+  const backup = region(page, ZONES.es.backup);
+  await expect(backup).toContainText('Este navegador aún guarda datos de la app antigua');
+  await expect(backup.getByRole('button', { name: ZONES.es.old, exact: true })).toBeVisible();
+  await expect(region(page, ZONES.es.danger)).not.toContainText('app antigua');
+});
+
+test('5c-4 offers no old data download when there is none', async ({ page }) => {
+  await openSeeded(page);
+  await expect(page.getByText('app antigua')).toHaveCount(0);
 });

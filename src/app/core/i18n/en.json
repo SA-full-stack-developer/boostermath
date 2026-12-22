@@ -926,7 +926,9 @@
     "page": {
       "title": "Data",
       "metaTitle": "Data | BoosterMath",
-      "intro": "Your data only lives in this browser. Export a copy so you do not lose it."
+      "intro": "Your data only lives in this browser. Export a copy so you do not lose it.",
+      "backup": "Backup",
+      "danger": "Danger zone"
     },
     "export": {
       "all": "Export all"

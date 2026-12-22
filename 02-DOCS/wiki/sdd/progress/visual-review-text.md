@@ -13,14 +13,14 @@ Rama `feature/visual-review-text`. [Spec](../specs/visual-review-text.md) · [Pl
 
 ## Estado
 
-S-A (T001 a T013) hecha el 2026-12-22. Falta S-B (datos y cierre).
+S-A (T001 a T013) hecha el 2026-12-22. S-B (T014 a T019) hecha el 2026-12-22; ver «Cierre de S-B».
 
 ## Reparto de sesiones
 
 | Sesión | Tareas | Qué |
 | --- | --- | --- |
 | S-A | T001 a T013 | Páginas de texto: ancho de lectura, índice y anclas |
-| S-B | T014 a T018 | Datos y cierre |
+| S-B | T014 a T019 | Datos y cierre |
 
 ## Medidas base
 
@@ -62,3 +62,25 @@ Antes de tocar código (T001, `npx ng build`): paquete inicial «Initial total»
 - El margen `setOffset([0, 16])` va dentro del `provideAppInitializer` que ya existía, no en uno nuevo.
 - `checkSitePage` se prueba escribiendo una página temporal en `dist/boostermath/browser/check-meta-test/`, que se borra al terminar.
 - Las pruebas 5c-8 saltan al cuarto encabezado, no al último (el final de la página limita el desplazamiento y no detecta el margen).
+
+## Tareas de S-B
+
+| ID | Tarea | Estado |
+| --- | --- | --- |
+| T014 | `DataPage` | hecho: dos `section` con `h2` (`data.page.backup`, `data.page.danger` leídos con `texts()`), `data-page.scss` nuevo, botón `data-page__reset` de contorno en `--color-ko`; se borran los párrafos de cada botón; `button--danger` sigue en uso (diálogo y expansión) |
+| T015 | Pruebas de datos | hecho: 10 casos nuevos en `e2e/data.spec.ts` (solo líneas añadidas); rojas antes del código (10 fallos) |
+| T016 | `e2e/text-pages.a11y.spec.ts` | hecho: 60 casos + control positivo de `color-contrast` |
+| T017 | `e2e/visual-review-text.capture.spec.ts` | hecho: 108 capturas en `verifications/visual-review-text/` (incluye `datos-confirmacion`) |
+
+## Desvíos de S-B
+
+- Los done-checks con `git grep "data.page.danger"` salen con 1: el código lee las claves con `texts().danger`, no con la cadena. Las claves están en `es.json` y `en.json`.
+- `npx vitest run <fichero>` directo no resuelve los alias; el unitario de `DataPage` corre dentro de `check:unit`.
+- `expectNoTruncation` se aplica a `h1, h2, p, a, button`, no a `main`: el `input` de archivo oculto lleva `text-overflow: ellipsis` global y no se ve.
+
+## Cierre de S-B
+
+- T018: `npm run check:e2e -- --workers=3` 958/958; `npm run check:a11y -- --workers=3` 731/731. Ninguna prueba existente cambió (`git diff -U0 develop -- e2e/data.spec.ts` solo añade).
+- Paquete inicial: 504,56 kB (135,68 kB transferidos), por debajo de 505 kB.
+- T019: `check:style`, `check:layers`, `check:build` (con `build:site`), `check:unit` (159 de herramientas y 1649 unitarios), `check:i18n` (623 claves), `check:meta`, `check:ids` y `check:dup`, uno a uno, con 0. `check:secrets` no corre en Windows (gitleaks no está fijado para win32_x64): lo cubre la CI. `package.json` y `package-lock.json` sin cambios. `git grep "form-actions__bar" "form-actions__notice" -- src/styles.scss` sale con 1.
+- Para el usuario: Safari y Firefox (salto y foco); la medida de ancho con la letra de la CI (Linux) se confirma al abrir la PR; revisar las capturas (índice largo en móvil, riesgo 4).

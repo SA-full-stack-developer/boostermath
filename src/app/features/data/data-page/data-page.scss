@@ -1,0 +1,42 @@
+@use 'mixins';
+@use 'variables';
+
+.data-page__zone {
+  @include mixins.tool-card;
+  @include mixins.stack;
+
+  max-width: variables.$reading-width;
+  margin-top: var(--space-medium);
+}
+
+.data-page__text {
+  margin: 0;
+}
+
+.data-page__title {
+  @include mixins.section-heading;
+
+  margin: 0;
+}
+
+.data-page__row {
+  @include mixins.wrap-row;
+}
+
+.data-page__reset {
+  align-self: flex-start;
+  border-color: var(--color-ko);
+  background: transparent;
+  color: var(--color-ko);
+
+  &:hover,
+  &:active {
+    background: transparent;
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+}
