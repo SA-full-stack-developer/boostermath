@@ -16,7 +16,6 @@ type Product = ReturnType<CatalogStore['view']>['products'][number];
   selector: 'app-product-photo',
   imports: [FormField, FormModal, ImageField, FormActions, TranslatePipe],
   templateUrl: './product-photo.html',
-  styleUrl: './product-photo.scss',
 })
 export class ProductPhoto {
   readonly expansion = input.required<CatalogExpansion>();

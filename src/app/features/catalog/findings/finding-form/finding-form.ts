@@ -5,6 +5,7 @@ import { FindingTarget } from '@core/data/finding/finding-edit';
 import { PRODUCT_LANGUAGES } from '@core/data/product/product';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormActions } from '@shared/ui/form/form-actions/form-actions';
+import { FormSection } from '@shared/ui/form/form-section/form-section';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { SelectField } from '@shared/ui/form/select-field/select-field';
 import { TextField } from '@shared/ui/form/text-field/text-field';
@@ -19,9 +20,8 @@ import { FindingEditor } from '../finding-editor';
 
 @Component({
   selector: 'app-finding-form',
-  imports: [FormField, FormActions, SelectField, TextField, TranslatePipe],
+  imports: [FormField, FormActions, FormSection, SelectField, TextField, TranslatePipe],
   templateUrl: './finding-form.html',
-  styleUrl: './finding-form.scss',
 })
 export class FindingForm {
   readonly expansion = input.required<CatalogExpansion>();

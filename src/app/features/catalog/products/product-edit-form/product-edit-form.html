@@ -4,36 +4,52 @@
   "
   (closed)="closed.emit()"
 >
-  <form class="product-edit-form" novalidate (submit)="save($event)">
-    <app-text-field [label]="'catalog.edit.product.name' | translate" [formField]="entry.name" />
-    <app-text-field [label]="'catalog.edit.product.packs' | translate" [formField]="entry.packs" />
-    <div class="product-edit-form__row">
-      <app-text-field
-        [label]="'catalog.edit.product.pvpAmount' | translate"
-        [formField]="entry.pvpAmount"
-      />
-      <app-select-field
-        [label]="'catalog.edit.product.pvpCurrency' | translate"
-        [options]="currencies"
-        [formField]="entry.pvpCurrency"
-      />
-    </div>
-    <app-text-field
-      [label]="'catalog.edit.product.origin' | translate"
-      [formField]="entry.origin"
+  <form class="form-stack" novalidate (submit)="save($event)">
+    <app-product-item
+      class="product-edit-form__preview"
+      [isStatic]="true"
+      [product]="preview()"
+      [settings]="view()"
+      [collection]="expansion().name"
     />
-    <div class="product-edit-form__row">
-      <app-select-field
-        [label]="'catalog.edit.product.language' | translate"
-        [options]="languages"
-        [formField]="entry.language"
-      />
+    <app-form-section [heading]="'catalog.edit.product.sectionProduct' | translate">
+      <app-text-field [label]="'catalog.edit.product.name' | translate" [formField]="entry.name" />
       <app-text-field
-        type="date"
-        [label]="'catalog.edit.product.date' | translate"
-        [formField]="entry.date"
+        [label]="'catalog.edit.product.packs' | translate"
+        [formField]="entry.packs"
       />
-    </div>
+    </app-form-section>
+    <app-form-section [heading]="'catalog.edit.product.sectionPrice' | translate">
+      <div class="form-row">
+        <app-text-field
+          [label]="'catalog.edit.product.pvpAmount' | translate"
+          [formField]="entry.pvpAmount"
+        />
+        <app-select-field
+          [label]="'catalog.edit.product.pvpCurrency' | translate"
+          [options]="currencies"
+          [formField]="entry.pvpCurrency"
+        />
+      </div>
+      <app-text-field
+        [label]="'catalog.edit.product.origin' | translate"
+        [formField]="entry.origin"
+      />
+    </app-form-section>
+    <app-form-section [heading]="'catalog.edit.product.sectionDetails' | translate">
+      <div class="form-row">
+        <app-select-field
+          [label]="'catalog.edit.product.language' | translate"
+          [options]="languages"
+          [formField]="entry.language"
+        />
+        <app-text-field
+          type="date"
+          [label]="'catalog.edit.product.date' | translate"
+          [formField]="entry.date"
+        />
+      </div>
+    </app-form-section>
     <app-extras-field [field]="entry.extras" />
     <app-form-actions [result]="outcome.result()" (cancelled)="closed.emit()" />
   </form>

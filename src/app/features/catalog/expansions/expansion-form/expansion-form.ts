@@ -5,6 +5,7 @@ import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { ExpansionFields } from '@core/data/library/library-edit';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormActions } from '@shared/ui/form/form-actions/form-actions';
+import { FormSection } from '@shared/ui/form/form-section/form-section';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
 import { ImageField } from '@shared/ui/form/image-field/image-field';
@@ -21,7 +22,7 @@ type Editing = Omit<Entry, 'releases'> & {
 
 @Component({
   selector: 'app-expansion-form',
-  imports: [FormField, FormModal, ImageField, TextField, TranslatePipe, FormActions],
+  imports: [FormField, FormModal, FormSection, ImageField, TextField, TranslatePipe, FormActions],
   templateUrl: './expansion-form.html',
   styleUrl: './expansion-form.scss',
 })

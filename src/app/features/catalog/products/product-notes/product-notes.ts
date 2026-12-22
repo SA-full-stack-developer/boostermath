@@ -16,7 +16,6 @@ type Product = ReturnType<CatalogStore['view']>['products'][number];
   selector: 'app-product-notes',
   imports: [FormField, FormModal, FormActions, TextField, TranslatePipe],
   templateUrl: './product-notes.html',
-  styleUrl: './product-notes.scss',
 })
 export class ProductNotes {
   readonly expansion = input.required<CatalogExpansion>();

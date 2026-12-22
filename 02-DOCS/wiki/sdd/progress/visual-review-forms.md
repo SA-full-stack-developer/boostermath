@@ -13,7 +13,7 @@ Rama `feature/visual-review-forms`. [Spec](../specs/visual-review-forms.md) · [
 
 ## Estado
 
-Sesión S-A (T001 a T011) hecha el 2026-12-22, sin commit. Siguiente: S-B (T012).
+Sesiones S-A (T001 a T011, commiteada) y S-B (T012 a T019) hechas el 2026-12-22; S-B sin commit. Siguiente: S-C (T020).
 
 ## Tareas
 
@@ -30,6 +30,14 @@ Sesión S-A (T001 a T011) hecha el 2026-12-22, sin commit. Siguiente: S-B (T012)
 | T009 | Q1, foco al primer error | hecho: spec rojo y verde (`save-outcome.spec.ts`, 22/22); e2e a 360 × 320 rojo sin el arreglo y verde con él |
 | T010 | e2e de la barra y del teclado simulado | hecho: `form-windows.spec.ts` 17/17; `control-contrast.a11y.spec.ts` 56/56; control positivo hecho (ver «Controles positivos») |
 | T011 | Cierre de S-A | hecho: ver «Cierre de S-A» |
+| T012 | Secciones en juego, expansión y copiar o mover | hecho: `form-windows.spec.ts` (grupos) rojo y verde; `catalog-edit` y `product-copy-move` sin cambiar aserciones; borrados `game-form.scss` y `product-transfer-form.scss` |
+| T013 | `ExtrasField` con `FormSection`; notas y foto solo con barra | hecho: los `fieldset` interiores «Extra N» también son `FormSection`, así `extras-field` ya no usa `plain-fieldset`; borrados `product-notes.scss` y `product-photo.scss` |
+| T014 | Hallazgos | hecho: prueba 5a-13 roja y verde; secciones Oferta y Detalles; «Añadir hallazgo» solo sin formulario abierto; borrado `finding-form.scss` |
+| T015 | `toPreview` | hecho: 5 pruebas unitarias, rojas por falta del export y verdes |
+| T016 | `isStatic` en `ProductItem` | hecho: 4 pruebas unitarias; sin aviso de `anyComponentStyle`; `product-card`, `marks` y `catalog` verdes |
+| T017 | `ProductEditForm` con vista previa y secciones | hecho |
+| T018 | e2e de S-B | hecho: `product-preview.spec.ts` 8, `form-windows.spec.ts` 38+1, `form-windows.a11y.spec.ts` 32; control positivo hecho |
+| T019 | Cierre de S-B | hecho: ver «Cierre de S-B» |
 
 ## Medidas base
 
@@ -98,3 +106,22 @@ Chromium de Playwright, 360 px, tema oscuro, recorte del botón ampliado ×8 (`s
 - e2e de formularios: `close-button`, `form-windows`, `product-edit`, `catalog-edit`, `findings`, `product-copy-move` y `site-panels` 187/187; a11y (`control-contrast`, `catalog-edit`, `findings`, `product-edit`, `product-copy-move`, `site-header`) 131/131.
 - `capture`: 26 imágenes en `02-DOCS/wiki/sdd/verifications/visual-review-forms/` (la X ampliada en claro y oscuro, y «Nuevo juego» y «Añadir producto» arriba y abajo a 320, 360 y 1280 en los dos temas; solo español). Pendientes de que las mire el usuario.
 - e2e que dependen de lo nuevo y aún no existen: ninguna en rojo; las de S-B (`product-preview`, `form-windows.a11y`, secciones) llegan con T018.
+
+## Notas de S-B
+
+- **`.form-row` baja el mínimo de columna de 10rem a 7rem.** Con 10rem, tienda y precio del hallazgo se apilaban a 360 px y fallaba `product-card.spec.ts` AC14 (misma fila). Con 7rem caben dos columnas desde ~240 px de contenido.
+- **`product-item__face--static`:** anula `aspect-ratio` del anverso en la vista previa para que la carta mida lo que ocupa (11rem de ancho, ventana de ~7rem); 3 líneas de CSS.
+- **Placeholder «Tu producto»** con `translateKey` y el idioma de la interfaz (como `ProductItem`); el grupo de la vista previa lleva su propio `aria-label` («Vista previa de la carta») en modo estático. Claves `preview` añadidas en T016 (las usa `ProductItem`), el resto en T012, T014 y T017.
+- **`expectFits` en ventanas:** no se pasa el `dialog` entero (la barra sangra 16 px por diseño y los `input` con valor largo desbordan por dentro, ya antes de 5a); se pasan `legend`, `label > span` y `button`.
+- **`plain-fieldset`** lo usan `icon-picker`, `filter-panel`, `image-field`, `form-section` y `_mixins` (no `extras-field`). `section-heading` sigue en `tools-calculator` y `tools-panel` (S-C).
+- **Ayudantes:** `e2e/support/form-windows.ts` (ventanas y sus grupos en es y en), compartido por la e2e y la a11y.
+- **Rojo de T016:** las pruebas de `isStatic` fallan por construcción (entrada inexistente); no se corrió el rojo aparte.
+- **Progreso en LF**, como en S-A.
+
+## Cierre de S-B
+
+- `VITEST_MAX_WORKERS=2 npm run check:fast`: verde (1612 pruebas).
+- `npm run build`: sin aviso de `anyComponentStyle`. **Paquete inicial 504,82 kB (135,85 kB transferidos)**: `main` 497,52 kB y `styles` 7,29 kB. **Margen hasta el aviso: 0,18 kB.** No se ha subido el aviso; S-C probablemente deba subir `initial` a 510 kB (decisión del usuario, TO-DO §1.14 quater).
+- `check:e2e --workers=3`: 796/796. `check:a11y --workers=3`: 556/556. `check:perf`: 11/11 (el `/#opening` ya no queda por encima del tope en esta pasada).
+- Control positivo: con límites distintos en la vista previa (`ideal 1, max 2`, revertido) fallan 3 pruebas de veredicto.
+- `npm run check:secrets` no corre en Windows.

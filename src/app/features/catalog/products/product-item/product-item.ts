@@ -69,6 +69,7 @@ export class ProductItem {
   readonly settings = input.required<PriceSettings>();
   readonly isEdited = input(false);
   readonly isOwn = input(false);
+  readonly isStatic = input(false);
   readonly findings = input<readonly FindingEntry[]>([]);
   readonly collection = input.required<string>();
   readonly origin = input<{
@@ -129,7 +130,7 @@ export class ProductItem {
   }
 
   protected turnFromClick({ target }: MouseEvent) {
-    if (!(target instanceof Element) || target.closest(CONTROLS)) return;
+    if (this.isStatic() || !(target instanceof Element) || target.closest(CONTROLS)) return;
     if (this.isFlipped() && target.closest(SCROLL_REGION)) return;
     this.flip();
   }

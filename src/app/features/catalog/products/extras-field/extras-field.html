@@ -1,11 +1,7 @@
-<fieldset class="extras-field">
-  <legend class="extras-field__legend">{{ 'catalog.edit.product.extras' | translate }}</legend>
+<app-form-section [heading]="'catalog.edit.product.extras' | translate">
   @for (extra of field(); track extra; let index = $index) {
     @let number = index + 1;
-    <fieldset class="extras-field__extra">
-      <legend class="extras-field__legend">
-        {{ 'catalog.edit.product.extra' | translate: { number } }}
-      </legend>
+    <app-form-section [heading]="'catalog.edit.product.extra' | translate: { number }">
       <app-text-field
         [label]="'catalog.edit.product.description' | translate: { number }"
         [formField]="extra.description"
@@ -37,9 +33,9 @@
           {{ 'catalog.edit.product.removeExtra' | translate: { number } }}
         </button>
       </div>
-    </fieldset>
+    </app-form-section>
   }
   <button #addButton type="button" class="button" (click)="addExtra()">
     {{ 'catalog.edit.product.addExtra' | translate }}
   </button>
-</fieldset>
+</app-form-section>

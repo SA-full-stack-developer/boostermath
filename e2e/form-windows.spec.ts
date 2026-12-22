@@ -1,7 +1,9 @@
 import { Locator, Page, expect } from '@playwright/test';
 import { CATALOG_PAGE, ETB, open, test } from './support/backup';
 import { cardDialog, openFindings } from './support/card';
-import { boxOf, expectTapTarget } from './support/fit';
+import { NARROW_WIDTHS, boxOf, expectFits, expectTapTarget, useWideFont } from './support/fit';
+import { WINDOWS, Language } from './support/form-windows';
+import { chooseLanguage } from './support/nav';
 import { button, dialog } from './support/own-list';
 import { THEMES, useTheme } from './support/visual';
 
@@ -195,4 +197,82 @@ test.describe('with the on-screen keyboard simulated', () => {
       await expect.poll(async () => boxOf(modal)).toEqual(before);
     });
   }
+});
+
+const LANGUAGES = {
+  es: { save: 'Guardar', long: 'Caja con un nombre muy largo para comprobar que cabe' },
+  en: { save: 'Save', long: 'A box with a very long name to check that it fits' },
+} as const;
+
+for (const language of Object.keys(LANGUAGES) as Language[]) {
+  for (const [name, { open: show, groups }] of Object.entries(WINDOWS)) {
+    test(`5a-1 5a-15 splits the ${name} window into its sections in ${language}`, async ({
+      page,
+    }) => {
+      if (language === 'en') {
+        await open(page, '/');
+        await chooseLanguage(page, 'en');
+      }
+      await show(page, language);
+      const modal = dialog(page);
+      await expect(modal).toBeVisible();
+      for (const group of groups[language]) {
+        await expect(modal.getByRole('group', { name: group, exact: true })).toBeVisible();
+      }
+      await expect(modal.getByRole('heading')).toHaveCount(1);
+      await expect(
+        modal.getByRole('button', { name: LANGUAGES[language].save, exact: true }),
+      ).toBeVisible();
+    });
+  }
+}
+
+for (const width of [...NARROW_WIDTHS, 1280]) {
+  test.describe(`the form windows at ${width} px`, () => {
+    test.use({ viewport: { width, height: 800 } });
+
+    for (const [name, { open: show }] of Object.entries(WINDOWS)) {
+      test(`5a-3 fits the ${name} window with a wide font`, async ({ page }) => {
+        await show(page, 'es');
+        if (width < 1280) await useWideFont(page);
+        if (name === 'product') await field(page, 'Nombre').fill(LANGUAGES.es.long);
+        await expect(dialog(page)).toBeVisible();
+        await expectFits(page, width, [dialog(page).locator('legend, label > span, button')]);
+        await expectTapTarget(button(page, 'Guardar'));
+        await expectTapTarget(button(page, 'Cancelar'));
+      });
+    }
+  });
+}
+
+const field = (page: Page, name: string) =>
+  dialog(page).getByRole('textbox', { name, exact: true });
+
+test.describe('the product window on a wide screen', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('5a-3 puts the PVP and its currency on one row', async ({ page }) => {
+    await WINDOWS.product.open(page, 'es');
+    const pvp = await boxOf(field(page, 'PVP (opcional)'));
+    const currency = await boxOf(
+      dialog(page).getByRole('combobox', { name: 'Moneda del PVP', exact: true }),
+    );
+    expect(Math.abs(pvp.y - currency.y)).toBeLessThanOrEqual(1);
+    expect(currency.x).toBeGreaterThan(pvp.x + pvp.width - 1);
+  });
+});
+
+test.describe('the product window on a short phone screen', () => {
+  test.use({ viewport: { width: 360, height: 640 } });
+
+  test('5a-1 shows the whole Name field above the bar as soon as it opens', async ({ page }) => {
+    await WINDOWS.product.open(page, 'es');
+    const name = field(page, 'Nombre');
+    await expect(name).toBeFocused();
+    const box = await boxOf(name);
+    const bar = await boxOf(barOf(button(page, 'Guardar')));
+    const frame = await boxOf(dialog(page));
+    expect(box.y).toBeGreaterThanOrEqual(frame.y);
+    expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
+  });
 });

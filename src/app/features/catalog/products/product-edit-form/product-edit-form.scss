@@ -1,9 +1,4 @@
-@use 'mixins';
-
-.product-edit-form {
-  @include mixins.stack;
-}
-
-.product-edit-form__row {
-  @include mixins.wrap-row($align: start);
+.product-edit-form__preview {
+  width: 11rem;
+  margin-inline: auto;
 }

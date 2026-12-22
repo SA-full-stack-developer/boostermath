@@ -3,13 +3,14 @@ import { FieldState, FieldTree, FormField } from '@angular/forms/signals';
 import { PRODUCT_LANGUAGES } from '@core/data/product/product';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FieldError } from '@shared/ui/form/field-error/field-error';
+import { FormSection } from '@shared/ui/form/form-section/form-section';
 import { SelectField } from '@shared/ui/form/select-field/select-field';
 import { TextField } from '@shared/ui/form/text-field/text-field';
 import { ExtraForm } from '../product-edit.types';
 
 @Component({
   selector: 'app-extras-field',
-  imports: [FieldError, FormField, SelectField, TextField, TranslatePipe],
+  imports: [FieldError, FormField, FormSection, SelectField, TextField, TranslatePipe],
   templateUrl: './extras-field.html',
   styleUrl: './extras-field.scss',
 })

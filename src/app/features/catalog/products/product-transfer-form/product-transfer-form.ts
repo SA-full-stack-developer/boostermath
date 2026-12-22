@@ -16,6 +16,7 @@ import { translateKey } from '@core/i18n/translate-key';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
 import { FormActions } from '@shared/ui/form/form-actions/form-actions';
+import { FormSection } from '@shared/ui/form/form-section/form-section';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { SelectField } from '@shared/ui/form/select-field/select-field';
 import { TextField } from '@shared/ui/form/text-field/text-field';
@@ -41,9 +42,8 @@ const toChoices = (
 
 @Component({
   selector: 'app-product-transfer-form',
-  imports: [FormField, FormModal, FormActions, SelectField, TextField, TranslatePipe],
+  imports: [FormField, FormModal, FormActions, FormSection, SelectField, TextField, TranslatePipe],
   templateUrl: './product-transfer-form.html',
-  styleUrl: './product-transfer-form.scss',
 })
 export class ProductTransferForm {
   readonly expansion = input.required<CatalogExpansion>();

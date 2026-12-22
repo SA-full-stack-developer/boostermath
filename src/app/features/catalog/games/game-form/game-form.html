@@ -4,10 +4,14 @@
   "
   (closed)="closed.emit()"
 >
-  <form class="game-form" novalidate (submit)="save($event)">
-    <app-text-field [label]="'catalog.edit.game.name' | translate" [formField]="entry.name" />
-    <app-icon-picker [label]="'catalog.edit.game.icon' | translate" [formField]="entry.icon" />
-    <app-image-field [label]="'catalog.edit.game.image' | translate" [formField]="entry.image" />
+  <form class="form-stack" novalidate (submit)="save($event)">
+    <app-form-section [heading]="'catalog.edit.game.sectionGame' | translate">
+      <app-text-field [label]="'catalog.edit.game.name' | translate" [formField]="entry.name" />
+    </app-form-section>
+    <app-form-section [heading]="'catalog.edit.game.sectionLook' | translate">
+      <app-icon-picker [label]="'catalog.edit.game.icon' | translate" [formField]="entry.icon" />
+      <app-image-field [label]="'catalog.edit.game.image' | translate" [formField]="entry.image" />
+    </app-form-section>
     <app-form-actions [result]="outcome.result()" (cancelled)="closed.emit()" />
   </form>
 </app-form-modal>

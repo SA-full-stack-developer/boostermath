@@ -435,3 +435,25 @@ test('AC11 offers the first finding after creating a product', async ({ page }) 
   await expect(reopened.getByRole('button', { name: 'Añadir hallazgo' })).toBeVisible();
   await expect(reopened.getByRole('textbox')).toHaveCount(0);
 });
+
+test('5a-13 hides Add a finding while a form is open and gives the focus back', async ({
+  page,
+}) => {
+  await seed(page, [finding('Tienda A', 30)]);
+  await open(page, POKEMON_30);
+  await openSection(page, 1);
+  const add = dialog(page).getByRole('button', { name: 'Añadir hallazgo' });
+  await add.click();
+  await expect(add).toHaveCount(0);
+  await expect(dialog(page).getByRole('group', { name: 'Oferta', exact: true })).toBeVisible();
+  await expect(dialog(page).getByRole('group', { name: 'Detalles', exact: true })).toBeVisible();
+  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
+  await expect(add).toBeFocused();
+  await editRow(page, 'Tienda A');
+  await expect(add).toHaveCount(0);
+  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
+  await expect(add).toBeVisible();
+  await expect(
+    dialog(page).getByRole('button', { name: 'Editar Tienda A', exact: true }),
+  ).toBeFocused();
+});

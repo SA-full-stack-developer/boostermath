@@ -1,16 +1,7 @@
 @use 'mixins';
 
-.expansion-form {
-  @include mixins.stack;
-}
-
-.expansion-form__game,
-.expansion-form__releases {
+.expansion-form__game {
   @include mixins.stack(var(--space-small));
-}
-
-.expansion-form__releases {
-  @include mixins.plain-fieldset;
 }
 
 .expansion-form__release {
