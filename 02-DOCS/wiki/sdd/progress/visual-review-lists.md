@@ -13,7 +13,7 @@ Rama `feature/visual-review-lists`. [Spec](../specs/visual-review-lists.md) · [
 
 ## Estado
 
-Sesión S-A (T001 a T011, sin commit) hecha el 2026-12-22. Siguiente: S-B (calendario, T012 a T020).
+Sesiones S-A (T001 a T011) y S-B (T012 a T020, sin commit) hechas el 2026-12-22. Siguiente: S-C (cierre, T021 a T025).
 
 ## Reparto de sesiones
 
@@ -39,6 +39,16 @@ Sesión S-A (T001 a T011, sin commit) hecha el 2026-12-22. Siguiente: S-B (calen
 | T010 | Pruebas nuevas de noticias | hecho: 15 nuevas en `news.spec.ts` (27 en total); controles positivos hechos |
 | T011 | Cierre de S-A | hecho: ver «Cierre de S-A» |
 
+| T012 | `groupByDay` en rojo | hecho: fallaba por función inexistente |
+| T013 | `groupByDay` | hecho: propias primero (la última arriba), luego catálogo; `core/utils` sin cambios |
+| T014 | `CalendarDay` | hecho: 3 filas y `<details>` nativo; los dos títulos del `summary` se alternan por CSS con `[open]`; sin `aria-expanded` |
+| T015 | `CalendarForm` en ventana | hecho: secciones «Entrada» y «Aspecto», `added` y `closed`; spec con `stubShowModal` |
+| T016 | `CalendarPage` | hecho: `OwnHeading`, `@defer`, `h3` por día, insignia `data-count` pintada con `content`, tabla que usa solo el margen, botones de mes de 44 px; mixin `color-dot` creado (lo usan cuadrícula y fila) |
+| T017 | Borrado | hecho: `own-form/`, `own-actions/`, `[appOwnForm]`, `.own-list*`, `InputModality` y `ElementRef` del calendario |
+| T018 | Pruebas existentes | hecho: C2 (AC3, AC4, AC17), C3 (AC7), B1 (4), B4 (2); ventana de calendario en `WINDOWS` |
+| T019 | Pruebas nuevas | hecho: 6 nuevas en `calendar.spec.ts`; control positivo de la insignia hecho |
+| T020 | Cierre de S-B | hecho: ver «Cierre de S-B» |
+
 ## Medidas base
 
 Antes de tocar código (T001, `npx ng build`):
@@ -57,6 +67,13 @@ Antes de tocar código (T001, `npx ng build`):
 - `npm run check:i18n`: 615 claves iguales en es y en.
 - `npm run check:e2e -- --workers=3`: 830/830. `npm run check:a11y -- --workers=3`: 578/578. Las pruebas de calendario siguen verdes (solo cambió «Tuya» a «Propia»).
 
+## Cierre de S-B
+
+- Paquete inicial: 504,89 kB (135,76 kB transferidos), por debajo de 505 kB; sin aviso de `anyComponentStyle`.
+- `VITEST_MAX_WORKERS=2 npm run check:fast`: verde (1634 unitarios en 121 ficheros). `check:i18n`: 620 claves iguales.
+- `npm run check:e2e -- --workers=3`: 841/841. `npm run check:a11y -- --workers=3`: 586/586 (incluye `form-windows.a11y.spec`).
+- Restos: `git grep --untracked` de `OwnForm`, `OwnActions`, `appOwnForm`, `.own-list` y `own-list__` sale con 1.
+
 ## Controles positivos
 
 - `news.spec.ts` 5b-6 y 5b-7: con `target="_blank"` y la inicial quitados (cambio temporal, revertido) las dos pruebas fallan; con ellos, pasan.
@@ -68,3 +85,7 @@ Antes de tocar código (T001, `npx ng build`):
 - `news.spec.ts` «could not save»: se oculta primero y se guarda después (plan §5.3, B2).
 - `OwnHeading.focus()` queda sin uso hasta S-B (el calendario le devuelve el foco desde «Ver todo el mes»).
 - `OwnForm` y `OwnActions` siguen: el calendario aún los usa; se borran en S-B.
+- S-B, locator de AC4/AC5 `dots`: ahora excluye la insignia (`:not([data-count])`); cambia el camino, no la aserción.
+- S-B, «could not save»: se pulsa Cancelar antes de comprobar el mes (la ventana modal lo deja inerte); misma aserción.
+- S-B, la tabla del calendario mide 7 × (44 + 1,5) px como mínimo: con 7 × 44 los botones salían a 42,8 px por los bordes colapsados.
+- `OwnHeading.focus()` ya lo usa el calendario; `OwnForm` y `OwnActions` borrados.

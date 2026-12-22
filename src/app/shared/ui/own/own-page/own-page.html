@@ -18,7 +18,6 @@
       {{ restoreLabel() }}
     </button>
   }
-  <ng-content select="[appOwnForm]" />
   @if (pending(); as target) {
     <app-confirm-dialog
       [heading]="

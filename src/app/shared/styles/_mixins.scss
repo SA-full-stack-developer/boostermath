@@ -114,3 +114,11 @@
     @content;
   }
 }
+
+@mixin color-dot {
+  flex: none;
+  width: var(--space-small);
+  height: var(--space-small);
+  border: 1px solid var(--color-control);
+  border-radius: 50%;
+}

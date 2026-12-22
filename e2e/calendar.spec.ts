@@ -9,6 +9,7 @@ import {
   seed,
   stored,
 } from './support/own-list';
+import { expectTapTarget } from './support/fit';
 import { chooseLanguage, closePanel, navLink } from './support/nav';
 
 const KEY = 'boostermath.v2.calendar';
@@ -35,12 +36,14 @@ const open = async (page: Page, path = '/calendar') => {
 };
 const month = (page: Page) => page.getByRole('table');
 const day = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
-const dots = (cell: Locator) => cell.locator('[aria-hidden="true"] > *');
+const dots = (cell: Locator) => cell.locator('[aria-hidden="true"] > :not([data-count])');
+const groupTitles = (page: Page) => page.getByRole('main').getByRole('heading', { level: 3 });
 const listHeading = (page: Page) =>
   page.getByRole('main').getByRole('heading', { level: 2 }).first();
 const dateField = (page: Page) => page.getByLabel('Fecha', { exact: true });
 const titleField = (page: Page) => page.getByRole('textbox', { name: 'Título' });
 const add = (page: Page) => button(page, 'Añadir');
+const save = (page: Page) => button(page, 'Guardar');
 const restore = (page: Page) => page.getByRole('button', { name: /^Restaurar entradas ocultas/ });
 
 test('AC1 AC2 AC19 reaches the current month from the header', async ({ page }) => {
@@ -63,7 +66,8 @@ test('AC3 moves between months and years and comes back to today', async ({ page
   await button(page, 'Mes siguiente').click();
   await button(page, 'Mes siguiente').click();
   await expect(month(page)).toHaveAccessibleName('enero de 2027');
-  await expect(rows(page)).toHaveText([/15 ene 2027.*Salida de enero.*Catálogo/]);
+  await expect(groupTitles(page)).toHaveText(['15 ene 2027: 1 entrada']);
+  await expect(rows(page)).toHaveText([/Salida de enero.*Catálogo/]);
   await button(page, 'Hoy').click();
   await expect(month(page)).toHaveAccessibleName('noviembre de 2026');
   for (let step = 0; step < 11; step++) await button(page, 'Mes anterior').click();
@@ -86,10 +90,11 @@ test('AC4 AC5 AC6 tells which days have entries and lists the chosen one', async
   );
   await expect(dots(day(page, /^martes, 10 de noviembre/))).toHaveCount(0);
   await expect(listHeading(page)).toHaveText('noviembre');
+  await expect(groupTitles(page)).toHaveText(['6 nov 2026: 2 entradas', '9 nov 2026: 1 entrada']);
   await expect(rows(page)).toHaveText([
-    /6 nov 2026.*Dominio Delta.*Catálogo/,
+    /Dominio Delta.*Catálogo/,
     /Caja especial.*Catálogo/,
-    /9 nov 2026.*Recoger reserva.*Propia/,
+    /Recoger reserva.*Propia/,
   ]);
   await sixth.click();
   await expect(sixth).toHaveAttribute('aria-pressed', 'true');
@@ -121,16 +126,18 @@ test('AC4 AC5 shows the dots and the chosen day without relying on backgrounds',
 
 test('AC7 adds an entry, shows its month and keeps it after reloading', async ({ page }) => {
   await open(page);
-  await expect(dateField(page)).toHaveValue('2026-11-06');
-  await titleField(page).fill('Torneo');
   await day(page, 'martes, 10 de noviembre').click();
+  await add(page).click();
   await expect(dateField(page)).toHaveValue('2026-11-10');
-  await expect(titleField(page)).toHaveValue('Torneo');
+  await titleField(page).fill('Torneo');
   await dateField(page).fill('2026-12-03');
   await page.getByLabel('Color', { exact: true }).fill('#b91c1c');
-  await add(page).click();
+  await save(page).click();
+  await expect(dialog(page)).toHaveCount(0);
   await expect(month(page)).toHaveAccessibleName('diciembre de 2026');
-  await expect(rows(page)).toHaveText([/3 dic 2026.*Torneo.*Propia/]);
+  await expect(groupTitles(page)).toHaveText(['3 dic 2026: 1 entrada']);
+  await expect(rows(page)).toHaveText([/Torneo.*Propia/]);
+  await add(page).click();
   await expect(titleField(page)).toHaveValue('');
   await expect(titleField(page)).not.toHaveAttribute('aria-invalid', 'true');
   await expect(dateField(page)).toHaveValue('2026-11-06');
@@ -143,11 +150,12 @@ test('AC7 adds an entry, shows its month and keeps it after reloading', async ({
 
 test('AC7 keeps the month and year while a day with a leading zero is typed', async ({ page }) => {
   await open(page);
+  await add(page).click();
   await dateField(page).focus();
   await page.keyboard.type('05', { delay: 100 });
   await expect(dateField(page)).toHaveValue('2026-11-05');
   await titleField(page).fill('Torneo');
-  await add(page).click();
+  await save(page).click();
   await expect(day(page, 'jueves, 5 de noviembre de 2026: 1 entrada')).toBeVisible();
 });
 
@@ -170,17 +178,18 @@ test('AC3 goes to the new today when the date changes with the page open', async
 
 test('AC8 explains why an entry is not added', async ({ page }) => {
   await open(page);
-  await dateField(page).fill('');
   await add(page).click();
+  await dateField(page).fill('');
+  await save(page).click();
   await expect(page.getByText('Este campo es obligatorio.')).toHaveCount(2);
   await expect(dateField(page)).toHaveAttribute('aria-invalid', 'true');
   await expect(titleField(page)).toHaveAttribute('aria-invalid', 'true');
   await dateField(page).fill('20260-11-20');
-  await add(page).click();
+  await save(page).click();
   await expect(page.getByText('Escribe una fecha válida.')).toBeVisible();
   await dateField(page).fill('2026-11-20');
   await titleField(page).fill('a'.repeat(121));
-  await add(page).click();
+  await save(page).click();
   await expect(page.getByText('Máximo 120 caracteres.')).toBeVisible();
   expect(await stored(page, KEY)).toBeUndefined();
 });
@@ -228,10 +237,8 @@ test('AC17 follows the language without reloading and keeps the titles', async (
   await expect(listHeading(page)).toHaveText('November');
   await expect(page.getByRole('columnheader').first()).toHaveText('Mon');
   await expect(day(page, /^Monday,? 9 November 2026: 1 entry$/)).toBeVisible();
-  await expect(rows(page)).toHaveText([
-    /6 Nov 2026.*Dominio Delta.*Catalogue/,
-    /9 Nov 2026.*Recoger reserva.*Yours/,
-  ]);
+  await expect(groupTitles(page)).toHaveText(['6 Nov 2026: 1 entry', '9 Nov 2026: 1 entry']);
+  await expect(rows(page)).toHaveText([/Dominio Delta.*Catalogue/, /Recoger reserva.*Yours/]);
   await expect(button(page, 'Hide Dominio Delta')).toBeVisible();
   await expect(button(page, 'Restore hidden entries (1)')).toBeVisible();
 });
@@ -256,10 +263,161 @@ test('AC18 keeps the own entries and retries when the catalog dates fail', async
 test('says that it could not save and keeps what is written', async ({ page }) => {
   await open(page);
   await breakStorage(page);
+  await add(page).click();
   await dateField(page).fill('2026-12-03');
   await titleField(page).fill('Torneo');
-  await add(page).click();
+  await save(page).click();
   await expect(page.getByText('No se ha podido guardar.')).toBeVisible();
   await expect(titleField(page)).toHaveValue('Torneo');
+  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
   await expect(month(page)).toHaveAccessibleName('noviembre de 2026');
+});
+
+const SEPTEMBER = [
+  ...[3, 4, 16, 20].flatMap((date, index) =>
+    Array.from({ length: [3, 4, 19, 1][index] }, (_, entry) => ({
+      d: `2026-09-${String(date).padStart(2, '0')}`,
+      t: `Evento ${date}-${entry + 1}`,
+      c: '#0f766e',
+    })),
+  ),
+];
+const openSeptember = async (page: Page, path = '/calendar') => {
+  await page.route(FILE, (route) => route.fulfill({ json: SEPTEMBER }));
+  await page.clock.setFixedTime(new Date('2026-09-16T12:00:00'));
+  await page.goto(path);
+  await page.waitForLoadState('networkidle');
+};
+const septemberDay = (page: Page, date: number) =>
+  day(page, new RegExp(`^[a-záéíóú]+, ${date} de septiembre`));
+const summary = (page: Page) => page.locator('summary');
+const visibleRows = (page: Page) => rows(page).filter({ visible: true });
+const painted = (cell: Locator) =>
+  cell.locator('[data-count]').evaluate((badge) => getComputedStyle(badge, '::after').content);
+
+test('5b-9 paints the number of entries of each day and lowers it when one is hidden', async ({
+  page,
+}) => {
+  await openSeptember(page);
+  const cells = await page.getByRole('table').getByRole('button').all();
+  let withEntries = 0;
+  for (const cell of cells) {
+    const name = (await cell.getAttribute('aria-label')) ?? '';
+    const count = /sin entradas$/.test(name) ? 0 : Number(/(\d+) entradas?$/.exec(name)?.[1]);
+    if (!count) {
+      await expect(cell.locator('[data-count]')).toHaveCount(0);
+      continue;
+    }
+    withEntries++;
+    expect(await painted(cell)).toBe(`"${count}"`);
+    await cell.click();
+    if (count > 3) await summary(page).click();
+    await expect(visibleRows(page)).toHaveCount(count);
+  }
+  expect(withEntries).toBe(4);
+  const third = septemberDay(page, 3);
+  await third.click();
+  await button(page, 'Ocultar Evento 3-1').click();
+  await dialog(page).getByRole('button', { name: 'Ocultar', exact: true }).click();
+  await expect.poll(() => painted(third)).toBe('"2"');
+});
+
+test('5b-10 folds the entries after the third and opens them with click, Enter and Space', async ({
+  page,
+}) => {
+  await openSeptember(page);
+  await septemberDay(page, 3).click();
+  await expect(visibleRows(page)).toHaveCount(3);
+  await expect(summary(page)).toHaveCount(0);
+  await septemberDay(page, 4).click();
+  await expect(visibleRows(page)).toHaveCount(3);
+  await expect(summary(page)).toHaveAccessibleName('Ver la restante');
+  await septemberDay(page, 16).click();
+  await expect(summary(page)).toHaveAccessibleName('Ver las 16 restantes');
+  await expect(visibleRows(page)).toHaveCount(3);
+  await summary(page).click();
+  await expect(visibleRows(page)).toHaveCount(19);
+  await expect(summary(page)).toHaveAccessibleName('Ver menos');
+  await summary(page).click();
+  await expect(visibleRows(page)).toHaveCount(3);
+  for (const key of ['Enter', 'Space']) {
+    await summary(page).focus();
+    await page.keyboard.press(key);
+    await expect(visibleRows(page)).toHaveCount(19);
+    await expect(summary(page)).toBeFocused();
+    await page.keyboard.press(key);
+    await expect(visibleRows(page)).toHaveCount(3);
+    await expect(summary(page)).toBeFocused();
+  }
+});
+
+test('5b-11 groups the month by day, each group folded on its own and again on a new day', async ({
+  page,
+}) => {
+  await openSeptember(page);
+  await expect(groupTitles(page)).toHaveText([
+    '3 sept 2026: 3 entradas',
+    '4 sept 2026: 4 entradas',
+    '16 sept 2026: 19 entradas',
+    '20 sept 2026: 1 entrada',
+  ]);
+  await expect(summary(page)).toHaveCount(2);
+  await summary(page).last().click();
+  await expect(visibleRows(page)).toHaveCount(3 + 3 + 19 + 1);
+  await expect(summary(page).first()).toHaveAccessibleName('Ver la restante');
+  await septemberDay(page, 20).click();
+  await expect(groupTitles(page)).toHaveCount(0);
+  await button(page, 'Ver todo el mes').click();
+  await expect(visibleRows(page)).toHaveCount(3 + 3 + 3 + 1);
+  await expect(summary(page).last()).toHaveAccessibleName('Ver las 16 restantes');
+});
+
+test('5b-5 shows a new entry without unfolding and gives the focus back to Add', async ({
+  page,
+}) => {
+  await openSeptember(page);
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+  await septemberDay(page, 3).click();
+  await add(page).click();
+  await expect(page.getByRole('textbox', { name: 'Título' })).toBeVisible();
+  await titleField(page).fill('Mi quedada');
+  await save(page).click();
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(add(page)).toBeFocused();
+  await septemberDay(page, 3).click();
+  await expect(visibleRows(page).first()).toContainText('Mi quedada');
+  await expect(visibleRows(page).first()).toContainText('Propia');
+  await expect(summary(page)).toHaveAccessibleName('Ver la restante');
+  for (const close of ['Cancelar', 'Escape']) {
+    await add(page).click();
+    if (close === 'Escape') await page.keyboard.press('Escape');
+    else await dialog(page).getByRole('button', { name: close }).click();
+    await expect(add(page)).toBeFocused();
+  }
+});
+
+test('5b-15 shows the new texts in English', async ({ page }) => {
+  await seed(page, KEY, {
+    mine: [{ id: 'm1', date: '2026-09-16', title: 'Mine', color: '#7c3aed' }],
+  });
+  await openSeptember(page);
+  await chooseLanguage(page, 'en');
+  await day(page, /^\w+,? 16 September 2026/).click();
+  await expect(day(page, /^\w+,? 16 September 2026/)).toHaveAttribute('aria-pressed', 'true');
+  await expect(summary(page)).toHaveAccessibleName('Show 17 more');
+  await summary(page).click();
+  await expect(summary(page)).toHaveAccessibleName('Show less');
+  await expect(button(page, 'Remove Mine')).toBeVisible();
+  await day(page, /^\w+,? 4 September 2026/).click();
+  await expect(summary(page)).toHaveAccessibleName('Show one more');
+});
+
+test('5b-9 keeps the days at 44 px and without scrolling at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await openSeptember(page);
+  const cells = page.getByRole('table').getByRole('button');
+  await expectTapTarget(cells);
+  await expect(button(page, 'Mes siguiente')).toBeVisible();
+  await expectTapTarget(button(page, 'Mes siguiente'));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

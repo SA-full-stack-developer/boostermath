@@ -1,9 +1,0 @@
-@use 'mixins';
-
-:host {
-  display: contents;
-}
-
-.own-actions__origin {
-  @include mixins.muted-small;
-}

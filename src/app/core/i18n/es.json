@@ -883,10 +883,15 @@
       "all": "Ver todo el mes",
       "emptyMonth": "No hay entradas este mes.",
       "emptyDay": "No hay entradas este día.",
-      "restore": "Restaurar entradas ocultas ({{count}})"
+      "restore": "Restaurar entradas ocultas ({{count}})",
+      "more": "Ver las {{count}} restantes",
+      "moreOne": "Ver la restante",
+      "less": "Ver menos"
     },
     "form": {
       "heading": "Añadir entrada",
+      "sectionEntry": "Entrada",
+      "sectionLook": "Aspecto",
       "date": "Fecha",
       "title": "Título",
       "color": "Color",

@@ -1,5 +1,5 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
-import { dayColors, inMonth, onDay } from '@core/data/lists/calendar';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { dayColors, groupByDay, inMonth, onDay } from '@core/data/lists/calendar';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { injectTexts } from '@core/i18n/inject-texts';
 import { LanguageService } from '@core/i18n/language.service';
@@ -16,16 +16,26 @@ import {
 } from '@core/utils/month';
 import { TranslatePipe } from '@ngx-translate/core';
 import { DayPipe } from '@shared/pipes/day.pipe';
-import { InputModality } from '@shared/services/input-modality/input-modality';
 import { Icon } from '@shared/ui/icon/icon';
-import { OwnActions } from '@shared/ui/own/own-actions/own-actions';
+import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
+import { OwnHeading } from '@shared/ui/own/own-heading/own-heading';
 import { OwnPage } from '@shared/ui/own/own-page/own-page';
+import { CalendarDay } from '../calendar-day/calendar-day';
 import { CalendarEditor } from '../calendar-editor';
 import { CalendarForm } from '../calendar-form/calendar-form';
 
 @Component({
   selector: 'app-calendar-page',
-  imports: [CalendarForm, DayPipe, Icon, OwnActions, OwnPage, TranslatePipe],
+  imports: [
+    CalendarDay,
+    CalendarForm,
+    DayPipe,
+    Icon,
+    LoadErrorDialog,
+    OwnHeading,
+    OwnPage,
+    TranslatePipe,
+  ],
   templateUrl: './calendar-page.html',
   styleUrl: './calendar-page.scss',
 })
@@ -33,12 +43,13 @@ export class CalendarPage {
   protected readonly catalogStore = inject(CatalogStore);
   protected readonly editor = inject(CalendarEditor);
   protected readonly language = inject(LanguageService).language;
-  private readonly _modality = inject(InputModality);
-  private readonly _listHeading = viewChild.required<ElementRef<HTMLElement>>('listHeading');
+  private readonly _heading = viewChild.required(OwnHeading);
 
   protected readonly today = signal(localDay(new Date()));
   protected readonly month = signal(monthOf(this.today()));
   protected readonly chosen = signal<string | null>(null);
+  protected readonly isAdding = signal(false);
+  protected readonly addDate = signal('');
 
   protected readonly texts = injectTexts(({ calendar }) => calendar.page);
   protected readonly label = computed(() => monthLabel(this.month(), this.language()));
@@ -62,6 +73,7 @@ export class CalendarPage {
     const day = this.chosen();
     return day ? onDay(this.editor.items(), day) : inMonth(this.editor.items(), this.month());
   });
+  protected readonly groups = computed(() => groupByDay(this.entries()));
   protected readonly listTitle = computed(() => {
     const day = this.chosen();
     return day ? longDay(day, this.language()) : monthName(this.month(), this.language());
@@ -76,13 +88,18 @@ export class CalendarPage {
     this._show(monthOf(this.today()));
   }
 
+  protected open() {
+    this.addDate.set(this.chosen() ?? this.today());
+    this.isAdding.set(true);
+  }
+
   protected showMonthOf(date: string) {
     this._show(monthOf(date));
   }
 
   protected showWholeMonth() {
     this.chosen.set(null);
-    this._modality.focus(this._listHeading().nativeElement);
+    this._heading().focus();
   }
 
   private _show(month: Month) {

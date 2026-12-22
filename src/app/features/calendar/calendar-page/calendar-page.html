@@ -8,7 +8,7 @@
   <div class="calendar-page__bar">
     <button
       type="button"
-      class="button"
+      class="button calendar-page__step"
       [attr.aria-label]="'calendar.month.previous' | translate"
       (click)="move(-1)"
     >
@@ -17,7 +17,7 @@
     <p class="calendar-page__month" id="calendar-month" role="status">{{ label() }}</p>
     <button
       type="button"
-      class="button"
+      class="button calendar-page__step"
       [attr.aria-label]="'calendar.month.next' | translate"
       (click)="move(1)"
     >
@@ -60,8 +60,11 @@
                   @if (cell.date === chosen()) {
                     <app-icon class="calendar-page__chosen" name="check" />
                   }
-                  {{ cell.number }}
-                  <span class="calendar-page__dots" aria-hidden="true">
+                  <span class="calendar-page__number">{{ cell.number }}</span>
+                  <span class="calendar-page__marks" aria-hidden="true">
+                    @if (cell.count) {
+                      <span class="calendar-page__badge" [attr.data-count]="cell.count"></span>
+                    }
                     @for (color of cell.colors; track color) {
                       <span class="calendar-page__dot" [style.background-color]="color"></span>
                     }
@@ -74,32 +77,25 @@
       }
     </tbody>
   </table>
-  <h2 #listHeading class="calendar-page__heading" tabindex="-1">{{ listTitle() }}</h2>
+  <app-own-heading [heading]="listTitle()" (added)="open()" />
   @if (chosen()) {
     <button type="button" class="button" (click)="showWholeMonth()">
       {{ 'calendar.list.all' | translate }}
     </button>
   }
-  <ul class="own-list">
-    @for (entry of entries(); track entry.isOwn + ' ' + entry.key) {
-      @let nameId = 'calendar-entry-' + $index;
-      <li class="own-list__item">
-        <span class="calendar-page__date">{{ entry.date | appDay: language() }}</span>
-        <span
-          class="calendar-page__dot"
-          aria-hidden="true"
-          [style.background-color]="entry.color"
-        ></span>
-        <span class="own-list__main" [id]="nameId">{{ entry.title }}</span>
-        <app-own-actions
-          [key]="entry.key"
-          [name]="entry.title"
-          [nameId]="nameId"
-          [isOwn]="entry.isOwn"
-        />
-      </li>
+  @for (group of groups(); track chosen() + ' ' + group.date) {
+    @if (!chosen()) {
+      <h3 class="calendar-page__day-title">
+        {{
+          group.entries.length > 1
+            ? ('calendar.day.many'
+              | translate: { date: group.date | appDay: language(), count: group.entries.length })
+            : ('calendar.day.one' | translate: { date: group.date | appDay: language() })
+        }}
+      </h3>
     }
-  </ul>
+    <app-calendar-day [entries]="group.entries" />
+  }
   @if (!entries().length && !catalogStore.isLoading()) {
     <p>
       @if (chosen()) {
@@ -109,5 +105,17 @@
       }
     </p>
   }
-  <app-calendar-form appOwnForm [date]="chosen() ?? today()" (added)="showMonthOf($event)" />
+  @defer (when isAdding(); prefetch on idle) {
+    @if (isAdding()) {
+      <app-calendar-form
+        [date]="addDate()"
+        (added)="showMonthOf($event)"
+        (closed)="isAdding.set(false)"
+      />
+    }
+  } @error {
+    @if (isAdding()) {
+      <app-load-error-dialog (closed)="isAdding.set(false)" />
+    }
+  }
 </app-own-page>

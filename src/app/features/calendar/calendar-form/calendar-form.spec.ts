@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Announcer } from '@shared/services/announcer/announcer';
+import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
 import { CalendarEditor } from '../calendar-editor';
 import { CalendarForm } from './calendar-form';
@@ -9,6 +10,7 @@ describe('CalendarForm', () => {
     ['saved', [['saved']]],
     ['failed', []],
   ])('AC6 AC7 announces only a successful addition (%s)', async (result, calls) => {
+    stubShowModal();
     const editor = { add: () => result };
     TestBed.configureTestingModule({
       providers: [provideTestTranslate(), { provide: CalendarEditor, useValue: editor }],

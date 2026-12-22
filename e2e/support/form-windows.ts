@@ -40,6 +40,13 @@ export const WINDOWS = {
     },
     groups: { es: ['Web'], en: ['Site'] },
   },
+  calendar: {
+    open: async (page: Page, language: Language) => {
+      await open(page, '/calendar');
+      await button(page, language === 'es' ? 'Añadir' : 'Add').click();
+    },
+    groups: { es: ['Entrada', 'Aspecto'], en: ['Entry', 'Look'] },
+  },
   copy: {
     open: async (page: Page, language: Language) => {
       await open(page, CATALOG_PAGE);
