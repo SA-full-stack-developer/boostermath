@@ -90,6 +90,7 @@ actualizado: 2026-12-13
 | ADR-070 | Apertura del sobre en un `<dialog>` con entrada propia en el historial, reparto avisado en memoria y ajuste «Sin animaciones» en `boostermath.v2.motion` | aceptada |
 | ADR-071 | Barra de acciones fija y secciones compartidas en los formularios, ventana ajustada a `visualViewport` y carta en modo estático para la vista previa | aceptada |
 | ADR-072 | Listas propias: formulario en la ventana de 5a, cabecera y fila compartidas y plegado con `<details>` | aceptada |
+| ADR-073 | Índice de página con las anclas del router, id del título en español y foco en el encabezado | aprobada |
 
 ---
 
@@ -1267,6 +1268,23 @@ actualizado: 2026-12-13
 **Consecuencias:** «Ver menos» queda tras la tercera fila. El borrador del formulario se pierde al cerrar, como en las demás ventanas. Dentro de cada día van primero las entradas propias, para que la recién añadida no quede plegada. Al guardar desde «Añadir una web» con noticias vacía, el foco va al título de la página (regla de la app, ADR-061).
 
 **Alternativas:** botón al final con `aria-expanded` (hay que mover el foco y la página salta al plegar); insignia como texto dentro del botón del día (axe falla por `label-content-name-mismatch`); insignia en lugar de los puntos (se pierde el color de cada entrada en el mes).
+
+---
+
+## ADR-073 — Índice de página con las anclas del router, id del título en español y foco en el encabezado
+
+**Estado:** aprobada (2026-12-23), con el [plan](plans/visual-review-text.md) de `visual-review-text`.
+
+**Contexto:** la [spec](specs/visual-review-text.md) pide un índice en preguntas frecuentes y glosario que lleve al encabezado con foco visible. El router repone el desplazamiento y no atiende a los fragmentos: una dirección con `#` acaba arriba. Hay una sola dirección por página para los dos idiomas (ADR-029).
+
+**Decisión:**
+- Se activan las anclas del router en toda la app. Un salto dentro de la página no lanza la transición de cambio de página.
+- El id sale del título en español, también con la app en inglés. Una prueba fija la lista de ids.
+- El encabezado de destino recibe el foco, con anillo también con ratón. El margen superior de 16 px va en un inicializador de la app (`ViewportScroller.setOffset`) y en el CSS del título, sin estado en ninguna página.
+
+**Consecuencias:** los enlaces a una pregunta se pueden compartir y «atrás» funciona. Cambiar un título en español cambia su enlace, y la prueba obliga a decidirlo. Quien añada un enlace con fragmento en otra pantalla tendrá salto y foco sin código.
+
+**Alternativas:** clic interceptado con desplazamiento a mano (sin dirección compartible); id escrito en los diccionarios (dato técnico repetido en los dos idiomas); id por posición (cambia al insertar una pregunta).
 
 ---
 

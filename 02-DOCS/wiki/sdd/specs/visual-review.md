@@ -45,7 +45,7 @@ Cada trozo se define, se aprueba, se implementa y se integra antes de empezar el
 | 4. Portada y estados vacíos | Primera impresión, pantallas sin datos | [Spec del trozo 4](visual-review-home.md) |
 | 5a. Formularios y herramientas | Formularios en secciones con barra fija, vista previa de la carta en producto, herramientas en tarjetas | [Spec del trozo 5a](visual-review-forms.md) |
 | 5b. Calendario y noticias | Formularios en ventana, calendario con insignias y lista plegada, noticias en filas | [Spec del trozo 5b](visual-review-lists.md) |
-| 5c. Datos y páginas de texto | Datos e importar, páginas de texto | Al empezar la entrega |
+| 5c. Datos y páginas de texto | Datos con zona delicada, ancho de línea en páginas de texto, índice en preguntas y glosario | [Spec del trozo 5c](visual-review-text.md) |
 
 ## Non-goals / out of scope
 
