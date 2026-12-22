@@ -13,7 +13,7 @@ Rama `feature/visual-review-lists`. [Spec](../specs/visual-review-lists.md) · [
 
 ## Estado
 
-Sesiones S-A (T001 a T011) y S-B (T012 a T020, sin commit) hechas el 2026-12-22. Siguiente: S-C (cierre, T021 a T025).
+Sesiones S-A, S-B y S-C (T001 a T025) hechas el 2026-12-22. Falta: la revisión final y, del usuario, probar `<details>` y ↗ en Safari y en un móvil real.
 
 ## Reparto de sesiones
 
@@ -48,6 +48,11 @@ Sesiones S-A (T001 a T011) y S-B (T012 a T020, sin commit) hechas el 2026-12-22.
 | T018 | Pruebas existentes | hecho: C2 (AC3, AC4, AC17), C3 (AC7), B1 (4), B4 (2); ventana de calendario en `WINDOWS` |
 | T019 | Pruebas nuevas | hecho: 6 nuevas en `calendar.spec.ts`; control positivo de la insignia hecho |
 | T020 | Cierre de S-B | hecho: ver «Cierre de S-B» |
+| T021 | Letra ancha | hecho: calendario (día con 5 colores, nombres largos, `summary`, botones de mes y días a 320) y noticias, en es y en, a 320 y 360 con `expectFits` y `expectNoTruncation`; las dos ventanas ya las cubría `form-windows.spec` |
+| T022 | Accesibilidad | hecho: `own-lists.a11y.spec.ts`, 84 pruebas (5 pantallas y 2 ventanas con errores, 3 anchos, 2 temas, es y en) |
+| T023 | Capturas | hecho: `visual-review-lists.capture.spec.ts`, 84 capturas en `verifications/visual-review-lists/` |
+| T024 | Baterías enteras | hecho: ver «Cierre de S-C» |
+| T025 | Cierre | hecho: ver «Cierre de S-C» |
 
 ## Medidas base
 
@@ -74,9 +79,20 @@ Antes de tocar código (T001, `npx ng build`):
 - `npm run check:e2e -- --workers=3`: 841/841. `npm run check:a11y -- --workers=3`: 586/586 (incluye `form-windows.a11y.spec`).
 - Restos: `git grep --untracked` de `OwnForm`, `OwnActions`, `appOwnForm`, `.own-list` y `own-list__` sale con 1.
 
+## Cierre de S-C
+
+- Paquete inicial: 504,89 kB (135,76 kB transferidos), sin cambio desde S-B: por debajo de 505 kB y sin aviso.
+- Uno a uno, todos con salida 0: `check:style`, `check:layers`, `check:build`, `check:unit` (1634 unitarios en 121 ficheros más los de `tools`), `check:i18n` (620 claves), `check:e2e -- --workers=3` 847/847, `check:a11y -- --workers=3` 670/670, `check:meta`, `check:ids`, `check:dup` (0 clones) y `check:perf` 13/13.
+- `check:secrets` NO corre en Windows (`gitleaks is not pinned for win32_x64`): lo cubre la CI.
+- Cuatro `ng build` hechos (`check:build`, `check:e2e`, `check:a11y`, `check:meta`).
+- Restos: `git grep --untracked` de `OwnForm`, `OwnActions`, `.own-list`, `own-list__` y `Tuya` sale con 1; `OwnHeading` sale con 0. `package.json`, `package-lock.json` y `core/utils` sin diff frente a `develop`; `features/calendar` con diff. Ninguna clave de i18n de calendario, noticias y `common.own` queda sin uso.
+- Para el usuario: probar `<details>` y la flecha ↗ en Safari y en un móvil real; mirar las capturas.
+
 ## Controles positivos
 
 - `news.spec.ts` 5b-6 y 5b-7: con `target="_blank"` y la inicial quitados (cambio temporal, revertido) las dos pruebas fallan; con ellos, pasan.
+- T021: quitar `min-width: 0` de `.own-row__body` no hace fallar nada, porque `overflow-wrap: anywhere` del nombre ya reduce el ancho mínimo. El control válido es cambiar `overflow-wrap: anywhere` por `normal` (temporal, revertido) con un nombre de 40 caracteres sin espacios: las 8 pruebas 5b-14 fallan.
+- T022: con el color de la etiqueta de origen a `#c8c8c8` (temporal, revertido) fallan 24 de las 84 pruebas.
 - 5b-1: la prueba afirma que no hay `textbox` en la página y, después, que aparece al pulsar «Añadir».
 
 ## Desvíos

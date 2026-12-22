@@ -9,7 +9,13 @@ import {
   seed,
   stored,
 } from './support/own-list';
-import { NARROW_WIDTHS, expectFits, expectTapTarget, useWideFont } from './support/fit';
+import {
+  NARROW_WIDTHS,
+  expectFits,
+  expectNoTruncation,
+  expectTapTarget,
+  useWideFont,
+} from './support/fit';
 import { chooseLanguage, navLink } from './support/nav';
 
 const KEY = 'boostermath.v2.news';
@@ -337,16 +343,27 @@ test('5b-15 shows the list and the window in English', async ({ page }) => {
 });
 
 for (const width of NARROW_WIDTHS) {
-  test(`5b-14 fits a long site name at ${width} px with a wide font`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 740 });
-    await seed(page, KEY, {
-      mine: [{ name: 'Una tienda con un nombre larguísimo de verdad', url: OWN.url }],
+  for (const language of ['es', 'en'] as const) {
+    test(`5b-14 fits a long site name at ${width} px with a wide font in ${language}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 740 });
+      await seed(page, KEY, {
+        mine: [
+          { name: 'Una tienda con un nombre larguísimo de verdad 1234', url: OWN.url },
+          { name: 'Tiendalargaquenotienenigunespacioenabsoluto', url: 'https://one.test/' },
+        ],
+      });
+      await open(page);
+      if (language === 'en') await chooseLanguage(page, 'en');
+      await useWideFont(page);
+      await expectFits(page, width, [page.getByRole('main')]);
+      await expectNoTruncation(page.getByRole('main'));
+      await expectTapTarget(rows(page).getByRole('button'));
+      await page
+        .getByRole('button', { name: language === 'es' ? 'Añadir' : 'Add', exact: true })
+        .click();
+      await expectFits(page, width, [dialog(page).locator('legend, label > span, button')]);
     });
-    await open(page);
-    await useWideFont(page);
-    await expectFits(page, width, [page.getByRole('main')]);
-    await expectTapTarget(rows(page).getByRole('button'));
-    await add(page).click();
-    await expectFits(page, width, [dialog(page).locator('legend, label > span, button')]);
-  });
+  }
 }

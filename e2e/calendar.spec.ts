@@ -9,7 +9,13 @@ import {
   seed,
   stored,
 } from './support/own-list';
-import { expectTapTarget } from './support/fit';
+import {
+  NARROW_WIDTHS,
+  expectFits,
+  expectNoTruncation,
+  expectTapTarget,
+  useWideFont,
+} from './support/fit';
 import { chooseLanguage, closePanel, navLink } from './support/nav';
 
 const KEY = 'boostermath.v2.calendar';
@@ -421,3 +427,42 @@ test('5b-9 keeps the days at 44 px and without scrolling at 320 px', async ({ pa
   await expectTapTarget(button(page, 'Mes siguiente'));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+const COLORS = ['#0f766e', '#b91c1c', '#7c3aed', '#1d4ed8', '#a16207'];
+const LONG = 'Evento con un nombre larguísimo de verdad 1234';
+const CROWDED = COLORS.map((c, index) => ({
+  d: '2026-09-16',
+  t: index ? `${LONG} ${index}` : 'Eventolargoquenotienenigunespacioenabsoluto',
+  c,
+}));
+
+for (const width of NARROW_WIDTHS) {
+  for (const language of ['es', 'en'] as const) {
+    test(`5b-14 fits a crowded day at ${width} px with a wide font in ${language}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 740 });
+      await page.route(FILE, (route) => route.fulfill({ json: CROWDED }));
+      await page.clock.setFixedTime(new Date('2026-09-16T12:00:00'));
+      await page.goto('/calendar');
+      await page.waitForLoadState('networkidle');
+      if (language === 'en') await chooseLanguage(page, 'en');
+      await useWideFont(page);
+      const main = page.getByRole('main');
+      await main
+        .getByRole('table')
+        .getByRole('button', { name: /\b16\b/ })
+        .click();
+      await expect(summary(page)).toBeVisible();
+      await expectFits(page, width, [main, summary(page)]);
+      await expectNoTruncation(main);
+      await expectTapTarget(main.getByRole('table').getByRole('button'));
+      await expectTapTarget(page.getByRole('button', { name: /^(Mes siguiente|Next month)$/ }));
+      await expectTapTarget(summary(page));
+      await summary(page).click();
+      await expectFits(page, width, [main]);
+      await expectTapTarget(visibleRows(page).getByRole('button'));
+      await expectNoTruncation(main);
+    });
+  }
+}
