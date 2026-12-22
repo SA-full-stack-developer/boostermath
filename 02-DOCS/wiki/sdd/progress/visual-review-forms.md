@@ -1,0 +1,100 @@
+---
+type: progress
+title: Progreso — Revisión visual, trozo 5a (formularios y herramientas)
+description: Estado de la feature visual-review-forms, entrega 5a — sesiones S-A (piezas compartidas), S-B (formularios y vista previa), S-C (herramientas) y S-D (cierre).
+tags: [sdd, progress]
+topic: sdd
+slug: visual-review-forms
+---
+
+# Progreso — Revisión visual, trozo 5a (formularios y herramientas)
+
+Rama `feature/visual-review-forms`. [Spec](../specs/visual-review-forms.md) · [Plan](../plans/visual-review-forms.md) (`## Tasks`).
+
+## Estado
+
+Sesión S-A (T001 a T011) hecha el 2026-12-22, sin commit. Siguiente: S-B (T012).
+
+## Tareas
+
+| ID | Tarea | Estado |
+| --- | --- | --- |
+| T001 | Línea base y capturas «antes» de la X | hecho: `ng build` y `perf`; ver «Medidas base». Capturas `x-antes-1/2/3.png` |
+| T002 | `e2e/close-button.spec.ts` en rojo | hecho: 48 pruebas; antes del arreglo fallaban las 24 de píxeles y pasaban las 24 de geometría; el control positivo (cruz sintética centrada y desplazada 1 px) pasa |
+| T003 | `CloseButton` centrado | hecho: rejilla y `font-size: 1rem` (icono de 20 px); 49/49; capturas `x-despues-*.png`; ver «La X» |
+| T004 | `textarea` como `input` | hecho: rojo por el fondo (6 pruebas) y verde tras añadir `textarea` a la regla base y relleno vertical a `text-field__input--multiline` |
+| T005 | `hiddenGap` | hecho: spec rojo (sin módulo) y verde, 6 pruebas (`hidden-gap.ts`) |
+| T006 | `FormModal` y el teclado | hecho: `visualViewport`, `--visible-top` y `--visible-bottom`, `scrollIntoView`, `scroll-padding-block-end`; `product-edit`, `catalog-edit` y `site-panels` 70/70 sin cambiar aserciones |
+| T007 | `FormSection` y `.form-stack`, `.form-row` | hecho: spec rojo (sin módulo) y verde, 2 pruebas; sin usarlos todavía |
+| T008 | `FormActions` con barra | hecho: `form-actions__bar`, `isInline`; `product-edit`, `catalog-edit`, `findings` y `product-copy-move` 80/80 sin cambiar aserciones |
+| T009 | Q1, foco al primer error | hecho: spec rojo y verde (`save-outcome.spec.ts`, 22/22); e2e a 360 × 320 rojo sin el arreglo y verde con él |
+| T010 | e2e de la barra y del teclado simulado | hecho: `form-windows.spec.ts` 17/17; `control-contrast.a11y.spec.ts` 56/56; control positivo hecho (ver «Controles positivos») |
+| T011 | Cierre de S-A | hecho: ver «Cierre de S-A» |
+
+## Medidas base
+
+Antes de tocar código (T001, móvil 412 × 823, CPU x4, red simulada; `perf`, ms):
+
+| Ruta | LCP | CLS | INP |
+| --- | --- | --- | --- |
+| `/` | 1308 y 1304 (dos pasadas) | 0,0001 | 40 |
+| `/calculadora/` | 444 | 0,0573 | 32 |
+| `/juegos/pokemon/30-aniversario/` | 548 | 0,0240 | 160 |
+| `/juegos/pokemon/` | 1292 | 0,0009 | 40 |
+| `/#opening` | 1348 y 1352 | 0,0001 | 40 y 48 |
+
+Tamaños de `ng build` (bruto / transferido estimado):
+
+| Trozo | Bruto | Transferido |
+| --- | --- | --- |
+| Inicial (`main` + `styles`) | 502,45 kB | 135,11 kB |
+| `main` | 495,88 kB | 133,38 kB |
+| `styles` | 6,57 kB | 1,73 kB |
+| `product-edit-form` | 7,67 kB | 2,41 kB |
+| `product-transfer-form` | 8,14 kB | 3,07 kB |
+| `expansion-form` | 5,25 kB | 1,93 kB |
+
+- **El plan dice 502,02 kB de paquete inicial; hoy da 502,45 kB** (la rama ya lo traía así antes de tocar nada de 5a). Margen real hasta el aviso de 505 kB: 2,55 kB.
+- **`perf` no está verde antes de tocar nada:** la prueba «opens a pack fast and deals» da 1348 y 1352 ms frente al tope de 1332 ms (las otras 10 pasan). No depende de 5a; puede ser la máquina con un `ng serve` abierto en 4200. Se anota como base y no se toca el tope.
+
+## La X (5a-16)
+
+Chromium de Playwright, 360 px, tema oscuro, recorte del botón ampliado ×8 (`scratchpad\shots5a\x-antes-*.png` y `x-despues-*.png`; las de después, también en `verifications/visual-review-forms/x-ampliada-*.png`).
+
+| Densidad | Antes (izq / der / arriba / abajo, en píxeles del dispositivo) | Después |
+| --- | --- | --- |
+| 1 | 17 / 16 / 17 / 16 | 16 / 16 / 16 / 16 |
+| 2 | 34 / 33 / 34 / 33 | 32 / 32 / 32 / 32 |
+| 3 | 52 / 50 / 52 / 50 | 48 / 48 / 48 / 48 |
+
+- **Causa:** el botón no heredaba el tamaño de letra (13,33 px) y el icono medía `1,25em` = 16,66 px, colocado en 14,67 px. La caja del icono estaba centrada, pero la cruz se pintaba un píxel desplazada hacia abajo y a la derecha (en `x-antes-1.png` se ve la cruz corrida).
+- **Arreglo:** `display: grid; place-items: center; font-size: 1rem`. Icono de 20 px (`svg` en 293, 44), margen de 16 px por lado.
+- **Mirado ampliado** (`x-despues-1.png` y `x-despues-2.png`, claro y oscuro): la cruz queda en el centro del círculo, con el mismo hueco por los cuatro lados. Safari no se ha podido mirar (WebKit no está instalado); lo confirma el usuario en su dispositivo.
+
+## Controles positivos
+
+- **Píxeles de la X:** la prueba «the pixel measure» dibuja una cruz sintética centrada (pasa) y otra desplazada 1 px (la medida da márgenes distintos).
+- **Barra pegada:** con `position: static` en vez de `sticky` (cambio temporal, ya revertido), fallan 6 pruebas: la barra a 0 % y 50 % de desplazamiento (360 × 740 y 360 × 320) y las dos del teclado simulado.
+- **Foco al primer error:** sin el cambio de `save-outcome.ts`, el e2e a 360 × 320 falla en `toBeFocused`.
+
+## Notas de S-A
+
+- **Barra: el relleno inferior de la ventana (desvío leve del plan §2.1).** `position: sticky; bottom: 0` en Chromium se ancla al borde del área de contenido, no al del borde exterior del `dialog`: con relleno inferior de 16 px la barra quedaba a 16 px del borde. `FormModal` quita su relleno inferior (como decía el plan) y el contenido lo recupera con `padding-block-end`; la barra lleva `margin-block-end` negativo igual para que a final de desplazamiento llegue al borde. Las ventanas sin barra se ven igual.
+- **`isSplit` borrado ya en T008, no en T014.** `FindingForm` pasa a `[isInline]="true"` en T008 (la fila inline son dos columnas iguales, como la antigua `--split`), así que `isSplit` y `.form-actions--split` no quedan ni un día sin uso. T014 conserva las secciones, `FindingList` y `finding-form__row`.
+- **Hueco del aviso vacío en la barra:** `save-notice` pinta siempre un `<p>` con margen; `form-actions__notice` lo anula con margen negativo igual a `--font-size-small` y la barra lleva 8 px de relleno arriba, para que los 16 px de arriba y de abajo de los botones sean iguales.
+- **Botones de la barra:** `form-actions__button` baja el relleno lateral a `--space-small`; a 320 px «Cancelar» cabía justo en una línea y el icono pasaba arriba.
+- **«Añadir juego» del plan es «Nuevo juego»** en la interfaz (`catalog.edit.game.new`); las pruebas usan ese nombre. La prueba del `textarea` usa el formulario de hallazgo (el único con `input` y `textarea` juntos).
+- **`oyentes de visualViewport`:** `addEventListener` y `removeEventListener` al destruir, sin RxJS; el hueco lo calcula `hiddenGap(viewport, documentElement.clientHeight)`.
+- **Foco al primer error (Q1):** `submit(entry, { action, onInvalid })` con `field().errorSummary()[0]?.fieldTree().focusBoundControl()`. Calendario y noticias tienen su propio `submit` y no entran (no son ventanas de 5a).
+- **Fines de línea:** código y progreso en LF, como los ficheros vecinos.
+- **Windows:** `npm run check:secrets` no corre aquí (gitleaks no está fijado para win32_x64): lo cubre la CI.
+- **Teclado real sin probar** (para la descripción de la PR): el teclado en pantalla solo está simulado con un `visualViewport` falso en Chromium. Si falla en el móvil, la barra queda pegada a la ventana y se llega a los campos desplazando (N3).
+
+## Cierre de S-A
+
+- `VITEST_MAX_WORKERS=2 npm run check:fast`: verde (1603 pruebas y 157 de `tools`; `check:build` incluye `build:site`).
+- `npx ng build`: sin aviso de `anyComponentStyle`. **Paquete inicial 504,21 kB (135,62 kB transferidos)** frente a 502,45 kB: `main` 496,91 kB (+1,03) y `styles` 7,30 kB (+0,73). **Margen hasta el aviso: 0,79 kB.** S-B y S-C deben ahorrar CSS o JS antes de sumar el suyo.
+- Proyecto `e2e` completo: 765/765 verdes, sin cambiar ninguna aserción existente.
+- e2e de formularios: `close-button`, `form-windows`, `product-edit`, `catalog-edit`, `findings`, `product-copy-move` y `site-panels` 187/187; a11y (`control-contrast`, `catalog-edit`, `findings`, `product-edit`, `product-copy-move`, `site-header`) 131/131.
+- `capture`: 26 imágenes en `02-DOCS/wiki/sdd/verifications/visual-review-forms/` (la X ampliada en claro y oscuro, y «Nuevo juego» y «Añadir producto» arriba y abajo a 320, 360 y 1280 en los dos temas; solo español). Pendientes de que las mire el usuario.
+- e2e que dependen de lo nuevo y aún no existen: ninguna en rojo; las de S-B (`product-preview`, `form-windows.a11y`, secciones) llegan con T018.

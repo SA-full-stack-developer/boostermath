@@ -1,4 +1,11 @@
-<dialog #dialog class="form-modal" [attr.aria-label]="heading()" (cancel)="cancel($event)">
+<dialog
+  #dialog
+  class="form-modal"
+  [attr.aria-label]="heading()"
+  [style.--visible-top.px]="gap().top"
+  [style.--visible-bottom.px]="gap().bottom"
+  (cancel)="cancel($event)"
+>
   <div class="form-modal__header">
     <h2 class="form-modal__heading">{{ heading() }}</h2>
     <app-close-button (pressed)="closed.emit()" />

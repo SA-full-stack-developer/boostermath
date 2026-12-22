@@ -152,6 +152,32 @@ describe('SaveOutcome', () => {
       },
     );
 
+    it('5a-17 moves the focus to the first field with an error', async () => {
+      const { entry, outcome, closed } = TestBed.runInInjectionContext(() => {
+        const model = signal({ first: 'Base', second: '', third: '' });
+        const entry = form(model, (path) => {
+          required(path.first);
+          required(path.second);
+          required(path.third);
+        });
+        return { entry, outcome: new SaveOutcome(), closed: { emit: vi.fn() } };
+      });
+      const focus = (field: 'first' | 'second' | 'third') =>
+        vi.spyOn(entry[field](), 'focusBoundControl').mockReturnValue(undefined);
+      const [first, second, third] = [focus('first'), focus('second'), focus('third')];
+      await outcome.save(submitEvent(), entry, closed, () => ({ result: 'saved' as const }));
+      expect(second).toHaveBeenCalledOnce();
+      expect(first).not.toHaveBeenCalled();
+      expect(third).not.toHaveBeenCalled();
+    });
+
+    it('5a-17 moves no focus when the form is valid', async () => {
+      const { entry, outcome, closed } = setup('Base');
+      const focus = vi.spyOn(entry.name(), 'focusBoundControl').mockReturnValue(undefined);
+      await outcome.save(submitEvent(), entry, closed, () => ({ result: 'saved' as const }));
+      expect(focus).not.toHaveBeenCalled();
+    });
+
     it('does not try to save an invalid form', async () => {
       const { entry, outcome, closed } = setup('');
       const attempt = vi.fn(() => ({ result: 'saved' as const }));

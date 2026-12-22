@@ -1,5 +1,6 @@
 import { Page, expect } from '@playwright/test';
 import { SEED, openSeeded, test } from './support/backup';
+import { openFindings } from './support/card';
 import { gamePicker, packLink } from './support/home';
 import { closePanel, openPanel } from './support/nav';
 import { cancelButton, motionButton, openPack, openingDialog } from './support/opening';
@@ -8,7 +9,19 @@ import { SCREENS, THEMES, VERDICTS, openScreen, useTheme } from './support/visua
 
 const MIN_RATIO = 3;
 const FOCUSED_STEPS = 12;
-const CONTROL_SCREENS = [SCREENS[0], SCREENS[2]];
+const NOTES_SCREEN = {
+  name: 'observaciones',
+  path: '/juegos/mio/propia/',
+  isDialog: true,
+  show: async (page: Page) => {
+    await openFindings(page, VERDICTS[0].product, 0);
+    await page.getByRole('dialog').getByRole('button', { name: 'Añadir hallazgo' }).click();
+    await expect(
+      page.getByRole('dialog').getByRole('textbox', { name: 'Observaciones (opcional)' }),
+    ).toBeVisible();
+  },
+};
+const CONTROL_SCREENS = [SCREENS[0], SCREENS[2], NOTES_SCREEN];
 
 interface Edge {
   control: string;
@@ -65,7 +78,7 @@ const collectEdges = (page: Page, isFocus: boolean) =>
     }
     return [
       ...document.querySelectorAll(
-        'button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"])',
+        'button, select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"])',
       ),
     ]
       .filter((element) => element.checkVisibility())

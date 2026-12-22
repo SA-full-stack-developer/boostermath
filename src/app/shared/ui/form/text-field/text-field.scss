@@ -21,6 +21,7 @@
 
 .text-field__input--multiline {
   min-height: calc(var(--control-height) * 3);
+  padding-block: var(--space-small);
   resize: vertical;
 }
 
