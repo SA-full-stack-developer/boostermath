@@ -3,12 +3,14 @@ import { RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { Dictionary, DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
+import { anchorId } from '@core/utils/anchor-id';
 import { pageLinks } from '@core/seo/page-links';
 import { SeoService } from '@core/seo/seo.service';
-import { SITE_PAGES } from '@core/seo/site-pages';
+import { SITE_PAGES, SitePageKey } from '@core/seo/site-pages';
 import { aboutGraph, methodologyGraph, StructuredNode } from '@core/seo/structured-data';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TextSections } from '@shared/ui/text-sections/text-sections';
+import { PageIndex } from '../page-index/page-index';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 
 const GRAPHS: Partial<Record<keyof Dictionary['pages'], (updated: string) => StructuredNode[]>> = {
@@ -16,10 +18,13 @@ const GRAPHS: Partial<Record<keyof Dictionary['pages'], (updated: string) => Str
   methodology: methodologyGraph,
 };
 
+const INDEXED: SitePageKey[] = ['faq', 'glossary'];
+
 @Component({
   selector: 'app-info-page',
-  imports: [RouterLink, TextSections, TranslatePipe, UpdatedDate],
+  imports: [PageIndex, RouterLink, TextSections, TranslatePipe, UpdatedDate],
   templateUrl: './info-page.html',
+  styleUrl: './info-page.scss',
 })
 export class InfoPage {
   readonly key = input.required<keyof Dictionary['pages']>();
@@ -31,10 +36,16 @@ export class InfoPage {
   protected readonly view = computed(() => {
     const { pages } = DICTIONARIES[this._language()];
     const [{ path, updated, related }] = SITE_PAGES.filter(({ key }) => key === this.key());
+    const texts = pages[this.key()];
+    const anchors = INDEXED.includes(this.key())
+      ? DICTIONARIES.es.pages[this.key()].sections.map(({ heading }) => anchorId(heading))
+      : [];
     return {
+      anchors,
+      index: anchors.map((id, position) => ({ id, heading: texts.sections[position].heading })),
       path,
       updated,
-      texts: pages[this.key()],
+      texts,
       related: pageLinks(
         this._language(),
         SITE_PAGES.filter(({ key }) => related.includes(key)),

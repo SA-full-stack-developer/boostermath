@@ -74,6 +74,11 @@
   cursor: pointer;
 }
 
+@mixin focus-ring {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 @mixin muted-small {
   color: var(--color-muted);
   font-size: var(--font-size-small);

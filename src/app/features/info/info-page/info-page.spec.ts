@@ -54,7 +54,9 @@ describe('InfoPage', () => {
   it('AC18 names the related pages in the chosen language', async () => {
     const { fixture, element } = await render('faq');
     const links = () =>
-      [...element.querySelectorAll('li a')].map((link) => link.textContent?.trim());
+      [...(element.querySelector('h2:last-of-type + ul')?.querySelectorAll('li a') ?? [])].map(
+        (link) => link.textContent?.trim(),
+      );
     const namesIn = (language: 'es' | 'en') => {
       const { glossary, methodology } = DICTIONARIES[language].common.footer;
       return [glossary, methodology];
@@ -65,4 +67,49 @@ describe('InfoPage', () => {
     await fixture.whenStable();
     expect(links()).toEqual(namesIn('en'));
   });
+
+  it.each(['faq', 'glossary'] as const)(
+    '5c-7 indexes every heading of the %s page in order, in both languages',
+    async (key) => {
+      const { fixture, element } = await render(key);
+      const index = () =>
+        [...element.querySelectorAll('nav a')].map((link) => link.textContent?.trim());
+      const headings = () =>
+        [...element.querySelectorAll('h2[id]')].map((heading) => heading.textContent?.trim());
+      expect(index()).toEqual(DICTIONARIES.es.pages[key].sections.map(({ heading }) => heading));
+      expect(index()).toEqual(headings());
+
+      TestBed.inject(LanguageService).use('en');
+      await fixture.whenStable();
+      expect(index()).toEqual(DICTIONARIES.en.pages[key].sections.map(({ heading }) => heading));
+      expect(index()).toEqual(headings());
+    },
+  );
+
+  it('5c-8 gives each indexed heading the id its link points to, from the Spanish title', async () => {
+    const { fixture, element } = await render('faq');
+    const ids = () => [...element.querySelectorAll('h2[id]')].map((heading) => heading.id);
+    const targets = () =>
+      [...element.querySelectorAll('nav a')].map(
+        (link) => link.getAttribute('href')?.split('#')[1],
+      );
+    const spanish = ids();
+
+    expect(spanish.length).toBe(DICTIONARIES.es.pages.faq.sections.length);
+    expect(new Set(spanish).size).toBe(spanish.length);
+    expect(targets()).toEqual(spanish);
+
+    TestBed.inject(LanguageService).use('en');
+    await fixture.whenStable();
+    expect(ids()).toEqual(spanish);
+  });
+
+  it.each(['about', 'methodology', 'privacy', 'legal', 'cookies', 'terms'] as const)(
+    '5c-9 leaves the %s page without index or heading ids',
+    async (key) => {
+      const { element } = await render(key);
+      expect(element.querySelector('nav')).toBeNull();
+      expect(element.querySelector('[id]')).toBeNull();
+    },
+  );
 });

@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import {
   ApplicationConfig,
@@ -29,12 +30,16 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
       withViewTransitions({
         skipInitialTransition: true,
         onViewTransitionCreated: ({ transition }) => {
           const navigation = inject(Router).currentNavigation();
-          if (navigation?.extras.onSameUrlNavigation === 'reload') transition.skipTransition();
+          if (
+            navigation?.extras.onSameUrlNavigation === 'reload' ||
+            navigation?.extractedUrl.fragment
+          )
+            transition.skipTransition();
         },
       }),
     ),
@@ -46,6 +51,7 @@ export const appConfig: ApplicationConfig = {
       inject(MotionService);
       inject(InputModality);
       inject(StartupService).start();
+      inject(ViewportScroller).setOffset([0, 16]);
     }),
   ],
 };

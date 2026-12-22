@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { mock, test } from 'node:test';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { after, mock, test } from 'node:test';
 import { JSDOM } from 'jsdom';
 
 const exit = mock.method(process, 'exit', () => {});
-const { findRepeated, introProblems } = await import('./check-meta.mjs');
+const { checkSitePage, findRepeated, introProblems } = await import('./check-meta.mjs');
 exit.mock.restore();
 
 test('runs nothing when it is only imported', () => {
@@ -49,4 +50,25 @@ test('AC11 names a date that comes after the first 200 words', () => {
   assert.deepEqual(problems(SUMMARY, FILLER, DATE), [
     'x/index.html: shows no update date at the start',
   ]);
+});
+
+const TEMP = 'check-meta-test';
+const TEMP_DIR = new URL(`../dist/boostermath/browser/${TEMP}/`, import.meta.url);
+const sitePageProblems = (main) => {
+  mkdirSync(TEMP_DIR, { recursive: true });
+  writeFileSync(new URL('index.html', TEMP_DIR), `<html><body><main>${main}</main></body></html>`);
+  return checkSitePage({ path: TEMP });
+};
+const hasNoText = (main) =>
+  sitePageProblems(main).some((problem) => problem.endsWith('has no text in main'));
+
+after(() => rmSync(TEMP_DIR, { recursive: true, force: true }));
+
+test('5c-9 finds the introduction inside a block of main', () => {
+  assert.equal(hasNoText('<h1>Title</h1><div><p>Intro text</p></div>'), false);
+});
+
+test('5c-9 still names a main without any paragraph', () => {
+  assert.equal(hasNoText('<h1>Title</h1><div><h2>Only a heading</h2></div>'), true);
+  assert.equal(hasNoText('<h1>Title</h1><div><p>   </p></div>'), true);
 });

@@ -272,35 +272,6 @@ a.button {
   gap: var(--space-small);
 }
 
-.form-actions__bar {
-  position: sticky;
-  bottom: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-small);
-  margin: 0 calc(-1 * var(--space-medium)) calc(-1 * var(--space-medium));
-  padding: var(--space-small) var(--space-medium) var(--space-medium);
-  border-top: 1px solid var(--color-border);
-  background: var(--color-background);
-}
-
-.form-actions__bar--inline {
-  position: static;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.form-actions__button {
-  padding-inline: var(--space-small);
-}
-
-.form-actions__notice {
-  grid-column: 1 / -1;
-  margin-block: calc(-1 * var(--font-size-small));
-}
-
 .form-stack {
   @include mixins.stack;
 }
@@ -335,6 +306,5 @@ a.button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  @include mixins.focus-ring;
 }
