@@ -41,4 +41,18 @@ describe('hiddenGap', () => {
       bottom: 0,
     });
   });
+
+  it('treats a scale a hair off 1 as no zoom', () => {
+    expect(hiddenGap({ height: 400, offsetTop: 0, scale: 1.0004 }, layout)).toEqual({
+      top: 0,
+      bottom: 340,
+    });
+  });
+
+  it('is zero from a visible zoom of 5 percent', () => {
+    expect(hiddenGap({ height: 400, offsetTop: 0, scale: 1.05 }, layout)).toEqual({
+      top: 0,
+      bottom: 0,
+    });
+  });
 });

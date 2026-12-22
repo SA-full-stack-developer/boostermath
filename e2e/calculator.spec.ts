@@ -147,12 +147,30 @@ test('5a-10 folds the rates, reads five values and shows no field', async ({ pag
   await expect(main.getByRole('textbox', { name: 'CNY', exact: true })).toHaveCount(0);
 });
 
-test('5a-11 serves the tool before the text sections', async ({ request }) => {
-  const html = await (await request.get(PATH)).text();
-  const use = html.indexOf(ES.tools.page.use);
-  const converter = html.indexOf(ES.tools.converter.heading);
-  const firstSection = html.indexOf(ES.tools.page.sections[0].heading);
-  expect(use).toBeGreaterThan(-1);
-  expect(use).toBeLessThan(converter);
-  expect(converter).toBeLessThan(firstSection);
-});
+for (const [language, texts] of [
+  ['es', ES],
+  ['en', EN],
+] as const) {
+  test(`5a-11 puts the tool between its heading and the text sections in ${language}`, async ({
+    page,
+  }) => {
+    await open(page, PATH);
+    if (language === 'en') {
+      await chooseLanguage(page, 'en');
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    }
+    const main = page.getByRole('main');
+    const top = async (locator: Locator) => (await locator.boundingBox())?.y ?? Number.NaN;
+    const use = main.getByRole('heading', { level: 2, name: texts.tools.page.use, exact: true });
+    const first = main.getByRole('heading', {
+      level: 2,
+      name: texts.tools.page.sections[0].heading,
+      exact: true,
+    });
+    const tool = main.getByRole('textbox').first();
+    const [useTop, toolTop, firstTop] = [await top(use), await top(tool), await top(first)];
+    expect(useTop).toBeLessThan(toolTop);
+    expect(toolTop).toBeLessThan(firstTop);
+  });
+}

@@ -7,7 +7,7 @@ import {
   expectTapTarget,
   useWideFont,
 } from './support/fit';
-import { breakStorage, button, dialog, stored } from './support/own-list';
+import { breakStorage, button, dialog, field, stored } from './support/own-list';
 import { chooseLanguage, navLink, openRates, openTools } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -56,8 +56,6 @@ const closeTools = async (page: Page) => {
   await button(page, 'Cerrar').click();
   await expect(dialog(page)).toHaveCount(0);
 };
-const field = (page: Page, name: string) =>
-  dialog(page).getByRole('textbox', { name, exact: true });
 const select = (page: Page, name: string) =>
   dialog(page).getByRole('combobox', { name, exact: true });
 const enter = async (page: Page, name: string, text: string) => {

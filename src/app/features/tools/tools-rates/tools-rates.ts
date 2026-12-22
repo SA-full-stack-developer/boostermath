@@ -1,4 +1,14 @@
-import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  input,
+  linkedSignal,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormField, form, readonly } from '@angular/forms/signals';
 import { RATE_CURRENCIES, RateCurrency, parseRate } from '@core/data/rates/rates';
 import { formatRate } from '@core/domain/pricing/price-format';
@@ -63,6 +73,14 @@ export class ToolsRates {
     }),
   );
   protected readonly saveResult = signal<SaveResult | null>(null);
+  private readonly _details = viewChild.required<ElementRef<HTMLDetailsElement>>('details');
+
+  constructor() {
+    effect(() => {
+      if (this.rateFields().some(({ messages }) => messages.length > 0))
+        this._details().nativeElement.open = true;
+    });
+  }
 
   protected writeRate(currency: RateCurrency, text: string) {
     const value = parseRate(text);

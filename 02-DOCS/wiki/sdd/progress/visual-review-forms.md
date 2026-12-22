@@ -182,3 +182,12 @@ Chromium de Playwright, 360 px, tema oscuro, recorte del botón ampliado ×8 (`s
 - **Vista previa en móvil:** limitar el ancho no sirve (11rem 443 px; 8rem 512; 6rem 669, por los mínimos de letra). A menos de 30rem (`$breakpoint-small`, mixin `until-small`) el anverso estático oculta la ventana de la imagen: 327 px. Prueba `product-preview.spec.ts` (360 × 740: «Nombre» y «Sobres» sobre la barra), roja con 743 px frente a 664 y verde tras el cambio.
 - **Conversor:** `tools-calculator__result` reserva una línea (2,1rem, antes 3rem). Prueba en `tools.spec.ts`: resultado vacío ≤ 40 px y tarjeta y resultado sin cambio de alto al escribir.
 - **Nota de tipos:** quitado «Editables.» y «Editable.» de `fxNote` y `fxNoteEn` en los 10 `public/data/*.json`; vale en el panel y en `/calculadora/`. Prueba: la nota ya no contiene «Editables».
+
+## Panel de cierre
+
+- **Textarea:** `padding-block` pasa a la regla global de `textarea` en `styles.scss` y se quita del componente; prueba `5a-12` con varias líneas y letra ancha (en verde: el componente ya lo cubría).
+- **FormModal:** pruebas del `visualViewport` falso (escuchas, variables `--visible-*` que lo siguen, `scrollIntoView` del foco y limpieza al destruir). `hiddenGap` usa tolerancia de 0,01 en la escala, con sus pruebas.
+- **Pruebas:** `product-item.spec` localiza por texto y compara el precio por sobre con la carta normal; `control-contrast` exige un borde de `textarea` en «observaciones» (fallo comprobado al quitarlo del selector); `calculator.spec` 5a-11 mide posiciones de encabezados y herramienta en es y en; `field` único en `support/own-list.ts`; `form-windows.spec` mide la vista previa con nombre largo y comprueba que cada campo está en un grupo.
+- **Expansión:** la sección «Imagen» ya no envuelve a `app-image-field` (un solo grupo); quitada la cadena `catalog.edit.expansion.logo`.
+- **ToolsRates:** el `<details>` se abre solo si un tipo de cambio tiene error; pruebas de `hasFailed` y de `canEditRates()` falso.
+- **Captura** `calculadora-resultado` espera al resultado antes de disparar. Paquete inicial 504,88 kB (sin tocar el presupuesto).

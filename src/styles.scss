@@ -76,6 +76,10 @@ textarea {
   }
 }
 
+textarea {
+  padding-block: var(--space-small);
+}
+
 input[inputmode='decimal'] {
   text-align: right;
 }

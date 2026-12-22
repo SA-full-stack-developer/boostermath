@@ -731,7 +731,6 @@
         "addRelease": "Add date",
         "removeRelease": "Remove date {{number}}",
         "invalidDate": "Enter a valid date.",
-        "logo": "Logo",
         "sectionExpansion": "Expansion",
         "sectionImage": "Image",
         "restore": "Restore",

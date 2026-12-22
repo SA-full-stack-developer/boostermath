@@ -22,7 +22,11 @@ class Host {
 }
 
 describe('ToolsRates', () => {
-  const render = async (result: SaveResult, isEditable = true) => {
+  const render = async (
+    result: SaveResult,
+    isEditable = true,
+    state = { hasFailed: false, canEditRates: true },
+  ) => {
     stubShowModal();
     const editor = {
       draft: signal(TOOLS_FORM_SCHEMA),
@@ -31,8 +35,8 @@ describe('ToolsRates', () => {
       limits: signal({ ideal: 5, max: 7 }),
       rates: signal({ CNY: 8, JPY: 160, KRW: 1500, TWD: 35, HKD: 9 }),
       ratesNote: signal(''),
-      hasFailed: signal(false),
-      canEditRates: signal(true),
+      hasFailed: signal(state.hasFailed),
+      canEditRates: signal(state.canEditRates),
       calculation: signal(null),
       conversion: signal(null),
       saveRate: vi.fn(() => result),
@@ -53,6 +57,7 @@ describe('ToolsRates', () => {
       input.value = value;
       input.dispatchEvent(new Event('input'));
       input.dispatchEvent(new Event('change'));
+      input.dispatchEvent(new Event('blur'));
       await fixture.whenStable();
     };
     const regions = () =>
@@ -90,5 +95,25 @@ describe('ToolsRates', () => {
     const { element } = await render('saved', false);
     expect(element.querySelectorAll('input')).toHaveLength(0);
     expect(element.querySelector('details')?.textContent).toContain('1.500');
+  });
+
+  it('5a-10 opens by itself and shows the error when a rate is not valid', async () => {
+    const { element, write } = await render('saved');
+    await write('abc');
+    expect(element.querySelector('details')?.open).toBe(true);
+    expect(element.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
+    expect(element.querySelector('[id="tools-rate-CNY"]')?.textContent?.trim()).toBeTruthy();
+  });
+
+  it('5a-10 tells that the rates are read-only when the data could not be saved', async () => {
+    const { element } = await render('saved', true, { hasFailed: true, canEditRates: true });
+    expect(element.querySelector('details .notice')?.textContent?.trim()).toBeTruthy();
+  });
+
+  it('5a-10 does not let the fields change when the rates cannot be edited', async () => {
+    const { element } = await render('saved', true, { hasFailed: false, canEditRates: false });
+    const inputs = [...element.querySelectorAll('details input')] as HTMLInputElement[];
+    expect(inputs.length).toBeGreaterThan(0);
+    expect(inputs.every((input) => input.readOnly)).toBe(true);
   });
 });

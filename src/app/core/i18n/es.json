@@ -734,7 +734,6 @@
         "addRelease": "Añadir fecha",
         "removeRelease": "Quitar fecha {{number}}",
         "invalidDate": "Escribe una fecha válida.",
-        "logo": "Logo",
         "sectionExpansion": "Expansión",
         "sectionImage": "Imagen",
         "restore": "Restaurar",

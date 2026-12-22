@@ -148,6 +148,10 @@ for (const theme of THEMES) {
         await openScreen(page, screen, theme);
         const edges = await collectEdges(page, false);
         expect(edges.length).toBeGreaterThan(0);
+        if (screen === NOTES_SCREEN)
+          expect(edges.map(({ control }) => control)).toContainEqual(
+            expect.stringMatching(/^textarea/),
+          );
         expect(weak(edges)).toEqual([]);
       });
 

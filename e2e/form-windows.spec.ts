@@ -4,7 +4,7 @@ import { cardDialog, openFindings } from './support/card';
 import { NARROW_WIDTHS, boxOf, expectFits, expectTapTarget, useWideFont } from './support/fit';
 import { WINDOWS, Language } from './support/form-windows';
 import { chooseLanguage } from './support/nav';
-import { button, dialog } from './support/own-list';
+import { button, dialog, field } from './support/own-list';
 import { THEMES, useTheme } from './support/visual';
 
 const PROPERTIES = [
@@ -53,6 +53,25 @@ for (const theme of THEMES) {
     });
   }
 }
+
+test('5a-12 keeps the lines of the notes box away from its borders', async ({ page }) => {
+  await open(page, CATALOG_PAGE);
+  await openFindings(page, ETB, 0);
+  await cardDialog(page, ETB).getByRole('button', { name: 'Añadir hallazgo' }).click();
+  const notes = cardDialog(page, ETB).getByRole('textbox', {
+    name: 'Observaciones (opcional)',
+    exact: true,
+  });
+  await notes.fill('WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\nMMMMMMMMMMMMMMMMMMMMMM\nWWWW');
+  const gaps = await notes.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return [style.paddingTop, style.paddingBottom, style.paddingLeft].map(parseFloat);
+  });
+  expect(gaps[0]).toBeGreaterThanOrEqual(6);
+  expect(gaps[1]).toBeGreaterThanOrEqual(6);
+  expect(gaps[0]).toBeLessThanOrEqual(gaps[2]);
+  await expectFits(page, 1280, [cardDialog(page, ETB).locator('textarea')]);
+});
 
 test.describe('with a modal shorter than the form', () => {
   test.use({ viewport: { width: 360, height: 320 } });
@@ -220,6 +239,12 @@ for (const language of Object.keys(LANGUAGES) as Language[]) {
         await expect(modal.getByRole('group', { name: group, exact: true })).toBeVisible();
       }
       await expect(modal.getByRole('heading')).toHaveCount(1);
+      const loose = await modal
+        .locator('input:not([type="hidden"]), select, textarea')
+        .evaluateAll((controls) =>
+          controls.filter((control) => !control.closest('fieldset')).map((control) => control.id),
+        );
+      expect(loose).toEqual([]);
       await expect(
         modal.getByRole('button', { name: LANGUAGES[language].save, exact: true }),
       ).toBeVisible();
@@ -237,16 +262,18 @@ for (const width of [...NARROW_WIDTHS, 1280]) {
         if (width < 1280) await useWideFont(page);
         if (name === 'product') await field(page, 'Nombre').fill(LANGUAGES.es.long);
         await expect(dialog(page)).toBeVisible();
-        await expectFits(page, width, [dialog(page).locator('legend, label > span, button')]);
+        const measured = [dialog(page).locator('legend, label > span, button')];
+        if (name === 'product')
+          measured.push(
+            dialog(page).getByRole('group', { name: 'Vista previa de la carta', exact: true }),
+          );
+        await expectFits(page, width, measured);
         await expectTapTarget(button(page, 'Guardar'));
         await expectTapTarget(button(page, 'Cancelar'));
       });
     }
   });
 }
-
-const field = (page: Page, name: string) =>
-  dialog(page).getByRole('textbox', { name, exact: true });
 
 test.describe('the product window on a wide screen', () => {
   test.use({ viewport: { width: 1280, height: 800 } });

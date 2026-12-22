@@ -9,7 +9,7 @@ import {
   expectTapTarget,
   useWideFont,
 } from './support/fit';
-import { button, dialog } from './support/own-list';
+import { button, dialog, field } from './support/own-list';
 
 const NAME = 'Caja de prueba';
 const VERDICT = /Compra(?! hasta)|Aceptable|Caro/;
@@ -21,8 +21,6 @@ const VERDICTS = [
 
 const preview = (page: Page) =>
   dialog(page).getByRole('group', { name: 'Vista previa de la carta', exact: true });
-const field = (page: Page, name: string) =>
-  dialog(page).getByRole('textbox', { name, exact: true });
 const openNew = async (page: Page) => {
   await open(page, CATALOG_PAGE);
   await button(page, 'Añadir producto').click();

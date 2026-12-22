@@ -3,7 +3,7 @@ import { CATALOG_PAGE, ETB, open, test } from './support/backup';
 import { cardDialog, openFindings } from './support/card';
 import { Language, WINDOWS } from './support/form-windows';
 import { openRates, openTools } from './support/nav';
-import { button, dialog } from './support/own-list';
+import { button, dialog, field } from './support/own-list';
 import { LANGUAGE_KEY, THEMES, Theme, useTheme } from './support/visual';
 
 const FOLDER = '02-DOCS/wiki/sdd/verifications/visual-review-forms';
@@ -57,9 +57,6 @@ const prepare = async (page: Page, theme: Theme, language: Language) => {
 
 const shoot = (page: Page, name: string, theme: Theme, width: number, language: Language) =>
   page.screenshot({ path: `${FOLDER}/${name}-${theme}-${width}-${language}.png` });
-
-const field = (page: Page, name: string) =>
-  dialog(page).getByRole('textbox', { name, exact: true });
 
 const fillProduct = async (page: Page, language: Language, pvp: string) => {
   const labels = LABELS[language];
@@ -146,6 +143,7 @@ for (const theme of THEMES) {
             [LABELS[language].price, '67,50'],
           ])
             await page.getByRole('textbox', { name, exact: true }).fill(text);
+          await expect(page.getByRole('status').filter({ hasText: '7,50' })).toBeVisible();
           await shoot(page, 'calculadora-resultado', theme, viewport.width, language);
           await openRates(page);
           await page.locator('summary').first().scrollIntoViewIfNeeded();

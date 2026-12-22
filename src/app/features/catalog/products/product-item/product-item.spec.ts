@@ -12,6 +12,19 @@ const EXPANSION = expansionOf('Box;9;50;;;ES;;;box');
 const CATALOG = catalogOf([EXPANSION]);
 
 describe('ProductItem', () => {
+  const mount = async (
+    isStatic: boolean,
+    settings: { ideal: number; max: number; rates: object },
+  ) => {
+    const store = TestBed.inject(CatalogStore);
+    const fixture = TestBed.createComponent(ProductItem);
+    fixture.componentRef.setInput('product', store.view(EXPANSION).products[0]);
+    fixture.componentRef.setInput('settings', settings);
+    fixture.componentRef.setInput('isStatic', isStatic);
+    fixture.componentRef.setInput('collection', EXPANSION.name);
+    await fixture.whenStable();
+    return fixture;
+  };
   const render = async (isStatic = false, settings = { ideal: 5, max: 7, rates: {} }) => {
     TestBed.configureTestingModule({
       providers: [
@@ -21,16 +34,11 @@ describe('ProductItem', () => {
       ],
     });
     await firstValueFrom(TestBed.inject(TranslateService).use('es'));
-    const store = TestBed.inject(CatalogStore);
-    await store.whenLoaded();
-    const fixture = TestBed.createComponent(ProductItem);
-    fixture.componentRef.setInput('product', store.view(EXPANSION).products[0]);
-    fixture.componentRef.setInput('settings', settings);
-    fixture.componentRef.setInput('isStatic', isStatic);
-    fixture.componentRef.setInput('collection', EXPANSION.name);
-    await fixture.whenStable();
-    return fixture;
+    await TestBed.inject(CatalogStore).whenLoaded();
+    return mount(isStatic, settings);
   };
+  const perPack = (fixture: ComponentFixture<ProductItem>) =>
+    /[\d.,]+\s€\/sobre/.exec(host(fixture).textContent ?? '')?.[0];
   const host = ({ nativeElement }: ComponentFixture<ProductItem>) => nativeElement as HTMLElement;
   const faces = (fixture: ComponentFixture<ProductItem>) =>
     Array.from(host(fixture).querySelectorAll<HTMLElement>('[role="group"]'));
@@ -123,7 +131,10 @@ describe('ProductItem', () => {
 
     it('AC5 does not turn when it is clicked', async () => {
       const fixture = await render(true);
-      await click(fixture, host(fixture).querySelector('.product-item__name') as Element);
+      const name = Array.from(host(fixture).querySelectorAll('span')).find(
+        (span) => span.textContent === 'Box',
+      );
+      await click(fixture, name as Element);
       expect(host(fixture).querySelectorAll('[role="group"]')).toHaveLength(1);
       expect((faces(fixture)[0] as HTMLElement).inert).toBe(false);
     });
@@ -133,6 +144,9 @@ describe('ProductItem', () => {
       const text = host(fixture).textContent ?? '';
       expect(text).toContain('Compra');
       expect(text).not.toContain('Escribe un precio');
+      const normal = await mount(false, { ideal: 5, max: 7, rates: {} });
+      expect(perPack(fixture)).toBeDefined();
+      expect(perPack(fixture)).toBe(perPack(normal));
     });
 
     it('AC6 gives no verdict when the limits are 0', async () => {
