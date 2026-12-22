@@ -1,14 +1,28 @@
 import { Page, expect } from '@playwright/test';
 import { SEED, openSeeded, test } from './support/backup';
+import { openFindings } from './support/card';
 import { gamePicker, packLink } from './support/home';
-import { closePanel, openPanel } from './support/nav';
+import { closePanel, openPanel, openTools } from './support/nav';
 import { cancelButton, motionButton, openPack, openingDialog } from './support/opening';
 import { FIRST, OWN_GAME, library } from './support/packs';
 import { SCREENS, THEMES, VERDICTS, openScreen, useTheme } from './support/visual';
 
 const MIN_RATIO = 3;
 const FOCUSED_STEPS = 12;
-const CONTROL_SCREENS = [SCREENS[0], SCREENS[2]];
+const NOTES_SCREEN = {
+  name: 'observaciones',
+  path: '/juegos/mio/propia/',
+  isDialog: true,
+  show: async (page: Page) => {
+    await openFindings(page, VERDICTS[0].product, 0);
+    await page.getByRole('dialog').getByRole('button', { name: 'Añadir hallazgo' }).click();
+    await expect(
+      page.getByRole('dialog').getByRole('textbox', { name: 'Observaciones (opcional)' }),
+    ).toBeVisible();
+  },
+};
+const TOOLS = SCREENS[3];
+const CONTROL_SCREENS = [SCREENS[0], SCREENS[2], NOTES_SCREEN, TOOLS];
 
 interface Edge {
   control: string;
@@ -65,7 +79,7 @@ const collectEdges = (page: Page, isFocus: boolean) =>
     }
     return [
       ...document.querySelectorAll(
-        'button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"])',
+        'button, select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"])',
       ),
     ]
       .filter((element) => element.checkVisibility())
@@ -134,6 +148,10 @@ for (const theme of THEMES) {
         await openScreen(page, screen, theme);
         const edges = await collectEdges(page, false);
         expect(edges.length).toBeGreaterThan(0);
+        if (screen === NOTES_SCREEN)
+          expect(edges.map(({ control }) => control)).toContainEqual(
+            expect.stringMatching(/^textarea/),
+          );
         expect(weak(edges)).toEqual([]);
       });
 
@@ -148,6 +166,23 @@ for (const theme of THEMES) {
         expect(weak(edges)).toEqual([]);
       });
     }
+  });
+}
+
+for (const theme of THEMES) {
+  test(`el foco del encabezado de los tipos de cambio llega a ${MIN_RATIO}:1 en tema ${theme}`, async ({
+    page,
+  }) => {
+    await useTheme(page, theme);
+    await openSeeded(page, TOOLS.path, SEED);
+    await openTools(page);
+    const summary = page.getByRole('dialog').locator('summary');
+    await page.getByRole('dialog').getByRole('combobox', { name: 'Moneda' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(summary).toBeFocused();
+    const edges = await collectEdges(page, true);
+    expect(edges.map(({ control }) => control)).toEqual([expect.stringContaining('summary Tipos')]);
+    expect(weak(edges)).toEqual([]);
   });
 }
 

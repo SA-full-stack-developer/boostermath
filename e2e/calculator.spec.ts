@@ -135,3 +135,42 @@ test('AC22 creates no cookie on the calculator', async ({ page, context }) => {
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await context.cookies()).toEqual([]);
 });
+
+test('5a-10 folds the rates, reads five values and shows no field', async ({ page }) => {
+  await open(page, PATH);
+  const main = page.getByRole('main');
+  const rates = main.locator('details');
+  await expect(rates).not.toHaveAttribute('open');
+  await rates.locator('summary').click();
+  for (const text of ['CNY 7,524', 'JPY 177,58', 'KRW 1.499,01', 'TWD 36,8', 'HKD 8,8316'])
+    await expect(rates).toContainText(text);
+  await expect(main.getByRole('textbox', { name: 'CNY', exact: true })).toHaveCount(0);
+});
+
+for (const [language, texts] of [
+  ['es', ES],
+  ['en', EN],
+] as const) {
+  test(`5a-11 puts the tool between its heading and the text sections in ${language}`, async ({
+    page,
+  }) => {
+    await open(page, PATH);
+    if (language === 'en') {
+      await chooseLanguage(page, 'en');
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    }
+    const main = page.getByRole('main');
+    const top = async (locator: Locator) => (await locator.boundingBox())?.y ?? Number.NaN;
+    const use = main.getByRole('heading', { level: 2, name: texts.tools.page.use, exact: true });
+    const first = main.getByRole('heading', {
+      level: 2,
+      name: texts.tools.page.sections[0].heading,
+      exact: true,
+    });
+    const tool = main.getByRole('textbox').first();
+    const [useTop, toolTop, firstTop] = [await top(use), await top(tool), await top(first)];
+    expect(useTop).toBeLessThan(toolTop);
+    expect(toolTop).toBeLessThan(firstTop);
+  });
+}

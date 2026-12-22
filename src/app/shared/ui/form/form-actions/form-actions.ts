@@ -7,9 +7,10 @@ import { SaveNotice, SaveResult } from '../save-notice/save-notice';
   selector: 'app-form-actions',
   imports: [Icon, SaveNotice, TranslatePipe],
   templateUrl: './form-actions.html',
+  styleUrl: './form-actions.scss',
 })
 export class FormActions {
   readonly result = input.required<SaveResult | null>();
-  readonly isSplit = input(false);
+  readonly isInline = input(false);
   readonly cancelled = output();
 }

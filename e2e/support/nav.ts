@@ -46,6 +46,13 @@ export const openTools = async (page: Page) => {
     .click();
 };
 
+export const openRates = async (page: Page) => {
+  const summary = page.locator('summary').filter({ hasText: /^(Tipos de cambio|Exchange rates)/ });
+  const rates = page.locator('details').filter({ has: summary });
+  if ((await rates.getAttribute('open')) === null) await summary.click();
+  await expect(rates).toHaveAttribute('open');
+};
+
 const LANGUAGE_NAMES = { es: /^(ES|Español)$/, en: /^(EN|English)$/ };
 
 export const languageButton = (page: Page, language: 'es' | 'en') =>

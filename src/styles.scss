@@ -61,7 +61,8 @@ input[type='text'],
 input[type='search'],
 input[type='url'],
 input[type='date'],
-select {
+select,
+textarea {
   min-height: var(--control-height);
   padding: 0 0.65rem;
   border: 1px solid var(--color-control);
@@ -73,6 +74,10 @@ select {
   &[aria-invalid='true'] {
     border: 2px solid var(--color-ko);
   }
+}
+
+textarea {
+  padding-block: var(--space-small);
 }
 
 input[inputmode='decimal'] {
@@ -284,9 +289,44 @@ a.button {
   gap: var(--space-small);
 }
 
-.form-actions--split {
+.form-actions__bar {
+  position: sticky;
+  bottom: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-small);
+  margin: 0 calc(-1 * var(--space-medium)) calc(-1 * var(--space-medium));
+  padding: var(--space-small) var(--space-medium) var(--space-medium);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.form-actions__bar--inline {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.form-actions__button {
+  padding-inline: var(--space-small);
+}
+
+.form-actions__notice {
+  grid-column: 1 / -1;
+  margin-block: calc(-1 * var(--font-size-small));
+}
+
+.form-stack {
+  @include mixins.stack;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  align-items: start;
+  gap: var(--space-small);
 }
 
 .form-message {

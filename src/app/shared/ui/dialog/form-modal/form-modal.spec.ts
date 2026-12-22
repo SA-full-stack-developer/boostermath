@@ -240,4 +240,84 @@ describe('FormModal', () => {
       expect(document.activeElement).not.toBe(title);
     });
   });
+
+  describe('with a visual viewport', () => {
+    class FakeViewport extends EventTarget {
+      height = 740;
+      offsetTop = 0;
+      scale = 1;
+    }
+
+    let viewport: FakeViewport;
+    let add: ReturnType<typeof vi.spyOn>;
+    let remove: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      viewport = new FakeViewport();
+      add = vi.spyOn(viewport, 'addEventListener');
+      remove = vi.spyOn(viewport, 'removeEventListener');
+      Object.defineProperty(window, 'visualViewport', { configurable: true, value: viewport });
+      Object.defineProperty(document.documentElement, 'clientHeight', {
+        configurable: true,
+        value: 740,
+      });
+    });
+
+    afterEach(() => {
+      Reflect.deleteProperty(window, 'visualViewport');
+      Reflect.deleteProperty(document.documentElement, 'clientHeight');
+      document.body.replaceChildren();
+    });
+
+    const open = async () => {
+      const fixture = TestBed.createComponent(Host);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      const element: HTMLElement = fixture.nativeElement;
+      element.querySelector('button')?.click();
+      await fixture.whenStable();
+      return { fixture, dialog: element.querySelector('dialog') as HTMLDialogElement };
+    };
+
+    it('AC1 listens to the visual viewport resizing and scrolling', async () => {
+      await open();
+      expect(add).toHaveBeenCalledWith('resize', expect.any(Function));
+      expect(add).toHaveBeenCalledWith('scroll', expect.any(Function));
+    });
+
+    it('AC1 keeps the dialog inside the visible area as the viewport changes', async () => {
+      const { fixture, dialog } = await open();
+      expect(dialog.style.getPropertyValue('--visible-bottom')).toBe('0px');
+      viewport.height = 400;
+      viewport.dispatchEvent(new Event('resize'));
+      await fixture.whenStable();
+      expect(dialog.style.getPropertyValue('--visible-bottom')).toBe('340px');
+      viewport.offsetTop = 100;
+      viewport.dispatchEvent(new Event('scroll'));
+      await fixture.whenStable();
+      expect(dialog.style.getPropertyValue('--visible-top')).toBe('100px');
+      expect(dialog.style.getPropertyValue('--visible-bottom')).toBe('240px');
+    });
+
+    it('AC1 brings the focused control into view when the viewport shrinks', async () => {
+      const { fixture, dialog } = await open();
+      const input = dialog.querySelector('input') as HTMLInputElement;
+      input.focus();
+      const scroll = vi.fn();
+      input.scrollIntoView = scroll;
+      viewport.height = 400;
+      viewport.dispatchEvent(new Event('resize'));
+      await fixture.whenStable();
+      expect(scroll).toHaveBeenCalledWith({ block: 'nearest' });
+    });
+
+    it('AC1 stops listening when the dialog is destroyed', async () => {
+      const { fixture } = await open();
+      fixture.componentInstance.isOpen.set(false);
+      await fixture.whenStable();
+      expect(remove).toHaveBeenCalledWith('resize', expect.any(Function));
+      expect(remove).toHaveBeenCalledWith('scroll', expect.any(Function));
+      expect(remove.mock.calls[0][1]).toBe(add.mock.calls[0][1]);
+    });
+  });
 });

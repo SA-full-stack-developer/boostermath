@@ -2,8 +2,10 @@
 
 .form-modal {
   width: min(32rem, calc(100vw - 2 * var(--space-medium)));
-  max-height: calc(100dvh - 2 * var(--space-medium));
-  padding: var(--space-medium);
+  inset-block: var(--visible-top) var(--visible-bottom);
+  max-height: calc(100dvh - 2 * var(--space-medium) - var(--visible-top) - var(--visible-bottom));
+  scroll-padding-block-end: calc(var(--control-height) + 3 * var(--space-medium));
+  padding: var(--space-medium) var(--space-medium) 0;
   border: 0;
   border-radius: var(--radius);
   background: var(--color-background);
@@ -22,6 +24,7 @@
 
 .form-modal__content {
   min-width: 0;
+  padding-block-end: var(--space-medium);
 }
 
 .form-modal__header {

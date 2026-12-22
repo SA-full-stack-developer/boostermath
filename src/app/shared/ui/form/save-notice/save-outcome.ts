@@ -31,13 +31,16 @@ export class SaveOutcome {
   ): Promise<Attempt | null> {
     event.preventDefault();
     let saved: Attempt | null = null;
-    await submit(entry, async () => {
-      const done = attempt();
-      if (done.result !== 'unchanged' && !this.settle(done.result)) return;
-      saved = done;
-      onSaved?.(done);
-      closed.emit();
-      this._announcer?.announce('saved');
+    await submit(entry, {
+      action: async () => {
+        const done = attempt();
+        if (done.result !== 'unchanged' && !this.settle(done.result)) return;
+        saved = done;
+        onSaved?.(done);
+        closed.emit();
+        this._announcer?.announce('saved');
+      },
+      onInvalid: (field) => field().errorSummary()[0]?.fieldTree().focusBoundControl(),
     });
     return saved;
   }

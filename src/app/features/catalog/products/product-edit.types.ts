@@ -1,4 +1,5 @@
 import { SchemaPath, SchemaPathTree, applyEach, validate } from '@angular/forms/signals';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { ProductFields } from '@core/data/product/product';
 import { NOTES_LIMIT } from '@core/data/product/product-edit';
 import { RATE_CURRENCIES } from '@core/data/rates/rates';
@@ -124,4 +125,28 @@ export const productRules = (
       ),
     );
   });
+};
+
+type Product = ReturnType<CatalogStore['view']>['products'][number];
+
+const NEW_PRODUCT = {
+  id: '',
+  hasExtras: true,
+  asset: '',
+  photo: '',
+  isFavorite: false,
+  priority: null,
+  isWished: false,
+  isObtained: false,
+  notes: '',
+} as const;
+
+export const toPreview = (entry: ProductForm, product: Product | null, placeholder: string) => {
+  const fields = toProductFields(entry, product?.image ?? '');
+  return {
+    ...(product ?? NEW_PRODUCT),
+    ...fields,
+    name: fields.name || placeholder,
+    packs: parseWholeNumber(entry.packs) ?? 0,
+  };
 };

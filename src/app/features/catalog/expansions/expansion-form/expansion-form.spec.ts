@@ -99,6 +99,15 @@ describe('ExpansionForm', () => {
     expect(input('Región 3')).toBeUndefined();
   });
 
+  it('5a-1 has a single group for the image, with no group inside another', async () => {
+    const { element } = await render(OWN);
+    const legends = [...element.querySelectorAll('legend')].map((legend) =>
+      legend.textContent?.trim(),
+    );
+    expect(legends.filter((text) => text === 'Imagen')).toHaveLength(1);
+    expect(element.querySelectorAll('fieldset fieldset')).toHaveLength(0);
+  });
+
   it('AC6 announces the saved expansion', async () => {
     const { announce, send } = await render(OWN);
     await send();

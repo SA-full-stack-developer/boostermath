@@ -73,6 +73,16 @@ $edge: max(4px, 2.5cqw);
   aspect-ratio: 5 / 10.7;
 }
 
+.product-item__face--static {
+  aspect-ratio: auto;
+
+  @include mixins.until-small {
+    .product-item__window {
+      display: none;
+    }
+  }
+}
+
 .product-item__face--back {
   position: absolute;
   inset: 0;

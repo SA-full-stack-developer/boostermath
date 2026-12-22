@@ -1,7 +1,7 @@
 import { Locator, Page, expect } from '@playwright/test';
 import { CATALOG_PAGE, LIBRARY_KEY, SEED, open, openSeeded, test } from './support/backup';
 import { breakStorage, button, dialog, heading } from './support/own-list';
-import { openTools } from './support/nav';
+import { openRates, openTools } from './support/nav';
 
 const CONFIRMATIONS = [
   'Guardado',
@@ -122,6 +122,7 @@ test('AC6 announces the same action again when it is repeated', async ({ page })
 test('AC6 announces a saved exchange rate inside the tools panel', async ({ page }) => {
   await open(page, '/');
   await openTools(page);
+  await openRates(page);
   const rate = dialog(page).getByRole('textbox', { name: 'CNY', exact: true });
   await rate.fill('9');
   await rate.press('Enter');

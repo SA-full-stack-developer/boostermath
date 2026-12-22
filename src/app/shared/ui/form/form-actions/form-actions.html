@@ -1,9 +1,9 @@
-<app-save-notice [result]="result()" />
-<div class="form-actions" [class.form-actions--split]="isSplit()">
-  <button type="button" class="button" (click)="cancelled.emit()">
+<div class="form-actions__bar" [class.form-actions__bar--inline]="isInline()">
+  <div class="form-actions__notice"><app-save-notice [result]="result()" /></div>
+  <button type="button" class="button form-actions__button" (click)="cancelled.emit()">
     <app-icon class="button__icon" name="x" />{{ 'common.form.cancel' | translate }}
   </button>
-  <button type="submit" class="button button--primary">
+  <button type="submit" class="button button--primary form-actions__button">
     <app-icon class="button__icon" name="check" />{{ 'common.form.save' | translate }}
   </button>
 </div>

@@ -1,0 +1,29 @@
+@use 'mixins';
+
+:host {
+  display: block;
+}
+
+.tools-rates {
+  @include mixins.tool-card;
+}
+
+.tools-rates__summary {
+  min-height: var(--control-height);
+  align-content: center;
+  cursor: pointer;
+}
+
+.tools-rates__heading {
+  display: inline;
+  font-size: 1rem;
+}
+
+.tools-rates__list {
+  @include mixins.plain-list;
+  @include mixins.wrap-row;
+}
+
+.tools-rates__note {
+  @include mixins.muted-small;
+}

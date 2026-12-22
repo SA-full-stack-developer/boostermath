@@ -41,6 +41,9 @@ export const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 export const dialog = (page: Page) => page.getByRole('dialog');
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
+export const field = (page: Page, name: string) =>
+  dialog(page).getByRole('textbox', { name, exact: true });
+
 export const audit = async (page: Page, width = 360) => {
   const { violations } = await new AxeBuilder({ page }).withTags(RULES).analyze();
   expect(violations).toEqual([]);

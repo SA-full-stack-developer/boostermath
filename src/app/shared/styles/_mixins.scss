@@ -53,6 +53,13 @@
   font-size: 1rem;
 }
 
+@mixin tool-card {
+  padding: var(--space-medium);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
 @mixin muted-small {
   color: var(--color-muted);
   font-size: var(--font-size-small);
@@ -66,6 +73,12 @@
 
 @mixin reduced-motion {
   :host-context([data-motion='reduced']) & {
+    @content;
+  }
+}
+
+@mixin until-small {
+  @media (width < variables.$breakpoint-small) {
     @content;
   }
 }

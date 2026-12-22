@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { CATALOG_PAGE, FINDING, SEED, backupOf, expansionKey, jsonFile } from './support/backup';
 import { audit, button, dialog as anyDialog, heading } from './support/own-list';
 import { flipCard, openFindings } from './support/card';
-import { chooseLanguage, openTools } from './support/nav';
+import { chooseLanguage, openRates, openTools } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const LANGUAGES = ['es', 'en'] as const;
@@ -253,7 +253,10 @@ const dialogs: Dialog[] = [
     name: 'tools panel',
     path: '/',
     text: (t) => t('tools.rates.scope'),
-    show: (page) => openTools(page),
+    show: async (page) => {
+      await openTools(page);
+      await openRates(page);
+    },
   },
   {
     name: 'game form',

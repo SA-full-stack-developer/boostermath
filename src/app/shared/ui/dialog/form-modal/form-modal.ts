@@ -8,12 +8,14 @@ import {
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { Announcer } from '../../../services/announcer/announcer';
 import { InputModality } from '../../../services/input-modality/input-modality';
 import { PageFocus } from '../../../services/page-focus/page-focus';
 import { CloseButton } from '../close-button/close-button';
+import { hiddenGap } from './hidden-gap';
 
 const CONTROLS =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -39,8 +41,20 @@ export class FormModal {
   private readonly _pageFocus = inject(PageFocus);
   private readonly _injector = inject(EnvironmentInjector);
   protected readonly announcer = inject(Announcer);
+  protected readonly gap = signal(hiddenGap(null, 0));
 
   constructor() {
+    const viewport = this._document.defaultView?.visualViewport;
+    if (viewport) {
+      const follow = () => this._follow(viewport);
+      follow();
+      viewport.addEventListener('resize', follow);
+      viewport.addEventListener('scroll', follow);
+      this._destroyRef.onDestroy(() => {
+        viewport.removeEventListener('resize', follow);
+        viewport.removeEventListener('scroll', follow);
+      });
+    }
     afterNextRender(() => {
       const dialog = this._dialog().nativeElement;
       if (dialog.closest('[inert]')) this.closed.emit();
@@ -67,6 +81,21 @@ export class FormModal {
         { injector: this._injector },
       );
     });
+  }
+
+  private _follow(viewport: VisualViewport) {
+    const next = hiddenGap(viewport, this._document.documentElement.clientHeight);
+    const { top, bottom } = this.gap();
+    if (next.top === top && next.bottom === bottom) return;
+    this.gap.set(next);
+    afterNextRender(
+      () => {
+        const { activeElement } = this._document;
+        if (this._dialog().nativeElement.contains(activeElement))
+          activeElement?.scrollIntoView({ block: 'nearest' });
+      },
+      { injector: this._injector },
+    );
   }
 
   private _focusBelow() {

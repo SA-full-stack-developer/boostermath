@@ -10,12 +10,19 @@
 >
   <div
     class="product-item__face product-item__face--front"
+    [class.product-item__face--static]="isStatic()"
     role="group"
-    [attr.aria-label]="'catalog.card.front' | translate: { name }"
+    [attr.aria-label]="
+      isStatic()
+        ? ('catalog.edit.product.preview' | translate)
+        : ('catalog.card.front' | translate: { name })
+    "
     [inert]="isFlipped()"
   >
     <div class="product-item__plate">
-      @if (headingLevel() === 3) {
+      @if (isStatic()) {
+        <span class="product-item__name">{{ name }}</span>
+      } @else if (headingLevel() === 3) {
         <h3 class="product-item__name" [id]="item.id">{{ name }}</h3>
       } @else {
         <h2 class="product-item__name" [id]="item.id">{{ name }}</h2>
@@ -40,15 +47,17 @@
     </p>
     <div class="product-item__window">
       <app-picture class="product-item__picture" [sources]="[item.photo, item.image, item.asset]" />
-      <button
-        #turnFront
-        type="button"
-        class="product-item__turn"
-        [attr.aria-label]="'catalog.card.showBack' | translate: { name }"
-        (click)="flip()"
-      >
-        <app-icon name="rotate-cw" />
-      </button>
+      @if (!isStatic()) {
+        <button
+          #turnFront
+          type="button"
+          class="product-item__turn"
+          [attr.aria-label]="'catalog.card.showBack' | translate: { name }"
+          (click)="flip()"
+        >
+          <app-icon name="rotate-cw" />
+        </button>
+      }
     </div>
     <p class="product-item__line">
       {{ item.language }} ·
@@ -59,21 +68,23 @@
       }
     </p>
     <div class="product-item__offer">
-      <label class="product-item__label">
-        <span [id]="item.id + ':label'">{{ 'catalog.product.price' | translate }}</span>
-        <input
-          #field
-          class="product-item__price-input"
-          type="text"
-          inputmode="decimal"
-          autocomplete="off"
-          [value]="text()"
-          [attr.aria-labelledby]="item.id + ':label ' + item.id"
-          [attr.aria-describedby]="item.id + ':result'"
-          [attr.aria-invalid]="offer.kind === 'invalid'"
-          (input)="text.set(field.value)"
-        />
-      </label>
+      @if (!isStatic()) {
+        <label class="product-item__label">
+          <span [id]="item.id + ':label'">{{ 'catalog.product.price' | translate }}</span>
+          <input
+            #field
+            class="product-item__price-input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="text()"
+            [attr.aria-labelledby]="item.id + ':label ' + item.id"
+            [attr.aria-describedby]="item.id + ':result'"
+            [attr.aria-invalid]="offer.kind === 'invalid'"
+            (input)="text.set(field.value)"
+          />
+        </label>
+      }
       @if (limits(); as prices) {
         <p class="product-item__limit">
           <span>{{ 'catalog.product.buyUpTo' | translate }}</span>
@@ -98,7 +109,11 @@
       } @else if (item.packs === 0 && pvp() !== null) {
         <p class="product-item__limit">{{ 'catalog.product.noPacks' | translate }}</p>
       }
-      <div class="product-item__result" role="status" [id]="item.id + ':result'">
+      <div
+        class="product-item__result"
+        [attr.role]="isStatic() ? null : 'status'"
+        [attr.id]="isStatic() ? null : item.id + ':result'"
+      >
         @if (tone(); as verdict) {
           <app-status-tag class="product-item__verdict" [verdict]="verdict" />
         }
@@ -109,7 +124,9 @@
             }}</span>
           }
           @case ('ask') {
-            <small class="product-item__hint">{{ 'catalog.product.ask' | translate }}</small>
+            @if (!isStatic()) {
+              <small class="product-item__hint">{{ 'catalog.product.ask' | translate }}</small>
+            }
           }
           @case ('no-comparison') {
             <small class="product-item__hint">{{
@@ -138,24 +155,26 @@
         }
       </div>
     </div>
-    <div class="product-item__marks">
-      @for (toggle of marks(); track toggle.mark) {
-        @let toggleId = item.id + ':' + toggle.mark;
-        <button
-          type="button"
-          class="product-item__toggle"
-          [id]="toggleId"
-          [attr.aria-labelledby]="toggleId + ' ' + item.id"
-          [attr.aria-pressed]="toggle.isOn"
-          (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
-        >
-          <app-icon [name]="toggle.icon" [isFilled]="toggle.isOn" /><span
-            class="product-item__sr"
-            >{{ toggle.label }}</span
+    @if (!isStatic()) {
+      <div class="product-item__marks">
+        @for (toggle of marks(); track toggle.mark) {
+          @let toggleId = item.id + ':' + toggle.mark;
+          <button
+            type="button"
+            class="product-item__toggle"
+            [id]="toggleId"
+            [attr.aria-labelledby]="toggleId + ' ' + item.id"
+            [attr.aria-pressed]="toggle.isOn"
+            (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
           >
-        </button>
-      }
-    </div>
+            <app-icon [name]="toggle.icon" [isFilled]="toggle.isOn" /><span
+              class="product-item__sr"
+              >{{ toggle.label }}</span
+            >
+          </button>
+        }
+      </div>
+    }
     <p class="product-item__foot">
       <img
         class="product-item__foot-ghost"
@@ -177,44 +196,46 @@
       }
     </p>
   </div>
-  <div
-    class="product-item__face product-item__face--back"
-    role="group"
-    [attr.aria-label]="'catalog.card.back' | translate: { name }"
-    [inert]="!isFlipped()"
-  >
-    <div class="product-item__plate">
-      <span class="product-item__name">{{ name }}</span>
-      <button
-        #turnBack
-        type="button"
-        class="product-item__turn product-item__turn--back"
-        [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
-        (click)="flip()"
-      >
-        <app-icon name="chevron-left" />
-      </button>
-    </div>
+  @if (!isStatic()) {
     <div
-      class="product-item__scroll"
-      role="region"
-      tabindex="0"
+      class="product-item__face product-item__face--back"
+      role="group"
       [attr.aria-label]="'catalog.card.back' | translate: { name }"
+      [inert]="!isFlipped()"
     >
-      <app-finding-summary
-        [product]="item"
-        [settings]="settings()"
-        [findings]="findings()"
-        (opened)="findingsOpened.emit()"
-      />
-      <app-product-back
-        [product]="item"
-        [isOwn]="isOwn()"
-        [isEdited]="isEdited()"
-        (extrasChange)="extrasChange.emit($event)"
-        (action)="action.emit($event)"
-        (priorityChange)="priorityChange.emit($event)"
-      />
+      <div class="product-item__plate">
+        <span class="product-item__name">{{ name }}</span>
+        <button
+          #turnBack
+          type="button"
+          class="product-item__turn product-item__turn--back"
+          [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
+          (click)="flip()"
+        >
+          <app-icon name="chevron-left" />
+        </button>
+      </div>
+      <div
+        class="product-item__scroll"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'catalog.card.back' | translate: { name }"
+      >
+        <app-finding-summary
+          [product]="item"
+          [settings]="settings()"
+          [findings]="findings()"
+          (opened)="findingsOpened.emit()"
+        />
+        <app-product-back
+          [product]="item"
+          [isOwn]="isOwn()"
+          [isEdited]="isEdited()"
+          (extrasChange)="extrasChange.emit($event)"
+          (action)="action.emit($event)"
+          (priorityChange)="priorityChange.emit($event)"
+        />
+      </div>
     </div>
-  </div>
+  }
 </div>

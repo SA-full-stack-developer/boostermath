@@ -1,33 +1,3 @@
 <app-form-modal [heading]="'common.tools' | translate" (closed)="closed.emit()">
-  <app-tools-calculator />
-
-  <h3 class="tools-panel__heading">{{ 'tools.rates.heading' | translate }}</h3>
-  @if (editor.hasFailed()) {
-    <p class="notice">{{ 'tools.rates.readOnly' | translate }}</p>
-  }
-  <div class="tools-panel__rates">
-    @for (rate of rateFields(); track rate.currency) {
-      @let errorId = 'tools-rate-' + rate.currency;
-      <div>
-        <label class="short-field">
-          {{ rate.currency }}
-          <input
-            #input
-            class="short-field__input tools-panel__input"
-            type="text"
-            inputmode="decimal"
-            autocomplete="off"
-            [formField]="rate.field"
-            [attr.aria-invalid]="rate.messages.length > 0"
-            [attr.aria-describedby]="rate.messages.length ? errorId : null"
-            (change)="writeRate(rate.currency, input.value)"
-          />
-        </label>
-        <app-field-error [errorId]="errorId" [messages]="rate.messages" />
-      </div>
-    }
-  </div>
-  <app-save-notice [result]="saveResult()" />
-  <p class="tools-panel__note">{{ editor.ratesNote() }}</p>
-  <p class="tools-panel__note">{{ 'tools.rates.scope' | translate }}</p>
+  <app-tools-calculator [canEditRates]="true" />
 </app-form-modal>

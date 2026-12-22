@@ -1,5 +1,5 @@
 <app-form-modal [heading]="'catalog.edit.product.notes' | translate" (closed)="closed.emit()">
-  <form class="product-notes" novalidate (submit)="save($event)">
+  <form class="form-stack" novalidate (submit)="save($event)">
     <app-text-field
       type="multiline"
       [label]="'catalog.edit.product.notesField' | translate"

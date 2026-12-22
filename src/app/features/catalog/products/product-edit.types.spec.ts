@@ -7,6 +7,7 @@ import {
   PRODUCT_FORM_SCHEMA,
   ProductForm,
   productRules,
+  toPreview,
   toProductFields,
   toProductForm,
 } from './product-edit.types';
@@ -155,5 +156,58 @@ describe('product form', () => {
         ]),
       ),
     ).toEqual(['catalog.edit.product.repeatedLanguage']);
+  });
+});
+
+describe('product preview', () => {
+  const saved = {
+    ...fields(),
+    id: 'caja',
+    hasExtras: false,
+    asset: '/box.webp',
+    photo: 'data:photo',
+    isFavorite: true,
+    priority: 2,
+    isWished: true,
+    isObtained: true,
+    notes: 'Sellada',
+  };
+  const preview = (change: Partial<ProductForm> = {}, product: typeof saved | null = null) =>
+    toPreview(entry(change), product, 'Tu producto');
+
+  it('AC6 shows the same fields that are saved when everything is valid', () => {
+    const written = entry({
+      name: ' Caja ',
+      pvpAmount: '90',
+      extras: [{ description: 'Promo', values: [{ language: '', euros: '2' }] }],
+    });
+    expect(toPreview(written, null, 'Tu producto')).toMatchObject(toProductFields(written, ''));
+  });
+
+  it('AC6 counts invalid packs as 0 and an invalid or empty PVP as none', () => {
+    expect(preview({ packs: 'x' }).packs).toBe(0);
+    expect(preview({ packs: '1,5' }).packs).toBe(0);
+    expect(preview({ pvpAmount: 'x' }).pvp).toBeNull();
+    expect(preview({ pvpAmount: '' }).pvp).toBeNull();
+    expect(preview({ pvpAmount: '0' }).pvp).toBeNull();
+  });
+
+  it('AC6 puts a placeholder where the name is empty', () => {
+    expect(preview({ name: '  ' }).name).toBe('Tu producto');
+  });
+
+  it('AC7 keeps the photo, image, asset and extras switch when editing', () => {
+    expect(preview({ name: 'Otra' }, saved)).toMatchObject({
+      id: 'caja',
+      name: 'Otra',
+      photo: 'data:photo',
+      image: saved.image,
+      asset: '/box.webp',
+      hasExtras: false,
+    });
+  });
+
+  it('AC6 counts the extras of a new product, with no photo or asset', () => {
+    expect(preview()).toMatchObject({ hasExtras: true, photo: '', asset: '', image: '' });
   });
 });
