@@ -105,3 +105,9 @@ Antes de tocar código (T001, `npx ng build`):
 - S-B, «could not save»: se pulsa Cancelar antes de comprobar el mes (la ventana modal lo deja inerte); misma aserción.
 - S-B, la tabla del calendario mide 7 × (44 + 1,5) px como mínimo: con 7 × 44 los botones salían a 42,8 px por los bordes colapsados.
 - `OwnHeading.focus()` ya lo usa el calendario; `OwnForm` y `OwnActions` borrados.
+
+## Panel de cierre
+
+- Menores corregidos: foco al primer error en las ventanas de calendario y noticias (probado quitando `onInvalid` de `SaveOutcome`: fallan AC8 y AC14), X de «Cerrar» en calendario 5b-5, formato del contador en 5b-9 con `expect(match)` previo, día 16 de 5b-14 por su nombre accesible, `closed` en `news-form.spec` y `calendar-form.spec` (quitar `closed.emit()` los hace fallar), `put`, `COLORS` y `NEWS` en `e2e/support/lists.ts`.
+- Plan T021: el control positivo pasa de `min-width: 0` (mutante equivalente) a `overflow-wrap: anywhere`.
+- Etiqueta inglesa: se queda «Yours».

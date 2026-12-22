@@ -1,12 +1,7 @@
 import { Page, expect, test } from '@playwright/test';
 import { button, dialog } from './support/own-list';
+import { COLORS, NEWS, put } from './support/lists';
 import { LANGUAGE_KEY, THEMES, Theme, useTheme } from './support/visual';
-
-const put = (page: Page, key: string, data: object) =>
-  page.addInitScript(
-    ([name, value]) => localStorage.setItem(name as string, JSON.stringify({ v: 1, data: value })),
-    [key, { mine: [], hidden: [], ...data }],
-  );
 
 type Language = 'es' | 'en';
 const FOLDER = '02-DOCS/wiki/sdd/verifications/visual-review-lists';
@@ -15,7 +10,6 @@ const SCREENS = [
   { width: 360, height: 740 },
   { width: 1280, height: 800 },
 ];
-const COLORS = ['#0f766e', '#b91c1c', '#7c3aed', '#1d4ed8', '#a16207'];
 const SEPTEMBER = [3, 4, 16, 20].flatMap((date, index) =>
   Array.from({ length: [3, 4, 19, 1][index] }, (_, entry) => ({
     d: `2026-09-${String(date).padStart(2, '0')}`,
@@ -23,10 +17,6 @@ const SEPTEMBER = [3, 4, 16, 20].flatMap((date, index) =>
     c: COLORS[entry % COLORS.length],
   })),
 );
-const NEWS = [
-  { n: 'Pokeguardian', u: 'https://www.pokeguardian.com/' },
-  { n: 'Stock TCG', u: 'https://stocktcg.net/noticias' },
-];
 
 const calendar = async (page: Page) => {
   await page.route('**/data/calendario.json', (route) => route.fulfill({ json: SEPTEMBER }));

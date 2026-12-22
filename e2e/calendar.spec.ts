@@ -188,6 +188,7 @@ test('AC8 explains why an entry is not added', async ({ page }) => {
   await dateField(page).fill('');
   await save(page).click();
   await expect(page.getByText('Este campo es obligatorio.')).toHaveCount(2);
+  await expect(dateField(page)).toBeFocused();
   await expect(dateField(page)).toHaveAttribute('aria-invalid', 'true');
   await expect(titleField(page)).toHaveAttribute('aria-invalid', 'true');
   await dateField(page).fill('20260-11-20');
@@ -309,7 +310,9 @@ test('5b-9 paints the number of entries of each day and lowers it when one is hi
   let withEntries = 0;
   for (const cell of cells) {
     const name = (await cell.getAttribute('aria-label')) ?? '';
-    const count = /sin entradas$/.test(name) ? 0 : Number(/(\d+) entradas?$/.exec(name)?.[1]);
+    const match = /sin entradas$|(\d+) entradas?$/.exec(name);
+    expect(match, name).not.toBeNull();
+    const count = Number(match?.[1] ?? 0);
     if (!count) {
       await expect(cell.locator('[data-count]')).toHaveCount(0);
       continue;
@@ -394,10 +397,12 @@ test('5b-5 shows a new entry without unfolding and gives the focus back to Add',
   await expect(visibleRows(page).first()).toContainText('Mi quedada');
   await expect(visibleRows(page).first()).toContainText('Propia');
   await expect(summary(page)).toHaveAccessibleName('Ver la restante');
-  for (const close of ['Cancelar', 'Escape']) {
+  for (const close of ['Cancelar', 'Cerrar', 'Escape']) {
     await add(page).click();
+    await expect(dateField(page)).toBeFocused();
     if (close === 'Escape') await page.keyboard.press('Escape');
     else await dialog(page).getByRole('button', { name: close }).click();
+    await expect(dialog(page)).toHaveCount(0);
     await expect(add(page)).toBeFocused();
   }
 });
@@ -449,10 +454,7 @@ for (const width of NARROW_WIDTHS) {
       if (language === 'en') await chooseLanguage(page, 'en');
       await useWideFont(page);
       const main = page.getByRole('main');
-      await main
-        .getByRole('table')
-        .getByRole('button', { name: /\b16\b/ })
-        .click();
+      await day(page, /^\p{L}+,? 16 (de )?(septiembre|September)/u).click();
       await expect(summary(page)).toBeVisible();
       await expectFits(page, width, [main, summary(page)]);
       await expectNoTruncation(main);

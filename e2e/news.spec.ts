@@ -108,6 +108,7 @@ test('AC14 explains why a link or a name is not added', async ({ page }) => {
     await save(page).click();
     await expect(page.getByRole('main').getByText(message)).toBeVisible();
     await expect(urlField(page)).toHaveAttribute('aria-invalid', 'true');
+    await expect(urlField(page)).toBeFocused();
   }
   await urlField(page).fill('https://nueva.test/');
   await nameField(page).fill('a'.repeat(121));

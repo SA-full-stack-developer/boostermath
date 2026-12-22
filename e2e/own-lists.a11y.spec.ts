@@ -1,23 +1,13 @@
 import { Page, expect, test } from '@playwright/test';
 import { audit, dialog } from './support/own-list';
+import { COLORS, NEWS, put } from './support/lists';
 import { LANGUAGE_KEY, THEMES, Theme, useTheme } from './support/visual';
-
-const put = (page: Page, key: string, data: object) =>
-  page.addInitScript(
-    ([name, value]) => localStorage.setItem(name as string, JSON.stringify({ v: 1, data: value })),
-    [key, { mine: [], hidden: [], ...data }],
-  );
 
 type Language = 'es' | 'en';
 const LANGUAGES: Language[] = ['es', 'en'];
 const WIDTHS = [320, 360, 1280];
 const LABEL = { es: { add: 'Añadir', save: 'Guardar' }, en: { add: 'Add', save: 'Save' } };
 
-const NEWS = [
-  { n: 'Pokeguardian', u: 'https://www.pokeguardian.com/' },
-  { n: 'Stock TCG', u: 'https://stocktcg.net/noticias' },
-];
-const COLORS = ['#0f766e', '#b91c1c', '#7c3aed', '#1d4ed8', '#a16207'];
 const CROWDED = Array.from({ length: 19 }, (_, index) => ({
   d: '2026-09-16',
   t: `Evento 16-${index + 1}`,
