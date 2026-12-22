@@ -1,6 +1,13 @@
 import { Page, expect } from '@playwright/test';
 import { CATALOG_PAGE, ETB, open, test } from './support/backup';
 import { flipCard, productCard } from './support/card';
+import {
+  NARROW_WIDTHS,
+  expectFits,
+  expectNoTruncation,
+  expectTapTarget,
+  useWideFont,
+} from './support/fit';
 import { button, dialog } from './support/own-list';
 
 const NAME = 'Caja de prueba';
@@ -99,3 +106,24 @@ test('5a-5 adds no repeated id, heading or control with the preview open', async
     ),
   ).toHaveCount(0);
 });
+
+for (const width of NARROW_WIDTHS) {
+  test.describe(`the card preview at ${width} px`, () => {
+    test.use({ viewport: { width, height: 800 } });
+
+    test('5a-3 fits a 40 character name and the Aceptable stamp with a wide font', async ({
+      page,
+    }) => {
+      await openNew(page);
+      await useWideFont(page);
+      await field(page, 'Nombre').fill('N'.repeat(10) + ' ' + 'a'.repeat(28) + 'z');
+      await field(page, 'Sobres').fill('9');
+      await field(page, 'PVP (opcional)').fill('67,50');
+      await expect(preview(page)).toContainText('Aceptable');
+      await expectFits(page, width, [preview(page)]);
+      await expectNoTruncation(preview(page));
+      await expectTapTarget(button(page, 'Guardar'));
+      await expectTapTarget(button(page, 'Cancelar'));
+    });
+  });
+}

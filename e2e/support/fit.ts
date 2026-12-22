@@ -42,3 +42,20 @@ export const expectTapTarget = async (locator: Locator) => {
     expect(box.height).toBeGreaterThanOrEqual(TAP);
   }
 };
+
+export const expectNoTruncation = async (locator: Locator) => {
+  await expect(locator.first()).toBeVisible();
+  const truncating = await locator.evaluateAll((elements) =>
+    elements
+      .flatMap((element) => [element, ...element.querySelectorAll('*')])
+      .filter((node) => {
+        const style = getComputedStyle(node);
+        return (
+          style.textOverflow === 'ellipsis' ||
+          (style.webkitLineClamp !== 'none' && style.webkitLineClamp !== '')
+        );
+      })
+      .map((node) => node.tagName),
+  );
+  expect(truncating).toEqual([]);
+};

@@ -1,4 +1,11 @@
 import { Page, expect, test as base } from '@playwright/test';
+import {
+  NARROW_WIDTHS,
+  expectFits,
+  expectNoTruncation,
+  expectTapTarget,
+  useWideFont,
+} from './support/fit';
 import { breakStorage, button, dialog, stored } from './support/own-list';
 import { chooseLanguage, navLink, openRates, openTools } from './support/nav';
 
@@ -293,3 +300,25 @@ test('5a-9 stamps the verdict with the result in view, without scrolling', async
     expect(await dialog(page).evaluate((element) => element.scrollTop)).toBe(0);
   }
 });
+
+for (const width of NARROW_WIDTHS) {
+  test(`5a-8 fits the Aceptable stamp and the rates summary with a wide font at ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await open(page, POKEMON_30);
+    await showTools(page);
+    await useWideFont(page);
+    await field(page, 'Sobres').fill('9');
+    await field(page, 'Precio €').fill('67,50');
+    const stamp = announced(page, '7,50 €/sobre');
+    await expect(stamp).toContainText('Aceptable');
+    const summary = dialog(page).locator('summary');
+    await expectFits(page, width, [stamp, summary]);
+    await expectNoTruncation(stamp);
+    await expectNoTruncation(summary);
+    await expectTapTarget(summary);
+    await openRates(page);
+    await expectFits(page, width, [dialog(page).locator('legend, label > span, button')]);
+  });
+}

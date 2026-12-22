@@ -13,7 +13,7 @@ Rama `feature/visual-review-forms`. [Spec](../specs/visual-review-forms.md) · [
 
 ## Estado
 
-Sesiones S-A y S-B (commiteadas) y S-C (T020 a T025, sin commit) hechas el 2026-12-22. Siguiente: S-D (T026).
+Sesiones S-A, S-B y S-C (commiteadas) y S-D (T026 a T031, sin commit) hechas el 2026-12-22. Siguiente: revisión final en 8 trozos, documentar y PR.
 
 ## Tareas
 
@@ -45,6 +45,12 @@ Sesiones S-A y S-B (commiteadas) y S-C (T020 a T025, sin commit) hechas el 2026-
 | T023 | E2E B1 a B5 de camino | hecho: `openRates` en `e2e/support/nav.ts`; ninguna aserción cambia |
 | T024 | Pruebas nuevas de herramientas | hecho: 3 en `tools.spec.ts` y 2 en `calculator.spec.ts`; controles positivos hechos |
 | T025 | Cierre de S-C | hecho: ver «Cierre de S-C» |
+| T026 | Letra ancha a 320 y 360 px | hecho: 4 pruebas nuevas (vista previa con nombre de 40 caracteres y «Aceptable»; sello y `summary` de los tipos); control positivo hecho; ver «Cierre de S-D» |
+| T027 | Accesibilidad ampliada | hecho: 14 pruebas nuevas (axe del panel y de `/calculadora/` con los tipos abiertos, dos temas y dos idiomas; contraste de «Herramientas» y foco del `summary`); control positivo hecho |
+| T028 | `perf` ampliado | hecho: topes por ruta y 2 pruebas de INP; ver «Medidas finales» |
+| T029 | Capturas | hecho: 138 imágenes (6,7 MB); ver «Cierre de S-D» |
+| T030 | Proyectos completos | hecho: e2e 805/805, a11y 570/570 |
+| T031 | Cierre | hecho: ver «Cierre de S-D» |
 
 ## Medidas base
 
@@ -142,3 +148,31 @@ Chromium de Playwright, 360 px, tema oscuro, recorte del botón ampliado ×8 (`s
 - **`tools-rates.spec.ts`:** el anfitrión es un `FormModal`, porque el anuncio «Guardado» vive en la región del diálogo; las aserciones son las de antes.
 - **Controles positivos:** `Caro` cambiado por `Compra` en la prueba 5a-9 y orden invertido en 5a-11: ambas fallan; revertido.
 - **Desvío leve:** `tools-calculator__heading` se renombra `tools-calculator__title` (misma mixin `section-heading`); el título de los tipos de cambio es `tools-rates__heading`.
+
+## Cierre de S-D
+
+- **Letra ancha (T026):** `product-preview.spec.ts` (320 y 360, nombre de 40 caracteres con una palabra de 29, sello «Aceptable», sin `line-clamp` ni puntos suspensivos con el nuevo `expectNoTruncation` de `e2e/support/fit.ts`) y `tools.spec.ts` (sello «Aceptable» y `summary` de los tipos: ajuste, sin recorte y 44 × 44 px; tipos abiertos sin desborde). La barra y las secciones ya las cubría `form-windows.spec.ts` (5a-3) a 320, 360 y 1280. Ninguna prueba nueva falló: no salió ningún defecto de producto.
+- **Control positivo de T026:** quitar solo `min-width: 0` del nombre de la carta no hace fallar nada, porque el nombre lleva también `overflow-wrap: anywhere`. Quitando las dos líneas, la prueba de 320 px mide desborde (`scrollWidth` 321 frente a 320). Revertido.
+- **a11y (T027):** `tools.a11y.spec.ts` (panel y `/calculadora/` con los tipos abiertos × claro y oscuro × es y en, 8), `control-contrast.a11y.spec.ts` (pantalla «herramientas» en bordes y foco, 4, y foco del `summary`, 2). Control positivo: con `color: #ccc` y contorno `#eee` en `tools-rates__summary` (temporal, revertido) fallan 5 (tema claro).
+- **`perf` (T028):** topes por ruta (`/` 1332, expansión 648, `/calculadora/` 544, todos ≤ 2500), CLS ≤ 0,1 e INP ≤ 200 al escribir en «Añadir producto» y en la calculadora y al desplegar los tipos.
+- **Capturas (T029):** `visual-review-forms.capture.spec.ts` rehecho: ventanas (juego, expansión, producto, copiar) arriba y abajo, producto con los tres veredictos (arriba, donde está la vista previa), hallazgo, herramientas (vacía, con resultado, con tipos), `/calculadora/` (resultado, tipos), la X ampliada. 320, 360 y 1280, oscuro y claro, español; inglés solo a 360 (para no pasar de 7 MB). Borradas las 24 con nombre antiguo (`juego-nuevo-*`, `producto-nuevo-*`).
+- **Pasos de `npm run check` uno a uno (T031):** style, layers, dup, build (incluye `build:site`), unit (1614), i18n, meta, ids: 0. `check:e2e --workers=3`: 805/805. `check:a11y --workers=3`: 570/570. `check:secrets` no corre en Windows (gitleaks no está fijado para win32_x64): lo cubre la CI.
+- **Paquete inicial:** 504,85 kB (135,89 kB transferidos), igual que en S-C; aviso de 505 kB sin subir.
+- **Restos muertos:** `git grep --untracked -e isSplit -e tools-panel.scss -- src` sale con 1; `isInline` sale con 0; `plain-fieldset` lista `icon-picker`, `filter-panel`, `image-field`, `form-section` y `_mixins` (N1 más `form-section`, como se anotó en S-B).
+- **Fines de línea:** este fichero sigue en LF como el resto del directorio.
+
+## Medidas finales
+
+`perf` (móvil 412 × 823, CPU x4, red simulada), ms. Dos pasadas completas y una más de `/` y `/#opening`:
+
+| Ruta | LCP antes (T001) | LCP después | CLS antes | CLS después | INP después |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 1308 y 1304 | 1308, 1336 y 1336 (la prueba falla en 2 de 4 pasadas, con 1336 frente a 1332) | 0,0001 | 0,0001 | 24 a 64 |
+| `/calculadora/` | 444 | 424 y 412 | 0,0573 | 0,0269 | 16 a 24 |
+| expansión (30 aniversario) | 548 | 584 y 520 | 0,0240 | 0,0240 | 72 y 104 |
+| `/#opening` | 1348 y 1352 | 1376 y 1312 (falla una de dos) | 0,0001 | 0,0001 | 80 |
+| «Añadir producto» (escribir) | no medido | 584 y 548 | | 0,0240 | 128 y 32 |
+| calculadora (escribir y desplegar tipos) | no medido | 440 y 408 | | 0,0269 | 40 |
+
+- **Pendiente de decisión:** `/` y `/#opening` rondan el tope de 1332 ms con ±40 ms de ruido (ya fallaba `/#opening` antes de 5a, 1348 y 1352). La portada no usa nada de 5a, pero el paquete inicial creció 2,4 kB (0,78 kB transferidos, unos 4 ms a 1,6 Mbps), que es lo que se come el margen. El tope no se ha tocado.
+- **Texto de los tipos en `/calculadora/`:** la nota de los tipos (dato del catálogo) acaba en «Editable.» y en la página de la calculadora los tipos son de solo lectura. No lo he tocado (es un dato, no una cadena de la interfaz).
