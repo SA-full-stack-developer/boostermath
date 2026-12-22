@@ -36,6 +36,10 @@ for (const width of [360, 1280]) {
       ['combobox', 'Moneda', ''],
       ['textbox', 'CNY', ''],
     ] as const) {
+      if (name === 'CNY') {
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Enter');
+      }
       const target = dialog(page).getByRole(role, { name, exact: true });
       for (let step = 0; step < 5; step++) {
         if (await target.evaluate((element) => element === document.activeElement)) break;

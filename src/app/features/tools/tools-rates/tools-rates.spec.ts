@@ -1,15 +1,28 @@
-import { signal } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Announcer } from '@shared/services/announcer/announcer';
+import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
 import { SaveResult } from '@shared/ui/form/save-notice/save-notice';
 import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
 import { ToolsEditor } from '../tools-editor';
 import { TOOLS_FORM_SCHEMA } from '../tools.types';
-import { ToolsPanel } from './tools-panel';
+import { ToolsRates } from './tools-rates';
 
-describe('ToolsPanel', () => {
-  const render = async (result: SaveResult) => {
+@Component({
+  imports: [FormModal, ToolsRates],
+  template: `
+    <app-form-modal heading="Herramientas">
+      <app-tools-rates [isEditable]="isEditable()" />
+    </app-form-modal>
+  `,
+})
+class Host {
+  readonly isEditable = input(true);
+}
+
+describe('ToolsRates', () => {
+  const render = async (result: SaveResult, isEditable = true) => {
     stubShowModal();
     const editor = {
       draft: signal(TOOLS_FORM_SCHEMA),
@@ -28,7 +41,8 @@ describe('ToolsPanel', () => {
       providers: [provideTestTranslate(), { provide: ToolsEditor, useValue: editor }],
     });
     const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
-    const fixture = TestBed.createComponent(ToolsPanel);
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentRef.setInput('isEditable', isEditable);
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
     const write = async (value: string) => {
@@ -45,7 +59,7 @@ describe('ToolsPanel', () => {
       [...element.querySelectorAll('dialog [role="status"]')].map((region) =>
         region.textContent?.trim(),
       );
-    return { announce, write, regions };
+    return { announce, write, regions, element };
   };
 
   it('AC6 announces a saved rate inside the dialog', async () => {
@@ -65,5 +79,16 @@ describe('ToolsPanel', () => {
     const { announce, write } = await render('failed');
     await write('9');
     expect(announce).not.toHaveBeenCalled();
+  });
+
+  it('starts folded', async () => {
+    const { element } = await render('saved');
+    expect(element.querySelector('details')?.open).toBe(false);
+  });
+
+  it('5a-10 shows the values as text and no field when it is read-only', async () => {
+    const { element } = await render('saved', false);
+    expect(element.querySelectorAll('input')).toHaveLength(0);
+    expect(element.querySelector('details')?.textContent).toContain('1.500');
   });
 });

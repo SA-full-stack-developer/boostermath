@@ -1,0 +1,41 @@
+<details class="tools-rates">
+  <summary class="tools-rates__summary">
+    <h3 class="tools-rates__heading">{{ 'tools.rates.heading' | translate }}</h3>
+  </summary>
+  @if (isEditable()) {
+    @if (editor.hasFailed()) {
+      <p class="notice">{{ 'tools.rates.readOnly' | translate }}</p>
+    }
+    <div class="form-row">
+      @for (rate of rateFields(); track rate.currency) {
+        @let errorId = 'tools-rate-' + rate.currency;
+        <div>
+          <label class="short-field">
+            {{ rate.currency }}
+            <input
+              #input
+              class="short-field__input"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [formField]="rate.field"
+              [attr.aria-invalid]="rate.messages.length > 0"
+              [attr.aria-describedby]="rate.messages.length ? errorId : null"
+              (change)="writeRate(rate.currency, input.value)"
+            />
+          </label>
+          <app-field-error [errorId]="errorId" [messages]="rate.messages" />
+        </div>
+      }
+    </div>
+    <app-save-notice [result]="saveResult()" />
+  } @else {
+    <ul class="tools-rates__list">
+      @for (rate of shownRates(); track rate.currency) {
+        <li>{{ rate.currency }} {{ rate.text }}</li>
+      }
+    </ul>
+  }
+  <p class="tools-rates__note">{{ editor.ratesNote() }}</p>
+  <p class="tools-rates__note">{{ 'tools.rates.scope' | translate }}</p>
+</details>

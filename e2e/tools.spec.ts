@@ -1,6 +1,6 @@
 import { Page, expect, test as base } from '@playwright/test';
 import { breakStorage, button, dialog, stored } from './support/own-list';
-import { chooseLanguage, navLink, openTools } from './support/nav';
+import { chooseLanguage, navLink, openRates, openTools } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const POKEMON_30 = '/juegos/pokemon/30-aniversario';
@@ -127,6 +127,7 @@ test('AC8 AC9 AC10 a new rate reaches two expansions and survives a reload', asy
   await open(page, POKEMON_30);
   await expect(product(page, 'Caja 20 sobres CN')).toContainText('PVP 47,85 €');
   await showTools(page);
+  await openRates(page);
   await convert(page, '360', 'CNY');
   await field(page, 'CNY').clear();
   await field(page, 'CNY').pressSequentially('10,00');
@@ -140,6 +141,7 @@ test('AC8 AC9 AC10 a new rate reaches two expansions and survives a reload', asy
   await open(page, GEM_PACK);
   await expect(product(page, 'Gem Pack Badge Set (chino)')).toContainText('PVP 3,90 €');
   await showTools(page);
+  await openRates(page);
   await expect(field(page, 'CNY')).toHaveValue('10');
   expect(await stored(page, KEY)).toEqual({ edits: { CNY: 10 } });
 });
@@ -147,6 +149,7 @@ test('AC8 AC9 AC10 a new rate reaches two expansions and survives a reload', asy
 test('AC11 does not save a rate that is not valid', async ({ page }) => {
   await open(page, '/news');
   await showTools(page);
+  await openRates(page);
   await field(page, 'CNY').fill('x');
   await field(page, 'CNY').blur();
   await expect(field(page, 'CNY')).toHaveAttribute('aria-invalid', 'true');
@@ -159,6 +162,7 @@ test('AC11 does not save a rate that is not valid', async ({ page }) => {
 test('keeps the previous rate when a field is erased and left', async ({ page }) => {
   await open(page, '/news');
   await showTools(page);
+  await openRates(page);
   await field(page, 'KRW').press('End');
   for (let left = '1.499,01'.length; left; left--) await field(page, 'KRW').press('Backspace');
   await field(page, 'KRW').blur();
@@ -172,6 +176,7 @@ test('keeps the previous rate when a field is erased and left', async ({ page })
 test('shows each rate with its own value and the note about their source', async ({ page }) => {
   await open(page, '/news');
   await showTools(page);
+  await openRates(page);
   for (const [currency, rate] of [
     ['CNY', '7,524'],
     ['JPY', '177,58'],
@@ -184,6 +189,7 @@ test('shows each rate with its own value and the note about their source', async
   await closeTools(page);
   await chooseLanguage(page, 'en');
   await showTools(page);
+  await openRates(page);
   await expect(page.getByRole('dialog')).toContainText('ECB reference rate of 16/10/2026');
 });
 
@@ -191,6 +197,7 @@ test('keeps the rates read-only, with no warning, while the catalog loads', asyn
   const releaseCatalog = await holdCatalog(page);
   await page.goto('/news');
   await showTools(page);
+  await openRates(page);
   await expect(field(page, 'CNY')).toHaveAttribute('readonly');
   await expect(dialog(page)).not.toContainText('los tipos son de solo lectura');
   await releaseCatalog();
@@ -201,6 +208,7 @@ test('keeps the rates read-only, with no warning, while the catalog loads', asyn
 test('AC13 clears the save warning on the rate that already applies', async ({ page }) => {
   await open(page, '/news');
   await showTools(page);
+  await openRates(page);
   await breakStorage(page);
   await enter(page, 'CNY', '8');
   await expect(dialog(page)).toContainText('No se ha podido guardar');
@@ -212,6 +220,7 @@ test('tells that the catalog failed and leaves the rates read-only', async ({ pa
   await page.route('**/data/*.json', (route) => route.abort());
   await page.goto('/news');
   await showTools(page);
+  await openRates(page);
   await expect(dialog(page)).toContainText('los tipos son de solo lectura');
   await expect(field(page, 'CNY')).toHaveAttribute('readonly');
   await field(page, 'Sobres').fill('9');
@@ -239,5 +248,48 @@ test('AC16 the served HTML has no tool', async ({ request }) => {
     expect(html).toContain('<app-root');
     expect(html).not.toContain('app-tools-panel');
     expect(html).not.toContain('Conversor a euros');
+  }
+});
+
+test('5a-8 shows three cards, one heading each', async ({ page }) => {
+  await open(page, '/news');
+  await showTools(page);
+  for (const name of ['Precio por sobre', 'Conversor a euros', 'Tipos de cambio'])
+    await expect(dialog(page).getByText(name, { exact: false }).first()).toBeVisible();
+  await expect(dialog(page).getByRole('heading', { level: 3 })).toHaveCount(3);
+});
+
+test('5a-10 opens with the rates folded and Enter and click toggle them', async ({ page }) => {
+  await open(page, '/news');
+  await showTools(page);
+  const rates = dialog(page).locator('details');
+  const summary = rates.locator('summary');
+  await expect(rates).not.toHaveAttribute('open');
+  await expect(field(page, 'CNY')).toBeHidden();
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(rates).toHaveAttribute('open');
+  await expect(field(page, 'CNY')).toBeVisible();
+  await summary.click();
+  await expect(rates).not.toHaveAttribute('open');
+  await summary.click();
+  await expect(rates).toHaveAttribute('open');
+});
+
+test('5a-9 stamps the verdict with the result in view, without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await open(page, POKEMON_30);
+  await showTools(page);
+  await field(page, 'Sobres').fill('9');
+  for (const [price, rate, verdict] of [
+    ['54', '6,00 €/sobre', 'Compra'],
+    ['67,50', '7,50 €/sobre', 'Aceptable'],
+    ['90', '10,00 €/sobre', 'Caro'],
+  ]) {
+    await field(page, 'Precio €').fill(price);
+    const result = announced(page, rate);
+    await expect(result).toContainText(verdict);
+    await expect(result).toBeInViewport({ ratio: 1 });
+    expect(await dialog(page).evaluate((element) => element.scrollTop)).toBe(0);
   }
 });

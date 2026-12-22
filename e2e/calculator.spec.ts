@@ -135,3 +135,24 @@ test('AC22 creates no cookie on the calculator', async ({ page, context }) => {
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await context.cookies()).toEqual([]);
 });
+
+test('5a-10 folds the rates, reads five values and shows no field', async ({ page }) => {
+  await open(page, PATH);
+  const main = page.getByRole('main');
+  const rates = main.locator('details');
+  await expect(rates).not.toHaveAttribute('open');
+  await rates.locator('summary').click();
+  for (const text of ['CNY 7,524', 'JPY 177,58', 'KRW 1.499,01', 'TWD 36,8', 'HKD 8,8316'])
+    await expect(rates).toContainText(text);
+  await expect(main.getByRole('textbox', { name: 'CNY', exact: true })).toHaveCount(0);
+});
+
+test('5a-11 serves the tool before the text sections', async ({ request }) => {
+  const html = await (await request.get(PATH)).text();
+  const use = html.indexOf(ES.tools.page.use);
+  const converter = html.indexOf(ES.tools.converter.heading);
+  const firstSection = html.indexOf(ES.tools.page.sections[0].heading);
+  expect(use).toBeGreaterThan(-1);
+  expect(use).toBeLessThan(converter);
+  expect(converter).toBeLessThan(firstSection);
+});

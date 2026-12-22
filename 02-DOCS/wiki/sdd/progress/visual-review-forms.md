@@ -13,7 +13,7 @@ Rama `feature/visual-review-forms`. [Spec](../specs/visual-review-forms.md) · [
 
 ## Estado
 
-Sesiones S-A (T001 a T011, commiteada) y S-B (T012 a T019) hechas el 2026-12-22; S-B sin commit. Siguiente: S-C (T020).
+Sesiones S-A y S-B (commiteadas) y S-C (T020 a T025, sin commit) hechas el 2026-12-22. Siguiente: S-D (T026).
 
 ## Tareas
 
@@ -38,6 +38,13 @@ Sesiones S-A (T001 a T011, commiteada) y S-B (T012 a T019) hechas el 2026-12-22;
 | T017 | `ProductEditForm` con vista previa y secciones | hecho |
 | T018 | e2e de S-B | hecho: `product-preview.spec.ts` 8, `form-windows.spec.ts` 38+1, `form-windows.a11y.spec.ts` 32; control positivo hecho |
 | T019 | Cierre de S-B | hecho: ver «Cierre de S-B» |
+
+| T020 | `ToolsRates` | hecho: `tools-rates.spec.ts` (las 3 aserciones de `tools-panel.spec.ts`, con un `FormModal` de anfitrión para el anuncio, más «cerrado al crearse» y «de lectura sin campos»); mixin `tool-card` |
+| T021 | `ToolsCalculator` | hecho: tres tarjetas, `canEditRates`, resultado con alto reservado; borrados `tools-panel.scss`, `tools-calculator__fields` y `__heading` |
+| T022 | `CalculatorPage` | hecho: «Haz tu cálculo» y la herramienta antes de los textos; `check:meta` verde |
+| T023 | E2E B1 a B5 de camino | hecho: `openRates` en `e2e/support/nav.ts`; ninguna aserción cambia |
+| T024 | Pruebas nuevas de herramientas | hecho: 3 en `tools.spec.ts` y 2 en `calculator.spec.ts`; controles positivos hechos |
+| T025 | Cierre de S-C | hecho: ver «Cierre de S-C» |
 
 ## Medidas base
 
@@ -125,3 +132,13 @@ Chromium de Playwright, 360 px, tema oscuro, recorte del botón ampliado ×8 (`s
 - `check:e2e --workers=3`: 796/796. `check:a11y --workers=3`: 556/556. `check:perf`: 11/11 (el `/#opening` ya no queda por encima del tope en esta pasada).
 - Control positivo: con límites distintos en la vista previa (`ideal 1, max 2`, revertido) fallan 3 pruebas de veredicto.
 - `npm run check:secrets` no corre en Windows.
+
+## Cierre de S-C
+
+- `VITEST_MAX_WORKERS=2 npm run check:fast`: verde (1614 pruebas); `check:i18n` 614 claves; `check:meta` verde.
+- `npm run build`: sin aviso. **Paquete inicial 504,85 kB (135,89 kB transferidos)**; aviso de 505 kB sin subir (margen 0,15 kB).
+- `check:e2e --workers=3`: 801/801. a11y `--workers=3`: 556/556.
+- **Caminos cambiados (B1 a B5):** `openRates` (pulsa el `summary` de «Tipos de cambio» si está cerrado) en las siete pruebas de `tools.spec.ts` (más la segunda apertura de AC8 y la de inglés), `announce.spec.ts`, `audit.a11y.spec.ts` («tools panel»), `theme.a11y.spec.ts` y `support/visual.ts`; en `tools.a11y.spec.ts` AC15, Tab e Intro tras «Moneda». Ningún `expect` modificado.
+- **`tools-rates.spec.ts`:** el anfitrión es un `FormModal`, porque el anuncio «Guardado» vive en la región del diálogo; las aserciones son las de antes.
+- **Controles positivos:** `Caro` cambiado por `Compra` en la prueba 5a-9 y orden invertido en 5a-11: ambas fallan; revertido.
+- **Desvío leve:** `tools-calculator__heading` se renombra `tools-calculator__title` (misma mixin `section-heading`); el título de los tipos de cambio es `tools-rates__heading`.
