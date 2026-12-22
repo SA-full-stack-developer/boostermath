@@ -43,7 +43,9 @@ Cada trozo se define, se aprueba, se implementa y se integra antes de empezar el
 | 2. Cabecera y pie | Menú y preferencias, sobre todo en móvil | [Spec del trozo 2](visual-review-header.md) |
 | 3. Producto y veredicto | Disposición de la ficha y de la lista de productos | [Spec del trozo 3](visual-review-product.md) |
 | 4. Portada y estados vacíos | Primera impresión, pantallas sin datos | [Spec del trozo 4](visual-review-home.md) |
-| 5. Resto | Herramientas, calendario, noticias, datos, formularios, páginas de texto | Al empezar el trozo |
+| 5a. Formularios y herramientas | Formularios en secciones con barra fija, vista previa de la carta en producto, herramientas en tarjetas | [Spec del trozo 5a](visual-review-forms.md) |
+| 5b. Calendario y noticias | Calendario y noticias | Al empezar la entrega |
+| 5c. Datos y páginas de texto | Datos e importar, páginas de texto | Al empezar la entrega |
 
 ## Non-goals / out of scope
 

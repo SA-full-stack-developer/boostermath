@@ -88,6 +88,7 @@ actualizado: 2026-12-13
 | ADR-068 | Logos del catálogo dentro de la app y `formerLogo` para las ediciones que repetían el antiguo | aceptada |
 | ADR-069 | Nombre corto opcional del catálogo (`shortName`) para los sobres de la portada | aprobada |
 | ADR-070 | Apertura del sobre en un `<dialog>` con entrada propia en el historial, reparto avisado en memoria y ajuste «Sin animaciones» en `boostermath.v2.motion` | aceptada |
+| ADR-071 | Barra de acciones fija y secciones compartidas en los formularios, ventana ajustada a `visualViewport` y carta en modo estático para la vista previa | aceptada |
 
 ---
 
@@ -1229,6 +1230,24 @@ actualizado: 2026-12-13
 **Consecuencias:** las e2e que pulsan sobres para navegar corren con «menos movimiento» del sistema o cortan el sobre (B1–B9 del plan, aprobadas). La reposición del desplazamiento depende de que el router emita `Scroll` para `NavigationSkipped`; se revisa al subir de versión de Angular. La página de cookies nombra el ajuste. Una recarga con el diálogo abierto deja una entrada repetida de la portada en el historial.
 
 **Alternativas:** parámetro `?abrir=` o ruta propia (dirección nueva; repetiría la apertura al recargar); aviso de reparto en `history.state` o `NavigationExtras.state` (vuelve con la recarga y con «atrás»); diálogo dentro de la página de la expansión (la expansión ya estaría a la vista); `@angular/animations` (dependencia de más; CSS basta); el ajuste dentro de `boostermath.v2.preferences` (exigiría subir su versión).
+
+---
+
+## ADR-071 — Barra de acciones fija y secciones compartidas en los formularios, ventana ajustada a `visualViewport` y carta en modo estático para la vista previa
+
+**Estado:** aceptada (2026-12-22), aprobada por el usuario con el [plan](plans/visual-review-forms.md) de `visual-review-forms` (D1–D7).
+
+**Contexto:** la [spec](specs/visual-review-forms.md) pide que los formularios en ventana vayan por secciones con Cancelar y Guardar siempre al alcance, también con el teclado del móvil; una vista previa de la carta con el mismo cálculo que la real; y las herramientas en tarjetas, también en `/calculadora/`. Sin dependencias y sin tocar a mano la mecánica de ocho formularios.
+
+**Decisión:**
+- La barra es `FormActions` con `position: sticky` dentro del `<dialog>` que ya se desplaza; el hallazgo en línea usa `isInline`. Sustituye a `isSplit`. Las secciones son `FormSection` (`shared/ui/form`), un `<fieldset>` con `<legend>`, sin encabezados nuevos.
+- `FormModal` se ajusta a la zona visible con `visualViewport` y lleva a la vista el control enfocado cuando esa zona cambia. Con zoom de pellizco no hace nada.
+- La vista previa es `ProductItem` con `isStatic`: solo el anverso, sin controles, `id` ni región viva. No hay otra carta ni otro cálculo del veredicto.
+- Los tipos de cambio son un componente plegado (`ToolsRates`), editable en el panel y de solo lectura en `/calculadora/`. ADR-058 y ADR-062 siguen en pie: la página no los edita.
+
+**Consecuencias:** un formulario nuevo en ventana tiene la barra sin hacer nada. `FormActions` tiene que ir dentro de un `<form>`. `ProductItem` tiene dos modos; si aparece un tercer uso, se extrae el anverso. El ajuste al teclado está comprobado con una simulación en Chromium; falta un móvil real: se prueba con teclado real al final, con la PR abierta, sin pausa antes. El hallazgo en línea lleva su propia fila (`isInline`) y no la barra fija; la barra es el elemento `form-actions__bar` del bloque global `form-actions`.
+
+**Alternativas:** pie de la ventana fuera del `<form>` con `form="id"` (ids y cambios en todas las plantillas); `interactive-widget=resizes-content` (iOS lo ignora y mueve la barra de pestañas); motor genérico de formularios (contra arquitectura §3.1); componente nuevo para el anverso (mueve unas 330 líneas de una carta recién integrada); tipos editables en la página (cambia el texto publicado).
 
 ---
 
