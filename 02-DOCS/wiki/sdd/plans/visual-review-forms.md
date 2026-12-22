@@ -75,7 +75,7 @@ status: aprobado
 | Alto de la barra | 69 px; 112 px con el aviso de fallo al guardar, a 360 px. |
 | Teclado que solo encoge `visualViewport` (iOS y Chrome por defecto) | `100dvh` no se entera: la barra queda debajo. Con la ventana ajustada a `visualViewport`, la barra sube. El campo enfocado queda tapado hasta llamar a `scrollIntoView({ block: 'nearest' })`; después se ve entero. **Simulado** (propiedades de `visualViewport` sustituidas), no con un teclado real. |
 | X del botón de cerrar | Geometría: 0 px de desvío en todos los tamaños y densidades. **Píxeles pintados:** hasta 0,92 px físicos de desvío, porque el icono mide 16,67 px y cae en medio píxel. Con el icono a 20 px los bordes caen en píxel entero (12 px por lado) y el desvío baja a 0–0,5 px casi siempre (peor caso: 1 px físico a densidad 1,5, o sea 0,67 px CSS). |
-| Anverso sin controles como vista previa | A 11rem de ancho mide 518 px de alto; con la ventana de la imagen fija en 7rem, 471 px (544 con letra ancha). Sin desbordes. |
+| Anverso sin controles como vista previa | A 11rem de ancho mide 518 px de alto; con la ventana de la imagen fija en 7rem, 471 px (544 con letra ancha). Sin desbordes. Estrechar el ancho no la baja (a 8rem mide 512 px, a 6rem 669 px, por los mínimos de letra); por eso, a menos de 30rem se oculta la ventana de la imagen del anverso estático (-116 px: 443 px pasan a 327 px con nombre, sobres y PVP) y Nombre y Sobres quedan sobre la barra a 360 × 740. |
 | `<details>` cerrado | Sus campos no existen por rol; el `h3` del `summary` sí. Se abre con Intro. |
 
 ## 2. Architecture

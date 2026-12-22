@@ -77,6 +77,12 @@
   }
 }
 
+@mixin until-small {
+  @media (width < variables.$breakpoint-small) {
+    @content;
+  }
+}
+
 @mixin from-medium {
   @media (min-width: variables.$breakpoint-medium) {
     @content;

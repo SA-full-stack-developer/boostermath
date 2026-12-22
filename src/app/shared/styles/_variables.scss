@@ -1,5 +1,6 @@
 @use 'sass:math';
 
+$breakpoint-small: 30rem;
 $breakpoint-medium: 48rem;
 $breakpoint-large: 64rem;
 $border-line: 1px solid var(--color-border);

@@ -98,10 +98,10 @@ Referencia visual: las maquetas aprobadas por el usuario para 5a (las capturas d
 - **5a-2** Given un formulario más alto que la ventana, When se desplaza, Then la barra de acciones sigue visible; Given 360 px y el teclado en pantalla con un campo enfocado, Then ese campo y la barra son alcanzables.
 - **5a-3** Given 320, 360 y 1280 px, When se abre cada formulario, Then no hay desplazamiento horizontal y los pares de campos van en fila cuando caben y apilados cuando no.
 - **5a-4** Given un formulario con datos inválidos, When se pulsa Guardar, Then salen los mismos mensajes y las mismas reglas que antes del cambio y no se guarda nada.
-- **5a-5** Given «Añadir producto», When se escribe nombre, sobres, idioma y PVP, Then la carta de arriba refleja cada valor al momento.
+- **5a-5** Given «Añadir producto», When se escribe nombre, sobres, idioma y PVP, Then la carta de arriba refleja cada valor al momento; Given un ancho menor de 480 px (pantalla de móvil), Then la vista previa no lleva la ventana de la imagen y, a 360 × 740 con el teclado cerrado, los campos «Nombre» y «Sobres» se ven enteros sobre la barra sin desplazar. *(Ajuste del usuario, 2026-12-22.)*
 - **5a-6** Given un producto con PVP y una expansión con límites, When se previsualiza, Then el veredicto es el mismo que muestra la carta guardada; Given sin límites o sin PVP, Then no hay veredicto.
 - **5a-7** Given «Editar producto», When se abre, Then la carta muestra los datos actuales y cambia al escribir.
-- **5a-8** Given el panel «Herramientas» y `/calculadora/`, When se entra, Then el precio por sobre, el conversor y los tipos de cambio son tarjetas separadas.
+- **5a-8** Given el panel «Herramientas» y `/calculadora/`, When se entra, Then el precio por sobre, el conversor y los tipos de cambio son tarjetas separadas; el resultado del conversor reserva solo una línea y no mueve la tarjeta al aparecer.
 - **5a-9** Given una expansión con límites, sobres y precio válidos, When se calcula, Then el resultado y el sello Compra, Aceptable o Caro se ven sin acción extra, con el mismo veredicto que da hoy para los mismos datos.
 - **5a-10** Given la herramienta recién abierta, When se mira, Then los tipos de cambio están plegados; Given que se despliegan con teclado o ratón, Then se leen y vuelven a plegarse.
 - **5a-11** Given `/calculadora/`, When se mira, Then la herramienta va antes del texto explicativo, y el HTML servido conserva ese texto y sus encabezados.

@@ -176,3 +176,9 @@ Chromium de Playwright, 360 px, tema oscuro, recorte del botón ampliado ×8 (`s
 
 - **Pendiente de decisión:** `/` y `/#opening` rondan el tope de 1332 ms con ±40 ms de ruido (ya fallaba `/#opening` antes de 5a, 1348 y 1352). La portada no usa nada de 5a, pero el paquete inicial creció 2,4 kB (0,78 kB transferidos, unos 4 ms a 1,6 Mbps), que es lo que se come el margen. El tope no se ha tocado.
 - **Texto de los tipos en `/calculadora/`:** la nota de los tipos (dato del catálogo) acaba en «Editable.» y en la página de la calculadora los tipos son de solo lectura. No lo he tocado (es un dato, no una cadena de la interfaz).
+
+## Ajustes tras ver las capturas (2026-12-22)
+
+- **Vista previa en móvil:** limitar el ancho no sirve (11rem 443 px; 8rem 512; 6rem 669, por los mínimos de letra). A menos de 30rem (`$breakpoint-small`, mixin `until-small`) el anverso estático oculta la ventana de la imagen: 327 px. Prueba `product-preview.spec.ts` (360 × 740: «Nombre» y «Sobres» sobre la barra), roja con 743 px frente a 664 y verde tras el cambio.
+- **Conversor:** `tools-calculator__result` reserva una línea (2,1rem, antes 3rem). Prueba en `tools.spec.ts`: resultado vacío ≤ 40 px y tarjeta y resultado sin cambio de alto al escribir.
+- **Nota de tipos:** quitado «Editables.» y «Editable.» de `fxNote` y `fxNoteEn` en los 10 `public/data/*.json`; vale en el panel y en `/calculadora/`. Prueba: la nota ya no contiene «Editables».

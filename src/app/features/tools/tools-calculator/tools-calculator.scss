@@ -28,7 +28,7 @@
 .tools-calculator__result {
   @include mixins.wrap-row($align: center);
 
-  min-height: 3rem;
+  min-height: 2.1rem;
   margin: 0;
 }
 

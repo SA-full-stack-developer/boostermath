@@ -3,6 +3,7 @@ import { CATALOG_PAGE, ETB, open, test } from './support/backup';
 import { flipCard, productCard } from './support/card';
 import {
   NARROW_WIDTHS,
+  boxOf,
   expectFits,
   expectNoTruncation,
   expectTapTarget,
@@ -105,6 +106,23 @@ test('5a-5 adds no repeated id, heading or control with the preview open', async
       'button, a, input, select, textarea, summary, [tabindex], [role="status"]',
     ),
   ).toHaveCount(0);
+});
+
+test.describe('the card preview on a phone with the keyboard closed', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  test('5a-5 leaves the Nombre and Sobres fields in view above the bar', async ({ page }) => {
+    await openNew(page);
+    await fill(page, '9', '67,50');
+    await expect(preview(page)).toContainText('Aceptable');
+    await dialog(page).evaluate((element) => element.scrollTo(0, 0));
+    const bar = await boxOf(button(page, 'Guardar'));
+    for (const name of ['Nombre', 'Sobres']) {
+      const box = await boxOf(field(page, name));
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height, name).toBeLessThanOrEqual(bar.y);
+    }
+  });
 });
 
 for (const width of NARROW_WIDTHS) {

@@ -1,6 +1,7 @@
 import { Page, expect, test as base } from '@playwright/test';
 import {
   NARROW_WIDTHS,
+  boxOf,
   expectFits,
   expectNoTruncation,
   expectTapTarget,
@@ -193,6 +194,7 @@ test('shows each rate with its own value and the note about their source', async
   ])
     await expect(field(page, currency)).toHaveValue(rate);
   await expect(dialog(page)).toContainText('referencia BCE del 16/10/2026');
+  await expect(dialog(page)).not.toContainText('Editables');
   await closeTools(page);
   await chooseLanguage(page, 'en');
   await showTools(page);
@@ -299,6 +301,23 @@ test('5a-9 stamps the verdict with the result in view, without scrolling', async
     await expect(result).toBeInViewport({ ratio: 1 });
     expect(await dialog(page).evaluate((element) => element.scrollTop)).toBe(0);
   }
+});
+
+test('5a-8 keeps the converter result to one line and does not move when it appears', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await open(page, POKEMON_30);
+  await showTools(page);
+  const card = dialog(page).locator('.tools-calculator__card').nth(1);
+  const result = card.locator('.tools-calculator__result');
+  const empty = { card: await boxOf(card), result: await boxOf(result) };
+  expect(empty.result.height).toBeLessThanOrEqual(40);
+  await convert(page, '100', 'CNY');
+  await expect(result).toContainText('€');
+  const filled = { card: await boxOf(card), result: await boxOf(result) };
+  expect(filled.card.height).toBeCloseTo(empty.card.height, 0);
+  expect(filled.result.height).toBeCloseTo(empty.result.height, 0);
 });
 
 for (const width of NARROW_WIDTHS) {
