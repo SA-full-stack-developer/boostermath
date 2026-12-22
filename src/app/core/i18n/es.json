@@ -65,7 +65,7 @@
     "own": {
       "localOnly": "Lo que añadas u ocultes se guarda solo en este navegador.",
       "catalog": "Catálogo",
-      "own": "Tuya",
+      "own": "Propia",
       "hide": "Ocultar",
       "remove": "Quitar",
       "add": "Añadir",
@@ -907,10 +907,12 @@
       "emptyAction": "Añadir una web"
     },
     "list": {
+      "heading": "Webs",
       "restore": "Restaurar webs ocultas ({{count}})"
     },
     "form": {
       "heading": "Añadir web",
+      "sectionSite": "Web",
       "url": "Enlace",
       "name": "Nombre (opcional)",
       "invalidLink": "Escribe un enlace completo que empiece por http:// o https://.",

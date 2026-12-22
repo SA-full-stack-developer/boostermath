@@ -904,10 +904,12 @@
       "emptyAction": "Add a site"
     },
     "list": {
+      "heading": "Sites",
       "restore": "Restore hidden sites ({{count}})"
     },
     "form": {
       "heading": "Add a site",
+      "sectionSite": "Site",
       "url": "Link",
       "name": "Name (optional)",
       "invalidLink": "Enter a full link starting with http:// or https://.",

@@ -2,6 +2,7 @@ import {
   addSite,
   hiddenCount,
   hideSite,
+  initial,
   removeSite,
   restoreAll,
   takenUrls,
@@ -24,9 +25,27 @@ describe('news', () => {
       key: 'https://www.official.test',
       name: 'Official',
       url: 'https://www.official.test/',
+      initial: 'O',
       isOwn: false,
     });
     expect(sites[2]).toMatchObject({ key: 'https://mine.test/', isOwn: true });
+  });
+
+  it.each([
+    ['Álamo', 'Á'],
+    ['élan', 'É'],
+    ['zeta', 'Z'],
+    ['3dnews', '3'],
+    ['¡Hola', 'H'],
+    ['--- 2d', '2'],
+    ['¿?', '¿'],
+    ['', ''],
+  ])('AC8 takes the initial of %j as %j', (name, expected) => {
+    expect(initial(name)).toBe(expected);
+  });
+
+  it('AC8 gives each site the initial of its shown name', () => {
+    expect(visibleSites(CATALOG, SAVED).map((site) => site.initial)).toEqual(['O', 'N', 'M']);
   });
 
   it('AC12 never lists a link that is not of the web', () => {
@@ -37,7 +56,7 @@ describe('news', () => {
   it('AC12 links to the normalized address and keys by the saved one', () => {
     const saved = { mine: [{ name: 'Odd', url: 'https:Odd.test' }], hidden: [] };
     expect(visibleSites([], saved)).toEqual([
-      { key: 'https:Odd.test', name: 'Odd', url: 'https://odd.test/', isOwn: true },
+      { key: 'https:Odd.test', name: 'Odd', url: 'https://odd.test/', initial: 'O', isOwn: true },
     ]);
   });
 

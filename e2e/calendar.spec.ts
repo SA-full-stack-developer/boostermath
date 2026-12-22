@@ -89,7 +89,7 @@ test('AC4 AC5 AC6 tells which days have entries and lists the chosen one', async
   await expect(rows(page)).toHaveText([
     /6 nov 2026.*Dominio Delta.*Catálogo/,
     /Caja especial.*Catálogo/,
-    /9 nov 2026.*Recoger reserva.*Tuya/,
+    /9 nov 2026.*Recoger reserva.*Propia/,
   ]);
   await sixth.click();
   await expect(sixth).toHaveAttribute('aria-pressed', 'true');
@@ -130,7 +130,7 @@ test('AC7 adds an entry, shows its month and keeps it after reloading', async ({
   await page.getByLabel('Color', { exact: true }).fill('#b91c1c');
   await add(page).click();
   await expect(month(page)).toHaveAccessibleName('diciembre de 2026');
-  await expect(rows(page)).toHaveText([/3 dic 2026.*Torneo.*Tuya/]);
+  await expect(rows(page)).toHaveText([/3 dic 2026.*Torneo.*Propia/]);
   await expect(titleField(page)).toHaveValue('');
   await expect(titleField(page)).not.toHaveAttribute('aria-invalid', 'true');
   await expect(dateField(page)).toHaveValue('2026-11-06');

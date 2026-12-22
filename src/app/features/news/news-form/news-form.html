@@ -1,8 +1,9 @@
-<app-own-form
-  [heading]="'news.form.heading' | translate"
-  [result]="outcome.result()"
-  (submitted)="save()"
->
-  <app-text-field type="url" [label]="'news.form.url' | translate" [formField]="entry.url" />
-  <app-text-field [label]="'news.form.name' | translate" [formField]="entry.name" />
-</app-own-form>
+<app-form-modal [heading]="'news.form.heading' | translate" (closed)="closed.emit()">
+  <form class="form-stack" novalidate (submit)="save($event)">
+    <app-form-section [heading]="'news.form.sectionSite' | translate">
+      <app-text-field type="url" [label]="'news.form.url' | translate" [formField]="entry.url" />
+      <app-text-field [label]="'news.form.name' | translate" [formField]="entry.name" />
+    </app-form-section>
+    <app-form-actions [result]="outcome.result()" (cancelled)="closed.emit()" />
+  </form>
+</app-form-modal>

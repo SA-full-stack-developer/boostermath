@@ -28,8 +28,10 @@ for (const width of [360, 1280]) {
 test('AC20 the form errors and the confirmation pass the audit', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Añadir', exact: true }).click();
+  await page.getByRole('button', { name: 'Guardar', exact: true }).click();
   await expect(page.getByText('Este campo es obligatorio.')).toBeVisible();
   await audit(page);
+  await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
   await page.getByRole('button', { name: 'Quitar Mi tienda', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('«Mi tienda»');
   await audit(page);
@@ -37,8 +39,10 @@ test('AC20 the form errors and the confirmation pass the audit', async ({ page }
 
 test('AC20 adds, hides, removes and restores with the keyboard', async ({ page }) => {
   await open(page);
+  await page.getByRole('button', { name: 'Añadir', exact: true }).focus();
+  await page.keyboard.press('Enter');
   const url = page.getByRole('textbox', { name: 'Enlace', exact: true });
-  await url.focus();
+  await expect(url).toBeFocused();
   await page.keyboard.type('https://teclado.test/');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('link', { name: /^teclado\.test/ })).toBeVisible();

@@ -60,6 +60,20 @@
   background: var(--color-surface);
 }
 
+@mixin round-button {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  font-size: 1rem;
+  border: 1px solid var(--color-control);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: inherit;
+  cursor: pointer;
+}
+
 @mixin muted-small {
   color: var(--color-muted);
   font-size: var(--font-size-small);

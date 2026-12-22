@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Announcer } from '@shared/services/announcer/announcer';
+import { stubShowModal } from '@testing/dialog';
 import { provideTestTranslate } from '@testing/translate';
 import { NewsEditor } from '../news-editor';
 import { NewsForm } from './news-form';
@@ -9,6 +10,7 @@ describe('NewsForm', () => {
     ['saved', [['saved']]],
     ['failed', []],
   ])('AC6 AC7 announces only a successful addition (%s)', async (result, calls) => {
+    stubShowModal();
     const editor = { add: () => result, takenUrls: () => [] };
     TestBed.configureTestingModule({
       providers: [provideTestTranslate(), { provide: NewsEditor, useValue: editor }],

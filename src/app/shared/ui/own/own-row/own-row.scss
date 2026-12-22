@@ -1,0 +1,37 @@
+@use 'mixins';
+@use 'variables';
+
+:host {
+  @include mixins.flex($gap: var(--space-small) var(--space-medium), $align: center);
+
+  padding-block: var(--space-compact);
+  border-bottom: variables.$border-line;
+}
+
+.own-row__body {
+  @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
+
+  flex: 1;
+  min-width: 0;
+}
+
+.own-row__name {
+  flex: 1 1 8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.own-row__origin {
+  @include mixins.muted-small;
+
+  padding: 0.125rem var(--space-small);
+  border: variables.$border-line;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.own-row__action {
+  @include mixins.round-button;
+
+  flex: none;
+}

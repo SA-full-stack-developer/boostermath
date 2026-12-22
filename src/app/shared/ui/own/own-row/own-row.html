@@ -1,0 +1,21 @@
+<ng-content select="[appOwnLead]" />
+<span class="own-row__body">
+  <span class="own-row__name"><ng-content /></span>
+  <span class="own-row__origin">
+    @if (isOwn()) {
+      {{ 'common.own.own' | translate }}
+    } @else {
+      {{ 'common.own.catalog' | translate }}
+    }
+  </span>
+</span>
+<button
+  type="button"
+  class="own-row__action"
+  [attr.aria-label]="
+    (isOwn() ? ('common.own.remove' | translate) : ('common.own.hide' | translate)) + ' ' + name()
+  "
+  (click)="page.pending.set({ key: key(), name: name(), isOwn: isOwn() })"
+>
+  <app-icon [name]="isOwn() ? 'trash-2' : 'x'" />
+</button>

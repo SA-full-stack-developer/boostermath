@@ -14,10 +14,15 @@ const siteKey = ({ url }: Site) => url;
 
 const domain = (href: string) => new URL(href).hostname.replace(/^www\./, '');
 
+export const initial = (name: string) =>
+  [...(name.match(/[\p{L}\p{N}]/u)?.[0] ?? name).toUpperCase()][0] ?? '';
+
 const toItems = (sites: readonly Site[], isOwn: boolean) =>
   sites.flatMap(({ name, url }) => {
     const href = parseWebLink(url);
-    return href ? [{ key: url, name: name.trim() || domain(href), url: href, isOwn }] : [];
+    if (!href) return [];
+    const shown = name.trim() || domain(href);
+    return [{ key: url, name: shown, url: href, initial: initial(shown), isOwn }];
   });
 
 export const visibleSites = (catalog: CatalogSites, saved: News) => [

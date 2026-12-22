@@ -33,6 +33,13 @@ export const WINDOWS = {
       en: ['Product', 'Price', 'Details', 'Extras', 'Card preview'],
     },
   },
+  news: {
+    open: async (page: Page, language: Language) => {
+      await open(page, '/news');
+      await button(page, language === 'es' ? 'Añadir' : 'Add').click();
+    },
+    groups: { es: ['Web'], en: ['Site'] },
+  },
   copy: {
     open: async (page: Page, language: Language) => {
       await open(page, CATALOG_PAGE);
