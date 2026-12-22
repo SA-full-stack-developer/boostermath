@@ -150,7 +150,7 @@ test('AC16 shows the old calendar entries and sites and keeps the hidden ones', 
   await page.goto('/calendar');
   await waitUntilDone(page);
   const rows = page.getByRole('main').getByRole('listitem');
-  await expect(rows).toHaveText([/Dominio Delta.*Catálogo/, /Recoger reserva.*Tuya/]);
+  await expect(rows).toHaveText([/Dominio Delta.*Catálogo/, /Recoger reserva.*Propia/]);
   await (await navLink(page, 'Noticias')).click();
-  await expect(rows).toHaveText([/Pokeguardian.*Catálogo/, /Mi tienda.*Tuya/]);
+  await expect(rows).toHaveText([/Pokeguardian.*Catálogo/, /Mi tienda.*Propia/]);
 });

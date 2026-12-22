@@ -31,8 +31,10 @@ test('AC20 a chosen day, the form errors and the confirmation pass the audit', a
   await open(page);
   await page.getByRole('button', { name: /^viernes, 6 de noviembre/ }).click();
   await button(page, 'Añadir').click();
+  await button(page, 'Guardar').click();
   await expect(page.getByText('Este campo es obligatorio.')).toBeVisible();
   await audit(page);
+  await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
   await button(page, 'Ocultar Dominio Delta').click();
   await expect(dialog(page)).toContainText('«Dominio Delta»');
   await audit(page);
@@ -58,7 +60,7 @@ test('AC20 moves, chooses, adds, hides and removes with the keyboard', async ({ 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: /^sábado, 7 de noviembre/ })).toBeFocused();
   await press('Ver todo el mes');
-
+  await press('Añadir');
   await page.getByRole('textbox', { name: 'Título' }).focus();
   await page.keyboard.type('Teclado');
   await page.keyboard.press('Enter');
@@ -76,8 +78,8 @@ test('AC20 moves, chooses, adds, hides and removes with the keyboard', async ({ 
   await expect(dialog(page)).toHaveCount(0);
   await expect(button(page, 'Quitar Recoger reserva')).toBeFocused();
 
-  await page.getByLabel('Fecha', { exact: true }).focus();
-  await tabTo('Restaurar entradas ocultas (2)', 'Shift+Tab');
+  await button(page, 'Quitar Recoger reserva').focus();
+  await tabTo('Restaurar entradas ocultas (2)');
   await page.keyboard.press('Enter');
   await expect(button(page, 'Ocultar Caja especial')).toBeVisible();
 });

@@ -89,6 +89,7 @@ actualizado: 2026-12-13
 | ADR-069 | Nombre corto opcional del catálogo (`shortName`) para los sobres de la portada | aprobada |
 | ADR-070 | Apertura del sobre en un `<dialog>` con entrada propia en el historial, reparto avisado en memoria y ajuste «Sin animaciones» en `boostermath.v2.motion` | aceptada |
 | ADR-071 | Barra de acciones fija y secciones compartidas en los formularios, ventana ajustada a `visualViewport` y carta en modo estático para la vista previa | aceptada |
+| ADR-072 | Listas propias: formulario en la ventana de 5a, cabecera y fila compartidas y plegado con `<details>` | aceptada |
 
 ---
 
@@ -1248,6 +1249,24 @@ actualizado: 2026-12-13
 **Consecuencias:** un formulario nuevo en ventana tiene la barra sin hacer nada. `FormActions` tiene que ir dentro de un `<form>`. `ProductItem` tiene dos modos; si aparece un tercer uso, se extrae el anverso. El ajuste al teclado está comprobado con una simulación en Chromium; falta un móvil real: se prueba con teclado real al final, con la PR abierta, sin pausa antes. El hallazgo en línea lleva su propia fila (`isInline`) y no la barra fija; la barra es el elemento `form-actions__bar` del bloque global `form-actions`.
 
 **Alternativas:** pie de la ventana fuera del `<form>` con `form="id"` (ids y cambios en todas las plantillas); `interactive-widget=resizes-content` (iOS lo ignora y mueve la barra de pestañas); motor genérico de formularios (contra arquitectura §3.1); componente nuevo para el anverso (mueve unas 330 líneas de una carta recién integrada); tipos editables en la página (cambia el texto publicado).
+
+---
+
+## ADR-072 — Listas propias: formulario en la ventana de 5a, cabecera y fila compartidas y plegado con `<details>`
+
+**Estado:** aceptada (2026-12-22), aprobada por el usuario con el [plan](plans/visual-review-lists.md) de `visual-review-lists`.
+
+**Contexto:** la [spec](specs/visual-review-lists.md) pide que calendario y noticias añadan en la ventana de 5a, con filas compactas, recuento por día y listas de tres entradas con el resto a un toque.
+
+**Decisión:**
+- `CalendarForm` y `NewsForm` usan `FormModal`, `FormSection`, `FormActions` y `SaveOutcome.save`. Desaparece `OwnForm`.
+- `shared/ui/own` queda con `OwnPage`, `OwnHeading` (título y «+ Añadir») y `OwnRow` (fila con hueco inicial, nombre, origen y botón de icono). Desaparecen `OwnActions` y el bloque global `.own-list`.
+- El resto de las entradas de un día va en un `<details>` tras las tres primeras, sin estado en TypeScript.
+- La cifra de la insignia se pinta con `content: attr(data-count)` y convive con los puntos de color.
+
+**Consecuencias:** «Ver menos» queda tras la tercera fila. El borrador del formulario se pierde al cerrar, como en las demás ventanas. Dentro de cada día van primero las entradas propias, para que la recién añadida no quede plegada. Al guardar desde «Añadir una web» con noticias vacía, el foco va al título de la página (regla de la app, ADR-061).
+
+**Alternativas:** botón al final con `aria-expanded` (hay que mover el foco y la página salta al plegar); insignia como texto dentro del botón del día (axe falla por `label-content-name-mismatch`); insignia en lugar de los puntos (se pierde el color de cada entrada en el mes).
 
 ---
 

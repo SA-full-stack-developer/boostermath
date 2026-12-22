@@ -63,9 +63,14 @@ const confirm = async (page: Page, opener: string, name: string) => {
   await dialog(page).getByRole('button', { name, exact: true }).click();
   await expect(dialog(page)).toHaveCount(0);
 };
-const addSite = async (page: Page, url: string, link = 'Enlace', add = 'Añadir') => {
-  await page.getByRole('textbox', { name: link, exact: true }).fill(url);
+const addSite = async (
+  page: Page,
+  url: string,
+  [link, add, save] = ['Enlace', 'Añadir', 'Guardar'],
+) => {
   await button(page, add).click();
+  await page.getByRole('textbox', { name: link, exact: true }).fill(url);
+  await button(page, save).click();
   await expect(
     page
       .getByRole('main')
@@ -134,15 +139,16 @@ test('AC6 announces a saved exchange rate inside the tools panel', async ({ page
 
 test('AC6 announces in English', async ({ page }) => {
   await openSeeded(page, '/news', { 'boostermath.v2.language': 'en' });
-  await addSite(page, 'https://one.test/', 'Link', 'Add');
+  await addSite(page, 'https://one.test/', ['Link', 'Add', 'Save']);
   await expectHeard(page, ['Saved']);
 });
 
 test('AC7 announces the error and no confirmation when adding fails', async ({ page }) => {
   await open(page, '/news');
   await breakStorage(page);
-  await page.getByRole('textbox', { name: 'Enlace', exact: true }).fill('https://one.test/');
   await button(page, 'Añadir').click();
+  await page.getByRole('textbox', { name: 'Enlace', exact: true }).fill('https://one.test/');
+  await button(page, 'Guardar').click();
   await expect(page.getByRole('status').filter({ hasText: SAVE_FAILED })).toBeVisible();
   await settle(page);
   expect(await heard(page)).toEqual([]);

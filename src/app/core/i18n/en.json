@@ -880,10 +880,15 @@
       "all": "Show the whole month",
       "emptyMonth": "There are no entries this month.",
       "emptyDay": "There are no entries this day.",
-      "restore": "Restore hidden entries ({{count}})"
+      "restore": "Restore hidden entries ({{count}})",
+      "more": "Show {{count}} more",
+      "moreOne": "Show one more",
+      "less": "Show less"
     },
     "form": {
       "heading": "Add an entry",
+      "sectionEntry": "Entry",
+      "sectionLook": "Look",
       "date": "Date",
       "title": "Title",
       "color": "Colour",
@@ -904,10 +909,12 @@
       "emptyAction": "Add a site"
     },
     "list": {
+      "heading": "Sites",
       "restore": "Restore hidden sites ({{count}})"
     },
     "form": {
       "heading": "Add a site",
+      "sectionSite": "Site",
       "url": "Link",
       "name": "Name (optional)",
       "invalidLink": "Enter a full link starting with http:// or https://.",

@@ -65,7 +65,7 @@
     "own": {
       "localOnly": "Lo que añadas u ocultes se guarda solo en este navegador.",
       "catalog": "Catálogo",
-      "own": "Tuya",
+      "own": "Propia",
       "hide": "Ocultar",
       "remove": "Quitar",
       "add": "Añadir",
@@ -883,10 +883,15 @@
       "all": "Ver todo el mes",
       "emptyMonth": "No hay entradas este mes.",
       "emptyDay": "No hay entradas este día.",
-      "restore": "Restaurar entradas ocultas ({{count}})"
+      "restore": "Restaurar entradas ocultas ({{count}})",
+      "more": "Ver las {{count}} restantes",
+      "moreOne": "Ver la restante",
+      "less": "Ver menos"
     },
     "form": {
       "heading": "Añadir entrada",
+      "sectionEntry": "Entrada",
+      "sectionLook": "Aspecto",
       "date": "Fecha",
       "title": "Título",
       "color": "Color",
@@ -907,10 +912,12 @@
       "emptyAction": "Añadir una web"
     },
     "list": {
+      "heading": "Webs",
       "restore": "Restaurar webs ocultas ({{count}})"
     },
     "form": {
       "heading": "Añadir web",
+      "sectionSite": "Web",
       "url": "Enlace",
       "name": "Nombre (opcional)",
       "invalidLink": "Escribe un enlace completo que empiece por http:// o https://.",

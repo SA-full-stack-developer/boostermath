@@ -2,6 +2,7 @@ import {
   addEntry,
   catalogKey,
   dayColors,
+  groupByDay,
   hiddenCount,
   hideEntry,
   inMonth,
@@ -109,5 +110,27 @@ describe('calendar', () => {
 
   it('keeps a hexadecimal color', () => {
     expect(safeColor('#AbCdEf')).toBe('#AbCdEf');
+  });
+
+  it('AC11 groups by day in the order received, own entries first and the last added on top', () => {
+    const catalog = [
+      { date: '2026-11-06', title: 'First', color: '#ff0000' },
+      { date: '2026-11-06', title: 'Second', color: '#ff0000' },
+      { date: '2026-11-07', title: 'Alone', color: '#ff0000' },
+    ];
+    const saved = {
+      mine: [
+        { id: 'm1', date: '2026-11-06', title: 'Early', color: '#00ff00' },
+        { id: 'm2', date: '2026-11-06', title: 'Late', color: '#00ff00' },
+      ],
+      hidden: [],
+    };
+    const items = visibleEntries(catalog, saved);
+    const groups = groupByDay(items);
+    expect(groups.map(({ date }) => date)).toEqual(['2026-11-06', '2026-11-07']);
+    expect(titles(groups[0].entries)).toEqual(['Late', 'Early', 'First', 'Second']);
+    expect(titles(groups[1].entries)).toEqual(['Alone']);
+    expect(groups.flatMap(({ entries }) => entries)).toHaveLength(items.length);
+    expect(groupByDay([])).toEqual([]);
   });
 });

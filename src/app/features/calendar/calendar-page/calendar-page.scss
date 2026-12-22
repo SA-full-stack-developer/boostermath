@@ -1,8 +1,14 @@
 @use 'mixins';
 @use 'variables';
 
+$grid-width: calc(7 * (var(--control-height) + 1.5px));
+
 .calendar-page__bar {
   @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
+}
+
+.calendar-page__step {
+  min-width: var(--control-height);
 }
 
 .calendar-page__month {
@@ -13,8 +19,9 @@
 }
 
 .calendar-page__grid {
-  width: 100%;
+  width: max(100%, #{$grid-width});
   margin-block: var(--space-medium);
+  margin-inline: calc((100% - max(100%, #{$grid-width})) / 2);
   border-collapse: collapse;
   table-layout: fixed;
 }
@@ -61,27 +68,34 @@
   font-size: 0.75rem;
 }
 
-.calendar-page__dots {
-  @include mixins.flex($gap: 0.15rem, $justify: center, $wrap: true);
+.calendar-page__marks {
+  @include mixins.flex($gap: 0.15rem, $align: center, $justify: center, $wrap: true);
 
   min-height: var(--space-small);
 }
 
-.calendar-page__dot {
-  width: var(--space-small);
-  height: var(--space-small);
-  border: 1px solid var(--color-control);
-  border-radius: 50%;
-}
+.calendar-page__badge {
+  font-size: var(--font-size-small);
 
-.calendar-page__date {
-  @include mixins.muted-small;
-}
+  min-width: 1.1em;
+  padding-inline: 0.2em;
+  border-radius: var(--radius);
+  background: var(--color-brand-text);
+  color: var(--color-background);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-align: center;
 
-.calendar-page__heading {
-  font-size: var(--font-size-subtitle);
-
-  &::first-letter {
-    text-transform: uppercase;
+  &::after {
+    content: attr(data-count);
   }
+}
+
+.calendar-page__dot {
+  @include mixins.color-dot;
+}
+
+.calendar-page__day-title {
+  margin-block: var(--space-medium) 0;
+  font-size: var(--font-size-subtitle);
 }

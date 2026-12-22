@@ -1,0 +1,38 @@
+<ul class="calendar-day__list">
+  @for (entry of shown(); track entry.isOwn + ' ' + entry.key) {
+    <ng-container *ngTemplateOutlet="row; context: { $implicit: entry }" />
+  }
+</ul>
+@if (rest().length) {
+  <details class="calendar-day__more">
+    <summary class="calendar-day__toggle">
+      <span class="calendar-day__open">
+        {{
+          rest().length > 1
+            ? ('calendar.list.more' | translate: { count: rest().length })
+            : ('calendar.list.moreOne' | translate)
+        }}
+        <span aria-hidden="true">&#x203A;</span>
+      </span>
+      <span class="calendar-day__close">{{ 'calendar.list.less' | translate }}</span>
+    </summary>
+    <ul class="calendar-day__list">
+      @for (entry of rest(); track entry.isOwn + ' ' + entry.key) {
+        <ng-container *ngTemplateOutlet="row; context: { $implicit: entry }" />
+      }
+    </ul>
+  </details>
+}
+<ng-template #row let-entry>
+  <li>
+    <app-own-row [key]="entry.key" [name]="entry.title" [isOwn]="entry.isOwn">
+      <span
+        appOwnLead
+        class="calendar-day__dot"
+        aria-hidden="true"
+        [style.background-color]="entry.color"
+      ></span>
+      {{ entry.title }}
+    </app-own-row>
+  </li>
+</ng-template>

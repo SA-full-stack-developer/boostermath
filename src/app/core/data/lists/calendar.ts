@@ -67,6 +67,18 @@ export const inMonth = (items: readonly CalendarItem[], { year, month }: Month) 
 export const onDay = (items: readonly CalendarItem[], day: string) =>
   items.filter(({ date }) => date === day);
 
+export const groupByDay = (items: readonly CalendarItem[]) => {
+  const days = new Map<string, CalendarItem[]>();
+  for (const item of items) days.set(item.date, [...(days.get(item.date) ?? []), item]);
+  return [...days].map(([date, entries]) => ({
+    date,
+    entries: [
+      ...entries.filter(({ isOwn }) => isOwn).reverse(),
+      ...entries.filter(({ isOwn }) => !isOwn),
+    ],
+  }));
+};
+
 export const dayColors = (items: readonly CalendarItem[], day: string) => [
   ...new Set(onDay(items, day).map(({ color }) => color)),
 ];

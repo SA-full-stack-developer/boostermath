@@ -5,29 +5,38 @@
   [restoreLabel]="'news.list.restore' | translate: { count: editor.hiddenCount() }"
   [hasFailed]="catalogStore.hasNewsFailed"
 >
-  <ul class="own-list">
+  <app-own-heading [heading]="'news.list.heading' | translate" (added)="isAdding.set(true)" />
+  <ul class="news-page__list">
     @for (site of editor.sites(); track site.isOwn + ' ' + site.key) {
-      @let nameId = 'news-site-' + $index;
-      <li class="own-list__item">
-        <a class="own-list__main" target="_blank" rel="noopener noreferrer" [href]="site.url">
-          <span [id]="nameId">{{ site.name }}</span>
-          {{ 'common.newTab' | translate }}
-        </a>
-        <app-own-actions
-          [key]="site.key"
-          [name]="site.name"
-          [nameId]="nameId"
-          [isOwn]="site.isOwn"
-        />
+      <li>
+        <app-own-row [key]="site.key" [name]="site.name" [isOwn]="site.isOwn">
+          <span appOwnLead class="news-page__initial" aria-hidden="true">{{ site.initial }}</span>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            [href]="site.url"
+            [attr.aria-label]="site.name + ' ' + ('common.newTab' | translate)"
+            ><span>{{ site.name }}</span
+            ><span class="news-page__arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></a
+          >
+        </app-own-row>
       </li>
     }
   </ul>
   @if (!editor.sites().length && !catalogStore.isLoading()) {
     <app-empty-state [message]="'news.page.empty' | translate" [steps]="texts().emptySteps">
-      <button type="button" class="button button--primary" (click)="newsForm.focus()">
+      <button type="button" class="button button--primary" (click)="isAdding.set(true)">
         {{ 'news.page.emptyAction' | translate }}
       </button>
     </app-empty-state>
   }
-  <app-news-form #newsForm appOwnForm />
+  @defer (when isAdding(); prefetch on idle) {
+    @if (isAdding()) {
+      <app-news-form (closed)="isAdding.set(false)" />
+    }
+  } @error {
+    @if (isAdding()) {
+      <app-load-error-dialog (closed)="isAdding.set(false)" />
+    }
+  }
 </app-own-page>
