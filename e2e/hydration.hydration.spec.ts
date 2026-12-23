@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { collectHydrationErrors, prerenderedRoutes } from './support/hydration';
+import {
+  blockExternalRequests,
+  collectHydrationErrors,
+  prerenderedRoutes,
+} from './support/hydration';
 import { LANGUAGE_KEY } from './support/visual';
 
 const LANGUAGES = ['es', 'en'] as const;
@@ -16,6 +20,7 @@ test.describe('hydration of the prerendered pages', () => {
     for (const route of prerenderedRoutes()) {
       test(`${route} hydrates without errors in ${language}`, async ({ page }) => {
         const errors = collectHydrationErrors(page);
+        await blockExternalRequests(page);
         await page.addInitScript(
           ([key, value]) => localStorage.setItem(key, JSON.stringify({ v: 1, data: value })),
           [LANGUAGE_KEY, language] as const,
@@ -44,6 +49,7 @@ test.describe('hydration of the prerendered pages', () => {
 
   test('a changed heading in the prerendered page is detected', async ({ page }) => {
     const errors = collectHydrationErrors(page);
+    await blockExternalRequests(page);
     await page.route('**/', async (route) => {
       const response = await route.fetch();
       const body = (await response.text()).replace(/<h1/, '<h2').replace(/<\/h1>/, '</h2>');
@@ -52,5 +58,18 @@ test.describe('hydration of the prerendered pages', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     expect(errors.join('\n')).toContain('NG0500');
+  });
+
+  test('a third-party host that never answers does not stall the page', async ({ page }) => {
+    const host = 'https://unreachable.example.test/';
+    await page.route(`${host}**`, () => undefined);
+    await blockExternalRequests(page);
+    await page.goto('/');
+    await page.evaluate((src) => {
+      const image = document.createElement('img');
+      image.src = src;
+      document.body.append(image);
+    }, `${host}product.png`);
+    await page.waitForLoadState('networkidle', { timeout: 5000 });
   });
 });

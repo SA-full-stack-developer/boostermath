@@ -20,3 +20,9 @@ export const collectHydrationErrors = (page: Page) => {
   page.on('pageerror', (error) => keep(error.message));
   return errors;
 };
+
+export const blockExternalRequests = (page: Page) =>
+  page.route(
+    (url) => url.port !== String(HYDRATION_PORT),
+    (route) => route.abort(),
+  );
