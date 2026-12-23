@@ -300,7 +300,7 @@ actualizado: 2026-12-12
 
 > Pedida el 2026-12-21, al subir el aviso del paquete inicial de 500 a 505 kB en la entrega 4b. Va antes de dar la app por terminada.
 
-- [ ] Medir el paquete inicial y las imágenes; pasar a WebP las que pesen de más y recortar código para volver a 500 kB o menos `[ADAPTAR]`
+- [x] Medir el paquete inicial y recortar código para volver a 500 kB o menos `[ADAPTAR]`: de 504,56 a 467,72 kB sin comprimir (inglés y migración antigua bajo demanda, ADR-074); aviso de `angular.json` bajado de 505 a 500 kB. Informe en `verifications/initial-bundle-2026-12-23.md`. Imágenes a WebP: queda aparte.
 
 ### 1.15 PWA y entrega
 

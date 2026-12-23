@@ -3,7 +3,7 @@ import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { viewExpansions } from '@core/data/library/library-view';
 import { PUBLISHED_RATES, RATES, effectiveRates } from '@core/data/rates/rates';
 import { CALENDAR, LIBRARY, NEWS, expansionDefinition } from '@core/data/user/user-data';
-import { LEGACY_PREFIX } from '@core/migration/legacy-data';
+import { LEGACY_PREFIX } from '@core/migration/legacy-prefix';
 import { StorageService } from '@core/storage/storage.service';
 import { StoredDefinition, decode, encode } from '@core/storage/stored-data';
 import { localDay } from '@core/utils/day';

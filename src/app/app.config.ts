@@ -14,13 +14,12 @@ import {
   withInMemoryScrolling,
   withViewTransitions,
 } from '@angular/router';
-import { DictionaryLoader } from '@core/i18n/dictionary-loader';
 import { LanguageService } from '@core/i18n/language.service';
+import { provideSpanishTranslate } from '@core/i18n/provide-spanish-translate';
 import { MotionService } from '@core/motion/motion.service';
 import { StartupService } from '@core/startup/startup.service';
 import { ThemeService } from '@core/theme/theme.service';
 import { InputModality } from '@shared/services/input-modality/input-modality';
-import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -44,14 +43,15 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideClientHydration(),
-    provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) }),
+    provideSpanishTranslate(),
     provideAppInitializer(() => {
-      inject(LanguageService);
+      const language = inject(LanguageService);
       inject(ThemeService);
       inject(MotionService);
       inject(InputModality);
       inject(StartupService).start();
       inject(ViewportScroller).setOffset([0, 16]);
+      return language.start();
     }),
   ],
 };

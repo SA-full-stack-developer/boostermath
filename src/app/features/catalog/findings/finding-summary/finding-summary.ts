@@ -30,12 +30,12 @@ export class FindingSummary {
   readonly findings = input.required<readonly FindingEntry[]>();
   readonly opened = output();
 
-  private readonly _language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
 
   protected readonly lines = computed(() => {
     const product = this.product();
     const settings = this.settings();
-    const language = this._language();
+    const dictionary = this._dictionary();
     return this.findings()
       .slice(0, VISIBLE_LINES)
       .map(({ index, finding }) => {
@@ -46,7 +46,7 @@ export class FindingSummary {
           price: finding.price,
           isAvailable: finding.isAvailable,
           verdict,
-          verdictText: verdict && translateKey(language, VERDICT_KEYS[verdict]),
+          verdictText: verdict && translateKey(dictionary, VERDICT_KEYS[verdict]),
         };
       });
   });

@@ -118,7 +118,7 @@ describe('DataEditor', () => {
       'Noticias',
       'Tipos de cambio',
     ]);
-    TestBed.inject(LanguageService).use('en');
+    await TestBed.inject(LanguageService).use('en');
     expect(editor.missing()).toEqual([
       'Games, expansions and edits',
       'Calendar',

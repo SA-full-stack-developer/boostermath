@@ -23,7 +23,7 @@ export class ProductBack {
   readonly action = output<ProductAction>();
   readonly priorityChange = output<PriorityChange>();
 
-  private readonly _language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
 
   protected readonly isExtrasOpen = signal(false);
   protected readonly extras = computed(() => {
@@ -39,29 +39,33 @@ export class ProductBack {
   });
   protected readonly actions = computed(() => {
     const isOwn = this.isOwn();
-    const language = this._language();
+    const dictionary = this._dictionary();
     return [
-      { action: 'edit', label: translateKey(language, 'catalog.edit.product.edit'), isShown: true },
+      {
+        action: 'edit',
+        label: translateKey(dictionary, 'catalog.edit.product.edit'),
+        isShown: true,
+      },
       {
         action: 'photo',
-        label: translateKey(language, 'catalog.edit.product.photo'),
+        label: translateKey(dictionary, 'catalog.edit.product.photo'),
         isShown: true,
       },
       {
         action: 'notes',
-        label: translateKey(language, 'catalog.edit.product.editNotes'),
+        label: translateKey(dictionary, 'catalog.edit.product.editNotes'),
         isShown: true,
       },
-      { action: 'copy', label: translateKey(language, 'catalog.transfer.copy'), isShown: true },
-      { action: 'move', label: translateKey(language, 'catalog.transfer.move'), isShown: isOwn },
+      { action: 'copy', label: translateKey(dictionary, 'catalog.transfer.copy'), isShown: true },
+      { action: 'move', label: translateKey(dictionary, 'catalog.transfer.move'), isShown: isOwn },
       {
         action: 'restore',
-        label: translateKey(language, 'catalog.edit.product.restore'),
+        label: translateKey(dictionary, 'catalog.edit.product.restore'),
         isShown: this.isEdited(),
       },
       {
         action: 'remove',
-        label: translateKey(language, 'catalog.edit.product.delete'),
+        label: translateKey(dictionary, 'catalog.edit.product.delete'),
         isShown: isOwn,
       },
     ] as const;

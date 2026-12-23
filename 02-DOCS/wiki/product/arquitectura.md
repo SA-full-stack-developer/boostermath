@@ -241,7 +241,9 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 ## 8. i18n
 
-- `@ngx-translate/core`, con los diccionarios incluidos en la compilación (ADR-027).
+- `@ngx-translate/core` (ADR-027). Solo `es.json` va en el paquete inicial; `en.json` es un trozo aparte que `DictionaryLoader` carga con `import()` cuando el inglés es el idioma activo o se elige (ADR-074).
+- Si la carga del inglés falla o no responde en 5 s, la app sigue en el idioma que tenía y muestra un aviso bilingüe; la siguiente apertura lo reintenta.
+- La migración de datos antiguos (`LegacyMigrator`) también se carga bajo demanda, con `injectAsync`, y solo si hay claves antiguas pendientes (ADR-074).
 - `src/app/core/i18n/es.json` y `en.json`; claves idénticas.
 - Bloques por feature: `<feature>.page`, `.form`, `.filter`, `.alerts`, `.errors`.
 - Comunes en `common.*`.

@@ -38,9 +38,9 @@ describe('Announcer', () => {
     ['deleted', 'Deleted'],
     ['hidden', 'Hidden'],
     ['restored', 'Restored'],
-  ] as const)('AC6 announces %s in the language of that moment', (kind, text) => {
+  ] as const)('AC6 announces %s in the language of that moment', async (kind, text) => {
     const { announcer, language } = setup();
-    language.use('en');
+    await language.use('en');
     announcer.announce(kind);
     vi.runAllTimers();
     expect(announcer.message()).toBe(text);

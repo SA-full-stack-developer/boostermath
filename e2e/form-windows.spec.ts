@@ -231,6 +231,7 @@ for (const language of Object.keys(LANGUAGES) as Language[]) {
       if (language === 'en') {
         await open(page, '/');
         await chooseLanguage(page, 'en');
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       }
       await show(page, language);
       const modal = dialog(page);

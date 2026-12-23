@@ -65,12 +65,12 @@ export class ProductEditForm {
       .products.filter((product) => product.id !== id)
       .map(({ name }) => name);
   });
-  private readonly _language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
   protected readonly preview = computed(() =>
     toPreview(
       this.model(),
       this.product(),
-      translateKey(this._language(), 'catalog.edit.product.previewName'),
+      translateKey(this._dictionary(), 'catalog.edit.product.previewName'),
     ),
   );
   protected readonly outcome = new SaveOutcome();

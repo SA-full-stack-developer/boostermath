@@ -9,12 +9,13 @@ import { InputModality } from '../../../services/input-modality/input-modality';
 import { SaveResult } from '../../form/save-notice/save-notice';
 import { OwnPage } from './own-page';
 import { stubShowModal } from '@testing/dialog';
+import { DICTIONARIES } from '@testing/dictionaries';
 
 describe('OwnPage', () => {
   const setup = async (hiddenCount = 1) => {
     stubShowModal();
     const hasFailed = signal(false);
-    const language = signal('es');
+    const dictionary = signal(DICTIONARIES.es);
     const reload = vi.fn(async () => hasFailed.set(false));
     const hide = vi.fn();
     const commits = {
@@ -26,7 +27,7 @@ describe('OwnPage', () => {
       providers: [
         provideTranslateService(),
         { provide: CatalogStore, useValue: { reload } },
-        { provide: LanguageService, useValue: { language } },
+        { provide: LanguageService, useValue: { dictionary } },
         { provide: SeoService, useValue: { hide } },
       ],
     });
@@ -58,7 +59,6 @@ describe('OwnPage', () => {
       settle,
       commits,
       hasFailed,
-      language,
       reload,
       hide,
       focus,
@@ -66,18 +66,9 @@ describe('OwnPage', () => {
     };
   };
 
-  it('hides the page from search engines with its own title and language', async () => {
-    const { hide, language, fixture } = await setup();
-    expect(hide).toHaveBeenLastCalledWith({
-      texts: { title: 'Mis juegos | BoosterMath' },
-      language: 'es',
-    });
-    language.set('en');
-    await fixture.whenStable();
-    expect(hide).toHaveBeenLastCalledWith({
-      texts: { title: 'Mis juegos | BoosterMath' },
-      language: 'en',
-    });
+  it('hides the page from search engines with its own title', async () => {
+    const { hide } = await setup();
+    expect(hide).toHaveBeenLastCalledWith({ texts: { title: 'Mis juegos | BoosterMath' } });
   });
 
   it('offers to restore only when something is hidden', async () => {

@@ -1,14 +1,13 @@
-import { DICTIONARIES } from '@core/i18n/dictionaries';
-import { Language } from '@core/i18n/language';
+import { Dictionary } from '@core/i18n/dictionaries';
 import { SITE_PAGES, SitePageGroup, SitePageKey } from './site-pages';
 
-export const pageLinks = (language: Language, pages = SITE_PAGES) => {
-  const labels: Partial<Record<SitePageKey, string>> = DICTIONARIES[language].common.footer;
+export const pageLinks = (dictionary: Dictionary, pages = SITE_PAGES) => {
+  const labels: Partial<Record<SitePageKey, string>> = dictionary.common.footer;
   return pages.map(({ key, path }) => ({ path: `/${path}`, label: labels[key] }));
 };
 
-export const footerGroups = (language: Language) => {
-  const { common } = DICTIONARIES[language];
+export const footerGroups = (dictionary: Dictionary) => {
+  const { common } = dictionary;
   const labels: Record<SitePageGroup, string> = {
     tools: common.tools,
     info: common.footer.label,
@@ -18,7 +17,7 @@ export const footerGroups = (language: Language) => {
     key,
     label: labels[key],
     links: pageLinks(
-      language,
+      dictionary,
       SITE_PAGES.filter(({ group }) => group === key),
     ),
   }));

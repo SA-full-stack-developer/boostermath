@@ -1,13 +1,9 @@
 import { isRecord } from '@core/utils/type-guards';
-import { DICTIONARIES } from './dictionaries';
-import { Language } from './language';
+import { Dictionary } from './dictionaries';
 
-export const translateKey = (language: Language, key: string) => {
+export const translateKey = (dictionary: Dictionary, key: string) => {
   const text = key
     .split('.')
-    .reduce<unknown>(
-      (node, part) => (isRecord(node) ? node[part] : undefined),
-      DICTIONARIES[language],
-    );
+    .reduce<unknown>((node, part) => (isRecord(node) ? node[part] : undefined), dictionary);
   return typeof text === 'string' ? text : key;
 };

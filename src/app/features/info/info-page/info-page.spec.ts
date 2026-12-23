@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
+import { DICTIONARIES } from '@testing/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SitePageKey } from '@core/seo/site-pages';
 import { catalogOf, expansionOf } from '@testing/catalog-fixture';

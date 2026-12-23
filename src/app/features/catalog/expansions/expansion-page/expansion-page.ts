@@ -18,7 +18,6 @@ import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { splitObtained } from '@core/data/product/marks';
 import { productFacts } from '@core/data/product/product-filter';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { injectTexts } from '@core/i18n/inject-texts';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
@@ -86,6 +85,7 @@ export class ExpansionPage {
   readonly expansion = input.required<string>();
 
   protected readonly language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
   private readonly _catalog = inject(CatalogStore);
   private readonly _userData = inject(UserDataRepository);
   private readonly _seo = inject(SeoService);
@@ -213,17 +213,15 @@ export class ExpansionPage {
   private _describe() {
     const found = this.found();
     if (!found) return;
-    const language = this.language();
     const published = this.about();
     const game = this._catalog.source().games.find(({ id }) => id === published?.gameId);
     this._seo.describeEntry(`/juegos/${found.gameId}/${found.id}/`, found.isOwn, {
-      texts: DICTIONARIES[language].catalog.expansionMeta,
+      texts: this._dictionary().catalog.expansionMeta,
       params: {
         name: found.name.replace(SUBTITLE, ''),
         game: this.gameName(),
         count: found.products.length,
       },
-      language,
       data: published && game && expansionGraph(game, published),
     });
   }
