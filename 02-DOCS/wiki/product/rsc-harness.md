@@ -201,6 +201,8 @@ En la actualización de 4.2.3 a 4.2.4 (2026-12-09) volvió a instalarse `angular
 
 En la actualización de 4.2.4 a 4.2.8 (2026-12-16) volvió a instalarse `angular` y se desinstaló otra vez; el resto se conservó.
 
+En la actualización de 4.2.8 a 5.1.0 (2026-12-23) `angular` volvió a instalarse y `prune` la desinstaló sola; `check` salió sin diferencias y solo cambió `catalogVersion`. La 5.1.1 ya existe en npm. Versión instalada: 5.1.0.
+
 ## 6. Modelos y temperatura
 
 ### 6.1 Política por capacidad

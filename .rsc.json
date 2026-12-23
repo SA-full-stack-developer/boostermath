@@ -57,7 +57,7 @@
     "typescript-reviewer"
   ],
   "ownSkills": [],
-  "catalogVersion": "4.2.8",
+  "catalogVersion": "5.1.0",
   "tier": null,
   "optOuts": [
     "auto-update",
