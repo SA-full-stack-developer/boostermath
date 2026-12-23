@@ -24,6 +24,8 @@ Los cambios llegan a `develop` mediante una pull request. `main` conserva la web
 | O11 Código repetido | `npm run check:dup` | `jscpd` encuentra un bloque de 5 líneas o 50 tokens repetido en `src/app` o `src/styles.scss` (sin specs ni `testing/`) |
 | O12 Hidratación | `npm run check:hydration` | Angular avisa (`NG05xx`) de un desajuste de hidratación en una página prerenderizada, en español o en inglés |
 
+En GitHub, O6 y O7 son el resumen de cuatro trozos («O6 Recorridos trozo N/4», «O7 Accesibilidad trozo N/4»): el resumen falla si falla, se cancela o se salta cualquier trozo. Para lanzar un trozo en local: `npm run check:e2e -- --shard=2/4` (o `check:a11y`). Chromium se guarda en caché entre ejecuciones de una misma PR (clave: sistema y versión de Playwright); los paquetes del sistema se instalan siempre.
+
 O1 también falla si se anota un tipo de retorno que TypeScript ya infiere (Arquitectura §10.3). Si no puede inferirlo, se escribe.
 
 O1 también falla si una clase CSS no sigue BEM o no es del bloque de su componente ni de un bloque global, o si el estilo de un componente usa un selector por etiqueta (Arquitectura §10.11). Lo comprueban Stylelint y `tools/check-bem.mjs`.
