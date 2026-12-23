@@ -11,6 +11,7 @@
     "start": "ng serve",
     "preview": "node tools/preview-server.mjs",
     "build": "npm run check:build",
+    "check:audit": "npm audit --audit-level=high",
     "lint": "npm run check:style && npm run check:layers",
     "test": "npm run check:unit",
     "eval:harness": "node tools/run-evals.mjs",
