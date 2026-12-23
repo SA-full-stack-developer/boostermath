@@ -13,6 +13,7 @@ import { ToolsCalculator } from '../tools-calculator/tools-calculator';
   selector: 'app-calculator-page',
   imports: [RouterLink, TextSections, ToolsCalculator, TranslatePipe, UpdatedDate],
   templateUrl: './calculator-page.html',
+  styleUrl: './calculator-page.scss',
 })
 export class CalculatorPage {
   private readonly _language = inject(LanguageService).language;

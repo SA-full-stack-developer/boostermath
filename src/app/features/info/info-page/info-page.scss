@@ -1,0 +1,6 @@
+@use 'variables';
+
+.info-page__text {
+  max-width: variables.$reading-width;
+  margin-inline: auto;
+}

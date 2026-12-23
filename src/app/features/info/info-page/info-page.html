@@ -1,15 +1,20 @@
 <main>
   @let page = view();
-  <h1>{{ page.texts.title }}</h1>
-  <app-updated-date [date]="page.updated" />
-  <p>{{ page.texts.intro }}</p>
-  <app-text-sections [sections]="page.texts.sections" />
-  <h2>{{ 'common.seeAlso' | translate }}</h2>
-  <ul>
-    @for (link of page.related; track link.path) {
-      <li>
-        <a [routerLink]="link.path">{{ link.label }}</a>
-      </li>
+  <div class="info-page__text">
+    <h1>{{ page.texts.title }}</h1>
+    <app-updated-date [date]="page.updated" />
+    <p>{{ page.texts.intro }}</p>
+    @if (page.index.length) {
+      <app-page-index [entries]="page.index" />
     }
-  </ul>
+    <app-text-sections [sections]="page.texts.sections" [anchors]="page.anchors" />
+    <h2>{{ 'common.seeAlso' | translate }}</h2>
+    <ul>
+      @for (link of page.related; track link.path) {
+        <li>
+          <a [routerLink]="link.path">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+  </div>
 </main>

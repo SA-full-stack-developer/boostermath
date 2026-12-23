@@ -122,14 +122,14 @@ const introChecks = (document, name) => {
 export const introProblems = (file, document, name) =>
   problemsOf(file, introChecks(document, name));
 
-const checkSitePage = ({ path }) => {
+export const checkSitePage = ({ path }) => {
   const published = readPublished(`${path}/`);
   const { file, document, headings } = published;
   if (!document) return [`${file}: missing`];
   return problemsOf(file, [
     ...publicChecks(`${path}/`, published),
     [headings.length === 1 && headings[0], `has the headings ${JSON.stringify(headings)}`],
-    [document.querySelector('main > p')?.textContent.trim(), 'has no text in main'],
+    [document.querySelector('main p')?.textContent.trim(), 'has no text in main'],
   ]);
 };
 

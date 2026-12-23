@@ -81,6 +81,7 @@
     },
     "updated": "Actualizado el",
     "seeAlso": "Ver también",
+    "onThisPage": "En esta página",
     "footer": {
       "label": "Información",
       "nav": "Enlaces del sitio",
@@ -928,7 +929,9 @@
     "page": {
       "title": "Datos",
       "metaTitle": "Datos | BoosterMath",
-      "intro": "Tus datos solo están en este navegador. Exporta una copia para no perderlos."
+      "intro": "Tus datos solo están en este navegador. Exporta una copia para no perderlos.",
+      "backup": "Copia de seguridad",
+      "danger": "Zona delicada"
     },
     "export": {
       "all": "Exportar todo"
