@@ -299,7 +299,7 @@ describe('mergeBackup catalog products and settings', () => {
 describe('mergeBackup own products', () => {
   const local = (products: ExpansionData['products']) => snapshot({ base: dataOf({ products }) });
 
-  it('takes the own fields of the file and keeps everything else of the local product', () => {
+  it('AC4c takes the own fields of the file and keeps everything else of the local product', () => {
     const current = local({
       'base/own-caja': { own: OWN, isWished: true, priority: 2, notes: 'n', photo: PHOTO },
       'base/own-local': { own: { ...OWN, name: 'Local' }, hasExtras: false },
@@ -454,7 +454,7 @@ describe('mergeBackup library and lists', () => {
     });
   });
 
-  it('adds calendar and news entries and replaces only the currencies of the file', () => {
+  it('AC4d adds calendar and news entries and replaces only the currencies of the file', () => {
     const { next, summary } = merge(current, file);
 
     expect(next.calendar).toEqual(valid(file.calendar));
@@ -463,7 +463,7 @@ describe('mergeBackup library and lists', () => {
     expect(summary).toMatchObject({ hasCalendar: true, hasNews: true, currencies: ['JPY'] });
   });
 
-  it('adds nothing the second time and returns the same references', () => {
+  it('AC4b adds nothing the second time and returns the same references', () => {
     const rich = incoming({
       ...file,
       data: {

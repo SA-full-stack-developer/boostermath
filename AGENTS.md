@@ -131,6 +131,7 @@ Requiere Node 26.
 - `npm test`, `npm run lint`, `npm run build`.
 - `npm run check:fast`: estilo, capas, repetición, tipos y unitarios. Es el de cada tarea.
 - `npm run check:e2e`: recorridos en navegador (antes, una vez, `npx playwright install chromium`).
+- `npm run check:traceability`: cada criterio de aceptación de una spec debe aparecer en el título de algún test (`AC1`, `AC4b`...) y no se admiten `.skip`/`.only`. En observación en CI, fuera de `npm run check`.
 - `npm run check:perf`: Web Vitals con red y CPU limitadas en móvil. Manual: no va en CI ni en `npm run check` porque los tiempos dependen del entorno.
 - `npm run check:audit`: `npm audit --audit-level=high`. En observación en CI, fuera de `npm run check` hasta que se decida mantenerlo.
 - `npm run check`: las once comprobaciones. Detalle en `CONTRIBUTING.md`.

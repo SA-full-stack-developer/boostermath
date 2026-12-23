@@ -30,7 +30,8 @@
     "check:meta": "npm run build:site && node tools/check-meta.mjs && node tools/check-site.mjs",
     "check:secrets": "node tools/check-secrets.mjs",
     "check:ids": "node tools/check-catalog-ids.mjs",
-    "check:dup": "jscpd"
+    "check:dup": "jscpd",
+    "check:traceability": "node tools/check-traceability.mjs"
   },
   "dependencies": {
     "@angular/common": "~22.3.0",
