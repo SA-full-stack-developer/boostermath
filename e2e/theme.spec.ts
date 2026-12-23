@@ -1,4 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 import { resolvedColors } from './support/visual';
 
 const KEY = 'boostermath.v2.theme';
@@ -102,7 +103,7 @@ test('cambia sin recargar, conserva lo escrito y se recuerda', async ({ page }) 
 
 test('el nombre del control está en inglés con el idioma inglés', async ({ page }) => {
   await open(page, '/');
-  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await chooseLanguage(page, 'en');
   await expect(toggle(page, 'Dark theme')).toHaveAttribute('aria-pressed', 'true');
 });
 

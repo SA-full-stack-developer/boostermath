@@ -53,28 +53,34 @@ export const openRates = async (page: Page) => {
   await expect(rates).toHaveAttribute('open');
 };
 
-const LANGUAGE_NAMES = { es: /^(ES|Español)$/, en: /^(EN|English)$/ };
+const LANGUAGE_NAMES = { es: /^ES$/, en: /^EN$/ };
+const LANGUAGES_NAME = /^(Idioma|Language)$/;
 
 export const languageButton = (page: Page, language: 'es' | 'en') =>
   isMobile(page)
     ? page
         .locator('dialog')
         .getByRole('button', { name: LANGUAGE_NAMES[language], includeHidden: true })
-    : page.getByRole('banner').getByRole('button', { name: LANGUAGE_NAMES[language] });
+    : page
+        .getByRole('banner')
+        .getByRole('button', { name: LANGUAGE_NAMES[language], includeHidden: true });
 
 export const languageGroup = (page: Page) =>
   isMobile(page)
-    ? page
-        .locator('dialog')
-        .getByRole('group', { name: /^(Idioma|Language)$/, includeHidden: true })
-    : page.getByRole('banner').getByRole('group', { name: /^(Idioma|Language)$/ });
+    ? page.locator('dialog').getByRole('group', { name: LANGUAGES_NAME, includeHidden: true })
+    : page.getByRole('banner').getByRole('group', { name: LANGUAGES_NAME });
+
+export const openLanguages = (page: Page) =>
+  languageGroup(page).getByRole('button', { name: LANGUAGES_NAME }).click();
 
 export const chooseLanguage = async (page: Page, language: 'es' | 'en') => {
   if (isMobile(page)) {
     await openPanel(page, 'Más');
+    await openLanguages(page);
     await languageButton(page, language).click();
     await closePanel(page, 'Más');
   } else {
+    await openLanguages(page);
     await languageButton(page, language).click();
   }
 };

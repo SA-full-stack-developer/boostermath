@@ -32,6 +32,10 @@
   max-width: var(--content-width);
   margin: 0 auto;
   padding-inline: var(--space-medium);
+
+  @include mixins.from-large {
+    padding-inline: var(--space-large);
+  }
 }
 
 .app__link-button {

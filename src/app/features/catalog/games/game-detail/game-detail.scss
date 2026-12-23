@@ -1,0 +1,32 @@
+@use 'mixins';
+
+:host {
+  display: block;
+}
+
+.game-detail__actions {
+  @include mixins.wrap-row;
+
+  margin-top: var(--space-medium);
+}
+
+.game-detail__subtitle {
+  font-size: var(--font-size-subtitle);
+}
+
+.game-detail__summary {
+  color: var(--color-muted);
+}
+
+.game-detail__meta {
+  @include mixins.muted-small;
+
+  display: block;
+}
+
+@include mixins.until-large {
+  :host(.game-detail--embedded) .game-detail__action,
+  :host(.game-detail--embedded) .game-detail__meta {
+    display: none;
+  }
+}

@@ -421,10 +421,10 @@ for (const theme of THEMES) {
       await useTheme(page, theme);
       await openSeeded(page, '/calendar', SEED);
       const borders = async () =>
-        (await collectSides(page)).filter(({ control }) => control.includes('Sin animaciones'));
+        (await collectSides(page)).filter(({ control }) => control.includes('Animaciones'));
       const off = await borders();
       await motionButton(page).click();
-      await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
+      await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
       const on = await borders();
       expect(off).not.toEqual([]);
       expect(on).not.toEqual([]);

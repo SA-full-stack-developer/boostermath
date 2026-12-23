@@ -5,6 +5,17 @@
   position: relative;
   display: block;
   min-width: 0;
+
+  @include mixins.from-large {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.nav-panel__tab {
+  @include mixins.from-large {
+    flex: 1;
+  }
 }
 
 .nav-panel__dialog {

@@ -37,6 +37,10 @@ main {
   max-width: var(--content-width);
   margin: 0 auto;
   padding: var(--space-large) var(--space-medium);
+
+  @include mixins.from-large {
+    padding-inline: var(--space-large);
+  }
 }
 
 h1,

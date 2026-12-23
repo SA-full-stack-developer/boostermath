@@ -44,7 +44,7 @@ for (const theme of THEMES) {
           await showSetting(page, viewport.width);
           await audit(page, viewport.width);
           await motionButton(page).click();
-          await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
+          await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
           await audit(page, viewport.width);
         });
       });

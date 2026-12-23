@@ -8,7 +8,7 @@ import { DESKTOP_QUERY, NavPanel } from './nav-panel';
 @Component({
   imports: [NavPanel],
   template: `
-    <app-nav-panel label="Juegos" icon="square-plus" panelId="panel-games">
+    <app-nav-panel label="Juegos" icon="cards" panelId="panel-games">
       <a href="/juegos/pokemon">Pokémon</a>
     </app-nav-panel>
   `,

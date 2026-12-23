@@ -1,0 +1,42 @@
+<h2 class="home-guide__title">
+  <button
+    class="home-guide__toggle"
+    type="button"
+    aria-controls="home-guide-steps"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggle()"
+  >
+    {{ 'home.guide.title' | translate }}
+    <app-icon class="home-guide__chevron" name="chevron-down" />
+  </button>
+</h2>
+<div
+  class="home-guide__body"
+  id="home-guide-steps"
+  [class.home-guide__body--animated]="hasToggled()"
+>
+  <ol class="home-guide__steps">
+    @for (step of steps(); track step.icon) {
+      <li class="home-guide__step">
+        <div class="home-guide__header">
+          <app-icon class="home-guide__icon" [name]="step.icon" />
+          <h3 class="home-guide__heading">{{ step.title }}</h3>
+        </div>
+        <p class="home-guide__text">{{ step.text }}</p>
+        @if ($index === 1) {
+          <p class="home-guide__verdicts">
+            <span class="home-guide__verdict home-guide__verdict--ok">{{
+              'common.verdict.ok' | translate
+            }}</span>
+            <span class="home-guide__verdict home-guide__verdict--wa">{{
+              'common.verdict.wa' | translate
+            }}</span>
+            <span class="home-guide__verdict home-guide__verdict--ko">{{
+              'common.verdict.ko' | translate
+            }}</span>
+          </p>
+        }
+      </li>
+    }
+  </ol>
+</div>

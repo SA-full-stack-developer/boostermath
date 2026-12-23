@@ -107,7 +107,7 @@ for (const { name: width, size } of VIEWPORTS) {
           await open(page, '/');
           if (size.width < DESKTOP) await openPanel(page, 'Más');
           await motionButton(page).click();
-          await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
+          await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
           await page.screenshot({ path: file('ajuste') });
         });
       });

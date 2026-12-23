@@ -17,6 +17,9 @@
 
   @include mixins.from-large {
     flex-wrap: nowrap;
+    min-height: 4.25rem;
+    padding-block: 0;
+    padding-inline: var(--space-large);
   }
 }
 
@@ -49,8 +52,10 @@
   @include mixins.from-large {
     flex: 1;
     flex-wrap: nowrap;
+    align-self: stretch;
     min-width: 0;
     justify-content: flex-end;
+    gap: var(--space-small);
   }
 
   @include mixins.until-large {
@@ -65,6 +70,12 @@
       background: var(--color-background);
       box-shadow: 0 -1px 0 var(--color-border);
     }
+  }
+}
+
+.site-header__games {
+  @include mixins.from-large {
+    display: none;
   }
 }
 
@@ -110,6 +121,10 @@
 
   &[aria-current] {
     border-color: var(--color-brand-text);
+    color: var(--color-brand-text);
+  }
+
+  @include mixins.from-large {
     color: var(--color-brand-text);
   }
 }

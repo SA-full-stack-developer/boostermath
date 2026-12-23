@@ -14,7 +14,7 @@ const STORAGE_KEY = 'boostermath.v2.language';
 const SPANISH = {
   language: 'es',
   tagline: 'Descubre el precio real de cada sobre.',
-  options: ['ES', 'English'],
+  options: ['ES', 'EN'],
   current: ['ES'],
   group: 'Idioma',
   title: 'BoosterMath: precio real por sobre de productos TCG',
@@ -23,7 +23,7 @@ const SPANISH = {
 const ENGLISH = {
   language: 'en',
   tagline: 'Find out the real price of every booster.',
-  options: ['Español', 'EN'],
+  options: ['ES', 'EN'],
   current: ['EN'],
   group: 'Language',
   title: 'BoosterMath: real price per TCG booster',
@@ -152,9 +152,9 @@ describe('App', () => {
 
   it('changes texts and metadata, but not the address, with the language', async () => {
     await start('/');
-    await choose('English');
+    await choose('EN');
     expect(state()).toEqual(ENGLISH);
-    await choose('Español');
+    await choose('ES');
     expect(state()).toEqual(SPANISH);
     expect(TestBed.inject(Router).url).toBe('/');
   });
@@ -165,24 +165,24 @@ describe('App', () => {
     const blocked = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
       throw new DOMException('blocked', 'SecurityError');
     });
-    await choose('English');
+    await choose('EN');
     expect(text('[role="status"]')).toBe('Your language could not be saved in this browser.');
     blocked.mockRestore();
-    await choose('Español');
+    await choose('ES');
     expect(text('[role="status"]')).toBe('');
   });
 
   it('keeps the chosen button in place so it does not lose the focus', async () => {
     await start('/');
-    const button = preferences()[0]?.querySelectorAll('button')[1];
-    await choose('English');
-    expect(preferences()[0]?.querySelectorAll('button')[1]).toBe(button);
+    const button = preferences()[0]?.querySelectorAll('button')[2];
+    await choose('EN');
+    expect(preferences()[0]?.querySelectorAll('button')[2]).toBe(button);
   });
 
   it('names each language option in its own language', async () => {
     await start('/');
-    const languages = [...(preferences()[0]?.querySelectorAll('button') ?? [])].map((button) =>
-      button.getAttribute('lang'),
+    const languages = [...(preferences()[0]?.querySelectorAll('[popover] button') ?? [])].map(
+      (button) => button.getAttribute('lang'),
     );
     expect(languages).toEqual(['es', 'en']);
   });

@@ -16,8 +16,9 @@
       @let games = gameTab();
       @if (games?.kind === 'panel') {
         <app-nav-panel
+          class="site-header__games"
           panelId="panel-games"
-          icon="square-plus"
+          icon="cards"
           [isLabelClamped]="true"
           [label]="games.current?.name ?? ('common.games' | translate)"
           [isCurrent]="section() === 'games'"
@@ -38,13 +39,13 @@
         </app-nav-panel>
       } @else if (games?.kind === 'link') {
         <a
-          class="tab"
+          class="tab site-header__games"
           [routerLink]="['/juegos', games.game.id]"
           routerLinkActive
           #gameLink="routerLinkActive"
           ariaCurrentWhenActive="page"
         >
-          <app-icon name="square-plus" [isFilled]="gameLink.isActive" />
+          <app-icon name="cards" [isFilled]="gameLink.isActive" />
           <span class="tab__label">{{ 'common.games' | translate }}</span>
         </a>
       }

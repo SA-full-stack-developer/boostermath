@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 
 test('AC11 AC12 explains the price per booster and dates the home in English', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
-  await page.getByRole('button', { name: 'English' }).click();
+  await chooseLanguage(page, 'en');
 
   const main = page.getByRole('main');
   await expect(main).toContainText('The price per booster is what each booster');
@@ -13,12 +14,14 @@ test('AC11 AC12 explains the price per booster and dates the home in English', a
     /^\d{4}-\d{2}-\d{2}$/,
   );
   await expect(main.getByRole('heading', { level: 2 })).toHaveText([
+    'How to use it',
     'Choose a game',
-    'Pokémon expansions',
-    'What the verdict means',
-    'Limits',
+    'Expansions',
   ]);
-  await main.getByRole('link', { name: 'How it is calculated, in detail' }).click();
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('What the verdict means');
+  await expect(footer).toContainText('Limits');
+  await footer.getByRole('link', { name: 'How it is calculated' }).click();
   await expect(page).toHaveURL('/metodologia');
 });
 
@@ -26,7 +29,7 @@ test('AC11 AC12 summarises and dates a game and its expansion in English', async
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/juegos/pokemon');
   await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
-  await page.getByRole('button', { name: 'English' }).click();
+  await chooseLanguage(page, 'en');
 
   const main = page.getByRole('main');
   const date = main.locator('time[data-updated]');

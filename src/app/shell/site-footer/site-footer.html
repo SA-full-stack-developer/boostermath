@@ -36,4 +36,22 @@
       </div>
     }
   </nav>
+  @let about = explain();
+  <div class="site-footer__notes">
+    @for (section of about.sections; track section.heading; let first = $first) {
+      <div class="site-footer__column">
+        <h2 class="site-footer__heading">
+          <span class="site-footer__title">{{ section.heading }}</span>
+        </h2>
+        @for (paragraph of section.paragraphs; track paragraph) {
+          <p class="site-footer__note">{{ paragraph }}</p>
+        }
+        @if (first) {
+          <a class="site-footer__link site-footer__more" routerLink="/metodologia">{{
+            about.methodology
+          }}</a>
+        }
+      </div>
+    }
+  </div>
 </footer>

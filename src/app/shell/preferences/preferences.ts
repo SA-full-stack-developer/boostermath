@@ -1,3 +1,4 @@
+import { UpperCasePipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { LANGUAGES } from '@core/i18n/language';
 import { LanguageService } from '@core/i18n/language.service';
@@ -8,7 +9,7 @@ import { Icon } from '@shared/ui/icon/icon';
 
 @Component({
   selector: 'app-preferences',
-  imports: [Icon, TranslatePipe],
+  imports: [Icon, TranslatePipe, UpperCasePipe],
   templateUrl: './preferences.html',
   styleUrl: './preferences.scss',
 })

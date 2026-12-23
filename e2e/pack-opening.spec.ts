@@ -362,7 +362,7 @@ test.describe('the deal', () => {
   test('4b-6 with no animations the pack is a plain link', async ({ page }) => {
     await open(page, '/');
     await motionButton(page).click();
-    await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
     await packLink(page, FIRST).click();
     await expectExpansion(page);
     await nextFrames(page);
@@ -444,11 +444,11 @@ test.describe('a system that asks for less motion', () => {
 
   test('4b-7 starts with no animations and remembers the other choice', async ({ page }) => {
     await open(page, '/');
-    await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
     await motionButton(page).click();
-    await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
+    await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
     await page.reload();
-    await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
+    await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
     await openPack(page, packLink(page, FIRST));
     await expect(openingDialog(page)).toHaveAccessibleName(FIRST);
   });
@@ -456,7 +456,7 @@ test.describe('a system that asks for less motion', () => {
 
 test('4b-7 a system with no preference starts with animations', async ({ page }) => {
   await open(page, '/');
-  await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
+  await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('no animations also stops the fade and the turn of a card', async ({ page }) => {
@@ -496,7 +496,7 @@ test('4b-7 warns when the choice cannot be saved and still applies it', async ({
     .filter({ hasText: 'No se ha podido guardar tu elección de animaciones en este navegador.' });
   await expect(notice).toHaveCount(0);
   await motionButton(page).click();
-  await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
+  await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
   await expect(notice).toBeVisible();
   await chooseLanguage(page, 'en');
   await expect(
@@ -509,9 +509,9 @@ test('4b-7 warns when the choice cannot be saved and still applies it', async ({
 test('the cookies page names the saved choice in both languages', async ({ page }) => {
   await open(page, '/cookies/');
   const main = page.getByRole('main');
-  await expect(main).toContainText('«Sin animaciones»');
+  await expect(main).toContainText('«Animaciones»');
   await chooseLanguage(page, 'en');
-  await expect(main).toContainText('«No animations»');
+  await expect(main).toContainText('«Animations»');
 });
 
 for (const width of NARROW_WIDTHS) {

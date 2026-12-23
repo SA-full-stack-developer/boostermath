@@ -12,15 +12,20 @@
       "restored": "Restored"
     },
     "languages": "Language",
-    "currentLanguage": "EN",
-    "otherLanguage": "Español",
     "languageNotSaved": "Your language could not be saved in this browser.",
     "languageLoadFailed": {
       "es": "No se ha podido cargar el inglés. Comprueba tu conexión y vuelve a intentarlo.",
       "en": "English could not be loaded. Check your connection and try again."
     },
+    "tooltip": {
+      "toLight": "Switch to light theme",
+      "toDark": "Switch to dark theme",
+      "animationsOn": "Turn animations on",
+      "animationsOff": "Turn animations off",
+      "language": "Change language"
+    },
     "themeDark": "Dark theme",
-    "motionOff": "No animations",
+    "motion": "Animations",
     "motionNotSaved": "Your animation choice could not be saved in this browser.",
     "themeNotSaved": "The theme could not be saved in this browser.",
     "games": "Games",
@@ -105,12 +110,33 @@
     }
   },
   "home": {
+    "guide": {
+      "title": "How to use it",
+      "steps": [
+        {
+          "title": "Choose your expansion",
+          "text": "Pick the game and open the pack of the expansion you care about."
+        },
+        {
+          "title": "Enter the price",
+          "text": "Type what the shop charges. We take off the extras, divide by the boosters and give you the verdict."
+        },
+        {
+          "title": "Save findings",
+          "text": "Note shop, language, price and link, and compare how they change."
+        },
+        {
+          "title": "Organise and export",
+          "text": "Mark favourites, wishlist and owned, and export a copy of your data."
+        }
+      ]
+    },
     "page": {
       "title": "BoosterMath",
       "tagline": "Find out the real price of every booster.",
       "games": "Choose a game",
       "gameLink": "Go to the {{name}} page",
-      "expansions": "{{name}} expansions"
+      "expansions": "Expansions"
     },
     "explain": {
       "intro": "The price per booster is what each booster in a product costs you. BoosterMath subtracts the value of the extras from the price and divides the result by the number of boosters.",
@@ -118,17 +144,17 @@
         {
           "heading": "What the verdict means",
           "paragraphs": [
-            "Each expansion has two limits per booster, Ideal and Maximum. “Buy”: the price per booster does not exceed the midpoint between the two, never above the Maximum. “Acceptable”: it is above that point but not above the Maximum. “Expensive”: it is above the Maximum."
+            "«Buy»: up to the midpoint between Ideal and Maximum. «Acceptable»: from there to the Maximum. «Expensive»: above the Maximum."
           ]
         },
         {
           "heading": "Limits",
           "paragraphs": [
-            "Prices are typed by hand and may be outdated or wrong. Exchange rates are indicative. The verdict is not buying or investment advice."
+            "Prices are entered by hand and may be outdated, and exchange rates are approximate. This is not buying or investment advice."
           ]
         }
       ],
-      "methodology": "How it is calculated, in detail"
+      "methodology": "How it is calculated"
     },
     "meta": {
       "title": "BoosterMath: real price per TCG booster",
@@ -474,7 +500,7 @@
           "paragraphs": [
             "Your own games, expansions and products, your changes to the catalog and the expansions you have visited.",
             "Your findings, marks, notes, uploaded photos, Ideal and Maximum limits and exchange rates.",
-            "Your changes to the calendar and the news websites, the list filters, the chosen language, the chosen theme, whether you turned «No animations» on or off and internal settings of the application.",
+            "Your changes to the calendar and the news websites, the list filters, the chosen language, the chosen theme, whether you turned «Animations» on or off, whether you collapsed «How to use it» and internal settings of the application.",
             "The keys start with \"boostermath.\". If you used the previous application in this browser, its data is there too: it is copied to the current format and not deleted."
           ]
         },

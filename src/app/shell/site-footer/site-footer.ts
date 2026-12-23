@@ -18,6 +18,7 @@ export class SiteFooter {
   private readonly _language = inject(LanguageService);
 
   protected readonly groups = computed(() => footerGroups(this._language.dictionary()));
+  protected readonly explain = computed(() => this._language.dictionary().home.explain);
 
   toggle(key: SitePageGroup) {
     this.openGroups.update((open) => {

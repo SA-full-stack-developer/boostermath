@@ -1,40 +1,56 @@
 @let isDark = themeService.theme() === 'dark';
 <button
-  class="button preferences__theme"
+  class="button preferences__theme preferences__tip"
   type="button"
   data-theme-toggle
+  [attr.data-tip]="
+    isDark ? ('common.tooltip.toLight' | translate) : ('common.tooltip.toDark' | translate)
+  "
   [attr.aria-pressed]="isDark"
   (click)="themeService.use(isDark ? 'light' : 'dark')"
 >
-  <app-icon name="moon" />
+  <app-icon [name]="isDark ? 'moon' : 'sun'" />
   <span [class.preferences__text--compact]="isCompact()">{{ 'common.themeDark' | translate }}</span>
-  <app-icon class="preferences__check" name="check" />
 </button>
+@let isAnimated = !motionService.isReduced();
 <button
-  class="button preferences__motion"
+  class="button preferences__motion preferences__tip"
   type="button"
-  [attr.aria-pressed]="motionService.isReduced()"
-  (click)="motionService.use(!motionService.isReduced())"
+  [attr.data-tip]="
+    isAnimated
+      ? ('common.tooltip.animationsOff' | translate)
+      : ('common.tooltip.animationsOn' | translate)
+  "
+  [attr.aria-pressed]="isAnimated"
+  (click)="motionService.use(isAnimated)"
 >
-  <app-icon name="zap-off" />
-  <span [class.preferences__text--compact]="isCompact()">{{ 'common.motionOff' | translate }}</span>
-  <app-icon class="preferences__check" name="check" />
+  <app-icon name="running" />
+  <span [class.preferences__text--compact]="isCompact()">{{ 'common.motion' | translate }}</span>
 </button>
+@let menuId = isCompact() ? 'languages-bar' : 'languages-panel';
 <div class="preferences__languages" role="group" [attr.aria-label]="'common.languages' | translate">
-  @for (option of languages; track option) {
-    @let isCurrent = option === languageService.language();
-    <button
-      class="button preferences__language"
-      type="button"
-      [lang]="option"
-      [attr.aria-current]="isCurrent ? 'true' : null"
-      (click)="languageService.use(option)"
-    >
-      @if (isCurrent) {
-        {{ 'common.currentLanguage' | translate }}
-      } @else {
-        {{ 'common.otherLanguage' | translate }}
-      }
-    </button>
-  }
+  <button
+    class="button preferences__language preferences__tip"
+    type="button"
+    [attr.popovertarget]="menuId"
+    [attr.aria-label]="'common.languages' | translate"
+    [attr.data-tip]="'common.tooltip.language' | translate"
+  >
+    <app-icon name="globe" />
+  </button>
+  <div class="preferences__menu" popover [id]="menuId">
+    @for (option of languages; track option) {
+      <button
+        class="preferences__option"
+        type="button"
+        popovertargetaction="hide"
+        [attr.popovertarget]="menuId"
+        [lang]="option"
+        [attr.aria-current]="option === languageService.language() ? 'true' : null"
+        (click)="languageService.use(option)"
+      >
+        {{ option | uppercase }}
+      </button>
+    }
+  </div>
 </div>
