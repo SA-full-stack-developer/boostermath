@@ -12,15 +12,33 @@ const FORBIDDEN = [
   'src/app/core/migration/legacy-data.ts',
 ];
 
+const initialOutputs = (outputs, mainFile) => {
+  const seen = new Set([mainFile]);
+  const pending = [mainFile];
+  while (pending.length) {
+    for (const { path, kind } of outputs[pending.pop()]?.imports ?? []) {
+      if (kind === 'import-statement' && outputs[path] && !seen.has(path)) {
+        seen.add(path);
+        pending.push(path);
+      }
+    }
+  }
+  return [...seen];
+};
+
 export const findBundleProblems = ({ stats }) => {
-  const main = Object.entries(stats.outputs).find(([file]) => /^main-.*\.js$/.test(file));
-  if (!main) return ['stats: there is no main output'];
-  const inputs = Object.keys(main[1].inputs);
-  return [
-    ...FORBIDDEN.filter((input) => inputs.includes(input)).map(
-      (input) => `main: ${input} must not be in the initial bundle`,
+  const mainFile = Object.keys(stats.outputs).find((file) => /^main-.*\.js$/.test(file));
+  if (!mainFile) return ['stats: there is no main output'];
+  const forbidden = initialOutputs(stats.outputs, mainFile).flatMap((file) =>
+    FORBIDDEN.filter((input) => input in stats.outputs[file].inputs).map(
+      (input) => `${file === mainFile ? 'main' : file}: ${input} must not be in the initial bundle`,
     ),
-    ...(inputs.includes(REQUIRED) ? [] : [`main: ${REQUIRED} must be in the initial bundle`]),
+  );
+  return [
+    ...forbidden,
+    ...(REQUIRED in stats.outputs[mainFile].inputs
+      ? []
+      : [`main: ${REQUIRED} must be in the initial bundle`]),
   ];
 };
 

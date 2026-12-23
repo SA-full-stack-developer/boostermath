@@ -5,6 +5,13 @@ import { LANGUAGE_KEY } from './support/visual';
 const LANGUAGES = ['es', 'en'] as const;
 
 test.describe('hydration of the prerendered pages', () => {
+  test('the prerendered build has the home page and its pages', () => {
+    const routes = prerenderedRoutes();
+    expect(routes).toContain('/');
+    expect(routes.length).toBeGreaterThanOrEqual(10);
+    expect(routes.some((route) => route.startsWith('/calculadora'))).toBe(true);
+  });
+
   for (const language of LANGUAGES) {
     for (const route of prerenderedRoutes()) {
       test(`${route} hydrates without errors in ${language}`, async ({ page }) => {
@@ -20,6 +27,20 @@ test.describe('hydration of the prerendered pages', () => {
       });
     }
   }
+
+  test('the collector catches both console errors and uncaught errors', async ({ page }) => {
+    const errors = collectHydrationErrors(page);
+    await page.addInitScript(() => {
+      console.error('NG0500 from the console');
+      setTimeout(() => {
+        throw new Error('NG0500 from an uncaught error');
+      });
+    });
+    await page.goto('/');
+    await expect.poll(() => errors.length).toBe(2);
+    expect(errors.join('\n')).toContain('from the console');
+    expect(errors.join('\n')).toContain('from an uncaught error');
+  });
 
   test('a changed heading in the prerendered page is detected', async ({ page }) => {
     const errors = collectHydrationErrors(page);

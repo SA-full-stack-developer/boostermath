@@ -85,3 +85,33 @@ test('BC-3 run reads the stats file and passes or fails by its content', () => {
     rmSync(dir, { recursive: true });
   }
 });
+
+const output = (inputs, imports = []) => ({
+  inputs: Object.fromEntries(inputs.map((input) => [input, { bytesInOutput: 1 }])),
+  imports,
+});
+const EN = 'src/app/core/i18n/en.json';
+const withChunk = (kind, ...inputs) => ({
+  outputs: {
+    'main-ABC.js': output(
+      [SPANISH],
+      [
+        { path: 'chunk-SHARED.js', kind },
+        { path: 'external.js', kind: 'import-statement', external: true },
+      ],
+    ),
+    'chunk-SHARED.js': output(inputs, [{ path: 'chunk-DEEP.js', kind: 'import-statement' }]),
+    'chunk-DEEP.js': output([`${MIGRATION}/merge-data.ts`]),
+  },
+});
+
+test('BC-3 fails when the English dictionary is in a chunk main imports statically', () => {
+  assert.deepEqual(findBundleProblems({ stats: withChunk('import-statement', EN) }), [
+    `chunk-SHARED.js: ${EN} must not be in the initial bundle`,
+    `chunk-DEEP.js: ${MIGRATION}/merge-data.ts must not be in the initial bundle`,
+  ]);
+});
+
+test('BC-3 passes when the heavy modules sit in chunks reached only by dynamic import', () => {
+  assert.deepEqual(findBundleProblems({ stats: withChunk('dynamic-import', EN) }), []);
+});
