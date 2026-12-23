@@ -22,6 +22,7 @@
     "build:site": "ng build && node tools/write-sitemap.mjs",
     "check:unit": "node --test \"tools/*.test.mjs\" && ng test --watch=false",
     "check:i18n": "node tools/check-i18n.mjs",
+    "check:revert": "node tools/check-revert.mjs",
     "check:e2e": "ng build && playwright test --project=e2e",
     "check:a11y": "ng build && playwright test --project=a11y",
     "check:perf": "ng build && playwright test --project=perf",
