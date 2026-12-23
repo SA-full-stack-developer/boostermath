@@ -14,6 +14,7 @@
     "check:audit": "npm audit --audit-level=high",
     "lint": "npm run check:style && npm run check:layers",
     "test": "npm run check:unit",
+    "eval:harness": "node tools/run-evals.mjs",
     "check": "npm run check:style && npm run check:layers && npm run check:build && npm run check:unit && npm run check:i18n && npm run check:e2e && npm run check:a11y && npm run check:hydration && npm run check:meta && npm run check:secrets && npm run check:ids && npm run check:dup",
     "check:release": "npm run check && node tools/check-release.mjs",
     "check:fast": "npm run check:style && npm run check:layers && npm run check:dup && npm run check:build && npm run check:unit",

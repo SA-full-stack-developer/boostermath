@@ -47,6 +47,7 @@ Antes de escribir código o un plan, lee enteros `02-DOCS/wiki/product/arquitect
 - Se actualiza `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones. El vault de Obsidian es espejo, no fuente de verdad.
 - Piloto automático: no se pregunta si es manual ni se pide permiso para pasar de fase. Autoriza crear `feature/<slug>` desde `develop` (worktree si hay otra sesión), commit, push y PR contra `develop`. El merge es del usuario.
 - Se para, con aviso al móvil, solo para: dudas de producto o diseño y aprobación de la spec; un fallo o una regla que no se pueda cumplir; lo que otra regla obligue a aprobar (dependencias, MCP, skills); y la integración de la PR.
+- Evals del arnés: `npm run eval:harness` ejecuta las fixtures de `tools/evals/fixtures/` (modelo, skills, portón de verificación, revisión y reglas no negociables) en modo determinista, sin tokens. En observación en CI, fuera de `npm run check`.
 
 ### Documentar antes de la PR (lo lanza Claude)
 
