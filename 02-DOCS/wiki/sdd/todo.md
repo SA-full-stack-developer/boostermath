@@ -117,7 +117,7 @@ actualizado: 2026-12-12
 - [x] `@defer` con precarga en los formularios
 - [x] `httpResource`: evaluado y descartado para el catálogo
 - [x] Router: fundido entre páginas; `focusReset` y `scroll` no se aplican
-- [ ] Accesibilidad, previo: el foco acaba en `body` tras crear o borrar un juego o una expansión desde un diálogo — sin confirmar si el cierre de `angular-22` lo arregló; se revisa en `i18n-a11y`
+- [x] Accesibilidad, previo: el foco acaba en `body` tras crear o borrar un juego o una expansión desde un diálogo — resuelto en `i18n-a11y` (PR #44); `e2e/focus.spec.ts` AC1 y AC2
 
 ### 1.1 Bootstrap
 
@@ -130,7 +130,7 @@ actualizado: 2026-12-12
 - [x] Crear `shared/styles` con tokens (sin preset de PrimeNG)
 - [x] Mover la app antigua a `old/` y excluirla de lint/build `[ADAPTAR]`
 - [ ] Configurar PWA — aplazado a `pwa-release` (ADR-024)
-- [x] Configurar GitHub Actions (nueve comprobaciones O1–O9)
+- [x] Configurar GitHub Actions (nueve comprobaciones O1–O9; hoy doce, O1–O12, con O6 y O7 en cuatro trozos: PR #78 y #80)
 
 ### 1.2 Arquitectura y contratos
 
@@ -167,7 +167,7 @@ actualizado: 2026-12-12
 - [x] Alta/edición de expansión `[CREAR]` — `catalog-edit` (PR #19)
 - [x] Restaurar expansión `[CREAR]` — `catalog-edit` (PR #19)
 - [x] Alta, edición y borrado de producto `[CREAR]` — `product-edit` (PR #21); borrar solo los propios (ADR-038, ADR-040)
-- [ ] Copiar y mover producto a otra expansión `[CREAR]` — tarea aparte (ADR-038)
+- [x] Copiar y mover producto a otra expansión `[CREAR]` — `product-copy-move` (PR #42; ADR-038)
 
 ### 1.5 Extras
 
@@ -231,11 +231,11 @@ actualizado: 2026-12-12
 
 ### 1.10 Herramientas
 
-> En curso en `tools`, una PR por paso. T001 (núcleo de tipos) integrada en `develop` (PR #36); T002 (tipos únicos en toda la app) integrada en `develop` (PR #37); T003 (etiqueta de veredicto común) integrada en `develop` (PR #38); T004 (lógica pura de la calculadora y el conversor) integrada en `develop` (PR #39); T005 (pantalla del panel, botón «Herramientas» en la cabecera y `core/utils/kept-text`) implementada, revisada y documentada en `feature/tools-5`, lista para integrar, con dos pendientes menores anotados para la PR 6. Los recorridos llegan en T006 y el cierre en T007.
+> Integrada en `develop`, una PR por paso (T001 a T007, PR #36 a #41); `/calculadora` se publicó después, en `seo-geo-base` (ADR-058). Detalle en [progreso](progress/tools.md).
 
-- [ ] Calculadora libre `[CREAR]`
-- [ ] Conversor CNY/JPY/KRW/TWD/HKD → EUR `[CREAR]`
-- [ ] Persistencia de tipos de cambio `[CREAR]`
+- [x] Calculadora libre `[CREAR]` — `tools` (PR #39 y #40); página `/calculadora` en `seo-geo-base`
+- [x] Conversor CNY/JPY/KRW/TWD/HKD → EUR `[CREAR]` — `tools` (PR #39 y #40)
+- [x] Persistencia de tipos de cambio `[CREAR]` — `core/data/rates` (PR #36) y panel (PR #41)
 
 ### 1.11 Datos
 
@@ -255,38 +255,39 @@ actualizado: 2026-12-12
 
 ### 1.13 i18n y accesibilidad
 
-> `bootstrap` cubre el mínimo: diccionarios es/en, cambio de idioma con persistencia y comprobaciones automáticas. Los anuncios y la auditoría completa van en `i18n-a11y`.
+> `bootstrap` cubre el mínimo: diccionarios es/en, cambio de idioma con persistencia y comprobaciones automáticas. Los anuncios y la auditoría completa se hicieron en `i18n-a11y` (PR #44 a #47).
 
 - [x] `es.json` y `en.json` con paridad
 - [x] Cambio de idioma sin recargar
 - [x] Persistencia del idioma
 - [x] Revisión de teclado, foco, contraste y ARIA — automática y manual (T019)
-- [ ] Anuncios de carga/error/confirmación — hay anuncios en varias pantallas; la revisión completa va en `i18n-a11y`
-- [ ] Comando `/i18n-audit` en CI
+- [x] Anuncios de carga/error/confirmación — `i18n-a11y` (PR #46); `e2e/announce.spec.ts`
+- [ ] Comando `/i18n-audit` en CI — el comando no existe; la comprobación de idiomas corre en CI como `check:i18n` (O5)
 
 ### 1.14 SEO/GEO base
 
-> `bootstrap` entrega los metadatos mínimos de `/`. JSON-LD, sitemap, robots, rutas de catálogo y CWV van en `seo-geo-base` (ADR-025).
+> `bootstrap` entrega los metadatos mínimos de `/`. JSON-LD, sitemap, robots, rutas de catálogo y CWV se hicieron en `seo-geo-base` (ADR-025; PR #48 a #62).
 
 - [x] Configurar prerender/SSG de rutas públicas — portada, juegos y expansiones; marcas, calendario y noticias se pintan en el navegador
-- [ ] `SeoService` con title, description, canonical, OG, Twitter y noindex — title, description, canonical, OG y noindex del 404 sí; Twitter queda fuera de `bootstrap`
+- [x] `SeoService` con title, description, canonical, OG, Twitter y noindex — `core/seo/seo.service.ts` (`seo-geo-base`)
 - [x] Una sola URL para ambos idiomas, sin `hreflang` (ADR-029)
-- [ ] Rutas privadas con `noindex` y fuera del sitemap — `noindex` en marcas, calendario y noticias; falta el sitemap
-- [ ] `sitemap.xml` generado desde rutas públicas
-- [ ] `robots.txt` con `Sitemap:` y política de bots
-- [ ] JSON-LD: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList`, `Dataset`
-- [ ] Sin `Product`, `Offer`, valoraciones inventadas ni `FAQPage` `[ADAPTAR]`
+- [x] Rutas privadas con `noindex` y fuera del sitemap — `tools/check-site.mjs` lo comprueba en `check:meta` (PR #49)
+- [x] `sitemap.xml` generado desde rutas públicas — `tools/write-sitemap.mjs` (PR #49)
+- [x] `robots.txt` con `Sitemap:` y política de bots — `public/robots.txt` (PR #49; ADR-022)
+- [x] JSON-LD: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList`, `Dataset` — `core/seo/structured-data.ts` (PR #59)
+- [x] Sin `Product`, `Offer`, valoraciones inventadas ni `FAQPage` `[ADAPTAR]` — lo vigila `tools/check-site.mjs` (PR #59)
 - [x] Páginas de juego y expansión prerenderizadas desde el catálogo
-- [ ] Presupuesto de Core Web Vitals y medición
-- [ ] Comando `/seo-audit` en CI
+- [x] Presupuesto de Core Web Vitals y medición — `e2e/performance.perf.spec.ts` (`check:perf`, límites de LCP, CLS e INP; PR #60); no corre en CI
+- [ ] Comando `/seo-audit` en CI — el comando no existe; las comprobaciones de SEO corren en CI como `check:meta` (O8)
 - [x] Verificar que el HTML inicial contiene H1 y contenido principal
+- [x] Comprobaciones versionadas del paquete inicial (`tools/check-bundle.mjs`, presupuesto con error a 500 kB, hidratación O12) `[CREAR]` — `bundle-checks` (PR #76)
 
 ### 1.14 bis Aspecto visual
 
 > Para más adelante, a petición del usuario (2026-12-08).
 
 - [x] Tema oscuro por defecto `[CREAR]`
-- [ ] Revisar los estilos finales en conjunto y sacar de ahí una o varias tareas de mejora visual `[CREAR]`
+- [x] Revisar los estilos finales en conjunto y sacar de ahí una o varias tareas de mejora visual `[CREAR]` — `visual-review`, trozos 1 a 5 (PR #66 a #74)
 - [ ] Pendiente del usuario: conseguir el logo y la llama en vectorial o más grandes que 395 × 512 (`visual-review` avanza con el actual)
 
 ### 1.14 ter Agrupar `catalog` por tema
@@ -300,7 +301,7 @@ actualizado: 2026-12-12
 
 > Pedida el 2026-12-21, al subir el aviso del paquete inicial de 500 a 505 kB en la entrega 4b. Va antes de dar la app por terminada.
 
-- [x] Medir el paquete inicial y recortar código para volver a 500 kB o menos `[ADAPTAR]`: de 504,56 a 467,72 kB sin comprimir (inglés y migración antigua bajo demanda, ADR-074); aviso de `angular.json` bajado de 505 a 500 kB. Informe en `verifications/initial-bundle-2026-12-23.md`. Imágenes a WebP: queda aparte.
+- [x] Medir el paquete inicial y recortar código para volver a 500 kB o menos `[ADAPTAR]`: de 504,56 a 467,72 kB sin comprimir (inglés y migración antigua bajo demanda, ADR-074); aviso de `angular.json` bajado de 505 a 500 kB. Informe en `verifications/initial-bundle-2026-12-23.md` (PR #75). Imágenes a WebP: queda aparte.
 
 ### 1.15 PWA y entrega
 
@@ -319,8 +320,10 @@ actualizado: 2026-12-12
 - [x] Tests unitarios de dominio y stores
 - [x] E2E de flujos críticos — catálogo, hallazgos, marcas, filtros, calendario y noticias
 - [x] Lint, build y tests en verde
-- [ ] SEO técnico en verde (metadatos, canonical, JSON-LD, sitemap, robots, noindex) — metadatos y canonical sí; el resto va en `seo-geo-base`
+- [x] SEO técnico en verde (metadatos, canonical, JSON-LD, sitemap, robots, noindex) — `seo-geo-base` (PR #48 a #62); `check:meta` en CI (O8)
 - [x] Revisión de seguridad `[RSC]`
+- [x] CI en cuatro trozos para O6 y O7, con resumen y caché de Chromium `[ADAPTAR]` — PR #78
+- [x] La prueba de hidratación (O12) no depende de webs de terceros `[ADAPTAR]` — PR #80
 - [x] Revisión adversarial `[RSC]`
 - [x] Actualizar documentación y ADR `[ADAPTAR]`
 - [ ] Aprobación de paridad — la paridad funcional empieza en las specs de producto
@@ -339,7 +342,7 @@ actualizado: 2026-12-12
 - [ ] Al preparar el despliegue: valorar los MCP de Sentry y Semgrep
 - [ ] Contenido SEO editorial (guías, glosario, comparativas)
 - [ ] Matriz de intención de búsqueda y enlaces internos
-- [ ] Política de bots de entrenamiento (ADR-022)
+- [x] Política de bots de entrenamiento (ADR-022) — `public/robots.txt` bloquea `GPTBot`, `ClaudeBot`, `CCBot` y `Google-Extended`
 
 ## Transversal — Obsidian y documentación
 
@@ -347,6 +350,7 @@ actualizado: 2026-12-12
 - [x] Mantener este vault como espejo
 - [x] Sincronizar cambios desde `02-DOCS`
 - [x] Actualizar [Decisiones](decisions.md) por cada decisión
+- [x] Actualizar RSC a 5.1.0 y retirar `angular` de forma automática `[RSC]` — PR #77
 - [ ] Revisar `REVIEW.md` antes de cada entrega
 - [ ] Revisar la constitución al cerrar cada fase
 - [ ] Añadir lecciones aprendidas al final de cada fase
