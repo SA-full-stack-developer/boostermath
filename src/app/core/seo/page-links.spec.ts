@@ -1,9 +1,10 @@
+import { DICTIONARIES } from '@testing/dictionaries';
 import { footerGroups } from './page-links';
 
 describe('footerGroups', () => {
   it('AC17 groups the pages in three blocks, in the order of the site pages', () => {
     expect(
-      footerGroups('es').map(({ key, label, links }) => ({
+      footerGroups(DICTIONARIES.es).map(({ key, label, links }) => ({
         key,
         label,
         links: links.map(({ path, label: text }) => [path, text]),
@@ -40,6 +41,10 @@ describe('footerGroups', () => {
   });
 
   it('AC10 names the blocks in English', () => {
-    expect(footerGroups('en').map(({ label }) => label)).toEqual(['Tools', 'Information', 'Legal']);
+    expect(footerGroups(DICTIONARIES.en).map(({ label }) => label)).toEqual([
+      'Tools',
+      'Information',
+      'Legal',
+    ]);
   });
 });

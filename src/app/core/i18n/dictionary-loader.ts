@@ -1,12 +1,10 @@
 import { Service } from '@angular/core';
-import { TranslateLoader } from '@ngx-translate/core';
-import { of } from 'rxjs';
-import { DICTIONARIES } from './dictionaries';
+import { SPANISH } from './dictionaries';
 import { Language } from './language';
 
-@Service({ autoProvided: false })
-export class DictionaryLoader extends TranslateLoader {
-  override getTranslation(language: Language) {
-    return of(DICTIONARIES[language]);
+@Service()
+export class DictionaryLoader {
+  async load(language: Language) {
+    return language === 'es' ? SPANISH : (await import('./en.json')).default;
   }
 }

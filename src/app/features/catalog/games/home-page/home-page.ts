@@ -11,7 +11,6 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { latestUpdate } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { injectTexts } from '@core/i18n/inject-texts';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
@@ -58,14 +57,14 @@ import { PackDialog } from '../pack-dialog/pack-dialog';
 export class HomePage {
   protected readonly catalog = inject(CatalogStore);
   protected readonly editor = inject(CatalogEditor);
-  private readonly _language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
   private readonly _seo = inject(SeoService);
   private readonly _pageFocus = inject(PageFocus);
   private readonly _injector = inject(Injector);
 
   protected readonly dialog = signal<'game' | 'expansion' | null>(null);
   protected readonly outcome = new SaveOutcome();
-  protected readonly explain = computed(() => DICTIONARIES[this._language()].home.explain);
+  protected readonly explain = computed(() => this._dictionary().home.explain);
   protected readonly choice = injectGameChoice(this.catalog.games);
   protected readonly chosenGame = computed(() => this.catalog.findGame(this.choice.chosen() ?? ''));
   protected readonly openable = computed(
@@ -85,10 +84,8 @@ export class HomePage {
   );
   constructor() {
     effect(() => {
-      const language = this._language();
       this._seo.describe('/', {
-        texts: DICTIONARIES[language].home.meta,
-        language,
+        texts: this._dictionary().home.meta,
         data: homeGraph(this.catalog.dataUpdated()),
       });
     });

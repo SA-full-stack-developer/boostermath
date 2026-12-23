@@ -8,7 +8,7 @@ const DELAY = 100;
 
 @Service()
 export class Announcer {
-  private readonly _language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
   private readonly _message = signal('');
   private _pending?: ReturnType<typeof setTimeout>;
 
@@ -19,7 +19,7 @@ export class Announcer {
   }
 
   announce(kind: Confirmation) {
-    const text = translateKey(this._language(), `common.done.${kind}`);
+    const text = translateKey(this._dictionary(), `common.done.${kind}`);
     clearTimeout(this._pending);
     this.clear();
     this._pending = setTimeout(() => this._message.set(text), DELAY);

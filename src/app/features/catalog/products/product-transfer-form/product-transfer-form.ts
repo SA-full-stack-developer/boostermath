@@ -53,7 +53,7 @@ export class ProductTransferForm {
   readonly closed = output();
 
   private readonly _editor = inject(ProductTransferEditor);
-  private readonly _language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
   private readonly _destroyRef = inject(DestroyRef);
   private _isDone = false;
 
@@ -65,7 +65,9 @@ export class ProductTransferForm {
   protected readonly outcome = new SaveOutcome(null);
   protected readonly entry = form(this.model, productTransferRules);
   private readonly _destinations = computed(() => this._editor.destinations(this.expansion().id));
-  private readonly _gone = computed(() => translateKey(this._language(), 'catalog.transfer.gone'));
+  private readonly _gone = computed(() =>
+    translateKey(this._dictionary(), 'catalog.transfer.gone'),
+  );
   protected readonly games = computed(() =>
     toChoices(this._destinations(), this.model().gameId, this._gone()),
   );
@@ -78,7 +80,7 @@ export class ProductTransferForm {
     return toChoices(
       [
         ...(game?.expansions ?? []),
-        { id: NEW_EXPANSION, name: translateKey(this._language(), 'catalog.edit.expansion.new') },
+        { id: NEW_EXPANSION, name: translateKey(this._dictionary(), 'catalog.edit.expansion.new') },
       ],
       expansionId,
       moved?.name ?? this._gone(),

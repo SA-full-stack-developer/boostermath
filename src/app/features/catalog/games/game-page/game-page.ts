@@ -4,7 +4,6 @@ import { latestUpdate, ratesNoteIn } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { releaseDay } from '@core/data/library/library-view';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { gameGraph } from '@core/seo/structured-data';
@@ -53,6 +52,7 @@ export class GamePage {
   readonly game = input.required<string>();
 
   protected readonly language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
   private readonly _catalog = inject(CatalogStore);
   private readonly _library = inject(UserDataRepository).library.value;
   private readonly _seo = inject(SeoService);
@@ -111,11 +111,9 @@ export class GamePage {
     effect(() => {
       const view = this.view();
       if (!view) return;
-      const language = this.language();
       this._seo.describeEntry(`/juegos/${view.id}/`, view.isOwn, {
-        texts: DICTIONARIES[language].catalog.gameMeta,
+        texts: this._dictionary().catalog.gameMeta,
         params: { game: view.name },
-        language,
         data: this._data(),
       });
     });

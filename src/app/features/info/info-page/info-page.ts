@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
-import { Dictionary, DICTIONARIES } from '@core/i18n/dictionaries';
+import { Dictionary, SPANISH } from '@core/i18n/dictionaries';
 import { LanguageService } from '@core/i18n/language.service';
 import { anchorId } from '@core/utils/anchor-id';
 import { pageLinks } from '@core/seo/page-links';
@@ -29,16 +29,16 @@ const INDEXED: SitePageKey[] = ['faq', 'glossary'];
 export class InfoPage {
   readonly key = input.required<keyof Dictionary['pages']>();
 
-  private readonly _language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
   private readonly _seo = inject(SeoService);
   private readonly _catalog = inject(CatalogStore);
 
   protected readonly view = computed(() => {
-    const { pages } = DICTIONARIES[this._language()];
+    const { pages } = this._dictionary();
     const [{ path, updated, related }] = SITE_PAGES.filter(({ key }) => key === this.key());
     const texts = pages[this.key()];
     const anchors = INDEXED.includes(this.key())
-      ? DICTIONARIES.es.pages[this.key()].sections.map(({ heading }) => anchorId(heading))
+      ? SPANISH.pages[this.key()].sections.map(({ heading }) => anchorId(heading))
       : [];
     return {
       anchors,
@@ -47,7 +47,7 @@ export class InfoPage {
       updated,
       texts,
       related: pageLinks(
-        this._language(),
+        this._dictionary(),
         SITE_PAGES.filter(({ key }) => related.includes(key)),
       ),
     };
@@ -58,7 +58,6 @@ export class InfoPage {
       const { path, texts } = this.view();
       this._seo.describe(`/${path}/`, {
         texts: texts.meta,
-        language: this._language(),
         data: GRAPHS[this.key()]?.(this._catalog.dataUpdated()),
       });
     });

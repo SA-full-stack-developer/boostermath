@@ -1,7 +1,7 @@
 import { DOCUMENT, inject, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
-import { Language, LOCALES } from '@core/i18n/language';
+import { LanguageService } from '@core/i18n/language.service';
+import { LOCALES } from '@core/i18n/language';
 import { StructuredNode } from './structured-data';
 import { InterpolationParameters, TranslateParser } from '@ngx-translate/core';
 
@@ -28,7 +28,6 @@ const STRUCTURED_DATA = 'script[type="application/ld+json"]';
 interface Page {
   texts: { title: string; description?: string };
   params?: InterpolationParameters;
-  language: Language;
   data?: StructuredNode[];
 }
 
@@ -38,12 +37,13 @@ export class SeoService {
   private readonly _meta = inject(Meta);
   private readonly _title = inject(Title);
   private readonly _parser = inject(TranslateParser);
+  private readonly _language = inject(LanguageService);
 
   describe(path: string, page: Page) {
     const url = SITE_ORIGIN + path;
     const title = this._start(page);
     const description = this._fill(page.texts.description ?? '', page);
-    const { brand, shareImageAlt } = DICTIONARIES[page.language].common;
+    const { brand, shareImageAlt } = this._language.dictionary().common;
     this._meta.addTags([
       { name: 'description', content: description },
       { property: 'og:title', content: title },
@@ -51,7 +51,7 @@ export class SeoService {
       { property: 'og:url', content: url },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: brand },
-      { property: 'og:locale', content: LOCALES[page.language].replace('-', '_') },
+      { property: 'og:locale', content: LOCALES[this._language.language()].replace('-', '_') },
       { property: 'og:image', content: `${SITE_ORIGIN}/share.png` },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
@@ -73,7 +73,7 @@ export class SeoService {
   }
 
   private _start(page: Page) {
-    this._document.documentElement.lang = page.language;
+    this._document.documentElement.lang = this._language.language();
     MANAGED_META.forEach((selector) => this._meta.removeTag(selector));
     this._document.head
       .querySelectorAll(`${CANONICAL_LINK}, ${STRUCTURED_DATA}`)

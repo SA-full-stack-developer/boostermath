@@ -10,9 +10,9 @@ export class FieldError {
   readonly errorId = input.required<string | null>();
   readonly messages = input.required<readonly string[]>();
 
-  private readonly _language = inject(LanguageService).language;
+  private readonly _dictionary = inject(LanguageService).dictionary;
 
   protected readonly texts = computed(() =>
-    this.messages().map((key) => translateKey(this._language(), key)),
+    this.messages().map((key) => translateKey(this._dictionary(), key)),
   );
 }

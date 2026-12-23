@@ -1,7 +1,8 @@
 import { DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { DICTIONARIES } from '@core/i18n/dictionaries';
 import { Language } from '@core/i18n/language';
+import { LanguageService } from '@core/i18n/language.service';
+import { DICTIONARIES } from '@testing/dictionaries';
 import { provideTestTranslate } from '@testing/translate';
 import { SeoService } from './seo.service';
 import { StructuredNode } from './structured-data';
@@ -79,10 +80,15 @@ describe('SeoService', () => {
     ['twitter:card', 'summary_large_image'],
   ];
 
-  const describeHome = (language: Language) =>
-    seo.describe('/', { texts: DICTIONARIES[language].home.meta, language });
-  const hideNotFound = (language: Language) =>
-    seo.hide({ texts: DICTIONARIES[language].notFound.meta, language });
+  const choose = (language: Language) => TestBed.inject(LanguageService).use(language);
+  const describeHome = async (language: Language) => {
+    await choose(language);
+    seo.describe('/', { texts: DICTIONARIES[language].home.meta });
+  };
+  const hideNotFound = async (language: Language) => {
+    await choose(language);
+    seo.hide({ texts: DICTIONARIES[language].notFound.meta });
+  };
 
   const scripts = () =>
     [...document.head.querySelectorAll('script[type="application/ld+json"]')].map(
@@ -95,7 +101,6 @@ describe('SeoService', () => {
   const describeWithData = (name: string) =>
     seo.describe('/', {
       texts: DICTIONARIES.es.home.meta,
-      language: 'es',
       data: [listOf(name)],
     });
 
@@ -108,29 +113,29 @@ describe('SeoService', () => {
     seo = TestBed.inject(SeoService);
   });
 
-  it('describes the Spanish home', () => {
-    describeHome('es');
+  it('describes the Spanish home', async () => {
+    await describeHome('es');
     expect(snapshot()).toEqual(SPANISH_HOME);
   });
 
-  it('describes the English home', () => {
-    describeHome('en');
+  it('describes the English home', async () => {
+    await describeHome('en');
     expect(snapshot()).toEqual(ENGLISH_HOME);
   });
 
-  it('replaces instead of duplicating when the language changes back and forth', () => {
-    describeHome('es');
-    describeHome('en');
-    describeHome('es');
+  it('replaces instead of duplicating when the language changes back and forth', async () => {
+    await describeHome('es');
+    await describeHome('en');
+    await describeHome('es');
     expect(snapshot()).toEqual(SPANISH_HOME);
   });
 
   it.each([
     ['es', 'Página no encontrada | BoosterMath'],
     ['en', 'Page not found | BoosterMath'],
-  ] as const)('hides the %s not-found page from search engines', (language, title) => {
-    describeHome(language);
-    hideNotFound(language);
+  ] as const)('hides the %s not-found page from search engines', async (language, title) => {
+    await describeHome(language);
+    await hideNotFound(language);
     expect(snapshot()).toEqual({
       lang: language,
       title,
@@ -144,15 +149,15 @@ describe('SeoService', () => {
     });
   });
 
-  it('makes the home indexable again after a not-found page', () => {
-    hideNotFound('es');
-    describeHome('en');
+  it('makes the home indexable again after a not-found page', async () => {
+    await hideNotFound('es');
+    await describeHome('en');
     expect(snapshot()).toEqual(ENGLISH_HOME);
   });
 
   it('AC11 fills in the names of a page', () => {
     const texts = { title: '{{name}} | X', description: 'About {{name}}' };
-    seo.describe('/juegos/g/', { texts, params: { name: 'G' }, language: 'es' });
+    seo.describe('/juegos/g/', { texts, params: { name: 'G' } });
     expect(snapshot()).toMatchObject({
       title: 'G | X',
       description: ['About G'],
@@ -165,15 +170,15 @@ describe('SeoService', () => {
   it.each([
     ['es', 'es_ES', 'Logotipo de BoosterMath junto a su nombre'],
     ['en', 'en_GB', 'BoosterMath logo next to its name'],
-  ] as const)('AC10 writes each %s share preview tag once', (language, locale, alt) => {
-    describeHome(language);
-    describeHome(language);
+  ] as const)('AC10 writes each %s share preview tag once', async (language, locale, alt) => {
+    await describeHome(language);
+    await describeHome(language);
     expect(preview()).toEqual(sharePreview(locale, alt));
   });
 
-  it('AC8 leaves no share preview on a hidden page', () => {
-    describeHome('es');
-    hideNotFound('es');
+  it('AC8 leaves no share preview on a hidden page', async () => {
+    await describeHome('es');
+    await hideNotFound('es');
     expect(preview()).toEqual([]);
     expect(attributes('meta[name="robots"]', 'content')).toEqual(['noindex']);
   });
@@ -195,9 +200,9 @@ describe('SeoService', () => {
   it.each([
     ['a hidden page', () => hideNotFound('es')],
     ['a page without data', () => describeHome('es')],
-  ])('AC8 leaves no structured data on %s', (_, leave) => {
+  ])('AC8 leaves no structured data on %s', async (_, leave) => {
     describeWithData('First');
-    leave();
+    await leave();
     expect(scripts()).toEqual([]);
   });
 });

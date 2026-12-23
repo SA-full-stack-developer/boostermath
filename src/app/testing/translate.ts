@@ -1,5 +1,3 @@
-import { DictionaryLoader } from '@core/i18n/dictionary-loader';
-import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
+import { provideSpanishTranslate } from '@core/i18n/provide-spanish-translate';
 
-export const provideTestTranslate = () =>
-  provideTranslateService({ loader: provideTranslateLoader(DictionaryLoader) });
+export const provideTestTranslate = provideSpanishTranslate;

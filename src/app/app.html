@@ -3,6 +3,12 @@
 }}</a>
 <app-site-header (toolsRequested)="isToolsOpen.set(true)" />
 <div class="app__notices" role="status">
+  @if (languageService.hasLoadFailed()) {
+    <p class="notice app__notice">
+      {{ 'common.languageLoadFailed.es' | translate }}
+      <span lang="en">{{ 'common.languageLoadFailed.en' | translate }}</span>
+    </p>
+  }
   @if (languageService.hasSaveFailed()) {
     <p class="notice app__notice">{{ 'common.languageNotSaved' | translate }}</p>
   }

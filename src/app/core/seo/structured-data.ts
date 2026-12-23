@@ -1,4 +1,4 @@
-import { DICTIONARIES } from '@core/i18n/dictionaries';
+import { SPANISH } from '@core/i18n/dictionaries';
 import { SITE_ORIGIN } from './seo.service';
 
 interface Reference {
@@ -69,7 +69,7 @@ export type StructuredNode =
   | ItemListNode
   | DatasetNode;
 
-const { common, seo } = DICTIONARIES.es;
+const { common, seo } = SPANISH;
 const HOME_URL = `${SITE_ORIGIN}/`;
 const PUBLISHER = { '@id': `${SITE_ORIGIN}/#organization` };
 

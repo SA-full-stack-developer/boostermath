@@ -85,6 +85,7 @@ export class ProductItem {
   readonly markChange = output<{ mark: Mark; isOn: boolean }>();
   readonly priorityChange = output<PriorityChange>();
 
+  private readonly _dictionary = inject(LanguageService).dictionary;
   protected readonly interfaceLanguage = inject(LanguageService).language;
   protected readonly text = signal('');
   protected readonly isFlipped = signal(false);
@@ -109,11 +110,11 @@ export class ProductItem {
   });
   protected readonly marks = computed(() => {
     const product = this.product();
-    const language = this.interfaceLanguage();
+    const dictionary = this._dictionary();
     return MARKS.map(({ mark, icon, labelKey }) => ({
       mark,
       icon,
-      label: translateKey(language, labelKey),
+      label: translateKey(dictionary, labelKey),
       isOn: isMarked(product, mark),
     }));
   });

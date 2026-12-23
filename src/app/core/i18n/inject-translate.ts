@@ -4,11 +4,11 @@ import { LanguageService } from './language.service';
 import { translateKey } from './translate-key';
 
 export const injectTranslate = () => {
-  const language = inject(LanguageService).language;
+  const dictionary = inject(LanguageService).dictionary;
   const parser = inject(TranslateParser);
 
   return (key: string, params: Record<string, unknown>) => {
-    const text = translateKey(language(), key);
+    const text = translateKey(dictionary(), key);
     return parser.interpolate(text, params) ?? text;
   };
 };

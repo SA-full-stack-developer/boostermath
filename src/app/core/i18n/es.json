@@ -15,6 +15,10 @@
     "currentLanguage": "ES",
     "otherLanguage": "English",
     "languageNotSaved": "No se ha podido guardar el idioma en este navegador.",
+    "languageLoadFailed": {
+      "es": "No se ha podido cargar el inglés. Comprueba tu conexión y vuelve a intentarlo.",
+      "en": "English could not be loaded. Check your connection and try again."
+    },
     "themeDark": "Tema oscuro",
     "motionOff": "Sin animaciones",
     "motionNotSaved": "No se ha podido guardar tu elección de animaciones en este navegador.",

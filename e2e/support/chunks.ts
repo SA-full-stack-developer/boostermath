@@ -6,6 +6,8 @@ const DIST = 'dist/boostermath/browser';
 const read = (name: string) => readFileSync(join(DIST, name), 'utf8');
 const names = (pattern: RegExp) => readdirSync(DIST).filter((name) => pattern.test(name));
 
+export const contentOf = read;
+
 export const mainContent = () => read(names(/^main-.*\.js$/)[0]);
 
 export const chunkWith = (phrase: string) => {

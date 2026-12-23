@@ -36,14 +36,14 @@ export class SiteHeader {
     MARK_VIEWS.map(({ path, kind }) => ({
       path: `/${path}`,
       icon: MARKS[kind].icon,
-      label: translateKey(this._language.language(), MARKS[kind].key),
+      label: translateKey(this._language.dictionary(), MARKS[kind].key),
     })),
   );
   protected readonly sections = computed(() =>
     SECTIONS.map(({ path, icon, key }) => ({
       path,
       icon,
-      label: translateKey(this._language.language(), key),
+      label: translateKey(this._language.dictionary(), key),
     })),
   );
 

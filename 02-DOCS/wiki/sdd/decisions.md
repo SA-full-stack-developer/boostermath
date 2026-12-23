@@ -1305,6 +1305,12 @@ actualizado: 2026-12-13
 
 **Consecuencias:** quien usa inglés hace una petición más al abrir. Un texto que se necesite sin red tiene que estar en `es.json`. El código de la app no puede importar `en.json` de forma estática.
 
+**Ajustes de implementación (S-B, 2026-12-23):**
+- El español se registra en ngx-translate con `provideSpanishTranslate()` (un inicializador de entorno junto a `provideTranslateService()`), no en el constructor de `LanguageService`, como decía el plan §2.2. Motivo: ocho pruebas con `provideTranslateService()` sin cargador comprueban que el pipe devuelve la clave y el constructor las habría roto. En la app el efecto es el mismo. `provideTestTranslate` es ese mismo proveedor.
+- El `MutationObserver` de IB-4 no ve la escritura de `lang` del HTML prerenderizado (el analizador no genera registro); con la espera la lista es `en`, sin espera `es, en`. El plan decía `es, en` y `es, es, en`.
+- `own-page.spec`: la aserción de `hide` pierde `language` porque `SeoService` lo lee dentro del efecto; se quita la comprobación del cambio de idioma con un `SeoService` falso, que ya cubre IB-5 en e2e.
+- «Sin temporizador vivo» se comprueba como «mismo número de temporizadores que antes de cargar»; TestBed deja dos propios, así que `0` no es alcanzable.
+
 **Alternativas:** subir el aviso (no reduce nada); un diccionario que puede faltar y cada consumidor lo comprueba (esperas repartidas y pantallas a medias); dividir `es.json` por rutas (más cambio y riesgo, aplazado).
 
 ---
