@@ -16,33 +16,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: O1 Estilo, check: style, prepare: 'true', depth: 1 }
-          - { name: O2 Capas, check: layers, prepare: 'true', depth: 1 }
-          - { name: O3 Tipos y compilación, check: build, prepare: 'true', depth: 1 }
-          - { name: O4 Tests unitarios, check: unit, prepare: 'true', depth: 1 }
-          - { name: O5 Traducciones, check: i18n, prepare: 'true', depth: 1 }
-          - {
-              name: O6 Recorridos,
-              check: e2e,
-              prepare: npx playwright install --with-deps chromium,
-              depth: 1,
-            }
-          - {
-              name: O7 Accesibilidad,
-              check: a11y,
-              prepare: npx playwright install --with-deps chromium,
-              depth: 1,
-            }
-          - { name: O8 Metadatos, check: meta, prepare: 'true', depth: 1 }
-          - { name: O9 Secretos, check: secrets, prepare: 'true', depth: 0 }
-          - { name: O10 Ids del catálogo, check: ids, prepare: 'true', depth: 1 }
-          - { name: O11 Código repetido, check: dup, prepare: 'true', depth: 1 }
-          - {
-              name: O12 Hidratación,
-              check: hydration,
-              prepare: npx playwright install --with-deps chromium,
-              depth: 1,
-            }
+          - { name: O1 Estilo, check: style, browser: false, depth: 1 }
+          - { name: O2 Capas, check: layers, browser: false, depth: 1 }
+          - { name: O3 Tipos y compilación, check: build, browser: false, depth: 1 }
+          - { name: O4 Tests unitarios, check: unit, browser: false, depth: 1 }
+          - { name: O5 Traducciones, check: i18n, browser: false, depth: 1 }
+          - { name: O8 Metadatos, check: meta, browser: false, depth: 1 }
+          - { name: O9 Secretos, check: secrets, browser: false, depth: 0 }
+          - { name: O10 Ids del catálogo, check: ids, browser: false, depth: 1 }
+          - { name: O11 Código repetido, check: dup, browser: false, depth: 1 }
+          - { name: O12 Hidratación, check: hydration, browser: true, depth: 1 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -53,5 +36,96 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm ci
-      - run: ${{ matrix.prepare }}
+      - if: matrix.browser
+        uses: ./.github/actions/chromium
       - run: npm run check:${{ matrix.check }}
+
+  e2e:
+    name: O6 Recorridos trozo ${{ matrix.shard }}/4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - uses: ./.github/actions/chromium
+      - run: npm run check:e2e -- --shard=${{ matrix.shard }}/4
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trazas-o6-trozo-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  a11y:
+    name: O7 Accesibilidad trozo ${{ matrix.shard }}/4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - uses: ./.github/actions/chromium
+      - run: npm run check:a11y -- --shard=${{ matrix.shard }}/4
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trazas-o7-trozo-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  o6:
+    name: O6 Recorridos
+    needs: [e2e]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: node tools/require-success.mjs "${{ needs.e2e.result }}"
+
+  o7:
+    name: O7 Accesibilidad
+    needs: [a11y]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: node tools/require-success.mjs "${{ needs.a11y.result }}"
