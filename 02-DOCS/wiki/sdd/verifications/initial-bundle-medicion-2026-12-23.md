@@ -1,6 +1,6 @@
 # Medición del paquete inicial (2026-12-23)
 
-Rama `perf/initial-bundle`. Solo medición: no se ha cambiado código de la app. Build de producción con `ng build --stats-json` en un `outputPath` aparte (scratchpad); análisis con un script Node sobre `browser-stats.json` (esbuild metafile), fuera del repo.
+Rama `perf/initial-bundle`. Solo medición: no se ha cambiado código de la app. Build de producción con `ng build --stats-json` en un `outputPath` aparte; análisis con un script Node sobre `browser-stats.json` (esbuild metafile). Esa comprobación vive hoy en `tools/check-bundle.mjs` (dentro de `check:build`).
 
 ## Total
 
