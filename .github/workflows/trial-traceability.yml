@@ -21,4 +21,5 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      - run: npm ci
       - run: npm run check:traceability

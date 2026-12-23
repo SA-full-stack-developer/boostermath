@@ -177,6 +177,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: RSC 4.2.4](sdd/progress/rsc-4.2.4.md) | Integrado en `develop` (PR #17) |
 | [Spec: RSC 5.1.0](sdd/specs/rsc-5.1.0.md) | Actualización de RSC 4.2.8 a 5.1.0 y retirada automática de `angular` |
 | [Progreso: RSC 5.1.0](sdd/progress/rsc-5.1.0.md) | En curso en `feature/rsc-5.1.0` |
+| [Spec: revisión del arnés](sdd/specs/harness-revision.md) | Corrección de trazabilidad y coste, y reversión de #84-#86 (aprobada) |
+| [Progreso: revisión del arnés](sdd/progress/harness-revision.md) | Lista para integrar; falta aprobación humana |
 | [Modelos y fases sin pasos manuales](ftd/auto-modelos.md) | Coordinador en Sonnet, subagente `architect` en Opus, piloto automático y compactación automática |
 | [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Integrado en `develop` (PR #25) |
 | [Progreso: coste fijo por petición y reglas de los agentes](sdd/progress/harness-tokens.md) | Integrado en `develop` (PR #27); medición y pendientes |

@@ -21,4 +21,6 @@ branch: feature/harness-p6-coste
 
 **Evidencia:** `node --test tools/cost-report.test.mjs` → 7/7; `npm run check:unit` verde; ESLint y Prettier limpios. Ejecución real sobre las transcripciones locales (`--transcripts` de este repo, 11 sesiones): `11 sesiones, 316 tareas, 2.081.646.614 tokens, $1482.73`; por ejemplo la sesión `feature/visual-review-product`, tarea `architect | Plan delivery 4a: home with boosters` → `pedido: opus | observado: claude-opus-5-5 | 26.600.089 tokens | $76.84`, frente a `developer | Implement 5a session S-A` → `pedido: sonnet | observado: claude-sonnet-5-5 | 24.602.875 tokens | $10.64`. El dato muestra que el modelo real del dispatcher fue el esperado y que una sola tarea `architect` de plan puede costar más que 7 tareas `developer` (candidato a revisar enrutado o tamaño de contexto de `plan`). `--branch feature/visual-review-product --limit 2 --json` devuelve JSON válido.
 
+Las cifras de esa evidencia eran erróneas; corregido en [harness-revision](harness-revision.md).
+
 **Siguiente:** PR y observar 3 specs; si no convence o no cambia ninguna decisión de enrutado, revertir.

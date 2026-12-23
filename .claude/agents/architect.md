@@ -1,6 +1,7 @@
 ---
 name: architect
 description: "Diseño SDD de BoosterMath: specify, clarify, plan, tasks y analyze en un subagente con contexto limpio. Devuelve las dudas al coordinador; no escribe código ni usa git."
+model: sonnet
 color: purple
 ---
 
