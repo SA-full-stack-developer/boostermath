@@ -49,6 +49,8 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
+      - if: matrix.shard == 2
+        run: exit 1 # TEMPORAL prueba de la puerta
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
@@ -68,9 +70,16 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  trampa:
+    name: TEMPORAL trampa
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 1
+
   a11y:
     name: O7 Accesibilidad trozo ${{ matrix.shard }}/4
     runs-on: ubuntu-24.04
+    needs: [trampa] # TEMPORAL prueba de la puerta
     timeout-minutes: 15
     strategy:
       fail-fast: false
