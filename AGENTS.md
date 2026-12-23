@@ -42,12 +42,10 @@ Antes de escribir código o un plan, lee enteros `02-DOCS/wiki/product/arquitect
 ## Flujo de trabajo
 
 - Las ramas salen de `develop` y las PR van contra `develop`; ninguna contra `main`.
-- Evidencia antes de `ship`: con el commit hecho y el árbol limpio, `npm run evidence:record` ejecuta el portón (`npm run check` y `npm audit`) y escribe `.evidence/verify.json` atado al commit; `npm run check:evidence` comprueba que coincide con `HEAD`, que el árbol sigue limpio y que todo salió con código 0. Sin eso no se llama lista para integrar.
 - Feature o cambio sustancial: `specify` → `clarify` → `plan` → `tasks` → `analyze` → `implement` → `verify` + `review` → `ship`. Cambio pequeño ya autorizado: `ftd`.
 - Se actualiza `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones. El vault de Obsidian es espejo, no fuente de verdad.
 - Piloto automático: no se pregunta si es manual ni se pide permiso para pasar de fase. Autoriza crear `feature/<slug>` desde `develop` (worktree si hay otra sesión), commit, push y PR contra `develop`. El merge es del usuario.
 - Se para, con aviso al móvil, solo para: dudas de producto o diseño y aprobación de la spec; un fallo o una regla que no se pueda cumplir; lo que otra regla obligue a aprobar (dependencias, MCP, skills); y la integración de la PR.
-- Evals del arnés: `npm run eval:harness` ejecuta las fixtures de `tools/evals/fixtures/` (modelo, skills, portón de verificación, revisión y reglas no negociables) en modo determinista, sin tokens. En observación en CI, fuera de `npm run check`.
 
 ### Documentar antes de la PR (lo lanza Claude)
 
@@ -133,9 +131,8 @@ Requiere Node 26.
 - `npm start`: app en <http://localhost:4200>.
 - `npm test`, `npm run lint`, `npm run build`.
 - `npm run check:fast`: estilo, capas, repetición, tipos y unitarios. Es el de cada tarea.
-- `npm run check:revert`: los tests unitarios nuevos o cambiados deben fallar contra el código base. En observación, fuera de `npm run check`. No cubre e2e.
 - `npm run check:e2e`: recorridos en navegador (antes, una vez, `npx playwright install chromium`).
-- `npm run check:traceability`: cada criterio de aceptación de una spec debe aparecer en el título de algún test (`AC1`, `AC4b`...) y no se admiten `.skip`/`.only`. En observación en CI, fuera de `npm run check`.
+- `npm run check:traceability`: cada criterio de aceptación de una spec `<slug>` debe citarse como `[<slug>] AC1` (o `[<slug>] AC4b AC4c`) en el título de algún test (de `src/`, `e2e/` o `tools/*.test.mjs`), una spec sin criterios legibles falla y no se admiten `.skip`/`.only`. Las specs de `tools/traceability-legacy.json` son heredadas: no se exigen y la salida las cuenta como sin verificar; no se añaden specs nuevas a esa lista. En observación en CI, fuera de `npm run check`.
 - `npm run check:perf`: Web Vitals con red y CPU limitadas en móvil. Manual: no va en CI ni en `npm run check` porque los tiempos dependen del entorno.
 - `npm run check:audit`: `npm audit --audit-level=high`. En observación en CI, fuera de `npm run check` hasta que se decida mantenerlo.
 - `npm run check`: las once comprobaciones. Detalle en `CONTRIBUTING.md`.
