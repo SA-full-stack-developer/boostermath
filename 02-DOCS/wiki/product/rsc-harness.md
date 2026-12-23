@@ -196,7 +196,12 @@ Antes de actualizar, siempre:
 
 En la actualización de 4.2.3 a 4.2.4 (2026-12-09) volvió a instalarse `angular`; el resto se conservó.
 
+> [!important] Retirada automática desde el 2026-12-23
+> `/actualizar-rsc` ejecuta `node tools/rsc-upgrade.mjs prune` justo después del `sync`, sin preguntar: desinstala con `npx @ericrisco/rsc uninstall <skill>` cada skill de `BANNED_SKILLS` (hoy `angular`) que la actualización haya reinstalado. El paso manual de `angular` de la lista de arriba queda cubierto por `prune`.
+
 En la actualización de 4.2.4 a 4.2.8 (2026-12-16) volvió a instalarse `angular` y se desinstaló otra vez; el resto se conservó.
+
+En la actualización de 4.2.8 a 5.1.0 (2026-12-23) `angular` volvió a instalarse y `prune` la desinstaló sola; `check` salió sin diferencias y solo cambió `catalogVersion`. La 5.1.1 ya existe en npm. Versión instalada: 5.1.0.
 
 ## 6. Modelos y temperatura
 

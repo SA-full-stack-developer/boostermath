@@ -1,8 +1,10 @@
 // Protects our harness customisations across RSC upgrades.
 //   node tools/rsc-upgrade.mjs backup        copy the harness to ../.rsc-backups/<name>/
 //   node tools/rsc-upgrade.mjs check [dir]   list what the upgrade removed or changed (latest backup by default)
+//   node tools/rsc-upgrade.mjs prune         uninstall retired skills (BANNED_SKILLS) the upgrade brought back
 //   node tools/rsc-upgrade.mjs guard         PreToolUse hook: blocks an RSC upgrade without a fresh backup
 //   node tools/rsc-upgrade.mjs notice        SessionStart hook: ordered steps when a newer RSC is published
+// RSC_ROOT overrides the repo root (tests).
 import {
   cpSync,
   existsSync,
@@ -12,10 +14,11 @@ import {
   readdirSync,
   writeFileSync,
 } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = process.env.RSC_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), '..');
 const BACKUPS = join(ROOT, '..', '.rsc-backups');
 const FRESH_MS = 2 * 60 * 60 * 1000;
 const COPIED = ['.claude', '.rsc', '.rsc.json', '.mcp.json', 'AGENTS.md', 'CLAUDE.md', 'REVIEW.md'];
@@ -28,7 +31,7 @@ const RSC_JSON_KEYS = ['optOuts', 'gitPermissions', 'targets'];
 const TEXT_FILES = ['AGENTS.md', 'CLAUDE.md', 'REVIEW.md', '.mcp.json'];
 const FILE_DIRS = ['.claude/commands', '.claude/agents'];
 const MARKERS = ['.rsc/.no-auto-update', '.rsc/.no-emoji'];
-const BANNED_SKILLS = ['angular'];
+export const BANNED_SKILLS = ['angular'];
 // Subcommands that rewrite the harness; a bare `npx @ericrisco/rsc@<v>` upgrades too.
 const REWRITES = new Set(['upgrade', 'update', 'sync', 'onboard', 'repair']);
 
@@ -110,10 +113,40 @@ export function compare(backup, root = ROOT) {
       out.push(`FALTA skill externa .claude/skills/${name}`);
   for (const m of MARKERS)
     if (existsSync(join(backup, m)) && !existsSync(join(root, m))) out.push(`FALTA ${m}`);
-  for (const s of BANNED_SKILLS)
-    if (existsSync(join(root, '.claude/skills', s)) || (rscAfter.skills ?? []).includes(s))
-      out.push(`VUELVE skill retirada: ${s}`);
+  for (const s of bannedPresent(root)) out.push(`VUELVE skill retirada: ${s}`);
   return out;
+}
+
+/** Retired skills that are installed: folder in .claude/skills or entry in .rsc.json. */
+function bannedPresent(root) {
+  const installed = readJson(join(root, '.rsc.json')).skills ?? [];
+  return BANNED_SKILLS.filter(
+    (s) => existsSync(join(root, '.claude/skills', s)) || installed.includes(s),
+  );
+}
+
+/** Uninstalls every retired skill present through `uninstall(skill)`; returns those removed. */
+export function pruneBanned(root, uninstall) {
+  const present = bannedPresent(root);
+  for (const s of present) uninstall(s);
+  return present;
+}
+
+/** Uninstalls `skill` pinned to the installed RSC version (never bare or @latest: the guard blocks those only for rewrites). */
+export function uninstallSkill(skill, { spawn = spawnSync, root = ROOT } = {}) {
+  const version = read(join(root, '.rsc/.version'))?.trim();
+  if (!version) throw new Error('No hay .rsc/.version: no se sabe qué versión de RSC fijar.');
+  const res = spawn('npx', [`@ericrisco/rsc@${version}`, 'uninstall', skill], {
+    cwd: root,
+    stdio: 'inherit',
+    shell: true,
+  });
+  if (res.status !== 0) throw new Error(`Falló: npx @ericrisco/rsc@${version} uninstall ${skill}`);
+}
+
+function prune() {
+  const removed = pruneBanned(ROOT, (skill) => uninstallSkill(skill));
+  console.log(removed.length ? `Retirada: ${removed.join(', ')}` : 'Nada que retirar');
 }
 
 function backups() {
@@ -177,7 +210,7 @@ async function notice() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, arg] = process.argv.slice(2);
-  const run = { backup, check: () => check(arg), guard, notice }[mode];
+  const run = { backup, check: () => check(arg), guard, notice, prune }[mode];
   if (run) run();
-  else console.log('Uso: rsc-upgrade.mjs backup | check [copia] | guard | notice');
+  else console.log('Uso: rsc-upgrade.mjs backup | check [copia] | prune | guard | notice');
 }
