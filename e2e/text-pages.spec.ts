@@ -21,6 +21,7 @@ const TEXT_PAGES = [
 const INDEXED = TEXT_PAGES.slice(0, 2);
 const UNINDEXED = TEXT_PAGES.slice(2);
 const MEASURED = [...TEXT_PAGES, { key: 'calculator', path: '/calculadora/' }];
+const CENTERED = [...MEASURED, { key: 'data', path: '/data' }];
 const IDS = {
   faq: [
     'necesito-una-cuenta',
@@ -132,6 +133,42 @@ for (const language of LANGUAGES) {
         await expectFits(page, width, [page.getByRole('main').locator('p')]);
       });
     }
+  }
+}
+
+const columnOf = (page: Page) =>
+  page.evaluate(() => {
+    const box = (element: Element | null) => {
+      const { left, width } = (element as HTMLElement).getBoundingClientRect();
+      return { left, width, center: left + width / 2 };
+    };
+    const main = document.querySelector('main') as HTMLElement;
+    return {
+      view: document.documentElement.clientWidth / 2,
+      heading: box(main.querySelector('h1')),
+      text: box(main.querySelector('p')),
+    };
+  });
+
+for (const { key, path } of CENTERED) {
+  test(`5c-5 centers the column of ${key} at 1280 px with its title`, async ({ page }) => {
+    await open(page, path);
+    const { view, heading, text } = await columnOf(page);
+    expect(heading.center).toBeCloseTo(view, 0);
+    expect(text.center).toBeCloseTo(view, 0);
+    expect(heading.width).toBeCloseTo(text.width, 0);
+    expect(text.width).toBeLessThan(view);
+  });
+
+  for (const width of NARROW_WIDTHS) {
+    test(`5c-6 keeps the title of ${key} on the left of the text at ${width} px`, async ({
+      page,
+    }) => {
+      await open(page, path, 'es', width);
+      const { heading, text } = await columnOf(page);
+      expect(heading.left).toBeCloseTo(text.left, 0);
+      expect(heading.width).toBeCloseTo(text.width, 0);
+    });
   }
 }
 

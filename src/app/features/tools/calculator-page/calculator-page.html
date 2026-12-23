@@ -1,9 +1,11 @@
 <main>
   @let page = texts();
-  <h1>{{ page.title }}</h1>
-  <app-updated-date [date]="entry.updated" />
-  <p class="calculator-page__text">{{ page.intro }}</p>
-  <h2>{{ page.use }}</h2>
+  <div class="calculator-page__text">
+    <h1>{{ page.title }}</h1>
+    <app-updated-date [date]="entry.updated" />
+    <p>{{ page.intro }}</p>
+    <h2>{{ page.use }}</h2>
+  </div>
   <app-tools-calculator />
   <app-text-sections class="calculator-page__text" [sections]="page.sections" />
   <p>

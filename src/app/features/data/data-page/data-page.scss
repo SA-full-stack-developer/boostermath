@@ -1,11 +1,15 @@
 @use 'mixins';
 @use 'variables';
 
+.data-page__column {
+  max-width: variables.$reading-width;
+  margin-inline: auto;
+}
+
 .data-page__zone {
   @include mixins.tool-card;
   @include mixins.stack;
 
-  max-width: variables.$reading-width;
   margin-top: var(--space-medium);
 }
 

@@ -50,14 +50,14 @@ Cualquier visitante que lee las páginas de información y quien gestiona sus da
 
 - Datos: encontrar «Exportar todo» e «Importar archivo» bajo «Copia de seguridad», y «Restablecer todas las expansiones» bajo «Zona delicada», con una frase que dice qué borra y qué no.
 - Preguntas frecuentes y glosario: usar «En esta página» para saltar a una pregunta o término.
-- Páginas de texto: leerlas con un límite de 60ch en ordenador (media de 65 a 75 caracteres por línea).
+- Páginas de texto: leerlas con un límite de 60ch en ordenador, columna centrada con su título (media de 65 a 75 caracteres por línea).
 
 ## What result they get
 
 Referencia: capturas actuales (antes del cambio) en el scratchpad de la sesión (`shots5c`: datos, confirmaciones, faq, glosario, metodología, sobre, legal, 404). Las capturas finales las revisa el usuario.
 
 - **Datos**: dos secciones con título; el restablecer deja de ser un botón relleno junto a las acciones normales y queda en la zona delicada.
-- **Páginas de texto**: bloque de lectura con límite de 60ch en ordenador; en móvil igual que hoy.
+- **Páginas de texto**: bloque de lectura con límite de 60ch en ordenador, centrado en la página con el título (h1), el índice y el contenido dentro de la columna; la cabecera y el pie no cambian; en móvil igual que hoy.
 - **Preguntas y glosario**: lista «En esta página» al inicio, en el orden de la página.
 
 ## What it must respect
@@ -86,7 +86,7 @@ Referencia: capturas actuales (antes del cambio) en el scratchpad de la sesión 
 - **5c-2** Given la zona delicada, When se mira, Then lleva una frase de qué borra y qué no, y el botón no es un botón relleno primario ni del estilo de las acciones normales.
 - **5c-3** Given exportar, importar o restablecer, When se usan, Then las confirmaciones, mensajes, estados deshabilitados, foco y anuncios son los de hoy.
 - **5c-4** Given el aviso de datos antiguos, When existe, Then sigue visible con su descarga.
-- **5c-5** Given `/faq`, `/glosario`, `/metodologia`, `/sobre`, las legales y la calculadora donde corresponda al texto, When se mide a 1280 px, Then el texto tiene un límite de 60ch, la media es de 65 a 75 caracteres por línea y ninguna línea pasa de 80, medido con la letra real.
+- **5c-5** Given `/faq`, `/glosario`, `/metodologia`, `/sobre`, las legales y la calculadora donde corresponda al texto, When se mide a 1280 px, Then el texto tiene un límite de 60ch, la columna (título incluido) va centrada, la media es de 65 a 75 caracteres por línea y ninguna línea pasa de 80, medido con la letra real.
 - **5c-6** Given esas páginas a 320 y 360 px, When se comparan con hoy, Then el ancho de línea no cambia y no hay desplazamiento horizontal.
 - **5c-7** Given `/faq` y `/glosario`, When se cargan, Then hay un índice «En esta página» al principio con un enlace por pregunta o término, en el mismo orden.
 - **5c-8** Given un enlace del índice, When se activa con ratón o teclado, Then se llega a su encabezado, que queda visible y con foco visible.

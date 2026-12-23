@@ -84,3 +84,9 @@ Antes de tocar código (T001, `npx ng build`): paquete inicial «Initial total»
 - Paquete inicial: 504,56 kB (135,68 kB transferidos), por debajo de 505 kB.
 - T019: `check:style`, `check:layers`, `check:build` (con `build:site`), `check:unit` (159 de herramientas y 1649 unitarios), `check:i18n` (623 claves), `check:meta`, `check:ids` y `check:dup`, uno a uno, con 0. `check:secrets` no corre en Windows (gitleaks no está fijado para win32_x64): lo cubre la CI. `package.json` y `package-lock.json` sin cambios. `git grep "form-actions__bar" "form-actions__notice" -- src/styles.scss` sale con 1.
 - Para el usuario: Safari y Firefox (salto y foco); la medida de ancho con la letra de la CI (Linux) se confirma al abrir la PR; revisar las capturas (índice largo en móvil, riesgo 4).
+
+## Ajuste tras ver las capturas: columna centrada
+
+- Pedido del usuario: en ordenador la columna de 60ch quedaba pegada a la izquierda. Ahora va centrada en las páginas de texto, en el bloque de texto de la calculadora y en la página de Datos, con el h1, el índice y el contenido dentro de la columna. Cabecera y pie, móvil, anclas, margen del encabezado y prerender, sin cambios. Spec actualizada (criterio 5c-5).
+- Prueba nueva en `e2e/text-pages.spec.ts`: a 1280 px el centro del h1 y el del primer párrafo coinciden con el centro de la ventana y tienen el mismo ancho; a 320 y 360 px el h1 y el texto comparten borde izquierdo y ancho. En rojo antes del estilo.
+- Capturas de páginas de texto, calculadora y datos regeneradas. Paquete inicial 504,56 kB.
