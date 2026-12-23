@@ -1,4 +1,5 @@
 import { Page, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import {
   CALENDAR_KEY,
   CATALOG_PAGE,
@@ -218,6 +219,11 @@ const ZONES = {
     phrase: 'This cannot be undone.',
   },
 };
+const unchanged = (language: 'es' | 'en') => {
+  const { message } = JSON.parse(readFileSync(`src/app/core/i18n/${language}.json`, 'utf8')).data
+    .reset;
+  return message.split('. ')[1] + '.';
+};
 const OLD_KEY = 'boostermath.v1.cal';
 const region = (page: Page, name: string) => page.getByRole('region', { name, exact: true });
 const background = (locator: ReturnType<Page['locator']>) =>
@@ -258,6 +264,7 @@ for (const language of ['es', 'en'] as const) {
     await expect(danger.getByRole('button', { name: text.reset, exact: true })).toBeVisible();
     await expect(backup.getByRole('button', { name: text.reset, exact: true })).toHaveCount(0);
     await expect(danger).toContainText(text.phrase);
+    await expect(danger).toContainText(unchanged(language));
     await expect(backup).not.toContainText(text.phrase);
   });
 

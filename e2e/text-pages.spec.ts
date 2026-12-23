@@ -66,8 +66,13 @@ const open = async (page: Page, path: string, language: Language = 'es', width =
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 };
 
-const lineLengths = (page: Page) =>
-  page.evaluate(() => {
+const lineLengths = async (page: Page) => {
+  await page.evaluate(() => document.fonts.ready);
+  const loaded = await page.evaluate(() =>
+    [...document.fonts].some((font) => font.status === 'loaded'),
+  );
+  expect(loaded).toBe(true);
+  return page.evaluate(() => {
     const range = document.createRange();
     const paragraphs = [...document.querySelectorAll('main p')].filter(
       (paragraph) => !paragraph.closest('nav, app-tools-calculator'),
@@ -91,6 +96,7 @@ const lineLengths = (page: Page) =>
         .map(([, characters]) => characters);
     });
   });
+};
 
 const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
 
