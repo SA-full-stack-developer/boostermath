@@ -210,6 +210,35 @@ describe('LanguageService', () => {
       expect(localStorage.getItem(KEY)).toBe(stored('es'));
     });
 
+    it('IB-6 shows no warning when an earlier request fails after Spanish was chosen', async () => {
+      const { waiting } = useManualLoader();
+      const service = TestBed.inject(LanguageService);
+      const first = service.use('en');
+      await service.use('es');
+      waiting[0].reject();
+      await first;
+      TestBed.tick();
+      expect(service.language()).toBe('es');
+      expect(service.hasLoadFailed()).toBe(false);
+    });
+
+    it('IB-6 shows no warning when an earlier request times out after Spanish was chosen', async () => {
+      vi.useFakeTimers();
+      try {
+        useManualLoader();
+        const service = TestBed.inject(LanguageService);
+        const first = service.use('en');
+        await service.use('es');
+        await vi.advanceTimersByTimeAsync(5000);
+        await first;
+        TestBed.tick();
+        expect(service.language()).toBe('es');
+        expect(service.hasLoadFailed()).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
     it('IB-5 follows another tab once per change, without storing anything', async () => {
       const { calls, waiting } = useManualLoader();
       const service = await start();
