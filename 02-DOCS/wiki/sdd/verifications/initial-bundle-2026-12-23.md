@@ -25,11 +25,11 @@ El estimador de Angular da 9,03 kB transferidos para el trozo inglés. `es.json`
 
 ## HTML prerenderizado
 
-Mismas 21 rutas y mismo documento normalizado que la copia de partida tras S-A (T010), tras T015 (`SeoService`), tras S-B (T028) y en el final (T034). El script normaliza `ng-c<número>`, que cambia porque `app.html` cambió.
+Mismas 21 rutas y mismo documento normalizado que la copia de partida tras S-A (T010), tras T015 (`SeoService`), tras S-B (T028) y en el final (T034). La comparación normaliza `ng-c<número>`, que cambia porque `app.html` cambió. Esa comparación no se versiona (descartada en el plan `bundle-checks`); lo que importa del HTML lo cubren `check:meta` y `check:site`.
 
 ## Hidratación
 
-Con el build de desarrollo, con español y con inglés guardados, sin `NG05xx` ni `pageerror`. Con un `<h1>` cambiado a propósito sale `NG0500` (el control falla donde debe).
+Ahora es `npm run check:hydration` (job O12): build de desarrollo, con español y con inglés guardados, sin `NG05xx` ni `pageerror`. Con un `<h1>` cambiado a propósito sale `NG0500` (el control falla donde debe). El peso y los módulos del paquete inicial los vigila `tools/check-bundle.mjs` (dentro de `check:build`, O3).
 
 ## Baterías finales
 

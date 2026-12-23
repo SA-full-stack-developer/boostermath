@@ -19,3 +19,7 @@ slug: bundle-checks
 ## Sesión 1 (T001 a T004)
 
 Hecha: presupuesto `initial` con error a 500 kB, `statsJson`, `tools/check-bundle.mjs` con tests y enganche al final de `check:build`.
+
+## Sesión 2 (T005 a T007)
+
+Hecha: `preview-server.mjs` acepta carpeta como tercer argumento; `playwright.hydration.config.ts` y `e2e/hydration.hydration.spec.ts` (rutas leídas de `dist/hydration/browser`, es y en, más el control del `<h1>`); `check:hydration` en `check`; O12 en `checks.yml` y `CONTRIBUTING.md`; informes sin referencias al scratchpad. CI no ejecutada en local: se mira el primer run.

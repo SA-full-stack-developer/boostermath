@@ -16,7 +16,7 @@ export default defineConfig({
   projects: [
     {
       name: 'e2e',
-      testIgnore: [/a11y\.spec\.ts/, /perf\.spec\.ts/, /capture\.spec\.ts/],
+      testIgnore: [/a11y\.spec\.ts/, /perf\.spec\.ts/, /capture\.spec\.ts/, /hydration\.spec\.ts/],
     },
     { name: 'a11y', testMatch: /a11y\.spec\.ts/ },
     { name: 'capture', testMatch: /capture\.spec\.ts/ },

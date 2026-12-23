@@ -5,7 +5,7 @@ Los cambios llegan a `develop` mediante una pull request. `main` conserva la web
 1. Crea una rama desde `develop`.
 2. Haz el cambio. Dentro de cada tarea basta `npm run check:fast` (O1, O2, O3, O4 y O11); antes de la pull request, `npm run check` completo.
 3. Abre una pull request hacia `develop`.
-4. Intégrala cuando las once comprobaciones estén en verde.
+4. Intégrala cuando las doce comprobaciones estén en verde.
 
 ## Comprobaciones
 
@@ -22,6 +22,7 @@ Los cambios llegan a `develop` mediante una pull request. `main` conserva la web
 | O9 Secretos | `npm run check:secrets` | Aparece un secreto en los ficheros o en el historial |
 | O10 Ids del catálogo | `npm run check:ids` | Desaparece un id de juego, expansión o producto de `tools/catalog-ids.json` |
 | O11 Código repetido | `npm run check:dup` | `jscpd` encuentra un bloque de 5 líneas o 50 tokens repetido en `src/app` o `src/styles.scss` (sin specs ni `testing/`) |
+| O12 Hidratación | `npm run check:hydration` | Angular avisa (`NG05xx`) de un desajuste de hidratación en una página prerenderizada, en español o en inglés |
 
 O1 también falla si se anota un tipo de retorno que TypeScript ya infiere (Arquitectura §10.3). Si no puede inferirlo, se escribe.
 

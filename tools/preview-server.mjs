@@ -1,9 +1,11 @@
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, relative, sep } from 'node:path';
+import { extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('../dist/boostermath/browser', import.meta.url));
+const ROOT = process.argv[3]
+  ? resolve(process.argv[3])
+  : fileURLToPath(new URL('../dist/boostermath/browser', import.meta.url));
 const FALLBACK = join(ROOT, 'index.csr.html');
 const PORT = Number(process.argv[2] ?? 4300);
 const CONTENT_TYPES = {
