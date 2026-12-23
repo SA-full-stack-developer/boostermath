@@ -66,6 +66,7 @@ node_modules
 dist
 .angular
 coverage
+.evidence/
 playwright-report
 test-results
 

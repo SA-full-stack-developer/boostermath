@@ -42,6 +42,7 @@ Antes de escribir código o un plan, lee enteros `02-DOCS/wiki/product/arquitect
 ## Flujo de trabajo
 
 - Las ramas salen de `develop` y las PR van contra `develop`; ninguna contra `main`.
+- Evidencia antes de `ship`: con el commit hecho y el árbol limpio, `npm run evidence:record` ejecuta el portón (`npm run check` y `npm audit`) y escribe `.evidence/verify.json` atado al commit; `npm run check:evidence` comprueba que coincide con `HEAD`, que el árbol sigue limpio y que todo salió con código 0. Sin eso no se llama lista para integrar.
 - Feature o cambio sustancial: `specify` → `clarify` → `plan` → `tasks` → `analyze` → `implement` → `verify` + `review` → `ship`. Cambio pequeño ya autorizado: `ftd`.
 - Se actualiza `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones. El vault de Obsidian es espejo, no fuente de verdad.
 - Piloto automático: no se pregunta si es manual ni se pide permiso para pasar de fase. Autoriza crear `feature/<slug>` desde `develop` (worktree si hay otra sesión), commit, push y PR contra `develop`. El merge es del usuario.
