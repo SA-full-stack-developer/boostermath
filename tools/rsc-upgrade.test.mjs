@@ -3,7 +3,14 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { compare, isNewer, isRscRewrite, lostLeaves, upgradeNotice } from './rsc-upgrade.mjs';
+import {
+  compare,
+  isNewer,
+  isRscRewrite,
+  lostLeaves,
+  pruneBanned,
+  upgradeNotice,
+} from './rsc-upgrade.mjs';
 
 test('detects commands that rewrite the harness', () => {
   assert.equal(isRscRewrite('npx @ericrisco/rsc@4.2.5'), true);
@@ -64,4 +71,38 @@ test('notice lists the steps only for a newer exact version', () => {
   assert.match(text, /\/actualizar-rsc 4\.3\.0/);
   assert.match(text, /feature\/rsc-4\.3\.0/);
   assert.doesNotMatch(text, /npx @ericrisco\/rsc@latest$/m);
+});
+
+test('prune uninstalls a banned skill found on disk or in .rsc.json', () => {
+  const onDisk = tree({ '.claude/skills/angular/SKILL.md': 'x', '.rsc.json': '{}' });
+  const inJson = tree({ '.rsc.json': JSON.stringify({ skills: ['angular', 'vitest'] }) });
+  for (const root of [onDisk, inJson]) {
+    const calls = [];
+    assert.deepEqual(
+      pruneBanned(root, (skill) => calls.push(skill)),
+      ['angular'],
+    );
+    assert.deepEqual(calls, ['angular']);
+  }
+});
+
+test('prune does nothing when no banned skill is present', () => {
+  const root = tree({
+    '.claude/skills/vitest/SKILL.md': 'x',
+    '.rsc.json': '{"skills":["vitest"]}',
+  });
+  const calls = [];
+  assert.deepEqual(
+    pruneBanned(root, (skill) => calls.push(skill)),
+    [],
+  );
+  assert.deepEqual(calls, []);
+});
+
+test('prune propagates a failing uninstall', () => {
+  const root = tree({ '.claude/skills/angular/SKILL.md': 'x', '.rsc.json': '{}' });
+  const fail = () => {
+    throw new Error('uninstall falló');
+  };
+  assert.throws(() => pruneBanned(root, fail), /uninstall falló/);
 });

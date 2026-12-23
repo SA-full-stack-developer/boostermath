@@ -1,7 +1,8 @@
 // Protects our harness customisations across RSC upgrades.
 //   node tools/rsc-upgrade.mjs backup        copy the harness to ../.rsc-backups/<name>/
 //   node tools/rsc-upgrade.mjs check [dir]   list what the upgrade removed or changed (latest backup by default)
-//   node tools/rsc-upgrade.mjs guard         PreToolUse hook: blocks an RSC upgrade without a fresh backup
+//   node tools/rsc-upgrade.mjs prune         uninstall retired skills (BANNED_SKILLS) the upgrade brought back
+//   node tools/rsc-upgrade.mjs guard       PreToolUse hook: blocks an RSC upgrade without a fresh backup
 //   node tools/rsc-upgrade.mjs notice        SessionStart hook: ordered steps when a newer RSC is published
 import {
   cpSync,
@@ -12,6 +13,7 @@ import {
   readdirSync,
   writeFileSync,
 } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -110,10 +112,38 @@ export function compare(backup, root = ROOT) {
       out.push(`FALTA skill externa .claude/skills/${name}`);
   for (const m of MARKERS)
     if (existsSync(join(backup, m)) && !existsSync(join(root, m))) out.push(`FALTA ${m}`);
-  for (const s of BANNED_SKILLS)
-    if (existsSync(join(root, '.claude/skills', s)) || (rscAfter.skills ?? []).includes(s))
-      out.push(`VUELVE skill retirada: ${s}`);
+  for (const s of bannedPresent(root)) out.push(`VUELVE skill retirada: ${s}`);
   return out;
+}
+
+/** Retired skills that are installed: folder in .claude/skills or entry in .rsc.json. */
+function bannedPresent(root) {
+  const installed = readJson(join(root, '.rsc.json')).skills ?? [];
+  return BANNED_SKILLS.filter(
+    (s) => existsSync(join(root, '.claude/skills', s)) || installed.includes(s),
+  );
+}
+
+/** Uninstalls every retired skill present through `uninstall(skill)`; returns those removed. */
+export function pruneBanned(root, uninstall) {
+  const present = bannedPresent(root);
+  for (const s of present) uninstall(s);
+  return present;
+}
+
+// No @version and no @latest: only the rewrite subcommands are blocked by the guard hook.
+function uninstallSkill(skill) {
+  const res = spawnSync('npx', ['@ericrisco/rsc', 'uninstall', skill], {
+    cwd: ROOT,
+    stdio: 'inherit',
+    shell: true,
+  });
+  if (res.status !== 0) throw new Error(`Falló: npx @ericrisco/rsc uninstall ${skill}`);
+}
+
+function prune() {
+  const removed = pruneBanned(ROOT, uninstallSkill);
+  console.log(removed.length ? `Retirada: ${removed.join(', ')}` : 'Nada que retirar');
 }
 
 function backups() {
@@ -177,7 +207,7 @@ async function notice() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, arg] = process.argv.slice(2);
-  const run = { backup, check: () => check(arg), guard, notice }[mode];
+  const run = { backup, check: () => check(arg), guard, notice, prune }[mode];
   if (run) run();
-  else console.log('Uso: rsc-upgrade.mjs backup | check [copia] | guard | notice');
+  else console.log('Uso: rsc-upgrade.mjs backup | check [copia] | prune | guard | notice');
 }
