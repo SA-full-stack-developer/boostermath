@@ -28,6 +28,8 @@
     "check:a11y": "ng build && playwright test --project=a11y",
     "check:perf": "ng build && playwright test --project=perf",
     "check:hydration": "ng build --configuration development --output-path dist/hydration && playwright test --config playwright.hydration.config.ts",
+    "check:evidence": "node tools/evidence.mjs verify",
+    "evidence:record": "node tools/evidence.mjs record",
     "check:meta": "npm run build:site && node tools/check-meta.mjs && node tools/check-site.mjs",
     "check:secrets": "node tools/check-secrets.mjs",
     "check:ids": "node tools/check-catalog-ids.mjs",
