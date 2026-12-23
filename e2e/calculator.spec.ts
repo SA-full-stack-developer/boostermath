@@ -157,6 +157,7 @@ for (const [language, texts] of [
     await open(page, PATH);
     if (language === 'en') {
       await chooseLanguage(page, 'en');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await page.reload();
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     }

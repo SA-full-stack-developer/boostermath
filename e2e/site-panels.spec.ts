@@ -188,6 +188,7 @@ for (const { name: width, height, isMobile } of VIEWS) {
       await open(page, '/');
       await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
       await chooseLanguage(page, 'en');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await page.reload();
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');

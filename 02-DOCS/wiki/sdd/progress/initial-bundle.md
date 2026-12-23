@@ -15,7 +15,9 @@ Rama `perf/initial-bundle`. [Spec](../specs/initial-bundle.md) · [Plan](../plan
 
 S-A (T001 a T011) hecha y commiteada el 2026-12-23. T009 aceptada con 4,88 kB por decisión del usuario.
 
-S-B (T012 a T029, T036 y T037) hecha el 2026-12-23, pendiente del commit del coordinador. Cierre de S-B: ver «Cierre de S-B».
+S-B (T012 a T029, T036 y T037) hecha y commiteada el 2026-12-23.
+
+S-C (T030 a T035) hecha el 2026-12-23. Cierre de S-C: ver abajo.
 
 ## Reparto de sesiones
 
@@ -49,3 +51,13 @@ Comprobado: HTML prerenderizado idéntico en las 21 rutas (T015 y T028; el scrip
 Desviaciones del plan (ver «Ajustes de implementación» en ADR-074): el español lo registra `provideSpanishTranslate()` y no el constructor de `LanguageService`; la lista de `lang` de IB-4 es `en` y no `es, en`; `own-page.spec` pierde la comprobación de `language` en `hide`; el control de temporizadores compara con el número previo, no con 0; `form-windows.spec` gana una espera de `lang` tras elegir inglés (T025).
 
 Para el usuario con la PR abierta (T021): Safari y Firefox. El reintento tras un fallo de `import()` solo está comprobado en Chromium, y también la espera del inglés al abrir.
+
+## Cierre de S-C
+
+Medida final (T034, `ng build` de producción): main 461,25 + styles 6,47 = **467,72 kB** (partida 504,56). `maximumWarning` del presupuesto `initial` baja de 505 a 500 kB; el build sale sin avisos. Informe: [initial-bundle-2026-12-23](../verifications/initial-bundle-2026-12-23.md).
+
+Baterías: `check:style`, `check:layers`, `check:dup`, `check:build`, `check:unit`, `check:i18n`, `check:meta` y `check:ids` verdes; a11y 736 verdes; e2e 1011 verdes con `--workers=3`. HTML prerenderizado idéntico a la partida en 21 rutas. `check:secrets` no corre en Windows: lo cubre la CI. `check:perf` no está en las filas de S-C y no se ha ejecutado.
+
+Corrección de T034 (como T025): la primera pasada de e2e dio 2 rojos por la misma carrera que en `form-windows.spec`: tras elegir inglés, la recarga llegaba antes de que `use()` guardara el idioma. Se añade una espera de `lang` antes de `page.reload()` en `calculator.spec.ts` (5a-11, en) y `site-panels.spec.ts` (AC13). No se cambia ninguna aserción existente.
+
+Restos sin uso: ninguno (exportaciones, claves i18n, estilos y helpers de la rama revisados).
