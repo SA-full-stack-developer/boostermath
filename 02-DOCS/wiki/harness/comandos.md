@@ -130,7 +130,7 @@ Se escriben en Claude Code.
 | --- | --- |
 | `/estado` | Resume la rama, la PR y el siguiente paso, sin cambiar nada. |
 | `/nueva-tarea <nombre>` | Abre la rama `feature/<nombre>` desde `develop` y empieza la spec. Se detiene si hay cambios sin guardar, si la rama ya existe o si no queda idéntica a `develop`. |
-| `/actualizar-rsc <versión>` | Actualiza RSC sin perder lo nuestro: copia en `../.rsc-backups/`, actualiza fijando la versión, compara con `tools/rsc-upgrade.mjs check` y pregunta qué reaplicar. |
+| `/actualizar-rsc <versión>` | Actualiza RSC sin perder lo nuestro: copia en `../.rsc-backups/`, actualiza fijando la versión, retira sola las skills vetadas con `tools/rsc-upgrade.mjs prune`, compara con `tools/rsc-upgrade.mjs check` y pregunta qué reaplicar. |
 
 ## Comandos de RSC
 

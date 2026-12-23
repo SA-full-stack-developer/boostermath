@@ -2,8 +2,9 @@
 //   node tools/rsc-upgrade.mjs backup        copy the harness to ../.rsc-backups/<name>/
 //   node tools/rsc-upgrade.mjs check [dir]   list what the upgrade removed or changed (latest backup by default)
 //   node tools/rsc-upgrade.mjs prune         uninstall retired skills (BANNED_SKILLS) the upgrade brought back
-//   node tools/rsc-upgrade.mjs guard       PreToolUse hook: blocks an RSC upgrade without a fresh backup
+//   node tools/rsc-upgrade.mjs guard         PreToolUse hook: blocks an RSC upgrade without a fresh backup
 //   node tools/rsc-upgrade.mjs notice        SessionStart hook: ordered steps when a newer RSC is published
+// RSC_ROOT overrides the repo root (tests).
 import {
   cpSync,
   existsSync,
@@ -17,7 +18,7 @@ import { spawnSync } from 'node:child_process';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = process.env.RSC_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), '..');
 const BACKUPS = join(ROOT, '..', '.rsc-backups');
 const FRESH_MS = 2 * 60 * 60 * 1000;
 const COPIED = ['.claude', '.rsc', '.rsc.json', '.mcp.json', 'AGENTS.md', 'CLAUDE.md', 'REVIEW.md'];
@@ -30,7 +31,7 @@ const RSC_JSON_KEYS = ['optOuts', 'gitPermissions', 'targets'];
 const TEXT_FILES = ['AGENTS.md', 'CLAUDE.md', 'REVIEW.md', '.mcp.json'];
 const FILE_DIRS = ['.claude/commands', '.claude/agents'];
 const MARKERS = ['.rsc/.no-auto-update', '.rsc/.no-emoji'];
-const BANNED_SKILLS = ['angular'];
+export const BANNED_SKILLS = ['angular'];
 // Subcommands that rewrite the harness; a bare `npx @ericrisco/rsc@<v>` upgrades too.
 const REWRITES = new Set(['upgrade', 'update', 'sync', 'onboard', 'repair']);
 
@@ -131,18 +132,20 @@ export function pruneBanned(root, uninstall) {
   return present;
 }
 
-// No @version and no @latest: only the rewrite subcommands are blocked by the guard hook.
-function uninstallSkill(skill) {
-  const res = spawnSync('npx', ['@ericrisco/rsc', 'uninstall', skill], {
-    cwd: ROOT,
+/** Uninstalls `skill` pinned to the installed RSC version (never bare or @latest: the guard blocks those only for rewrites). */
+export function uninstallSkill(skill, { spawn = spawnSync, root = ROOT } = {}) {
+  const version = read(join(root, '.rsc/.version'))?.trim();
+  if (!version) throw new Error('No hay .rsc/.version: no se sabe qué versión de RSC fijar.');
+  const res = spawn('npx', [`@ericrisco/rsc@${version}`, 'uninstall', skill], {
+    cwd: root,
     stdio: 'inherit',
     shell: true,
   });
-  if (res.status !== 0) throw new Error(`Falló: npx @ericrisco/rsc uninstall ${skill}`);
+  if (res.status !== 0) throw new Error(`Falló: npx @ericrisco/rsc@${version} uninstall ${skill}`);
 }
 
 function prune() {
-  const removed = pruneBanned(ROOT, uninstallSkill);
+  const removed = pruneBanned(ROOT, (skill) => uninstallSkill(skill));
   console.log(removed.length ? `Retirada: ${removed.join(', ')}` : 'Nada que retirar');
 }
 

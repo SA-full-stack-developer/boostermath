@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import {
+  BANNED_SKILLS,
   compare,
   isNewer,
   isRscRewrite,
   lostLeaves,
   pruneBanned,
+  uninstallSkill,
   upgradeNotice,
 } from './rsc-upgrade.mjs';
 
@@ -105,4 +109,72 @@ test('prune propagates a failing uninstall', () => {
     throw new Error('uninstall falló');
   };
   assert.throws(() => pruneBanned(root, fail), /uninstall falló/);
+});
+
+test('prune uninstalls once a banned skill present in folder and in .rsc.json', () => {
+  const root = tree({
+    '.claude/skills/angular/SKILL.md': 'x',
+    '.rsc.json': JSON.stringify({ skills: ['angular'] }),
+  });
+  const calls = [];
+  assert.deepEqual(
+    pruneBanned(root, (skill) => calls.push(skill)),
+    ['angular'],
+  );
+  assert.deepEqual(calls, ['angular']);
+});
+
+test('the banned skills are exactly angular', () => {
+  assert.deepEqual(BANNED_SKILLS, ['angular']);
+});
+
+test('uninstall pins the installed version, never latest or bare', () => {
+  const root = tree({ '.rsc/.version': '5.1.0\n' });
+  const calls = [];
+  const spawn = (cmd, args, opts) => (calls.push({ cmd, args, opts }), { status: 0 });
+  uninstallSkill('angular', { spawn, root });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].cmd, 'npx');
+  assert.deepEqual(calls[0].args, ['@ericrisco/rsc@5.1.0', 'uninstall', 'angular']);
+  assert.equal(calls[0].opts.cwd, root);
+  assert.equal(isRscRewrite(`npx ${calls[0].args.join(' ')}`), false);
+});
+
+test('uninstall throws on a failing exit, a null status or a missing version', () => {
+  const root = tree({ '.rsc/.version': '5.1.0' });
+  for (const status of [1, null])
+    assert.throws(() => uninstallSkill('angular', { spawn: () => ({ status }), root }), /Falló/);
+  const noVersion = tree({ '.rsc.json': '{}' });
+  const never = () => assert.fail('must not spawn without a version');
+  assert.throws(
+    () => uninstallSkill('angular', { spawn: never, root: noVersion }),
+    /\.rsc\/\.version/,
+  );
+});
+
+test('actualizar-rsc runs prune after sync and before check, without asking', () => {
+  const md = readFileSync(
+    new URL('../.claude/commands/actualizar-rsc.md', import.meta.url),
+    'utf8',
+  );
+  const [sync, prune, check] = [
+    'sync --target claude',
+    'node tools/rsc-upgrade.mjs prune',
+    'node tools/rsc-upgrade.mjs check',
+  ].map((t) => md.indexOf(t));
+  assert.ok(sync >= 0 && sync < prune && prune < check);
+  const step = md.slice(prune, check);
+  assert.match(step, /SIN preguntar/);
+  assert.doesNotMatch(step, /AskUserQuestion|pregunta con/);
+});
+
+test('prune CLI on an empty root says nothing to remove and exits 0', () => {
+  const root = tree({ '.rsc.json': '{}' });
+  const script = fileURLToPath(new URL('./rsc-upgrade.mjs', import.meta.url));
+  const res = spawnSync(process.execPath, [script, 'prune'], {
+    env: { ...process.env, RSC_ROOT: root },
+    encoding: 'utf8',
+  });
+  assert.equal(res.status, 0);
+  assert.match(res.stdout, /Nada que retirar/);
 });
