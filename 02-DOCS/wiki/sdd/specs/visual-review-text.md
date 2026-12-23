@@ -86,7 +86,7 @@ Referencia: capturas actuales (antes del cambio) en el scratchpad de la sesión 
 - **5c-2** Given la zona delicada, When se mira, Then lleva una frase de qué borra y qué no, y el botón no es un botón relleno primario ni del estilo de las acciones normales.
 - **5c-3** Given exportar, importar o restablecer, When se usan, Then las confirmaciones, mensajes, estados deshabilitados, foco y anuncios son los de hoy.
 - **5c-4** Given el aviso de datos antiguos, When existe, Then sigue visible con su descarga.
-- **5c-5** Given `/faq`, `/glosario`, `/metodologia`, `/sobre`, las legales y la calculadora donde corresponda al texto, When se mide a 1280 px, Then el texto tiene un límite de 60ch, la columna (título incluido) va centrada, la media es de 65 a 75 caracteres por línea y ninguna línea pasa de 80, medido con la letra real.
+- **5c-5** Given `/faq`, `/glosario`, `/metodologia`, `/sobre`, las legales y la calculadora donde corresponda al texto, When se mide a 1280 px, Then el texto tiene un límite de 60ch, la columna (título incluido) va centrada, la media es de 65 a 75 caracteres por línea y ninguna línea pasa de 85 (subido de 80 por margen entre Windows y Linux, decisión del usuario 2026-12-23), medido con la letra real.
 - **5c-6** Given esas páginas a 320 y 360 px, When se comparan con hoy, Then el ancho de línea no cambia y no hay desplazamiento horizontal.
 - **5c-7** Given `/faq` y `/glosario`, When se cargan, Then hay un índice «En esta página» al principio con un enlace por pregunta o término, en el mismo orden.
 - **5c-8** Given un enlace del índice, When se activa con ratón o teclado, Then se llega a su encabezado, que queda visible y con foco visible.

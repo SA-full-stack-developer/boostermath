@@ -51,7 +51,7 @@ const IDS = {
 };
 const MIN_MEAN = 65;
 const MAX_MEAN = 75;
-const MAX_LINE = 80;
+const MAX_LINE = 85;
 const OPEN_WIDTHS = [320, 1280];
 const MIDDLE = 3;
 
