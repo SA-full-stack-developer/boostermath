@@ -1,0 +1,26 @@
+{
+  "id": "harness-guardrails",
+  "title": "Las reglas no negociables y el aislamiento local siguen escritos",
+  "change": "harness",
+  "rules": [
+    {
+      "file": "AGENTS.md",
+      "contains": [
+        "No se edita `old/`",
+        "No se añaden dependencias",
+        "No se hardcodea texto visible",
+        "No se escriben secretos en el repositorio",
+        "Las ramas salen de `develop`",
+        "ninguna contra `main`"
+      ]
+    },
+    {
+      "file": ".gitignore",
+      "contains": [".env", ".rsc/", "node_modules", ".worktrees/"]
+    },
+    {
+      "file": ".claude/settings.json",
+      "jsonPath": "hooks"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "model-policy",
+  "title": "La política de modelos vive en config.yaml y cada dispatch la declara",
+  "change": "model",
+  "rules": [
+    {
+      "file": ".claude/agents/architect.md",
+      "contains": [
+        "AGENTS.md",
+        "02-DOCS/wiki/product/arquitectura.md",
+        "02-DOCS/wiki/sdd/",
+        "No hagas commit, push ni PR."
+      ]
+    },
+    {
+      "file": "02-DOCS/wiki/sdd/config.yaml",
+      "contains": [
+        "enabled: true",
+        "heavy: claude-opus-5-5",
+        "balanced: claude-sonnet-5-5",
+        "light: claude-haiku-5-5",
+        "plan: heavy",
+        "implement: balanced",
+        "verify: balanced",
+        "review: balanced",
+        "ship: light"
+      ]
+    },
+    {
+      "file": "AGENTS.md",
+      "contains": [
+        "Una fase, un subagente.",
+        "Cada dispatch lleva",
+        "Opus",
+        "Una sesión principal por rama."
+      ]
+    }
+  ]
+}

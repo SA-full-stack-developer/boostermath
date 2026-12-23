@@ -1,0 +1,20 @@
+{
+  "id": "review-contract",
+  "title": "La revisión conserva presupuesto, guía y reglas de arquitectura",
+  "change": "harness",
+  "rules": [
+    {
+      "file": "02-DOCS/wiki/sdd/config.yaml",
+      "contains": ["line_budget: 400", "file_budget: 12"]
+    },
+    {
+      "file": "AGENTS.md",
+      "contains": ["review_budget", "12 ficheros"]
+    },
+    {
+      "file": "REVIEW.md",
+      "contains": ["02-DOCS/wiki/product/arquitectura.md", "sed -n", "should-fix", "npm run check"],
+      "matches": ["^## "]
+    }
+  ]
+}
