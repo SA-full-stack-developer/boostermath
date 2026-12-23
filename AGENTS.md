@@ -87,6 +87,7 @@ La sesión principal corre en Sonnet y solo coordina. La política vive en `02-D
 - Por tarea, `npm run check:fast` (estilo, capas, repetición, tipos y unitarios). `npm run check` completo, once pasos y cuatro `ng build`, una vez al cerrar.
 - El cierre (verify + refutadores) se lanza en ventana nueva, con `npx ccusage blocks` delante: por debajo del 30 %, no se empieza.
 - La revisión respeta `review_budget` (400 líneas y 12 ficheros) y se trocea si lo supera. El panel se paga una vez: desde la ronda 2 solo se revisa el delta, con un `finding-verifier`.
+- Coste por tarea: `npm run cost:report` (o `npm run cost:report -- --json`) lee las transcripciones locales de Claude Code y resume tokens, modelo real frente al pedido y coste estimado por subagente; sirve para decidir el enrutado de modelos. En observación, fuera de `npm run check`.
 
 ## Skills pendientes
 

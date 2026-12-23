@@ -1,0 +1,7 @@
+{
+  "agentType": "architect",
+  "description": "Plan T1",
+  "model": "opus",
+  "pickedEffortModel": "claude-sonnet-5-5",
+  "finished": true
+}

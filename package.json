@@ -18,6 +18,7 @@
     "check:fast": "npm run check:style && npm run check:layers && npm run check:dup && npm run check:build && npm run check:unit",
     "check:style": "eslint . --max-warnings 0 && prettier --check . && stylelint \"src/**/*.scss\" && node tools/check-bem.mjs",
     "check:layers": "eslint src --config eslint.layers.config.mjs --max-warnings 0",
+    "cost:report": "node tools/cost-report.mjs",
     "check:build": "tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.e2e.json && npm run build:site && node tools/check-bundle.mjs",
     "build:site": "ng build && node tools/write-sitemap.mjs",
     "check:unit": "node --test \"tools/*.test.mjs\" && ng test --watch=false",
