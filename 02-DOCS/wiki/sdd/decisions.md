@@ -91,6 +91,7 @@ actualizado: 2026-12-13
 | ADR-071 | Barra de acciones fija y secciones compartidas en los formularios, ventana ajustada a `visualViewport` y carta en modo estático para la vista previa | aceptada |
 | ADR-072 | Listas propias: formulario en la ventana de 5a, cabecera y fila compartidas y plegado con `<details>` | aceptada |
 | ADR-073 | Índice de página con las anclas del router, id del título en español y foco en el encabezado | aprobada |
+| ADR-074 | Inglés y migración antigua fuera del paquete inicial, cargados solo cuando hacen falta | aprobada |
 
 ---
 
@@ -390,7 +391,7 @@ actualizado: 2026-12-13
 
 ## ADR-027 — Diseño técnico de `bootstrap`
 
-**Estado:** aprobada (2026-12-07), con el [plan](plans/bootstrap.md). ADR-029 sustituye lo relativo al idioma por dirección.
+**Estado:** aprobada (2026-12-07), con el [plan](plans/bootstrap.md). ADR-029 sustituye lo relativo al idioma por dirección y ADR-074 sustituye que ambos diccionarios vayan incluidos en el paquete.
 
 **Decisión:** la dirección determina el idioma y ambas portadas se prerenderizan. Los diccionarios se incluyen en la compilación, no se descargan (cambia Arquitectura §8). El CI usa nueve trabajos independientes. NgRx Signals se instala cuando haya estado que gestionar.
 
@@ -1285,6 +1286,26 @@ actualizado: 2026-12-13
 **Consecuencias:** los enlaces a una pregunta se pueden compartir y «atrás» funciona. Cambiar un título en español cambia su enlace, y la prueba obliga a decidirlo. Quien añada un enlace con fragmento en otra pantalla tendrá salto y foco sin código.
 
 **Alternativas:** clic interceptado con desplazamiento a mano (sin dirección compartible); id escrito en los diccionarios (dato técnico repetido en los dos idiomas); id por posición (cambia al insertar una pregunta).
+
+---
+
+## ADR-074 — Inglés y migración antigua fuera del paquete inicial, cargados solo cuando hacen falta
+
+**Estado:** aprobada (2026-12-23, decisión del usuario), con el [plan](plans/initial-bundle.md) de `initial-bundle`. Cambia de ADR-027 que los dos diccionarios se incluyan en el paquete.
+
+**Contexto:** el paquete inicial pesa 504,56 kB y la meta es 500. Unos 43 kB son el diccionario inglés y unos 10 kB la migración de la versión antigua; la mayoría de visitas no usa ninguno.
+
+**Decisión:**
+- El español sigue en el paquete inicial. El inglés se pide al elegirlo o al abrir con inglés guardado, y el arranque lo espera antes de pintar e hidratar. No se oculta el HTML prerenderizado: quien tiene inglés guardado puede ver español un instante, como hoy (opción B del usuario).
+- `LanguageService` publica idioma y diccionario juntos, y solo cuando el diccionario ya está cargado. Los consumidores leen sin esperar.
+- Si la carga falla, la app sigue en el idioma que mostraba, con un aviso fijo en los dos idiomas («No se ha podido cargar el inglés. Comprueba tu conexión y vuelve a intentarlo.» y «English could not be loaded. Check your connection and try again.»), y no cambia lo guardado.
+- Al abrir con inglés guardado, la espera tiene un tope de 5 segundos. Si el diccionario no responde, la app arranca en español con ese mismo aviso y conserva `en` para la siguiente apertura (decisión del usuario, 2026-12-23). El mismo tope rige al pulsar «English» con la app abierta: pasados 5 segundos sigue en el idioma anterior, muestra el aviso y no guarda `en`; un inglés tardío no se aplica solo (decisión del usuario, 2026-12-23).
+- La conversión de datos antiguos pasa a `LegacyMigrator`, que se carga con `injectAsync` solo si hay datos pendientes.
+- El aviso del presupuesto inicial baja a 500 kB.
+
+**Consecuencias:** quien usa inglés hace una petición más al abrir. Un texto que se necesite sin red tiene que estar en `es.json`. El código de la app no puede importar `en.json` de forma estática.
+
+**Alternativas:** subir el aviso (no reduce nada); un diccionario que puede faltar y cada consumidor lo comprueba (esperas repartidas y pantallas a medias); dividir `es.json` por rutas (más cambio y riesgo, aplazado).
 
 ---
 
