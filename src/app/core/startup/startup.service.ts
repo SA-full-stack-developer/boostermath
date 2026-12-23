@@ -1,5 +1,5 @@
 import { inject, signal, Service } from '@angular/core';
-import { LEGACY_PREFIX } from '@core/migration/legacy-data';
+import { LEGACY_PREFIX } from '@core/migration/legacy-prefix';
 import { MigrationService } from '@core/migration/migration.service';
 import { StorageService } from '@core/storage/storage.service';
 

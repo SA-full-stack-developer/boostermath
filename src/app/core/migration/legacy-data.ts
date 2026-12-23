@@ -10,8 +10,8 @@ import {
   isRecordOf,
   isString,
 } from '@core/utils/type-guards';
+import { LEGACY_PREFIX } from './legacy-prefix';
 
-export const LEGACY_PREFIX = 'boostermath.v1.';
 const STATE_PREFIX = `${LEGACY_PREFIX}s.`;
 
 const isFlag = (data: unknown) => isBoolean(data) || isNumber(data);

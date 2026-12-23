@@ -1,6 +1,7 @@
 import { CatalogExpansion, readExpansion } from '@core/data/catalog/catalog';
 import { convertLegacy } from './convert-legacy';
-import { LEGACY_PREFIX, readLegacy } from './legacy-data';
+import { readLegacy } from './legacy-data';
+import { LEGACY_PREFIX } from './legacy-prefix';
 
 const CSV_A = 'Box;9;50;Pin:2;Web;ES;2026-01-01;\nDéck nº1;1;10;;;ES;;\nShared;1;;;;ES;;';
 const CSV_B = 'Other;1;;;;ES;;\nShared;1;;;;ES;;\nBoth;1;;;;ES;;';
