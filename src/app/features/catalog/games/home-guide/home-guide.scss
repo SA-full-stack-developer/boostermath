@@ -2,10 +2,10 @@
 @use 'variables';
 
 :host {
-  display: none;
+  display: block;
+  margin-block: var(--space-medium);
 
   @include mixins.from-large {
-    display: block;
     margin-block: var(--space-large);
   }
 }
@@ -78,11 +78,15 @@
   @include mixins.plain-list;
 
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: var(--space-medium);
   counter-reset: step;
   min-height: 0;
   overflow: hidden;
+
+  @include mixins.from-large {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .home-guide__step {
@@ -135,15 +139,15 @@
 
 .home-guide__verdict--ok {
   background: var(--color-ok-soft);
-  color: var(--color-ok);
+  color: color-mix(in srgb, var(--color-ok) 80%, var(--color-text));
 }
 
 .home-guide__verdict--wa {
   background: var(--color-wa-soft);
-  color: var(--color-wa);
+  color: color-mix(in srgb, var(--color-wa) 80%, var(--color-text));
 }
 
 .home-guide__verdict--ko {
   background: var(--color-ko-soft);
-  color: var(--color-ko);
+  color: color-mix(in srgb, var(--color-ko) 80%, var(--color-text));
 }

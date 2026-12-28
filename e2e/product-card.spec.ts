@@ -17,7 +17,7 @@ import {
   showFrontButton,
   unflipCard,
 } from './support/card';
-import { openPanel, openTools, panel } from './support/nav';
+import { openMore, openTools, morePanel } from './support/nav';
 import { stored } from './support/own-list';
 import { DATA, LANGUAGE_KEY, VERDICTS } from './support/visual';
 
@@ -704,14 +704,14 @@ for (const language of LANGUAGES) {
 test('AC17 closes the More panel at 360 px with a cross', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await visitOwn(page);
-  await openPanel(page, 'Más');
-  const close = panel(page, 'Más').getByRole('button', { name: 'Cerrar', exact: true });
+  await openMore(page);
+  const close = morePanel(page).getByRole('button', { name: 'Cerrar', exact: true });
   const found = await box(close);
   expect(found.width).toBeGreaterThanOrEqual(TAP);
   expect(found.height).toBeGreaterThanOrEqual(TAP);
   await expect(close).toHaveText('');
   await close.click();
-  await expect(panel(page, 'Más')).toBeHidden();
+  await expect(morePanel(page)).toBeHidden();
 });
 
 const WIDE_FONT = `

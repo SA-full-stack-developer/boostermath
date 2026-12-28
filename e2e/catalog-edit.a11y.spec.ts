@@ -58,7 +58,7 @@ test('AC13 a game is created with the keyboard only', async ({ page }) => {
   await expect(dialog(page).getByRole('textbox', { name: 'Nombre' })).toBeFocused();
   await page.keyboard.type('Lorcana');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/juegos\/lorcana\/?$/);
+  await expect(page.getByRole('button', { name: /Lorcana/, pressed: true })).toBeVisible();
   await page.getByRole('button', { name: 'Editar juego' }).focus();
   await page.keyboard.press('Enter');
   await expect(dialog(page)).toBeVisible();

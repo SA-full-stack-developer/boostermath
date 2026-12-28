@@ -9,13 +9,8 @@
       [chosen]="game.id"
       (chosenChange)="choice.choose($event)"
     />
-    <app-game-detail [game]="game" [isEmbedded]="true" (removed)="focusTitle()">
+    <app-game-detail [game]="game" (removed)="focusTitle()">
       <ng-container [ngTemplateOutlet]="catalogActions" />
-      <p class="home-page__game-link">
-        <a [routerLink]="['/juegos', game.id]">{{
-          'home.page.gameLink' | translate: { name: game.name }
-        }}</a>
-      </p>
     </app-game-detail>
   } @else {
     <div class="home-page__actions">
@@ -46,7 +41,7 @@
   @let isCreating = dialog() === 'game';
   @defer (when isCreating; prefetch on idle) {
     @if (isCreating) {
-      <app-game-form (closed)="dialog.set(null)" />
+      <app-game-form (created)="choice.choose($event)" (closed)="dialog.set(null)" />
     }
   } @error {
     @if (isCreating) {
@@ -59,13 +54,8 @@
     </app-empty-state>
   }
   <div class="home-page__about">
-    @let about = explain();
     <app-updated-date [date]="updated()" />
-    <p>{{ about.intro }}</p>
-    <app-text-sections [sections]="about.sections" />
-    <p>
-      <a routerLink="/metodologia">{{ about.methodology }}</a>
-    </p>
+    <p>{{ 'home.explain.intro' | translate }}</p>
   </div>
   <app-pack-dialog />
 </main>

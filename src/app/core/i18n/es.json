@@ -28,7 +28,6 @@
     "motion": "Animaciones",
     "motionNotSaved": "No se ha podido guardar tu elección de animaciones en este navegador.",
     "themeNotSaved": "No se ha podido guardar el tema en este navegador.",
-    "games": "Juegos",
     "marks": "Mis marcas",
     "loading": "Cargando…",
     "retry": "Reintentar",
@@ -135,7 +134,6 @@
       "title": "BoosterMath",
       "tagline": "Descubre el precio real de cada sobre.",
       "games": "Elige un juego",
-      "gameLink": "Ir a la página de {{name}}",
       "expansions": "Expansiones"
     },
     "explain": {
@@ -626,9 +624,6 @@
       }
     },
     "game": {
-      "back": "Inicio",
-      "expansionsOne": "1 expansión. Ábrela para ver sus productos.",
-      "expansionsMany": "{{count}} expansiones. Elige una para ver sus productos.",
       "empty": "Este juego todavía no tiene expansiones.",
       "noDate": "Sin fecha",
       "lastVisited": "Última visitada",
@@ -638,14 +633,6 @@
         "Apunta precios y mira cuánto cuesta cada sobre."
       ],
       "emptyAction": "Añadir la primera expansión"
-    },
-    "gameSummary": {
-      "one": "{{name}}: 1 expansión con el precio por sobre de sus productos. Ábrela para verlos.",
-      "many": "{{name}}: {{count}} expansiones con el precio por sobre de sus productos. Elige una para verlos."
-    },
-    "gameMeta": {
-      "title": "{{game}}: precio por sobre | BoosterMath",
-      "description": "Expansiones de {{game}} con el precio por sobre de sus productos. Elige una y descubre si lo que cuesta en tienda compensa."
     },
     "expansion": {
       "export": "Exportar expansión",

@@ -8,7 +8,7 @@
   (click)="isOpen() ? close(true) : open()"
 >
   <app-icon [name]="icon()" [isFilled]="isCurrent()" />
-  <span class="tab__label" [class.tab__label--clamped]="isLabelClamped()">{{ label() }}</span>
+  <span class="tab__label">{{ label() }}</span>
 </button>
 <dialog
   #dialog

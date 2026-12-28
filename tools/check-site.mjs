@@ -131,7 +131,7 @@ const checkImages = (publishedPages, dist) =>
 const typesOf = (path) => {
   const [section, , expansion] = path.split('/');
   if (section !== 'juegos') return PAGE_TYPES[path] ?? [];
-  return expansion ? ['BreadcrumbList'] : ['BreadcrumbList', 'ItemList'];
+  return expansion ? ['BreadcrumbList'] : [];
 };
 
 const trailOf = (path, catalog) => {
@@ -139,8 +139,7 @@ const trailOf = (path, catalog) => {
   const game = catalog.find(({ id }) => id === gameId);
   const trail = [
     ['BoosterMath', ''],
-    [game?.name, `juegos/${gameId}`],
-    ...(expansionId ? [[game?.expansions.find(({ id }) => id === expansionId)?.name, path]] : []),
+    [game?.expansions.find(({ id }) => id === expansionId)?.name, path],
   ];
   return trail.map(([name, step], index) => [index + 1, name, addressOf(step)]);
 };
@@ -169,11 +168,6 @@ export const checkStructuredData = (page, { dist, catalog }) => {
   const graph = blocks.flatMap((block) => block['@graph'] ?? []);
   const declared = graph.map((node) => node['@type']).toSorted();
   const pairs = pairsOf(blocks);
-  const listed = page.listed.map(({ name, href }, index) => [
-    index + 1,
-    name,
-    addressOf(href.slice(1)),
-  ]);
   return [
     [blocks.length === Math.min(types.length, 1), `has ${blocks.length} blocks of structured data`],
     [isDeepStrictEqual(declared, types), `declares the types [${declared}] and not [${types}]`],
@@ -191,11 +185,6 @@ export const checkStructuredData = (page, { dist, catalog }) => {
       !types.includes('BreadcrumbList') ||
         isDeepStrictEqual(entriesOf(graph, 'BreadcrumbList', 'item'), trailOf(page.path, catalog)),
       'has a breadcrumb that does not lead from the home to the page',
-    ],
-    [
-      !types.includes('ItemList') ||
-        (listed.length > 0 && isDeepStrictEqual(entriesOf(graph, 'ItemList', 'url'), listed)),
-      'has a list that differs from its visible expansions',
     ],
   ].flatMap(([isRight, problem]) => (isRight ? [] : [fail(problem)]));
 };

@@ -26,14 +26,12 @@ const published = () =>
   }));
 const startingWith = (problems, start) => problems.filter((problem) => problem.startsWith(start));
 
-test('lists the home, the site pages, each game and its expansions with their dates', () => {
+test('lists the home, the site pages and each expansion with their dates', () => {
   assert.deepEqual(expected(), [
     { path: '', lastmod: '2026-03-01' },
     { path: 'sobre', lastmod: '2026-04-01' },
-    { path: 'juegos/g', lastmod: '2026-03-01' },
     { path: 'juegos/g/old', lastmod: '2026-01-05' },
     { path: 'juegos/g/new', lastmod: '2026-03-01' },
-    { path: 'juegos/h', lastmod: '2026-02-01' },
     { path: 'juegos/h/solo', lastmod: '2026-02-01' },
   ]);
 });
@@ -231,44 +229,18 @@ const graphsOf = (games) => ({
   sobre: [organization],
   metodologia: [dataset],
   ...Object.fromEntries(
-    games.flatMap(({ id, name, expansions }) => [
-      [
-        `juegos/${id}`,
-        [
-          crumbs([name, `juegos/${id}`]),
-          {
-            '@type': 'ItemList',
-            itemListElement: expansions.map((expansion, index) => ({
-              '@type': 'ListItem',
-              position: index + 1,
-              name: expansion.name,
-              url: address(`juegos/${id}/${expansion.id}`),
-            })),
-          },
-        ],
-      ],
+    games.flatMap(({ id, expansions }) => [
       ...expansions.map((expansion) => [
         `juegos/${id}/${expansion.id}`,
-        [crumbs([name, `juegos/${id}`], [expansion.name, `juegos/${id}/${expansion.id}`])],
+        [crumbs([expansion.name, `juegos/${id}/${expansion.id}`])],
       ]),
     ]),
   ),
 });
 const block = (graph) =>
   `<script type="application/ld+json">${JSON.stringify({ '@graph': graph })}</script>`;
-const listOf = (games, path) =>
-  games
-    .filter(({ id }) => path === `juegos/${id}`)
-    .map(
-      ({ id, expansions }) =>
-        `<main><ul>${expansions.map((expansion) => `<li><a href="/juegos/${id}/${expansion.id}"><b>${expansion.name}</b></a></li>`).join('')}</ul></main>`,
-    )
-    .join('');
 const described = (games, path, { extra = '', date = '', graph = graphsOf(games)[path] } = {}) =>
-  html(address(path), extra + (graph ? block(graph) : ''), date).replace(
-    '</body>',
-    `${listOf(games, path)}</body>`,
-  );
+  html(address(path), extra + (graph ? block(graph) : ''), date);
 
 const games = [
   {
@@ -280,7 +252,7 @@ const games = [
     ],
   },
 ];
-const paths = ['', 'sobre', 'metodologia', 'faq', 'juegos/g', 'juegos/g/a', 'juegos/g/b'];
+const paths = ['', 'sobre', 'metodologia', 'faq', 'juegos/g/a', 'juegos/g/b'];
 
 const writer = (dist) => (file, text) => {
   mkdirSync(dirname(join(dist, file)), { recursive: true });
@@ -311,16 +283,6 @@ const namesFile = (problems, path, text) => {
 test('accepts the structured data of each kind of page', () => {
   const context = describedSite();
   for (const path of paths) assert.deepEqual(problemsOfPage(path, {}, context), [], path);
-});
-
-test('reads a list whose links live in a component inside each item', () => {
-  const { listed } = readPage(
-    html(address('juegos/g'), '', '').replace(
-      '</body>',
-      '<main><ul><li><app-booster-pack><a href="/juegos/g/a"><b>Primera</b></a></app-booster-pack></li></ul></main></body>',
-    ),
-  );
-  assert.deepEqual(listed, [{ name: 'Primera', href: '/juegos/g/a' }]);
 });
 
 test('rejects a forbidden type at any depth and names the page', () => {
@@ -355,33 +317,14 @@ test('rejects an address that is not published', () => {
   }
 });
 
-test('rejects a list with another order or other names than the visible expansions', () => {
-  namesFile(
-    changed('juegos/g', ([, list]) => {
-      list.itemListElement.reverse();
-    }),
-    'juegos/g',
-    /visible expansions/,
-  );
-  namesFile(
-    changed('juegos/g', ([, list]) => {
-      list.itemListElement[0].name = 'Otra';
-    }),
-    'juegos/g',
-    /visible expansions/,
-  );
-});
-
 test('rejects a breadcrumb that does not lead from the home to the page', () => {
-  for (const path of ['juegos/g', 'juegos/g/a']) {
-    namesFile(
-      changed(path, ([trail]) => {
-        trail.itemListElement.shift();
-      }),
-      path,
-      /breadcrumb/,
-    );
-  }
+  namesFile(
+    changed('juegos/g/a', ([trail]) => {
+      trail.itemListElement.shift();
+    }),
+    'juegos/g/a',
+    /breadcrumb/,
+  );
 });
 
 test('rejects a page with other types than its own', () => {

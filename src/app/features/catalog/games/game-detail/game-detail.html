@@ -1,14 +1,14 @@
 @let entry = game();
 <div class="game-detail__actions">
   <ng-content />
-  <button type="button" class="button game-detail__action" (click)="dialog.set('expansion')">
+  <button type="button" class="button" (click)="dialog.set('expansion')">
     <app-icon class="button__icon" name="plus" />{{ 'catalog.edit.expansion.new' | translate }}
   </button>
-  <button type="button" class="button game-detail__action" (click)="dialog.set('edit')">
+  <button type="button" class="button" (click)="dialog.set('edit')">
     <app-icon class="button__icon" name="pencil" />{{ 'catalog.edit.game.edit' | translate }}
   </button>
   @if (editor.canRemoveGame()) {
-    <button type="button" class="button game-detail__action" (click)="dialog.set('remove')">
+    <button type="button" class="button" (click)="dialog.set('remove')">
       @if (entry.isOwn) {
         {{ 'catalog.edit.game.delete' | translate }}
       } @else {
@@ -18,7 +18,6 @@
   }
 </div>
 <app-save-notice [result]="outcome.result()" />
-<ng-content select=".home-page__game-link" />
 @let isEditing = dialog() === 'edit';
 @defer (when isEditing; prefetch on idle) {
   @if (isEditing) {
@@ -60,37 +59,9 @@
     }
   }
 }
-@if (!isEmbedded()) {
-  @if (about(); as about) {
-    <p class="game-detail__summary">
-      @if (about.count === 1) {
-        {{ 'catalog.gameSummary.one' | translate: { name: about.name } }}
-      } @else {
-        {{ 'catalog.gameSummary.many' | translate: { name: about.name, count: about.count } }}
-      }
-    </p>
-    <app-updated-date [date]="about.updated" />
-    @if (about.ratesNote) {
-      <p class="game-detail__summary">{{ about.ratesNote }}</p>
-    }
-  } @else if (expansions().length) {
-    <p class="game-detail__summary">
-      @switch (expansions().length) {
-        @case (1) {
-          {{ 'catalog.game.expansionsOne' | translate }}
-        }
-        @default {
-          {{ 'catalog.game.expansionsMany' | translate: { count: expansions().length } }}
-        }
-      }
-    </p>
-  }
-}
-@if (isEmbedded()) {
-  <h2 class="game-detail__subtitle">
-    {{ 'home.page.expansions' | translate }}
-  </h2>
-}
+<h2 class="game-detail__subtitle">
+  {{ 'home.page.expansions' | translate }}
+</h2>
 @if (expansions().length) {
   <ul class="booster-list">
     @for (expansion of expansions(); track expansion.id) {
@@ -99,7 +70,6 @@
           [gameId]="entry.id"
           [expansion]="expansion"
           [isPriority]="$first"
-          [isShort]="isEmbedded()"
           [canOpen]="!!expansion.count"
         >
           <span class="game-detail__meta">

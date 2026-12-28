@@ -16,7 +16,7 @@ import {
   expectTapTarget,
   useWideFont,
 } from './support/fit';
-import { chooseLanguage, closePanel, navLink } from './support/nav';
+import { chooseLanguage, closeMore, navLink } from './support/nav';
 
 const KEY = 'boostermath.v2.calendar';
 const FILE = '**/data/calendario.json';
@@ -238,7 +238,7 @@ test('AC17 follows the language without reloading and keeps the titles', async (
   await expect(heading(page)).toHaveText('Calendar');
   await expect(await navLink(page, 'Calendar')).toBeVisible();
   await expect(await navLink(page, 'News')).toBeVisible();
-  await closePanel(page, 'Más');
+  await closeMore(page);
   await expect(page).toHaveTitle('Calendar | BoosterMath');
   await expect(month(page)).toHaveAccessibleName('November 2026');
   await expect(listHeading(page)).toHaveText('November');

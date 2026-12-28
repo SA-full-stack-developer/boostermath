@@ -118,13 +118,19 @@ for (const [home, other] of [
     ).toBeFocused();
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
+    const opener = languageGroup(page).getByRole('button', { name: /^(Idioma|Language)$/ });
+    await expect(opener).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
     if (other === ENGLISH) await page.keyboard.press('Tab');
     await expect(target).toBeFocused();
     await expect(target).toHaveCSS('outline-style', 'solid');
     await expect(target).toHaveCSS('outline-width', '3px');
     await page.keyboard.press('Enter');
     await expectHome(page, other);
-    await expect(target).toBeFocused();
+    await expect(
+      languageGroup(page).getByRole('button', { name: /^(Idioma|Language)$/ }),
+    ).toBeFocused();
   });
 }
 

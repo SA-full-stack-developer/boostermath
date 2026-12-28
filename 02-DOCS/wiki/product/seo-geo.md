@@ -47,7 +47,7 @@ Detalle completo en [App actual](app-actual.md) §10.
 
 ```text
 /                              es · inicio
-/juegos/:game                  es · hub de juego
+/juegos/:game                  redirige a la portada, sin indexar (ADR-075)
 /juegos/:game/:expansion       es · ficha de expansión
 /calculadora                   es
 /glosario                      es

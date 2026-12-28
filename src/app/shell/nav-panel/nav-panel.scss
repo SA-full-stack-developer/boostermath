@@ -47,12 +47,6 @@
   }
 }
 
-:host(:not(:last-child)) .nav-panel__dialog {
-  @include mixins.from-large {
-    inset: 100% auto auto 0;
-  }
-}
-
 .nav-panel__body {
   display: grid;
   grid-template-columns: 1fr auto;

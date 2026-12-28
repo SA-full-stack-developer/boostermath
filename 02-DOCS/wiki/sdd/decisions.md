@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-13
+actualizado: 2026-12-23
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -92,6 +92,7 @@ actualizado: 2026-12-13
 | ADR-072 | Listas propias: formulario en la ventana de 5a, cabecera y fila compartidas y plegado con `<details>` | aceptada |
 | ADR-073 | Índice de página con las anclas del router, id del título en español y foco en el encabezado | aprobada |
 | ADR-074 | Inglés y migración antigua fuera del paquete inicial, cargados solo cuando hacen falta | aprobada |
+| ADR-075 | La portada sustituye a la página de juego y a la pestaña «Juegos» | aprobada |
 
 ---
 
@@ -1312,6 +1313,25 @@ actualizado: 2026-12-13
 - «Sin temporizador vivo» se comprueba como «mismo número de temporizadores que antes de cargar»; TestBed deja dos propios, así que `0` no es alcanzable.
 
 **Alternativas:** subir el aviso (no reduce nada); un diccionario que puede faltar y cada consumidor lo comprueba (esperas repartidas y pantallas a medias); dividir `es.json` por rutas (más cambio y riesgo, aplazado).
+
+---
+
+## ADR-075 — La portada sustituye a la página de juego y a la pestaña «Juegos»
+
+**Estado:** aprobada (2026-12-23, decisión del usuario). Cambia de ADR-065 el panel de juegos y de ADR-067 que la página de juego conviva con la portada.
+
+**Contexto:** la portada ya elige juego y muestra sus sobres y acciones; `/juegos/:game` y la pestaña «Juegos» repetían lo mismo. La app nueva no está publicada, así que no hay posicionamiento que perder.
+
+**Decisión:**
+- `/juegos/:game` redirige a `/?juego=<id>` (`gameRedirect`). El juego elegido es el del historial y, si no hay, el de la dirección. Un juego desconocido sigue dando «no encontrada».
+- El build estático publica en `juegos/<id>/index.html` una página de redirección (`meta refresh`) por cada juego del catálogo, así que la dirección no da 404. `check:meta` lo comprueba.
+- Las páginas de expansión no cambian de dirección. Su «volver» lleva a `/` con el juego en el estado del historial, y sus migas son portada y expansión.
+- El sitemap y los datos estructurados dejan de incluir páginas de juego.
+- La portada no muestra fecha, introducción ni enlace al método en ninguna anchura; la fecha y la introducción siguen ocultas en el HTML porque `check:meta` las exige. El veredicto y los límites están en el pie.
+
+**Consecuencias:** un juego propio ya no tiene página `noindex`: se ve en la portada. Sin JavaScript la portada solo muestra los sobres del primer juego (hoy el catálogo tiene uno). Un juego del catálogo oculto, al abrir su dirección publicada, lleva a la portada con otro juego.
+
+**Alternativas:** mantener la página con `noindex` (dos sitios para lo mismo); quitar la ruta sin redirección (404 en direcciones ya conocidas).
 
 ---
 

@@ -3,7 +3,7 @@ import { Router, provideRouter } from '@angular/router';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
 import { catalogOf } from '@testing/catalog-fixture';
 import { provideTestTranslate } from '@testing/translate';
-import { NEVER, of } from 'rxjs';
+import { of } from 'rxjs';
 import { SiteHeader } from './site-header';
 
 const GAME = { icon: '', image: '' };
@@ -29,8 +29,7 @@ describe('SiteHeader', () => {
   };
 
   it.each([
-    { url: '/juegos/pokemon', section: 'games' },
-    { url: '/juegos/pokemon/base?x=1', section: 'games' },
+    { url: '/juegos/pokemon/base', section: null },
     { url: '/calendar', section: 'more' },
     { url: '/news', section: 'more' },
     { url: '/data', section: 'more' },
@@ -41,37 +40,12 @@ describe('SiteHeader', () => {
     expect(header.section()).toBe(section);
   });
 
-  it('P1 offers a panel with every game and marks the current one', async () => {
-    const header = await start('/juegos/magic');
-    expect(header.gameTab()).toMatchObject({ kind: 'panel', games: [POKEMON, MAGIC] });
-    expect(header.gameTab()).toHaveProperty('current.name', 'Magic');
-  });
-
-  it('P1 has no current game outside a game', async () => {
-    const header = await start('/wishlist');
-    expect(header.gameTab()).toHaveProperty('current', undefined);
-  });
-
-  it('P1 links straight to the only game', async () => {
-    const header = await start('/', [POKEMON]);
-    expect(header.gameTab()).toEqual({ kind: 'link', game: expect.objectContaining(POKEMON) });
-  });
-
-  it('M3 drops the tab when the catalog loaded without games', async () => {
-    const header = await start('/', []);
-    expect(header.gameTab()).toBeNull();
-  });
-
-  it('P1 keeps the tab while the catalog is still loading', async () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideRouter([]),
-        provideTestTranslate(),
-        { provide: CatalogRepository, useValue: { load: () => NEVER } },
-      ],
-    });
+  it('offers no games tab, only the home through the brand', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([]), provideTestTranslate()] });
     const fixture = TestBed.createComponent(SiteHeader);
     fixture.detectChanges();
-    expect(fixture.componentInstance.gameTab()).toMatchObject({ kind: 'panel', games: [] });
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('[aria-controls="panel-games"]')).toBeNull();
+    expect(element.querySelector('a[href^="/juegos"]')).toBeNull();
   });
 });

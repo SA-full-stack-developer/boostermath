@@ -644,7 +644,7 @@ test('AC15 shows the marks migrated from the old app', async ({ page }) => {
 });
 
 test('AC18 links the three views from every page and marks the open one', async ({ page }) => {
-  for (const start of ['/', '/juegos/pokemon/', POKEMON_30, '/no-existe']) {
+  for (const start of ['/', '/?juego=pokemon', POKEMON_30, '/no-existe']) {
     await open(page, start);
     for (const { path, title: name } of VIEWS) {
       await expect(header(page, name)).toHaveAttribute('href', path);

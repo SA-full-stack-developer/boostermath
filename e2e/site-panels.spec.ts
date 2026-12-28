@@ -3,15 +3,14 @@ import { open, openSeeded, test } from './support/backup';
 import {
   chooseLanguage,
   chooseTheme,
-  closePanel,
+  closeMore,
   mainNav,
-  openPanel,
+  openMore,
   openTools,
-  panel,
-  tab,
+  morePanel,
+  moreTab,
 } from './support/nav';
 
-const NAMES = ['Juegos', 'Más'] as const;
 const VIEWS = [
   { name: 360, height: 740, isMobile: true },
   { name: 1280, height: 800, isMobile: false },
@@ -19,141 +18,116 @@ const VIEWS = [
 const TABS_TO_LEAVE = 12;
 
 const title = (page: Page) => page.getByRole('heading', { level: 1 });
-const isModal = (page: Page, name: 'Juegos' | 'Más') =>
-  panel(page, name).evaluate((dialog) => dialog.matches(':modal'));
-const isInside = (page: Page, name: 'Juegos' | 'Más') => panel(page, name).locator(':focus');
-const isTrapped = (page: Page, name: 'Juegos' | 'Más') =>
-  panel(page, name).evaluate(
+const isModal = (page: Page) => morePanel(page).evaluate((dialog) => dialog.matches(':modal'));
+const isInside = (page: Page) => morePanel(page).locator(':focus');
+const isTrapped = (page: Page) =>
+  morePanel(page).evaluate(
     (dialog) => document.activeElement === document.body || dialog.contains(document.activeElement),
   );
 const hasLeftPanels = (page: Page) =>
   page.evaluate(() => !document.activeElement?.closest('app-nav-panel'));
-const expectClosed = async (page: Page, name: 'Juegos' | 'Más') => {
-  await expect(tab(page, name)).toHaveAttribute('aria-expanded', 'false');
-  await expect(panel(page, name)).toBeHidden();
+const expectClosed = async (page: Page) => {
+  await expect(moreTab(page)).toHaveAttribute('aria-expanded', 'false');
+  await expect(morePanel(page)).toBeHidden();
 };
 
 for (const { name: width, height, isMobile } of VIEWS) {
   test.describe(`${width} px`, () => {
     test.use({ viewport: { width, height } });
 
-    for (const name of NAMES) {
-      test(`AC4 opens ${name} with Enter and Space and moves the focus inside`, async ({
-        page,
-      }) => {
-        await openSeeded(page, '/');
-        for (const key of ['Enter', 'Space']) {
-          await tab(page, name).focus();
-          await page.keyboard.press(key);
-          await expect(tab(page, name)).toHaveAttribute('aria-expanded', 'true');
-          await expect(panel(page, name)).toBeVisible();
-          await expect(isInside(page, name)).toHaveCount(1);
-          await page.keyboard.press('Escape');
-          await expectClosed(page, name);
-        }
-      });
-
-      test(`AC5 closes ${name} with Escape and gives the focus back to its button`, async ({
-        page,
-      }) => {
-        await openSeeded(page, '/');
-        await openPanel(page, name);
+    test(`AC4 opens Más with Enter and Space and moves the focus inside`, async ({ page }) => {
+      await openSeeded(page, '/');
+      for (const key of ['Enter', 'Space']) {
+        await moreTab(page).focus();
+        await page.keyboard.press(key);
+        await expect(moreTab(page)).toHaveAttribute('aria-expanded', 'true');
+        await expect(morePanel(page)).toBeVisible();
+        await expect(isInside(page)).toHaveCount(1);
         await page.keyboard.press('Escape');
-        await expectClosed(page, name);
-        await expect(tab(page, name)).toBeFocused();
-      });
+        await expectClosed(page);
+      }
+    });
 
-      test(`AC5 closes ${name} with Close and gives the focus back to its button`, async ({
-        page,
-      }) => {
+    test(`AC5 closes Más with Escape and gives the focus back to its button`, async ({ page }) => {
+      await openSeeded(page, '/');
+      await openMore(page);
+      await page.keyboard.press('Escape');
+      await expectClosed(page);
+      await expect(moreTab(page)).toBeFocused();
+    });
+
+    test(`AC5 closes Más with Close and gives the focus back to its button`, async ({ page }) => {
+      await openSeeded(page, '/');
+      await openMore(page);
+      await closeMore(page);
+      await expect(morePanel(page)).toBeHidden();
+      await expect(moreTab(page)).toBeFocused();
+    });
+
+    test(`AC4 choosing a destination in Más closes it and lands on the title`, async ({ page }) => {
+      await openSeeded(page, '/');
+      await openMore(page);
+      const link = morePanel(page).getByRole('link', { name: 'Calendario', exact: true });
+      await link.click();
+      await expect(page).toHaveURL(/\/calendar$/);
+      await expectClosed(page);
+      await expect(title(page)).toBeFocused();
+    });
+
+    if (isMobile) {
+      test(`AC7 Más is modal and keeps the focus inside`, async ({ page }) => {
         await openSeeded(page, '/');
-        await openPanel(page, name);
-        await closePanel(page, name);
-        await expect(panel(page, name)).toBeHidden();
-        await expect(tab(page, name)).toBeFocused();
-      });
-
-      test(`AC4 choosing a destination in ${name} closes it and lands on the title`, async ({
-        page,
-      }) => {
-        await openSeeded(page, '/');
-        await openPanel(page, name);
-        const link = panel(page, name).getByRole('link', {
-          name: name === 'Juegos' ? 'Mi juego' : 'Calendario',
-          exact: true,
-        });
-        await link.click();
-        await expect(page).toHaveURL(name === 'Juegos' ? /\/juegos\/mio$/ : /\/calendar$/);
-        await expectClosed(page, name);
-        await expect(title(page)).toBeFocused();
-      });
-
-      if (isMobile) {
-        test(`AC7 ${name} is modal and keeps the focus inside`, async ({ page }) => {
-          await openSeeded(page, '/');
-          await openPanel(page, name);
-          expect(await isModal(page, name)).toBe(true);
-          for (let step = 0; step < TABS_TO_LEAVE; step++) {
-            await page.keyboard.press('Tab');
-            expect(await isTrapped(page, name)).toBe(true);
-          }
-          for (let step = 0; step < 3; step++) {
-            await page.keyboard.press('Shift+Tab');
-            expect(await isTrapped(page, name)).toBe(true);
-          }
-          await expect(
-            page.getByRole('main').getByRole('link').first().click({ timeout: 1000 }),
-          ).rejects.toThrow();
-          await expect(tab(page, name)).toHaveAttribute('aria-expanded', 'true');
-        });
-
-        test(`AC5 closes ${name} when the shaded area is tapped`, async ({ page }) => {
-          await openSeeded(page, '/');
-          await openPanel(page, name);
-          await page.mouse.click(width / 2, 20);
-          await expectClosed(page, name);
-          await expect(tab(page, name)).toBeFocused();
-        });
-      } else {
-        test(`AC7 ${name} is a plain drop-down without a modal`, async ({ page }) => {
-          await openSeeded(page, '/');
-          await openPanel(page, name);
-          expect(await isModal(page, name)).toBe(false);
-          await expect(panel(page, name)).not.toHaveAttribute('aria-modal');
-        });
-
-        for (const key of ['Tab', 'Shift+Tab']) {
-          test(`AC6 ${name} closes when ${key} takes the focus out and keeps it somewhere`, async ({
-            page,
-          }) => {
-            await openSeeded(page, '/');
-            await openPanel(page, name);
-            for (let step = 0; step < TABS_TO_LEAVE; step++) {
-              await page.keyboard.press(key);
-              if (await hasLeftPanels(page)) break;
-            }
-            await expectClosed(page, name);
-            expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY');
-          });
+        await openMore(page);
+        expect(await isModal(page)).toBe(true);
+        for (let step = 0; step < TABS_TO_LEAVE; step++) {
+          await page.keyboard.press('Tab');
+          expect(await isTrapped(page)).toBe(true);
         }
+        for (let step = 0; step < 3; step++) {
+          await page.keyboard.press('Shift+Tab');
+          expect(await isTrapped(page)).toBe(true);
+        }
+        await expect(
+          page.getByRole('main').getByRole('link').first().click({ timeout: 1000 }),
+        ).rejects.toThrow();
+        await expect(moreTab(page)).toHaveAttribute('aria-expanded', 'true');
+      });
 
-        test(`AC6 ${name} closes when the page is clicked`, async ({ page }) => {
+      test(`AC5 closes Más when the shaded area is tapped`, async ({ page }) => {
+        await openSeeded(page, '/');
+        await openMore(page);
+        await page.mouse.click(width / 2, 20);
+        await expectClosed(page);
+        await expect(moreTab(page)).toBeFocused();
+      });
+    } else {
+      test(`AC7 Más is a plain drop-down without a modal`, async ({ page }) => {
+        await openSeeded(page, '/');
+        await openMore(page);
+        expect(await isModal(page)).toBe(false);
+        await expect(morePanel(page)).not.toHaveAttribute('aria-modal');
+      });
+
+      for (const key of ['Tab', 'Shift+Tab']) {
+        test(`AC6 Más closes when ${key} takes the focus out and keeps it somewhere`, async ({
+          page,
+        }) => {
           await openSeeded(page, '/');
-          await openPanel(page, name);
-          await page.mouse.click(20, 500);
-          await expectClosed(page, name);
+          await openMore(page);
+          for (let step = 0; step < TABS_TO_LEAVE; step++) {
+            await page.keyboard.press(key);
+            if (await hasLeftPanels(page)) break;
+          }
+          await expectClosed(page);
+          expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY');
         });
       }
-    }
 
-    if (!isMobile) {
-      test('AC4 keeps one panel open at a time', async ({ page }) => {
+      test(`AC6 Más closes when the page is clicked`, async ({ page }) => {
         await openSeeded(page, '/');
-        await openPanel(page, 'Juegos');
-        await tab(page, 'Más').click();
-        await expect(tab(page, 'Más')).toHaveAttribute('aria-expanded', 'true');
-        await expect(tab(page, 'Juegos')).toHaveAttribute('aria-expanded', 'false');
-        await expect(mainNav(page).locator('[aria-expanded="true"]')).toHaveCount(1);
+        await openMore(page);
+        await page.mouse.click(20, 500);
+        await expectClosed(page);
       });
     }
 
@@ -213,7 +187,7 @@ for (const { name: width, height, isMobile } of VIEWS) {
       await expect(page.getByRole('dialog', { name: 'Herramientas' })).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(page.getByRole('dialog', { name: 'Herramientas' })).toBeHidden();
-      await expect(tab(page, 'Más')).toBeFocused();
+      await expect(moreTab(page)).toBeFocused();
     });
   });
 }
@@ -227,8 +201,8 @@ for (const [width, isModalExpected] of [
   }) => {
     await page.setViewportSize({ width, height: 720 });
     await openSeeded(page, '/');
-    await openPanel(page, 'Más');
-    expect(await isModal(page, 'Más')).toBe(isModalExpected);
+    await openMore(page);
+    expect(await isModal(page)).toBe(isModalExpected);
   });
 }
 
@@ -237,8 +211,8 @@ test.describe('AC19 reduced motion and no custom font', () => {
 
   test('opens a panel without any transition', async ({ page }) => {
     await openSeeded(page, '/');
-    await openPanel(page, 'Más');
-    const timing = await panel(page, 'Más').evaluate((dialog) => {
+    await openMore(page);
+    const timing = await morePanel(page).evaluate((dialog) => {
       const { transitionDuration, animationDuration } = getComputedStyle(dialog);
       return { transitionDuration, animationDuration };
     });

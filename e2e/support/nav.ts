@@ -7,25 +7,21 @@ const isMobile = (page: Page) => (page.viewportSize()?.width ?? 1280) < DESKTOP_
 
 export const mainNav = (page: Page) => page.getByRole('navigation', { name: /^(Principal|Main)$/ });
 
-export const tab = (page: Page, name: 'Juegos' | 'Más') =>
-  name === 'Más'
-    ? mainNav(page).getByRole('button', { name: MORE_NAME })
-    : mainNav(page).locator('button[aria-controls="panel-games"]');
+export const moreTab = (page: Page) => mainNav(page).getByRole('button', { name: MORE_NAME });
 
-export const panel = (page: Page, name: 'Juegos' | 'Más') =>
-  name === 'Más' ? page.getByRole('dialog', { name: MORE_NAME }) : page.locator('#panel-games');
+export const morePanel = (page: Page) => page.getByRole('dialog', { name: MORE_NAME });
 
-export const openPanel = async (page: Page, name: 'Juegos' | 'Más') => {
-  const button = tab(page, name);
+export const openMore = async (page: Page) => {
+  const button = moreTab(page);
   if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
   await expect(button).toHaveAttribute('aria-expanded', 'true');
-  await expect(panel(page, name)).toBeVisible();
+  await expect(morePanel(page)).toBeVisible();
 };
 
-export const closePanel = async (page: Page, name: 'Juegos' | 'Más') => {
-  const button = tab(page, name);
+export const closeMore = async (page: Page) => {
+  const button = moreTab(page);
   if ((await button.getAttribute('aria-expanded')) !== 'true') return;
-  await panel(page, name)
+  await morePanel(page)
     .getByRole('button', { name: /^(Cerrar|Close)$/ })
     .click();
   await expect(button).toHaveAttribute('aria-expanded', 'false');
@@ -35,13 +31,13 @@ export const navLink = async (page: Page, name: string | RegExp) => {
   const exact = typeof name === 'string';
   const inBar = mainNav(page).getByRole('link', { name, exact });
   if (await inBar.first().isVisible()) return inBar.first();
-  await openPanel(page, 'Más');
-  return panel(page, 'Más').getByRole('link', { name, exact });
+  await openMore(page);
+  return morePanel(page).getByRole('link', { name, exact });
 };
 
 export const openTools = async (page: Page) => {
-  await openPanel(page, 'Más');
-  await panel(page, 'Más')
+  await openMore(page);
+  await morePanel(page)
     .getByRole('button', { name: /^(Herramientas|Tools)$/ })
     .click();
 };
@@ -61,9 +57,10 @@ export const languageButton = (page: Page, language: 'es' | 'en') =>
     ? page
         .locator('dialog')
         .getByRole('button', { name: LANGUAGE_NAMES[language], includeHidden: true })
-    : page
-        .getByRole('banner')
-        .getByRole('button', { name: LANGUAGE_NAMES[language], includeHidden: true });
+    : languageGroup(page).getByRole('button', {
+        name: LANGUAGE_NAMES[language],
+        includeHidden: true,
+      });
 
 export const languageGroup = (page: Page) =>
   isMobile(page)
@@ -75,10 +72,10 @@ export const openLanguages = (page: Page) =>
 
 export const chooseLanguage = async (page: Page, language: 'es' | 'en') => {
   if (isMobile(page)) {
-    await openPanel(page, 'Más');
+    await openMore(page);
     await openLanguages(page);
     await languageButton(page, language).click();
-    await closePanel(page, 'Más');
+    await closeMore(page);
   } else {
     await openLanguages(page);
     await languageButton(page, language).click();
@@ -92,9 +89,9 @@ export const themeButton = (page: Page) =>
 
 export const chooseTheme = async (page: Page) => {
   if (isMobile(page)) {
-    await openPanel(page, 'Más');
+    await openMore(page);
     await themeButton(page).click();
-    await closePanel(page, 'Más');
+    await closeMore(page);
   } else {
     await themeButton(page).click();
   }

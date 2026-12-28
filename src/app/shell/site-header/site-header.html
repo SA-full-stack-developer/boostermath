@@ -13,42 +13,6 @@
       {{ 'common.brand' | translate }}
     </a>
     <nav class="site-header__nav" [attr.aria-label]="'common.nav.main' | translate">
-      @let games = gameTab();
-      @if (games?.kind === 'panel') {
-        <app-nav-panel
-          class="site-header__games"
-          panelId="panel-games"
-          icon="cards"
-          [isLabelClamped]="true"
-          [label]="games.current?.name ?? ('common.games' | translate)"
-          [isCurrent]="section() === 'games'"
-        >
-          <ul class="site-header__list">
-            @for (game of games.games; track game.id) {
-              <li>
-                <a
-                  class="site-header__link"
-                  [routerLink]="['/juegos', game.id]"
-                  routerLinkActive
-                  ariaCurrentWhenActive="page"
-                  >{{ game.name }}</a
-                >
-              </li>
-            }
-          </ul>
-        </app-nav-panel>
-      } @else if (games?.kind === 'link') {
-        <a
-          class="tab site-header__games"
-          [routerLink]="['/juegos', games.game.id]"
-          routerLinkActive
-          #gameLink="routerLinkActive"
-          ariaCurrentWhenActive="page"
-        >
-          <app-icon name="cards" [isFilled]="gameLink.isActive" />
-          <span class="tab__label">{{ 'common.games' | translate }}</span>
-        </a>
-      }
       @for (mark of marks(); track mark.path) {
         <a
           class="tab"

@@ -44,11 +44,6 @@ interface BreadcrumbListNode {
   itemListElement: { '@type': 'ListItem'; position: number; name: string; item: string }[];
 }
 
-interface ItemListNode {
-  '@type': 'ItemList';
-  itemListElement: { '@type': 'ListItem'; position: number; name: string; url: string }[];
-}
-
 interface DatasetNode {
   '@type': 'Dataset';
   '@id': string;
@@ -62,12 +57,7 @@ interface DatasetNode {
 }
 
 export type StructuredNode =
-  | WebSiteNode
-  | WebApplicationNode
-  | OrganizationNode
-  | BreadcrumbListNode
-  | ItemListNode
-  | DatasetNode;
+  WebSiteNode | WebApplicationNode | OrganizationNode | BreadcrumbListNode | DatasetNode;
 
 const { common, seo } = SPANISH;
 const HOME_URL = `${SITE_ORIGIN}/`;
@@ -102,8 +92,6 @@ const APP: WebApplicationNode = {
   publisher: PUBLISHER,
 };
 
-const gameUrl = ({ id }: Named) => `${SITE_ORIGIN}/juegos/${id}/`;
-
 const breadcrumb = (trail: { name: string; url: string }[]): BreadcrumbListNode => ({
   '@type': 'BreadcrumbList',
   itemListElement: [{ name: common.brand, url: HOME_URL }, ...trail].map(
@@ -137,22 +125,6 @@ export const homeGraph = (updated: string) => [
   ...methodologyGraph(updated),
 ];
 
-export const gameGraph = (game: Named, expansions: Named[]): StructuredNode[] => [
-  breadcrumb([{ name: game.name, url: gameUrl(game) }]),
-  {
-    '@type': 'ItemList',
-    itemListElement: expansions.map(({ id, name }, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name,
-      url: `${gameUrl(game)}${id}/`,
-    })),
-  },
-];
-
 export const expansionGraph = (game: Named, expansion: Named): StructuredNode[] => [
-  breadcrumb([
-    { name: game.name, url: gameUrl(game) },
-    { name: expansion.name, url: `${gameUrl(game)}${expansion.id}/` },
-  ]),
+  breadcrumb([{ name: expansion.name, url: `${SITE_ORIGIN}/juegos/${game.id}/${expansion.id}/` }]),
 ];

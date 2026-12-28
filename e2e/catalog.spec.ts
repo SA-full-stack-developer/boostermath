@@ -1,11 +1,11 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test as base } from '@playwright/test';
-import { chooseLanguage, mainNav, openPanel, panel } from './support/nav';
+import { chooseLanguage } from './support/nav';
 import { flipCard, productCard } from './support/card';
-import { openGamePage } from './support/home';
+import { chooseGame, chosenGame, gamePicker, packLinks } from './support/home';
 
-const GAME = '/juegos/pokemon/';
-const EXPANSION = `${GAME}30-aniversario/`;
+const GAME = '/?juego=pokemon';
+const EXPANSION = '/juegos/pokemon/30-aniversario/';
 const ETB = 'ETB 9 sobres';
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 
@@ -68,18 +68,16 @@ const FIELDS = { packs: 2, pvp: null, extras: [], origin: '', language: 'ES', da
 test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
-  await openGamePage(page, 'Pokémon');
-  await expect(heading(page)).toHaveText('Pokémon');
-  const links = page.getByRole('main').getByRole('listitem').getByRole('link');
+  const links = packLinks(page);
   await expect(links).toHaveCount(10);
   let total = 0;
   for (let index = 0; index < 10; index++) {
-    const [name] = (await links.nth(index).innerText()).split('\n');
+    const href = await links.nth(index).getAttribute('href');
     await links.nth(index).click();
-    await expect(heading(page)).toHaveText(name);
+    await expect(page).toHaveURL(`${href}`);
     total += await page.locator('app-product-item').count();
     await page.getByRole('link', { name: 'Todas las expansiones de Pokémon' }).click();
-    await expect(heading(page)).toHaveText('Pokémon');
+    await expect(chosenGame(page)).toContainText('Pokémon');
   }
   expect(total).toBe(171);
   expect(errors).toEqual([]);
@@ -226,8 +224,8 @@ test('AC9 shows what the user owns', async ({ page, errors }) => {
   });
   await open(page, EXPANSION);
   await expect(item(page, 'Mi ETB')).toContainText('9 sobres');
-  await openPanel(page, 'Juegos');
-  await panel(page, 'Juegos').getByRole('link', { name: 'Mi juego' }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
+  await chooseGame(page, 'Mi juego');
   await page.getByRole('main').getByRole('link', { name: 'Mi expansión' }).click();
   await expect(item(page, 'Mi producto').locator('app-picture img')).toHaveAttribute('src', photo);
   await expect(result(page, 'Mi producto')).toContainText('Escribe un precio');
@@ -240,21 +238,22 @@ test('AC9 shows what the user owns', async ({ page, errors }) => {
 
 test('AC9 hides the hidden games', async ({ page }) => {
   await seed(page, { 'boostermath.v2.library': { ...LIBRARY, hiddenGames: ['pokemon'] } });
-  await page.goto(GAME);
+  await page.goto(EXPANSION);
   await expect(heading(page)).toHaveText('Página no encontrada');
-  await expect(mainNav(page).getByRole('button', { name: 'Juegos' })).toHaveCount(0);
-  await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).toHaveCount(0);
+  await page.goto(GAME);
+  await expect(page.getByRole('region', { name: 'Sobre vacío' })).toBeVisible();
+  await expect(gamePicker(page)).toHaveCount(0);
 });
 
 test('AC10 tells which part is missing and recovers', async ({ page }) => {
   await page.route('**/data/gem-pack.json', (route) => route.abort());
   await open(page, '/nope');
   await expect(page.getByText('Alguna expansión no se ha podido cargar.')).toBeVisible();
-  await mainNav(page).getByRole('link', { name: 'Juegos' }).click();
-  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(9);
+  await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
+  await expect(packLinks(page)).toHaveCount(9);
   await page.unroute('**/data/gem-pack.json');
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(10);
+  await expect(packLinks(page)).toHaveCount(10);
   await expect(page.getByRole('button', { name: 'Reintentar' })).toHaveCount(0);
 });
 
@@ -267,7 +266,7 @@ test('AC10 does not find an unknown game with a partial catalog', async ({ page 
 
 test('AC10 tells that the catalog failed and recovers', async ({ page }) => {
   await page.route('**/data/*.json', (route) => route.abort());
-  await page.goto('/juegos/nope');
+  await page.goto('/juegos/nope/x');
   await expect(page.getByText('No se ha podido cargar el catálogo.')).toBeVisible();
   await expect(heading(page)).toHaveText('Ahora no se puede mostrar esta página');
   await page.unroute('**/data/*.json');

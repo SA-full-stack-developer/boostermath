@@ -188,17 +188,6 @@ a.button {
   overflow-wrap: break-word;
 }
 
-.tab__label--clamped {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  @include mixins.from-large {
-    max-width: 12rem;
-  }
-}
-
 .page--cards {
   @include mixins.from-large {
     max-width: calc(#{variables.$card-frame} + 2 * var(--space-medium));

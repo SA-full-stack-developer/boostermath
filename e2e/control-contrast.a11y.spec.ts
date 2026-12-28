@@ -2,7 +2,7 @@ import { Page, expect } from '@playwright/test';
 import { SEED, openSeeded, test } from './support/backup';
 import { openFindings } from './support/card';
 import { gamePicker, packLink } from './support/home';
-import { closePanel, openPanel, openTools } from './support/nav';
+import { closeMore, openMore, openTools } from './support/nav';
 import { cancelButton, motionButton, openPack, openingDialog } from './support/opening';
 import { FIRST, OWN_GAME, library } from './support/packs';
 import { SCREENS, THEMES, VERDICTS, openScreen, useTheme } from './support/visual';
@@ -188,8 +188,7 @@ for (const theme of THEMES) {
 
 const NAV_STATES = [
   { name: 'closed', show: async () => undefined },
-  { name: 'with Juegos open', show: (page: Page) => openPanel(page, 'Juegos') },
-  { name: 'with Más open', show: (page: Page) => openPanel(page, 'Más') },
+  { name: 'with Más open', show: (page: Page) => openMore(page) },
 ];
 
 for (const theme of THEMES) {
@@ -226,7 +225,7 @@ for (const theme of THEMES) {
           }
           expect(edges.length).toBeGreaterThan(0);
           expect(weak(edges)).toEqual([]);
-          if (name !== 'closed') await closePanel(page, name.includes('Juegos') ? 'Juegos' : 'Más');
+          if (name !== 'closed') await closeMore(page);
         });
       }
     }

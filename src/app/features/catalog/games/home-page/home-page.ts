@@ -8,7 +8,6 @@ import {
   signal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { latestUpdate } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { injectTexts } from '@core/i18n/inject-texts';
@@ -22,7 +21,6 @@ import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
-import { TextSections } from '@shared/ui/text-sections/text-sections';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../../shared/catalog-editor';
 import { injectGameChoice } from '../game-choice';
@@ -43,8 +41,6 @@ import { PackDialog } from '../pack-dialog/pack-dialog';
     EmptyState,
     NgTemplateOutlet,
     PackDialog,
-    RouterLink,
-    TextSections,
     TranslatePipe,
     SaveNotice,
     UpdatedDate,
@@ -62,7 +58,6 @@ export class HomePage {
 
   protected readonly dialog = signal<'game' | null>(null);
   protected readonly outcome = new SaveOutcome();
-  protected readonly explain = computed(() => this._dictionary().home.explain);
   protected readonly choice = injectGameChoice(this.catalog.games);
   protected readonly chosenGame = computed(() => this.catalog.findGame(this.choice.chosen() ?? ''));
   protected readonly isEmpty = computed(

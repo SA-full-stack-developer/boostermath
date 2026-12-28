@@ -10,10 +10,7 @@ const VIEWPORTS = [
   { name: '360', size: { width: 360, height: 740 } },
   { name: '1280', size: { width: 1280, height: 800 } },
 ];
-const PACK_PAGES = [
-  { name: 'portada', path: '/' },
-  { name: 'juego', path: '/juegos/pokemon/' },
-];
+const PACK_PAGES = [{ name: 'portada', path: '/' }];
 
 const showPacks = async (page: Page) => {
   await expect(packLinks(page)).toHaveCount(10);

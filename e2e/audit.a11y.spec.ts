@@ -167,11 +167,6 @@ interface Screen {
 const screens: Screen[] = [
   { name: 'home', path: '/', title: (t) => t('home.meta.title') },
   {
-    name: 'game',
-    path: '/juegos/pokemon/',
-    title: (t) => t('catalog.gameMeta.title', { game: 'Pokémon' }),
-  },
-  {
     name: 'expansion',
     path: CATALOG_PAGE,
     title: (t) => t('catalog.expansionMeta.title', { name: 'Mi aniversario' }),
@@ -266,7 +261,7 @@ const dialogs: Dialog[] = [
   },
   {
     name: 'expansion form',
-    path: '/juegos/pokemon/',
+    path: '/?juego=pokemon',
     text: (t) => t('catalog.edit.expansion.new'),
     show: (page, t) => emptyForm(page, t, t('catalog.edit.expansion.new')),
   },
@@ -332,13 +327,13 @@ const dialogs: Dialog[] = [
   },
   {
     name: 'hide game',
-    path: '/juegos/pokemon/',
+    path: '/?juego=pokemon',
     text: (t) => t('catalog.edit.game.hideMessage', { name: 'Pokémon' }),
     show: (page, t) => press(page, t('catalog.edit.game.hide')),
   },
   {
     name: 'delete game',
-    path: '/juegos/mio/',
+    path: '/?juego=mio',
     text: (t) =>
       t('catalog.edit.game.deleteMessage', { name: 'Mi juego', expansions: 'Origen, Destino' }),
     show: (page, t) => press(page, t('catalog.edit.game.delete')),

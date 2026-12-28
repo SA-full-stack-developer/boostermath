@@ -173,7 +173,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 ```text
 /                              público · inicio
-/juegos/:game                  público · hub de juego
+/juegos/:game                  redirige a la portada con el juego (ADR-075)
 /juegos/:game/:expansion       público · ficha de expansión
 /calculadora                   público
 /glosario                      público

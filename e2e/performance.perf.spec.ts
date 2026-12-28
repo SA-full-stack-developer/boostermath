@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { CATALOG_PAGE, open, test } from './support/backup';
 import { flipCard, unflipCard } from './support/card';
 import { packLink, packLinks } from './support/home';
-import { closePanel, openPanel } from './support/nav';
+import { closeMore, openMore } from './support/nav';
 import { cardAnimations, deals, packButton, recordAnimations } from './support/opening';
 import { heading } from './support/own-list';
 import { FIRST, FIRST_FULL } from './support/packs';
@@ -15,7 +15,7 @@ const MAX_INP = 200;
 const MAX_HOME_LCP = 1332;
 const MAX_PACK_BYTES = 153_600;
 const LOGOS = 9;
-const PAGES = ['/', '/juegos/pokemon/', CATALOG_PAGE, '/calculadora/', '/metodologia/'];
+const PAGES = ['/', CATALOG_PAGE, '/calculadora/', '/metodologia/'];
 const MARGIN = 100;
 const LCP_LIMITS: Record<string, number> = {
   '/': MAX_HOME_LCP,
@@ -31,8 +31,8 @@ test.use({
 });
 
 const openAndCloseMore = async (page: Page) => {
-  await openPanel(page, 'Más');
-  await closePanel(page, 'Más');
+  await openMore(page);
+  await closeMore(page);
 };
 
 const measure = async (page: Page, path: string, interact = openAndCloseMore) => {

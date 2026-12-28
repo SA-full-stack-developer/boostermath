@@ -177,7 +177,6 @@ test('AC19 the empty views and the sheet title follow the language', async ({ pa
   await header(page, 'Wishlist').click();
   await expect(page.getByText('Your wishlist is empty.')).toBeVisible();
   await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
-  await page.locator('a[href="/juegos/pokemon"]').first().click();
   await page.locator('a[href="/juegos/pokemon/30-aniversario"]').click();
   await page.getByRole('button', { name: `Obtained ${ETB}`, exact: true }).click();
   await expect(heading(page, 'Obtained', 2)).toBeVisible();

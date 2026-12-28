@@ -40,22 +40,29 @@ const EXPECTED = {
 const readHtml = (path) => readFileSync(new URL(path, DIST), 'utf8');
 
 const readCatalogPages = () =>
-  readCatalog().flatMap((game) => [
-    {
-      path: `juegos/${game.id}/`,
-      heading: game.name,
-      names: game.expansions.map(({ name }) => name),
-    },
-    ...game.expansions.map(({ id, name, csv }) => ({
+  readCatalog().flatMap((game) =>
+    game.expansions.map(({ id, name, csv }) => ({
       path: `juegos/${game.id}/${id}/`,
       heading: name,
-      isExpansion: true,
       names: csv
         .split('\n')
         .filter((line) => line.trim() && !line.startsWith('#'))
         .map((line) => line.split(';')[0]),
     })),
-  ]);
+  );
+
+export const redirectProblems = (file, html, game) => {
+  const refresh =
+    html && new JSDOM(html).window.document.querySelector('meta[http-equiv="refresh"]');
+  return refresh?.content === `0; url=/?juego=${game}`
+    ? []
+    : [`${file}: does not redirect to the home with the game chosen`];
+};
+
+const checkRedirect = ({ id }) => {
+  const file = `juegos/${id}/index.html`;
+  return redirectProblems(file, existsSync(new URL(file, DIST)) && readHtml(file), id);
+};
 
 const readPublished = (path) => {
   const file = `${path}index.html`;
@@ -133,7 +140,7 @@ export const checkSitePage = ({ path }) => {
   ]);
 };
 
-const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
+const checkCatalogPage = ({ path, heading, names }) => {
   const published = readPublished(path);
   const { file, html, document, headings } = published;
   if (!document) return [`${file}: missing`];
@@ -145,12 +152,11 @@ const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
   const problems = problemsOf(file, [
     ...publicChecks(path, published),
     [isDeepStrictEqual(headings, [heading]), `has the headings ${JSON.stringify(headings)}`],
-    [isDeepStrictEqual([...listed].sort(), [...names].sort()), 'does not list its catalog'],
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
     [!html.includes('class="finding-list__item"'), 'publishes findings'],
     [!document.querySelector('main [aria-pressed="true"]'), 'publishes marks'],
-    [!isExpansion || isDeepStrictEqual(listed, names), 'does not follow the catalog order'],
-    [!isExpansion || !names.length || count === expectedCount, `has the count "${count}"`],
+    [isDeepStrictEqual(listed, names), 'does not follow the catalog order'],
+    [!names.length || count === expectedCount, `has the count "${count}"`],
   ]);
   return [...introProblems(file, document, heading), ...problems];
 };
@@ -195,6 +201,7 @@ const run = () => {
     ...privateProblems,
     ...SITE_PAGES.flatMap(checkSitePage),
     ...catalogPages.flatMap(checkCatalogPage),
+    ...readCatalog().flatMap(checkRedirect),
     ...findRepeated('title', published),
     ...findRepeated('description', published),
   ];

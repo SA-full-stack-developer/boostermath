@@ -33,7 +33,6 @@ export class NavPanel {
   readonly label = input.required<string>();
   readonly icon = input.required<IconName>();
   readonly isCurrent = input(false);
-  readonly isLabelClamped = input(false);
   readonly panelId = input.required<string>();
   readonly isOpen = signal(false);
 

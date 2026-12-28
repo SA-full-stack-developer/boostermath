@@ -207,7 +207,7 @@ export class ExpansionPage {
   protected async remove(id: string) {
     this.dialog.set(null);
     if (this.outcome().settle(this.editor.deleteExpansion(id), 'deleted'))
-      await this._router.navigate(['/juegos', this.game()]);
+      await this._router.navigate(['/'], { state: { game: this.game() } });
   }
 
   private _describe() {

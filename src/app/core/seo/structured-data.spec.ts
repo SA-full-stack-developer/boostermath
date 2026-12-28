@@ -1,10 +1,4 @@
-import {
-  aboutGraph,
-  expansionGraph,
-  gameGraph,
-  homeGraph,
-  methodologyGraph,
-} from './structured-data';
+import { aboutGraph, expansionGraph, homeGraph, methodologyGraph } from './structured-data';
 
 const ORIGIN = 'https://boostermath.com.es';
 const PUBLISHER = { '@id': `${ORIGIN}/#organization` };
@@ -79,26 +73,9 @@ describe('structured data', () => {
     expect(dataset).not.toHaveProperty('dateModified');
   });
 
-  it('AC6 leads from the home to the game and lists its expansions in the given order', () => {
-    const expansions = [
-      { id: 'b', name: 'Second' },
-      { id: 'a', name: 'First' },
-    ];
-    expect(gameGraph(GAME, expansions)).toEqual([
-      crumbs(['BoosterMath', '/'], ['Game', '/juegos/g/']),
-      {
-        '@type': 'ItemList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Second', url: `${ORIGIN}/juegos/g/b/` },
-          { '@type': 'ListItem', position: 2, name: 'First', url: `${ORIGIN}/juegos/g/a/` },
-        ],
-      },
-    ]);
-  });
-
-  it('leads from the home to the game and the expansion', () => {
+  it('AC6 leads from the home to the expansion', () => {
     expect(expansionGraph(GAME, { id: 'a', name: 'First' })).toEqual([
-      crumbs(['BoosterMath', '/'], ['Game', '/juegos/g/'], ['First', '/juegos/g/a/']),
+      crumbs(['BoosterMath', '/'], ['First', '/juegos/g/a/']),
     ]);
   });
 });

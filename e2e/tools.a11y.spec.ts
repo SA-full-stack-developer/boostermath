@@ -1,6 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
 import { audit, dialog } from './support/own-list';
-import { mainNav, openRates, openTools, panel } from './support/nav';
+import { mainNav, openRates, openTools, morePanel } from './support/nav';
 import { LANGUAGE_KEY, THEMES, useTheme } from './support/visual';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -25,7 +25,7 @@ for (const width of [360, 1280]) {
     const more = mainNav(page).getByRole('button', { name: 'Más' });
     await more.focus();
     await page.keyboard.press('Enter');
-    await panel(page, 'Más').getByRole('button', { name: 'Herramientas' }).focus();
+    await morePanel(page).getByRole('button', { name: 'Herramientas' }).focus();
     await page.keyboard.press('Enter');
     await expect(dialog(page)).toBeVisible();
     await audit(page, width);

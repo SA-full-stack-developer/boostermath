@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 import { SEED, openSeeded, test } from './support/backup';
-import { mainNav, openPanel } from './support/nav';
+import { mainNav, openMore } from './support/nav';
 import { LANGUAGE_KEY, THEMES, useTheme } from './support/visual';
 
 const FOLDER = '02-DOCS/wiki/sdd/verifications/visual-review-header';
@@ -19,8 +19,7 @@ const openFooter = async (page: Page) => {
 const STATES = [
   { name: 'cerrada', path: '/', show: async () => undefined },
   { name: 'marca-activa', path: '/favorites', show: async () => undefined },
-  { name: 'juegos', path: '/', show: (page: Page) => openPanel(page, 'Juegos') },
-  { name: 'mas', path: '/', show: (page: Page) => openPanel(page, 'Más') },
+  { name: 'mas', path: '/', show: (page: Page) => openMore(page) },
   { name: 'pie', path: '/', show: openFooter },
 ];
 

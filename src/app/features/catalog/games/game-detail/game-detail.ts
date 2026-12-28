@@ -1,5 +1,4 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { latestUpdate, ratesNoteIn } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { releaseDay } from '@core/data/library/library-view';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
@@ -12,7 +11,6 @@ import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-
 import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { Icon } from '@shared/ui/icon/icon';
-import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { ExpansionDialog } from '../../expansions/expansion-dialog/expansion-dialog';
 import { CatalogEditor } from '../../shared/catalog-editor';
 import { ProductCount } from '../../shared/product-count/product-count';
@@ -34,15 +32,12 @@ import { GameForm } from '../game-form/game-form';
     ProductCount,
     SaveNotice,
     TranslatePipe,
-    UpdatedDate,
   ],
   templateUrl: './game-detail.html',
   styleUrl: './game-detail.scss',
-  host: { '[class.game-detail--embedded]': 'isEmbedded()' },
 })
 export class GameDetail {
   readonly game = input.required<NonNullable<ReturnType<CatalogStore['findGame']>>>();
-  readonly isEmbedded = input(false);
   readonly removed = output();
 
   protected readonly language = inject(LanguageService).language;
@@ -61,21 +56,6 @@ export class GameDetail {
       isLast: this._library().lastExpansions[this.game().id] === expansion.id,
     })),
   );
-
-  protected readonly about = computed(() => {
-    const { games, expansions } = this._catalog.source();
-    const game = games.find(({ id }) => id === this.game().id);
-    const published = expansions.filter(({ gameId }) => gameId === game?.id);
-    if (!game || !published.length) return null;
-    const updated = latestUpdate(published.map(({ updated = '' }) => updated));
-    const newest = published.find((expansion) => expansion.updated === updated);
-    return {
-      name: game.name,
-      count: published.length,
-      updated,
-      ratesNote: ratesNoteIn(this.language(), newest),
-    };
-  });
 
   protected readonly ownExpansions = computed(() =>
     this.editor.expansionsLostWith(this.game().id).join(', '),

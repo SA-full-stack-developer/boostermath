@@ -126,7 +126,6 @@ describe('ExpansionPage', () => {
     )['@graph'];
     expect(itemListElement.map(({ name }: { name: string }) => name)).toEqual([
       'BoosterMath',
-      'Pokémon',
       'Base',
     ]);
   });

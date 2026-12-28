@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MARK_VIEWS } from '@core/data/product/marks';
 import { catalogGuard } from '@core/guards/catalog.guard';
+import { gameRedirect } from '@core/guards/game-redirect.guard';
 import { SITE_PAGES } from '@core/seo/site-pages';
 
 export const routes: Routes = [
@@ -14,8 +15,8 @@ export const routes: Routes = [
     path: 'juegos/:game',
     pathMatch: 'full',
     canMatch: [catalogGuard],
-    loadComponent: () =>
-      import('@features/catalog/games/game-page/game-page').then((module) => module.GamePage),
+    canActivate: [gameRedirect],
+    children: [],
   },
   {
     path: 'juegos/:game/:expansion',

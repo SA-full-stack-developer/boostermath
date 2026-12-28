@@ -22,7 +22,6 @@ import { PackArt } from '../pack-art/pack-art';
 export class BoosterPack {
   readonly gameId = input.required<string>();
   readonly expansion = input.required<PackExpansion>();
-  readonly isShort = input(false);
   readonly isPriority = input(false);
   readonly canOpen = input(false);
 
@@ -31,9 +30,7 @@ export class BoosterPack {
   private readonly _motion = inject(MotionService);
   private readonly _opening = inject(PackOpening);
 
-  protected readonly name = computed(
-    () => (this.isShort() && this.expansion().shortName) || this.expansion().name,
-  );
+  protected readonly name = computed(() => this.expansion().shortName || this.expansion().name);
 
   constructor() {
     afterNextRender(() => {

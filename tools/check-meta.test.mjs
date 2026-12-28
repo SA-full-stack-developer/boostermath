@@ -4,7 +4,8 @@ import { after, mock, test } from 'node:test';
 import { JSDOM } from 'jsdom';
 
 const exit = mock.method(process, 'exit', () => {});
-const { checkSitePage, findRepeated, introProblems } = await import('./check-meta.mjs');
+const { checkSitePage, findRepeated, introProblems, redirectProblems } =
+  await import('./check-meta.mjs');
 exit.mock.restore();
 
 test('runs nothing when it is only imported', () => {
@@ -71,4 +72,12 @@ test('5c-9 finds the introduction inside a block of main', () => {
 test('5c-9 still names a main without any paragraph', () => {
   assert.equal(hasNoText('<h1>Title</h1><div><h2>Only a heading</h2></div>'), true);
   assert.equal(hasNoText('<h1>Title</h1><div><p>   </p></div>'), true);
+});
+
+test('accepts only a game address that redirects to the home with that game', () => {
+  const page = (url) => `<meta http-equiv="refresh" content="0; url=${url}">`;
+  assert.deepEqual(redirectProblems('f', page('/?juego=g'), 'g'), []);
+  for (const html of [false, '<main></main>', page('/'), page('/?juego=h')]) {
+    assert.equal(redirectProblems('f', html, 'g').length, 1);
+  }
 });

@@ -1,6 +1,6 @@
 import { Page, expect } from '@playwright/test';
 import { SEED, openSeeded, test } from './support/backup';
-import { closePanel, openPanel, panel } from './support/nav';
+import { closeMore, openMore, morePanel } from './support/nav';
 import { audit } from './support/own-list';
 import { LANGUAGE_KEY, THEMES, useTheme } from './support/visual';
 
@@ -10,8 +10,8 @@ const VIEWPORTS = [
   { width: 1280, height: 800 },
 ];
 const NAMES = {
-  es: { Juegos: 'Juegos', Más: 'Más' },
-  en: { Juegos: 'Games', Más: 'More' },
+  es: 'Más',
+  en: 'More',
 };
 
 const showFooter = async (page: Page) => {
@@ -22,8 +22,7 @@ const showFooter = async (page: Page) => {
 
 const STATES = [
   { name: 'closed panels', show: async () => undefined },
-  { name: 'Juegos open', show: (page: Page) => openPanel(page, 'Juegos') },
-  { name: 'Más open', show: (page: Page) => openPanel(page, 'Más') },
+  { name: 'Más open', show: (page: Page) => openMore(page) },
   { name: 'the footer open', show: showFooter },
 ];
 
@@ -43,20 +42,16 @@ for (const theme of THEMES) {
           });
         }
 
-        for (const panelName of ['Juegos', 'Más'] as const) {
-          test(`AC7 announces ${panelName} as a named dialog with a visible title`, async ({
-            page,
-          }) => {
-            await openSeeded(page, '/', { ...SEED, [LANGUAGE_KEY]: language });
-            await openPanel(page, panelName);
-            const label = NAMES[language][panelName];
-            const dialog = page.getByRole('dialog', { name: label, exact: true });
-            await expect(dialog).toBeVisible();
-            await expect(dialog.getByRole('heading', { name: label, exact: true })).toBeVisible();
-            await expect(panel(page, panelName)).toBeVisible();
-            await closePanel(page, panelName);
-          });
-        }
+        test(`AC7 announces Más as a named dialog with a visible title`, async ({ page }) => {
+          await openSeeded(page, '/', { ...SEED, [LANGUAGE_KEY]: language });
+          await openMore(page);
+          const label = NAMES[language];
+          const dialog = page.getByRole('dialog', { name: label, exact: true });
+          await expect(dialog).toBeVisible();
+          await expect(dialog.getByRole('heading', { name: label, exact: true })).toBeVisible();
+          await expect(morePanel(page)).toBeVisible();
+          await closeMore(page);
+        });
       });
     }
   }

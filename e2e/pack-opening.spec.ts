@@ -2,8 +2,8 @@ import { Locator, Page, expect } from '@playwright/test';
 import { open, openSeeded, test } from './support/backup';
 import { productCard } from './support/card';
 import { NARROW_WIDTHS, boxOf, expectFits, expectTapTarget, useWideFont } from './support/fit';
-import { chooseGame, gamePicker, packLink, packLinks, packList } from './support/home';
-import { chooseLanguage, openPanel } from './support/nav';
+import { chooseGame, gamePicker, packLink, packLinks } from './support/home';
+import { chooseLanguage, openMore } from './support/nav';
 import {
   cancelButton,
   cardAnimations,
@@ -32,12 +32,6 @@ const START_PAGES = [
     path: '/',
     name: FIRST,
     first: (page: Page) => packLink(page, FIRST),
-  },
-  {
-    where: 'the game page',
-    path: '/juegos/pokemon/',
-    name: FIRST_FULL,
-    first: (page: Page) => packList(page).getByRole('link', { name: /^Celebración 30/ }),
   },
 ];
 
@@ -251,7 +245,7 @@ test.describe('with a finger', () => {
 
   test('every control of the opening is at least 44 px', async ({ page }) => {
     await open(page, '/');
-    await openPanel(page, 'Más');
+    await openMore(page);
     await expectTapTarget(motionButton(page));
     await page.keyboard.press('Escape');
     await packLink(page, FIRST).tap();

@@ -5,8 +5,10 @@ import { chosenGame, injectGameChoice } from './game-choice';
 
 const games = (...ids: string[]) => ids.map((id) => ({ id }));
 
-const setup = (state: unknown, ...ids: string[]) => {
-  const location = { getState: () => state, path: () => '/?a=1#x', replaceState: vi.fn() };
+const setup = (state: unknown, ...ids: string[]) => setupAt('/?a=1#x', state, ...ids);
+
+const setupAt = (path: string, state: unknown, ...ids: string[]) => {
+  const location = { getState: () => state, path: () => path, replaceState: vi.fn() };
   TestBed.configureTestingModule({ providers: [{ provide: Location, useValue: location }] });
   const visible = signal(games(...ids));
   const choice = TestBed.runInInjectionContext(() => injectGameChoice(visible));
@@ -33,6 +35,12 @@ describe('game choice', () => {
 
   it('4a-2 starts on the game kept in history', () => {
     expect(setup({ game: 'b' }, 'a', 'b').choice.chosen()).toBe('b');
+  });
+
+  it('4a-2 starts on the game asked for in the address, below the one kept in history', () => {
+    expect(setupAt('/?juego=b', null, 'a', 'b').choice.chosen()).toBe('b');
+    TestBed.resetTestingModule();
+    expect(setupAt('/?juego=b', { game: 'c' }, 'a', 'b', 'c').choice.chosen()).toBe('c');
   });
 
   it('4a-2 keeps the choice when the list changes and drops to the first when it goes', () => {

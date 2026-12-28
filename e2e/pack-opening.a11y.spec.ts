@@ -1,7 +1,7 @@
 import { Page, expect } from '@playwright/test';
 import { open, test } from './support/backup';
 import { packLink } from './support/home';
-import { chooseLanguage, openPanel } from './support/nav';
+import { chooseLanguage, openMore } from './support/nav';
 import { motionButton, openPack } from './support/opening';
 import { audit } from './support/own-list';
 import { FIRST } from './support/packs';
@@ -15,7 +15,7 @@ const VIEWPORTS = [
 const DESKTOP = 1024;
 
 const showSetting = async (page: Page, width: number) => {
-  if (width < DESKTOP) await openPanel(page, 'Más');
+  if (width < DESKTOP) await openMore(page);
   await expect(motionButton(page)).toBeVisible();
 };
 

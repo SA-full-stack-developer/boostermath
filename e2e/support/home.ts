@@ -6,12 +6,6 @@ export const gamePicker = (page: Page) =>
 export const chooseGame = (page: Page, name: string) =>
   gamePicker(page).getByRole('button', { name }).click();
 
-export const openGamePage = (page: Page, name: string) =>
-  page
-    .getByRole('main')
-    .getByRole('link', { name: new RegExp(`^(Ir a la página de ${name}|Go to the ${name} page)$`) })
-    .click();
-
 export const packList = (page: Page) =>
   page
     .getByRole('main')
@@ -21,4 +15,6 @@ export const packList = (page: Page) =>
 export const packLinks = (page: Page) => packList(page).getByRole('link');
 
 export const packLink = (page: Page, name: string) =>
-  packList(page).getByRole('link', { name, exact: true });
+  packLinks(page).filter({ has: page.getByText(name, { exact: true }) });
+
+export const chosenGame = (page: Page) => gamePicker(page).getByRole('button', { pressed: true });

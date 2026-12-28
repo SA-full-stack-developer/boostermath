@@ -28,7 +28,6 @@
     "motion": "Animations",
     "motionNotSaved": "Your animation choice could not be saved in this browser.",
     "themeNotSaved": "The theme could not be saved in this browser.",
-    "games": "Games",
     "marks": "My marks",
     "loading": "Loading…",
     "retry": "Try again",
@@ -135,7 +134,6 @@
       "title": "BoosterMath",
       "tagline": "Find out the real price of every booster.",
       "games": "Choose a game",
-      "gameLink": "Go to the {{name}} page",
       "expansions": "Expansions"
     },
     "explain": {
@@ -623,9 +621,6 @@
       }
     },
     "game": {
-      "back": "Home",
-      "expansionsOne": "1 expansion. Open it to see its products.",
-      "expansionsMany": "{{count}} expansions. Choose one to see its products.",
       "empty": "This game has no expansions yet.",
       "noDate": "No date",
       "lastVisited": "Last visited",
@@ -635,14 +630,6 @@
         "Record prices and see what each pack costs."
       ],
       "emptyAction": "Add the first expansion"
-    },
-    "gameSummary": {
-      "one": "{{name}}: 1 expansion with the price per booster of its products. Open it to see them.",
-      "many": "{{name}}: {{count}} expansions with the price per booster of their products. Choose one to see them."
-    },
-    "gameMeta": {
-      "title": "{{game}}: price per booster | BoosterMath",
-      "description": "{{game}} expansions with the price per booster of their products. Choose one and find out whether the shop price is worth it."
     },
     "expansion": {
       "export": "Export expansion",

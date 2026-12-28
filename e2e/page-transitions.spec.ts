@@ -1,5 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
-import { openGamePage } from './support/home';
+import { chosenGame } from './support/home';
+import { mainNav } from './support/nav';
 
 declare global {
   interface Window {
@@ -45,16 +46,16 @@ const open = async (page: Page, path: string) => {
   await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
   await page.waitForLoadState('networkidle');
 };
-const openGame = async (page: Page) => {
-  await openGamePage(page, 'Pokémon');
-  await expect(heading(page)).toHaveText('Pokémon');
+const openOther = async (page: Page) => {
+  await mainNav(page).getByRole('link', { name: 'Wishlist' }).click();
+  await expect(heading(page)).toHaveText('Wishlist');
 };
 
 test('fades between pages, but not on the first load', async ({ page }) => {
   await record(page);
   await open(page, '/');
   expect(await transitions(page)).toEqual([]);
-  await openGame(page);
+  await openOther(page);
   const [animations, ...others] = await transitions(page);
   expect(animations).toBeGreaterThan(0);
   expect(others).toEqual([]);
@@ -64,7 +65,7 @@ test('does not animate with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await record(page);
   await open(page, '/');
-  await openGame(page);
+  await openOther(page);
   expect(await transitions(page)).toEqual([0]);
 });
 
@@ -86,14 +87,14 @@ test('navigates in a browser without view transitions', async ({ page }) => {
     Object.defineProperty(document, 'startViewTransition', { value: undefined }),
   );
   await open(page, '/');
-  await openGame(page);
+  await openOther(page);
   expect(errors).toEqual([]);
 });
 
 test('restores the scroll when going back', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 300 });
   await record(page);
-  await open(page, '/juegos/pokemon/');
+  await open(page, '/?juego=pokemon');
   const links = page.getByRole('main').getByRole('listitem').getByRole('link');
   await links.last().scrollIntoViewIfNeeded();
   const position = await page.evaluate(() => scrollY);
@@ -103,7 +104,7 @@ test('restores the scroll when going back', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Todas las expansiones de Pokémon' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.goBack();
-  await expect(heading(page)).toHaveText('Pokémon');
+  await expect(chosenGame(page)).toContainText('Pokémon');
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(position);
   const animated = (await transitions(page)).map((animations) => Number(animations) > 0);
   expect(animated).toEqual([true, true]);
@@ -158,25 +159,11 @@ const confirm = async (page: Page, action: string, button: string) => {
 
 for (const { title, path, act, url, arrival } of [
   {
-    title: 'deleting a game',
-    url: '/',
-    path: '/juegos/mio/',
-    act: (page: Page) => confirm(page, 'Borrar juego', 'Borrar'),
-    arrival: 'BoosterMath',
-  },
-  {
-    title: 'hiding a game',
-    url: '/',
-    path: '/juegos/pokemon/',
-    act: (page: Page) => confirm(page, 'Ocultar juego', 'Ocultar'),
-    arrival: 'BoosterMath',
-  },
-  {
     title: 'deleting an expansion',
-    url: '/juegos/mio',
+    url: '/',
     path: '/juegos/mio/uno/',
     act: (page: Page) => confirm(page, 'Borrar expansión', 'Borrar'),
-    arrival: 'Mi juego',
+    arrival: 'BoosterMath',
   },
   {
     title: 'moving an expansion',
@@ -214,18 +201,6 @@ test('says that an unknown expansion cannot be shown', async ({ page }) => {
   await page.route('**/data/gem-pack.json', (route) => route.abort());
   await page.goto('/juegos/pokemon/nope');
   await expect(heading(page)).toHaveText('Ahora no se puede mostrar esta página');
-});
-
-test('does not keep a deleted game on screen when leaving fails', async ({ page }) => {
-  await page.addInitScript((data) => {
-    localStorage.setItem('boostermath.v2.library', JSON.stringify({ v: 1, data }));
-  }, LIBRARY);
-  await open(page, '/juegos/mio/');
-  await page.route('**/*.js', (route) => route.abort());
-  await page.getByRole('button', { name: 'Borrar juego' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Borrar', exact: true }).click();
-  await expect(heading(page)).toHaveText('Ahora no se puede mostrar esta página');
-  await expect(page.getByRole('main')).toHaveJSProperty('inert', false);
 });
 
 const PRODUCT = {
@@ -279,7 +254,7 @@ test('cannot be used while it keeps a deleted expansion', async ({ page }) => {
   await seedWithProduct(page);
   await open(page, '/juegos/mio/uno/');
   const add = page.getByRole('button', { name: 'Añadir producto' });
-  const release = await hold(page, 'app-game-page');
+  const release = await hold(page, 'app-home-page');
   await page.getByRole('button', { name: 'Borrar expansión' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Borrar', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -290,21 +265,8 @@ test('cannot be used while it keeps a deleted expansion', async ({ page }) => {
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await page.evaluate((key) => localStorage.getItem(key), EXPANSION_KEY)).toBeNull();
   release();
-  await expect(heading(page)).toHaveText('Mi juego');
-  await expect(page.getByRole('main')).toHaveJSProperty('inert', false);
-});
-
-test('cannot be used while it keeps a deleted game', async ({ page }) => {
-  await seedWithProduct(page);
-  await open(page, '/juegos/mio/');
-  const release = await hold(page, 'app-home-page');
-  await page.getByRole('button', { name: 'Borrar juego' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Borrar', exact: true }).click();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Nueva expansión' }).click({ force: true });
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  release();
   await expect(heading(page)).toHaveText('BoosterMath');
+  await expect(page.getByRole('main')).toHaveJSProperty('inert', false);
 });
 
 test('does not open a late form over a deleted expansion', async ({ page }) => {
@@ -316,7 +278,7 @@ test('does not open a late form over a deleted expansion', async ({ page }) => {
     }).observe(document, { childList: true, subtree: true });
   });
   const releaseForm = await hold(page, 'app-product-edit-form');
-  await hold(page, 'app-game-page');
+  await hold(page, 'app-home-page');
   await page.goto('/juegos/mio/uno/');
   await expect(page.locator('app-root')).not.toHaveAttribute('ngh');
   await page.getByRole('button', { name: 'Añadir producto' }).click();
@@ -332,7 +294,7 @@ test('does not open a late form over a deleted expansion', async ({ page }) => {
 test('stays usable while leaving an entry that still exists', async ({ page }) => {
   await seedWithProduct(page);
   await open(page, '/juegos/mio/uno/');
-  const release = await hold(page, 'app-game-page');
+  const release = await hold(page, 'app-home-page');
   await page.getByRole('link', { name: 'Todas las expansiones de Mi juego' }).click();
   await expect(page.getByRole('main')).toHaveJSProperty('inert', false);
   await page.getByRole('button', { name: 'Añadir producto' }).click();

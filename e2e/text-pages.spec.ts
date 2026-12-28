@@ -106,7 +106,9 @@ const textWidths = (page: Page) =>
     const style = getComputedStyle(main);
     const inner = main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const paragraphs = [...main.querySelectorAll('p')].filter(
-      (paragraph) => !paragraph.closest('nav, app-tools-calculator'),
+      (paragraph) =>
+        !paragraph.closest('nav, app-tools-calculator, app-home-guide') &&
+        paragraph.getClientRects().length > 0,
     );
     return {
       inner,

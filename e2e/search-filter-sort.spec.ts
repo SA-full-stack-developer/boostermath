@@ -405,7 +405,7 @@ test('AC16 remembers sort and filters, not the search', async ({ page }) => {
 test('AC16 empties the search when going straight to another expansion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await seed(page, { products: [SINGLE, ELITE], others: [SINGLE, ELITE] });
-  await open(page, '/juegos/mio/');
+  await open(page, '/?juego=mio');
   await main(page).getByRole('link', { name: 'Mi expansión' }).click();
   await expect(search(page)).toBeVisible();
   await main(page).getByRole('link', { name: 'Todas las expansiones de Mi juego' }).click();

@@ -1,7 +1,7 @@
 import { Page, expect } from '@playwright/test';
 import { open, test } from './support/backup';
 import { packLink } from './support/home';
-import { openPanel } from './support/nav';
+import { openMore } from './support/nav';
 import {
   cardAnimations,
   cards,
@@ -105,7 +105,7 @@ for (const { name: width, size } of VIEWPORTS) {
 
         test('captura ajuste sin animaciones', async ({ page }) => {
           await open(page, '/');
-          if (size.width < DESKTOP) await openPanel(page, 'Más');
+          if (size.width < DESKTOP) await openMore(page);
           await motionButton(page).click();
           await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'false');
           await page.screenshot({ path: file('ajuste') });
