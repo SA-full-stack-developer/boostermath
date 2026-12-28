@@ -57,11 +57,12 @@
     "typescript-reviewer"
   ],
   "ownSkills": [],
-  "catalogVersion": "5.1.0",
+  "catalogVersion": "5.1.6",
   "tier": null,
   "optOuts": [
     "auto-update",
     "emoji",
+    "gitmoji",
     "knowledge-sync",
     "trunk-open"
   ],
