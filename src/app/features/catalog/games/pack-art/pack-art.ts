@@ -3,10 +3,12 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   inject,
   input,
   signal,
 } from '@angular/core';
+import { LanguageService } from '@core/i18n/language.service';
 import { Picture } from '@shared/ui/picture/picture';
 import { PackExpansion } from '../../shared/pack-expansion';
 
@@ -22,10 +24,16 @@ export class PackArt {
   readonly isPriority = input(false);
   readonly isEager = input(false);
 
+  private readonly _language = inject(LanguageService).language;
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly _destroyRef = inject(DestroyRef);
 
   protected readonly isNear = signal(false);
+
+  protected readonly logos = computed(() => {
+    const { logo = '', logoEn = '' } = this.expansion();
+    return this._language() === 'en' ? [logoEn, logo] : [logo];
+  });
 
   constructor() {
     afterNextRender(() => {

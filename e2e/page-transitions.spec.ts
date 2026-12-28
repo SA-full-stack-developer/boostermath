@@ -104,7 +104,7 @@ test('restores the scroll when going back', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Todas las expansiones de Pokémon' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.goBack();
-  await expect(chosenGame(page)).toContainText('Pokémon');
+  await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(position);
   const animated = (await transitions(page)).map((animations) => Number(animations) > 0);
   expect(animated).toEqual([true, true]);

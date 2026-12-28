@@ -77,7 +77,7 @@ test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
     await expect(page).toHaveURL(`${href}`);
     total += await page.locator('app-product-item').count();
     await page.getByRole('link', { name: 'Todas las expansiones de Pokémon' }).click();
-    await expect(chosenGame(page)).toContainText('Pokémon');
+    await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
   }
   expect(total).toBe(171);
   expect(errors).toEqual([]);

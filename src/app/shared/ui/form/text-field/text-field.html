@@ -3,6 +3,7 @@
     <span class="text-field__label">{{ label() }}</span>
     <textarea
       #field
+      placeholder=" "
       class="text-field__input text-field__input--multiline"
       [name]="name()"
       [attr.aria-required]="required()"
@@ -17,6 +18,7 @@
     <span class="text-field__label">{{ label() }}</span>
     <input
       #field
+      placeholder=" "
       class="text-field__input"
       autocomplete="off"
       [class.text-field__input--color]="type() === 'color'"

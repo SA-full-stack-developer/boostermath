@@ -1,14 +1,6 @@
 @use 'mixins';
 
-.select-field {
-  @include mixins.flex($gap: var(--space-small));
-
-  flex-direction: column;
-}
-
-.select-field__label {
-  font-weight: var(--font-weight-semibold);
-}
+@include mixins.floating-field('.select-field', '.select-field__label', '.select-field__select');
 
 .select-field__select {
   width: 100%;

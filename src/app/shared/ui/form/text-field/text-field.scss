@@ -1,14 +1,6 @@
 @use 'mixins';
 
-.text-field {
-  @include mixins.flex($gap: var(--space-small));
-
-  flex-direction: column;
-}
-
-.text-field__label {
-  font-weight: var(--font-weight-semibold);
-}
+@include mixins.floating-field('.text-field', '.text-field__label', '.text-field__input');
 
 .text-field__input {
   min-height: var(--control-height);

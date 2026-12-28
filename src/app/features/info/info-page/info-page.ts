@@ -12,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { TextSections } from '@shared/ui/text-sections/text-sections';
 import { PageIndex } from '../page-index/page-index';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
+import { Mascot } from '@shared/ui/mascot/mascot';
 
 const GRAPHS: Partial<Record<keyof Dictionary['pages'], (updated: string) => StructuredNode[]>> = {
   about: aboutGraph,
@@ -22,7 +23,7 @@ const INDEXED: SitePageKey[] = ['faq', 'glossary'];
 
 @Component({
   selector: 'app-info-page',
-  imports: [PageIndex, RouterLink, TextSections, TranslatePipe, UpdatedDate],
+  imports: [PageIndex, RouterLink, TextSections, TranslatePipe, UpdatedDate, Mascot],
   templateUrl: './info-page.html',
   styleUrl: './info-page.scss',
 })

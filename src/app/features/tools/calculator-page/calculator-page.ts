@@ -7,10 +7,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { TextSections } from '@shared/ui/text-sections/text-sections';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { ToolsCalculator } from '../tools-calculator/tools-calculator';
+import { Mascot } from '@shared/ui/mascot/mascot';
 
 @Component({
   selector: 'app-calculator-page',
-  imports: [RouterLink, TextSections, ToolsCalculator, TranslatePipe, UpdatedDate],
+  imports: [RouterLink, TextSections, ToolsCalculator, TranslatePipe, UpdatedDate, Mascot],
   templateUrl: './calculator-page.html',
   styleUrl: './calculator-page.scss',
 })

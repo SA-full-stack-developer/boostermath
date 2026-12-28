@@ -111,6 +111,7 @@ export class FormModal {
   }
 
   protected cancel(event: Event) {
+    if (event.target !== event.currentTarget) return;
     event.preventDefault();
     this.closed.emit();
   }

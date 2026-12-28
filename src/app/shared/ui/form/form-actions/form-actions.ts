@@ -12,5 +12,6 @@ import { SaveNotice, SaveResult } from '../save-notice/save-notice';
 export class FormActions {
   readonly result = input.required<SaveResult | null>();
   readonly isInline = input(false);
+  readonly hasRequiredNote = input(false);
   readonly cancelled = output();
 }

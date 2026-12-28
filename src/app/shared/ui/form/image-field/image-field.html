@@ -1,27 +1,30 @@
 <fieldset class="image-field">
-  <legend class="image-field__legend">{{ label() }}</legend>
+  <legend class="image-field__legend" [class.image-field__legend--hidden]="isLegendHidden()">
+    {{ label() }}
+  </legend>
   @if (value()) {
     <app-picture class="image-field__preview" [sources]="[value()]" />
   }
-  <label class="image-field__link">
-    {{ 'common.image.link' | translate }}
-    <input
-      #linkInput
-      class="image-field__input"
-      type="url"
-      inputmode="url"
-      autocomplete="off"
-      [name]="name()"
-      [value]="link()"
-      [disabled]="isReading()"
-      [attr.aria-required]="required()"
-      [attr.aria-invalid]="isFlagged()"
-      [attr.aria-describedby]="isFlagged() ? errorId() : null"
-      (input)="write(linkInput.value)"
-      (blur)="touch.emit()"
-    />
-  </label>
-  <div class="form-actions">
+  <div class="image-field__row">
+    <label class="image-field__link">
+      <span class="image-field__label">{{ 'common.image.link' | translate }}</span>
+      <input
+        #linkInput
+        placeholder=" "
+        class="image-field__input"
+        type="url"
+        inputmode="url"
+        autocomplete="off"
+        [name]="name()"
+        [value]="link()"
+        [disabled]="isReading()"
+        [attr.aria-required]="required()"
+        [attr.aria-invalid]="isFlagged()"
+        [attr.aria-describedby]="isFlagged() ? errorId() : null"
+        (input)="write(linkInput.value)"
+        (blur)="touch.emit()"
+      />
+    </label>
     <input
       #picker
       class="image-field__picker"

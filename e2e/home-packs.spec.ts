@@ -59,8 +59,6 @@ test('4a-2 choosing another game shows only its packs, marked without colour', a
   await expect(page).toHaveURL(/localhost:\d+\/$/);
   await expect(packLinks(page)).toHaveCount(1);
   await expect(packLink(page, OWN_EXPANSION)).toBeVisible();
-  await expect(gameButton(page, OWN_GAME).locator('app-icon')).toHaveCount(1);
-  await expect(gameButton(page, 'Pokémon').locator('app-icon')).toHaveCount(0);
   expect(await border(OWN_GAME)).not.toBe(await border('Pokémon'));
 });
 

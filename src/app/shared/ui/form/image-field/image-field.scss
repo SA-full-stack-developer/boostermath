@@ -17,10 +17,18 @@
   height: 6rem;
 }
 
-.image-field__link {
-  @include mixins.flex($gap: var(--space-small));
+.image-field__legend--hidden {
+  @include mixins.visually-hidden;
+}
 
-  flex-direction: column;
+.image-field__row {
+  @include mixins.wrap-row($align: flex-end);
+}
+
+@include mixins.floating-field('.image-field__link', '.image-field__label', '.image-field__input');
+
+.image-field__link {
+  flex: 1 1 12rem;
 }
 
 .image-field__input {

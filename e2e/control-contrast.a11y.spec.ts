@@ -63,7 +63,7 @@ const collectEdges = (page: Page, isFocus: boolean) =>
       return getComputedStyle(document.documentElement).backgroundColor;
     };
     const describe = (element: Element) =>
-      `${element.tagName.toLowerCase()} ${(element.getAttribute('aria-label') ?? element.textContent ?? '').trim().slice(0, 40)}`;
+      `${element.tagName.toLowerCase()} ${(element.getAttribute('aria-label') ?? `${element.querySelector('img')?.alt ?? ''} ${element.textContent}`).trim().slice(0, 40)}`;
     const toEdge = (element: Element, color: string | null) => ({
       control: describe(element),
       color,
@@ -109,7 +109,10 @@ const collectSides = (page: Page) =>
       .filter((element) => element.checkVisibility())
       .flatMap((element) => {
         const style = getComputedStyle(element);
-        const name = (element.getAttribute('aria-label') ?? element.textContent ?? '').trim();
+        const name = (
+          element.getAttribute('aria-label') ??
+          `${element.querySelector('img')?.alt ?? ''} ${element.textContent}`
+        ).trim();
         return SIDES.flatMap((side) => {
           const color = style.getPropertyValue(`border-${side.toLowerCase()}-color`);
           const isDrawn =
@@ -262,7 +265,7 @@ const collectBoxes = (page: Page) =>
     ]
       .filter((element) => element.checkVisibility() && !element.closest('[inert]'))
       .map((element) => ({
-        control: `${element.tagName.toLowerCase()} ${(element.getAttribute('aria-label') ?? element.textContent ?? '').trim().slice(0, 40)}`,
+        control: `${element.tagName.toLowerCase()} ${(element.getAttribute('aria-label') ?? `${element.querySelector('img')?.alt ?? ''} ${element.textContent}`).trim().slice(0, 40)}`,
         color: getComputedStyle(element).borderTopColor,
         background: backgroundBehind(element),
       }));

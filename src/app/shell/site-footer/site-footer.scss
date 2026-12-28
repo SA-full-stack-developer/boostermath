@@ -2,6 +2,7 @@
 @use 'variables';
 
 .site-footer {
+  position: relative;
   max-width: var(--content-width);
   margin: 0 auto;
   padding-inline: var(--space-medium);
@@ -17,10 +18,23 @@
 
 :host {
   display: block;
+  margin-top: 4.5rem;
 
   @include mixins.from-large {
     border-top: variables.$border-line;
   }
+}
+
+.site-footer__mascot {
+  --mascot-size: 5.625rem;
+  --mascot-tilt: 0deg;
+
+  position: absolute;
+  top: 0;
+  right: 8%;
+  translate: 0 -74%;
+  clip-path: inset(0 0 26% 0);
+  pointer-events: none;
 }
 
 .site-footer__nav {

@@ -17,15 +17,21 @@
     <app-text-field [label]="'tools.calculator.packs' | translate" [formField]="entry.packs" />
     <app-text-field [label]="'tools.calculator.price' | translate" [formField]="entry.price" />
   </div>
-  <p class="tools-calculator__result" role="status">
+  <p class="tools-calculator__result tools-calculator__result--verdict" role="status">
     @let calculation = editor.calculation();
     @if (calculation?.kind === 'per-pack') {
-      <span class="tools-calculator__price">
-        {{ calculation.pricePerPack | appAmount }} {{ 'tools.calculator.perPack' | translate }}
-      </span>
-      @if (calculation.verdict) {
-        <app-status-tag [verdict]="calculation.verdict" />
+      @let verdict = calculation.verdict;
+      @if (verdict) {
+        <app-mascot class="tools-calculator__mascot" [mood]="moods[verdict]" [tint]="verdict" />
       }
+      <span class="tools-calculator__figures">
+        <span class="tools-calculator__price">
+          {{ calculation.pricePerPack | appAmount }} {{ 'tools.calculator.perPack' | translate }}
+        </span>
+        @if (verdict) {
+          <app-status-tag [verdict]="verdict" />
+        }
+      </span>
     }
   </p>
 </div>

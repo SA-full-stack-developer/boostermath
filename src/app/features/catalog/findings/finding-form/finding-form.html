@@ -35,5 +35,10 @@
       [formField]="entry.notes"
     />
   </app-form-section>
-  <app-form-actions [result]="outcome.result()" [isInline]="true" (cancelled)="cancel()" />
+  <app-form-actions
+    [hasRequiredNote]="true"
+    [result]="outcome.result()"
+    [isInline]="true"
+    (cancelled)="cancel()"
+  />
 </form>

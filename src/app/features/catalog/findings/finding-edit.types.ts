@@ -2,7 +2,7 @@ import { SchemaPathTree, validate } from '@angular/forms/signals';
 import { Finding } from '@core/data/finding/finding';
 import { PRODUCT_LANGUAGES } from '@core/data/product/product';
 import { parsePrice } from '@core/domain/pricing/price-format';
-import { requiredError } from '@core/validators/required';
+import { markRequired, requiredError } from '@core/validators/required';
 import { isWebLink } from '@core/utils/safe-url';
 import { notesRules } from '../products/product-edit.types';
 
@@ -44,6 +44,8 @@ export const toFindingFields = (entry: FindingForm, productId: string) =>
   }) satisfies Omit<Finding, 'history' | 'updatedAt'>;
 
 export const findingRules = (path: SchemaPathTree<FindingForm>) => {
+  markRequired(path.shop);
+  markRequired(path.price);
   validate(path.shop, ({ value }) => {
     const shop = value().trim();
     if (!shop) return requiredError();

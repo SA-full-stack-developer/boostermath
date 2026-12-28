@@ -57,6 +57,13 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.title-mascot {
+  --mascot-size: 1.6em;
+
+  margin-right: 0.35em;
+  vertical-align: -0.35em;
+}
+
 a {
   color: var(--color-brand-text);
 }
@@ -95,6 +102,8 @@ input[inputmode='decimal'] {
 }
 
 .button {
+  @include mixins.hover-glow;
+
   min-height: var(--control-height);
   padding: 0 var(--space-medium);
   border: 1px solid var(--color-control);
@@ -119,6 +128,8 @@ a.button {
 }
 
 .button--danger {
+  --button-glow: var(--color-ko);
+
   border-color: var(--color-ko);
   background: var(--color-ko);
   color: var(--color-background);
@@ -254,8 +265,22 @@ a.button {
   font-weight: var(--font-weight-semibold);
 }
 
+.short-field:has([aria-invalid='true']) {
+  color: var(--color-ko);
+}
+
+.short-field__label::after {
+  content: ' *' / '';
+}
+
 .short-field__input {
   width: 4.5rem;
+}
+
+.form-note {
+  @include mixins.muted-small;
+
+  margin: 0;
 }
 
 .form-actions {

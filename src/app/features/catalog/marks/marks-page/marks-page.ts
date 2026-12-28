@@ -18,6 +18,7 @@ import { ProductPanel } from '../../products/product-panel/product-panel';
 import { injectProductQuery } from '../../shared/product-query';
 import { ProductRow, ProductRows } from '../../shared/product-rows';
 import { UnsavedNotice } from '../../shared/unsaved-notice/unsaved-notice';
+import { Mascot } from '@shared/ui/mascot/mascot';
 
 @Component({
   selector: 'app-marks-page',
@@ -30,6 +31,7 @@ import { UnsavedNotice } from '../../shared/unsaved-notice/unsaved-notice';
     SaveNotice,
     TranslatePipe,
     UnsavedNotice,
+    Mascot,
   ],
   templateUrl: './marks-page.html',
 })

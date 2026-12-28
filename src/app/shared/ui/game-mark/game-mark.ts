@@ -10,4 +10,5 @@ import { Picture } from '../picture/picture';
 export class GameMark {
   readonly icon = input('');
   readonly image = input('');
+  readonly name = input('');
 }

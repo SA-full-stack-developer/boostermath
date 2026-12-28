@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../../dialog/confirm-dialog/confirm-dialog';
 import { InputModality } from '../../../services/input-modality/input-modality';
 import { SaveNotice } from '../../form/save-notice/save-notice';
 import { SaveOutcome } from '../../form/save-notice/save-outcome';
+import { Mascot } from '@shared/ui/mascot/mascot';
 
 interface OwnTarget {
   key: string;
@@ -16,7 +17,7 @@ interface OwnTarget {
 
 @Component({
   selector: 'app-own-page',
-  imports: [ConfirmDialog, SaveNotice, TranslatePipe],
+  imports: [ConfirmDialog, SaveNotice, TranslatePipe, Mascot],
   templateUrl: './own-page.html',
   styleUrl: './own-page.scss',
 })

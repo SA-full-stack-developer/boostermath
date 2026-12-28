@@ -60,7 +60,17 @@
   background: var(--color-surface);
 }
 
+@mixin hover-glow {
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      box-shadow: 0 0 0.9rem var(--button-glow, var(--color-glow));
+    }
+  }
+}
+
 @mixin round-button {
+  @include hover-glow;
+
   display: grid;
   place-items: center;
   width: var(--control-height);
@@ -126,4 +136,69 @@
   height: var(--space-small);
   border: 1px solid var(--color-control);
   border-radius: 50%;
+}
+
+@mixin floating-field($field, $label, $control) {
+  #{$field} {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--space-small);
+  }
+
+  #{$label} {
+    position: absolute;
+    top: var(--space-small);
+    left: var(--space-small);
+    max-width: calc(100% - 2 * var(--space-small));
+    padding: 0 0.25rem;
+    overflow: hidden;
+    background: linear-gradient(transparent 50%, var(--color-background) 50%);
+    font-size: var(--font-size-small);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateY(-50%);
+    transition:
+      top 0.2s,
+      font-size 0.2s;
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  #{$control} {
+    position: relative;
+    z-index: 0;
+  }
+
+  #{$control}:focus-visible {
+    outline: none;
+  }
+
+  #{$control}:focus:not([aria-invalid='true']) {
+    border-color: var(--color-brand-text);
+  }
+
+  #{$label}:has(+ #{$control}:focus) {
+    background: var(--color-background);
+    color: var(--color-brand-text);
+  }
+
+  #{$label}:has(+ #{$control}:placeholder-shown:not(:focus)) {
+    top: calc(var(--space-small) + var(--control-height) / 2);
+    color: var(--color-muted);
+    font-size: 1rem;
+  }
+
+  #{$label}:has(+ #{$control}[aria-required='true'])::after {
+    content: ' *' / '';
+  }
+
+  #{$label}:has(+ #{$control}[aria-invalid='true']):not(:empty) {
+    color: var(--color-ko);
+  }
 }

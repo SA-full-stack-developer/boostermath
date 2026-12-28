@@ -2,7 +2,7 @@
 
 :host {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   align-items: start;
   gap: var(--space-medium);
 }
@@ -30,6 +30,21 @@
 
   min-height: 2.1rem;
   margin: 0;
+}
+
+.tools-calculator__result--verdict {
+  flex-wrap: nowrap;
+  min-height: 4rem;
+}
+
+.tools-calculator__mascot {
+  --mascot-tilt: -6deg;
+
+  flex: none;
+}
+
+.tools-calculator__figures {
+  @include mixins.wrap-row($align: center);
 }
 
 .tools-calculator__price {

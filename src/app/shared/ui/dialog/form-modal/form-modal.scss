@@ -20,6 +20,8 @@
 
 .form-modal__announcer {
   @include mixins.visually-hidden;
+
+  top: 0;
 }
 
 .form-modal__content {

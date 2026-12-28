@@ -1,5 +1,5 @@
 <main>
-  <h1 #title tabindex="-1">{{ texts().title }}</h1>
+  <h1 #title tabindex="-1"><app-mascot class="title-mascot" />{{ texts().title }}</h1>
   <p class="own-page__intro">{{ 'common.own.localOnly' | translate }}</p>
   <div role="status">
     @if (hasFailed()()) {

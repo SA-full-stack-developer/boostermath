@@ -1,4 +1,5 @@
 <footer class="site-footer">
+  <app-mascot class="site-footer__mascot" mood="asleep" />
   <nav class="site-footer__nav" [attr.aria-label]="'common.footer.nav' | translate">
     @for (group of groups(); track group.key) {
       @let isOpen = openGroups().has(group.key);

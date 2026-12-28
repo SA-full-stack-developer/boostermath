@@ -1,7 +1,6 @@
 @use 'mixins';
+@use 'variables';
 
-$ghost-wa: hue-rotate(-78deg) saturate(1.5) brightness(1.15);
-$ghost-ko: hue-rotate(-125deg) saturate(1.8) brightness(1.1);
 $scale-radius: 0.45rem;
 $tap: var(--control-height);
 $edge: max(4px, 2.5cqw);
@@ -19,6 +18,7 @@ $edge: max(4px, 2.5cqw);
   --plate-color: var(--color-surface-alt);
   --plate-ink: var(--color-text);
   --ghost-filter: grayscale(1);
+  --glow-color: var(--color-glow);
 
   position: relative;
   display: flex;
@@ -41,16 +41,18 @@ $edge: max(4px, 2.5cqw);
 
 .product-item__card--wa {
   --edge-color: var(--color-wa);
+  --glow-color: var(--color-wa);
   --plate-color: var(--color-wa);
   --plate-ink: var(--color-on-verdict);
-  --ghost-filter: #{$ghost-wa};
+  --ghost-filter: #{variables.$ghost-wa};
 }
 
 .product-item__card--ko {
   --edge-color: var(--color-ko);
+  --glow-color: var(--color-ko);
   --plate-color: var(--color-ko);
   --plate-ink: var(--color-on-verdict);
-  --ghost-filter: #{$ghost-ko};
+  --ghost-filter: #{variables.$ghost-ko};
 }
 
 .product-item__card--flipped {
@@ -66,6 +68,12 @@ $edge: max(4px, 2.5cqw);
   background: var(--color-surface);
   backface-visibility: hidden;
   font-size: max(0.7rem, 5.2cqw);
+  transition: box-shadow 0.3s;
+}
+
+:host(:hover) .product-item__face,
+:host(:focus-within) .product-item__face {
+  box-shadow: 0 0 0.9rem var(--glow-color);
 }
 
 .product-item__face--front {

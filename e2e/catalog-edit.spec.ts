@@ -184,7 +184,7 @@ test.describe('games', () => {
     await expect(chosenGame(page)).toContainText('Mi juego');
     await page.getByRole('button', { name: 'Borrar juego' }).click();
     await dialog(page).getByRole('button', { name: 'Borrar', exact: true }).click();
-    await expect(chosenGame(page)).toContainText('Pokémon');
+    await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
     await expect(gamePicker(page).getByRole('button', { name: 'Mi juego' })).toHaveCount(0);
     expect(await stored(page, expansionKey('uno'))).toBeNull();
     expect(await stored(page, expansionKey('dos'))).toBeNull();

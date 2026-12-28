@@ -10,7 +10,7 @@
 />
 <span class="pack-art__hole">
   @if (isEager() || isNear() || !expansion().logo) {
-    <app-picture class="pack-art__logo" [sources]="[expansion().logo ?? '']">
+    <app-picture class="pack-art__logo" [sources]="logos()">
       <span class="pack-art__fallback" aria-hidden="true">{{ name() }}</span>
     </app-picture>
   }

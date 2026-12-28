@@ -5,8 +5,8 @@
 }
 
 .game-mark__image {
-  width: 1.5em;
-  height: 1.5em;
+  width: var(--game-mark-width, 1.5em);
+  height: var(--game-mark-height, 1.5em);
 }
 
 .game-mark__icon {

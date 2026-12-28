@@ -147,7 +147,7 @@ const token = (face: Locator, name: string) =>
   }, name);
 const sealFilter = (face: Locator) =>
   face
-    .locator('img[src="/brand-ghost.png"]')
+    .locator('img[src="/brand-ghost.webp"]')
     .first()
     .evaluate((element) => getComputedStyle(element).filter);
 const dialogs = (page: Page) => page.getByRole('dialog');
@@ -324,12 +324,12 @@ test('AC4 ties each verdict to its own edge color and seal tint', async ({ page 
 });
 
 test('AC5 stamps the card with the logo ghost and not with the verdict icons', async ({ page }) => {
-  const response = await page.request.get('/brand-ghost.png');
+  const response = await page.request.get('/brand-ghost.webp');
   expect(response.ok()).toBe(true);
   expect((await response.body()).length).toBeLessThan(20 * 1024);
   await visit(page);
   const card = front(page);
-  await expect(card.locator('img[src="/brand-ghost.png"]')).toHaveCount(2);
+  await expect(card.locator('img[src="/brand-ghost.webp"]')).toHaveCount(2);
   const stray = await card.evaluate((face) =>
     [...face.querySelectorAll('app-icon')]
       .filter((icon) => !icon.closest('app-status-tag'))

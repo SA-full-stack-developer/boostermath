@@ -1,6 +1,6 @@
 <main>
   <div class="data-page__column">
-    <h1>{{ texts().title }}</h1>
+    <h1><app-mascot class="title-mascot" />{{ texts().title }}</h1>
     <p>{{ texts().intro }}</p>
     <ng-template #outcome>
       @for (result of [editor.result()]; track result) {

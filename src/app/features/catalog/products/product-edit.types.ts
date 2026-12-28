@@ -6,7 +6,7 @@ import { RATE_CURRENCIES } from '@core/data/rates/rates';
 import { parsePrice } from '@core/domain/pricing/price-format';
 import { isDay } from '@core/utils/day';
 import { parseWholeNumber } from '@core/utils/whole-number';
-import { requiredError } from '@core/validators/required';
+import { markRequired, requiredError } from '@core/validators/required';
 import { nameRules } from '../shared/catalog-edit.types';
 
 export const ORIGIN_LIMIT = 300;
@@ -86,6 +86,7 @@ export const productRules = (
   taken: () => readonly string[] = () => [],
 ) => {
   nameRules(path.name, taken, 'catalog.edit.product.taken');
+  markRequired(path.packs);
   validate(path.packs, ({ value }) =>
     parseWholeNumber(value()) === null
       ? { kind: 'packs', message: 'catalog.edit.product.invalidPacks' }
@@ -107,6 +108,7 @@ export const productRules = (
       : { kind: 'day', message: 'catalog.edit.expansion.invalidDate' },
   );
   applyEach(path.extras, (extra) => {
+    markRequired(extra.description);
     validate(extra.description, ({ value }) => (value().trim() ? null : requiredError()));
     validate(extra.values, ({ value }) => {
       if (!value().length) return { kind: 'values', message: 'catalog.edit.product.noValues' };
@@ -117,13 +119,14 @@ export const productRules = (
         ? { kind: 'language', message: 'catalog.edit.product.repeatedLanguage' }
         : null;
     });
-    applyEach(extra.values, (entry) =>
+    applyEach(extra.values, (entry) => {
+      markRequired(entry.euros);
       validate(entry.euros, ({ value }) =>
         parseEuros(value()) === null
           ? { kind: 'euros', message: 'catalog.edit.product.invalidEuros' }
           : null,
-      ),
-    );
+      );
+    });
   });
 };
 

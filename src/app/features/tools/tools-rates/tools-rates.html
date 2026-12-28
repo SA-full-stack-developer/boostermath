@@ -11,7 +11,7 @@
         @let errorId = 'tools-rate-' + rate.currency;
         <div>
           <label class="short-field">
-            {{ rate.currency }}
+            <span class="short-field__label">{{ rate.currency }}</span>
             <input
               #input
               class="short-field__input"
@@ -28,6 +28,7 @@
         </div>
       }
     </div>
+    <p class="form-note">{{ 'common.form.requiredNote' | translate }}</p>
     <app-save-notice [result]="saveResult()" />
   } @else {
     <ul class="tools-rates__list">

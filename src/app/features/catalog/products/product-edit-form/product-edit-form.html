@@ -51,6 +51,10 @@
       </div>
     </app-form-section>
     <app-extras-field [field]="entry.extras" />
-    <app-form-actions [result]="outcome.result()" (cancelled)="closed.emit()" />
+    <app-form-actions
+      [hasRequiredNote]="true"
+      [result]="outcome.result()"
+      (cancelled)="closed.emit()"
+    />
   </form>
 </app-form-modal>

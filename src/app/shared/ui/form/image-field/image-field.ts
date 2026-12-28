@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, input, signal, viewChild } from '@angular/core';
 import { isUploadedImage } from '@core/utils/safe-url';
 import { IMAGE_TYPES, ShrinkError, shrinkImage } from '@core/utils/shrink-image';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -20,6 +20,8 @@ const PASTED_DATA = 'common.image.invalidLink';
   styleUrl: './image-field.scss',
 })
 export class ImageField extends FieldControl {
+  readonly isLegendHidden = input(false);
+
   protected readonly accept = IMAGE_TYPES.join(',');
   protected readonly isUploaded = computed(() => isUploadedImage(this.value()));
   protected readonly link = computed(() => (this.isUploaded() ? '' : this.value()));

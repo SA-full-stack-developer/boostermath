@@ -9,10 +9,20 @@ import { StatusTag } from '@shared/ui/status-tag/status-tag';
 import { ToolsEditor } from '../tools-editor';
 import { toolsRules } from '../tools.types';
 import { ToolsRates } from '../tools-rates/tools-rates';
+import { Mascot } from '@shared/ui/mascot/mascot';
 
 @Component({
   selector: 'app-tools-calculator',
-  imports: [AmountPipe, FormField, SelectField, StatusTag, TextField, ToolsRates, TranslatePipe],
+  imports: [
+    AmountPipe,
+    FormField,
+    SelectField,
+    StatusTag,
+    TextField,
+    ToolsRates,
+    TranslatePipe,
+    Mascot,
+  ],
   templateUrl: './tools-calculator.html',
   styleUrl: './tools-calculator.scss',
 })
@@ -21,6 +31,7 @@ export class ToolsCalculator {
 
   protected readonly editor = inject(ToolsEditor);
   protected readonly currencies = RATE_CURRENCIES;
+  protected readonly moods = { ok: 'wink', wa: 'surprised', ko: 'angry' } as const;
   protected readonly entry = form(this.editor.draft, toolsRules);
   protected readonly expansions = computed(() => {
     const options = this.editor.expansions();

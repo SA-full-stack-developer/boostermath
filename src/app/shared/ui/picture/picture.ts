@@ -17,6 +17,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class Picture {
   readonly sources = input.required<readonly string[]>();
+  readonly alt = input('');
 
   private readonly _broken = signal<readonly string[]>([]);
   private readonly _image = viewChild<ElementRef<HTMLImageElement>>('image');

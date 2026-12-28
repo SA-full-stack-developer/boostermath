@@ -1,5 +1,5 @@
 import { SchemaPathTree, applyWhen, validate } from '@angular/forms/signals';
-import { requiredError } from '@core/validators/required';
+import { markRequired, requiredError } from '@core/validators/required';
 import { nameRules } from '../shared/catalog-edit.types';
 
 export const NEW_EXPANSION = '+new';
@@ -10,6 +10,7 @@ export type ProductTransferForm = Record<keyof typeof PRODUCT_TRANSFER_FORM_SCHE
 
 export const productTransferRules = (path: SchemaPathTree<ProductTransferForm>) => {
   for (const chosen of [path.gameId, path.expansionId]) {
+    markRequired(chosen);
     validate(chosen, ({ value }) => (value() ? null : requiredError()));
   }
   applyWhen(
