@@ -13,10 +13,7 @@ describe('footerGroups', () => {
       {
         key: 'tools',
         label: 'Herramientas',
-        links: [
-          ['/calculadora', 'Calculadora'],
-          ['/glosario', 'Glosario'],
-        ],
+        links: [['/glosario', 'Glosario']],
       },
       {
         key: 'info',

@@ -25,14 +25,12 @@
 }
 
 .preferences__menu {
+  @include mixins.menu-surface;
+
   position: fixed;
   inset: auto;
   margin: var(--space-small) 0;
   padding: 0.25rem 0;
-  border: 1px solid var(--color-control);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
   position-anchor: --languages;
   position-area: bottom;
   position-try-fallbacks: flip-block;
@@ -43,27 +41,16 @@
 }
 
 .preferences__option {
+  @include mixins.menu-option;
+
   min-width: 4rem;
-  min-height: 2.25rem;
-  padding: 0 var(--space-compact);
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-
-  &:hover {
-    background: var(--color-surface-alt);
-  }
-
-  &[aria-current] {
-    color: var(--color-brand-text);
-    font-weight: var(--font-weight-bold);
-  }
 }
 
-.preferences__language.preferences__tip:has(+ :popover-open)::after {
-  visibility: hidden;
+.preferences__language.preferences__tip {
+  &:focus:not(:focus-visible)::after,
+  &:has(+ :popover-open)::after {
+    content: none;
+  }
 }
 
 .preferences__tip {

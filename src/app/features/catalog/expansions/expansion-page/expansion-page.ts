@@ -12,8 +12,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
-import { ratesNoteIn } from '@core/data/catalog/catalog';
+import { Router } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { splitObtained } from '@core/data/product/marks';
 import { productFacts } from '@core/data/product/product-filter';
@@ -27,14 +26,12 @@ import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
-import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { ResetDialog } from '@shared/ui/dialog/reset-dialog/reset-dialog';
 import { Icon } from '@shared/ui/icon/icon';
 import { Picture } from '@shared/ui/picture/picture';
-import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
 import { CatalogEditor } from '../../shared/catalog-editor';
 import { injectExpansionBackup } from '../expansion-backup';
 import { heldWhileModalOpen } from '../../shared/held-while-modal-open';
@@ -56,7 +53,6 @@ const DEAL_TIMEOUT = 2000;
 @Component({
   selector: 'app-expansion-page',
   imports: [
-    AmountPipe,
     LoadErrorDialog,
     ConfirmDialog,
     DayPipe,
@@ -71,11 +67,9 @@ const DEAL_TIMEOUT = 2000;
     ProductFilter,
     ProductPanel,
     ResetDialog,
-    RouterLink,
     TranslatePipe,
     SaveNotice,
     UnsavedNotice,
-    UpdatedDate,
   ],
   templateUrl: './expansion-page.html',
   styleUrl: './expansion-page.scss',
@@ -119,7 +113,6 @@ export class ExpansionPage {
   protected readonly about = computed(() =>
     this._catalog.source().expansions.find(({ id }) => id === this.found()?.id),
   );
-  protected readonly ratesNote = computed(() => ratesNoteIn(this.language(), this.about()));
   protected readonly view = computed(() => {
     const found = this.found();
     return found && this._catalog.view(found);

@@ -137,7 +137,7 @@ test('AC7 adds an entry, shows its month and keeps it after reloading', async ({
   await expect(dateField(page)).toHaveValue('2026-11-10');
   await titleField(page).fill('Torneo');
   await dateField(page).fill('2026-12-03');
-  await page.getByLabel('Color', { exact: true }).fill('#b91c1c');
+  await page.getByLabel('Otro color', { exact: true }).fill('#b91c1c');
   await save(page).click();
   await expect(dialog(page)).toHaveCount(0);
   await expect(month(page)).toHaveAccessibleName('diciembre de 2026');
@@ -147,7 +147,7 @@ test('AC7 adds an entry, shows its month and keeps it after reloading', async ({
   await expect(titleField(page)).toHaveValue('');
   await expect(titleField(page)).not.toHaveAttribute('aria-invalid', 'true');
   await expect(dateField(page)).toHaveValue('2026-11-06');
-  await expect(page.getByLabel('Color', { exact: true })).toHaveValue('#2563eb');
+  await expect(page.getByLabel('Otro color', { exact: true })).toHaveValue('#2563eb');
   await page.reload();
   await button(page, 'Mes siguiente').click();
   await expect(day(page, 'jueves, 3 de diciembre de 2026: 1 entrada')).toBeVisible();

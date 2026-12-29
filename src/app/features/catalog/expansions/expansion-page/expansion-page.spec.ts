@@ -98,21 +98,6 @@ describe('ExpansionPage', () => {
     expect(saved.expansion).toBe('');
   });
 
-  it('AC11 summarises the catalog data, not the limits the user changed', async () => {
-    const expansion = { ...EXPANSION, updated: '2026-02-01', ratesNote: 'Note' };
-    const { element, fixture } = await render(catalogOf([expansion]));
-    const data = TestBed.inject(UserDataRepository).expansion('base');
-    data.save({ ...data.value(), ideal: 1 });
-    await fixture.whenStable();
-    expect(element.textContent).toContain(
-      'Base: 1 producto. Precio por sobre: ideal 6,00 € y máximo 7,50 €.',
-    );
-    expect(element.textContent).toContain('Note');
-    expect(element.querySelector('time[data-updated]')?.getAttribute('datetime')).toBe(
-      '2026-02-01',
-    );
-  });
-
   it('declares the way to the expansion with catalog names', async () => {
     const { fixture } = await render();
     const { library } = TestBed.inject(UserDataRepository);

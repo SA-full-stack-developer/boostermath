@@ -29,7 +29,11 @@
     >
       <span class="pack-dialog__card pack-dialog__card--left" aria-hidden="true"></span>
       <span class="pack-dialog__card pack-dialog__card--right" aria-hidden="true"></span>
-      <span class="pack-dialog__card" aria-hidden="true"></span>
+      <span
+        class="pack-dialog__card"
+        aria-hidden="true"
+        (animationend)="opening.finishCut()"
+      ></span>
       <app-pack-art
         class="pack-dialog__half pack-dialog__half--top"
         [expansion]="current.expansion"
@@ -41,7 +45,6 @@
         [expansion]="current.expansion"
         [name]="current.name"
         [isEager]="true"
-        (animationend)="opening.finishCut()"
       />
       <svg class="pack-dialog__line" aria-hidden="true">
         <line

@@ -5,7 +5,12 @@
     <ng-template #outcome>
       @for (result of [editor.result()]; track result) {
         @if (result) {
-          <p [class.notice]="!editor.isError()" [class.form-error]="editor.isError()">
+          <p
+            class="notice"
+            [class.notice--success]="!editor.isError()"
+            [class.notice--error]="editor.isError()"
+          >
+            <app-icon [name]="editor.isError() ? 'x' : 'check'" />
             {{ results()[result.status] }}
           </p>
         }
@@ -54,7 +59,7 @@
       <p class="data-page__text">{{ 'data.reset.message' | translate }}</p>
       <button
         type="button"
-        class="button data-page__reset"
+        class="button button--danger data-page__reset"
         [disabled]="!editor.canWrite()"
         (click)="editor.askReset()"
       >

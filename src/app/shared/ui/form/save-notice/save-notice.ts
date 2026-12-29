@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { injectTranslate } from '@core/i18n/inject-translate';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Icon } from '../../icon/icon';
 
 export type SaveResult = 'saved' | 'failed' | 'blocked';
 
@@ -14,7 +15,7 @@ export interface SaveSuccess {
 
 @Component({
   selector: 'app-save-notice',
-  imports: [RouterLink, TranslatePipe],
+  imports: [Icon, RouterLink, TranslatePipe],
   templateUrl: './save-notice.html',
   styleUrl: './save-notice.scss',
 })

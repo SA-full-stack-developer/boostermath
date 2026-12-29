@@ -49,14 +49,13 @@ Detalle completo en [App actual](app-actual.md) §10.
 /                              es · inicio
 /juegos/:game                  redirige a la portada, sin indexar (ADR-075)
 /juegos/:game/:expansion       es · ficha de expansión
-/calculadora                   es
 /glosario                      es
 /faq                           es
 /metodologia                   es
 /sobre                         es
 ```
 
-`/calculadora` muestra la misma calculadora y conversor que el panel transversal de herramientas, con el mismo borrador (ADR-058).
+La calculadora y el conversor están en `/tools`, que no se indexa (ADR-076).
 
 ### 3.2 Privadas (`noindex`)
 
@@ -129,7 +128,7 @@ Validación: Rich Results Test, Schema Markup Validator y test unitario del JSON
 - Entidades consistentes: BoosterMath, juegos, expansiones y monedas con el mismo nombre.
 - Fechas de actualización visibles.
 - Fuentes y metodología citadas; estadísticas verificables.
-- Enlaces internos descriptivos entre calculadora, juegos y glosario.
+- Enlaces internos descriptivos entre juegos y glosario.
 - Sin páginas thin, duplicadas o generadas en masa.
 
 ### 6.2 Bloques que un motor generativo puede citar
@@ -207,7 +206,7 @@ Medidas:
 | Fase | Entregable |
 | --- | --- |
 | 1 | Prerender, rutas, metadatos, canonical, JSON-LD, sitemap, robots, noindex, CWV |
-| 1 | Calculadora (`/calculadora`, ADR-058) y fichas de juego/expansión indexables |
+| 1 | Fichas de juego/expansión indexables |
 | 2 | Glosario, FAQ y metodología ampliados |
 | 2 | Guías y comparativas con intención de búsqueda |
 | 2 | Enlaces internos y actualización editorial |

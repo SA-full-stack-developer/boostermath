@@ -1,11 +1,12 @@
 {
   "v": 3,
   "id": "30-aniversario",
-  "updated": "2026-12-08",
+  "updated": "2026-12-29",
   "logo": "assets/expansiones/30-aniversario.webp",
   "logoEn": "assets/expansiones/30-aniversario-en.webp",
   "photos": true,
-  "name": "Celebración 30.º Aniversario (30th Celebration)",
+  "name": "Celebración 30.º Aniversario (30th Celebration, 30C)",
+  "formerName": "Celebración 30.º Aniversario (30th Celebration)",
   "shortName": "30.º Aniversario",
   "q": "Pokemon 30th Celebration",
   "rel": [

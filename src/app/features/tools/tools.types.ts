@@ -4,7 +4,7 @@ import { parseRate } from '@core/data/rates/rates';
 import { parseWholeNumber } from '@core/utils/whole-number';
 import { markRequired, requiredError } from '@core/validators/required';
 
-export const TOOLS_FORM_SCHEMA = { packs: '', price: '', amount: '', currency: 'CNY' };
+export const TOOLS_FORM_SCHEMA = { packs: '1', price: '6', amount: '1', currency: 'CNY' };
 
 export type ToolsForm = typeof TOOLS_FORM_SCHEMA;
 

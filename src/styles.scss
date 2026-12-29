@@ -91,14 +91,12 @@ textarea {
   padding-block: var(--space-small);
 }
 
-input[inputmode='decimal'] {
-  text-align: right;
+input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-small);
+input[inputmode='decimal'] {
+  text-align: right;
 }
 
 .button {
@@ -269,8 +267,8 @@ a.button {
   color: var(--color-ko);
 }
 
-.short-field__label::after {
-  content: ' *' / '';
+.short-field__label::before {
+  content: '* ' / '';
 }
 
 .short-field__input {
@@ -310,11 +308,30 @@ a.button {
   font-size: var(--font-size-small);
 }
 
+.form-error:empty {
+  margin: 0;
+}
+
 .notice {
   padding: var(--space-small) var(--space-medium);
   border-radius: var(--radius);
   background: var(--color-wa-soft);
   overflow-wrap: anywhere;
+}
+
+.notice--success,
+.notice--error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  align-items: center;
+  border: 1px solid var(--color-ok);
+  background: var(--color-ok-soft);
+}
+
+.notice--error {
+  border-color: var(--color-ko);
+  background: var(--color-ko-soft);
 }
 
 :root[data-motion='reduced']::view-transition-group(*),

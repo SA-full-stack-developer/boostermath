@@ -216,10 +216,10 @@ const MINI = 'Minilata 2 sobres';
 const MINI_ID = '30-aniversario/minilata-2-sobres';
 const BLISTER = 'Blíster 2 sobres (Knock Out)';
 const BLISTER_ID = '30-aniversario/blister-2-sobres-knock-out';
-const EXPANSION = 'Celebración 30.º Aniversario (30th Celebration)';
+const EXPANSION = 'Celebración 30.º Aniversario (30th Celebration, 30C)';
 const CHAOS_ID = 'caos-creciente/sobre-suelto';
 const CHAOS = 'Sobre suelto';
-const CHAOS_EXPANSION = 'Megaevolución: Caos Creciente (Chaos Rising) · Ninja Spinner (M4)';
+const CHAOS_EXPANSION = 'Megaevolución: Caos Creciente (Chaos Rising, CRI) · Ninja Spinner (M4)';
 const OWN = 'Caja propia';
 const OWN_PRODUCT = {
   name: OWN,

@@ -25,10 +25,13 @@
           <span class="tab__label">{{ mark.label }}</span>
         </a>
       }
+      <div class="site-header__preferences">
+        <app-preferences [isCompact]="true" />
+      </div>
       <app-nav-panel
         #more
         panelId="panel-more"
-        icon="ellipsis"
+        icon="ellipsis-vertical"
         [label]="'common.nav.more' | translate"
         [isCurrent]="section() === 'more'"
       >
@@ -48,21 +51,10 @@
             </li>
           }
         </ul>
-        <button
-          class="button site-header__tools"
-          type="button"
-          (click)="more.close(true); toolsRequested.emit()"
-        >
-          <app-icon name="wrench" />
-          {{ 'common.tools' | translate }}
-        </button>
         <div class="site-header__more-preferences">
           <app-preferences />
         </div>
       </app-nav-panel>
     </nav>
-    <div class="site-header__preferences">
-      <app-preferences [isCompact]="true" />
-    </div>
   </div>
 </header>

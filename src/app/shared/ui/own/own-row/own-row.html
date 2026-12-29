@@ -11,11 +11,11 @@
 </span>
 <button
   type="button"
-  class="own-row__action"
+  class="button button--danger own-row__action"
   [attr.aria-label]="
     (isOwn() ? ('common.own.remove' | translate) : ('common.own.hide' | translate)) + ' ' + name()
   "
   (click)="page.pending.set({ key: key(), name: name(), isOwn: isOwn() })"
 >
-  <app-icon [name]="isOwn() ? 'trash-2' : 'x'" />
+  <app-icon name="trash-2" />
 </button>

@@ -1,0 +1,35 @@
+<fieldset class="color-field">
+  <legend class="color-field__legend">{{ label() }}</legend>
+  <div class="color-field__row">
+    @for (color of colors; track color.value) {
+      <label class="color-field__swatch" [style.--swatch]="color.value">
+        <input
+          class="color-field__radio"
+          type="radio"
+          [name]="name()"
+          [value]="color.value"
+          [checked]="value() === color.value"
+          [attr.aria-label]="color.key | translate"
+          (change)="value.set(color.value)"
+          (blur)="touch.emit()"
+        />
+      </label>
+    }
+    <label
+      class="color-field__swatch color-field__swatch--custom"
+      [class.color-field__swatch--selected]="isCustom()"
+      [style.--swatch]="value()"
+    >
+      <input
+        #picker
+        class="color-field__picker"
+        type="color"
+        [value]="value()"
+        [attr.aria-label]="'common.color.custom' | translate"
+        (input)="value.set(picker.value)"
+        (blur)="touch.emit()"
+      />
+      <app-icon name="plus" />
+    </label>
+  </div>
+</fieldset>

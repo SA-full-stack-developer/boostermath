@@ -4,6 +4,7 @@ import { IMAGE_TYPES, ShrinkError, shrinkImage } from '@core/utils/shrink-image'
 import { TranslatePipe } from '@ngx-translate/core';
 import { FieldError } from '../field-error/field-error';
 import { FieldControl } from '../field-control/field-control';
+import { Icon } from '../../icon/icon';
 import { Picture } from '../../picture/picture';
 
 const UPLOAD_ERRORS = {
@@ -15,7 +16,7 @@ const PASTED_DATA = 'common.image.invalidLink';
 
 @Component({
   selector: 'app-image-field',
-  imports: [FieldError, Picture, TranslatePipe],
+  imports: [FieldError, Icon, Picture, TranslatePipe],
   templateUrl: './image-field.html',
   styleUrl: './image-field.scss',
 })

@@ -75,7 +75,7 @@ actualizado: 2026-12-23
 | ADR-055 | `core/data` por tema, no por tipo de fichero | aprobada |
 | ADR-056 | `jscpd` comprueba el código repetido (`check:dup`) | aprobada |
 | ADR-057 | Tipos de cambio únicos y unión de los ya editados | aprobada |
-| ADR-058 | Herramientas en un panel transversal; `/calculadora` publicada después | aprobada; cambiada 2026-12-14 |
+| ADR-058 | Herramientas en un panel transversal; `/calculadora` publicada después | sustituida por ADR-076 |
 | ADR-059 | Copiar y mover un producto en una sola escritura de varias claves | aprobada |
 | ADR-060 | Importar combina en vez de reemplazar | aprobada |
 | ADR-061 | Foco al cambiar de página y anuncios propios, sin CDK | aprobada |
@@ -93,6 +93,7 @@ actualizado: 2026-12-23
 | ADR-073 | Índice de página con las anclas del router, id del título en español y foco en el encabezado | aprobada |
 | ADR-074 | Inglés y migración antigua fuera del paquete inicial, cargados solo cuando hacen falta | aprobada |
 | ADR-075 | La portada sustituye a la página de juego y a la pestaña «Juegos» | aprobada |
+| ADR-076 | Herramientas es la página `/tools`; se retiran el panel y `/calculadora` | aprobada |
 
 ---
 
@@ -1332,6 +1333,20 @@ actualizado: 2026-12-23
 **Consecuencias:** un juego propio ya no tiene página `noindex`: se ve en la portada. Sin JavaScript la portada solo muestra los sobres del primer juego (hoy el catálogo tiene uno). Un juego del catálogo oculto, al abrir su dirección publicada, lleva a la portada con otro juego.
 
 **Alternativas:** mantener la página con `noindex` (dos sitios para lo mismo); quitar la ruta sin redirección (404 en direcciones ya conocidas).
+
+---
+
+## ADR-076 — Herramientas es la página `/tools`; se retiran el panel y `/calculadora`
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`. Sustituye a ADR-058.
+
+**Contexto:** las herramientas eran un panel sobre la página y, aparte, la página pública `/calculadora` repetía la misma calculadora. El usuario pide una página como las demás y da por sobrante `/calculadora`.
+
+**Decisión:** la ruta `/tools` carga `features/tools/tools-page`, se enlaza desde el menú «Más», se pinta en el cliente y no se indexa. `/calculadora` y el panel desaparecen. Los tipos de cambio se editan siempre en `/tools`, en un bloque visible, sin plegar. La calculadora arranca con 1 sobre y 6 euros.
+
+**Consecuencias:** no queda ninguna página pública indexable con la calculadora, que era la primera prioridad de SEO de la fase 1. La dirección `/calculadora` deja de existir, sin redirección.
+
+**Alternativas:** mantener `/calculadora` como versión pública (descartada por el usuario); publicar `/tools` indexable.
 
 ---
 

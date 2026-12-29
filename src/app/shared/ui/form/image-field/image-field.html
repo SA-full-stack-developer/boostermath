@@ -38,8 +38,14 @@
       {{ 'common.image.upload' | translate }}
     </button>
     @if (value()) {
-      <button type="button" class="button" [disabled]="isReading()" (click)="remove()">
-        {{ 'common.image.remove' | translate }}
+      <button
+        type="button"
+        class="button button--danger image-field__remove"
+        [disabled]="isReading()"
+        [attr.aria-label]="'common.image.remove' | translate"
+        (click)="remove()"
+      >
+        <app-icon name="trash-2" />
       </button>
     }
   </div>

@@ -259,7 +259,7 @@ test.describe('games', () => {
 
 test.describe('expansions', () => {
   const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
-  const ORIGINAL = 'Celebración 30.º Aniversario (30th Celebration)';
+  const ORIGINAL = 'Celebración 30.º Aniversario (30th Celebration, 30C)';
 
   test('AC2 creates an expansion in an empty game', async ({ page }) => {
     await seed(page, { [LIBRARY_KEY]: { ...LIBRARY, games: [ownGame] } });

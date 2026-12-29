@@ -1,13 +1,5 @@
 export type SitePageKey =
-  | 'calculator'
-  | 'glossary'
-  | 'faq'
-  | 'methodology'
-  | 'about'
-  | 'legal'
-  | 'privacy'
-  | 'cookies'
-  | 'terms';
+  'glossary' | 'faq' | 'methodology' | 'about' | 'legal' | 'privacy' | 'cookies' | 'terms';
 
 export type SitePageGroup = 'tools' | 'info' | 'legal';
 
@@ -23,13 +15,6 @@ export const HOME_UPDATED = '2026-12-14';
 
 export const SITE_PAGES: readonly SitePage[] = [
   {
-    key: 'calculator',
-    group: 'tools',
-    path: 'calculadora',
-    updated: '2026-12-14',
-    related: ['methodology'],
-  },
-  {
     key: 'glossary',
     group: 'tools',
     path: 'glosario',
@@ -40,22 +25,22 @@ export const SITE_PAGES: readonly SitePage[] = [
     key: 'faq',
     group: 'info',
     path: 'faq',
-    updated: '2026-12-14',
+    updated: '2026-12-29',
     related: ['glossary', 'methodology'],
   },
   {
     key: 'methodology',
     group: 'info',
     path: 'metodologia',
-    updated: '2026-12-14',
+    updated: '2026-12-29',
     related: ['about'],
   },
-  { key: 'about', group: 'info', path: 'sobre', updated: '2026-12-14', related: ['methodology'] },
+  { key: 'about', group: 'info', path: 'sobre', updated: '2026-12-29', related: ['methodology'] },
   {
     key: 'legal',
     group: 'legal',
     path: 'aviso-legal',
-    updated: '2026-12-14',
+    updated: '2026-12-29',
     related: ['privacy', 'terms'],
   },
   {

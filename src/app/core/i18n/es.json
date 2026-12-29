@@ -95,7 +95,6 @@
       "label": "Información",
       "nav": "Enlaces del sitio",
       "legalGroup": "Legal",
-      "calculator": "Calculadora",
       "glossary": "Glosario",
       "faq": "Preguntas frecuentes",
       "methodology": "Metodología",
@@ -107,6 +106,21 @@
     },
     "empty": {
       "title": "Sobre vacío"
+    },
+    "searchSelect": {
+      "search": "Buscar",
+      "empty": "Sin resultados"
+    },
+    "color": {
+      "blue": "Azul",
+      "teal": "Turquesa",
+      "green": "Verde",
+      "yellow": "Amarillo",
+      "orange": "Naranja",
+      "red": "Rojo",
+      "pink": "Rosa",
+      "purple": "Morado",
+      "custom": "Otro color"
     }
   },
   "home": {
@@ -325,7 +339,7 @@
         {
           "heading": "¿Se actualizan solos los tipos de cambio?",
           "paragraphs": [
-            "No. El catálogo trae unos tipos de referencia y puedes escribir los tuyos en el panel Herramientas."
+            "No. El catálogo trae unos tipos de referencia y puedes escribir los tuyos en la página Herramientas."
           ]
         },
         {
@@ -350,7 +364,7 @@
             "Precio por sobre = (precio del producto − valor de los extras) ÷ número de sobres. Si los extras valen más que el precio, el resultado es 0.",
             "Los extras son lo que trae el producto además de los sobres, como una carta promocional, fundas o una figura. Cada uno tiene un valor anotado, que puedes editar, y puedes dejar de descontarlos en cada producto.",
             "Si un extra tiene un valor distinto según el idioma, se usa el del idioma del producto; si no lo hay, el español y, en último caso, el primero disponible.",
-            "Sin un precio escrito, el cálculo usa el PVP del producto en euros. La calculadora del panel Herramientas solo divide el precio entre los sobres: no descuenta extras."
+            "Sin un precio escrito, el cálculo usa el PVP del producto en euros. La calculadora de la página Herramientas solo divide el precio entre los sobres: no descuenta extras."
           ]
         },
         {
@@ -372,7 +386,7 @@
           "heading": "Tipos de cambio",
           "paragraphs": [
             "Los precios en yuanes, yenes, wones, dólares de Taiwán o de Hong Kong se pasan a euros dividiendo el importe entre las unidades de esa moneda que equivalen a 1 euro.",
-            "El catálogo trae unos tipos de referencia, con una nota sobre su origen en el panel Herramientas. No se actualizan solos: puedes escribir los tuyos, que valen para toda la aplicación."
+            "El catálogo trae unos tipos de referencia, con una nota sobre su origen en la página Herramientas. No se actualizan solos: puedes escribir los tuyos, que valen para toda la aplicación."
           ]
         },
         {
@@ -397,7 +411,7 @@
           "paragraphs": [
             "Consultar el catálogo por juego y expansión, con el precio por sobre y el veredicto de cada producto.",
             "Anotar los precios que encuentres en tiendas, marcar favoritos, wishlist y obtenidos, y añadir tus propios juegos, expansiones y productos.",
-            "Calcular un precio por sobre y convertir importes a euros desde el panel Herramientas, y consultar el calendario y las webs de noticias."
+            "Calcular un precio por sobre y convertir importes a euros desde la página Herramientas, y consultar el calendario y las webs de noticias."
           ]
         },
         {
@@ -420,8 +434,8 @@
         {
           "heading": "Titular",
           "paragraphs": [
-            "Nombre: [PENDIENTE: nombre del titular]",
-            "Correo: [PENDIENTE: correo del titular]"
+            "Nombre: Cristian Salcedo Rodríguez",
+            "Correo: salcedorodriguezcristian@gmail.com"
           ]
         },
         {
@@ -641,7 +655,6 @@
       "resetConfirm": "Restablecer",
       "resetMessage": "En «{{name}}» se borrarán tus hallazgos, productos propios, ediciones de productos y de la expansión, marcas, observaciones, fotos y límites. Queda como la primera vez, con los hallazgos de ejemplo del catálogo. Esta acción no se puede deshacer.",
       "resetDone": "Expansión restablecida.",
-      "back": "Todas las expansiones de {{name}}",
       "release": "Salida:",
       "empty": "Esta expansión todavía no tiene productos.",
       "notSaved": "Tus cambios en esta expansión no se pueden guardar en este navegador.",
@@ -651,10 +664,6 @@
         "Apunta un hallazgo para ver el precio por sobre."
       ],
       "emptyAction": "Añadir el primer producto"
-    },
-    "expansionSummary": {
-      "one": "{{name}}: 1 producto. Precio por sobre: ideal {{ideal}} € y máximo {{max}} €.",
-      "many": "{{name}}: {{count}} productos. Precio por sobre: ideal {{ideal}} € y máximo {{max}} €."
     },
     "expansionMeta": {
       "title": "{{name}} | BoosterMath",
@@ -1007,35 +1016,9 @@
     }
   },
   "tools": {
+    "metaTitle": "Herramientas | BoosterMath",
     "page": {
-      "meta": {
-        "title": "Calculadora de precio por sobre | BoosterMath",
-        "description": "Calcula el precio por sobre de un producto TCG, mira si es caro o barato para su expansión y convierte importes de otras monedas a euros."
-      },
-      "title": "Calculadora de precio por sobre",
-      "intro": "Divide el precio de un producto entre sus sobres y compara el resultado con los límites de su expansión. También convierte importes de otras monedas a euros.",
-      "use": "Haz tu cálculo",
-      "sections": [
-        {
-          "heading": "Cómo calcular el precio por sobre",
-          "paragraphs": [
-            "Elige una expansión y escribe cuántos sobres trae el producto y cuánto cuesta en euros. Verás el precio por sobre y el veredicto según los límites Ideal y Máximo de esa expansión.",
-            "Aquí el precio solo se divide entre los sobres: no se descuentan extras."
-          ]
-        },
-        {
-          "heading": "Cómo convertir a euros",
-          "paragraphs": [
-            "Escribe un importe y elige su moneda: yuanes, yenes, wones, dólares de Taiwán o de Hong Kong. Se usan los tipos de cambio de la aplicación, que puedes cambiar en el panel Herramientas."
-          ]
-        },
-        {
-          "heading": "La misma calculadora del panel",
-          "paragraphs": [
-            "Lo que escribes aquí aparece también en el panel Herramientas, y al revés. Se conserva al cambiar de página, hasta que recargas."
-          ]
-        }
-      ]
+      "use": "Haz tu cálculo"
     },
     "calculator": {
       "heading": "Precio por sobre",
@@ -1045,8 +1028,14 @@
       "packs": "Sobres",
       "price": "Precio €",
       "perPack": "€/sobre",
+      "note": "El precio se divide entre los sobres, sin descontar extras. Los límites Ideal y Máximo son los de la expansión elegida.",
       "invalidPacks": "Escribe un número entero de sobres, mayor que 0.",
       "invalidPrice": "Escribe un precio mayor que 0, con hasta 2 decimales."
+    },
+    "ranges": {
+      "heading": "Cuánto pagar por sobre",
+      "upTo": "Hasta",
+      "over": "Más de"
     },
     "converter": {
       "heading": "Conversor a euros",

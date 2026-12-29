@@ -1,7 +1,7 @@
 <a class="app__skip" [attr.href]="currentUrl()" (click)="skipToContent($event)">{{
   'common.skipToContent' | translate
 }}</a>
-<app-site-header (toolsRequested)="isToolsOpen.set(true)" />
+<app-site-header />
 <div class="app__notices" role="status">
   @if (languageService.hasLoadFailed()) {
     <p class="notice app__notice">
@@ -41,13 +41,4 @@
 </div>
 <router-outlet />
 <app-site-footer />
-@defer (when isToolsOpen(); prefetch on idle) {
-  @if (isToolsOpen()) {
-    <app-tools-panel (closed)="isToolsOpen.set(false)" />
-  }
-} @error {
-  @if (isToolsOpen()) {
-    <app-load-error-dialog (closed)="isToolsOpen.set(false)" />
-  }
-}
 <div class="app__announcer" role="status">{{ announcer.message() }}</div>

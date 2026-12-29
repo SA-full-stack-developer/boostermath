@@ -95,7 +95,6 @@
       "label": "Information",
       "nav": "Site links",
       "legalGroup": "Legal",
-      "calculator": "Calculator",
       "glossary": "Glossary",
       "faq": "Frequently asked questions",
       "methodology": "Methodology",
@@ -107,6 +106,21 @@
     },
     "empty": {
       "title": "Empty pack"
+    },
+    "searchSelect": {
+      "search": "Search",
+      "empty": "No results"
+    },
+    "color": {
+      "blue": "Blue",
+      "teal": "Teal",
+      "green": "Green",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "red": "Red",
+      "pink": "Pink",
+      "purple": "Purple",
+      "custom": "Another color"
     }
   },
   "home": {
@@ -325,7 +339,7 @@
         {
           "heading": "Do exchange rates update on their own?",
           "paragraphs": [
-            "No. The catalog comes with reference rates and you can type your own in the Tools panel."
+            "No. The catalog comes with reference rates and you can type your own on the Tools page."
           ]
         },
         {
@@ -350,7 +364,7 @@
             "Price per booster = (product price − value of the extras) ÷ number of boosters. If the extras are worth more than the price, the result is 0.",
             "Extras are what the product includes besides the boosters, such as a promo card, sleeves or a figure. Each one has a recorded value, which you can edit, and you can stop deducting them on each product.",
             "When an extra has a different value per language, the one for the product’s language is used; failing that, the Spanish one and, as a last resort, the first available.",
-            "Without a typed price, the calculation uses the product’s RRP in euros. The calculator in the Tools panel only divides the price by the boosters: it does not deduct extras."
+            "Without a typed price, the calculation uses the product’s RRP in euros. The calculator on the Tools page only divides the price by the boosters: it does not deduct extras."
           ]
         },
         {
@@ -372,7 +386,7 @@
           "heading": "Exchange rates",
           "paragraphs": [
             "Prices in yuan, yen, won, Taiwan dollars or Hong Kong dollars are turned into euros by dividing the amount by the units of that currency per 1 euro.",
-            "The catalog comes with reference rates, with a note about their source in the Tools panel. They do not update on their own: you can type yours, which apply to the whole app."
+            "The catalog comes with reference rates, with a note about their source on the Tools page. They do not update on their own: you can type yours, which apply to the whole app."
           ]
         },
         {
@@ -397,7 +411,7 @@
           "paragraphs": [
             "Browse the catalog by game and expansion, with the price per booster and the verdict of each product.",
             "Record the prices you find in shops, mark favorites, wishlist and obtained products, and add your own games, expansions and products.",
-            "Calculate a price per booster and convert amounts to euros from the Tools panel, and check the calendar and the news sites."
+            "Calculate a price per booster and convert amounts to euros from the Tools page, and check the calendar and the news sites."
           ]
         },
         {
@@ -419,7 +433,10 @@
       "sections": [
         {
           "heading": "Owner",
-          "paragraphs": ["Name: [PENDING: owner name]", "Email: [PENDING: owner email]"]
+          "paragraphs": [
+            "Name: Cristian Salcedo Rodríguez",
+            "Email: salcedorodriguezcristian@gmail.com"
+          ]
         },
         {
           "heading": "Activity",
@@ -638,7 +655,6 @@
       "resetConfirm": "Reset",
       "resetMessage": "Your findings, own products, product and expansion edits, marks, notes, photos and limits in “{{name}}” will be deleted. It goes back to how it was the first time, with the catalogue sample findings. This cannot be undone.",
       "resetDone": "Expansion reset.",
-      "back": "All {{name}} expansions",
       "release": "Release:",
       "empty": "This expansion has no products yet.",
       "notSaved": "Your changes to this expansion cannot be saved in this browser.",
@@ -648,10 +664,6 @@
         "Record a finding to see the price per pack."
       ],
       "emptyAction": "Add the first product"
-    },
-    "expansionSummary": {
-      "one": "{{name}}: 1 product. Price per booster: ideal {{ideal}} € and maximum {{max}} €.",
-      "many": "{{name}}: {{count}} products. Price per booster: ideal {{ideal}} € and maximum {{max}} €."
     },
     "expansionMeta": {
       "title": "{{name}} | BoosterMath",
@@ -1004,35 +1016,9 @@
     }
   },
   "tools": {
+    "metaTitle": "Tools | BoosterMath",
     "page": {
-      "meta": {
-        "title": "Price per booster pack calculator | BoosterMath",
-        "description": "Work out the price per pack of a TCG product, see whether it is expensive or cheap for its expansion and convert other currencies to euros."
-      },
-      "title": "Price per pack calculator",
-      "intro": "Divide the price of a product by its packs and compare the result with the limits of its expansion. It also converts amounts in other currencies to euros.",
-      "use": "Run your numbers",
-      "sections": [
-        {
-          "heading": "How to work out the price per pack",
-          "paragraphs": [
-            "Choose an expansion and type how many packs the product has and what it costs in euros. You will see the price per pack and the verdict for that expansion’s Ideal and Maximum limits.",
-            "Here the price is only divided by the packs: extras are not deducted."
-          ]
-        },
-        {
-          "heading": "How to convert to euros",
-          "paragraphs": [
-            "Type an amount and choose its currency: yuan, yen, won, Taiwan dollars or Hong Kong dollars. The app’s exchange rates are used, which you can change in the Tools panel."
-          ]
-        },
-        {
-          "heading": "The same calculator as the panel",
-          "paragraphs": [
-            "What you type here also shows in the Tools panel, and the other way round. It is kept when you change page, until you reload."
-          ]
-        }
-      ]
+      "use": "Run your numbers"
     },
     "calculator": {
       "heading": "Price per pack",
@@ -1042,8 +1028,14 @@
       "packs": "Packs",
       "price": "Price €",
       "perPack": "€/pack",
+      "note": "The price is divided by the boosters, without deducting extras. The Ideal and Max limits are those of the chosen expansion.",
       "invalidPacks": "Enter a whole number of packs, greater than 0.",
       "invalidPrice": "Enter a price greater than 0, with up to 2 decimals."
+    },
+    "ranges": {
+      "heading": "What to pay per booster",
+      "upTo": "Up to",
+      "over": "Over"
     },
     "converter": {
       "heading": "Convert to euros",

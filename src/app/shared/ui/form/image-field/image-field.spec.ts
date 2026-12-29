@@ -62,7 +62,9 @@ describe('ImageField', () => {
       await fixture.whenStable();
     };
     const button = (name: string) =>
-      [...element.querySelectorAll('button')].find((item) => item.textContent?.trim() === name);
+      [...element.querySelectorAll('button')].find(
+        (item) => (item.getAttribute('aria-label') ?? item.textContent?.trim()) === name,
+      );
     return { fixture, element, host: fixture.componentInstance, link, file, upload, button };
   };
 

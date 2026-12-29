@@ -1,4 +1,4 @@
-import { Component, computed, inject, output } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { LanguageService } from '@core/i18n/language.service';
 import { translateKey } from '@core/i18n/translate-key';
@@ -18,6 +18,7 @@ const SECTIONS = [
   { path: 'calendar', icon: 'calendar', key: 'calendar.page.title' },
   { path: 'news', icon: 'newspaper', key: 'news.page.title' },
   { path: 'data', icon: 'database', key: 'data.page.title' },
+  { path: 'tools', icon: 'wrench', key: 'common.tools' },
 ] as const satisfies readonly { path: string; icon: IconName; key: string }[];
 
 @Component({
@@ -27,8 +28,6 @@ const SECTIONS = [
   styleUrl: './site-header.scss',
 })
 export class SiteHeader {
-  readonly toolsRequested = output();
-
   private readonly _language = inject(LanguageService);
 
   protected readonly marks = computed(() =>

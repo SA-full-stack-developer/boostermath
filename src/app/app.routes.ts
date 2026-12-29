@@ -50,15 +50,16 @@ export const routes: Routes = [
     loadComponent: () =>
       import('@features/data/data-page/data-page').then((module) => module.DataPage),
   },
+  {
+    path: 'tools',
+    loadComponent: () =>
+      import('@features/tools/tools-page/tools-page').then((module) => module.ToolsPage),
+  },
   ...SITE_PAGES.map(({ key, path }) => ({
     path,
     data: { key },
     loadComponent: () =>
-      key === 'calculator'
-        ? import('@features/tools/calculator-page/calculator-page').then(
-            (module) => module.CalculatorPage,
-          )
-        : import('@features/info/info-page/info-page').then((module) => module.InfoPage),
+      import('@features/info/info-page/info-page').then((module) => module.InfoPage),
   })),
   {
     path: '**',

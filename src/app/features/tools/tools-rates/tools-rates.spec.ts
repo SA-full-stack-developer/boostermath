@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
@@ -13,20 +13,14 @@ import { ToolsRates } from './tools-rates';
   imports: [FormModal, ToolsRates],
   template: `
     <app-form-modal heading="Herramientas">
-      <app-tools-rates [isEditable]="isEditable()" />
+      <app-tools-rates />
     </app-form-modal>
   `,
 })
-class Host {
-  readonly isEditable = input(true);
-}
+class Host {}
 
 describe('ToolsRates', () => {
-  const render = async (
-    result: SaveResult,
-    isEditable = true,
-    state = { hasFailed: false, canEditRates: true },
-  ) => {
+  const render = async (result: SaveResult, state = { hasFailed: false, canEditRates: true }) => {
     stubShowModal();
     const editor = {
       draft: signal(TOOLS_FORM_SCHEMA),
@@ -46,7 +40,6 @@ describe('ToolsRates', () => {
     });
     const announce = vi.spyOn(TestBed.inject(Announcer), 'announce');
     const fixture = TestBed.createComponent(Host);
-    fixture.componentRef.setInput('isEditable', isEditable);
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
     const write = async (value: string) => {
@@ -86,33 +79,27 @@ describe('ToolsRates', () => {
     expect(announce).not.toHaveBeenCalled();
   });
 
-  it('starts folded', async () => {
+  it('shows the rates without folding them', async () => {
     const { element } = await render('saved');
-    expect(element.querySelector('details')?.open).toBe(false);
+    expect(element.querySelector('details')).toBeNull();
+    expect(element.querySelectorAll('.tools-rates input').length).toBeGreaterThan(0);
   });
 
-  it('5a-10 shows the values as text and no field when it is read-only', async () => {
-    const { element } = await render('saved', false);
-    expect(element.querySelectorAll('input')).toHaveLength(0);
-    expect(element.querySelector('details')?.textContent).toContain('1.500');
-  });
-
-  it('5a-10 opens by itself and shows the error when a rate is not valid', async () => {
+  it('5a-10 shows the error when a rate is not valid', async () => {
     const { element, write } = await render('saved');
     await write('abc');
-    expect(element.querySelector('details')?.open).toBe(true);
     expect(element.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
     expect(element.querySelector('[id="tools-rate-CNY"]')?.textContent?.trim()).toBeTruthy();
   });
 
   it('5a-10 tells that the rates are read-only when the data could not be saved', async () => {
-    const { element } = await render('saved', true, { hasFailed: true, canEditRates: true });
-    expect(element.querySelector('details .notice')?.textContent?.trim()).toBeTruthy();
+    const { element } = await render('saved', { hasFailed: true, canEditRates: true });
+    expect(element.querySelector('.tools-rates .notice')?.textContent?.trim()).toBeTruthy();
   });
 
   it('5a-10 does not let the fields change when the rates cannot be edited', async () => {
-    const { element } = await render('saved', true, { hasFailed: false, canEditRates: false });
-    const inputs = [...element.querySelectorAll('details input')] as HTMLInputElement[];
+    const { element } = await render('saved', { hasFailed: false, canEditRates: false });
+    const inputs = [...element.querySelectorAll('.tools-rates input')] as HTMLInputElement[];
     expect(inputs.length).toBeGreaterThan(0);
     expect(inputs.every((input) => input.readOnly)).toBe(true);
   });

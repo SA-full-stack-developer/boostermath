@@ -1,6 +1,7 @@
 <div class="tools-calculator__card form-stack">
   <h3 class="tools-calculator__title">{{ 'tools.calculator.heading' | translate }}</h3>
-  <app-select-field
+  <app-search-select-field
+    name="tools-expansion"
     [label]="'tools.calculator.expansion' | translate"
     [options]="expansions().ids"
     [labels]="expansions().labels"
@@ -34,26 +35,44 @@
       </span>
     }
   </p>
+  <p class="tools-calculator__note">{{ 'tools.calculator.note' | translate }}</p>
 </div>
 
-<div class="tools-calculator__card form-stack">
-  <h3 class="tools-calculator__title">{{ 'tools.converter.heading' | translate }}</h3>
-  <div class="form-row">
-    <app-text-field [label]="'tools.converter.amount' | translate" [formField]="entry.amount" />
-    <app-select-field
-      [label]="'tools.converter.currency' | translate"
-      [options]="currencies"
-      [formField]="entry.currency"
-    />
+<div class="tools-calculator__side">
+  <div class="tools-calculator__card form-stack">
+    <h3 class="tools-calculator__title">{{ 'tools.converter.heading' | translate }}</h3>
+    <div class="form-row">
+      <app-text-field [label]="'tools.converter.amount' | translate" [formField]="entry.amount" />
+      <app-select-field
+        [label]="'tools.converter.currency' | translate"
+        [options]="currencies"
+        [formField]="entry.currency"
+      />
+    </div>
+    <p class="tools-calculator__result" role="status">
+      @let euros = editor.conversion();
+      @if (euros !== null) {
+        <span class="tools-calculator__price"
+          >{{ euros | appAmount }} {{ 'common.euro' | translate }}</span
+        >
+      }
+    </p>
   </div>
-  <p class="tools-calculator__result" role="status">
-    @let euros = editor.conversion();
-    @if (euros !== null) {
-      <span class="tools-calculator__price"
-        >{{ euros | appAmount }} {{ 'common.euro' | translate }}</span
-      >
-    }
-  </p>
+
+  <div class="tools-calculator__card tools-calculator__card--ranges form-stack">
+    <h3 class="tools-calculator__title">{{ 'tools.ranges.heading' | translate }}</h3>
+    <ul class="tools-calculator__ranges">
+      @for (range of ranges(); track range.verdict) {
+        <li class="tools-calculator__range">
+          <app-status-tag [verdict]="range.verdict" />
+          <span>
+            {{ range.key | translate }} {{ range.limit | appAmount }}
+            {{ 'common.euro' | translate }}
+          </span>
+        </li>
+      }
+    </ul>
+  </div>
 </div>
 
-<app-tools-rates class="tools-calculator__rates" [isEditable]="canEditRates()" />
+<app-tools-rates class="tools-calculator__rates" />

@@ -8,7 +8,7 @@ const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBR
 const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
 const ETB = 'ETB 9 sobres';
 const MINI = 'Minilata 2 sobres';
-const EXPANSION = 'Celebración 30.º Aniversario (30th Celebration)';
+const EXPANSION = 'Celebración 30.º Aniversario (30th Celebration, 30C)';
 const KEY = 'boostermath.v2.expansion.30-aniversario';
 const MARKED = {
   '30-aniversario/etb-9-sobres': { isFavorite: true, priority: 1, isWished: true },

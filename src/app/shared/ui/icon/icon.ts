@@ -22,7 +22,7 @@ export type IconName =
   | 'running'
   | 'globe'
   | 'cards'
-  | 'ellipsis'
+  | 'ellipsis-vertical'
   | 'rotate-cw';
 
 @Component({

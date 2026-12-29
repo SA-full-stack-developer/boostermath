@@ -28,11 +28,20 @@
 @include mixins.floating-field('.image-field__link', '.image-field__label', '.image-field__input');
 
 .image-field__link {
-  flex: 1 1 12rem;
+  flex: 1 1 0;
+  min-width: 0;
+
+  @include mixins.until-small {
+    flex-basis: 100%;
+  }
 }
 
 .image-field__input {
   min-height: var(--control-height);
+}
+
+.image-field__remove {
+  @include mixins.flex($align: center, $justify: center);
 }
 
 .image-field__picker {

@@ -8,22 +8,19 @@
   @include mixins.tool-card;
 }
 
-.tools-rates__summary {
-  min-height: var(--control-height);
-  align-content: center;
-  cursor: pointer;
+.tools-rates__title {
+  @include mixins.section-heading;
+
+  margin: 0 0 var(--space-medium);
 }
 
-.tools-rates__heading {
-  display: inline;
-  font-size: 1rem;
-}
-
-.tools-rates__list {
-  @include mixins.plain-list;
-  @include mixins.wrap-row;
+.tools-rates__required,
+.tools-rates__notes {
+  margin-top: var(--space-small);
 }
 
 .tools-rates__note {
   @include mixins.muted-small;
+
+  margin: 0;
 }
