@@ -55,6 +55,8 @@
     },
     "image": {
       "link": "Enlace de la imagen (http o https)",
+      "add": "Añadir imagen",
+      "change": "Cambiar imagen",
       "upload": "Subir imagen",
       "remove": "Quitar imagen",
       "reading": "Leyendo la imagen…",
@@ -121,6 +123,10 @@
       "pink": "Rosa",
       "purple": "Morado",
       "custom": "Otro color"
+    },
+    "range": {
+      "from": "Desde",
+      "to": "Hasta"
     }
   },
   "home": {
@@ -591,7 +597,9 @@
         "statuses": "Estado",
         "languages": "Idioma",
         "packs": "Sobres",
-        "extras": "Extras"
+        "extras": "Extras",
+        "verdicts": "Veredicto",
+        "releases": "Fecha de salida"
       },
       "sorts": {
         "list": "Orden de la lista",
@@ -636,6 +644,16 @@
         "box": "Lata / caja / expositor",
         "energy": "Energías",
         "deck": "Mazo"
+      },
+      "noPrice": "Sin precio",
+      "show": "Ver productos ({{count}})",
+      "ranges": {
+        "pvp": "Precio (PVP, €)",
+        "perPack": "Precio por sobre (€)"
+      },
+      "releases": {
+        "released": "Ya a la venta",
+        "upcoming": "Próximamente"
       }
     },
     "game": {
@@ -705,7 +723,6 @@
       "maximum": "Máximo",
       "onlyPacks": "No trae extras.",
       "useExtras": "Descontar los extras del precio",
-      "origin": "Origen del PVP: {{text}}",
       "notes": "Tus observaciones: {{text}}",
       "extras": "Extras",
       "extrasDetail": "Ver extras"
@@ -756,11 +773,13 @@
         "series": "Serie (opcional)",
         "game": "Juego",
         "releases": "Fechas de salida",
-        "region": "Región {{number}}",
-        "date": "Fecha {{number}}",
-        "addRelease": "Añadir fecha",
-        "removeRelease": "Quitar fecha {{number}}",
         "invalidDate": "Escribe una fecha válida.",
+        "regions": {
+          "europe": "Europa",
+          "japan": "Japón",
+          "korea": "Corea",
+          "taiwan": "Taiwán/HK"
+        },
         "sectionExpansion": "Expansión",
         "sectionImage": "Imagen",
         "restore": "Restaurar",
@@ -772,9 +791,7 @@
         "taken": "Ya hay un producto con ese nombre en esta expansión.",
         "invalidPacks": "Escribe un número entero de sobres, 0 o más.",
         "invalidPvp": "Escribe un importe mayor que 0.",
-        "noValues": "Añade al menos un valor.",
         "invalidEuros": "Escribe un importe en euros, 0 o más.",
-        "repeatedLanguage": "Este idioma ya tiene valor en este extra.",
         "add": "Añadir producto",
         "firstFinding": "Añadir su primer hallazgo",
         "firstFindingMessage": "«{{name}}» se ha creado. ¿Quieres añadir ahora su primer hallazgo?",
@@ -782,20 +799,16 @@
         "edit": "Editar producto",
         "name": "Nombre",
         "packs": "Sobres",
-        "pvpAmount": "PVP (opcional)",
-        "pvpCurrency": "Moneda del PVP",
-        "origin": "Origen del PVP (opcional)",
+        "pvpAmount": "PVP",
+        "pvpCurrency": "Moneda",
         "language": "Idioma",
-        "date": "Fecha de salida (opcional)",
-        "extras": "Extras",
+        "date": "Fecha de salida",
         "extra": "Extra {{number}}",
-        "description": "Descripción del extra {{number}}",
-        "valueLanguage": "Idioma del valor {{value}} del extra {{number}}",
+        "description": "Qué incluye",
         "anyLanguage": "Cualquier idioma",
-        "euros": "Euros del valor {{value}} del extra {{number}}",
-        "addValue": "Añadir valor al extra {{number}}",
-        "removeValue": "Quitar valor {{value}} del extra {{number}}",
+        "euros": "Euros",
         "addExtra": "Añadir extra",
+        "extrasHint": "Lo que trae además de los sobres (carta promo, moneda, figura) y cuánto vale.",
         "removeExtra": "Quitar extra {{number}}",
         "restore": "Restaurar producto",
         "restoreMessage": "Se quitarán tus cambios en «{{name}}»: sus datos vuelven a los del catálogo. La foto, las observaciones y los hallazgos no cambian.",
@@ -803,16 +816,10 @@
         "deleteMessage": "Se borrará «{{name}}» con su foto, sus observaciones, sus marcas y sus hallazgos. No se puede deshacer.",
         "photo": "Cambiar foto",
         "photoField": "Foto",
-        "preview": "Vista previa de la carta",
-        "previewName": "Tu producto",
-        "sectionProduct": "Producto",
-        "sectionPrice": "Precio",
-        "sectionDetails": "Detalles",
         "notes": "Observaciones",
         "notesField": "Observaciones",
         "tooLongNotes": "Máximo 1000 caracteres.",
-        "editNotes": "Editar observaciones",
-        "tooLongOrigin": "Máximo 300 caracteres."
+        "editNotes": "Editar observaciones"
       },
       "finding": {
         "new": "Nuevo hallazgo",

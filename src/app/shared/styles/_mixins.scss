@@ -203,6 +203,55 @@
   }
 }
 
+@mixin tile-field($tile, $label, $control) {
+  #{$tile} {
+    padding: var(--space-small);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+  }
+
+  #{$tile} #{$label} {
+    position: static;
+    max-width: none;
+    transform: none;
+    padding: 0;
+    background: none;
+    color: var(--color-glow);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+  }
+
+  #{$tile} #{$control} {
+    width: 100%;
+    min-width: 0;
+    min-height: 1.75rem;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  #{$tile}:focus-within {
+    border-color: var(--color-brand-text);
+  }
+
+  #{$tile}:has([aria-invalid='true']) {
+    border-color: var(--color-ko);
+  }
+
+  #{$tile} #{$label}:has(+ #{$control}:focus),
+  #{$tile} #{$label}:has(+ #{$control}:placeholder-shown) {
+    background: none;
+    color: var(--color-glow);
+    font-size: var(--font-size-small);
+  }
+
+  #{$tile} #{$label}:has(+ #{$control}[aria-invalid='true']) {
+    color: var(--color-ko);
+  }
+}
+
 @mixin control-box {
   padding: 0 var(--space-compact);
   border: 1px solid var(--color-control);

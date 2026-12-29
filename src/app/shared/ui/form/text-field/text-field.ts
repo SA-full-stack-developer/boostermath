@@ -1,10 +1,11 @@
 import { Component, ElementRef, afterRenderEffect, input, viewChild } from '@angular/core';
+import { Icon } from '../../icon/icon';
 import { FieldError } from '../field-error/field-error';
 import { FieldControl } from '../field-control/field-control';
 
 @Component({
   selector: 'app-text-field',
-  imports: [FieldError],
+  imports: [FieldError, Icon],
   templateUrl: './text-field.html',
   styleUrl: './text-field.scss',
 })
@@ -13,6 +14,9 @@ export class TextField extends FieldControl {
 
   private readonly _input =
     viewChild.required<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('field');
+
+  readonly isTile = input(false);
+  readonly isTitle = input(false);
 
   constructor() {
     super();

@@ -78,17 +78,6 @@ $edge: max(4px, 2.5cqw);
 
 .product-item__face--front {
   flex: 1 0 auto;
-  aspect-ratio: 5 / 10.7;
-}
-
-.product-item__face--static {
-  aspect-ratio: auto;
-
-  @include mixins.until-small {
-    .product-item__window {
-      display: none;
-    }
-  }
 }
 
 .product-item__face--back {
@@ -116,6 +105,14 @@ $edge: max(4px, 2.5cqw);
   line-height: 1.05;
   overflow-wrap: anywhere;
   text-transform: uppercase;
+}
+
+.product-item__name--line {
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-size: clamp(0.65rem, calc(142cqw / var(--name-length)), 8.6cqw);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .product-item__seal {
@@ -159,8 +156,8 @@ $edge: max(4px, 2.5cqw);
 
 .product-item__window {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 7rem;
+  flex: none;
+  aspect-ratio: 4 / 3;
   border: max(2px, 1.2cqw) double var(--edge-color);
   padding: max(1px, 0.9cqw);
   background: var(--color-surface);
@@ -169,7 +166,6 @@ $edge: max(4px, 2.5cqw);
 .product-item__picture {
   width: 100%;
   height: 100%;
-  min-height: 6rem;
 }
 
 .product-item__turn {
@@ -213,24 +209,30 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__label {
-  @include mixins.flex(
-    $gap: var(--space-small),
-    $align: center,
-    $justify: space-between,
-    $wrap: true
-  );
+  @include mixins.flex($gap: var(--space-small), $align: center, $justify: space-between);
 
   font-weight: var(--font-weight-semibold);
 }
 
+.product-item__label-text {
+  min-width: 0;
+}
+
 .product-item__price-input {
-  width: 38cqw;
-  min-width: 4.5rem;
-  min-height: $tap;
-  margin-inline-start: auto;
+  flex: none;
+  width: 3.5rem;
+  min-height: 2rem;
+  padding: 0 var(--space-small);
   font-size: 1rem;
   font-weight: var(--font-weight-bold);
-  outline-offset: -3px;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus:not([aria-invalid='true']) {
+    border-color: var(--color-brand-text);
+  }
 }
 
 .product-item__limit {
@@ -321,6 +323,8 @@ $edge: max(4px, 2.5cqw);
 
 .product-item__marks {
   @include mixins.flex($gap: 0.25rem, $justify: center);
+
+  margin-top: auto;
 }
 
 .product-item__toggle {

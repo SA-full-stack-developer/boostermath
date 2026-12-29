@@ -16,10 +16,7 @@ class Host {
   readonly entry = form(this.model, (path) => productRules(path, () => []));
 }
 
-const EXTRA = (description: string, ...languages: string[]) => ({
-  description,
-  values: languages.map((language) => ({ language, euros: '1' })),
-});
+const EXTRA = (description: string) => ({ description, euros: '1' });
 
 describe('ExtrasField', () => {
   const render = async (initial: ExtraForm[]) => {
@@ -34,7 +31,8 @@ describe('ExtrasField', () => {
     const element: HTMLElement = fixture.nativeElement;
     const button = (name: string) =>
       [...element.querySelectorAll('button')].find(
-        ({ textContent }) => textContent?.trim() === name,
+        (candidate) =>
+          (candidate.getAttribute('aria-label') ?? candidate.textContent?.trim()) === name,
       ) as HTMLButtonElement;
     const press = async (name: string) => {
       button(name).click();
@@ -45,38 +43,23 @@ describe('ExtrasField', () => {
     return { fixture, element, button, press, extras };
   };
 
-  it('AC4 adds an extra with one empty value', async () => {
+  it('AC4 adds an empty extra', async () => {
     const { press, extras } = await render([]);
     await press('Añadir extra');
-    expect(extras()).toEqual([{ description: '', values: [{ language: '', euros: '' }] }]);
-  });
-
-  it('AC4 adds a value to the right extra', async () => {
-    const { press, extras } = await render([EXTRA('A', 'ES'), EXTRA('B', 'ES')]);
-    await press('Añadir valor al extra 2');
-    expect(extras().map(({ values }) => values.length)).toEqual([1, 2]);
+    expect(extras()).toEqual([{ description: '', euros: '' }]);
   });
 
   it('AC4 AC12 removes the right extra and moves the focus to «Añadir extra»', async () => {
-    const { button, press, extras } = await render([EXTRA('A', 'ES'), EXTRA('B', 'ES')]);
+    const { button, press, extras } = await render([EXTRA('A'), EXTRA('B')]);
     await press('Quitar extra 1');
     expect(extras().map(({ description }) => description)).toEqual(['B']);
     expect(document.activeElement).toBe(button('Añadir extra'));
   });
 
-  it('AC4 AC12 removes the right value and keeps the focus in its extra', async () => {
-    const { button, press, extras } = await render([EXTRA('A', 'ES'), EXTRA('B', 'ES', 'EN')]);
-    await press('Quitar valor 1 del extra 2');
-    expect(extras()[1].values).toEqual([{ language: 'EN', euros: '1' }]);
-    expect(extras()[0].values).toHaveLength(1);
-    expect(document.activeElement).toBe(button('Añadir valor al extra 2'));
-  });
-
-  it('AC5 shows the errors of an extra without values and with a repeated language', async () => {
-    const { fixture, element } = await render([EXTRA('A'), EXTRA('B', 'ES', 'ES')]);
+  it('AC5 shows the error of an extra without value', async () => {
+    const { fixture, element } = await render([{ description: 'A', euros: 'x' }]);
     await submit(fixture.componentInstance.entry, async () => undefined);
     await fixture.whenStable();
-    expect(element.textContent).toContain('Añade al menos un valor.');
-    expect(element.textContent).toContain('Este idioma ya tiene valor en este extra.');
+    expect(element.textContent).toContain('Escribe un importe en euros, 0 o más.');
   });
 });

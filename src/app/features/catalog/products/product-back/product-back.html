@@ -43,11 +43,6 @@
     <p class="product-back__line">{{ 'catalog.product.onlyPacks' | translate }}</p>
   }
 </div>
-@if (item.origin) {
-  <p class="product-back__text">
-    {{ 'catalog.product.origin' | translate: { text: item.origin } }}
-  </p>
-}
 @if (item.notes) {
   <p class="product-back__text">
     {{ 'catalog.product.notes' | translate: { text: item.notes } }}

@@ -14,11 +14,15 @@
     ></textarea>
   </label>
 } @else {
-  <label class="text-field">
+  <label
+    class="text-field"
+    [class.text-field--tile]="isTile()"
+    [class.text-field--title]="isTitle()"
+  >
     <span class="text-field__label">{{ label() }}</span>
     <input
       #field
-      placeholder=" "
+      [placeholder]="isTitle() ? label() : ' '"
       class="text-field__input"
       autocomplete="off"
       [type]="type()"
@@ -29,6 +33,9 @@
       (input)="value.set(field.value)"
       (blur)="touch.emit()"
     />
+    @if (isTitle()) {
+      <app-icon name="pencil" />
+    }
   </label>
 }
 <app-field-error [errorId]="errorId()" [messages]="messages()" />

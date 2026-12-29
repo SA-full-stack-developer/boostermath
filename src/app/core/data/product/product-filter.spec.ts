@@ -68,6 +68,10 @@ describe('PRODUCT_FILTER_SCHEMA', () => {
       languages: [],
       packs: [],
       extras: [],
+      verdicts: [],
+      releases: [],
+      pvp: {},
+      perPack: {},
     });
   });
 });
@@ -187,6 +191,8 @@ describe('productFacts', () => {
       pvpPerPack: 5,
       pvp: 50,
       isIdeal: true,
+      verdict: 'ok',
+      release: 'released',
     });
   });
 
@@ -227,6 +233,10 @@ describe('filterOptions', () => {
       languages: ['ES', 'JP', 'FR'],
       packs: [0, 1, 36],
       extras: ['coin', 'playmat'],
+      verdicts: ['ok'],
+      releases: ['released'],
+      pvp: { min: 50, max: 51 },
+      perPack: { min: 5, max: 6 },
     });
   });
 
@@ -239,7 +249,15 @@ describe('filterOptions', () => {
   });
 
   it('offers nothing without products', () => {
-    expect(filterOptions([])).toStrictEqual({ languages: [], packs: [], extras: [] });
+    expect(filterOptions([])).toStrictEqual({
+      languages: [],
+      packs: [],
+      extras: [],
+      verdicts: [],
+      releases: [],
+      pvp: null,
+      perPack: null,
+    });
   });
 });
 
@@ -253,20 +271,32 @@ describe('effectiveFilter and activeCount', () => {
   };
 
   it('AC16b leaves out what the list does not offer', () => {
-    const effective = effectiveFilter(stored, { languages: ['ES'], packs: [1], extras: [] });
+    const effective = effectiveFilter(stored, {
+      languages: ['ES'],
+      packs: [1],
+      extras: [],
+      verdicts: [],
+      releases: [],
+      pvp: null,
+      perPack: null,
+    });
     expect(effective).toStrictEqual({
       sort: 'name',
       statuses: ['favorite'],
       languages: ['ES'],
       packs: [1],
       extras: [],
+      verdicts: [],
+      releases: [],
+      pvp: {},
+      perPack: {},
     });
     expect(activeCount(effective)).toBe(3);
     expect(stored.languages).toEqual(['JP', 'ES']);
   });
 
   it('AC13 counts every active filter and not the order', () => {
-    expect(activeCount(stored)).toBe(7);
+    expect(activeCount({ ...DEFAULT_FILTER, ...stored })).toBe(7);
     expect(activeCount({ ...DEFAULT_FILTER, sort: 'name' })).toBe(0);
   });
 });
@@ -426,5 +456,65 @@ describe('refineRows sorting', () => {
     expect(result).toEqual([input[1], input[0]]);
     expect(result[0]).toBe(input[1]);
     expect(input[0].facts.name).toBe('b');
+  });
+});
+
+describe('price, verdict and release filters', () => {
+  const rows = [
+    row('cheap', { pvp: 10, perPack: 4, verdict: 'ok', release: 'released' }),
+    row('dear', { pvp: 90, perPack: 9, verdict: 'ko', release: 'upcoming' }),
+    row('unpriced', { pvp: null, perPack: null, verdict: null, release: null }),
+  ];
+
+  it('keeps the chosen verdicts, counting a missing price as its own choice', () => {
+    expect(refine(rows, { verdicts: ['ok', 'none'] })).toEqual(['cheap', 'unpriced']);
+  });
+
+  it('keeps the chosen release states', () => {
+    expect(refine(rows, { releases: ['upcoming'] })).toEqual(['dear']);
+  });
+
+  it('keeps the prices inside a range and drops the unknown ones', () => {
+    expect(refine(rows, { pvp: { min: 20 } })).toEqual(['dear']);
+    expect(refine(rows, { pvp: { max: 20 } })).toEqual(['cheap']);
+    expect(refine(rows, { perPack: { min: 4, max: 9 } })).toEqual(['cheap', 'dear']);
+  });
+
+  it('tells a future release from a past one', () => {
+    const release = (date: string) => productFacts(product({ date }), [], SETTINGS).release;
+    expect(release('2000-01-01')).toBe('released');
+    expect(release('2999-01-01')).toBe('upcoming');
+    expect(release('')).toBeNull();
+  });
+
+  it('offers the bounds of the known prices and only the choices present', () => {
+    const options = filterOptions(rows);
+    expect(options.pvp).toEqual({ min: 10, max: 90 });
+    expect(options.verdicts).toEqual(['ok', 'ko', 'none']);
+    expect(options.releases).toEqual(['released', 'upcoming']);
+    expect(filterOptions([row('one', { pvp: 5.5, perPack: null })]).pvp).toEqual({
+      min: 5,
+      max: 6,
+    });
+    expect(filterOptions([row('one', { pvp: 5 })]).pvp).toEqual({ min: 5, max: 6 });
+  });
+
+  it('drops the sides of a range that do not narrow the list', () => {
+    const options = filterOptions(rows);
+    const chosen = { ...DEFAULT_FILTER, pvp: { min: 10, max: 50 }, perPack: { min: 5, max: 99 } };
+    const effective = effectiveFilter(chosen, options);
+    expect(effective.pvp).toEqual({ max: 50 });
+    expect(effective.perPack).toEqual({ min: 5 });
+    expect(activeCount(effective)).toBe(2);
+    expect(effectiveFilter(chosen, filterOptions([rows[2]])).pvp).toEqual({});
+  });
+
+  it('reads a filter stored before these fields existed', () => {
+    const { verdicts, releases, pvp, perPack, ...stored } = DEFAULT_FILTER;
+    expect(effectiveFilter(stored, filterOptions(rows))).toStrictEqual(DEFAULT_FILTER);
+    expect(
+      refineRows(rows, (item) => item, { text: '', filter: stored, language: 'es' }),
+    ).toHaveLength(3);
+    expect([verdicts, releases, pvp, perPack]).toHaveLength(4);
   });
 });

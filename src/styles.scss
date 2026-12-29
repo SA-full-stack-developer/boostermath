@@ -17,6 +17,12 @@
 }
 
 html {
+  scrollbar-gutter: stable;
+
+  &:has(dialog:modal) {
+    overflow: hidden;
+  }
+
   @include mixins.until-large {
     @media (scripting: enabled) {
       scroll-padding-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
@@ -85,6 +91,19 @@ textarea {
   &[aria-invalid='true'] {
     border: 2px solid var(--color-ko);
   }
+}
+
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%),
+    linear-gradient(135deg, currentcolor 50%, transparent 50%);
+  background-position:
+    calc(100% - 1rem) 50%,
+    calc(100% - 0.65rem) 50%;
+  background-repeat: no-repeat;
+  background-size: 0.35rem 0.35rem;
 }
 
 textarea {
@@ -284,8 +303,11 @@ a.button {
 .form-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: var(--space-small);
+}
+
+.form-actions > .button {
+  flex: 1 1 auto;
 }
 
 .form-stack {

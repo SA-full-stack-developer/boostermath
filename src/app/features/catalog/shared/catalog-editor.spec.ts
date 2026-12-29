@@ -98,12 +98,10 @@ describe('CatalogEditor', () => {
   });
 
   it('AC3 restores a catalog expansion and AC7 hides and shows a game', async () => {
+    const data = { ...LIBRARY.initial, expansionEdits: { base: { name: 'Otra' } } };
+    localStorage.setItem(KEY, JSON.stringify({ v: 1, data }));
     const editor = await start();
     editor.createGame(game);
-    expect(editor.editExpansion('base', { name: 'Otra', series: '', logo: '', releases: [] })).toBe(
-      'saved',
-    );
-    expect(library().expansionEdits.base.name).toBe('Otra');
     expect(editor.restoreExpansion('base')).toBe('saved');
     expect(library().expansionEdits).toEqual({});
     expect(editor.hideGame('pokemon')).toBe('saved');
@@ -149,12 +147,12 @@ describe('CatalogEditor', () => {
   it('AC7b blocks editing an expansion whose game is hidden', async () => {
     const editor = await start();
     editor.createGame(game);
-    editor.editExpansion('base', { name: 'Otra', series: '', logo: '', releases: [] });
+    const { id } = editor.createExpansion('pokemon', { name: 'Uno', logo: '' });
+    const fields = { name: 'Otra', series: '', logo: '', releases: [] };
+    expect(editor.editExpansion(id, fields)).toBe('saved');
     editor.hideGame('pokemon');
     const before = library();
-    expect(editor.editExpansion('base', { name: 'X', series: '', logo: '', releases: [] })).toBe(
-      'blocked',
-    );
+    expect(editor.editExpansion(id, { ...fields, name: 'X' })).toBe('blocked');
     expect(library()).toEqual(before);
   });
 

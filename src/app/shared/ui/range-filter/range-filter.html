@@ -1,0 +1,42 @@
+<fieldset class="range-filter">
+  <legend class="range-filter__legend">{{ label() }}</legend>
+  <div
+    class="range-filter__track"
+    [style.--range-from]="percent(current().min) + '%'"
+    [style.--range-to]="percent(current().max) + '%'"
+  >
+    @for (item of sides; track item.side) {
+      <input
+        #slider
+        class="range-filter__slider"
+        type="range"
+        step="0.5"
+        [attr.aria-label]="label() + ': ' + (item.text | translate)"
+        [attr.aria-valuetext]="format(current()[item.side])"
+        [min]="bounds().min"
+        [max]="bounds().max"
+        [value]="current()[item.side]"
+        (input)="slide(item.side, slider)"
+        (change)="commit()"
+      />
+    }
+  </div>
+  <div class="range-filter__boxes">
+    @for (item of sides; track item.side) {
+      @let id = name() + '-' + item.side;
+      <div class="range-filter__box">
+        <label class="range-filter__label" [for]="id">{{ item.text | translate }}</label>
+        <input
+          #box
+          class="range-filter__input"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [id]="id"
+          [value]="format(current()[item.side])"
+          (change)="write(item.side, box)"
+        />
+      </div>
+    }
+  </div>
+</fieldset>

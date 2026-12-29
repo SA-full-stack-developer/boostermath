@@ -1,6 +1,44 @@
 @use 'mixins';
 
-.extras-field__value,
-.extras-field__actions {
-  @include mixins.wrap-row($align: end);
+.extras-field__extra {
+  padding: var(--space-small);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.extras-field__row {
+  @include mixins.flex($gap: var(--space-small), $align: flex-start);
+}
+
+.extras-field__description {
+  flex: 2 1 0;
+  min-width: 0;
+}
+
+.extras-field__euros {
+  flex: 0 0 5.5rem;
+  min-width: 0;
+}
+
+.extras-field__remove {
+  @include mixins.flex($align: center, $justify: center);
+
+  height: var(--control-height);
+  margin-block-start: var(--space-small);
+}
+
+.extras-field {
+  @include mixins.stack;
+}
+
+.extras-field__hint {
+  @include mixins.muted-small;
+
+  margin: 0;
+}
+
+.extras-field__add {
+  border-style: dashed;
+  background: none;
 }

@@ -4,58 +4,43 @@
       ? ('catalog.edit.expansion.edit' | translate)
       : ('catalog.edit.expansion.new' | translate)
   "
+  [isHero]="true"
   (closed)="closed.emit()"
 >
   <form class="form-stack" novalidate (submit)="save($event)">
-    <app-form-section [heading]="'catalog.edit.expansion.sectionExpansion' | translate">
-      <app-text-field
-        [label]="'catalog.edit.expansion.name' | translate"
-        [formField]="entry.name"
-      />
-      @if (expansion()) {
-        <app-text-field
-          [label]="'catalog.edit.expansion.series' | translate"
-          [formField]="entry.series"
-        />
-        @if (isMovable()) {
-          <label class="expansion-form__game">
-            <span>{{ 'catalog.edit.expansion.game' | translate }}</span>
-            <select [formField]="entry.gameId">
-              @for (game of games(); track game.id) {
-                <option [value]="game.id">{{ game.name }}</option>
-              }
-            </select>
-          </label>
-        }
-      }
-    </app-form-section>
-    @if (expansion()) {
-      <app-form-section [heading]="'catalog.edit.expansion.releases' | translate">
-        @for (release of entry.releases; track release; let index = $index) {
-          <div class="expansion-form__release">
-            <app-text-field
-              [label]="'catalog.edit.expansion.region' | translate: { number: index + 1 }"
-              [formField]="release.region"
-            />
-            <app-text-field
-              type="date"
-              [label]="'catalog.edit.expansion.date' | translate: { number: index + 1 }"
-              [formField]="release.date"
-            />
-            <button type="button" class="button" (click)="removeRelease(index)">
-              {{ 'catalog.edit.expansion.removeRelease' | translate: { number: index + 1 } }}
-            </button>
-          </div>
-        }
-        <button type="button" class="button" (click)="addRelease()">
-          {{ 'catalog.edit.expansion.addRelease' | translate }}
-        </button>
-      </app-form-section>
-    }
     <app-image-field
       [label]="'catalog.edit.expansion.sectionImage' | translate"
+      [isHero]="true"
       [formField]="entry.logo"
     />
+    <app-text-field [label]="'catalog.edit.expansion.name' | translate" [formField]="entry.name" />
+    @if (expansion()) {
+      <app-text-field
+        [label]="'catalog.edit.expansion.series' | translate"
+        [formField]="entry.series"
+      />
+      <label class="expansion-form__game">
+        <span>{{ 'catalog.edit.expansion.game' | translate }}</span>
+        <select [formField]="entry.gameId">
+          @for (game of games(); track game.id) {
+            <option [value]="game.id">{{ game.name }}</option>
+          }
+        </select>
+      </label>
+    }
+    <app-form-section [heading]="'catalog.edit.expansion.releases' | translate">
+      <div class="expansion-form__releases">
+        @for (release of entry.releases; track release) {
+          @let region = release.region().value();
+          <app-text-field
+            type="date"
+            [isTile]="true"
+            [label]="regionKeys[region] ?? region | translate"
+            [formField]="release.date"
+          />
+        }
+      </div>
+    </app-form-section>
     <app-form-actions
       [hasRequiredNote]="true"
       [result]="outcome.result()"

@@ -1,32 +1,56 @@
-@let regionId = name() + '-region';
+@let dialogId = name() + '-dialog';
 <button
   type="button"
-  class="button"
-  [attr.aria-controls]="regionId"
-  [attr.aria-expanded]="isOpen()"
-  (click)="isOpen.set(!isOpen())"
+  class="filter-panel__toggle"
+  aria-haspopup="dialog"
+  [attr.aria-controls]="dialogId"
+  [attr.aria-label]="label()"
+  (click)="open()"
 >
-  <app-icon class="button__icon" name="sliders-horizontal" />{{ label() }}
-</button>
-<div [id]="regionId" [hidden]="!isOpen()">
-  @for (group of groups(); track group.id) {
-    <fieldset class="filter-panel__group">
-      <legend class="filter-panel__legend">{{ group.label }}</legend>
-      <div class="filter-panel__options">
-        @for (option of group.options; track option.value) {
-          <button
-            type="button"
-            class="button"
-            [attr.aria-pressed]="option.isPressed"
-            (click)="toggled.emit({ group: group.id, value: option.value })"
-          >
-            @if (option.isPressed) {
-              <app-icon class="button__icon" name="check" />
-            }
-            {{ option.label }}
-          </button>
-        }
-      </div>
-    </fieldset>
+  <app-icon name="sliders-horizontal" />
+  @if (count()) {
+    <span class="filter-panel__count" aria-hidden="true">{{ count() }}</span>
   }
-</div>
+</button>
+<dialog #dialog class="filter-panel__dialog" [id]="dialogId" [attr.aria-label]="heading()">
+  <div class="filter-panel__drawer">
+    <div class="filter-panel__header">
+      <h2 class="filter-panel__heading">{{ heading() }}</h2>
+      <app-close-button (pressed)="close()" />
+    </div>
+    <div class="filter-panel__body">
+      <ng-content />
+      @for (section of sections(); track section.id) {
+        <details class="filter-panel__section">
+          <summary class="filter-panel__summary">
+            <span>{{ section.label }}</span>
+            <span class="filter-panel__chosen">{{ section.chosen }}</span>
+          </summary>
+          <div class="filter-panel__options" role="group" [attr.aria-label]="section.label">
+            @for (option of section.options; track option.value) {
+              <button
+                type="button"
+                class="button"
+                [attr.aria-pressed]="option.isPressed"
+                (click)="toggled.emit({ group: section.id, value: option.value })"
+              >
+                @if (option.isPressed) {
+                  <app-icon class="button__icon" name="check" />
+                }
+                {{ option.label }}
+              </button>
+            }
+          </div>
+        </details>
+      }
+    </div>
+    <div class="filter-panel__footer">
+      <button type="button" class="button filter-panel__action" (click)="cleared.emit()">
+        {{ clearLabel() }}
+      </button>
+      <button type="button" class="button button--primary filter-panel__action" (click)="close()">
+        {{ showLabel() }}
+      </button>
+    </div>
+  </div>
+</dialog>

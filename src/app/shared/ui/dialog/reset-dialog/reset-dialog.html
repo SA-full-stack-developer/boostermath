@@ -11,12 +11,15 @@
   @if (isLibraryBlocked()) {
     <p class="form-message">{{ 'common.reset.library' | translate }}</p>
   }
-  <p>
-    <button type="button" class="button" (click)="exportRequested.emit()">
-      {{ 'common.reset.export' | translate }}
-    </button>
-  </p>
   <div role="status">
     <ng-content />
   </div>
+  <button
+    confirmAction
+    type="button"
+    class="button button--primary"
+    (click)="exportRequested.emit()"
+  >
+    <app-icon class="button__icon" name="download" />{{ 'common.reset.export' | translate }}
+  </button>
 </app-confirm-dialog>

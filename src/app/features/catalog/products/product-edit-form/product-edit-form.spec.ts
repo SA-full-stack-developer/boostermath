@@ -57,13 +57,24 @@ describe('ProductEditForm', () => {
     const { editor, closed, type, send } = await render('saved');
     await type('Nombre', ' Caja ');
     await type('Sobres', '36');
-    await type('PVP (opcional)', '150');
+    await type('PVP', '150');
     await send();
     expect(editor.createProduct).toHaveBeenCalledWith(
       EXPANSION,
       expect.objectContaining({ name: 'Caja', packs: 36, pvp: { amount: 150, currency: 'EUR' } }),
     );
     expect(closed).toHaveBeenCalledOnce();
+  });
+
+  it('AC6 gives the price per pack and the verdict of what is written', async () => {
+    const { element, type } = await render('saved');
+    const card = () => element.querySelector('.product-edit-form__card') as HTMLElement;
+    expect(card().textContent).toContain('PVP desconocido');
+    expect(card().textContent).not.toMatch(/€\/sobre|Compra|Aceptable|Caro/);
+    await type('Sobres', '6');
+    await type('PVP', '30');
+    expect(card().textContent).toMatch(/5,00\s€\/sobre/);
+    expect(card().textContent).toContain('Compra');
   });
 
   it('emits created before closed, inside the submit', async () => {
@@ -80,7 +91,7 @@ describe('ProductEditForm', () => {
   it('AC3 opens a catalog product with its values and saves the same fields', async () => {
     const { editor, box, send } = await render('saved', true);
     expect(box('Nombre').value).toBe('Box');
-    expect(box('Euros del valor 1 del extra 1').value).toBe('2');
+    expect(box('Euros').value).toBe('2');
     await send();
     expect(editor.editProduct).toHaveBeenCalledWith(EXPANSION, 'base/box', {
       name: 'Box',

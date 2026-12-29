@@ -5,51 +5,77 @@
   (closed)="closed.emit()"
 >
   <form class="form-stack" novalidate (submit)="save($event)">
-    <app-product-item
-      class="product-edit-form__preview"
-      [isStatic]="true"
-      [product]="preview()"
-      [settings]="view()"
-      [collection]="expansion().name"
-    />
-    <app-form-section [heading]="'catalog.edit.product.sectionProduct' | translate">
-      <app-text-field [label]="'catalog.edit.product.name' | translate" [formField]="entry.name" />
+    @let item = preview();
+    @let verdict = tone();
+    <div
+      class="product-edit-form__card"
+      [class.product-edit-form__card--ok]="verdict === 'ok'"
+      [class.product-edit-form__card--wa]="verdict === 'wa'"
+      [class.product-edit-form__card--ko]="verdict === 'ko'"
+    >
       <app-text-field
-        [label]="'catalog.edit.product.packs' | translate"
-        [formField]="entry.packs"
+        [isTitle]="true"
+        [label]="'catalog.edit.product.name' | translate"
+        [formField]="entry.name"
       />
-    </app-form-section>
-    <app-form-section [heading]="'catalog.edit.product.sectionPrice' | translate">
-      <div class="form-row">
+      <app-image-field
+        class="product-edit-form__picture"
+        [isHero]="true"
+        [label]="'catalog.edit.product.photoField' | translate"
+        [fallbacks]="[item.asset]"
+        [formField]="entry.image"
+      />
+      <p class="product-edit-form__summary">
+        <span>
+          {{ packsLabel() }} ·
+          @if (pvp(); as euros) {
+            {{ 'catalog.product.pvp' | translate: { price: euros | appAmount } }}
+          } @else {
+            {{ 'catalog.product.pvpUnknown' | translate }}
+          }
+        </span>
+        @if (verdict) {
+          <app-status-tag [verdict]="verdict" />
+        }
+        @if (perPack(); as price) {
+          <b class="product-edit-form__per-pack">{{
+            'catalog.product.perPack' | translate: { price: price | appAmount }
+          }}</b>
+        }
+      </p>
+      <div class="product-edit-form__tiles">
         <app-text-field
+          [isTile]="true"
+          [label]="'catalog.edit.product.packs' | translate"
+          [formField]="entry.packs"
+        />
+        <app-text-field
+          [isTile]="true"
           [label]="'catalog.edit.product.pvpAmount' | translate"
           [formField]="entry.pvpAmount"
         />
         <app-select-field
+          [isTile]="true"
           [label]="'catalog.edit.product.pvpCurrency' | translate"
           [options]="currencies"
           [formField]="entry.pvpCurrency"
         />
       </div>
-      <app-text-field
-        [label]="'catalog.edit.product.origin' | translate"
-        [formField]="entry.origin"
-      />
-    </app-form-section>
-    <app-form-section [heading]="'catalog.edit.product.sectionDetails' | translate">
-      <div class="form-row">
+      <div class="product-edit-form__tiles">
         <app-select-field
+          [isTile]="true"
           [label]="'catalog.edit.product.language' | translate"
           [options]="languages"
           [formField]="entry.language"
         />
         <app-text-field
           type="date"
+          [isTile]="true"
           [label]="'catalog.edit.product.date' | translate"
           [formField]="entry.date"
         />
       </div>
-    </app-form-section>
+    </div>
     <app-extras-field [field]="entry.extras" />
     <app-form-actions
       [hasRequiredNote]="true"

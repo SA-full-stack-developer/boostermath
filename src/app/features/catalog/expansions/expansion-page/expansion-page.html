@@ -8,11 +8,13 @@
     </div>
     @let isOwn = found()?.isOwn;
     <div class="expansion-page__actions">
-      <button type="button" class="expansion-page__action button" (click)="dialog.set('edit')">
-        <app-icon class="button__icon" name="pencil" />{{
-          'catalog.edit.expansion.edit' | translate
-        }}
-      </button>
+      @if (isOwn) {
+        <button type="button" class="expansion-page__action button" (click)="dialog.set('edit')">
+          <app-icon class="button__icon" name="pencil" />{{
+            'catalog.edit.expansion.edit' | translate
+          }}
+        </button>
+      }
       @if (!isOwn && editor.isEdited(expansion.id)) {
         <button type="button" class="expansion-page__action button" (click)="dialog.set('restore')">
           {{ 'catalog.edit.expansion.restore' | translate }}

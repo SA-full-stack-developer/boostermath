@@ -18,13 +18,7 @@ const fields = (change: Partial<ProductFields> = {}) => ({
   pvp: { amount: 150.5, currency: 'EUR' },
   extras: [
     { description: 'Carta promo', values: [{ euros: 2 }] },
-    {
-      description: 'Dados',
-      values: [
-        { language: 'ES', euros: 2 },
-        { language: 'JP', euros: 3 },
-      ],
-    },
+    { description: 'Dados', values: [{ euros: 3 }] },
   ],
   origin: 'Tienda oficial',
   language: 'JP',
@@ -56,7 +50,7 @@ const messagesOf = (taken: readonly string[] = []) => {
 describe('product form', () => {
   it('AC3 gives back a catalog product unchanged when nothing is edited', () => {
     const original = fields();
-    const back = toProductFields(toProductForm(original), original.image);
+    const back = toProductFields(toProductForm(original), original.origin);
     expect(changedFields(back, original)).toEqual({});
   });
 
@@ -67,18 +61,16 @@ describe('product form', () => {
         packs: '36',
         pvpAmount: '1.500,50',
         pvpCurrency: 'JPY',
-        origin: ' Tienda ',
         language: 'ES',
-        extras: [{ description: ' Carta promo ', values: [{ language: '', euros: '2' }] }],
+        extras: [{ description: ' Carta promo ', euros: '2' }],
       }),
-      '',
     );
     expect(next).toEqual({
       name: 'Caja de sobres',
       packs: 36,
       pvp: { amount: 1500.5, currency: 'JPY' },
       extras: [{ description: 'Carta promo', values: [{ euros: 2 }] }],
-      origin: 'Tienda',
+      origin: '',
       language: 'ES',
       date: '',
       image: '',
@@ -86,15 +78,19 @@ describe('product form', () => {
   });
 
   it('AC3b turns an empty PVP into no PVP', () => {
-    expect(toProductFields(entry({ pvpAmount: ' ' }), '').pvp).toBeNull();
+    expect(toProductFields(entry({ pvpAmount: ' ' })).pvp).toBeNull();
   });
 
-  it('AC4 keeps the value of each language and the price uses it', () => {
-    const form = toProductForm(fields());
-    form.extras[1].values[1].euros = '4';
-    const next = toProductFields(form, '');
-    expect(computeExtras(next.extras, 'JP', true)).toBe(6);
-    expect(computeExtras(next.extras, 'EN', true)).toBe(4);
+  it('AC4 keeps one value per extra, the one of the product language', () => {
+    const values = [
+      { language: 'ES', euros: 2 },
+      { language: 'JP', euros: 3 },
+    ];
+    const next = toProductFields(
+      toProductForm(fields({ extras: [{ description: 'Dados', values }] })),
+    );
+    expect(next.extras).toEqual([{ description: 'Dados', values: [{ euros: 3 }] }]);
+    expect(computeExtras(next.extras, 'EN', true)).toBe(3);
   });
 
   it('AC5 asks for a unique name, ignoring case and spaces', () => {
@@ -120,42 +116,19 @@ describe('product form', () => {
       expect(check({ pvpAmount: wrong })).toEqual(['catalog.edit.product.invalidPvp']);
   });
 
-  it('AC5 limits the origin and checks the date', () => {
+  it('AC5 checks the date', () => {
     const check = messagesOf();
-    expect(check({ origin: 'x'.repeat(300) })).toEqual([]);
-    expect(check({ origin: 'x'.repeat(301) })).toEqual(['catalog.edit.product.tooLongOrigin']);
     expect(check({ date: '2026-02-30' })).toEqual(['catalog.edit.expansion.invalidDate']);
     expect(check({ date: '' })).toEqual([]);
   });
 
-  it('AC5 checks each extra and its values', () => {
+  it('AC5 checks each extra and its value', () => {
     const check = messagesOf();
-    const extra = (description: string, values: ProductForm['extras'][number]['values']) => ({
-      extras: [{ description, values }],
-    });
-    expect(check(extra('Promo', [{ language: '', euros: '0' }]))).toEqual([]);
-    expect(check(extra('Promo', [{ language: '', euros: '0,00' }]))).toEqual([]);
-    expect(
-      check(
-        extra('Promo', [
-          { language: '', euros: '1' },
-          { language: '', euros: '2' },
-        ]),
-      ),
-    ).toEqual([]);
-    expect(check(extra(' ', [{ language: '', euros: '2' }]))).toEqual(['common.form.required']);
-    expect(check(extra('Promo', []))).toEqual(['catalog.edit.product.noValues']);
-    expect(check(extra('Promo', [{ language: '', euros: '-2' }]))).toEqual([
-      'catalog.edit.product.invalidEuros',
-    ]);
-    expect(
-      check(
-        extra('Promo', [
-          { language: 'JP', euros: '2' },
-          { language: 'JP', euros: '3' },
-        ]),
-      ),
-    ).toEqual(['catalog.edit.product.repeatedLanguage']);
+    const extra = (description: string, euros: string) => ({ extras: [{ description, euros }] });
+    expect(check(extra('Promo', '0'))).toEqual([]);
+    expect(check(extra('Promo', '0,00'))).toEqual([]);
+    expect(check(extra(' ', '2'))).toEqual(['common.form.required']);
+    expect(check(extra('Promo', '-2'))).toEqual(['catalog.edit.product.invalidEuros']);
   });
 });
 
@@ -173,15 +146,15 @@ describe('product preview', () => {
     notes: 'Sellada',
   };
   const preview = (change: Partial<ProductForm> = {}, product: typeof saved | null = null) =>
-    toPreview(entry(change), product, 'Tu producto');
+    toPreview(entry(change), product);
 
   it('AC6 shows the same fields that are saved when everything is valid', () => {
     const written = entry({
       name: ' Caja ',
       pvpAmount: '90',
-      extras: [{ description: 'Promo', values: [{ language: '', euros: '2' }] }],
+      extras: [{ description: 'Promo', euros: '2' }],
     });
-    expect(toPreview(written, null, 'Tu producto')).toMatchObject(toProductFields(written, ''));
+    expect(toPreview(written, null)).toMatchObject(toProductFields(written));
   });
 
   it('AC6 counts invalid packs as 0 and an invalid or empty PVP as none', () => {
@@ -190,10 +163,6 @@ describe('product preview', () => {
     expect(preview({ pvpAmount: 'x' }).pvp).toBeNull();
     expect(preview({ pvpAmount: '' }).pvp).toBeNull();
     expect(preview({ pvpAmount: '0' }).pvp).toBeNull();
-  });
-
-  it('AC6 puts a placeholder where the name is empty', () => {
-    expect(preview({ name: '  ' }).name).toBe('Tu producto');
   });
 
   it('AC7 keeps the photo, image, asset and extras switch when editing', () => {

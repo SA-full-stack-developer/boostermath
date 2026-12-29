@@ -2,6 +2,7 @@ import { computed, inject, linkedSignal } from '@angular/core';
 import {
   DEFAULT_FILTER,
   ListKind,
+  PriceRange,
   ProductFacts,
   ProductFilter,
   ProductSort,
@@ -13,7 +14,8 @@ import {
 import { LanguageService } from '@core/i18n/language.service';
 import { ListFilters } from './list-filters';
 
-export type FilterGroupName = Exclude<keyof ProductFilter, 'sort'>;
+export type FilterGroupName = Exclude<keyof ProductFilter, 'sort' | RangeName>;
+export type RangeName = 'pvp' | 'perPack';
 export type ProductQuery = ReturnType<typeof injectProductQuery>;
 
 export const injectProductQuery = (
@@ -40,13 +42,14 @@ export const injectProductQuery = (
       refineRows(rows, factsOf, { text: search(), filter: filter(), language: language() }),
     setSort: (sort: ProductSort) => change({ sort }),
     toggle: (group: FilterGroupName, value: string | number) => {
-      const values: readonly (string | number)[] = filters.of(kind())[group];
+      const values: readonly (string | number)[] = filters.of(kind())[group] ?? [];
       return change({
         [group]: values.includes(value)
           ? values.filter((item) => item !== value)
           : [...values, value],
       });
     },
+    setRange: (name: RangeName, range: PriceRange) => change({ [name]: range }),
     clear: () => {
       search.set('');
       return change({ ...DEFAULT_FILTER, sort: filters.of(kind()).sort });

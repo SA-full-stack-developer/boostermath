@@ -23,7 +23,8 @@ export type IconName =
   | 'globe'
   | 'cards'
   | 'ellipsis-vertical'
-  | 'rotate-cw';
+  | 'rotate-cw'
+  | 'download';
 
 @Component({
   selector: 'app-icon',

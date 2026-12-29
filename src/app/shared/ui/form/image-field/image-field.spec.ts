@@ -13,6 +13,12 @@ class Host {
   readonly entry = form(this.model);
 }
 
+@Component({
+  imports: [FormField, ImageField],
+  template: `<app-image-field label="Imagen" [isHero]="true" [formField]="entry.image" />`,
+})
+class HeroHost extends Host {}
+
 const sizes: number[][] = [];
 
 describe('ImageField', () => {
@@ -119,5 +125,56 @@ describe('ImageField', () => {
     await fixture.whenStable();
     expect(host.model().image).toBe('');
     expect(button('common.image.remove')).toBeUndefined();
+  });
+
+  describe('as a header', () => {
+    const renderHero = async (image = '') => {
+      TestBed.configureTestingModule({ providers: [provideTranslateService()] });
+      const fixture = TestBed.createComponent(HeroHost);
+      fixture.componentInstance.model.set({ image });
+      document.body.append(fixture.nativeElement);
+      await fixture.whenStable();
+      const element: HTMLElement = fixture.nativeElement;
+      const link = element.querySelector('input[type="url"]') as HTMLInputElement;
+      const row = () => link.closest('.image-field__row') as HTMLElement;
+      const press = async (name: string) => {
+        [...element.querySelectorAll('button')]
+          .find((item) => (item.getAttribute('aria-label') ?? item.textContent?.trim()) === name)
+          ?.click();
+        await fixture.whenStable();
+      };
+      const field = fixture.debugElement.children[0].componentInstance as ImageField;
+      return { fixture, element, host: fixture.componentInstance, link, row, press, field };
+    };
+
+    afterEach(() => document.body.replaceChildren());
+
+    it('keeps the link and upload hidden until asked for', async () => {
+      const { row, press } = await renderHero('https://example.com/a.png');
+      expect(row().classList).toContain('image-field__row--closed');
+      await press('common.image.change');
+      expect(row().classList).not.toContain('image-field__row--closed');
+      await press('common.image.change');
+      expect(row().classList).toContain('image-field__row--closed');
+    });
+
+    it('offers to add an image when there is none and removes the one there is', async () => {
+      const { element, host, press } = await renderHero('https://example.com/a.png');
+      await press('common.image.remove');
+      expect(host.model().image).toBe('');
+      expect(element.textContent).toContain('common.image.add');
+      expect(element.querySelector('.image-field__remove')).toBeNull();
+    });
+
+    it('opens to take the focus, and focuses at once when it is already open', async () => {
+      const { fixture, link, row, field } = await renderHero();
+      field.focus();
+      await fixture.whenStable();
+      expect(row().classList).not.toContain('image-field__row--closed');
+      expect(document.activeElement).toBe(link);
+      link.blur();
+      field.focus();
+      expect(document.activeElement).toBe(link);
+    });
   });
 });

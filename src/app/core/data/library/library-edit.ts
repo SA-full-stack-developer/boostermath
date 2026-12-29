@@ -10,9 +10,10 @@ export type GameFields = Omit<Library['games'][number], 'id'>;
 export type ExpansionFields = Pick<ExpansionInfo, 'name' | 'series' | 'logo' | 'releases'> & {
   gameId?: string;
 };
-type ExpansionEdit = Library['expansionEdits'][string];
 
-const EDITABLE = ['name', 'series', 'logo', 'releases'] as const;
+export type NewExpansion = Pick<ExpansionInfo, 'name' | 'logo'> & {
+  releases?: ExpansionInfo['releases'];
+};
 
 const uniqueId = (name: string, fallback: string, taken: ReadonlySet<string>) => {
   const base = nameKey(name) || fallback;
@@ -110,7 +111,7 @@ export const createExpansion = (
   library: Library,
   catalog: CatalogSource,
   gameId: string,
-  { name, logo }: Pick<ExpansionInfo, 'name' | 'logo'>,
+  { name, logo, releases = [] }: NewExpansion,
   storedIds: readonly string[] = [],
 ) => {
   const taken = new Set([
@@ -125,7 +126,7 @@ export const createExpansion = (
     query: name,
     series: '',
     logo,
-    releases: [],
+    releases,
     ...DEFAULT_LIMITS,
     rates: { ...DEFAULT_RATES },
   };
@@ -138,32 +139,19 @@ export const editExpansion = (
   id: string,
   { gameId, ...fields }: ExpansionFields,
 ) => {
-  const original = catalog.expansions.find((expansion) => expansion.id === id);
-  if (!original) {
-    const current = library.expansions.find((expansion) => expansion.id === id);
-    if (!current) return library;
-    const target = gameId ?? current.gameId;
-    const isMoved = target !== current.gameId;
-    return {
-      ...library,
-      expansions: library.expansions.map((expansion) =>
-        expansion.id === id ? { ...expansion, ...fields, gameId: target } : expansion,
-      ),
-      lastExpansions:
-        isMoved && library.lastExpansions[current.gameId] === id
-          ? without(library.lastExpansions, [current.gameId])
-          : library.lastExpansions,
-    };
-  }
-  const edit: ExpansionEdit = Object.fromEntries(
-    EDITABLE.filter((key) => JSON.stringify(fields[key]) !== JSON.stringify(original[key])).map(
-      (key) => [key, fields[key]],
-    ),
-  );
-  const expansionEdits = without(library.expansionEdits, [id]);
+  const current = library.expansions.find((expansion) => expansion.id === id);
+  if (!current || !isOwnExpansion(library, catalog, id)) return library;
+  const target = gameId ?? current.gameId;
+  const isMoved = target !== current.gameId;
   return {
     ...library,
-    expansionEdits: Object.keys(edit).length ? { ...expansionEdits, [id]: edit } : expansionEdits,
+    expansions: library.expansions.map((expansion) =>
+      expansion.id === id ? { ...expansion, ...fields, gameId: target } : expansion,
+    ),
+    lastExpansions:
+      isMoved && library.lastExpansions[current.gameId] === id
+        ? without(library.lastExpansions, [current.gameId])
+        : library.lastExpansions,
   };
 };
 

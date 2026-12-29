@@ -24,10 +24,25 @@
   </div>
   <app-filter-panel
     name="product-filter"
+    [heading]="texts().panel"
     [label]="panelLabel()"
+    [count]="query().activeCount()"
+    [clearLabel]="texts().clear"
+    [showLabel]="'catalog.filter.show' | translate: { count: shown() }"
     [groups]="groups()"
     (toggled)="toggle($event)"
-  />
+    (cleared)="clearFilters()"
+  >
+    @for (range of ranges(); track range.id) {
+      <app-range-filter
+        [name]="'product-filter-' + range.id"
+        [label]="texts().ranges[range.id]"
+        [bounds]="range.bounds"
+        [value]="range.value"
+        (changed)="setRange(range.id, $event)"
+      />
+    }
+  </app-filter-panel>
   <app-product-count [count]="total()" [shown]="shown()" [isNarrowed]="query().isActive()" />
   @if (query().isActive()) {
     @if (!shown()) {

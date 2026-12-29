@@ -48,20 +48,15 @@ describe('catalog edit rules', () => {
       expect(check(wrong)).toEqual(['common.image.invalidLink']);
   });
 
-  it('AC4 asks for a region and a valid date in each release', () => {
-    const model = signal({ region: '', date: '' });
+  it('AC4 takes a release without date and refuses a date that does not exist', () => {
+    const model = signal({ region: 'Europa', date: '' });
     const entry = runInInjectionContext(TestBed.inject(Injector), () => form(model, releaseRules));
-    const messages = () => [
-      ...entry
-        .region()
-        .errors()
-        .map(({ message }) => message),
-      ...entry
+    const messages = () =>
+      entry
         .date()
         .errors()
-        .map(({ message }) => message),
-    ];
-    expect(messages()).toEqual(['common.form.required', 'catalog.edit.expansion.invalidDate']);
+        .map(({ message }) => message);
+    expect(messages()).toEqual([]);
     model.set({ region: 'Europa', date: '2026-02-30' });
     expect(messages()).toEqual(['catalog.edit.expansion.invalidDate']);
     model.set({ region: 'Europa', date: '2026-02-28' });

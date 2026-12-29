@@ -15,9 +15,8 @@ const OWN = {
   name: 'Mia',
   series: 'Serie',
   logo: '',
-  releases: [{ region: 'EU', date: '2024-05-01' }],
+  releases: [{ region: 'Europa', date: '2024-05-01' }],
   gameId: 'pokemon',
-  isOwn: true,
 };
 
 describe('ExpansionForm', () => {
@@ -82,21 +81,29 @@ describe('ExpansionForm', () => {
     return { element, editor, router, closed, announce, input, write, press, pickGame, send };
   };
 
-  it('adds and removes releases by index', async () => {
-    const { input, press, element } = await render({
+  it('offers a date for each region and keeps the other ones it had', async () => {
+    const { input, element } = await render({
       ...OWN,
       releases: [
-        { region: 'EU', date: '2024-05-01' },
-        { region: 'JP', date: '2024-06-01' },
+        { region: 'Japón', date: '2024-06-01' },
+        { region: 'JP', date: '2024-07-01' },
       ],
     });
-    expect(input('Región 2').value).toBe('JP');
-    await press('Añadir fecha');
-    expect(input('Región 3').value).toBe('');
-    await press('Quitar fecha 1');
-    expect(input('Región 1').value).toBe('JP');
-    expect(element.querySelectorAll('input[type="date"]')).toHaveLength(2);
-    expect(input('Región 3')).toBeUndefined();
+    expect(input('Japón').value).toBe('2024-06-01');
+    expect(input('Europa').value).toBe('');
+    expect(input('JP').value).toBe('2024-07-01');
+    expect(element.querySelectorAll('input[type="date"]')).toHaveLength(5);
+  });
+
+  it('saves only the regions that have a date', async () => {
+    const { editor, input, write, send } = await render(OWN);
+    await write(input('Europa'), '');
+    await write(input('Corea'), '2026-03-01');
+    await send();
+    expect(editor.editExpansion).toHaveBeenCalledWith(
+      'mine',
+      expect.objectContaining({ releases: [{ region: 'Corea', date: '2026-03-01' }] }),
+    );
   });
 
   it('5a-1 has a single group for the image, with no group inside another', async () => {
@@ -114,17 +121,16 @@ describe('ExpansionForm', () => {
     expect(announce).toHaveBeenCalledExactlyOnceWith('saved');
   });
 
-  it('trims name, series and region when it saves', async () => {
+  it('trims name and series when it saves', async () => {
     const { editor, input, write, send } = await render(OWN);
     await write(input('Nombre'), '  Nueva  ');
     await write(input('Serie (opcional)'), '  Otra  ');
-    await write(input('Región 1'), '  JP  ');
     await send();
     expect(editor.editExpansion).toHaveBeenCalledWith('mine', {
       name: 'Nueva',
       series: 'Otra',
       logo: '',
-      releases: [{ region: 'JP', date: '2024-05-01' }],
+      releases: [{ region: 'Europa', date: '2024-05-01' }],
       gameId: 'pokemon',
     });
   });
@@ -162,15 +168,6 @@ describe('ExpansionForm', () => {
       expect.objectContaining({ gameId: 'magic' }),
     );
     expect(router.navigate).toHaveBeenCalledWith(['/juegos', 'magic', 'mine']);
-  });
-
-  it('sends no game id when the expansion is not its own', async () => {
-    const { element, editor, router, send } = await render({ ...OWN, isOwn: false });
-    expect(element.querySelector('select')).toBeNull();
-    await send();
-    const [, fields] = editor.editExpansion.mock.calls[0] as unknown as [string, object];
-    expect(fields).not.toHaveProperty('gameId');
-    expect(router.navigate).not.toHaveBeenCalled();
   });
 
   it('does not close or navigate when the name is empty', async () => {

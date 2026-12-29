@@ -28,6 +28,7 @@ const CONTROLS =
 })
 export class FormModal {
   readonly heading = input.required<string>();
+  readonly isHero = input(false);
   readonly closed = output();
 
   private readonly _dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');

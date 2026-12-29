@@ -55,6 +55,8 @@
     },
     "image": {
       "link": "Image link (http or https)",
+      "add": "Add image",
+      "change": "Change image",
       "upload": "Upload image",
       "remove": "Remove image",
       "reading": "Reading the image…",
@@ -121,6 +123,10 @@
       "pink": "Pink",
       "purple": "Purple",
       "custom": "Another color"
+    },
+    "range": {
+      "from": "From",
+      "to": "To"
     }
   },
   "home": {
@@ -591,7 +597,9 @@
         "statuses": "Status",
         "languages": "Language",
         "packs": "Boosters",
-        "extras": "Extras"
+        "extras": "Extras",
+        "verdicts": "Verdict",
+        "releases": "Release date"
       },
       "sorts": {
         "list": "List order",
@@ -636,6 +644,16 @@
         "box": "Tin / box / display",
         "energy": "Energy cards",
         "deck": "Deck"
+      },
+      "noPrice": "No price",
+      "show": "Show products ({{count}})",
+      "ranges": {
+        "pvp": "Price (RRP, €)",
+        "perPack": "Price per booster (€)"
+      },
+      "releases": {
+        "released": "Released",
+        "upcoming": "Coming soon"
       }
     },
     "game": {
@@ -705,7 +723,6 @@
       "maximum": "Maximum",
       "onlyPacks": "It has no extras.",
       "useExtras": "Subtract the extras from the price",
-      "origin": "RRP source: {{text}}",
       "notes": "Your notes: {{text}}",
       "extras": "Extras",
       "extrasDetail": "Show extras"
@@ -756,11 +773,13 @@
         "series": "Series (optional)",
         "game": "Game",
         "releases": "Release dates",
-        "region": "Region {{number}}",
-        "date": "Date {{number}}",
-        "addRelease": "Add date",
-        "removeRelease": "Remove date {{number}}",
         "invalidDate": "Enter a valid date.",
+        "regions": {
+          "europe": "Europe",
+          "japan": "Japan",
+          "korea": "Korea",
+          "taiwan": "Taiwan/HK"
+        },
         "sectionExpansion": "Expansion",
         "sectionImage": "Image",
         "restore": "Restore",
@@ -772,9 +791,7 @@
         "taken": "There is already a product with that name in this expansion.",
         "invalidPacks": "Enter a whole number of packs, 0 or more.",
         "invalidPvp": "Enter an amount greater than 0.",
-        "noValues": "Add at least one value.",
         "invalidEuros": "Enter an amount in euros, 0 or more.",
-        "repeatedLanguage": "This language already has a value in this extra.",
         "add": "Add product",
         "firstFinding": "Add its first finding",
         "firstFindingMessage": "“{{name}}” was created. Do you want to add its first finding now?",
@@ -782,20 +799,16 @@
         "edit": "Edit product",
         "name": "Name",
         "packs": "Packs",
-        "pvpAmount": "RRP (optional)",
-        "pvpCurrency": "RRP currency",
-        "origin": "RRP source (optional)",
+        "pvpAmount": "RRP",
+        "pvpCurrency": "Currency",
         "language": "Language",
-        "date": "Release date (optional)",
-        "extras": "Extras",
+        "date": "Release date",
         "extra": "Extra {{number}}",
-        "description": "Description of extra {{number}}",
-        "valueLanguage": "Language of value {{value}} of extra {{number}}",
+        "description": "Includes",
         "anyLanguage": "Any language",
-        "euros": "Euros of value {{value}} of extra {{number}}",
-        "addValue": "Add value to extra {{number}}",
-        "removeValue": "Remove value {{value}} of extra {{number}}",
+        "euros": "Euros",
         "addExtra": "Add extra",
+        "extrasHint": "What comes with it besides the packs (promo card, coin, figure) and what it is worth.",
         "removeExtra": "Remove extra {{number}}",
         "restore": "Restore product",
         "restoreMessage": "Your changes to “{{name}}” will be removed: its data goes back to the catalog. Photo, notes and findings stay as they are.",
@@ -803,16 +816,10 @@
         "deleteMessage": "“{{name}}” will be deleted with its photo, notes, marks and findings. This cannot be undone.",
         "photo": "Change photo",
         "photoField": "Photo",
-        "preview": "Card preview",
-        "previewName": "Your product",
-        "sectionProduct": "Product",
-        "sectionPrice": "Price",
-        "sectionDetails": "Details",
         "notes": "Notes",
         "notesField": "Notes",
         "tooLongNotes": "1000 characters at most.",
-        "editNotes": "Edit notes",
-        "tooLongOrigin": "300 characters at most."
+        "editNotes": "Edit notes"
       },
       "finding": {
         "new": "New finding",

@@ -183,6 +183,16 @@ describe('library-edit', () => {
       expect(next.expansions[0].rates).toEqual(expect.objectContaining({ JPY: 177.5 }));
     });
 
+    it('keeps the release dates it is given', () => {
+      const releases = [{ region: 'Japón', date: '2026-02-01' }];
+      const { library: next } = createExpansion(library(), CATALOG, 'pokemon', {
+        name: 'Uno',
+        logo: '',
+        releases,
+      });
+      expect(next.expansions[0].releases).toEqual(releases);
+    });
+
     it('avoids ids of the catalog, own expansions and stored data', () => {
       const start = library({ expansions: [info('base-2', 'pokemon')] });
       const make = (stored: string[]) =>
@@ -208,23 +218,6 @@ describe('library-edit', () => {
       expect(next.expansions).toEqual([{ ...info('own', 'pokemon'), ...change }]);
     });
 
-    it('AC3 saves only what differs from the catalog', () => {
-      const original = CATALOG.expansions[0];
-      const next = editExpansion(library(), CATALOG, 'base', {
-        name: 'Otra',
-        series: original.series,
-        logo: original.logo,
-        releases: [{ region: 'Europa', date: '2026-01-01' }],
-      });
-      expect(next.expansionEdits).toEqual({ base: { name: 'Otra' } });
-    });
-
-    it('AC3 drops the edit when everything is back to the catalog', () => {
-      const original = CATALOG.expansions[0];
-      const start = library({ expansionEdits: { base: { name: 'Otra' } } });
-      expect(editExpansion(start, CATALOG, 'base', original).expansionEdits).toEqual({});
-    });
-
     it('AC9 moves an own expansion and forgets it as last of the old game', () => {
       const start = library({
         games: [game('own')],
@@ -236,9 +229,9 @@ describe('library-edit', () => {
       expect(next.lastExpansions).toEqual({ pokemon: 'base' });
     });
 
-    it('does not move a catalog expansion', () => {
-      const next = editExpansion(library(), CATALOG, 'base', { ...change, gameId: 'own' });
-      expect(next.expansionEdits['base']).not.toHaveProperty('gameId');
+    it('does not edit a catalog expansion', () => {
+      const start = library();
+      expect(editExpansion(start, CATALOG, 'base', change)).toBe(start);
     });
   });
 
