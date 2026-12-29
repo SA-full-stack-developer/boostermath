@@ -106,7 +106,7 @@ test('AC3 AC4 tells whether a price is worth it', async ({ page, errors }) => {
   await price(page, ETB).fill('80');
   await expect(result(page, ETB)).toContainText('Aceptable');
   await expect(result(page, ETB)).toContainText('7,39 €/sobre');
-  await expect(result(page, ETB)).toContainText('con tu precio');
+  await expect(result(page, ETB)).toContainText('tu precio');
   await price(page, ETB).fill('17.99');
   await expect(result(page, ETB)).toHaveText(/^\s*Precio no válido/);
   await expect(result(page, ETB)).not.toContainText('€/sobre');

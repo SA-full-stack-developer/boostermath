@@ -44,20 +44,55 @@
           decoding="async"
       /></span>
     </div>
-    <p class="product-item__packs">
-      <span>{{ packsLabel() }}</span>
-      <span class="product-item__dots" aria-hidden="true">
-        @for (dot of dots(); track $index) {
-          <i class="product-item__dot"></i>
+    <div class="product-item__bar">
+      <div class="product-item__marks">
+        @for (toggle of marks(); track toggle.mark) {
+          @let toggleId = item.id + ':' + toggle.mark;
+          <button
+            type="button"
+            class="product-item__toggle"
+            [id]="toggleId"
+            [attr.aria-labelledby]="toggleId + ' ' + item.id"
+            [attr.aria-pressed]="toggle.isOn"
+            (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
+          >
+            <app-icon [name]="toggle.icon" [isFilled]="toggle.isOn" /><span
+              class="product-item__sr"
+              >{{ toggle.label }}</span
+            >
+          </button>
         }
-      </span>
-    </p>
+        @if (item.packs > 0 && item.extras.length) {
+          @let extrasLabel = 'catalog.product.useExtras' | translate;
+          @let extrasId = item.id + ':extras';
+          <button
+            type="button"
+            class="product-item__toggle"
+            [id]="extrasId"
+            [title]="extrasLabel"
+            [attr.aria-labelledby]="extrasId + ' ' + item.id"
+            [attr.aria-pressed]="item.hasExtras"
+            (click)="extrasChange.emit(!item.hasExtras)"
+          >
+            <app-icon name="gift" /><span class="product-item__sr">{{ extrasLabel }}</span>
+          </button>
+        }
+      </div>
+      <p class="product-item__packs">
+        <span>{{ packsLabel() }}</span>
+        <span class="product-item__dots" aria-hidden="true">
+          @for (dot of dots(); track $index) {
+            <i class="product-item__dot"></i>
+          }
+        </span>
+      </p>
+    </div>
     <div class="product-item__window">
       <app-picture class="product-item__picture" [sources]="[item.photo, item.image, item.asset]" />
       <button
         #turnFront
         type="button"
-        class="product-item__turn"
+        class="product-item__turn product-item__turn--corner"
         [attr.aria-label]="'catalog.card.showBack' | translate: { name }"
         (click)="flip()"
       >
@@ -154,24 +189,6 @@
         }
       </div>
     </div>
-    <div class="product-item__marks">
-      @for (toggle of marks(); track toggle.mark) {
-        @let toggleId = item.id + ':' + toggle.mark;
-        <button
-          type="button"
-          class="product-item__toggle"
-          [id]="toggleId"
-          [attr.aria-labelledby]="toggleId + ' ' + item.id"
-          [attr.aria-pressed]="toggle.isOn"
-          (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
-        >
-          <app-icon [name]="toggle.icon" [isFilled]="toggle.isOn" /><span
-            class="product-item__sr"
-            >{{ toggle.label }}</span
-          >
-        </button>
-      }
-    </div>
     <p class="product-item__foot">
       <img
         class="product-item__foot-ghost"
@@ -200,16 +217,12 @@
     [inert]="!isFlipped()"
   >
     <div class="product-item__plate">
-      <span class="product-item__name">{{ name }}</span>
-      <button
-        #turnBack
-        type="button"
-        class="product-item__turn product-item__turn--back"
-        [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
-        (click)="flip()"
+      <span
+        class="product-item__name product-item__name--line"
+        [style.--name-length]="name.length"
+        [title]="name"
+        >{{ name }}</span
       >
-        <app-icon name="chevron-left" />
-      </button>
     </div>
     <div
       class="product-item__scroll"
@@ -227,10 +240,18 @@
         [product]="item"
         [isOwn]="isOwn()"
         [isEdited]="isEdited()"
-        (extrasChange)="extrasChange.emit($event)"
         (action)="action.emit($event)"
         (priorityChange)="priorityChange.emit($event)"
       />
     </div>
+    <button
+      #turnBack
+      type="button"
+      class="product-item__turn product-item__turn--corner product-item__turn--back"
+      [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
+      (click)="flip()"
+    >
+      <app-icon name="rotate-cw" />
+    </button>
   </div>
 </div>

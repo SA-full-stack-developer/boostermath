@@ -222,6 +222,10 @@
                   [outcome]="outcome()"
                   [headingLevel]="block.isObtained ? 3 : 2"
                   [addFinding]="row.product.id === firstFindingId()"
+                  [obtainedNotices]="{
+                    on: 'catalog.marks.moved.toEnd',
+                    off: 'catalog.marks.moved.back',
+                  }"
                   (findingsClosed)="firstFindingId.set(null)"
                 />
               </li>

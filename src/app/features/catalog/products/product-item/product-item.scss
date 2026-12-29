@@ -3,7 +3,10 @@
 
 $scale-radius: 0.45rem;
 $tap: var(--control-height);
-$edge: max(4px, 2.5cqw);
+$edge: round(down, max(4px, 2.5cqw), 1px);
+$window-edge: 2px;
+$flip-middle: 0.12s;
+$card-narrow: 13rem;
 
 :host {
   display: block;
@@ -25,7 +28,6 @@ $edge: max(4px, 2.5cqw);
   flex-direction: column;
   min-height: 100%;
   transition: transform 0.65s cubic-bezier(0.3, 0.7, 0.2, 1);
-  transform-style: preserve-3d;
 
   @include mixins.reduced-motion {
     transition: none;
@@ -66,9 +68,14 @@ $edge: max(4px, 2.5cqw);
   border: $edge solid var(--edge-color);
   border-radius: max(6px, 3cqw);
   background: var(--color-surface);
-  backface-visibility: hidden;
   font-size: max(0.7rem, 5.2cqw);
-  transition: box-shadow 0.3s;
+  transition:
+    box-shadow 0.3s,
+    opacity 0s $flip-middle;
+
+  @include mixins.reduced-motion {
+    transition: none;
+  }
 }
 
 :host(:hover) .product-item__face,
@@ -84,6 +91,15 @@ $edge: max(4px, 2.5cqw);
   position: absolute;
   inset: 0;
   transform: rotateY(180deg);
+  opacity: 0;
+}
+
+.product-item__card--flipped .product-item__face--front {
+  opacity: 0;
+}
+
+.product-item__card--flipped .product-item__face--back {
+  opacity: 1;
 }
 
 .product-item__plate {
@@ -136,15 +152,23 @@ $edge: max(4px, 2.5cqw);
   filter: var(--ghost-filter);
 }
 
-.product-item__packs {
-  @include mixins.flex($gap: var(--space-small), $align: center, $justify: flex-end);
+.product-item__bar {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+}
 
+.product-item__packs {
+  @include mixins.stack($gap: 0.15rem);
+
+  flex: 1 1 0;
+  align-items: flex-end;
+  min-width: 0;
   margin: 0;
+  line-height: 1.1;
   color: var(--color-muted);
 }
 
 .product-item__dots {
-  @include mixins.flex($gap: 0.15rem, $align: center);
+  @include mixins.flex($gap: 0.15rem, $align: center, $justify: flex-end, $wrap: true);
 }
 
 .product-item__dot {
@@ -158,7 +182,7 @@ $edge: max(4px, 2.5cqw);
   position: relative;
   flex: none;
   aspect-ratio: 4 / 3;
-  border: max(2px, 1.2cqw) double var(--edge-color);
+  border: $window-edge double var(--edge-color);
   padding: max(1px, 0.9cqw);
   background: var(--color-surface);
 }
@@ -169,28 +193,30 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__turn {
-  position: absolute;
-  right: 1.5cqw;
-  bottom: 1.5cqw;
   display: grid;
   place-items: center;
   width: $tap;
   height: $tap;
   padding: 0;
-  border: 1.5px solid var(--color-control);
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: inherit;
   cursor: pointer;
   outline-offset: -3px;
 }
 
+.product-item__turn--corner {
+  position: absolute;
+  right: calc(-1 * #{$window-edge});
+  bottom: calc(-1 * #{$window-edge});
+  place-items: end;
+  padding: 0.25rem;
+  border: 0;
+  background: linear-gradient(135deg, transparent 59%, var(--edge-color) 59%);
+  color: var(--plate-ink);
+}
+
 .product-item__turn--back {
-  position: static;
-  flex: none;
-  border-color: var(--plate-ink);
-  background: var(--color-surface);
-  color: var(--color-text);
+  right: calc(-1 * #{$edge});
+  bottom: calc(-1 * #{$edge});
+  border-radius: 0 0 max(6px, 3cqw);
 }
 
 .product-item__line {
@@ -203,7 +229,7 @@ $edge: max(4px, 2.5cqw);
 .product-item__offer {
   @include mixins.stack($gap: var(--space-small));
 
-  padding: max(4px, 3cqw);
+  padding: max(4px, 2.2cqw);
   border: max(1px, 0.9cqw) solid var(--color-border);
   border-radius: max(3px, 1.5cqw);
 }
@@ -288,14 +314,14 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__result {
-  @include mixins.flex(
-    $gap: var(--space-small),
-    $align: center,
-    $justify: space-between,
-    $wrap: true
-  );
+  @include mixins.flex($gap: 0.25rem, $align: center, $justify: space-between, $wrap: true);
 
+  font-size: min(0.75rem, 4.3cqw);
   line-height: 1.2;
+
+  @container (max-width: #{$card-narrow}) {
+    font-size: inherit;
+  }
 }
 
 .product-item__verdict,
@@ -305,33 +331,37 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__verdict {
-  --status-tag-size: min(1.125rem, 8.8cqw);
+  --status-tag-size: min(0.8rem, 4.3cqw);
 
   font-weight: var(--font-weight-bold);
+
+  @container (max-width: #{$card-narrow}) {
+    --status-tag-size: min(1.125rem, 8.8cqw);
+  }
 }
 
 .product-item__amount {
   min-width: 0;
-  font-size: 1.4em;
+  font-size: 1.1em;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
 .product-item__hint {
   @include mixins.muted-small;
+
+  font-size: 0.9em;
 }
 
 .product-item__marks {
-  @include mixins.flex($gap: 0.25rem, $justify: center);
-
-  margin-top: auto;
+  @include mixins.flex($gap: 0.25rem);
 }
 
 .product-item__toggle {
   display: grid;
   place-items: center;
-  min-width: $tap;
-  min-height: $tap;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
   padding: 0;
   border: 1px solid var(--color-control);
   border-radius: var(--radius-control);
@@ -354,7 +384,7 @@ $edge: max(4px, 2.5cqw);
 .product-item__foot {
   @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
 
-  margin: var(--space-small) 0 0;
+  margin: auto 0 0;
   padding-top: var(--space-small);
   color: var(--color-muted);
   font-size: max(0.65rem, 4.6cqw);
@@ -366,7 +396,7 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__source {
-  flex: 1 1 auto;
+  flex: 1 1 60%;
   min-width: 0;
   min-height: 24px;
   align-content: center;
@@ -374,7 +404,8 @@ $edge: max(4px, 2.5cqw);
 }
 
 .product-item__date {
-  flex: none;
+  flex: 1 0 100%;
+  text-align: right;
   font-weight: var(--font-weight-semibold);
 }
 
@@ -383,6 +414,7 @@ $edge: max(4px, 2.5cqw);
 
   flex: 1 1 0;
   min-height: 0;
+  margin-bottom: calc(#{$tap} / 2);
   overflow-x: hidden;
   overflow-y: auto;
   cursor: auto;

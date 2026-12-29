@@ -24,6 +24,23 @@
   }
 }
 
+.app__toast {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-medium);
+  pointer-events: none;
+}
+
+.app__toast-text {
+  margin: 0;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
 .app__announcer {
   @include mixins.visually-hidden;
 }

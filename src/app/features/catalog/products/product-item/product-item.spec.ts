@@ -95,6 +95,25 @@ describe('ProductItem', () => {
     expect(faces(fixture)[1].inert).toBe(false);
   });
 
+  it('offers to subtract the extras on the front only with packs and extras', async () => {
+    const fixture = await render();
+    const product = fixture.componentInstance.product();
+    const toggle = () => host(fixture).querySelector<HTMLButtonElement>('[id$=":extras"]');
+    expect(toggle()).toBeNull();
+    const changed = vi.fn();
+    fixture.componentInstance.extrasChange.subscribe(changed);
+    fixture.componentRef.setInput('product', {
+      ...product,
+      extras: [{ description: 'Promo', values: [] }],
+      hasExtras: true,
+    });
+    await fixture.whenStable();
+    expect(toggle()?.getAttribute('aria-pressed')).toBe('true');
+    await click(fixture, toggle() as Element);
+    expect(changed).toHaveBeenCalledExactlyOnceWith(false);
+    expect(faces(fixture)[1].inert).toBe(true);
+  });
+
   it('AC4 gives a verdict word from the PVP, then from the written price, and none when invalid', async () => {
     const fixture = await render();
     expect(status(fixture)).toContain('Compra');

@@ -12,7 +12,7 @@
   [headingLevel]="headingLevel()"
   (extrasChange)="saveExtras($event)"
   (action)="dialog.set($event)"
-  (findingsOpened)="isFindingsOpen.set(true)"
+  (findingsOpened)="openFindings()"
   (markChange)="changeMark($event)"
   (priorityChange)="changePriority($event)"
 />
@@ -23,7 +23,7 @@
       [product]="item"
       [settings]="settings()"
       [findings]="entry.findings"
-      [startAdding]="addFinding()"
+      [startAdding]="addFinding() || isAddingFirst()"
       (findingAction)="changeFinding($event)"
       (closed)="closeFindings()"
     />

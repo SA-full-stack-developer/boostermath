@@ -5,6 +5,8 @@
     "brand": "BoosterMath",
     "shareImageAlt": "Logotipo de BoosterMath junto a su nombre",
     "skipToContent": "Saltar al contenido",
+    "scrollTop": "Ir al principio de la página",
+    "scrollBottom": "Ir al final de la página",
     "done": {
       "saved": "Guardado",
       "deleted": "Borrado",
@@ -712,7 +714,7 @@
       "price": "Precio en tienda (€)",
       "perPack": "{{price}} €/sobre",
       "atPvp": "al PVP",
-      "atShop": "con tu precio",
+      "atShop": "tu precio",
       "percent": "{{percent}} %",
       "overPvp": "sobre el PVP",
       "ask": "Escribe un precio para calcular",
@@ -733,6 +735,7 @@
       "edit": "Editar",
       "delete": "Borrar hallazgo",
       "deleteMessage": "Se borrará el hallazgo de «{{shop}}» a {{price}} €. No se puede deshacer.",
+      "available": "Disponible",
       "unavailable": "No disponible",
       "markAvailable": "Marcar disponible",
       "markUnavailable": "Marcar no disponible",
@@ -744,7 +747,6 @@
       "summary": "Hallazgos · {{count}}",
       "open": "Hallazgos · {{count}} de {{name}}",
       "more": "+ {{count}} más…",
-      "addFirst": "Añadir hallazgo…",
       "unavailableShort": "no disp.",
       "dialogTitle": "Hallazgos · {{name}}"
     },
@@ -862,6 +864,11 @@
       "priority": {
         "label": "Prioridad",
         "error": "Escribe un número entero igual o mayor que 1."
+      },
+      "moved": {
+        "toEnd": "«{{name}}» se ha movido al final, en Obtenidos.",
+        "back": "«{{name}}» ha vuelto a su posición original.",
+        "removed": "«{{name}}» se ha quitado de Obtenidos."
       },
       "obtained": {
         "title": "Obtenidos",

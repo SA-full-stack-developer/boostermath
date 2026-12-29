@@ -35,7 +35,7 @@
       color-mix(in srgb, var(--color-scrim) 25%, transparent),
       color-mix(in srgb, var(--color-scrim) 65%, transparent)
     ),
-    url('/card-back.webp') center / cover;
+    url('/expansion-header.webp') center / cover;
   color: var(--color-on-scrim);
 
   @include mixins.until-small {

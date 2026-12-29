@@ -42,14 +42,14 @@ const data = (...findings: Finding[]): ExpansionData => ({
 });
 
 describe('sortFindings', () => {
-  it('AC1 puts available first and then the cheapest', () => {
+  it('AC1 sorts from the cheapest, available or not', () => {
     const entries = [
       { index: 0, finding: finding({ shop: 'a', price: 5, isAvailable: false }) },
       { index: 1, finding: finding({ shop: 'b', price: 30 }) },
       { index: 2, finding: finding({ shop: 'c', price: 10 }) },
       { index: 3, finding: finding({ shop: 'd', price: 3, isAvailable: false }) },
     ];
-    expect(sortFindings(entries).map((entry) => entry.index)).toEqual([2, 1, 3, 0]);
+    expect(sortFindings(entries).map((entry) => entry.index)).toEqual([3, 0, 2, 1]);
   });
 
   it('keeps the order of equal prices and does not mutate', () => {

@@ -19,7 +19,6 @@ export class ProductBack {
   readonly product = input.required<ProductRow['product']>();
   readonly isOwn = input(false);
   readonly isEdited = input(false);
-  readonly extrasChange = output<boolean>();
   readonly action = output<ProductAction>();
   readonly priorityChange = output<PriorityChange>();
 
@@ -70,10 +69,4 @@ export class ProductBack {
       },
     ] as const;
   });
-
-  protected toggleExtras(box: HTMLInputElement) {
-    const wanted = box.checked;
-    box.checked = this.product().hasExtras;
-    this.extrasChange.emit(wanted);
-  }
 }

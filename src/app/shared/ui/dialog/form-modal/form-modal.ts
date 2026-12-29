@@ -25,8 +25,13 @@ const CONTROLS =
   imports: [CloseButton],
   templateUrl: './form-modal.html',
   styleUrl: './form-modal.scss',
+  host: {
+    '(pointerdown)': 'press($event)',
+    '(click)': 'dismiss($event)',
+  },
 })
 export class FormModal {
+  private _isPressedOutside = false;
   readonly heading = input.required<string>();
   readonly isHero = input(false);
   readonly closed = output();
@@ -109,6 +114,22 @@ export class FormModal {
     )?.querySelector<HTMLElement>(CONTROLS);
     if (control) this._modality.focus(control);
     else this._pageFocus.focusTitle();
+  }
+
+  protected press(event: MouseEvent) {
+    this._isPressedOutside = this._isOutside(event);
+  }
+
+  protected dismiss(event: MouseEvent) {
+    if (this._isPressedOutside && this._isOutside(event)) this.closed.emit();
+    this._isPressedOutside = false;
+  }
+
+  private _isOutside({ target, clientX, clientY }: MouseEvent) {
+    const dialog = this._dialog().nativeElement;
+    if (target !== dialog) return false;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    return clientX < left || clientX > right || clientY < top || clientY > bottom;
   }
 
   protected cancel(event: Event) {

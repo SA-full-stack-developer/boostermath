@@ -16,3 +16,7 @@
 .icon--filled {
   fill: currentcolor;
 }
+
+.icon--filled .icon__line {
+  stroke: var(--color-on-swatch);
+}

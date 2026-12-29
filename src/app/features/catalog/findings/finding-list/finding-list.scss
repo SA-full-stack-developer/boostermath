@@ -14,60 +14,71 @@
 
 .finding-list__items {
   @include mixins.plain-list;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+  column-gap: var(--space-small);
 }
 
 .finding-list__item {
-  @include mixins.flex(
-    $gap: var(--space-small) var(--space-medium),
-    $justify: space-between,
-    $wrap: true
-  );
-
-  padding-block: var(--space-compact);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding-block: var(--space-small);
   border-bottom: variables.$border-line;
 }
 
+.finding-list__form,
+.finding-list__history {
+  grid-column: 1 / -1;
+}
+
 .finding-list__form {
-  flex: 1 1 100%;
   margin-block: var(--space-small);
 }
 
 .finding-list__main {
-  flex: 1 1 12rem;
   min-width: 0;
 }
 
+.finding-list__status,
 .finding-list__line,
 .finding-list__trend,
-.finding-list__notes,
-.finding-list__offer {
+.finding-list__notes {
   margin: 0;
 }
 
-.finding-list__shop {
-  margin-inline-end: var(--space-small);
-  font-weight: var(--font-weight-semibold);
-  overflow-wrap: anywhere;
+.finding-list__status {
+  color: var(--color-ok);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
 }
 
-.finding-list__new-tab {
+.finding-list__status--ko {
+  color: var(--color-ko);
+}
+
+.finding-list__shop {
+  display: block;
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.finding-list__new-tab,
+.finding-list__action-label {
   @include mixins.visually-hidden;
 }
 
 .finding-list__fact {
-  color: var(--color-muted);
-
   @include mixins.separated;
 }
 
-.finding-list__fact--unavailable {
-  color: var(--color-ko);
-  font-weight: var(--font-weight-bold);
-}
-
+.finding-list__line,
 .finding-list__trend,
-.finding-list__notes,
-.finding-list__hint {
+.finding-list__notes {
   @include mixins.muted-small;
 }
 
@@ -75,23 +86,18 @@
   overflow-wrap: anywhere;
 }
 
-.finding-list__offer {
-  text-align: right;
-}
-
-.finding-list__price,
-.finding-list__verdict,
-.finding-list__hint {
-  display: block;
-}
-
 .finding-list__price {
+  grid-column: 2;
+  justify-self: end;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.finding-list__history {
-  flex: 1 1 100%;
+.finding-list__verdict {
+  --status-tag-size: var(--font-size-small);
+
+  grid-column: 3;
+  justify-self: start;
 }
 
 .finding-list__past {
@@ -103,7 +109,47 @@
 }
 
 .finding-list__actions {
-  @include mixins.wrap-row;
+  @include mixins.flex($gap: 0.25rem);
 
-  flex: 1 1 100%;
+  position: relative;
+  grid-column: 4;
+}
+
+.finding-list__action {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0;
+}
+
+.finding-list__add {
+  @include mixins.flex($gap: var(--space-small), $align: center, $justify: center);
+
+  width: 100%;
+  margin-top: var(--space-compact);
+}
+
+@include mixins.until-small {
+  .finding-list__items {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .finding-list__main {
+    grid-column: 1 / -1;
+  }
+
+  .finding-list__price {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .finding-list__verdict {
+    grid-column: 2;
+  }
+
+  .finding-list__actions {
+    grid-column: 3;
+  }
 }

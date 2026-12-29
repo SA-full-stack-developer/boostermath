@@ -241,6 +241,35 @@ describe('FormModal', () => {
     });
   });
 
+  it('AC17 closes only when the press and the click both land outside the box', async () => {
+    const { fixture, dialog } = await render();
+    const box = dialog() as HTMLDialogElement;
+    box.getBoundingClientRect = () => new DOMRect(100, 100, 200, 200);
+    const pointer = (type: string, clientX: number, clientY: number, target: Element = box) =>
+      target.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX, clientY }));
+    const content = box.querySelector('input') as HTMLInputElement;
+    pointer('pointerdown', 150, 150);
+    pointer('click', 10, 10);
+    pointer('pointerdown', 10, 10);
+    pointer('click', 150, 150);
+    pointer('pointerdown', 10, 10, content);
+    pointer('click', 10, 10, content);
+    await fixture.whenStable();
+    expect(dialog()).not.toBeNull();
+    for (const [x, y] of [
+      [99, 150],
+      [301, 150],
+      [150, 99],
+      [150, 301],
+    ]) {
+      if (!dialog()) break;
+      pointer('pointerdown', x, y);
+      pointer('click', x, y);
+    }
+    await fixture.whenStable();
+    expect(dialog()).toBeNull();
+  });
+
   describe('with a visual viewport', () => {
     class FakeViewport extends EventTarget {
       height = 740;

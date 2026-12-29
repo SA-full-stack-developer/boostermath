@@ -8,12 +8,13 @@ import { ThemeService } from '@core/theme/theme.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { PageFocus } from '@shared/services/page-focus/page-focus';
+import { ScrollArrows } from './shell/scroll-arrows/scroll-arrows';
 import { SiteFooter } from './shell/site-footer/site-footer';
 import { SiteHeader } from './shell/site-header/site-header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteFooter, SiteHeader, TranslatePipe],
+  imports: [RouterOutlet, ScrollArrows, SiteFooter, SiteHeader, TranslatePipe],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -27,6 +27,9 @@
               [outcome]="outcome"
               [origin]="card.origin"
               [headingLevel]="section.heading ? 3 : 2"
+              [obtainedNotices]="
+                kind() === 'obtained' ? { off: 'catalog.marks.moved.removed' } : null
+              "
             />
           </li>
         }

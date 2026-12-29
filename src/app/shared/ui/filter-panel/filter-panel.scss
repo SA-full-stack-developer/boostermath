@@ -113,9 +113,21 @@
 }
 
 .filter-panel__options {
-  @include mixins.wrap-row;
+  @include mixins.flex($gap: 0.375rem, $wrap: true);
 
   padding-block: var(--space-small) var(--space-medium);
+}
+
+.filter-panel__chip {
+  min-height: 2rem;
+  padding: 0 var(--space-compact);
+  border-radius: 2rem;
+  font-size: var(--font-size-small);
+}
+
+.filter-panel__tick {
+  margin-inline-end: 0.25rem;
+  vertical-align: middle;
 }
 
 .filter-panel__footer {

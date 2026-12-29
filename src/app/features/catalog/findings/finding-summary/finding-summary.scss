@@ -5,8 +5,10 @@
 }
 
 .finding-summary {
-  @include mixins.stack($gap: 0.25rem);
-
+  display: grid;
+  grid-template-columns: minmax(3rem, 1fr) repeat(3, auto);
+  row-gap: 0.25rem;
+  align-content: start;
   position: relative;
   min-height: var(--control-height);
   padding: var(--space-small);
@@ -16,9 +18,22 @@
   cursor: pointer;
 }
 
+.finding-summary--empty {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: auto;
+}
+
+.finding-summary__add {
+  grid-column: 1 / -1;
+}
+
 .finding-summary__open {
   @include mixins.stack($gap: 0.25rem);
 
+  grid-column: 1 / -1;
   min-height: var(--control-height);
   margin: calc(-1 * var(--space-small)) calc(-1 * var(--space-small)) 0;
   padding: var(--space-small);
@@ -51,18 +66,38 @@
 }
 
 .finding-summary__line {
-  @include mixins.flex($gap: 0 var(--space-small), $align: baseline, $wrap: true);
-
-  min-width: 0;
-  font-size: var(--font-size-small);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
   white-space: nowrap;
 }
 
 .finding-summary__shop {
-  flex: 1 1 5rem;
-  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.finding-summary__price,
+.finding-summary__note,
+.finding-summary__verdict {
+  margin-inline-start: var(--space-small);
+}
+
+.finding-summary__price {
+  grid-column: 2;
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.finding-summary__note {
+  display: flex;
+  grid-column: 3;
+  align-self: center;
+}
+
+.finding-summary__verdict {
+  grid-column: 4;
 }
 
 .finding-summary__verdict {
@@ -86,8 +121,12 @@
   color: var(--color-muted);
 }
 
+.finding-summary__sr {
+  @include mixins.visually-hidden;
+}
+
 .finding-summary__more {
+  grid-column: 1 / -1;
   color: var(--color-brand-text);
-  font-size: var(--font-size-small);
   font-weight: var(--font-weight-bold);
 }

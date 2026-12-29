@@ -9,6 +9,7 @@ import { LanguageService } from '@core/i18n/language.service';
 import { translateKey } from '@core/i18n/translate-key';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
+import { Icon } from '@shared/ui/icon/icon';
 import { FindingEntry } from '../finding-list/finding-list';
 
 const VISIBLE_LINES = 4;
@@ -20,7 +21,7 @@ const VERDICT_KEYS = {
 
 @Component({
   selector: 'app-finding-summary',
-  imports: [AmountPipe, TranslatePipe],
+  imports: [AmountPipe, Icon, TranslatePipe],
   templateUrl: './finding-summary.html',
   styleUrl: './finding-summary.scss',
 })
@@ -36,7 +37,8 @@ export class FindingSummary {
     const product = this.product();
     const settings = this.settings();
     const dictionary = this._dictionary();
-    return this.findings()
+    return [...this.findings()]
+      .sort((a, b) => Number(b.finding.isAvailable) - Number(a.finding.isAvailable))
       .slice(0, VISIBLE_LINES)
       .map(({ index, finding }) => {
         const verdict = verdictOf(evaluateWrittenPrice(product, settings, finding.price));

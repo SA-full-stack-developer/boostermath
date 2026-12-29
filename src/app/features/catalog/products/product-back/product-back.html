@@ -27,18 +27,6 @@
         }
       </ul>
     }
-    @if (item.packs > 0) {
-      <label class="product-back__use">
-        <input
-          #box
-          class="product-back__checkbox"
-          type="checkbox"
-          [checked]="item.hasExtras"
-          (change)="toggleExtras(box)"
-        />
-        {{ 'catalog.product.useExtras' | translate }}
-      </label>
-    }
   } @else {
     <p class="product-back__line">{{ 'catalog.product.onlyPacks' | translate }}</p>
   }

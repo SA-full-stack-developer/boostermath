@@ -148,8 +148,7 @@ a.button {
   --button-glow: var(--color-ko);
 
   border-color: var(--color-ko);
-  background: var(--color-ko);
-  color: var(--color-background);
+  color: var(--color-ko);
 }
 
 .button[aria-pressed='true'],

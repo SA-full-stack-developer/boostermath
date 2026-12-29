@@ -1,30 +1,37 @@
 @let item = product();
 @let count = findings().length;
-<div class="finding-summary">
+<div class="finding-summary" [class.finding-summary--empty]="!count">
   <button
     type="button"
-    class="finding-summary__open"
+    [class.finding-summary__open]="count"
+    [class.finding-summary__add]="!count"
+    [class.button]="!count"
     [attr.aria-label]="
       count ? ('catalog.finding.open' | translate: { count, name: item.name }) : null
     "
     [attr.aria-describedby]="describedBy()"
     (click)="opened.emit()"
   >
-    <span class="finding-summary__heading">{{
-      'catalog.finding.summary' | translate: { count }
-    }}</span>
-    @if (count === 0) {
-      <span class="finding-summary__more">{{ 'catalog.finding.addFirst' | translate }}</span>
+    @if (count) {
+      <span class="finding-summary__heading">{{
+        'catalog.finding.summary' | translate: { count }
+      }}</span>
+    } @else {
+      {{ 'catalog.finding.add' | translate }}
     }
   </button>
   @for (line of lines(); track line.id) {
     <span class="finding-summary__line" aria-hidden="true" [id]="line.id">
       <span class="finding-summary__shop">{{ line.shop }}</span>
-      <b>{{ line.price | appAmount }} {{ 'common.euro' | translate }}</b>
+      <b class="finding-summary__price"
+        >{{ line.price | appAmount }} {{ 'common.euro' | translate }}</b
+      >
       @if (!line.isAvailable) {
-        <span class="finding-summary__note">{{
-          'catalog.finding.unavailableShort' | translate
-        }}</span>
+        <span class="finding-summary__note" [title]="'catalog.finding.unavailable' | translate">
+          <app-icon name="ban" /><span class="finding-summary__sr">{{
+            'catalog.finding.unavailableShort' | translate
+          }}</span>
+        </span>
       }
       @if (line.verdict && line.verdictText) {
         <span

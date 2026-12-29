@@ -67,4 +67,14 @@ describe('Announcer', () => {
     expect(announcer.message()).toBe('Oculto');
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  it('shows a visible notice with the product name and hides it after one second', () => {
+    const { announcer } = setup();
+    announcer.notify('missing {{name}}', 'Box $&');
+    expect(announcer.notice()).toBe('missing Box $&');
+    vi.advanceTimersByTime(999);
+    expect(announcer.notice()).not.toBe('');
+    vi.advanceTimersByTime(1);
+    expect(announcer.notice()).toBe('');
+  });
 });
