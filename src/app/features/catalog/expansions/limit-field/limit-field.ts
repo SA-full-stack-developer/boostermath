@@ -2,10 +2,11 @@ import { Component, computed, input, linkedSignal, output, signal } from '@angul
 import { formatAmount, parsePrice } from '@core/domain/pricing/price-format';
 import { keptText } from '@core/utils/kept-text';
 import { TranslatePipe } from '@ngx-translate/core';
+import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 
 @Component({
   selector: 'app-limit-field',
-  imports: [TranslatePipe],
+  imports: [NumericInput, TranslatePipe],
   templateUrl: './limit-field.html',
   styleUrl: './limit-field.scss',
 })

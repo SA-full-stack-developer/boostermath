@@ -28,10 +28,6 @@ $card-narrow: 13rem;
   flex-direction: column;
   min-height: 100%;
   transition: transform 0.65s cubic-bezier(0.3, 0.7, 0.2, 1);
-
-  @include mixins.reduced-motion {
-    transition: none;
-  }
 }
 
 .product-item__card--ok {
@@ -72,10 +68,6 @@ $card-narrow: 13rem;
   transition:
     box-shadow 0.3s,
     opacity 0s $flip-middle;
-
-  @include mixins.reduced-motion {
-    transition: none;
-  }
 }
 
 :host(:hover) .product-item__face,
@@ -316,12 +308,22 @@ $card-narrow: 13rem;
 .product-item__result {
   @include mixins.flex($gap: 0.25rem, $align: center, $justify: space-between, $wrap: true);
 
+  position: relative;
   font-size: min(0.75rem, 4.3cqw);
   line-height: 1.2;
 
   @container (max-width: #{$card-narrow}) {
     font-size: inherit;
   }
+}
+
+.product-item__rings {
+  position: absolute;
+  top: 50%;
+  left: 2rem;
+  translate: -50% -50%;
+
+  --rings-size: 6rem;
 }
 
 .product-item__verdict,

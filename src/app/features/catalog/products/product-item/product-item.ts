@@ -30,6 +30,7 @@ import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { InputModality } from '@shared/services/input-modality/input-modality';
 import { Icon } from '@shared/ui/icon/icon';
 import { Picture } from '@shared/ui/picture/picture';
+import { Rings } from '@shared/ui/rings/rings';
 import { StatusTag } from '@shared/ui/status-tag/status-tag';
 import { FindingEntry } from '../../findings/finding-list/finding-list';
 import { FindingSummary } from '../../findings/finding-summary/finding-summary';
@@ -44,6 +45,7 @@ const MARKS = [
 ] as const;
 const CONTROLS = 'button, a, input, select, textarea, label, summary, [role="button"]';
 const SCROLL_REGION = '[role="region"]';
+import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 const MAX_DOTS = 12;
 
 @Component({
@@ -53,9 +55,11 @@ const MAX_DOTS = 12;
     DayPipe,
     FindingSummary,
     Icon,
+    NumericInput,
     PercentPipe,
     Picture,
     ProductBack,
+    Rings,
     RouterLink,
     StatusTag,
     TranslatePipe,

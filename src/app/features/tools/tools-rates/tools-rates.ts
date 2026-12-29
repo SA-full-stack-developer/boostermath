@@ -9,10 +9,11 @@ import { FieldError } from '@shared/ui/form/field-error/field-error';
 import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice';
 import { ToolsEditor } from '../tools-editor';
 import { rateRules } from '../tools.types';
+import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 
 @Component({
   selector: 'app-tools-rates',
-  imports: [FieldError, FormField, SaveNotice, TranslatePipe],
+  imports: [FieldError, FormField, NumericInput, SaveNotice, TranslatePipe],
   templateUrl: './tools-rates.html',
   styleUrl: './tools-rates.scss',
 })

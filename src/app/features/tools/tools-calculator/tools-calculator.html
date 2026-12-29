@@ -15,8 +15,16 @@
     {{ limits.max | appAmount }} {{ 'common.euro' | translate }}
   </p>
   <div class="form-row">
-    <app-text-field [label]="'tools.calculator.packs' | translate" [formField]="entry.packs" />
-    <app-text-field [label]="'tools.calculator.price' | translate" [formField]="entry.price" />
+    <app-text-field
+      [label]="'tools.calculator.packs' | translate"
+      numeric="integer"
+      [formField]="entry.packs"
+    />
+    <app-text-field
+      [label]="'tools.calculator.price' | translate"
+      numeric="decimal"
+      [formField]="entry.price"
+    />
   </div>
   <p class="tools-calculator__result tools-calculator__result--verdict" role="status">
     @let calculation = editor.calculation();
@@ -42,7 +50,11 @@
   <div class="tools-calculator__card form-stack">
     <h3 class="tools-calculator__title">{{ 'tools.converter.heading' | translate }}</h3>
     <div class="form-row">
-      <app-text-field [label]="'tools.converter.amount' | translate" [formField]="entry.amount" />
+      <app-text-field
+        [label]="'tools.converter.amount' | translate"
+        numeric="decimal"
+        [formField]="entry.amount"
+      />
       <app-select-field
         [label]="'tools.converter.currency' | translate"
         [options]="currencies"

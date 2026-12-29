@@ -32,6 +32,7 @@ import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { ResetDialog } from '@shared/ui/dialog/reset-dialog/reset-dialog';
 import { Icon } from '@shared/ui/icon/icon';
 import { Picture } from '@shared/ui/picture/picture';
+import { Rings } from '@shared/ui/rings/rings';
 import { CatalogEditor } from '../../shared/catalog-editor';
 import { injectExpansionBackup } from '../expansion-backup';
 import { heldWhileModalOpen } from '../../shared/held-while-modal-open';
@@ -63,6 +64,7 @@ const DEAL_TIMEOUT = 2000;
     ListFocus,
     NgTemplateOutlet,
     Picture,
+    Rings,
     ProductEditForm,
     ProductFilter,
     ProductPanel,

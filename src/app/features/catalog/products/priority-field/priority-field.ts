@@ -2,6 +2,7 @@ import { Component, inject, input, linkedSignal, output } from '@angular/core';
 import { readPriority } from '@core/data/product/marks';
 import { FieldError } from '@shared/ui/form/field-error/field-error';
 import { InputModality } from '@shared/services/input-modality/input-modality';
+import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 
 export interface PriorityChange {
   value: number | null;
@@ -10,7 +11,7 @@ export interface PriorityChange {
 
 @Component({
   selector: 'app-priority-field',
-  imports: [FieldError],
+  imports: [FieldError, NumericInput],
   templateUrl: './priority-field.html',
   host: {
     '(document:pointerdown)': 'press()',

@@ -204,8 +204,8 @@
   "notFound": {
     "page": {
       "title": "Page not found",
-      "message": "The address you are looking for does not exist.",
-      "homeLink": "Go to the home page"
+      "message": "The portal leads nowhere.",
+      "homeLink": "Back to home"
     },
     "meta": {
       "title": "Page not found | BoosterMath"

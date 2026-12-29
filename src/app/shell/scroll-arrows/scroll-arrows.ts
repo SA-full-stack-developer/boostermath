@@ -1,6 +1,5 @@
 import { Component, DOCUMENT, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MotionService } from '@core/motion/motion.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Icon } from '@shared/ui/icon/icon';
 import { fromEvent, merge } from 'rxjs';
@@ -13,7 +12,6 @@ import { fromEvent, merge } from 'rxjs';
 })
 export class ScrollArrows {
   private readonly _document = inject(DOCUMENT);
-  private readonly _motion = inject(MotionService);
   private readonly _destroyRef = inject(DestroyRef);
 
   protected readonly isScrollable = signal(false);
@@ -33,10 +31,7 @@ export class ScrollArrows {
   }
 
   private _scrollTo(top: number) {
-    this._document.defaultView?.scrollTo({
-      top,
-      behavior: this._motion.isReduced() ? 'instant' : 'smooth',
-    });
+    this._document.defaultView?.scrollTo({ top, behavior: 'smooth' });
   }
 
   private _watch() {

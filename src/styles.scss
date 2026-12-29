@@ -104,6 +104,10 @@ select {
     calc(100% - 0.65rem) 50%;
   background-repeat: no-repeat;
   background-size: 0.35rem 0.35rem;
+
+  &:enabled {
+    cursor: pointer;
+  }
 }
 
 textarea {
@@ -353,12 +357,6 @@ a.button {
 .notice--error {
   border-color: var(--color-ko);
   background: var(--color-ko-soft);
-}
-
-:root[data-motion='reduced']::view-transition-group(*),
-:root[data-motion='reduced']::view-transition-old(*),
-:root[data-motion='reduced']::view-transition-new(*) {
-  animation: none;
 }
 
 :focus-visible {

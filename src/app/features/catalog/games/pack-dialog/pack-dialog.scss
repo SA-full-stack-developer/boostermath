@@ -67,6 +67,16 @@ $deal-duration: variables.$pack-cut-duration + variables.$pack-hold-duration;
   pointer-events: none;
 }
 
+.pack-dialog__rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+
+  --rings-size: calc(#{variables.$pack-dialog-width} * 1.6);
+  --rings-color: var(--color-glow);
+}
+
 .pack-dialog__half--top {
   clip-path: polygon(0 0, 100% 0, 100% var(--cut-end), 0 var(--cut-start));
 }

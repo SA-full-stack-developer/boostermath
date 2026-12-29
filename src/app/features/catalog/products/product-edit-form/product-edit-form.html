@@ -47,11 +47,13 @@
         <app-text-field
           [isTile]="true"
           [label]="'catalog.edit.product.packs' | translate"
+          numeric="integer"
           [formField]="entry.packs"
         />
         <app-text-field
           [isTile]="true"
           [label]="'catalog.edit.product.pvpAmount' | translate"
+          numeric="decimal"
           [formField]="entry.pvpAmount"
         />
         <app-select-field

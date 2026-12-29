@@ -114,6 +114,23 @@ describe('ProductItem', () => {
     expect(faces(fixture)[1].inert).toBe(true);
   });
 
+  it('pulses the rings only when the written price is a buy', async () => {
+    const fixture = await render();
+    const pulse = () => host(fixture).querySelector('app-rings');
+    expect(pulse()).toBeNull();
+
+    await type(fixture, '20');
+    const first = pulse();
+    expect(first).not.toBeNull();
+
+    await type(fixture, '21');
+    expect(pulse()).not.toBeNull();
+    expect(pulse()).not.toBe(first);
+
+    await type(fixture, '500');
+    expect(pulse()).toBeNull();
+  });
+
   it('AC4 gives a verdict word from the PVP, then from the written price, and none when invalid', async () => {
     const fixture = await render();
     expect(status(fixture)).toContain('Compra');

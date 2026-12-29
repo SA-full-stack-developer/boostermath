@@ -1,6 +1,7 @@
 import { Component, input, linkedSignal, output } from '@angular/core';
 import { formatAmount, parsePrice } from '@core/domain/pricing/price-format';
 import { TranslatePipe } from '@ngx-translate/core';
+import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 
 interface Range {
   readonly min?: number;
@@ -11,7 +12,7 @@ type Side = keyof Range;
 
 @Component({
   selector: 'app-range-filter',
-  imports: [TranslatePipe],
+  imports: [NumericInput, TranslatePipe],
   templateUrl: './range-filter.html',
   styleUrl: './range-filter.scss',
 })

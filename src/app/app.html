@@ -36,7 +36,10 @@
     </p>
   }
   @if (catalog.isLoading()) {
-    <p class="app__loading">{{ 'common.loading' | translate }}</p>
+    <div class="app__loading">
+      <app-rings class="app__rings" />
+      <p class="app__loading-text">{{ 'common.loading' | translate }}</p>
+    </div>
   }
 </div>
 <router-outlet />
@@ -44,7 +47,9 @@
 <app-scroll-arrows />
 <div class="app__toast" role="status">
   @if (announcer.notice(); as notice) {
-    <p class="notice notice--success app__toast-text">{{ notice }}</p>
+    <p class="notice notice--success app__toast-text">
+      <app-rings class="app__toast-rings" variant="lock" />{{ notice }}
+    </p>
   }
 </div>
 <div class="app__announcer" role="status">{{ announcer.message() }}</div>

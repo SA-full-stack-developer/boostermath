@@ -100,12 +100,6 @@
   }
 }
 
-@mixin reduced-motion {
-  :host-context([data-motion='reduced']) & {
-    @content;
-  }
-}
-
 @mixin until-small {
   @media (width < variables.$breakpoint-small) {
     @content;
@@ -164,10 +158,6 @@
     transition:
       top 0.2s,
       font-size 0.2s;
-
-    @include reduced-motion {
-      transition: none;
-    }
   }
 
   #{$control} {

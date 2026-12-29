@@ -1,6 +1,8 @@
 <section class="empty-state" aria-labelledby="empty-state-title">
   <div class="empty-state__pack">
-    <img src="/brand-ghost.webp" width="44" height="64" alt="" decoding="async" />
+    <app-rings class="empty-state__rings" variant="radar">
+      <app-mascot mood="asleep" />
+    </app-rings>
     <h2 class="empty-state__title" id="empty-state-title">
       {{ 'common.empty.title' | translate }}
     </h2>

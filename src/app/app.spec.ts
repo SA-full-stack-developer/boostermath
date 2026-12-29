@@ -192,22 +192,22 @@ describe('App', () => {
       path: '/nope',
       stored: 'es',
       heading: 'Página no encontrada',
-      message: 'La dirección que buscas no existe.',
-      link: 'Ir a la portada',
+      message: 'El portal no lleva a ningún sitio.',
+      link: 'Volver al inicio',
     },
     {
       path: '/nope',
       stored: 'en',
       heading: 'Page not found',
-      message: 'The address you are looking for does not exist.',
-      link: 'Go to the home page',
+      message: 'The portal leads nowhere.',
+      link: 'Back to home',
     },
     {
       path: '/en',
       stored: 'es',
       heading: 'Página no encontrada',
-      message: 'La dirección que buscas no existe.',
-      link: 'Ir a la portada',
+      message: 'El portal no lleva a ningún sitio.',
+      link: 'Volver al inicio',
     },
   ])('warns about the unknown address $path in $stored', async (page) => {
     await start(page.path, page.stored);

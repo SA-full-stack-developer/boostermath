@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { MotionService } from '@core/motion/motion.service';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ScrollArrows } from './scroll-arrows';
 
@@ -77,15 +76,6 @@ describe('ScrollArrows', () => {
 
     expect(window.scrollTo).toHaveBeenNthCalledWith(1, { top: 0, behavior: 'smooth' });
     expect(window.scrollTo).toHaveBeenNthCalledWith(2, { top: PAGE, behavior: 'smooth' });
-  });
-
-  it('jumps without animation when motion is reduced', async () => {
-    const { buttons } = await render();
-    TestBed.inject(MotionService).use(true);
-
-    buttons()[1].click();
-
-    expect(window.scrollTo).toHaveBeenCalledWith({ top: PAGE, behavior: 'instant' });
   });
 
   it('stops observing when destroyed', async () => {

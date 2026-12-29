@@ -35,6 +35,12 @@
   pointer-events: none;
 }
 
+.app__toast-rings {
+  margin: 0 auto var(--space-small);
+
+  --rings-size: 4rem;
+}
+
 .app__toast-text {
   margin: 0;
   box-shadow: var(--shadow);
@@ -72,12 +78,22 @@
 
 .app__loading {
   position: fixed;
-  inset: 0 0 auto;
-  margin: 0;
-  padding: var(--space-small) var(--space-medium);
-  background: var(--color-surface);
-  text-align: center;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
   animation: appear 0s 0.4s both;
+}
+
+.app__rings {
+  --rings-size: 9rem;
+}
+
+.app__loading-text {
+  font-weight: var(--font-weight-bold);
 }
 
 @keyframes appear {

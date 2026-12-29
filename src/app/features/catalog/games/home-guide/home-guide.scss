@@ -40,10 +40,6 @@
   order: 2;
   color: var(--color-brand-text);
   transition: transform 0.3s;
-
-  @include mixins.reduced-motion {
-    transition: none;
-  }
 }
 
 .home-guide__chevron {
@@ -68,10 +64,6 @@
   transition:
     grid-template-rows 0.3s,
     visibility 0.3s;
-
-  @include mixins.reduced-motion {
-    transition: none;
-  }
 }
 
 .home-guide__steps {

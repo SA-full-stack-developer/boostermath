@@ -204,8 +204,8 @@
   "notFound": {
     "page": {
       "title": "Página no encontrada",
-      "message": "La dirección que buscas no existe.",
-      "homeLink": "Ir a la portada"
+      "message": "El portal no lleva a ningún sitio.",
+      "homeLink": "Volver al inicio"
     },
     "meta": {
       "title": "Página no encontrada | BoosterMath"

@@ -1,6 +1,7 @@
 <main class="page--cards" [inert]="isLeaving()">
   @if (view(); as expansion) {
     <div class="expansion-page__heading">
+      <app-rings class="expansion-page__rings" variant="gear" [slowness]="5" />
       @if (expansion.logo) {
         <app-picture class="expansion-page__logo" [sources]="[expansion.logo]" />
       }

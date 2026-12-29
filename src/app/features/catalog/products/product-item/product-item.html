@@ -116,7 +116,7 @@
           #field
           class="product-item__price-input"
           type="text"
-          inputmode="decimal"
+          appNumericInput="decimal"
           autocomplete="off"
           [value]="text()"
           [attr.aria-labelledby]="item.id + ':label ' + item.id"
@@ -151,6 +151,11 @@
       }
       <div class="product-item__result" role="status" [id]="item.id + ':result'">
         @if (tone(); as verdict) {
+          @if (verdict === 'ok' && text()) {
+            @for (price of [text()]; track price) {
+              <app-rings class="product-item__rings" variant="pulse" />
+            }
+          }
           <app-status-tag class="product-item__verdict" [verdict]="verdict" />
         }
         @switch (offer.kind) {
