@@ -226,6 +226,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Analyze — visual-review-text (5c)](sdd/verifications/visual-review-text-analyze-2026-12-23.md) | Lectura cruzada de constitución, spec 5c-1..11, plan y tareas T001–T019 con ADR-073 y el código real; comprobaciones en Chromium sobre el prototipo del plan. |
 | [Spec — Revisión de código de la migración](sdd/specs/revision-codigo.md) | Revisión pedida por la persona sobre el código ya hecho: estructura por temas, sin código repetido, tests donde hay lógica propia y arquitectura escrita como el código. |
 | [Spec — PWA y entrega](sdd/specs/pwa-release.md) | Instalar, usar sin conexión, actualizar y publicar la nueva app |
+| [Plan — PWA y entrega](sdd/plans/pwa-release.md) | Service worker oficial, datos frescos, botón Instalar y publicación manual, en cinco entregas (ADR-088, ADR-089) |
 | [Plan — Comprobaciones versionadas del paquete inicial](sdd/plans/bundle-checks.md) | Pasar a O3, a un test unitario y a un job nuevo de CI las comprobaciones de peso, de módulos y de hidratación que hoy son scripts sueltos. |
 | [P1 - Arreglos del arnes](ftd/harness-p1-fixes.md) | P1 - Arreglos del arnes |
 | [P2 - Trazabilidad AC-test](ftd/harness-p2-trazabilidad.md) | P2 - Trazabilidad AC-test |
