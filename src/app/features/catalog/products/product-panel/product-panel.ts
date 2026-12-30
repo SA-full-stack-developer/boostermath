@@ -92,10 +92,11 @@ export class ProductPanel {
     const data = this._userData.expansion(this.expansion().id);
     const { products } = data.value();
     const { id } = this.row().product;
-    data.save({
+    const result = data.save({
       ...data.value(),
       products: { ...products, [id]: { ...products[id], hasExtras } },
     });
+    this.outcome().settle(result === 'invalid' ? 'failed' : result);
   }
 
   protected changeMark({ mark, isOn }: { mark: Mark; isOn: boolean }) {
