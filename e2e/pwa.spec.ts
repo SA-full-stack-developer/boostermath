@@ -7,6 +7,21 @@ import { cutNetwork, offlineFiles, test, waitForOfflineReady } from './support/p
 
 const EXPANSION = /\/juegos\/pokemon\/30-aniversario\/?$/;
 const PRODUCT = 'ETB 9 sobres';
+const LOOK = [
+  '/favicon.ico',
+  '/fonts/barlow-condensed-800.woff2',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/logo-header-1x.png',
+  '/logo-header-2x.png',
+  '/booster.webp',
+  '/card-back.webp',
+  '/brand-ghost.webp',
+  '/brand-ghost-angry.webp',
+  '/brand-ghost-asleep.webp',
+  '/brand-ghost-surprised.webp',
+  '/brand-ghost-wink.webp',
+];
 
 const visitOnce = async (page: Page) => {
   await page.goto('/');
@@ -78,6 +93,30 @@ test('[pwa-release] AC3 shows a cover of the first visit without network', async
   await cover.scrollIntoViewIfNeeded();
   await expect(cover).toHaveJSProperty('complete', true);
   await expect(cover).not.toHaveJSProperty('naturalWidth', 0);
+});
+
+test('[pwa-release] AC2 AC3 serves its font, logo, pictures and icons without network', async ({
+  page,
+  context,
+  server,
+}) => {
+  await visitOnce(page);
+  const session = await context.newCDPSession(page);
+  await session.send('Network.clearBrowserCache');
+  await cutNetwork(context, server);
+  await page.reload();
+  const missing = await page.evaluate(async (files) => {
+    const served = await Promise.all(
+      files.map((file) =>
+        fetch(file).then(
+          (response) => response.ok,
+          () => false,
+        ),
+      ),
+    );
+    return files.filter((_, index) => !served[index]);
+  }, LOOK);
+  expect(missing).toEqual([]);
 });
 
 test('[pwa-release] AC3 opens an unvisited expansion with its prices without network', async ({

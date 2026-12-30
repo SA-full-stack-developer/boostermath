@@ -1558,9 +1558,9 @@ actualizado: 2026-12-30
 
 **Contexto:** El usuario publica siempre a mano. El botón manual de GitHub Actions exige tener el flujo en la rama por defecto, que es `main` y no se toca.
 
-**Decisión:** El usuario crea una etiqueta `v*`. El flujo ejecuta `npm run check:release` y, solo si pasa, sustituye el contenido de `gh-pages` con un push normal y pide a Pages que construya. La primera publicación va antes de cambiar el origen de Pages, y el cambio de origen antes de integrar en `main`. Ningún paso del corte empieza hasta aprobar la paridad (TO-DO §1.16).
+**Decisión:** El usuario crea una etiqueta `v*`. El flujo falla si el commit etiquetado no está en `develop` (decisión del usuario, 2026-12-30); si está, ejecuta `npm run check:release` y, solo si pasa, sustituye el contenido de `gh-pages` con un push normal y pide a Pages que construya. La primera publicación va antes de cambiar el origen de Pages, y el cambio de origen antes de integrar en `main`. Ningún paso del corte empieza hasta aprobar la paridad (TO-DO §1.16).
 
-**Consecuencias:** `develop` y las PR no publican nada. Para volver atrás se etiqueta el commit anterior. La petición a Pages no se puede probar hasta el corte.
+**Consecuencias:** `develop` y las PR no publican nada. Para volver atrás se etiqueta el commit anterior. La petición a Pages no se puede probar hasta el corte. La comprobación de `develop` evita un error, no un ataque: el flujo que corre es el del commit etiquetado.
 
 **Alternativas:** Botón manual: solo funcionaría tras integrar en `main`. Despliegue de Pages por artefacto, sin `gh-pages`: evita la petición, pero cambia ADR-014 y no permite publicar antes de cambiar el origen.
 

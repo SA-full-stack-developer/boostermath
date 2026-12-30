@@ -21,6 +21,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Require develop
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/develop; then
+            echo "The tagged commit is not in develop, nothing is published." >&2
+            exit 1
+          fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
@@ -66,7 +72,7 @@ jobs:
           fi
           git rm -r --force --quiet --ignore-unmatch .
           git clean -ffdxq
-          cp -a "$SITE/." .
+          tar -C "$SITE" --exclude=.git -cf - . | tar -xf -
           git add --all --force
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

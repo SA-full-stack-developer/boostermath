@@ -34,8 +34,8 @@ const block = (yaml, key, indent = 0) => {
 
 const job = (name) => block(block(read('publish.yml'), 'jobs'), name, 2);
 
-const stepScript = (name) => {
-  const step = job('publish').split(/^ {6}- /m);
+const stepScript = (name, jobName = 'publish') => {
+  const step = job(jobName).split(/^ {6}- /m);
   const found = step.find((text) => text.startsWith(`name: ${name}\n`));
   assert.ok(found, `there is no step ${name}`);
   return found
@@ -150,6 +150,11 @@ const publish = (root, files, tag) => {
   });
 };
 
+const commit = (cwd, message) => {
+  git(cwd, 'add', '--all', '--force');
+  git(cwd, '-c', 'user.name=a', '-c', 'user.email=a@a', 'commit', '--quiet', '-m', message);
+};
+
 const published = (root) =>
   git(join(root, 'origin.git'), 'ls-tree', '-r', '--name-only', 'gh-pages').split('\n');
 
@@ -159,8 +164,7 @@ test('[pwa-release] AC12 replaces the content of gh-pages and keeps its history'
     git(root, 'init', '--quiet', '--bare', '--initial-branch=develop', 'origin.git');
     git(root, 'init', '--quiet', '--initial-branch=develop', 'seed');
     write(seed, { 'old/sw.js': 'old', '.gitignore': '*.html' });
-    git(seed, 'add', '--all', '--force');
-    git(seed, '-c', 'user.name=a', '-c', 'user.email=a@a', 'commit', '--quiet', '-m', 'source');
+    commit(seed, 'source');
     git(seed, 'push', '--quiet', join(root, 'origin.git'), 'develop');
 
     publish(root, { 'index.html': 'one', '.nojekyll': '', 'data/a.json': '1' }, 'v1');
@@ -173,6 +177,54 @@ test('[pwa-release] AC12 replaces the content of gh-pages and keeps its history'
     assert.equal(git(join(root, 'origin.git'), 'rev-list', '--count', 'gh-pages'), '2');
     assert.equal(git(join(root, 'origin.git'), 'rev-list', '--count', 'develop'), '1');
   });
+});
+
+test('[pwa-release] AC12 never copies a .git of the build over the repository', () => {
+  inTemp((root) => {
+    git(root, 'init', '--quiet', '--bare', '--initial-branch=develop', 'origin.git');
+    git(root, 'init', '--quiet', '--initial-branch=develop', 'seed');
+    write(join(root, 'seed'), { 'a.txt': 'source' });
+    commit(join(root, 'seed'), 'source');
+    git(join(root, 'seed'), 'push', '--quiet', join(root, 'origin.git'), 'develop');
+
+    publish(root, { 'index.html': 'one', '.git/config': 'broken', 'data/.git/HEAD': 'x' }, 'v1');
+    assert.deepEqual(published(root), ['index.html']);
+    assert.equal(existsSync(join(root, 'work-v1/data/.git')), false);
+  });
+});
+
+const tagged = (root, ref) => {
+  git(root, 'checkout', '--quiet', '--detach', ref);
+  execFileSync('bash', ['-eo', 'pipefail', '-c', stepScript('Require develop', 'verify')], {
+    cwd: root,
+    stdio: 'pipe',
+  });
+};
+
+test('[pwa-release] AC14 only publishes a commit that is already in develop', () => {
+  inTemp((root) => {
+    git(root, 'init', '--quiet', '--initial-branch=develop');
+    for (const text of ['one', 'two']) {
+      write(root, { 'a.txt': text });
+      commit(root, text);
+    }
+    git(root, 'update-ref', 'refs/remotes/origin/develop', 'HEAD');
+    git(root, 'switch', '--quiet', '-c', 'feature');
+    write(root, { 'a.txt': 'unreviewed' });
+    commit(root, 'unreviewed');
+
+    tagged(root, 'origin/develop');
+    tagged(root, 'origin/develop~1');
+    assert.throws(() => tagged(root, 'feature'), /is not in develop/);
+    git(root, 'update-ref', '-d', 'refs/remotes/origin/develop');
+    assert.throws(() => tagged(root, 'develop'));
+  });
+});
+
+test('[pwa-release] AC14 checks develop before running anything of the tagged commit', () => {
+  const steps = job('verify').split(/^ {6}- /m);
+  const gate = steps.findIndex((step) => step.startsWith('name: Require develop\n'));
+  assert.ok(steps[gate - 1].startsWith('uses: actions/checkout@'));
 });
 
 test('[pwa-release] AC12 does not publish when the branch cannot be read', () => {

@@ -93,7 +93,7 @@ Publicar la nueva app como web normal y dejar la PWA para después. No basta: es
 
 **Errores.** Si el navegador no permite la función sin conexión (modo privado, sin soporte, sin espacio), la web funciona como web normal, sin mensajes de error. Si la versión nueva no se descarga entera, sigue la anterior.
 
-**Publicación.** Nada se publica sin una acción explícita del usuario. Una publicación con comprobaciones en rojo o con textos pendientes no llega a producción.
+**Publicación.** Nada se publica sin una acción explícita del usuario. Una publicación con comprobaciones en rojo, con textos pendientes o de un commit que no está en `develop` no llega a producción.
 
 **Acciones manuales del usuario** (la feature las documenta, no las ejecuta). Hoy GitHub Pages sirve la raíz de `main` con el dominio `boostermath.com.es`:
 
@@ -130,7 +130,7 @@ El plan divide las dos primeras en dos partes cada una para respetar ese límite
 - AC11: Dada la versión construida para publicar, cuando se abre directamente cualquier dirección de la app (también calendario, noticias, datos, herramientas y marcas), entonces carga esa pantalla.
 - AC12: Dada la versión construida para producción, cuando se revisa, entonces conserva el dominio `boostermath.com.es` y no incluye `old/`.
 - AC13: Dado el repositorio, cuando se integra algo en `develop` o se abre una PR, entonces no se publica nada en producción.
-- AC14: Dada una publicación con una comprobación en rojo o con textos pendientes, cuando se lanza, entonces no publica.
+- AC14: Dada una publicación con una comprobación en rojo, con textos pendientes o de un commit que no está en `develop`, cuando se lanza, entonces no publica.
 - AC15: Dado lo que hay en `develop`, cuando el dueño construye la versión para publicar y la sirve en local, entonces es instalable en ese equipo y abre sin conexión, sin publicar nada.
 
 ## Points to clarify
@@ -147,6 +147,7 @@ El plan divide las dos primeras en dos partes cada una para respetar ese límite
 ## Clarifications
 
 - 2026-12-30 — Pasada de huecos: constitución (art. 8 PWA), ADR-003, ADR-014 y ADR-024 ya fijan PWA, `gh-pages` y la versión previa dentro de esta feature; no se vuelven a preguntar. P1 a P5 se preguntaron al usuario; el resto, anotado como suposición tomada. Comprobado en GitHub: Pages sirve hoy la raíz de `main` con `boostermath.com.es`.
+- 2026-12-30 — ¿Publica cualquier etiqueta `v*`? → no, solo si el commit etiquetado está en `develop` (AC14).
 - 2026-12-30 — P1, ¿dependencia para el uso sin conexión? → sí, `@angular/service-worker`. Por qué: es la oficial y la recomendada.
 - 2026-12-30 — P2, ¿cómo probar `develop`? → solo en local, sin web publicada. Consecuencia: la instalación en móvil no se prueba antes del corte (AC15).
 - 2026-12-30 — P3, ¿cómo llega una versión nueva? → silenciosa, al abrir la próxima vez (AC5, AC7). Consecuencia: la primera apertura tras publicar puede mostrar la versión anterior, también en páginas públicas; arquitectura §14 y `seo-geo.md` §12 piden no servir HTML antiguo. El plan debe evitarlo si puede sin añadir aviso ni recarga; si no puede, se consulta.

@@ -55,6 +55,25 @@ const saveFinding = async (page: Page, store: string) => {
   await expect(dialog).toHaveCount(0);
 };
 
+const watchNotices = (page: Page) =>
+  page.evaluateHandle(() => {
+    const read = () =>
+      [...document.querySelectorAll('[role="status"], [role="alert"]')]
+        .map((region) => region.textContent?.trim() ?? '')
+        .filter(Boolean);
+    const before = new Set(read());
+    const shown: string[] = [];
+    new MutationObserver(() =>
+      shown.push(...read().filter((text) => !before.has(text) && !shown.includes(text))),
+    ).observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+    });
+    return shown;
+  });
+
 const newFooterLink = (page: Page) =>
   page.getByRole('contentinfo').getByRole('link', { name: 'Glosario nuevo' });
 
@@ -72,6 +91,8 @@ test('[pwa-release] AC5 keeps the open version untouched and shows the next one 
   await store.fill('A medio escribir');
   await page.evaluate(() => Object.assign(window, { isSameDocument: true }));
 
+  const notices = await watchNotices(page);
+
   server.setRoot(nextVersion);
   const trigger = await visit(context, '/');
   await waitForOfflineReady(trigger);
@@ -80,6 +101,7 @@ test('[pwa-release] AC5 keeps the open version untouched and shows the next one 
   await expect(store).toHaveValue('A medio escribir');
   expect(await page.evaluate(() => 'isSameDocument' in window)).toBe(true);
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
+  expect(await notices.jsonValue()).toEqual([]);
   await expect(newFooterLink(page)).toHaveCount(0);
   await page.keyboard.press('Escape');
   await (await navLink(page, 'Calendario')).click();

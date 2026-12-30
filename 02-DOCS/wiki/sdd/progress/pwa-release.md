@@ -92,3 +92,10 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 
 - `check:perf` ya fallaba antes de la feature (5 de 12). El usuario decidió cerrar sin arreglarlo si no empeora y abrir una tarea aparte.
 - El usuario decidió lanzar el panel de tres revisores en esta sesión, sobre toda la rama; vale como panel de cierre.
+
+## Panel de cierre — correcciones (2026-12-30)
+
+- e2e nuevo en `pwa.spec.ts`: fuente, logo, webp, favicon e iconos se sirven sin red.
+- AC5 en `pwa-update.spec.ts` recoge además cualquier texto nuevo en `role` `status` o `alert`.
+- `publish.yml`: la copia del artefacto excluye `.git`; el paso `Require develop` corta si el commit etiquetado no está en `develop` (spec AC14 y ADR-089).
+- Límite: esa comprobación evita un error, no un ataque; el flujo que corre es el del commit etiquetado.

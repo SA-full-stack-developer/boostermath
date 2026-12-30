@@ -42,7 +42,7 @@ Si O9 encuentra un secreto real, revócalo primero: borrarlo del código no bast
 
 Lo hace solo quien administra el repositorio. Integrar en `develop` y abrir una pull request no publican nada.
 
-Una etiqueta `v*` lanza el flujo `Publish`: ejecuta `npm run check:release` y, solo si pasa, sustituye el contenido de la rama `gh-pages` con la build y, si Pages ya sirve esa rama, le pide que la construya.
+Una etiqueta `v*` lanza el flujo `Publish`. Solo publica si el commit etiquetado está en `develop`; si no, falla. Después ejecuta `npm run check:release` y, solo si pasa, sustituye el contenido de la rama `gh-pages` con la build y, si Pages ya sirve esa rama, le pide que la construya.
 
 Para ver en local lo mismo que se publica: `npm run build:site` y `npm run preview`.
 
