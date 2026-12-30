@@ -199,7 +199,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: revisión visual 2](sdd/verifications/visual-review-2-2026-12-30.md) | Cierre con reservas: un e2e de INP sensible a la carga y `check:perf` en `/tools` |
 | [Progreso — Revisión visual 2](sdd/progress/visual-review-2.md) | Correcciones visuales pedidas una a una por el usuario en la rama visual-review-2. |
 | [FTD: aviso al guardar extras y lentitud en favoritos](ftd/extras-y-favoritos.md) | Extras avisan si falla el guardado; causa de la lentitud de filtro y búsqueda en `/favorites` medida. |
-| [Progreso: extras y favoritos](sdd/progress/extras-y-favoritos.md) | Aviso de guardado de extras hecho; lentitud de `/favorites` pendiente de decisión del usuario; lista para integrar. |
+| [Progreso: extras y favoritos](sdd/progress/extras-y-favoritos.md) | Aviso de guardado de extras hecho; la lentitud de `/favorites` se deja como está; integrado en `develop` (PR #91). |
 | [Progreso — Revisión visual, trozo 5a (formularios y herramientas)](sdd/progress/visual-review-forms.md) | Estado de la feature visual-review-forms, entrega 5a — sesiones S-A (piezas compartidas), S-B (formularios y vista previa), S-C (herramientas) y S-D (cierre). |
 | [Progreso — Revisión visual, trozo 2 (cabecera y pie)](sdd/progress/visual-review-header.md) | Estado de la feature visual-review-header — spec y plan aprobados, tareas escritas y corregidas tras analyze, sin código. |
 | [Progreso — Revisión visual, trozo 4a (portada y pantallas vacías)](sdd/progress/visual-review-home.md) | Estado de la feature visual-review-home, entrega 4a — sesiones S-A a S-D hechas; pendiente la revisión de cierre. |

@@ -13,10 +13,9 @@ Rama `feature/extras-y-favoritos`. [FTD](../../ftd/extras-y-favoritos.md). Sin s
 
 ## Estado — 2026-12-30
 
-- **Lista para integrar** por PR contra `develop`; falta la CI y la decisión sobre la lentitud.
+- **Integrado en `develop`** (PR #91), CI en verde.
 - Extras: implementado y probado.
-- Lentitud en `/favorites`: medida y diagnosticada; sin cambio aplicado en la app, pendiente de decisión del usuario.
-- `npm run check` completo en 0 según el FTD (1724 unitarios, 980 e2e, 700 a11y, 44 de hidratación).
+- Lentitud en `/favorites`: el usuario decide dejarla como está (límite en 200 ms; si la CI falla por poco con carga, se relanza).
 
 ## Hecho
 
@@ -33,15 +32,11 @@ Rama `feature/extras-y-favoritos`. [FTD](../../ftd/extras-y-favoritos.md). Sin s
 
 ## Pendiente de confirmar
 
-- Decisión del usuario sobre la lentitud: aceptar el estado actual o permitir un cambio visible.
-- Resultado de la CI de la PR (checklist del FTD pendiente).
-- La causa de la lentitud no queda «corregida» en el checklist del FTD aunque esté medida y descartada la causa en la app; falta la decisión anterior.
 - `check:perf` no ejecutado.
-- Ningún ADR nuevo registrado.
 
 ## Decision queue
 
-Sin entradas abiertas en el FTD. Queda la decisión pendiente del usuario sobre la lentitud (aceptar el estado actual o permitir un cambio visible).
+Vacía.
 
 ## Archivos tocados
 
@@ -53,4 +48,4 @@ Sin entradas abiertas en el FTD. Queda la decisión pendiente del usuario sobre 
 
 ## Siguiente paso
 
-- Que el usuario decida sobre la lentitud; después, esperar la CI de la PR en verde.
+Ninguno.
