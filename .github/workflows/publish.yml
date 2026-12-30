@@ -1,0 +1,82 @@
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Comprobar la publicación
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - uses: ./.github/actions/chromium
+      - run: npm run check:release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist/boostermath/browser
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publicar en gh-pages
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+      - name: Publish to gh-pages
+        env:
+          SITE: ${{ runner.temp }}/site
+        run: |
+          found=0
+          git ls-remote --exit-code --heads origin gh-pages > /dev/null || found=$?
+          if [ "$found" -eq 0 ]; then
+            git fetch --depth=1 origin gh-pages
+            git switch --force-create gh-pages FETCH_HEAD
+          elif [ "$found" -eq 2 ]; then
+            git switch --orphan gh-pages
+          else
+            exit "$found"
+          fi
+          git rm -r --force --quiet --ignore-unmatch .
+          git clean -ffdxq
+          cp -a "$SITE/." .
+          git add --all --force
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit --quiet -m "Publish $GITHUB_REF_NAME"
+          git push origin gh-pages
+      - name: Ask Pages to build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .source.branch)
+          if [ "$source" = gh-pages ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

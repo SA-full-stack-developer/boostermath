@@ -72,3 +72,23 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 - build: pasado. `ng build`, inicial 493,36 kB (antes de T004, 491,72; límite 500).
 - security: pasado. `check:audit` EXIT 0 (umbral high); 1 aviso moderate en `minimatch`.
 - traceability: fallado. `check:traceability` sin test para AC11 a AC14 (T005); AC8, AC9 y AC10 citados.
+
+## T005 (3) — hecha, sin commit (2026-12-30)
+
+- `prepare-release` va al final de `build:site`; `publish.yml` sube la build que deja `check:release` (la última de `npm run check` sobre `dist` es `check:meta`, y lo vigila un test).
+- La petición de construcción a Pages solo se hace si su origen ya es `gh-pages`; si falla, el flujo queda en rojo.
+- `download-artifact` v8.0.2 fijada por SHA (`git ls-remote` del repositorio oficial).
+- Los pasos de publicar y pedir la construcción se prueban en local ejecutando el script del flujo contra un repositorio temporal y un `gh` falso.
+
+### Controles de T005
+
+- tests: pasado. `prepare-release` y `publish-workflow` 21/0, `pwa-routes.spec.ts` 19/0, `check:fast` EXIT 0 (node 254/0, vitest 1749/0), `check:meta` EXIT 0; RED visto sin las herramientas y el flujo, sin `404.html`, con `fetch-depth: 1` y con permiso de escritura en otro flujo. e2e y a11y completos: no ejecutados.
+- build: pasado. `npm run build:site` deja `404.html`, `.nojekyll` y `CNAME`; inicial 493,36 kB (límite 500). `check-release.mjs` sobre esa build: nada pendiente.
+- security: pasado. `check:secrets` sin fugas; `check:audit` EXIT 0 (umbral high), 1 aviso moderate.
+- traceability: pasado. `check:traceability` sin fallos (2 specs exigidas, 24 criterios; 33 heredadas sin verificar).
+- no ejecutado: `publish.yml` en GitHub, `npm run check:release` completo, petición de construcción a la API de Pages, publicación real y prueba en móvil.
+
+## Decisiones del cierre (2026-12-30)
+
+- `check:perf` ya fallaba antes de la feature (5 de 12). El usuario decidió cerrar sin arreglarlo si no empeora y abrir una tarea aparte.
+- El usuario decidió lanzar el panel de tres revisores en esta sesión, sobre toda la rama; vale como panel de cierre.
