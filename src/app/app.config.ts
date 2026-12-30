@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
+  isDevMode,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import {
   withInMemoryScrolling,
   withViewTransitions,
 } from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 import { LanguageService } from '@core/i18n/language.service';
 import { provideSpanishTranslate } from '@core/i18n/provide-spanish-translate';
 import { MotionService } from '@core/motion/motion.service';
@@ -44,6 +46,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideClientHydration(),
     provideSpanishTranslate(),
+    provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode() }),
     provideAppInitializer(() => {
       const language = inject(LanguageService);
       inject(ThemeService);

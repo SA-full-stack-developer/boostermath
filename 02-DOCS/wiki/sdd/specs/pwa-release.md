@@ -86,7 +86,7 @@ Publicar la nueva app como web normal y dejar la PWA para después. No basta: es
 **Límites.**
 
 - Primera visita sin conexión: no hay nada que mostrar; vale el error del navegador.
-- Sin conexión están el catálogo entero y las pantallas de la app; las imágenes, solo las ya vistas. Una imagen no vista muestra la imagen de reserva y la app sigue usable.
+- Sin conexión están el catálogo entero y las pantallas de la app; las portadas de juegos y expansiones, desde la primera visita; el resto de imágenes, solo las ya vistas. Una imagen no vista muestra la imagen de reserva y la app sigue usable.
 - Pestañas o ventana ya abiertas cuando llega una versión: siguen con la suya, sin romperse, hasta que se cierran.
 - Formulario a medias cuando llega una versión: no hay recarga, así que no se pierde nada.
 - Ya instalada: no se ofrece instalar.
@@ -154,3 +154,4 @@ El plan divide las dos primeras en dos partes cada una para respetar ese límite
 - 2026-12-30 — P5, ¿«Instalar» sin soporte del navegador? → pasos solo en Safari de iPhone (AC10).
 - 2026-12-30 — ¿Se acepta que GitHub Pages guarde cada página 10 minutos (AC7)? → sí. Quien abrió una página justo antes de publicar puede ver la anterior durante ese rato; el alojamiento no permite cambiarlo.
 - 2026-12-30 — ¿Orden del corte? → el de «Acciones manuales», después de aprobar la paridad (§1.16). La app nueva es pública antes de integrar en `main`.
+- 2026-12-30 — Las portadas vistas en la primera visita no quedaban guardadas. ¿Qué se hace? → guardarlas: portadas de juegos y expansiones por adelantado; las fotos de producto, solo las ya vistas (AC3; precisa P4).

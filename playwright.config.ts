@@ -11,6 +11,7 @@ export default defineConfig({
   use: {
     ...devices['Desktop Chrome'],
     baseURL: `http://localhost:${PORT}`,
+    serviceWorkers: 'block',
     trace: 'retain-on-failure',
   },
   projects: [
@@ -20,7 +21,13 @@ export default defineConfig({
     },
     { name: 'a11y', testMatch: /a11y\.spec\.ts/ },
     { name: 'capture', testMatch: /capture\.spec\.ts/ },
-    { name: 'perf', testMatch: /perf\.spec\.ts/, fullyParallel: false, workers: 1 },
+    {
+      name: 'perf',
+      testMatch: /perf\.spec\.ts/,
+      fullyParallel: false,
+      workers: 1,
+      use: { serviceWorkers: 'allow' },
+    },
   ],
   webServer: {
     command: `node tools/preview-server.mjs ${PORT}`,

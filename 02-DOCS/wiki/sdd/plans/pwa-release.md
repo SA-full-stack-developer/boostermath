@@ -50,7 +50,7 @@ Reglas de `arquitectura.md` que aplican:
 | `index.csr.html` es el índice del service worker en esta build (leído en `@angular/build`) | Sin red, toda ruta abre con la app de cliente y el catálogo en caché; los HTML prerenderizados no se guardan |
 | Activar el service worker desactiva por defecto la precarga de los ficheros iniciales (`preloadInitial`) | Se fija `preloadInitial: true` para no empeorar el LCP |
 | El paquete oficial suma unos 7,4 kB sin comprimir (medido con esbuild) | Quedan unos 8 kB para el resto; la ventana de pasos va diferida |
-| Los 13 JSON del catálogo pesan unos 100 kB y las imágenes 7,2 MB | Catálogo por adelantado; imágenes solo al verlas |
+| Los 13 JSON del catálogo pesan unos 100 kB y las imágenes 7,2 MB | Catálogo y portadas (unos 420 kB) por adelantado; el resto de imágenes, solo al verlas |
 | La rama por defecto es `main` y no se toca | `workflow_dispatch` no serviría: exige el fichero en la rama por defecto |
 | GitHub documenta que un push hecho con `GITHUB_TOKEN` no construye la web de Pages | El flujo pide la construcción por la API |
 | `gh-pages` no existe hoy y el entorno `github-pages` solo admite `main` (consultado) | Se publica antes de cambiar el origen y el usuario debe admitir `gh-pages` en ese entorno |
@@ -97,6 +97,7 @@ ngsw-config.json
   assetGroups
     app     (prefetch): index.csr.html, manifest, favicon, js, css, fuentes, logos de cabecera, imágenes de marca
     catalog (prefetch): /data/**
+    covers  (prefetch): /assets/juegos/**, /assets/expansiones/**
   dataGroups
     images  (freshness, 3 s, 30 días, 200 entradas): /assets/**
   - ningún grupo incluye otro HTML, ni share.png ni logo.png
@@ -217,7 +218,7 @@ Las tres entregas de la spec no caben cada una en 400 líneas y 12 ficheros. Se 
 | R4 | Un service worker defectuoso queda en los navegadores | Difícil de retirar | Publicar sin `ngsw.json` lo desactiva; `safety-worker.js` va en la build. Pruebas de 1b |
 | R5 | Con cobertura muy mala la navegación espera a la red, sin límite de tiempo | Apertura lenta | La app antigua hace lo mismo; sin red, el fallo es inmediato |
 | R6 | `beforeinstallprompt` llega antes que Angular | No sale el botón en esa visita | Servicio creado en el arranque; comprobar en el navegador real |
-| R7 | Las imágenes vistas antes de que el service worker tome el control no se guardan | Imagen de reserva sin red | Aceptado; se guardan al volver a verlas |
+| R7 | Las fotos de producto vistas antes de que el service worker tome el control no se guardan (las portadas van por adelantado) | Imagen de reserva sin red | Aceptado; se guardan al volver a verlas |
 | R8 | En iPhone, Safari no dice si la app ya está instalada | Siguen saliendo los pasos en la pestaña | Aceptado; dentro de la app no salen |
 | R9 | Los tests actuales cambian al haber service worker | Fallos intermitentes | Bloqueado por defecto; comprobar que el bloqueo no añade errores de consola |
 

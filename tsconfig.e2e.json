@@ -1,7 +1,8 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    "allowJs": true
   },
   "include": ["playwright.config.ts", "playwright.hydration.config.ts", "e2e/**/*.ts"]
 }
