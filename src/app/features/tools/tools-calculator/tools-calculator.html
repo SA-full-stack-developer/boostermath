@@ -47,7 +47,7 @@
 </div>
 
 <div class="tools-calculator__side">
-  <div class="tools-calculator__card form-stack">
+  <div class="tools-calculator__card form-stack" data-testid="converter">
     <h3 class="tools-calculator__title">{{ 'tools.converter.heading' | translate }}</h3>
     <div class="form-row">
       <app-text-field
@@ -61,7 +61,7 @@
         [formField]="entry.currency"
       />
     </div>
-    <p class="tools-calculator__result" role="status">
+    <p class="tools-calculator__result" role="status" data-testid="converter-result">
       @let euros = editor.conversion();
       @if (euros !== null) {
         <span class="tools-calculator__price"
@@ -78,7 +78,7 @@
         <li class="tools-calculator__range">
           <app-status-tag [verdict]="range.verdict" />
           <span>
-            {{ range.key | translate }} {{ range.limit | appAmount }}
+            {{ range.text }} {{ range.limit | appAmount }}
             {{ 'common.euro' | translate }}
           </span>
         </li>

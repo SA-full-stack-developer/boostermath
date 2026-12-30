@@ -15,6 +15,7 @@ import { Announcer } from '../../../services/announcer/announcer';
 import { InputModality } from '../../../services/input-modality/input-modality';
 import { PageFocus } from '../../../services/page-focus/page-focus';
 import { CloseButton } from '../close-button/close-button';
+import { veilPress } from '../veil-press';
 import { hiddenGap } from './hidden-gap';
 
 const CONTROLS =
@@ -26,12 +27,12 @@ const CONTROLS =
   templateUrl: './form-modal.html',
   styleUrl: './form-modal.scss',
   host: {
-    '(pointerdown)': 'press($event)',
+    '(pointerdown)': 'veil.press($event)',
     '(click)': 'dismiss($event)',
   },
 })
 export class FormModal {
-  private _isPressedOutside = false;
+  protected readonly veil = veilPress((event) => this._isOutside(event));
   readonly heading = input.required<string>();
   readonly isHero = input(false);
   readonly closed = output();
@@ -116,13 +117,8 @@ export class FormModal {
     else this._pageFocus.focusTitle();
   }
 
-  protected press(event: MouseEvent) {
-    this._isPressedOutside = this._isOutside(event);
-  }
-
   protected dismiss(event: MouseEvent) {
-    if (this._isPressedOutside && this._isOutside(event)) this.closed.emit();
-    this._isPressedOutside = false;
+    if (this.veil.release(event)) this.closed.emit();
   }
 
   private _isOutside({ target, clientX, clientY }: MouseEvent) {

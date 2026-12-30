@@ -153,6 +153,23 @@ test('rejects a listed page without a visible date and names its address', () =>
   assert.deepEqual(problems, [`${address('sobre')}: shows no date`]);
 });
 
+test('accepts an expansion page without a visible date and still requires it on the home', () => {
+  const pages = published();
+  for (const page of pages) if (page.path.startsWith('juegos/')) page.updated = [];
+  assert.deepEqual(checkSitemap(sitemapXml(expected()), pages, expected()), []);
+  pages[0].updated = [];
+  assert.deepEqual(checkSitemap(sitemapXml(expected()), pages, expected()), [
+    `${address('')}: shows no date`,
+  ]);
+});
+
+test('rejects an expansion page that shows another date than the list', () => {
+  const pages = published();
+  pages.find(({ path }) => path === 'juegos/g/old').updated = ['2020-01-01'];
+  const problems = checkSitemap(sitemapXml(expected()), pages, expected());
+  assert.deepEqual(problems, [`${address('juegos/g/old')}: shows another date than 2026-01-05`]);
+});
+
 test('rejects addresses outside the site, with parameters or without trailing slash', () => {
   for (const loc of [
     'https://other.test/',

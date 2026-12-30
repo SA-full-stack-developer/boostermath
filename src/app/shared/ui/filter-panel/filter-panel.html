@@ -31,6 +31,7 @@
               <button
                 type="button"
                 class="button filter-panel__chip"
+                data-testid="compact-control"
                 [attr.aria-pressed]="option.isPressed"
                 (click)="toggled.emit({ group: section.id, value: option.value })"
               >

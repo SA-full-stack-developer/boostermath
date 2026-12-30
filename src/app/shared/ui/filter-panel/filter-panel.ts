@@ -1,5 +1,6 @@
 import { Component, ElementRef, computed, input, output, viewChild } from '@angular/core';
 import { CloseButton } from '../dialog/close-button/close-button';
+import { veilPress } from '../dialog/veil-press';
 import { Icon } from '../icon/icon';
 
 export interface FilterGroup {
@@ -17,7 +18,10 @@ export interface FilterGroup {
   imports: [CloseButton, Icon],
   templateUrl: './filter-panel.html',
   styleUrl: './filter-panel.scss',
-  host: { '(click)': 'closeOutside($event.target)' },
+  host: {
+    '(pointerdown)': 'veil.press($event)',
+    '(click)': 'closeOutside($event)',
+  },
 })
 export class FilterPanel {
   readonly name = input.required<string>();
@@ -31,6 +35,8 @@ export class FilterPanel {
   readonly cleared = output();
 
   private readonly _dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+
+  protected readonly veil = veilPress(({ target }) => target === this._dialog().nativeElement);
 
   protected readonly sections = computed(() =>
     this.groups().map((group) => ({
@@ -50,7 +56,7 @@ export class FilterPanel {
     this._dialog().nativeElement.close();
   }
 
-  protected closeOutside(target: EventTarget | null) {
-    if (target === this._dialog().nativeElement) this.close();
+  protected closeOutside(event: MouseEvent) {
+    if (this.veil.release(event)) this.close();
   }
 }

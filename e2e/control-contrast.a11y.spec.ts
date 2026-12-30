@@ -15,7 +15,6 @@ const NOTES_SCREEN = {
   isDialog: true,
   show: async (page: Page) => {
     await openFindings(page, VERDICTS[0].product, 0);
-    await page.getByRole('dialog').getByRole('button', { name: 'Añadir hallazgo' }).click();
     await expect(
       page.getByRole('dialog').getByRole('textbox', { name: 'Observaciones (opcional)' }),
     ).toBeVisible();
@@ -173,18 +172,18 @@ for (const theme of THEMES) {
 }
 
 for (const theme of THEMES) {
-  test(`el foco del encabezado de los tipos de cambio llega a ${MIN_RATIO}:1 en tema ${theme}`, async ({
+  test(`el foco del primer tipo de cambio llega a ${MIN_RATIO}:1 en tema ${theme}`, async ({
     page,
   }) => {
     await useTheme(page, theme);
     await openSeeded(page, TOOLS.path, SEED);
     await openTools(page);
-    const summary = page.getByRole('dialog').locator('summary');
-    await page.getByRole('dialog').getByRole('combobox', { name: 'Moneda' }).focus();
+    const tools = page.getByRole('main');
+    await tools.getByRole('combobox', { name: 'Moneda' }).focus();
     await page.keyboard.press('Tab');
-    await expect(summary).toBeFocused();
+    await expect(tools.getByRole('textbox', { name: 'CNY', exact: true })).toBeFocused();
     const edges = await collectEdges(page, true);
-    expect(edges.map(({ control }) => control)).toEqual([expect.stringContaining('summary Tipos')]);
+    expect(edges).toHaveLength(1);
     expect(weak(edges)).toEqual([]);
   });
 }
@@ -310,7 +309,7 @@ for (const theme of THEMES) {
       await flipFirst(page);
       const edges = [...(await collectEdges(page, false)), ...(await collectBoxes(page))];
       expect(edges.some(({ control }) => control.startsWith('app-finding-summary'))).toBe(false);
-      expect(edges.some(({ control }) => control.startsWith('div Hallazgos'))).toBe(true);
+      expect(edges.some(({ control }) => control.startsWith('div Añadir hallazgo'))).toBe(true);
       expect(weak(edges)).toEqual([]);
     });
 
@@ -318,12 +317,19 @@ for (const theme of THEMES) {
       await openScreen(page, CARD, theme);
       await flipFirst(page);
       await page
-        .getByRole('button', { name: /^(Hallazgos|Findings) · 0/ })
+        .getByRole('button', { name: /^(Añadir hallazgo|Add finding)$/ })
         .first()
         .click();
       await expect(page.getByRole('dialog')).toBeVisible();
       const edges = await collectEdges(page, false);
-      expect(edges.some(({ control }) => control.includes('Cerrar'))).toBe(true);
+      const cross = await page
+        .getByRole('dialog')
+        .getByRole('button', { name: 'Cerrar' })
+        .evaluate((element) => ({
+          color: getComputedStyle(element).color,
+          background: getComputedStyle(element.closest('dialog') ?? element).backgroundColor,
+        }));
+      expect(ratio(cross.color, cross.background)).toBeGreaterThanOrEqual(MIN_RATIO);
       expect(weak(edges)).toEqual([]);
     });
 

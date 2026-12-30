@@ -12,7 +12,7 @@ import { SearchSelectField } from './search-select-field';
       [labels]="labels"
       [(value)]="value"
     />
-    <button type="button" class="outside">fuera</button>`,
+    <button type="button" data-testid="outside">fuera</button>`,
 })
 class Host {
   readonly labels = { a: 'Megaevolución', b: 'Fuegos' };
@@ -103,7 +103,7 @@ describe('SearchSelectField', () => {
   it('closes when the focus leaves the field', async () => {
     const { element, search, open, settle } = await render();
     await open();
-    (element.querySelector('.outside') as HTMLButtonElement).focus();
+    (element.querySelector('[data-testid="outside"]') as HTMLButtonElement).focus();
     await settle();
     expect(search()).toBeNull();
   });

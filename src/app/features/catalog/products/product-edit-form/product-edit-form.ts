@@ -29,6 +29,20 @@ import { ProductEditor } from '../product-editor';
 
 type Product = ReturnType<CatalogStore['view']>['products'][number];
 
+const shownImage = (product: Product | null) => product?.photo || product?.image || '';
+
+const formOf = (product: Product | null) =>
+  product
+    ? { ...toProductForm(product), image: shownImage(product) }
+    : { ...PRODUCT_FORM_SCHEMA, extras: [] };
+
+const mergeUntouched = (value: ProductForm, before: ProductForm, after: ProductForm) => {
+  const taken = (Object.keys(after) as (keyof ProductForm)[])
+    .filter((key) => JSON.stringify(value[key]) === JSON.stringify(before[key]))
+    .map((key) => [key, after[key]]);
+  return { ...value, ...(Object.fromEntries(taken) as Partial<ProductForm>) };
+};
+
 @Component({
   selector: 'app-product-edit-form',
   imports: [
@@ -57,12 +71,13 @@ export class ProductEditForm {
 
   protected readonly languages = PRODUCT_LANGUAGES;
   protected readonly currencies = PVP_CURRENCIES;
-  private readonly _shown = () => this.product()?.photo || this.product()?.image || '';
-  protected readonly model = linkedSignal<ProductForm>(() => {
-    const product = this.product();
-    return product
-      ? { ...toProductForm(product), image: this._shown() }
-      : { ...PRODUCT_FORM_SCHEMA, extras: [] };
+  private readonly _shown = () => shownImage(this.product());
+  protected readonly model = linkedSignal<Product | null, ProductForm>({
+    source: () => this.product(),
+    computation: (product, previous) =>
+      previous && previous.source?.id === product?.id
+        ? mergeUntouched(previous.value, formOf(previous.source), formOf(product))
+        : formOf(product),
   });
   protected readonly view = computed(() => this._catalog.view(this.expansion()));
   private readonly _taken = computed(() => {
@@ -103,7 +118,7 @@ export class ProductEditForm {
     const product = this.product();
     const entry = this.model();
     if (!product) return this._editor.createProduct(this.expansion(), toProductFields(entry));
-    const fields = toProductFields({ ...entry, image: product.image }, product.origin);
+    const fields = toProductFields({ ...entry, image: product.image }, product.origin, product);
     const edited = this._editor.editProduct(this.expansion(), product.id, fields);
     const result =
       edited === 'failed' || entry.image === this._shown()

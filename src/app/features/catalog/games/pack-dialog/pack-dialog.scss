@@ -35,6 +35,15 @@ $deal-duration: variables.$pack-cut-duration + variables.$pack-hold-duration;
   margin: 0;
 }
 
+.pack-dialog__stage {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  justify-content: center;
+  margin-inline: calc(-1 * var(--space-medium));
+}
+
 .pack-dialog__pack {
   position: relative;
   flex: none;
@@ -72,6 +81,7 @@ $deal-duration: variables.$pack-cut-duration + variables.$pack-hold-duration;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
+  max-width: 100%;
 
   --rings-size: calc(#{variables.$pack-dialog-width} * 1.6);
   --rings-color: var(--color-glow);
@@ -124,10 +134,6 @@ $deal-duration: variables.$pack-cut-duration + variables.$pack-hold-duration;
   stroke: var(--color-glow);
   stroke-dasharray: var(--cut-progress) 1;
   stroke-width: 6;
-}
-
-.pack-dialog--cutting .pack-dialog__pack {
-  outline: 0;
 }
 
 .pack-dialog--cutting .pack-dialog__line {

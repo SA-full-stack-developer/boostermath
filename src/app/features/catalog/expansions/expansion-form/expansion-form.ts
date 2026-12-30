@@ -1,8 +1,10 @@
-import { Component, inject, input, linkedSignal, output } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
 import { FormField, applyEach, form } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { ExpansionFields } from '@core/data/library/library-edit';
+import { LanguageService } from '@core/i18n/language.service';
+import { translateKey } from '@core/i18n/translate-key';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormActions } from '@shared/ui/form/form-actions/form-actions';
 import { FormSection } from '@shared/ui/form/form-section/form-section';
@@ -47,6 +49,7 @@ export class ExpansionForm {
   private readonly _editor = inject(CatalogEditor);
   private readonly _router = inject(Router);
   protected readonly games = inject(CatalogStore).games;
+  private readonly _dictionary = inject(LanguageService).dictionary;
 
   protected readonly model = linkedSignal<Entry>(() => {
     const expansion = this.expansion();
@@ -66,7 +69,15 @@ export class ExpansionForm {
           gameId: this.gameId(),
         };
   });
-  protected readonly regionKeys = REGION_KEYS;
+  protected readonly regionLabels = computed(() => {
+    const dictionary = this._dictionary();
+    return Object.fromEntries(
+      Object.entries(REGION_KEYS).map(([region, key = region]) => [
+        region,
+        translateKey(dictionary, key),
+      ]),
+    );
+  });
   protected readonly outcome = new SaveOutcome();
   protected readonly entry = form(this.model, (path) => {
     nameRules(path.name);

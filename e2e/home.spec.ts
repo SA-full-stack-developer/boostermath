@@ -111,8 +111,6 @@ for (const [home, other] of [
       await expect(link).toBeFocused();
     }
     await page.keyboard.press('Tab');
-    await expect(mainNav(page).getByRole('button', { name: /^(Más|More)$/ })).toBeFocused();
-    await page.keyboard.press('Tab');
     await expect(
       page.getByRole('banner').getByRole('button', { name: /^(Tema oscuro|Dark theme)$/ }),
     ).toBeFocused();
@@ -120,6 +118,9 @@ for (const [home, other] of [
     await page.keyboard.press('Tab');
     const opener = languageGroup(page).getByRole('button', { name: /^(Idioma|Language)$/ });
     await expect(opener).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(mainNav(page).getByRole('button', { name: /^(Más|More)$/ })).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     if (other === ENGLISH) await page.keyboard.press('Tab');

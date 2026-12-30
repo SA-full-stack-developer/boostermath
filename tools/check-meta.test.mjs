@@ -1,11 +1,19 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import fs, { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
 import { after, mock, test } from 'node:test';
 import { JSDOM } from 'jsdom';
 
 const exit = mock.method(process, 'exit', () => {});
-const { checkSitePage, findRepeated, introProblems, redirectProblems } =
-  await import('./check-meta.mjs');
+const {
+  checkCatalog,
+  checkCatalogPage,
+  checkSitePage,
+  findRepeated,
+  introProblems,
+  redirectProblems,
+  run,
+} = await import('./check-meta.mjs');
 exit.mock.restore();
 
 test('runs nothing when it is only imported', () => {
@@ -80,4 +88,81 @@ test('accepts only a game address that redirects to the home with that game', ()
   for (const html of [false, '<main></main>', page('/'), page('/?juego=h')]) {
     assert.equal(redirectProblems('f', html, 'g').length, 1);
   }
+});
+
+const catalogProblems = (main, listedNames = []) => {
+  mkdirSync(TEMP_DIR, { recursive: true });
+  writeFileSync(new URL('index.html', TEMP_DIR), `<html><body><main>${main}</main></body></html>`);
+  return checkCatalogPage({ path: `${TEMP}/`, heading: 'Base', names: listedNames });
+};
+const names = (main, ending) => catalogProblems(main).some((problem) => problem.endsWith(ending));
+const pressed = (id) => `<button type="button" id="${id}" aria-pressed="true">x</button>`;
+
+test('asks no update date of an expansion page', () => {
+  assert.equal(names(SUMMARY, 'shows no update date at the start'), false);
+});
+
+test('names a pressed mark and not the pressed extras toggle', () => {
+  assert.equal(names(pressed('base/etb:extras'), 'publishes marks'), false);
+  for (const mark of ['isFavorite', 'isWished', 'isObtained']) {
+    assert.equal(names(pressed(`base/etb:${mark}`), 'publishes marks'), true);
+  }
+  assert.equal(
+    names(pressed('base/etb:extras') + pressed('base/etb:isFavorite'), 'publishes marks'),
+    true,
+  );
+});
+
+const listed = (products, count) =>
+  `<ul>${products.map((name) => `<li><h2>${name}</h2></li>`).join('')}</ul><p id="product-count">${count}</p>`;
+const catalogNames = ['Box', 'Tin'];
+const catalogFinds = (main, ending) =>
+  catalogProblems(main, catalogNames).some((problem) => problem.endsWith(ending));
+
+test('names the products of an expansion out of the catalog order', () => {
+  const problem = 'does not follow the catalog order';
+  assert.equal(catalogFinds(listed(['Box', 'Tin'], '2 productos'), problem), false);
+  for (const products of [['Tin', 'Box'], ['Box']]) {
+    assert.equal(catalogFinds(listed(products, '2 productos'), problem), true);
+  }
+});
+
+test('names a product count that is not the one of the catalog', () => {
+  assert.equal(
+    catalogFinds(listed(catalogNames, '2 productos'), 'has the count "2 productos"'),
+    false,
+  );
+  assert.equal(
+    catalogFinds(listed(catalogNames, '3 productos'), 'has the count "3 productos"'),
+    true,
+  );
+});
+
+test('asks every game of the catalog for its redirect', () => {
+  assert.deepEqual(checkCatalog([{ id: 'check-meta-missing' }], []), [
+    'juegos/check-meta-missing/index.html: does not redirect to the home with the game chosen',
+  ]);
+});
+
+test('checks the pages of the whole catalog when it runs', () => {
+  const { existsSync, readFileSync } = fs;
+  const isBuilt = (path) => String(path).includes('/dist/');
+  const mocks = [
+    mock.method(fs, 'existsSync', (path) => !isBuilt(path) && existsSync(path)),
+    mock.method(fs, 'readFileSync', (path, options) =>
+      isBuilt(path) ? '<html><body><main></main></body></html>' : readFileSync(path, options),
+    ),
+  ];
+  const errors = mock.method(console, 'error', () => {});
+  syncBuiltinESMExports();
+  try {
+    assert.equal(run(), 1);
+  } finally {
+    for (const { mock: replaced } of mocks) replaced.restore();
+    syncBuiltinESMExports();
+    errors.mock.restore();
+  }
+  const [report] = errors.mock.calls[0].arguments;
+  assert.match(report, /^juegos\/[^/]+\/[^/]+\/index\.html: missing$/m);
+  assert.match(report, /^juegos\/[^/]+\/index\.html: does not redirect/m);
 });

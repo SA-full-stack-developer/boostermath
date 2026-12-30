@@ -28,6 +28,7 @@ import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { InputModality } from '@shared/services/input-modality/input-modality';
+import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 import { Icon } from '@shared/ui/icon/icon';
 import { Picture } from '@shared/ui/picture/picture';
 import { Rings } from '@shared/ui/rings/rings';
@@ -45,7 +46,6 @@ const MARKS = [
 ] as const;
 const CONTROLS = 'button, a, input, select, textarea, label, summary, [role="button"]';
 const SCROLL_REGION = '[role="region"]';
-import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 const MAX_DOTS = 12;
 
 @Component({

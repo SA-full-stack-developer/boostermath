@@ -1,5 +1,6 @@
 import { Locator, Page, expect } from '@playwright/test';
 import { CATALOG_PAGE, EXPANSIONS, SEED, expansionKey, openSeeded, test } from './support/backup';
+import { closeFilters, filtersDialog, openFilters } from './support/filters';
 import { button, dialog } from './support/own-list';
 import {
   DATA,
@@ -19,6 +20,8 @@ const ICON_PATH: Record<string, string> = {
   Caro: 'M18 6 6 18',
 };
 const MIN_TARGET = 44;
+const COMPACT_TARGET = 24;
+const COMPACT_CONTROLS = '[data-testid="compact-control"], [data-testid="close-button"]';
 
 const EXTRA_SCREENS = [
   {
@@ -26,8 +29,7 @@ const EXTRA_SCREENS = [
     path: CATALOG_PAGE,
     isDialog: false,
     show: async (page: Page) => {
-      await button(page, 'Filtros').click();
-      await expect(button(page, 'Favoritos')).toBeVisible();
+      await openFilters(page);
     },
   },
   {
@@ -115,8 +117,8 @@ test('AC6 cada marca lleva texto e icono y la puesta se distingue sin color', as
 
 test('AC6 filtro y tema ponen un icono solo con aria-pressed', async ({ page }) => {
   await openSeeded(page, CATALOG_PAGE, SEED);
-  await button(page, 'Filtros').click();
-  const option = button(page, 'Favoritos');
+  await openFilters(page);
+  const option = filtersDialog(page).getByRole('button', { name: 'Favoritos', exact: true });
   const theme = button(page, 'Tema oscuro');
   await expect(option).toHaveAttribute('aria-pressed', 'false');
   await expect(option.locator('svg')).toHaveCount(0);
@@ -124,13 +126,14 @@ test('AC6 filtro y tema ponen un icono solo con aria-pressed', async ({ page }) 
   await expect(option).toHaveAttribute('aria-pressed', 'true');
   await expect(option.locator('svg')).toHaveCount(1);
   await expect(option).toHaveAccessibleName('Favoritos');
+  expect(await pressedContent(option)).not.toContain('✓');
+  await closeFilters(page);
   await expect(theme).toHaveAttribute('aria-pressed', 'true');
   await expect(theme.locator('svg:visible')).toHaveCount(1);
   await theme.click();
   await expect(theme).toHaveAttribute('aria-pressed', 'false');
   await expect(theme.locator('svg:visible')).toHaveCount(1);
   await expect(theme).toHaveAccessibleName('Tema oscuro');
-  expect(await pressedContent(option)).not.toContain('✓');
 });
 
 test('AC6 un día del calendario pone un icono solo al elegirlo', async ({ page }) => {
@@ -168,8 +171,10 @@ for (const language of ['es', 'en'] as const) {
       await expect(button(page, name)).toHaveAccessibleName(name);
       await expect(button(page, name).locator('svg')).toHaveCount(1);
     }
-    await button(page, names.filters).click();
-    await expect(button(page, names.option)).toBeVisible();
+    await openFilters(page);
+    await expect(
+      filtersDialog(page).getByRole('button', { name: names.option, exact: true }),
+    ).toBeVisible();
     await expect(page.locator('svg:not([aria-hidden="true"])')).toHaveCount(0);
     await openSeeded(page, '/juegos/mio/propia/', data);
     await expect(button(page, names.add)).toBeVisible();
@@ -225,29 +230,33 @@ test.describe('360 px', () => {
       for (const [scroll, client] of widths) expect(scroll).toBeLessThanOrEqual(client);
     });
 
-    test(`AC10 los controles de ${screen.name} miden ${MIN_TARGET} px de alto`, async ({
+    test(`AC10 los controles de ${screen.name} tienen un alto suficiente para tocarlos`, async ({
       page,
     }) => {
       await openScreen(page, screen, 'dark');
-      const small = await page.evaluate((minimum) => {
-        const isUntyped = (element: Element) =>
-          !['checkbox', 'radio', 'hidden', 'file'].includes(element.getAttribute('type') ?? '');
-        const isTarget = (element: Element) => {
-          if (element instanceof HTMLInputElement) return isUntyped(element);
-          if (element instanceof HTMLLabelElement)
-            return element.querySelector('input[type="checkbox"], input[type="radio"]') !== null;
-          if (element instanceof HTMLAnchorElement)
-            return getComputedStyle(element).borderTopWidth !== '0px';
-          return true;
-        };
-        return [...document.querySelectorAll('button, select, input, label, a')]
-          .filter((element) => isTarget(element) && element.checkVisibility())
-          .map((element) => ({
-            control: `${element.tagName.toLowerCase()} ${(element.getAttribute('aria-label') ?? element.textContent ?? '').trim().slice(0, 40)}`,
-            height: Math.round(element.getBoundingClientRect().height * 10) / 10,
-          }))
-          .filter(({ height }) => height < minimum - 0.01);
-      }, MIN_TARGET);
+      const small = await page.evaluate(
+        ({ minimum, compactMinimum, compact }) => {
+          const isUntyped = (element: Element) =>
+            !['checkbox', 'radio', 'hidden', 'file'].includes(element.getAttribute('type') ?? '');
+          const isTarget = (element: Element) => {
+            if (element instanceof HTMLInputElement) return isUntyped(element);
+            if (element instanceof HTMLLabelElement)
+              return element.querySelector('input[type="checkbox"], input[type="radio"]') !== null;
+            if (element instanceof HTMLAnchorElement)
+              return getComputedStyle(element).borderTopWidth !== '0px';
+            return true;
+          };
+          return [...document.querySelectorAll('button, select, input, label, a')]
+            .filter((element) => isTarget(element) && element.checkVisibility())
+            .map((element) => ({
+              control: `${element.tagName.toLowerCase()} ${(element.getAttribute('aria-label') ?? element.textContent ?? '').trim().slice(0, 40)}`,
+              height: Math.round(element.getBoundingClientRect().height * 10) / 10,
+              least: element.matches(compact) ? compactMinimum : minimum,
+            }))
+            .filter(({ height, least }) => height < least - 0.01);
+        },
+        { minimum: MIN_TARGET, compactMinimum: COMPACT_TARGET, compact: COMPACT_CONTROLS },
+      );
       expect(small).toEqual([]);
     });
   }

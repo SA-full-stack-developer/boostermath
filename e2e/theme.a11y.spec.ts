@@ -130,11 +130,11 @@ const screens = [
   {
     name: 'herramientas',
     path: '/',
-    isDialog: true,
+    isDialog: false,
     show: async (page: Page) => {
       await openTools(page);
       await openRates(page);
-      await expect(dialog(page)).toContainText('Se guardan en este navegador.');
+      await expect(page.getByRole('main')).toContainText('Se guardan en este navegador.');
     },
   },
   {

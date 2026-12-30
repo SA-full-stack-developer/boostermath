@@ -35,7 +35,7 @@
           <app-text-field
             type="date"
             [isTile]="true"
-            [label]="regionKeys[region] ?? region | translate"
+            [label]="regionLabels()[region] ?? region"
             [formField]="release.date"
           />
         }

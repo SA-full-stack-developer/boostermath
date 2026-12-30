@@ -1,6 +1,7 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
 import { formatAmount, parsePrice } from '@core/domain/pricing/price-format';
-import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '@core/i18n/language.service';
+import { translateKey } from '@core/i18n/translate-key';
 import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 
 interface Range {
@@ -12,7 +13,7 @@ type Side = keyof Range;
 
 @Component({
   selector: 'app-range-filter',
-  imports: [NumericInput, TranslatePipe],
+  imports: [NumericInput],
   templateUrl: './range-filter.html',
   styleUrl: './range-filter.scss',
 })
@@ -23,10 +24,15 @@ export class RangeFilter {
   readonly value = input.required<Range>();
   readonly changed = output<Range>();
 
-  protected readonly sides = [
-    { side: 'min', text: 'common.range.from' },
-    { side: 'max', text: 'common.range.to' },
-  ] as const;
+  private readonly _dictionary = inject(LanguageService).dictionary;
+
+  protected readonly sides = computed(() => {
+    const dictionary = this._dictionary();
+    return [
+      { side: 'min', text: translateKey(dictionary, 'common.range.from') },
+      { side: 'max', text: translateKey(dictionary, 'common.range.to') },
+    ] as const;
+  });
   protected readonly format = formatAmount;
   protected readonly current = linkedSignal(() => ({ ...this.bounds(), ...this.value() }));
 

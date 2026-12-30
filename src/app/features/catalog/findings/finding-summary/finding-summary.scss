@@ -1,5 +1,7 @@
 @use 'mixins';
 
+$card-narrow: 13rem;
+
 :host {
   display: block;
 }
@@ -103,6 +105,23 @@
 .finding-summary__verdict {
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
+}
+
+.finding-summary__heading,
+.finding-summary__more {
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: #{$card-narrow}) {
+  .finding-summary {
+    grid-template-columns: minmax(2rem, 1fr) repeat(2, auto);
+  }
+
+  .finding-summary__verdict {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin: 0;
+  }
 }
 
 .finding-summary__verdict--ok {

@@ -102,13 +102,13 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: herramientas](sdd/specs/tools.md) | Calculadora libre y conversor a euros en un panel transversal, con tipos de cambio únicos (aprobada) |
 | [Plan: herramientas](sdd/plans/tools.md) | Tipos únicos calculados en `CatalogStore`, panel con `@defer` en el armazón, seis pasos, una PR por paso (aprobado en piloto automático) |
 | [Análisis: herramientas](sdd/analysis/tools.md) | Cruce previo a implementar: pasa, con cinco hallazgos medios y la entrega por preguntar |
-| [Progreso: herramientas](sdd/progress/tools.md) | PR 1 a 4 (T001-T004) integradas en `develop` (PR #36, #37, #38 y #39); T005 revisada y lista para integrar; T006-T007 pendientes |
+| [Progreso: herramientas](sdd/progress/tools.md) | Integrado en `develop` (PR #36 a #41) |
 | [Spec: idioma y accesibilidad](sdd/specs/i18n-a11y.md) | Foco, anuncios, formato por idioma y auditoría que faltan (aprobada en piloto automático) |
 | [Plan: idioma y accesibilidad](sdd/plans/i18n-a11y.md) | Foco al título al cambiar de página, región de anuncios propia, porcentaje por idioma, comprobación de idiomas sobre plantillas y auditoría por pantalla; tres partes, cuatro PR (aprobado en piloto automático; ADR-061) |
 | [Análisis: idioma y accesibilidad](sdd/analysis/i18n-a11y.md) | Contraste previo a implementar (GATE: PASS en la segunda pasada; 1 LOW abierto) |
 | [Revisión manual: idioma y accesibilidad](sdd/verifications/i18n-a11y-manual.md) | Lista por pantalla y diálogo que rellena una persona (AC11); pendiente |
 | [Verificación: idioma y accesibilidad](sdd/verifications/i18n-a11y-2026-12-14.md) | Cierre del 2026-12-14: FAIL solo por la revisión manual pendiente (AC11) |
-| [Progreso: idioma y accesibilidad](sdd/progress/i18n-a11y.md) | PR 1 a 3 integradas (#44, #45, #46); PR 4 (`feature/i18n-a11y-4`) con verificación y panel hechos, lista para integrar tras la revisión manual AC11 |
+| [Progreso: idioma y accesibilidad](sdd/progress/i18n-a11y.md) | Integrado en `develop` (PR #44 a #47); revisión manual AC11 pendiente de una persona |
 | [Spec: SEO y GEO base](sdd/specs/seo-geo-base.md) | Descubrimiento, datos estructurados, páginas de ayuda, calculadora y legales (aprobada en piloto automático) |
 | [Plan: SEO y GEO base](sdd/plans/seo-geo-base.md) | Fecha en el catálogo, lista generada y contrastada con lo publicado, páginas de texto desde los diccionarios, `/calculadora` con el código del panel y JSON-LD en `SeoService`; doce PR en cuatro tandas (borrador; ADR-062) |
 | [Spec: exportar e importar](sdd/specs/import-export.md) | Copia de los datos en un archivo, importación validada y restablecer (aprobada; ADR-060) |
@@ -117,11 +117,11 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: exportar e importar](sdd/verifications/import-export.md) | Cierre del 2026-12-13: panel y ronda 2; fallos previos de Windows y límites conocidos |
 | [Spec: copiar y mover producto](sdd/specs/product-copy-move.md) | Llevar un producto con sus datos a otra expansión (aprobada) |
 | [Plan: copiar y mover producto](sdd/plans/product-copy-move.md) | Acción pura, una escritura conjunta de origen, destino y biblioteca (ADR-059), cuatro tareas |
-| [Progreso: copiar y mover producto](sdd/progress/product-copy-move.md) | `tasks` y `analyze` hechos (hallazgos corregidos); siguiente T001 |
+| [Progreso: copiar y mover producto](sdd/progress/product-copy-move.md) | Integrado en `develop` (PR #42) |
 | [Spec: calendario y noticias](sdd/specs/calendar-news.md) | Calendario mensual de lanzamientos y webs de noticias, con lo propio y lo oculto (aprobada) |
 | [Spec: tema oscuro](sdd/specs/dark-theme.md) | Oscuro por defecto con opción de claro (aprobada en piloto automático) |
 | [Plan: tema oscuro](sdd/plans/dark-theme.md) | Tokens con `light-dark()`, `color-scheme` en `<html>` puesto antes de pintar por un script en línea y `ThemeService` en `core/theme`; tres tareas (borrador; ADR-063) |
-| [Progreso: tema oscuro](sdd/progress/dark-theme.md) | T001-T003 hechas, con arreglos; verificación con AC1-AC11 en verde; lista para integrar (sin PR) |
+| [Progreso: tema oscuro](sdd/progress/dark-theme.md) | Integrado en `develop` (PR #63) |
 | [Verificación: tema oscuro](sdd/verifications/dark-theme-2026-12-16.md) | AC1 a AC11 en verde y 10 capturas; FAIL solo por `check:secrets` sin ejecutar y el fallo previo del calendario en Windows |
 | [Spec: revisión visual](sdd/specs/visual-review.md) | Identidad del logo y rediseño en cinco trozos, con boceto de tres direcciones (aprobada; dirección A · Sobre) |
 | [Spec: revisión visual, trozo 2](sdd/specs/visual-review-header.md) | Cabecera y pie: barra superior, pestañas inferiores en móvil, panel «Más», pie en tres bloques (aprobada 2026-12-17; boceto dirección 2) |
@@ -144,7 +144,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: revisión visual, trozo 4b](sdd/plans/visual-review-open.md) | Apertura del sobre: `<dialog>` con entrada propia en el historial, corte por deslizamiento, clic o Enter, reparto de cartas avisado en memoria y ajuste «Sin animaciones» (`boostermath.v2.motion`); cuatro sesiones con tareas (aprobado el 2026-12-21; corregido tras analyze: cierre con desplazamiento y foco comprobados en Chromium; Q4 del paquete inicial abierta; ADR-070 aceptada) |
 | [Progreso: revisión visual, trozo 3](sdd/progress/visual-review-product.md) | Sesiones S-A a S-D2 hechas, medidas de rendimiento, `check` completo y aplazados (cierre en curso) |
 | [Plan: revisión visual](sdd/plans/visual-review.md) | Trozo 1: paleta A en los tokens, Barlow Condensed autoalojada, `app-icon` con dibujos Lucide y veredicto como sello (aprobado; ADR-064 aprobada) |
-| [Progreso: revisión visual](sdd/progress/visual-review.md) | Trozo 1 implementado en `feature/visual-review`; verificación T007 NO APTO (2 e2e arreglados después, `check:secrets` sin ejecutar); pendiente revisión humana de capturas (T006). Lista para integrar solo tras verde y visto bueno |
+| [Progreso: revisión visual](sdd/progress/visual-review.md) | Trozo 1 integrado en `develop` (PR #66) |
 | [Verificación: revisión visual](sdd/verifications/visual-review-2026-12-17.md) | Cierre T007: NO APTO (`check:secrets` no ejecutado en Windows; 2 e2e rojos por texto del sello, luego ajustados) |
 | [Verificación: revisión visual, ronda 2](sdd/verifications/visual-review-ronda2-2026-12-17.md) | Ronda 2 de cierre: hallazgos confirmados como arreglados; límite sin mutación real |
 | [Plan: calendario y noticias](sdd/plans/calendar-news.md) | Lógica pura en `core`, `features/calendar` y `features/news`, tres tareas (ADR-053) |
@@ -176,26 +176,66 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [RSC 4.2.4](ftd/rsc-4.2.4.md) | Actualización de RSC 4.2.3 a 4.2.4 y regla para actualizar |
 | [Progreso: RSC 4.2.4](sdd/progress/rsc-4.2.4.md) | Integrado en `develop` (PR #17) |
 | [Spec: RSC 5.1.0](sdd/specs/rsc-5.1.0.md) | Actualización de RSC 4.2.8 a 5.1.0 y retirada automática de `angular` |
-| [Progreso: RSC 5.1.0](sdd/progress/rsc-5.1.0.md) | En curso en `feature/rsc-5.1.0` |
-| [Progreso: RSC 5.1.6](sdd/progress/rsc-5.1.6.md) | Actualización de RSC 5.1.0 a 5.1.6, lista para integrar |
+| [Progreso: RSC 5.1.0](sdd/progress/rsc-5.1.0.md) | Integrado en `develop` (PR #77) |
+| [Progreso: RSC 5.1.6](sdd/progress/rsc-5.1.6.md) | Actualización de RSC 5.1.0 a 5.1.6, integrada en `develop` (PR #89) |
 | [Spec: revisión del arnés](sdd/specs/harness-revision.md) | Corrección de trazabilidad y coste, y reversión de #84-#86 (aprobada) |
-| [Progreso: revisión del arnés](sdd/progress/harness-revision.md) | Lista para integrar; falta aprobación humana |
+| [Progreso: revisión del arnés](sdd/progress/harness-revision.md) | Integrado en `develop` (PR #88) |
 | [Modelos y fases sin pasos manuales](ftd/auto-modelos.md) | Coordinador en Sonnet, subagente `architect` en Opus, piloto automático y compactación automática |
 | [Progreso: modelos y fases sin pasos manuales](sdd/progress/auto-modelos.md) | Integrado en `develop` (PR #25) |
 | [Progreso: coste fijo por petición y reglas de los agentes](sdd/progress/harness-tokens.md) | Integrado en `develop` (PR #27); medición y pendientes |
 | [Progreso: Angular al día](sdd/progress/angular-22.md) | Integrado en `develop` (PR #29) |
 | [Progreso: lista de tareas al día](sdd/progress/todo-al-dia.md) | Puesta al día de `todo.md`; solo documentos; integrada en `develop` (PR #32) |
-| [Progreso: revisión de código](sdd/progress/revision-codigo.md) | Rama local `feature/revision-codigo`, sin push ni PR; `npm run check` en verde (829 tests), lista para integrar |
+| [Progreso: revisión de código](sdd/progress/revision-codigo.md) | Integrado en `develop` (PR #34) |
 | [Cobertura: revisión de código](sdd/progress/revision-codigo-cobertura.md) | Cobertura medida de `src/app` (68,91 % de líneas) por fichero |
 | [Duplicados: revisión de código](sdd/progress/revision-codigo-duplicados.md) | Auditoría de código repetido (24 hallazgos) y qué se descartó |
 | [E2E del calendario en Windows](ftd/calendar-e2e-locale.md) | Idioma del navegador con `--lang` para el campo fecha |
+| [Progreso — Comprobaciones versionadas del paquete inicial](sdd/progress/bundle-checks.md) | Medidas de T001 y estado de la sesión 1 de bundle-checks. |
+| [Progreso — E2E del calendario en Windows](sdd/progress/calendar-e2e-locale.md) | Registro del arreglo del E2E del calendario para fijar el idioma del navegador en Windows. |
+| [import-export — progreso](sdd/progress/import-export.md) | Integrado en `develop` (PR #43) |
+| [Progreso — Adelgazar el paquete inicial](sdd/progress/initial-bundle.md) | Estado de la feature initial-bundle — sesión S-A (migración bajo demanda). |
+| [Progreso — MCPs de fase 1 y skills](sdd/progress/mcps.md) | Progreso — MCPs de fase 1 y skills |
+| [Análisis — Copiar y mover un producto](sdd/progress/product-copy-move-analyze.md) | Cruce de constitución, spec, plan, tareas y ADR-059/038/040 antes de implementar. |
+| [Progreso — seo-geo-base](sdd/progress/seo-geo-base.md) | Estado de las tareas de SEO y GEO base. |
+| [Verificación: revisión visual 2](sdd/verifications/visual-review-2-2026-12-30.md) | Cierre con reservas: un e2e de INP sensible a la carga y `check:perf` en `/tools` |
+| [Progreso — Revisión visual 2](sdd/progress/visual-review-2.md) | Correcciones visuales pedidas una a una por el usuario en la rama visual-review-2. |
+| [Progreso — Revisión visual, trozo 5a (formularios y herramientas)](sdd/progress/visual-review-forms.md) | Estado de la feature visual-review-forms, entrega 5a — sesiones S-A (piezas compartidas), S-B (formularios y vista previa), S-C (herramientas) y S-D (cierre). |
+| [Progreso — Revisión visual, trozo 2 (cabecera y pie)](sdd/progress/visual-review-header.md) | Estado de la feature visual-review-header — spec y plan aprobados, tareas escritas y corregidas tras analyze, sin código. |
+| [Progreso — Revisión visual, trozo 4a (portada y pantallas vacías)](sdd/progress/visual-review-home.md) | Estado de la feature visual-review-home, entrega 4a — sesiones S-A a S-D hechas; pendiente la revisión de cierre. |
+| [Progreso — Revisión visual, trozo 5b (calendario y noticias)](sdd/progress/visual-review-lists.md) | Estado de la feature visual-review-lists, entrega 5b — sesiones S-A (piezas y noticias), S-B (calendario) y S-C (cierre). |
+| [Progreso — Revisión visual, trozo 4b (apertura del sobre)](sdd/progress/visual-review-open.md) | Estado de la feature visual-review-open, entrega 4b — sesiones S-A (base), S-B (apertura), S-C (reparto y e2e) y S-D (pruebas, capturas y cierre). |
+| [Progreso — Revisión visual, trozo 5c (datos y páginas de texto)](sdd/progress/visual-review-text.md) | Estado de la feature visual-review-text, entrega 5c — sesión S-A (páginas de texto). |
+| [Informe final: adelgazar el paquete inicial (2026-12-23)](sdd/verifications/initial-bundle-2026-12-23.md) | Informe final: adelgazar el paquete inicial (2026-12-23) |
+| [Analyze (ronda 1) — initial-bundle](sdd/verifications/initial-bundle-analyze-2026-12-23.md) | Lectura cruzada de spec, plan y tareas de initial-bundle contra la constitución y el código real. Veredicto BLOCKED por cuatro hallazgos altos de done-checks y de... |
+| [Medición del paquete inicial (2026-12-23)](sdd/verifications/initial-bundle-medicion-2026-12-23.md) | Medición del paquete inicial (2026-12-23) |
+| [Analyze — Revisión visual, trozo 1 (identidad)](sdd/verifications/visual-review-analyze-2026-12-17.md) | Cruce de constitución, spec, plan, tareas, progreso y ADR-064 de visual-review antes de implementar; veredicto bloqueado por 1 crítico y 3 altos, todos corregibles en... |
+| [Analyze del delta — visual-review, trozo 1](sdd/verifications/visual-review-analyze-delta-2026-12-17.md) | Segunda pasada de analyze sobre el plan reagrupado en tres sesiones de developer. Integridad del plan, cobertura de AC1-AC12, contradicciones, done-checks y tamaño de... |
+| [Analyze — Revisión visual, trozo 5a (formularios y herramientas)](sdd/verifications/visual-review-forms-analyze-2026-12-22.md) | Cruce de constitución, spec (5a-1 a 5a-17), plan y tareas T001-T031 de visual-review-forms con el código real y pruebas en Chromium; ronda 1 BLOCKED (1 alto), ronda 2... |
+| [Cierre T021 — visual-review-header (trozo 2) — 2026-12-17](sdd/verifications/visual-review-header-2026-12-17.md) | Cierre T021 — visual-review-header (trozo 2) — 2026-12-17 |
+| [Analyze — Revisión visual, trozo 2 (cabecera y pie)](sdd/verifications/visual-review-header-analyze-2026-12-17.md) | Cruce de constitución, spec, plan, tareas, progreso y ADR-065 de visual-review-header antes de implementar; veredicto bloqueado por 5 altos, todos corregibles en... |
+| [Revisión final, ronda 1 — visual-review-header (corrección, seguridad y pruebas)](sdd/verifications/visual-review-header-review-2026-12-17.md) | Un solo revisor con las tres lentes sobre el trozo 2 (cabecera y pie). Hallazgos con línea, escenario y gravedad. |
+| [visual-review-header: ronda 2 del cierre (2026-12-17)](sdd/verifications/visual-review-header-ronda2-2026-12-17.md) | visual-review-header: ronda 2 del cierre (2026-12-17) |
+| [Análisis previo — visual-review-home, entrega 4a](sdd/verifications/visual-review-home-analyze-2026-12-21.md) | Cruce de constitución, spec, plan, tareas y ADR-067 antes de implementar. GATE BLOCKED. |
+| [Analyze — Revisión visual, trozo 5b (calendario y noticias)](sdd/verifications/visual-review-lists-analyze-2026-12-22.md) | Cruce de constitución, spec (5b-1 a 5b-15), plan y tareas T001-T025 de visual-review-lists con el código real, el prototipo del plan y pruebas en Chromium; BLOCKED... |
+| [Analyze — visual-review-open (entrega 4b)](sdd/verifications/visual-review-open-analyze-2026-12-21.md) | Cruce de constitución, spec 4b, plan, tareas, ADR-070 y código de 4a, con las suposiciones de riesgo probadas en Chromium. |
+| [Panel de cierre visual-review, trozo 1, ronda 1 - lente de corrección](sdd/verifications/visual-review-panel-correctness.md) | Hallazgos de la lente de corrección sobre el trozo 1 de visual-review (2026-12-17). |
+| [visual-review trozo 1, panel ronda 1, lente seguridad y privacidad](sdd/verifications/visual-review-panel-security.md) | visual-review trozo 1, panel ronda 1, lente seguridad y privacidad |
+| [Panel de cierre, ronda 1: pruebas como evidencia (visual-review, trozo 1)](sdd/verifications/visual-review-panel-tests.md) | Panel de cierre, ronda 1: pruebas como evidencia (visual-review, trozo 1) |
+| [Analyze — Revisión visual, trozo 3 (producto y veredicto)](sdd/verifications/visual-review-product-analyze-2026-12-18.md) | Cruce de constitución, spec, plan y tareas T001-T040 de visual-review-product antes de implementar; veredicto apto tras las correcciones del mismo día (4 altos y 8... |
+| [Analyze — visual-review-text (5c)](sdd/verifications/visual-review-text-analyze-2026-12-23.md) | Lectura cruzada de constitución, spec 5c-1..11, plan y tareas T001–T019 con ADR-073 y el código real; comprobaciones en Chromium sobre el prototipo del plan. |
+| [Spec — Revisión de código de la migración](sdd/specs/revision-codigo.md) | Revisión pedida por la persona sobre el código ya hecho: estructura por temas, sin código repetido, tests donde hay lógica propia y arquitectura escrita como el código. |
+| [Plan — Comprobaciones versionadas del paquete inicial](sdd/plans/bundle-checks.md) | Pasar a O3, a un test unitario y a un job nuevo de CI las comprobaciones de peso, de módulos y de hidratación que hoy son scripts sueltos. |
+| [P1 - Arreglos del arnes](ftd/harness-p1-fixes.md) | P1 - Arreglos del arnes |
+| [P2 - Trazabilidad AC-test](ftd/harness-p2-trazabilidad.md) | P2 - Trazabilidad AC-test |
+| [P6 - Telemetria de coste por tarea](ftd/harness-p6-coste.md) | P6 - Telemetria de coste por tarea |
+| [Revisión de las mejoras de arnés P1-P6](ftd/harness-revision.md) | Revisión de las mejoras de arnés P1-P6 |
 
 ## Estado
 
 - Constitución aprobada.
-- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-056 registran el alcance y el diseño de las features de la fase 1, el papel de OpenCode, la URL única por página, los componentes propios de `catalog`, la pirámide de tests, BEM, la regla de trabajar con la última versión estable de Angular (ADR-051), la división de `core/data` por tema (ADR-055) y el control del código repetido con `jscpd` (ADR-056).
+- ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-087 registran el alcance y el diseño de las features de la fase 1, el papel de OpenCode, la URL única por página, los componentes propios de `catalog`, la pirámide de tests, BEM, la regla de trabajar con la última versión estable de Angular (ADR-051), la división de `core/data` por tema (ADR-055) y el control del código repetido con `jscpd` (ADR-056).
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
-- Estrategia SEO/GEO definida.
+- Estrategia SEO/GEO definida y base publicada en `develop` (PR #48 a #62).
+- Revisión visual 1 (PR #66 a #74) integrada; revisión visual 2 lista para integrar. Pendiente de la fase 1: PWA y entrega.
 - RSC Harness 5.1.6 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.

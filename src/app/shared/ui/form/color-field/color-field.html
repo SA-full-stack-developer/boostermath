@@ -1,7 +1,7 @@
 <fieldset class="color-field">
   <legend class="color-field__legend">{{ label() }}</legend>
   <div class="color-field__row">
-    @for (color of colors; track color.value) {
+    @for (color of colors(); track color.value) {
       <label class="color-field__swatch" [style.--swatch]="color.value">
         <input
           class="color-field__radio"
@@ -9,7 +9,7 @@
           [name]="name()"
           [value]="color.value"
           [checked]="value() === color.value"
-          [attr.aria-label]="color.key | translate"
+          [attr.aria-label]="color.name"
           (change)="value.set(color.value)"
           (blur)="touch.emit()"
         />

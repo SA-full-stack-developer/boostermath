@@ -109,6 +109,15 @@ describe('FormModal', () => {
     expect(document.activeElement).toBe(opener);
   });
 
+  it('stays open when a file picker inside it is cancelled', async () => {
+    const { fixture, dialog } = await render();
+    const cancel = new Event('cancel', { bubbles: true, cancelable: true });
+    dialog()?.querySelector('input')?.dispatchEvent(cancel);
+    await fixture.whenStable();
+    expect(dialog()).not.toBeNull();
+    expect(cancel.defaultPrevented).toBe(false);
+  });
+
   it('AC3 gives the focus back to the clicked button when the click did not focus it', async () => {
     TestBed.inject(InputModality);
     const fixture = TestBed.createComponent(Host);

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { CATALOG_PAGE, FINDING, SEED, backupOf, expansionKey, jsonFile } from './support/backup';
 import { audit, button, dialog as anyDialog, heading } from './support/own-list';
 import { flipCard, openFindings } from './support/card';
-import { chooseLanguage, openRates, openTools } from './support/nav';
+import { chooseLanguage } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const LANGUAGES = ['es', 'en'] as const;
@@ -197,7 +197,7 @@ const screens: Screen[] = [
   },
   { name: 'news', path: '/news', title: (t) => t('news.page.metaTitle'), content: 'Mi tienda' },
   { name: 'data', path: '/data', title: (t) => t('data.page.metaTitle') },
-  { name: 'calculator', path: '/calculadora/', title: (t) => t('tools.page.meta.title') },
+  { name: 'tools', path: '/tools', title: (t) => t('tools.metaTitle') },
   { name: 'glossary', path: '/glosario/', title: (t) => t('pages.glossary.meta.title') },
   { name: 'faq', path: '/faq/', title: (t) => t('pages.faq.meta.title') },
   {
@@ -244,15 +244,6 @@ const emptyForm = async (page: Page, t: Translate, opener: string) => {
 };
 
 const dialogs: Dialog[] = [
-  {
-    name: 'tools panel',
-    path: '/',
-    text: (t) => t('tools.rates.scope'),
-    show: async (page) => {
-      await openTools(page);
-      await openRates(page);
-    },
-  },
   {
     name: 'game form',
     path: '/',

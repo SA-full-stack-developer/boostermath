@@ -61,12 +61,14 @@ test('fades between pages, but not on the first load', async ({ page }) => {
   expect(others).toEqual([]);
 });
 
-test('does not animate with reduced motion', async ({ page }) => {
+test('keeps the page fade with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await record(page);
   await open(page, '/');
   await openOther(page);
-  expect(await transitions(page)).toEqual([0]);
+  const [animations, ...others] = await transitions(page);
+  expect(animations).toBeGreaterThan(0);
+  expect(others).toEqual([]);
 });
 
 test('does not animate when retrying the same page', async ({ page }) => {
@@ -101,7 +103,8 @@ test('restores the scroll when going back', async ({ page }) => {
   expect(position).toBeGreaterThan(0);
   await links.last().click();
   await page.getByRole('button', { name: 'Abrir el sobre' }).press('Enter');
-  await expect(page.getByRole('link', { name: 'Todas las expansiones de Pokémon' })).toBeVisible();
+  await expect(page).toHaveURL(/\/juegos\/pokemon\//);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.goBack();
   await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
@@ -295,7 +298,7 @@ test('stays usable while leaving an entry that still exists', async ({ page }) =
   await seedWithProduct(page);
   await open(page, '/juegos/mio/uno/');
   const release = await hold(page, 'app-home-page');
-  await page.getByRole('link', { name: 'Todas las expansiones de Mi juego' }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
   await expect(page.getByRole('main')).toHaveJSProperty('inert', false);
   await page.getByRole('button', { name: 'Añadir producto' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();

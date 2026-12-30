@@ -19,7 +19,7 @@
 </div>
 <app-save-notice [result]="outcome.result()" />
 @let isEditing = dialog() === 'edit';
-@defer (when isEditing; prefetch on idle) {
+@defer (when isEditing) {
   @if (isEditing) {
     <app-game-form [game]="entry" (closed)="dialog.set(null)" />
   }

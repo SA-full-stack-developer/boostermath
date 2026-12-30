@@ -15,12 +15,12 @@ const MAX_INP = 200;
 const MAX_HOME_LCP = 1332;
 const MAX_PACK_BYTES = 153_600;
 const LOGOS = 9;
-const PAGES = ['/', CATALOG_PAGE, '/calculadora/', '/metodologia/'];
+const PAGES = ['/', CATALOG_PAGE, '/tools', '/metodologia/'];
 const MARGIN = 100;
 const LCP_LIMITS: Record<string, number> = {
   '/': MAX_HOME_LCP,
   [CATALOG_PAGE]: Math.min(MAX_LCP, 548 + MARGIN),
-  '/calculadora/': Math.min(MAX_LCP, 444 + MARGIN),
+  '/tools': Math.min(MAX_LCP, 444 + MARGIN),
 };
 
 test.use({
@@ -99,6 +99,7 @@ for (const path of PAGES) {
 const typeInto = async (page: Page, name: string, text: string) => {
   const field = page.getByRole('textbox', { name, exact: true });
   await field.tap();
+  await field.selectText();
   await page.keyboard.type(text, { delay: 30 });
 };
 
@@ -107,10 +108,8 @@ test('answers typing in the new product window on a phone', async ({ page }) => 
     await target.getByRole('button', { name: 'Añadir producto', exact: true }).tap();
     await typeInto(target, 'Nombre', 'Caja de prueba');
     await typeInto(target, 'Sobres', '9');
-    await typeInto(target, 'PVP (opcional)', '54');
-    await expect(target.getByRole('group', { name: 'Vista previa de la carta' })).toContainText(
-      'Compra',
-    );
+    await typeInto(target, 'PVP', '54');
+    await expect(target.getByRole('dialog').getByTestId('product-preview')).toContainText('Compra');
   });
   report(`${CATALOG_PAGE}#product-form`, vitals);
   expect(vitals.inp).toBeGreaterThan(0);
@@ -118,18 +117,15 @@ test('answers typing in the new product window on a phone', async ({ page }) => 
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
 });
 
-test('answers typing in the calculator and unfolding the rates on a phone', async ({ page }) => {
-  const vitals = await measure(page, '/calculadora/', async (target) => {
+test('answers typing in the calculator and in its rates on a phone', async ({ page }) => {
+  const vitals = await measure(page, '/tools', async (target) => {
     await typeInto(target, 'Sobres', '9');
     await typeInto(target, 'Precio €', '67,50');
     await expect(target.getByRole('status').filter({ hasText: 'Aceptable' })).toBeVisible();
-    await target
-      .locator('summary')
-      .filter({ hasText: /^Tipos de cambio/ })
-      .tap();
-    await expect(target.locator('details[open]')).toHaveCount(1);
+    await typeInto(target, 'CNY', '9');
+    await expect(target.getByRole('textbox', { name: 'CNY', exact: true })).toHaveValue('9');
   });
-  report('/calculadora/#tool', vitals);
+  report('/tools#tool', vitals);
   expect(vitals.inp).toBeGreaterThan(0);
   expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);

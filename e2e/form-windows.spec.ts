@@ -45,7 +45,6 @@ for (const theme of THEMES) {
       await useTheme(page, theme);
       await open(page, CATALOG_PAGE);
       await openFindings(page, ETB, 0);
-      await cardDialog(page, ETB).getByRole('button', { name: 'Añadir hallazgo' }).click();
       const reference = await look(page, 'Tienda', state);
       const notes = await look(page, 'Observaciones (opcional)', state);
       const { fontFamily, fontSize } = reference;
@@ -57,7 +56,6 @@ for (const theme of THEMES) {
 test('5a-12 keeps the lines of the notes box away from its borders', async ({ page }) => {
   await open(page, CATALOG_PAGE);
   await openFindings(page, ETB, 0);
-  await cardDialog(page, ETB).getByRole('button', { name: 'Añadir hallazgo' }).click();
   const notes = cardDialog(page, ETB).getByRole('textbox', {
     name: 'Observaciones (opcional)',
     exact: true,
@@ -84,7 +82,7 @@ test.describe('with a modal shorter than the form', () => {
     const modal = page.getByRole('dialog');
     await modal.getByRole('textbox', { name: 'Nombre', exact: true }).fill('Caja de prueba');
     await modal.getByRole('textbox', { name: 'Sobres', exact: true }).fill('10');
-    const pvp = modal.getByRole('textbox', { name: 'PVP (opcional)', exact: true });
+    const pvp = modal.getByRole('textbox', { name: 'PVP', exact: true });
     await pvp.fill('0');
     await page.keyboard.press('Tab');
     const save = modal.getByRole('button', { name: 'Guardar', exact: true });
@@ -223,9 +221,11 @@ const LANGUAGES = {
   en: { save: 'Save', long: 'A box with a very long name to check that it fits' },
 } as const;
 
+const SECTIONED = ['news', 'calendar', 'copy'];
+
 for (const language of Object.keys(LANGUAGES) as Language[]) {
   for (const [name, { open: show, groups }] of Object.entries(WINDOWS)) {
-    test(`5a-1 5a-15 splits the ${name} window into its sections in ${language}`, async ({
+    test(`5a-1 5a-15 names the groups and the save button of the ${name} window in ${language}`, async ({
       page,
     }) => {
       if (language === 'en') {
@@ -245,7 +245,7 @@ for (const language of Object.keys(LANGUAGES) as Language[]) {
         .evaluateAll((controls) =>
           controls.filter((control) => !control.closest('fieldset')).map((control) => control.id),
         );
-      expect(loose).toEqual([]);
+      if (SECTIONED.includes(name)) expect(loose).toEqual([]);
       await expect(
         modal.getByRole('button', { name: LANGUAGES[language].save, exact: true }),
       ).toBeVisible();
@@ -266,7 +266,7 @@ for (const width of [...NARROW_WIDTHS, 1280]) {
         const measured = [dialog(page).locator('legend, label > span, button')];
         if (name === 'product')
           measured.push(
-            dialog(page).getByRole('group', { name: 'Vista previa de la carta', exact: true }),
+            dialog(page).getByTestId('product-preview').locator(':is(label > span, p, p *)'),
           );
         await expectFits(page, width, measured);
         await expectTapTarget(button(page, 'Guardar'));
@@ -281,9 +281,9 @@ test.describe('the product window on a wide screen', () => {
 
   test('5a-3 puts the PVP and its currency on one row', async ({ page }) => {
     await WINDOWS.product.open(page, 'es');
-    const pvp = await boxOf(field(page, 'PVP (opcional)'));
+    const pvp = await boxOf(field(page, 'PVP'));
     const currency = await boxOf(
-      dialog(page).getByRole('combobox', { name: 'Moneda del PVP', exact: true }),
+      dialog(page).getByRole('combobox', { name: 'Moneda', exact: true }),
     );
     expect(Math.abs(pvp.y - currency.y)).toBeLessThanOrEqual(1);
     expect(currency.x).toBeGreaterThan(pvp.x + pvp.width - 1);

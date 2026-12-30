@@ -9,6 +9,7 @@
     @let verdict = tone();
     <div
       class="product-edit-form__card"
+      data-testid="product-preview"
       [class.product-edit-form__card--ok]="verdict === 'ok'"
       [class.product-edit-form__card--wa]="verdict === 'wa'"
       [class.product-edit-form__card--ko]="verdict === 'ko'"
@@ -43,34 +44,39 @@
           }}</b>
         }
       </p>
-      <div class="product-edit-form__tiles">
+      <div class="product-edit-form__tiles" data-testid="product-tiles">
         <app-text-field
+          class="product-edit-form__tile"
           [isTile]="true"
           [label]="'catalog.edit.product.packs' | translate"
           numeric="integer"
           [formField]="entry.packs"
         />
         <app-text-field
+          class="product-edit-form__tile"
           [isTile]="true"
           [label]="'catalog.edit.product.pvpAmount' | translate"
           numeric="decimal"
           [formField]="entry.pvpAmount"
         />
         <app-select-field
+          class="product-edit-form__tile"
           [isTile]="true"
           [label]="'catalog.edit.product.pvpCurrency' | translate"
           [options]="currencies"
           [formField]="entry.pvpCurrency"
         />
       </div>
-      <div class="product-edit-form__tiles">
+      <div class="product-edit-form__tiles" data-testid="product-tiles">
         <app-select-field
+          class="product-edit-form__tile"
           [isTile]="true"
           [label]="'catalog.edit.product.language' | translate"
           [options]="languages"
           [formField]="entry.language"
         />
         <app-text-field
+          class="product-edit-form__tile"
           type="date"
           [isTile]="true"
           [label]="'catalog.edit.product.date' | translate"

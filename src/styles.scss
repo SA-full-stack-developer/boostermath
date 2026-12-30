@@ -17,7 +17,9 @@
 }
 
 html {
-  scrollbar-gutter: stable;
+  @include mixins.from-large {
+    scrollbar-gutter: stable;
+  }
 
   &:has(dialog:modal) {
     overflow: hidden;

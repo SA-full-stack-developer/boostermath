@@ -54,6 +54,25 @@ describe('product form', () => {
     expect(changedFields(back, original)).toEqual({});
   });
 
+  it('AC3 keeps the price of each language of an extra while it is not edited', () => {
+    const values = [
+      { language: 'ES', euros: 5 },
+      { language: 'EN', euros: 6 },
+    ];
+    const original = { ...fields(), language: 'ES', extras: [{ description: 'Promo', values }] };
+    const written = toProductForm(original);
+    const extrasOf = (next: typeof written) => toProductFields(next, '', original).extras;
+    expect(extrasOf(written)).toEqual(original.extras);
+    expect(extrasOf({ ...written, language: 'EN' })[0].values).toEqual([{ euros: 5 }]);
+    const [extra] = written.extras;
+    expect(extrasOf({ ...written, extras: [{ ...extra, euros: '7' }] })[0].values).toEqual([
+      { euros: 7 },
+    ]);
+    expect(extrasOf({ ...written, extras: [{ ...extra, description: 'Otra' }] })[0].values).toEqual(
+      [{ euros: 5 }],
+    );
+  });
+
   it('AC1 reads what is written, with comma decimals and thousands', () => {
     const next = toProductFields(
       entry({

@@ -53,16 +53,28 @@ export const toProductForm = (fields: ProductFields) => ({
   })),
 });
 
-export const toProductFields = (entry: ProductForm, origin = '') => {
+type Extras = Pick<ProductFields, 'extras' | 'language'>;
+
+const extraFields = ({ description, euros }: ExtraForm, language: string, original?: Extras) => {
+  const written = { description: description.trim(), euros: parseEuros(euros) ?? 0 };
+  const kept =
+    language === original?.language
+      ? original.extras.find(
+          (extra) =>
+            extra.description.trim() === written.description &&
+            extraValue(extra, language) === written.euros,
+        )
+      : undefined;
+  return kept ?? { description: written.description, values: [{ euros: written.euros }] };
+};
+
+export const toProductFields = (entry: ProductForm, origin = '', original?: Extras) => {
   const amount = entry.pvpAmount.trim() ? parsePrice(entry.pvpAmount) : null;
   return {
     name: entry.name.trim(),
     packs: Number(entry.packs.trim()),
     pvp: amount === null ? null : { amount, currency: entry.pvpCurrency },
-    extras: entry.extras.map(({ description, euros }) => ({
-      description: description.trim(),
-      values: [{ euros: parseEuros(euros) ?? 0 }],
-    })),
+    extras: entry.extras.map((extra) => extraFields(extra, entry.language, original)),
     origin,
     language: entry.language,
     date: entry.date,

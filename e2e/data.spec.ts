@@ -290,14 +290,14 @@ test('5c-2 the reset button is an outline, not a filled button', async ({ page }
   const filled = await background(button(page, 'Exportar todo'));
   expect(filled).not.toBe('rgba(0, 0, 0, 0)');
   expect(await background(button(page, 'Importar archivo'))).not.toBe('rgba(0, 0, 0, 0)');
-  expect(await background(reset)).toBe('rgba(0, 0, 0, 0)');
-  expect(await background(reset)).not.toBe(filled);
   const zone = await background(danger);
+  expect(await background(reset)).toBe(zone);
+  expect(await background(reset)).not.toBe(filled);
   const rest = await colorsOf(reset);
   expect(rest.color).not.toBe(zone);
   expect(rest.border).not.toBe(zone);
   await reset.hover();
-  expect(await background(reset)).toBe('rgba(0, 0, 0, 0)');
+  expect(await background(reset)).toBe(zone);
   expect(await colorsOf(reset)).toEqual(rest);
   await reset.click();
   await expect(dialog(page)).toBeVisible();
@@ -307,8 +307,8 @@ test('5c-2 3 the reset button keeps its outline when it is disabled', async ({ p
   await openWithoutCatalog(page);
   const reset = region(page, ZONES.es.danger).getByRole('button', { name: RESET_ALL });
   await expect(reset).toBeDisabled();
-  expect(await background(reset)).toBe('rgba(0, 0, 0, 0)');
   const zone = await background(region(page, ZONES.es.danger));
+  expect(await background(reset)).toBe(zone);
   const { color, border } = await colorsOf(reset);
   expect(color).not.toBe(zone);
   expect(border).not.toBe(zone);

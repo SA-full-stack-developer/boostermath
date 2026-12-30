@@ -1,5 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
-import { audit, dialog } from './support/own-list';
+import { audit } from './support/own-list';
 import { mainNav, openRates, openTools, morePanel } from './support/nav';
 import { LANGUAGE_KEY, THEMES, useTheme } from './support/visual';
 
@@ -25,44 +25,42 @@ for (const width of [360, 1280]) {
     const more = mainNav(page).getByRole('button', { name: 'Más' });
     await more.focus();
     await page.keyboard.press('Enter');
-    await morePanel(page).getByRole('button', { name: 'Herramientas' }).focus();
+    await morePanel(page).getByRole('link', { name: 'Herramientas' }).focus();
     await page.keyboard.press('Enter');
-    await expect(dialog(page)).toBeVisible();
+    await expect(page).toHaveURL('/tools');
+    const tools = page.getByRole('main');
+    await expect(tools.getByRole('heading', { level: 1, name: 'Herramientas' })).toBeVisible();
     await audit(page, width);
+    await tools.getByRole('button', { name: /^Expansión / }).focus();
     for (const [role, name, text] of [
-      ['combobox', 'Expansión', ''],
       ['textbox', 'Sobres', '1,5'],
       ['textbox', 'Precio €', 'x'],
       ['textbox', 'Importe', '68'],
       ['combobox', 'Moneda', ''],
       ['textbox', 'CNY', ''],
     ] as const) {
-      if (name === 'CNY') {
-        await page.keyboard.press('Tab');
-        await page.keyboard.press('Enter');
-      }
-      const target = dialog(page).getByRole(role, { name, exact: true });
+      const target = tools.getByRole(role, { name, exact: true });
       for (let step = 0; step < 5; step++) {
-        if (await target.evaluate((element) => element === document.activeElement)) break;
         await page.keyboard.press('Tab');
+        if (await target.evaluate((element) => element === document.activeElement)) break;
       }
       await expect(target).toBeFocused();
-      await page.keyboard.type(text);
+      if (text) {
+        await page.keyboard.press('ControlOrMeta+a');
+        await page.keyboard.type(text);
+      }
     }
     await page.keyboard.press('ControlOrMeta+a');
-    await page.keyboard.type('x');
+    await page.keyboard.type('0');
     await page.keyboard.press('Tab');
-    await expect(dialog(page)).toContainText('Escribe un tipo mayor que 0');
+    await expect(tools).toContainText('Escribe un tipo mayor que 0');
     await audit(page, width);
-    await page.keyboard.press('Escape');
-    await expect(dialog(page)).toHaveCount(0);
-    await expect(more).toBeFocused();
   });
 }
 
 const SURFACES = [
-  { name: 'the panel with the rates open', path: '/', open: openTools },
-  { name: '/calculadora/ with the rates open', path: '/calculadora/', open: async () => undefined },
+  { name: 'the tools page reached from Más', path: '/', open: openTools },
+  { name: 'the tools page loaded directly', path: '/tools', open: async () => undefined },
 ] as const;
 
 for (const theme of THEMES) {

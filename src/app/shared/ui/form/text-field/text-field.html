@@ -24,6 +24,7 @@
       #field
       [placeholder]="isTitle() ? label() : ' '"
       class="text-field__input"
+      [attr.data-testid]="isTile() ? 'compact-control' : null"
       autocomplete="off"
       [type]="type()"
       [appNumericInput]="numeric()"

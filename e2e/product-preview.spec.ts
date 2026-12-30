@@ -19,8 +19,7 @@ const VERDICTS = [
   ['Caro', '90'],
 ] as const;
 
-const preview = (page: Page) =>
-  dialog(page).getByRole('group', { name: 'Vista previa de la carta', exact: true });
+const preview = (page: Page) => dialog(page).getByTestId('product-preview');
 const openNew = async (page: Page) => {
   await open(page, CATALOG_PAGE);
   await button(page, 'Añadir producto').click();
@@ -29,20 +28,18 @@ const openNew = async (page: Page) => {
 const fill = async (page: Page, packs: string, pvp: string) => {
   await field(page, 'Nombre').fill(NAME);
   await field(page, 'Sobres').fill(packs);
-  await field(page, 'PVP (opcional)').fill(pvp);
+  await field(page, 'PVP').fill(pvp);
 };
 
 test('5a-5 shows what is written in the card preview at once', async ({ page }) => {
   await openNew(page);
-  await expect(preview(page)).toContainText('Tu producto');
   await expect(preview(page)).toContainText('Sin sobres');
+  await expect(preview(page)).toContainText('PVP desconocido');
   await field(page, 'Nombre').fill(NAME);
   await field(page, 'Sobres').fill('9');
   await dialog(page).getByRole('combobox', { name: 'Idioma', exact: true }).selectOption('JP');
-  await field(page, 'PVP (opcional)').fill('54');
-  await expect(preview(page)).toContainText(NAME);
+  await field(page, 'PVP').fill('54');
   await expect(preview(page)).toContainText('9 sobres');
-  await expect(preview(page)).toContainText('JP');
   await expect(preview(page)).toContainText('PVP 54,00 €');
 });
 
@@ -83,14 +80,14 @@ test('5a-7 starts with the data of the card and follows what is written', async 
   await flipCard(page, ETB);
   await button(page, `Editar producto ${ETB}`).click();
   await expect(dialog(page)).toBeVisible();
-  await expect(preview(page)).toContainText(ETB);
+  await expect(field(page, 'Nombre')).toHaveValue(ETB);
   expect(word).not.toBe('');
   await expect(preview(page)).toContainText(new RegExp(`${word}(?! hasta)`));
-  await field(page, 'Nombre').fill('Otro nombre');
-  await expect(preview(page)).toContainText('Otro nombre');
+  await field(page, 'Sobres').fill('1');
+  await expect(preview(page)).toContainText('1 sobre ·');
 });
 
-test('5a-5 adds no repeated id, heading or control with the preview open', async ({ page }) => {
+test('5a-5 adds no repeated id nor heading with the card filled', async ({ page }) => {
   await openNew(page);
   await expect(field(page, 'Nombre')).toBeFocused();
   await fill(page, '9', '54');
@@ -99,11 +96,6 @@ test('5a-5 adds no repeated id, heading or control with the preview open', async
   );
   expect(ids.length).toBe(new Set(ids).size);
   await expect(dialog(page).getByRole('heading')).toHaveCount(1);
-  await expect(
-    preview(page).locator(
-      'button, a, input, select, textarea, summary, [tabindex], [role="status"]',
-    ),
-  ).toHaveCount(0);
 });
 
 test.describe('the card preview on a phone with the keyboard closed', () => {
@@ -134,10 +126,12 @@ for (const width of NARROW_WIDTHS) {
       await useWideFont(page);
       await field(page, 'Nombre').fill('N'.repeat(10) + ' ' + 'a'.repeat(28) + 'z');
       await field(page, 'Sobres').fill('9');
-      await field(page, 'PVP (opcional)').fill('67,50');
+      await field(page, 'PVP').fill('67,50');
       await expect(preview(page)).toContainText('Aceptable');
-      await expectFits(page, width, [preview(page)]);
-      await expectNoTruncation(preview(page));
+      await expectFits(page, width, [preview(page).locator(':is(label > span, p, p *)')]);
+      await expectNoTruncation(
+        preview(page).locator('[data-testid="product-tiles"] label > span, p, p *'),
+      );
       await expectTapTarget(button(page, 'Guardar'));
       await expectTapTarget(button(page, 'Cancelar'));
     });

@@ -21,9 +21,11 @@ export const openMore = async (page: Page) => {
 export const closeMore = async (page: Page) => {
   const button = moreTab(page);
   if ((await button.getAttribute('aria-expanded')) !== 'true') return;
-  await morePanel(page)
-    .getByRole('button', { name: /^(Cerrar|Close)$/ })
-    .click();
+  if (isMobile(page))
+    await morePanel(page)
+      .getByRole('button', { name: /^(Cerrar|Close)$/ })
+      .click();
+  else await page.keyboard.press('Escape');
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 };
 
@@ -38,15 +40,15 @@ export const navLink = async (page: Page, name: string | RegExp) => {
 export const openTools = async (page: Page) => {
   await openMore(page);
   await morePanel(page)
-    .getByRole('button', { name: /^(Herramientas|Tools)$/ })
+    .getByRole('link', { name: /^(Herramientas|Tools)$/ })
     .click();
+  await expect(page).toHaveURL(/\/tools$/);
 };
 
 export const openRates = async (page: Page) => {
-  const summary = page.locator('summary').filter({ hasText: /^(Tipos de cambio|Exchange rates)/ });
-  const rates = page.locator('details').filter({ has: summary });
-  if ((await rates.getAttribute('open')) === null) await summary.click();
-  await expect(rates).toHaveAttribute('open');
+  await expect(
+    page.getByRole('heading', { level: 3, name: /^(Tipos de cambio|Exchange rates)/ }),
+  ).toBeVisible();
 };
 
 const LANGUAGE_NAMES = { es: /^ES$/, en: /^EN$/ };

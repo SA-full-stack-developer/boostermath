@@ -181,13 +181,12 @@ for (const { name: width, height, isMobile } of VIEWS) {
       ).toBeVisible();
     });
 
-    test('AC4 opens the tools from More and gives the focus back to More', async ({ page }) => {
+    test('AC4 opens the tools page from More and closes the panel', async ({ page }) => {
       await open(page, '/');
       await openTools(page);
-      await expect(page.getByRole('dialog', { name: 'Herramientas' })).toBeVisible();
-      await page.keyboard.press('Escape');
-      await expect(page.getByRole('dialog', { name: 'Herramientas' })).toBeHidden();
-      await expect(moreTab(page)).toBeFocused();
+      await expect(page.getByRole('heading', { level: 1, name: 'Herramientas' })).toBeVisible();
+      await expect(morePanel(page)).toBeHidden();
+      await expect(moreTab(page)).toHaveAttribute('aria-expanded', 'false');
     });
   });
 }

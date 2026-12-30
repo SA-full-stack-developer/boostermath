@@ -279,8 +279,16 @@ test.describe('expansions', () => {
 
   test('AC3 edits a catalog expansion and restores it', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    const changes = {
+      name: 'Treinta',
+      series: 'Escarlata',
+      releases: [{ region: 'Europa', date: '2026-10-01' }],
+    };
+    await seed(page, {
+      [LIBRARY_KEY]: { ...LIBRARY, expansionEdits: { '30-aniversario': changes } },
+    });
     await open(page, POKEMON_30);
-    await expect(page.getByRole('button', { name: 'Restaurar' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Editar expansión' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Borrar expansión' })).toHaveCount(0);
     const ideal = page.getByRole('textbox', { name: 'Ideal' });
     await ideal.fill('5');
@@ -288,14 +296,8 @@ test.describe('expansions', () => {
     await expect
       .poll(async () => JSON.parse((await stored(page, expansionKey('30-aniversario'))) ?? '{}'))
       .toMatchObject({ data: { ideal: 5 } });
-    await page.getByRole('button', { name: 'Editar expansión' }).click();
-    await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('Treinta');
-    await dialog(page).getByRole('textbox', { name: 'Serie (opcional)' }).fill('Escarlata');
-    await dialog(page).getByLabel('Fecha 1').fill('2026-10-01');
-    await dialog(page).getByRole('button', { name: 'Guardar' }).click();
-    await expect(dialog(page)).toHaveCount(0);
     await expect(heading(page)).toHaveText('Treinta');
-    await expect(page.getByText('Escarlata')).toBeVisible();
+    await expect(page.getByText('Escarlata')).toHaveCount(0);
     await expect(page.getByText('Europa 1 oct 2026')).toBeVisible();
     await open(page, '/?juego=pokemon');
     const card = page.getByRole('link', { name: /Treinta/ });
@@ -303,8 +305,6 @@ test.describe('expansions', () => {
     await expect(page.getByRole('link', { name: new RegExp(ORIGINAL.slice(0, 12)) })).toHaveCount(
       0,
     );
-    const edits = JSON.parse((await stored(page, LIBRARY_KEY)) ?? '{}').data.expansionEdits;
-    expect(Object.keys(edits['30-aniversario']).sort()).toEqual(['name', 'releases', 'series']);
     await card.click();
     await page.getByRole('button', { name: 'Restaurar' }).click();
     await expect(dialog(page)).toContainText('«Treinta»');
@@ -324,15 +324,22 @@ test.describe('expansions', () => {
     );
   });
 
-  test('AC4 rejects an invalid date and an empty region', async ({ page }) => {
-    await open(page, POKEMON_30);
+  test('AC4 keeps release dates optional and rejects an empty name', async ({ page }) => {
+    await seed(page, {
+      [LIBRARY_KEY]: { ...LIBRARY, games: [ownGame], expansions: [ownExpansion('uno', 'Uno')] },
+    });
+    await open(page, '/juegos/mio/uno/');
     await page.getByRole('button', { name: 'Editar expansión' }).click();
-    await dialog(page).getByRole('button', { name: 'Añadir fecha' }).click();
+    await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('');
     await dialog(page).getByRole('button', { name: 'Guardar' }).click();
-    await expect(dialog(page).getByText('Escribe una fecha válida.')).toBeVisible();
     await expect(dialog(page).getByText('Este campo es obligatorio.')).toBeVisible();
+    await expect(dialog(page).getByText('Escribe una fecha válida.')).toHaveCount(0);
     const saved = JSON.parse((await stored(page, LIBRARY_KEY)) ?? '{}').data;
-    expect(saved.expansionEdits).toEqual({});
+    expect(saved.expansions[0]).toMatchObject({ name: 'Uno', releases: [] });
+    await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('Uno bis');
+    await dialog(page).getByRole('button', { name: 'Guardar' }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(heading(page)).toHaveText('Uno bis');
   });
 
   test('AC5 uploads the logo of an expansion and keeps it', async ({ page }) => {
@@ -341,6 +348,9 @@ test.describe('expansions', () => {
     });
     await open(page, '/juegos/mio/uno/');
     await page.getByRole('button', { name: 'Editar expansión' }).click();
+    await dialog(page)
+      .getByRole('button', { name: /^(Añadir|Cambiar) imagen$/ })
+      .click();
     await dialog(page)
       .locator('input[type="file"]')
       .setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: PNG });

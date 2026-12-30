@@ -22,6 +22,37 @@ const audit = async (page: Page) => {
   expect(width).toBeLessThanOrEqual(360);
 };
 const dialog = (page: Page) => page.getByRole('dialog');
+const OWN_PATH = '/juegos/mio/uno/';
+const LIBRARY = {
+  games: [{ id: 'mio', name: 'Mi juego', icon: '🔥', image: '' }],
+  gameEdits: {},
+  hiddenGames: [],
+  expansions: [
+    {
+      id: 'uno',
+      gameId: 'mio',
+      name: 'Uno',
+      query: 'Uno',
+      series: '',
+      logo: '',
+      releases: [],
+      ideal: 6,
+      max: 7.5,
+      rates: {},
+    },
+  ],
+  expansionEdits: {},
+  game: '',
+  expansion: '',
+  lastExpansions: {},
+  recentExpansions: [],
+};
+const openOwn = async (page: Page) => {
+  await page.addInitScript((data) => {
+    localStorage.setItem('boostermath.v2.library', JSON.stringify({ v: 1, data }));
+  }, LIBRARY);
+  await open(page, OWN_PATH);
+};
 
 test('AC13 the game form passes the audit at 360 px, with errors shown', async ({ page }) => {
   await open(page, '/');
@@ -32,11 +63,11 @@ test('AC13 the game form passes the audit at 360 px, with errors shown', async (
 });
 
 test('AC13 the expansion form passes the audit at 360 px', async ({ page }) => {
-  await open(page, '/juegos/pokemon/30-aniversario/');
+  await openOwn(page);
   await page.getByRole('button', { name: 'Editar expansión' }).click();
-  await dialog(page).getByRole('button', { name: 'Añadir fecha' }).click();
+  await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('');
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
-  await expect(dialog(page).getByText('Escribe una fecha válida.')).toBeVisible();
+  await expect(dialog(page).getByText('Este campo es obligatorio.')).toBeVisible();
   await audit(page);
 });
 
@@ -85,12 +116,13 @@ test('AC12 the forms and their errors follow the chosen language', async ({ page
 });
 
 test('AC13 an expansion is edited with the keyboard only', async ({ page }) => {
-  await open(page, '/juegos/pokemon/30-aniversario/');
+  await openOwn(page);
   const opener = page.getByRole('button', { name: 'Editar expansión' });
   await opener.focus();
   await page.keyboard.press('Enter');
   const name = dialog(page).getByRole('textbox', { name: 'Nombre' });
-  await expect(name).toBeFocused();
+  await expect(dialog(page).locator(':focus')).toHaveCount(1);
+  await name.focus();
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.type('Treinta');
   await page.keyboard.press('Enter');

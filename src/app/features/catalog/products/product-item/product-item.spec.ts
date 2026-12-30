@@ -63,6 +63,14 @@ describe('ProductItem', () => {
     expect([front.inert, back.inert]).toEqual([false, true]);
   });
 
+  it('AC10 places the turn button before the content of the back so Tab stays on it', async () => {
+    const fixture = await render();
+    const back = faces(fixture)[1];
+    const turn = back.querySelector('[data-testid="card-turn"]') as Element;
+    const region = back.querySelector('[role="region"]') as Element;
+    expect(turn.compareDocumentPosition(region)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it.each(['button', 'input', 'label', 'a'])(
     'AC9 does not turn when the click lands on a %s',
     async (selector) => {

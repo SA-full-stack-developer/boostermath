@@ -51,6 +51,7 @@
           <button
             type="button"
             class="product-item__toggle"
+            data-testid="compact-control"
             [id]="toggleId"
             [attr.aria-labelledby]="toggleId + ' ' + item.id"
             [attr.aria-pressed]="toggle.isOn"
@@ -68,6 +69,7 @@
           <button
             type="button"
             class="product-item__toggle"
+            data-testid="compact-control"
             [id]="extrasId"
             [title]="extrasLabel"
             [attr.aria-labelledby]="extrasId + ' ' + item.id"
@@ -93,6 +95,7 @@
         #turnFront
         type="button"
         class="product-item__turn product-item__turn--corner"
+        data-testid="card-turn"
         [attr.aria-label]="'catalog.card.showBack' | translate: { name }"
         (click)="flip()"
       >
@@ -115,6 +118,7 @@
         <input
           #field
           class="product-item__price-input"
+          data-testid="compact-control"
           type="text"
           appNumericInput="decimal"
           autocomplete="off"
@@ -229,6 +233,16 @@
         >{{ name }}</span
       >
     </div>
+    <button
+      #turnBack
+      type="button"
+      class="product-item__turn product-item__turn--corner product-item__turn--back"
+      data-testid="card-turn"
+      [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
+      (click)="flip()"
+    >
+      <app-icon name="rotate-cw" />
+    </button>
     <div
       class="product-item__scroll"
       role="region"
@@ -249,14 +263,5 @@
         (priorityChange)="priorityChange.emit($event)"
       />
     </div>
-    <button
-      #turnBack
-      type="button"
-      class="product-item__turn product-item__turn--corner product-item__turn--back"
-      [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
-      (click)="flip()"
-    >
-      <app-icon name="rotate-cw" />
-    </button>
   </div>
 </div>

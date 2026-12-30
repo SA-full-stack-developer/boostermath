@@ -53,7 +53,7 @@ const mark = (page: Page, name: string, product = ETB) =>
   page.getByRole('button', { name: `${name} ${product}`, exact: true });
 const priority = (page: Page) =>
   page.getByRole('textbox', { name: `Prioridad ${ETB}`, exact: true });
-const headings = (page: Page) => page.getByRole('main').locator('h2, h3');
+const headings = (page: Page) => page.getByRole('main').locator('h2:not(dialog h2), h3');
 const heading = (page: Page, level: number, name: string) =>
   page.getByRole('heading', { level, name, exact: true });
 const obtainedTitle = (page: Page) =>
@@ -71,7 +71,7 @@ test('AC1 keeps the three marks after reloading and changing expansion', async (
   await expectPressed(page, true);
   await page.reload();
   await expectPressed(page, true);
-  const back = page.getByRole('main').getByRole('link', { name: /Pokémon/ });
+  const back = page.getByRole('banner').getByRole('link', { name: 'BoosterMath' });
   await back.click();
   await page.locator('a[href="/juegos/pokemon/caos-creciente"]').click();
   await expect(page).toHaveURL(/caos-creciente/);
@@ -109,15 +109,18 @@ test('AC4 rejects what is not a whole number from 1 and announces it', async ({ 
   await open(page, POKEMON_30);
   await flipCard(page, ETB);
   await expect(priority(page)).toHaveValue('2');
-  for (const text of ['0', '-1', '1,5', 'abc']) {
+  for (const text of ['-1', '1,5', 'abc']) {
     await priority(page).fill(text);
+    await expect(priority(page)).toHaveValue('2');
     await expect(page.getByText(ERROR)).toHaveCount(0);
-    await priority(page).press('Enter');
-    await expect(page.getByRole('status').filter({ hasText: ERROR })).toBeVisible();
-    await expect(priority(page)).toHaveAttribute('aria-invalid', 'true');
-    await expect(priority(page)).toHaveAccessibleDescription(ERROR);
-    expect((await stored(page)).priority).toBe(2);
   }
+  await priority(page).fill('0');
+  await expect(page.getByText(ERROR)).toHaveCount(0);
+  await priority(page).press('Enter');
+  await expect(page.getByRole('status').filter({ hasText: ERROR })).toBeVisible();
+  await expect(priority(page)).toHaveAttribute('aria-invalid', 'true');
+  await expect(priority(page)).toHaveAccessibleDescription(ERROR);
+  expect((await stored(page)).priority).toBe(2);
   await priority(page).fill('');
   await expect(page.getByText(ERROR)).toHaveCount(0);
   await priority(page).blur();
@@ -521,12 +524,9 @@ test('AC11 calculates, adds a finding and edits from a view', async ({ page }) =
   );
   await openFindings(page, ETB);
   const dialog = cardDialog(page, ETB);
-  await dialog.getByRole('button', { name: 'Añadir hallazgo' }).click();
   await dialog.getByRole('textbox', { name: 'Tienda', exact: true }).fill('Tienda Nueva');
   await dialog.getByRole('textbox', { name: 'Precio (€)', exact: true }).fill('45');
   await dialog.getByRole('button', { name: 'Guardar' }).click();
-  await expect(dialog.getByText('Tienda Nueva')).toBeVisible();
-  await dialog.getByRole('button', { name: 'Cerrar' }).click();
   await expect(dialog).toHaveCount(0);
   await expect(
     item.getByRole('button', { name: `Hallazgos · 1 de ${ETB}`, exact: true }),
@@ -542,11 +542,12 @@ test('AC11 calculates, adds a finding and edits from a view', async ({ page }) =
 test('AC11 warns on a view when a card cannot save', async ({ page }) => {
   await seed(page, { isWished: true });
   await open(page, '/wishlist');
-  await flipCard(page, ETB);
   await fillStorage(page);
   const warning = page.getByRole('main').getByText('no se pueden guardar', { exact: false });
   await expect(warning).toHaveCount(0);
-  await card(page, ETB).getByRole('checkbox').click();
+  await card(page, ETB)
+    .getByRole('button', { name: `Descontar los extras del precio ${ETB}` })
+    .click();
   await expect(warning).toBeVisible();
 });
 

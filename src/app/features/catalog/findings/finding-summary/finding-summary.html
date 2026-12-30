@@ -22,7 +22,7 @@
   </button>
   @for (line of lines(); track line.id) {
     <span class="finding-summary__line" aria-hidden="true" [id]="line.id">
-      <span class="finding-summary__shop">{{ line.shop }}</span>
+      <span class="finding-summary__shop" data-testid="finding-shop">{{ line.shop }}</span>
       <b class="finding-summary__price"
         >{{ line.price | appAmount }} {{ 'common.euro' | translate }}</b
       >

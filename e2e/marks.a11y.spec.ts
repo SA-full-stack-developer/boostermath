@@ -199,8 +199,7 @@ test('AC19 the warnings on a view follow the language', async ({ page }) => {
   });
   await mark(page, 'Wishlist', true).click();
   await expect(page.getByText('No se ha podido guardar.', { exact: false })).toBeVisible();
-  await flipCard(page, ETB);
-  await card.getByRole('checkbox').click();
+  await card.getByRole('button', { name: `Descontar los extras del precio ${ETB}` }).click();
   await expect(page.getByText('Parte de tus cambios no se pueden guardar')).toBeVisible();
   await english(page);
   await expect(page.getByText('Enter a whole number of 1 or more.')).toBeVisible();

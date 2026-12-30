@@ -13,7 +13,8 @@ test.describe('hydration of the prerendered pages', () => {
     const routes = prerenderedRoutes();
     expect(routes).toContain('/');
     expect(routes.length).toBeGreaterThanOrEqual(10);
-    expect(routes.some((route) => route.startsWith('/calculadora'))).toBe(true);
+    expect(routes).toContain('/juegos/pokemon/30-aniversario/');
+    expect(routes.filter((route) => /^\/(calculadora|tools)\//.test(route))).toEqual([]);
   });
 
   for (const language of LANGUAGES) {

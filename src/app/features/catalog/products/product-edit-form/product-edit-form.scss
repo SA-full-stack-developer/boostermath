@@ -51,9 +51,10 @@
 }
 
 .product-edit-form__tiles {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  align-items: start;
-  gap: var(--space-small);
+  @include mixins.flex($gap: var(--space-small), $align: flex-start, $wrap: true);
+}
+
+.product-edit-form__tile {
+  flex: 1 1 0;
+  min-width: min-content;
 }

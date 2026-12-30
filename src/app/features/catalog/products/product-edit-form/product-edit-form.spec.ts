@@ -19,6 +19,7 @@ describe('ProductEditForm', () => {
     const editor = {
       createProduct: vi.fn(() => ({ result, id: 'base/own-caja' })),
       editProduct: vi.fn(() => result),
+      setPhoto: vi.fn(() => 'failed'),
     };
     TestBed.configureTestingModule({
       providers: [
@@ -68,7 +69,7 @@ describe('ProductEditForm', () => {
 
   it('AC6 gives the price per pack and the verdict of what is written', async () => {
     const { element, type } = await render('saved');
-    const card = () => element.querySelector('.product-edit-form__card') as HTMLElement;
+    const card = () => element.querySelector('[data-testid="product-preview"]') as HTMLElement;
     expect(card().textContent).toContain('PVP desconocido');
     expect(card().textContent).not.toMatch(/€\/sobre|Compra|Aceptable|Caro/);
     await type('Sobres', '6');
@@ -103,6 +104,74 @@ describe('ProductEditForm', () => {
       date: '',
       image: 'https://img.test/box.png',
     });
+  });
+
+  it('asks again for a photo that could not be kept, after the rest was saved', async () => {
+    const { fixture, editor, closed, type, send } = await render('saved', true);
+    const link = 'https://img.test/mine.png';
+    await type('Enlace de la imagen (http o https)', link);
+    await send();
+    const product = TestBed.inject(CatalogStore).view(EXPANSION).products[0];
+    fixture.componentRef.setInput('product', { ...product });
+    await fixture.whenStable();
+    await send();
+    expect(editor.setPhoto).toHaveBeenCalledTimes(2);
+    expect(editor.setPhoto).toHaveBeenLastCalledWith(EXPANSION, 'base/box', link);
+    expect(closed).not.toHaveBeenCalled();
+  });
+
+  it('keeps the photo changed elsewhere when the image was not touched', async () => {
+    const { fixture, editor, box, send } = await render('saved', true);
+    const product = TestBed.inject(CatalogStore).view(EXPANSION).products[0];
+    const photo = 'https://img.test/other-tab.png';
+    fixture.componentRef.setInput('product', { ...product, photo });
+    await fixture.whenStable();
+    expect(box('Enlace de la imagen (http o https)').value).toBe(photo);
+    await send();
+    expect(editor.setPhoto).not.toHaveBeenCalled();
+  });
+
+  it('takes what changed elsewhere in the fields that were not touched', async () => {
+    const { fixture, editor, box, type, send } = await render('saved', true);
+    const product = TestBed.inject(CatalogStore).view(EXPANSION).products[0];
+    await type('PVP', '70');
+    const extras = [{ description: 'Gift', values: [{ euros: 3 }] }];
+    fixture.componentRef.setInput('product', { ...product, name: 'Renamed', packs: 12, extras });
+    await fixture.whenStable();
+    expect(box('Nombre').value).toBe('Renamed');
+    await send();
+    expect(editor.editProduct).toHaveBeenCalledWith(
+      EXPANSION,
+      'base/box',
+      expect.objectContaining({
+        name: 'Renamed',
+        packs: 12,
+        pvp: { amount: 70, currency: 'EUR' },
+        extras,
+      }),
+    );
+  });
+
+  it('saves the price of each language of an extra that was not touched', async () => {
+    const { fixture, editor, send } = await render('saved', true);
+    const product = TestBed.inject(CatalogStore).view(EXPANSION).products[0];
+    const values = [
+      { language: 'ES', euros: 5 },
+      { language: 'EN', euros: 6 },
+    ];
+    fixture.componentRef.setInput('product', {
+      ...product,
+      id: 'base/other',
+      name: 'Other',
+      extras: [{ description: 'Promo', values }],
+    });
+    await fixture.whenStable();
+    await send();
+    expect(editor.editProduct).toHaveBeenCalledWith(
+      EXPANSION,
+      'base/other',
+      expect.objectContaining({ extras: [{ description: 'Promo', values }] }),
+    );
   });
 
   it('AC5 refuses a name already in the expansion and saves nothing', async () => {

@@ -17,7 +17,7 @@
           [attr.aria-expanded]="isPanelShown()"
           (click)="isOpen.set(!isOpen())"
         >
-          {{ (value() ? 'common.image.change' : 'common.image.add') | translate }}
+          {{ value() ? ('common.image.change' | translate) : ('common.image.add' | translate) }}
         </button>
         <ng-container [ngTemplateOutlet]="removal" />
       </div>
@@ -25,7 +25,11 @@
   } @else if (value()) {
     <app-picture class="image-field__preview" [sources]="[value()]" />
   }
-  <div class="image-field__row" [class.image-field__row--closed]="!isPanelShown()">
+  <div
+    class="image-field__row"
+    data-testid="image-link-row"
+    [class.image-field__row--closed]="!isPanelShown()"
+  >
     <label class="image-field__link">
       <span class="image-field__label">{{ 'common.image.link' | translate }}</span>
       <input

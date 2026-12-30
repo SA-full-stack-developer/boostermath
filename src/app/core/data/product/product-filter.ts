@@ -172,7 +172,9 @@ export const productFacts = (
   extras: extraKindsOf(product),
   ...priceFacts(
     product,
-    findings.map(({ price }) => price),
+    [...findings]
+      .sort((a, b) => Number(b.isAvailable) - Number(a.isAvailable))
+      .map(({ price }) => price),
     settings,
   ),
 });

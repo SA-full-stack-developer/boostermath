@@ -17,7 +17,7 @@ import {
   showFrontButton,
   unflipCard,
 } from './support/card';
-import { openMore, openTools, morePanel } from './support/nav';
+import { openMore, morePanel } from './support/nav';
 import { stored } from './support/own-list';
 import { DATA, LANGUAGE_KEY, VERDICTS } from './support/visual';
 
@@ -29,6 +29,7 @@ const OWN_NAME = VERDICTS[0].product;
 const OWN_EXPANSION = 'Expansión propia';
 const LONG_SHOP = 'Tienda con un nombre larguísimo de verdad';
 const TAP = 44;
+const COMPACT_TAP = 24;
 const TEXT = {
   es: {
     close: 'Cerrar',
@@ -50,6 +51,7 @@ const TEXT = {
     packs: /^\d+ sobres$/,
     noExtras: 'No trae extras.',
     showExtras: 'Ver extras',
+    useExtras: 'Descontar los extras del precio',
     newTab: '(se abre en una pestaña nueva)',
     invalidUrl: 'Escribe un enlace http o https válido, o déjalo vacío.',
     actions: {
@@ -84,6 +86,7 @@ const TEXT = {
     packs: /^\d+ boosters$/,
     noExtras: 'It has no extras.',
     showExtras: 'Show extras',
+    useExtras: 'Subtract the extras from the price',
     newTab: '(opens in a new tab)',
     invalidUrl: 'Enter a valid http or https link, or leave it empty.',
     actions: {
@@ -161,18 +164,24 @@ const field = (page: Page, name: RegExp | string) =>
 
 const clipped = (page: Page) =>
   page.locator('app-product-item').evaluateAll((cards) =>
-    cards.flatMap((card) =>
-      [...card.querySelectorAll('*')]
+    cards.flatMap((card) => {
+      const folds = [...card.querySelectorAll<HTMLElement>('[data-testid="card-turn"]')];
+      for (const fold of folds) fold.style.display = 'none';
+      const found = [...card.querySelectorAll('*')]
         .filter((element) => element.clientWidth > 1 && element.scrollWidth > element.clientWidth)
         .filter(
           (element) =>
             !(
               getComputedStyle(element).textOverflow === 'ellipsis' &&
-              element.closest('app-finding-summary')
+              (element.closest('app-finding-summary') ||
+                (window.innerWidth >= 1280 &&
+                  element.getAttribute('title') === element.textContent?.trim()))
             ),
         )
-        .map((element) => `${element.tagName} ${element.textContent?.trim().slice(0, 40)}`),
-    ),
+        .map((element) => `${element.className} ${element.textContent?.trim().slice(0, 40)}`);
+      for (const fold of folds) fold.style.display = '';
+      return found;
+    }),
   );
 
 const GRID = [
@@ -210,6 +219,21 @@ for (const language of LANGUAGES) {
       });
     }
 
+    test('keeps the name of both faces on one line where the card is wide', async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await visit(page);
+      const names = page.locator(`app-product-item [title="${ETB}"]`);
+      await expect(names).toHaveCount(2);
+      const lines = await names.evaluateAll((elements) =>
+        elements.map((element) => {
+          element.textContent = 'Caja de sobres '.repeat(6);
+          const { lineHeight } = getComputedStyle(element);
+          return Math.round(element.getBoundingClientRect().height / parseFloat(lineHeight));
+        }),
+      );
+      expect(lines).toEqual([1, 1]);
+    });
+
     test('AC2 centers a frame of exactly four cards at 1280 px', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await visit(page, { language });
@@ -222,10 +246,10 @@ for (const language of LANGUAGES) {
           right: listBox?.right ?? 0,
           width: listBox?.width ?? 0,
           cards: row.map(({ left, right }) => ({ left, right })),
-          view: document.documentElement.clientWidth,
+          view: document.body.getBoundingClientRect().width / 2,
         };
       });
-      expect(Math.abs(frame.left - (frame.view - frame.right))).toBeLessThanOrEqual(1);
+      expect(Math.abs((frame.left + frame.right) / 2 - frame.view)).toBeLessThanOrEqual(1);
       expect(Math.abs(frame.cards[3].right - frame.right)).toBeLessThanOrEqual(1);
       expect(Math.abs(frame.cards[0].left - frame.left)).toBeLessThanOrEqual(1);
       const gaps = frame.cards.slice(1).map(({ left }, index) => left - frame.cards[index].right);
@@ -264,6 +288,9 @@ for (const language of LANGUAGES) {
       const withPvp = await edge(card);
       const input = card.getByRole('textbox', { name: text.price(ETB), exact: true });
       await input.fill('abc');
+      await expect(input).toHaveValue('');
+      await expect(card.getByRole('status')).toContainText(text.verdicts[0]);
+      await input.fill('0');
       await expect(card.getByRole('status')).not.toContainText(text.verdicts[0]);
       const neutral = await edge(card);
       expect(neutral).not.toEqual(withPvp);
@@ -320,7 +347,7 @@ test('AC4 ties each verdict to its own edge color and seal tint', async ({ page 
   }
   expect(seals[0]).toBe('none');
   expect(seals[1]).toContain('hue-rotate(-78deg)');
-  expect(seals[2]).toContain('hue-rotate(-125deg)');
+  expect(seals[2]).toContain('hue-rotate(-235deg)');
 });
 
 test('AC5 stamps the card with the logo ghost and not with the verdict icons', async ({ page }) => {
@@ -342,7 +369,7 @@ test('AC5 stamps the card with the logo ghost and not with the verdict icons', a
 
 for (const language of LANGUAGES) {
   const text = TEXT[language];
-  test(`AC8 AC18 makes every control at least ${TAP} px in ${language}`, async ({ page }) => {
+  test(`AC8 AC18 keeps every control large enough to tap in ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await visit(page, { findings: THREE, language });
@@ -353,16 +380,25 @@ for (const language of LANGUAGES) {
     for (const name of names) {
       const control = front(page).getByRole('button', { name, exact: true });
       const found = await box(control);
-      expect(found.width, name).toBeGreaterThanOrEqual(TAP);
-      expect(found.height, name).toBeGreaterThanOrEqual(TAP);
+      const least = name.endsWith(ETB) && text.marks.some((mark) => name.startsWith(mark));
+      expect(found.width, name).toBeGreaterThanOrEqual(least ? COMPACT_TAP : TAP);
+      expect(found.height, name).toBeGreaterThanOrEqual(least ? COMPACT_TAP : TAP);
     }
+    const extras = await box(
+      front(page).getByRole('button', { name: `${text.useExtras} ${ETB}`, exact: true }),
+    );
+    expect(Math.min(extras.width, extras.height)).toBeGreaterThanOrEqual(COMPACT_TAP);
     await expect(front(page).getByRole('textbox')).toBeVisible();
-    expect((await box(front(page).getByRole('textbox'))).height).toBeGreaterThanOrEqual(TAP);
+    expect((await box(front(page).getByRole('textbox'))).height).toBeGreaterThanOrEqual(
+      COMPACT_TAP,
+    );
     await flipCard(page, ETB);
+    await front(page).evaluate((face) =>
+      Promise.all(face.parentElement?.getAnimations().map((turn) => turn.finished) ?? []),
+    );
     const controls = [
       showFrontButton(page, ETB),
       findingsButton(page, ETB, 3),
-      back(page).getByRole('checkbox'),
       back(page).getByRole('button', { name: text.showExtras }),
       ...Object.values(text.actions)
         .filter((action) => action !== text.actions.move && action !== text.actions.remove)
@@ -381,8 +417,8 @@ for (const language of LANGUAGES) {
     await expect(dialog(page)).toBeVisible();
     const close = dialog(page).getByRole('button', { name: text.close, exact: true });
     const found = await box(close);
-    expect(found.width).toBeGreaterThanOrEqual(TAP);
-    expect(found.height).toBeGreaterThanOrEqual(TAP);
+    expect(found.width).toBeGreaterThanOrEqual(COMPACT_TAP);
+    expect(found.height).toBeGreaterThanOrEqual(COMPACT_TAP);
   });
 }
 
@@ -424,15 +460,15 @@ test.describe('turning', () => {
     await expect(back(page)).toHaveAttribute('inert', '');
   });
 
-  test('AC9 animates the turn unless the person asks for less motion', async ({ page }) => {
+  test('AC9 animates the turn also when the person asks for less motion', async ({ page }) => {
     await visit(page);
     const duration = () =>
       front(page).evaluate(
         (face) => getComputedStyle(face.parentElement as Element).transitionDuration,
       );
-    expect(await duration()).not.toBe('0s');
+    expect(await duration()).toBe('0.65s');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(await duration()).toBe('0s');
+    expect(await duration()).toBe('0.65s');
   });
 });
 
@@ -486,8 +522,8 @@ for (const language of LANGUAGES) {
       await flipCard(page, ETB);
       const none = findingsButton(page, ETB, 0);
       await expect(none).toBeVisible();
-      await expect(none).toContainText(`${text.findings} · 0`);
-      await expect(none).toContainText(language === 'es' ? 'Añadir hallazgo…' : 'Add a finding…');
+      await expect(none).toHaveText(text.add);
+      await expect(back(page)).not.toContainText(`${text.findings} · 0`);
     });
 
     test('AC12 shows three lines for three findings with the verdict word', async ({ page }) => {
@@ -666,13 +702,6 @@ const MODALS = (language: Language) => {
         return origin;
       },
     ],
-    [
-      'tools',
-      async (page: Page) => {
-        await openTools(page);
-        return page.getByRole('navigation').getByRole('button', { name: /^(Más|More)$/ });
-      },
-    ],
   ] as const;
 };
 
@@ -688,13 +717,13 @@ for (const language of LANGUAGES) {
           await expect(modal).toBeVisible();
           const close = modal.getByRole('button', { name: text.close, exact: true });
           const found = await box(close);
-          expect(found.width).toBeGreaterThanOrEqual(TAP);
-          expect(found.height).toBeGreaterThanOrEqual(TAP);
+          expect(found.width).toBeGreaterThanOrEqual(COMPACT_TAP);
+          expect(found.height).toBeGreaterThanOrEqual(COMPACT_TAP);
           await expect(close).toHaveText('');
           if (closer === 'Escape') await page.keyboard.press('Escape');
           else await close.click();
           await expect(dialogs(page)).toHaveCount(0);
-          if (name !== 'tools') await expect(origin).toBeFocused();
+          await expect(origin).toBeFocused();
         });
       }
     }
@@ -707,8 +736,8 @@ test('AC17 closes the More panel at 360 px with a cross', async ({ page }) => {
   await openMore(page);
   const close = morePanel(page).getByRole('button', { name: 'Cerrar', exact: true });
   const found = await box(close);
-  expect(found.width).toBeGreaterThanOrEqual(TAP);
-  expect(found.height).toBeGreaterThanOrEqual(TAP);
+  expect(found.width).toBeGreaterThanOrEqual(COMPACT_TAP);
+  expect(found.height).toBeGreaterThanOrEqual(COMPACT_TAP);
   await expect(close).toHaveText('');
   await close.click();
   await expect(morePanel(page)).toBeHidden();

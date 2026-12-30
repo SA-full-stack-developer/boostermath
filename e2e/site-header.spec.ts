@@ -5,6 +5,7 @@ import { chosenGame } from './support/home';
 import { LANGUAGE_KEY } from './support/visual';
 
 const MIN_TARGET = 44;
+const CLOSE_TARGET = 24;
 const MAX_HEADER = 56;
 const MAX_WIDE_HEADER = 69;
 const LANGUAGES = ['es', 'en'] as const;
@@ -13,7 +14,7 @@ const FOOTER_NAME = /^(Enlaces del sitio|Site links)$/;
 
 const FOOTER = {
   es: [
-    { title: 'Herramientas', links: ['Calculadora', 'Glosario'] },
+    { title: 'Herramientas', links: ['Glosario'] },
     { title: 'Información', links: ['Preguntas frecuentes', 'Metodología', 'Sobre BoosterMath'] },
     {
       title: 'Legal',
@@ -21,7 +22,7 @@ const FOOTER = {
     },
   ],
   en: [
-    { title: 'Tools', links: ['Calculator', 'Glossary'] },
+    { title: 'Tools', links: ['Glossary'] },
     {
       title: 'Information',
       links: ['Frequently asked questions', 'Methodology', 'About BoosterMath'],
@@ -37,7 +38,6 @@ const PUBLIC_LINKS = [
   '/calendar',
   '/news',
   '/data',
-  '/calculadora',
   '/glosario',
   '/faq',
   '/metodologia',
@@ -64,6 +64,7 @@ const measure = (scope: Locator) =>
           name: (element.getAttribute('aria-label') ?? element.textContent ?? '').trim(),
           width: Math.round(width * 100) / 100,
           height: Math.round(height * 100) / 100,
+          isClose: element.getAttribute('data-testid') === 'close-button',
           isClipped: [element, ...element.querySelectorAll('*')].some(
             (node) => node.clientWidth > 0 && node.scrollWidth > node.clientWidth,
           ),
@@ -74,9 +75,10 @@ const measure = (scope: Locator) =>
 const expectComfortable = async (scope: Locator) => {
   const controls = await measure(scope);
   expect(controls.length).toBeGreaterThan(0);
-  expect(controls.filter(({ width, height }) => width < MIN_TARGET || height < MIN_TARGET)).toEqual(
-    [],
+  const small = controls.filter(
+    ({ width, height, isClose }) => Math.min(width, height) < (isClose ? CLOSE_TARGET : MIN_TARGET),
   );
+  expect(small).toEqual([]);
   expect(controls.filter(({ isClipped }) => isClipped)).toEqual([]);
 };
 
@@ -311,7 +313,7 @@ for (const { name, answer } of BROKEN_CATALOGS) {
     await expect(mainNav(page).getByRole('link', { name: 'Favoritos' })).toBeVisible();
     await expect(mainNav(page).getByRole('link')).toHaveCount(3);
     await expect(mainNav(page).getByRole('button', { name: 'Más' })).toBeVisible();
-    await expect(mainNav(page).getByRole('button')).toHaveCount(1);
+    await expect(mainNav(page).locator('button[aria-expanded]')).toHaveCount(1);
   });
 }
 

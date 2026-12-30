@@ -7,7 +7,7 @@ import {
   expectTapTarget,
   useWideFont,
 } from './support/fit';
-import { breakStorage, button, dialog, field, stored } from './support/own-list';
+import { breakStorage, stored } from './support/own-list';
 import { chooseLanguage, navLink, openRates, openTools } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -48,16 +48,26 @@ const holdCatalog = async (page: Page) => {
     await Promise.all(held.map((resume) => resume()));
   };
 };
+const tools = (page: Page) => page.getByRole('main');
+const field = (page: Page, name: string) => tools(page).getByRole('textbox', { name, exact: true });
+const toolsTitle = (page: Page) =>
+  page.getByRole('heading', { level: 1, name: /^(Herramientas|Tools)$/ });
 const showTools = async (page: Page) => {
   await openTools(page);
-  await expect(dialog(page)).toBeVisible();
+  await expect(toolsTitle(page)).toBeVisible();
 };
 const closeTools = async (page: Page) => {
-  await button(page, 'Cerrar').click();
-  await expect(dialog(page)).toHaveCount(0);
+  await page.goBack();
+  await expect(toolsTitle(page)).toHaveCount(0);
 };
 const select = (page: Page, name: string) =>
-  dialog(page).getByRole('combobox', { name, exact: true });
+  tools(page).getByRole('combobox', { name, exact: true });
+const expansionPicker = (page: Page) =>
+  tools(page).getByRole('button', { name: /^(Expansión|Expansion) / });
+const chooseExpansion = async (page: Page, name: RegExp) => {
+  await expansionPicker(page).click();
+  await tools(page).getByRole('option', { name }).click();
+};
 const enter = async (page: Page, name: string, text: string) => {
   await field(page, name).fill(text);
   await field(page, name).press('Enter');
@@ -71,39 +81,34 @@ const product = (page: Page, name: string) =>
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { level: 2, name, exact: true }) });
 const announced = (page: Page, text: string) =>
-  dialog(page).getByRole('status').filter({ hasText: text });
+  tools(page).getByRole('status').filter({ hasText: text });
 
-test('AC1 opens one tool over the home and over an expansion, without moving', async ({ page }) => {
+test('AC1 opens one tool page from the home and from an expansion, and goes back', async ({
+  page,
+}) => {
   for (const path of ['/', POKEMON_30]) {
     await open(page, path);
-    await expect(dialog(page)).toHaveCount(0);
+    await expect(toolsTitle(page)).toHaveCount(0);
     await showTools(page);
-    await expect(dialog(page)).toHaveCount(1);
-    await expect(page).toHaveURL(path);
+    await expect(toolsTitle(page)).toHaveCount(1);
+    await expect(page).toHaveURL('/tools');
     await closeTools(page);
+    await expect(page).toHaveURL(path);
   }
 });
 
 test('AC2 keeps what was written and the chosen expansion between pages', async ({ page }) => {
   await open(page, POKEMON_30);
   await showTools(page);
-  await expect(select(page, 'Expansión')).toHaveValue('30-aniversario');
-  await select(page, 'Expansión').selectOption('gem-pack');
+  await chooseExpansion(page, /Gem Pack/);
   await field(page, 'Sobres').fill('9');
   await field(page, 'Importe').fill('68');
   await closeTools(page);
   await (await navLink(page, 'Noticias')).click();
   await showTools(page);
-  await expect(dialog(page)).toHaveCount(1);
-  await expect(select(page, 'Expansión')).toHaveValue('gem-pack');
+  await expect(expansionPicker(page)).toContainText('Gem Pack');
   await expect(field(page, 'Sobres')).toHaveValue('9');
   await expect(field(page, 'Importe')).toHaveValue('68');
-  await closeTools(page);
-  await page.goBack();
-  await expect(page).toHaveURL(POKEMON_30);
-  await showTools(page);
-  await expect(select(page, 'Expansión')).toHaveValue('30-aniversario');
-  await expect(field(page, 'Sobres')).toHaveValue('9');
 });
 
 test('AC3 AC4 AC6 AC7 calculates and converts to euros', async ({ page }) => {
@@ -113,11 +118,11 @@ test('AC3 AC4 AC6 AC7 calculates and converts to euros', async ({ page }) => {
   await field(page, 'Precio €').fill('54,00');
   await expect(announced(page, '6,00 €/sobre')).toContainText('Compra');
   await field(page, 'Precio €').fill('67,50');
-  await expect(dialog(page)).toContainText('7,50 €/sobre');
-  await expect(dialog(page)).toContainText('Aceptable');
+  await expect(tools(page)).toContainText('7,50 €/sobre');
+  await expect(tools(page)).toContainText('Aceptable');
   await field(page, 'Sobres').fill('1,5');
-  await expect(dialog(page)).toContainText('Escribe un número entero de sobres');
-  await expect(dialog(page)).not.toContainText('€/sobre');
+  await expect(field(page, 'Sobres')).toHaveValue('9');
+  await expect(tools(page)).toContainText('7,50 €/sobre');
   await expect(select(page, 'Moneda').getByRole('option')).toHaveText([
     'CNY',
     'JPY',
@@ -139,9 +144,8 @@ test('AC8 AC9 AC10 a new rate reaches two expansions and survives a reload', asy
   await field(page, 'CNY').pressSequentially('10,00');
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBeNull();
   await field(page, 'CNY').press('Enter');
-  await expect(dialog(page)).toBeVisible();
   await expect(field(page, 'CNY')).toHaveValue('10,00');
-  await expect(dialog(page)).toContainText('36,00 €');
+  await expect(tools(page)).toContainText('36,00 €');
   await closeTools(page);
   await expect(product(page, 'Caja 20 sobres CN')).toContainText('PVP 36,00 €');
   await open(page, GEM_PACK);
@@ -157,11 +161,13 @@ test('AC11 does not save a rate that is not valid', async ({ page }) => {
   await showTools(page);
   await openRates(page);
   await field(page, 'CNY').fill('x');
+  await expect(field(page, 'CNY')).toHaveValue('7,524');
+  await field(page, 'CNY').fill('0');
   await field(page, 'CNY').blur();
   await expect(field(page, 'CNY')).toHaveAttribute('aria-invalid', 'true');
-  await expect(dialog(page)).toContainText('Escribe un tipo mayor que 0');
+  await expect(tools(page)).toContainText('Escribe un tipo mayor que 0');
   await convert(page, '68', 'CNY');
-  await expect(dialog(page)).toContainText('9,04 €');
+  await expect(tools(page)).toContainText('9,04 €');
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBeNull();
 });
 
@@ -173,7 +179,7 @@ test('keeps the previous rate when a field is erased and left', async ({ page })
   for (let left = '1.499,01'.length; left; left--) await field(page, 'KRW').press('Backspace');
   await field(page, 'KRW').blur();
   await expect(field(page, 'KRW')).toHaveValue('');
-  await expect(dialog(page)).toContainText('Este campo es obligatorio');
+  await expect(tools(page)).toContainText('Este campo es obligatorio');
   await convert(page, '1499,01', 'KRW');
   await expect(announced(page, '1,00 €')).toBeVisible();
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBeNull();
@@ -191,13 +197,13 @@ test('shows each rate with its own value and the note about their source', async
     ['HKD', '8,8316'],
   ])
     await expect(field(page, currency)).toHaveValue(rate);
-  await expect(dialog(page)).toContainText('referencia BCE del 16/10/2026');
-  await expect(dialog(page)).not.toContainText('Editables');
+  await expect(tools(page)).toContainText('referencia BCE del 16/10/2026');
+  await expect(tools(page)).not.toContainText('Editables');
   await closeTools(page);
   await chooseLanguage(page, 'en');
   await showTools(page);
   await openRates(page);
-  await expect(page.getByRole('dialog')).toContainText('ECB reference rate of 16/10/2026');
+  await expect(tools(page)).toContainText('ECB reference rate of 16/10/2026');
 });
 
 test('keeps the rates read-only, with no warning, while the catalog loads', async ({ page }) => {
@@ -206,7 +212,7 @@ test('keeps the rates read-only, with no warning, while the catalog loads', asyn
   await showTools(page);
   await openRates(page);
   await expect(field(page, 'CNY')).toHaveAttribute('readonly');
-  await expect(dialog(page)).not.toContainText('los tipos son de solo lectura');
+  await expect(tools(page)).not.toContainText('los tipos son de solo lectura');
   await releaseCatalog();
   await expect(field(page, 'CNY')).toHaveValue('7,524');
   await expect(field(page, 'CNY')).not.toHaveAttribute('readonly');
@@ -218,9 +224,9 @@ test('AC13 clears the save warning on the rate that already applies', async ({ p
   await openRates(page);
   await breakStorage(page);
   await enter(page, 'CNY', '8');
-  await expect(dialog(page)).toContainText('No se ha podido guardar');
+  await expect(tools(page)).toContainText('No se ha podido guardar');
   await enter(page, 'CNY', '7,524');
-  await expect(dialog(page)).not.toContainText('No se ha podido guardar');
+  await expect(tools(page)).not.toContainText('No se ha podido guardar');
 });
 
 test('tells that the catalog failed and leaves the rates read-only', async ({ page }) => {
@@ -228,11 +234,11 @@ test('tells that the catalog failed and leaves the rates read-only', async ({ pa
   await page.goto('/news');
   await showTools(page);
   await openRates(page);
-  await expect(dialog(page)).toContainText('los tipos son de solo lectura');
+  await expect(tools(page)).toContainText('los tipos son de solo lectura');
   await expect(field(page, 'CNY')).toHaveAttribute('readonly');
   await field(page, 'Sobres').fill('9');
   await field(page, 'Precio €').fill('67,50');
-  await expect(dialog(page)).toContainText('Aceptable');
+  await expect(tools(page)).toContainText('Aceptable');
 });
 
 test('AC14 changes the texts of the open tool with the language', async ({ page, context }) => {
@@ -243,9 +249,9 @@ test('AC14 changes the texts of the open tool with the language', async ({ page,
   const other = await context.newPage();
   await open(other, '/news');
   await chooseLanguage(other, 'en');
-  await expect(dialog(page).getByRole('heading', { name: 'Price per pack' })).toBeVisible();
-  await expect(dialog(page)).toContainText('6,00 €/pack');
-  await expect(dialog(page)).toContainText('Buy');
+  await expect(tools(page).getByRole('heading', { name: 'Price per pack' })).toBeVisible();
+  await expect(tools(page)).toContainText('6,00 €/pack');
+  await expect(tools(page)).toContainText('Buy');
   await expect(field(page, 'Packs')).toHaveValue('9');
 });
 
@@ -258,29 +264,25 @@ test('AC16 the served HTML has no tool', async ({ request }) => {
   }
 });
 
-test('5a-8 shows three cards, one heading each', async ({ page }) => {
+test('5a-8 shows four cards, one heading each', async ({ page }) => {
   await open(page, '/news');
   await showTools(page);
-  for (const name of ['Precio por sobre', 'Conversor a euros', 'Tipos de cambio'])
-    await expect(dialog(page).getByText(name, { exact: false }).first()).toBeVisible();
-  await expect(dialog(page).getByRole('heading', { level: 3 })).toHaveCount(3);
+  for (const name of [
+    'Precio por sobre',
+    'Conversor a euros',
+    'Cuánto pagar por sobre',
+    'Tipos de cambio',
+  ])
+    await expect(tools(page).getByRole('heading', { level: 3, name })).toBeVisible();
+  await expect(tools(page).getByRole('heading', { level: 3 })).toHaveCount(4);
 });
 
-test('5a-10 opens with the rates folded and Enter and click toggle them', async ({ page }) => {
+test('5a-10 shows the rates in a visible block, with nothing to unfold', async ({ page }) => {
   await open(page, '/news');
   await showTools(page);
-  const rates = dialog(page).locator('details');
-  const summary = rates.locator('summary');
-  await expect(rates).not.toHaveAttribute('open');
-  await expect(field(page, 'CNY')).toBeHidden();
-  await summary.focus();
-  await page.keyboard.press('Enter');
-  await expect(rates).toHaveAttribute('open');
+  await openRates(page);
   await expect(field(page, 'CNY')).toBeVisible();
-  await summary.click();
-  await expect(rates).not.toHaveAttribute('open');
-  await summary.click();
-  await expect(rates).toHaveAttribute('open');
+  await expect(tools(page).locator('details')).toHaveCount(0);
 });
 
 test('5a-9 stamps the verdict with the result in view, without scrolling', async ({ page }) => {
@@ -297,7 +299,6 @@ test('5a-9 stamps the verdict with the result in view, without scrolling', async
     const result = announced(page, rate);
     await expect(result).toContainText(verdict);
     await expect(result).toBeInViewport({ ratio: 1 });
-    expect(await dialog(page).evaluate((element) => element.scrollTop)).toBe(0);
   }
 });
 
@@ -307,8 +308,8 @@ test('5a-8 keeps the converter result to one line and does not move when it appe
   await page.setViewportSize({ width: 360, height: 740 });
   await open(page, POKEMON_30);
   await showTools(page);
-  const card = dialog(page).locator('.tools-calculator__card').nth(1);
-  const result = card.locator('.tools-calculator__result');
+  const card = tools(page).getByTestId('converter');
+  const result = card.getByTestId('converter-result');
   const empty = { card: await boxOf(card), result: await boxOf(result) };
   expect(empty.result.height).toBeLessThanOrEqual(40);
   await convert(page, '100', 'CNY');
@@ -319,7 +320,7 @@ test('5a-8 keeps the converter result to one line and does not move when it appe
 });
 
 for (const width of NARROW_WIDTHS) {
-  test(`5a-8 fits the Aceptable stamp and the rates summary with a wide font at ${width} px`, async ({
+  test(`5a-8 fits the Aceptable stamp and the rates heading with a wide font at ${width} px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 740 });
@@ -330,12 +331,14 @@ for (const width of NARROW_WIDTHS) {
     await field(page, 'Precio €').fill('67,50');
     const stamp = announced(page, '7,50 €/sobre');
     await expect(stamp).toContainText('Aceptable');
-    const summary = dialog(page).locator('summary');
-    await expectFits(page, width, [stamp, summary]);
+    const rates = tools(page).getByRole('heading', { level: 3, name: 'Tipos de cambio' });
+    await expectFits(page, width, [stamp, rates]);
     await expectNoTruncation(stamp);
-    await expectNoTruncation(summary);
-    await expectTapTarget(summary);
+    await expectNoTruncation(rates);
+    await expectTapTarget(field(page, 'CNY'));
     await openRates(page);
-    await expectFits(page, width, [dialog(page).locator('legend, label > span, button')]);
+    await expectFits(page, width, [
+      tools(page).locator('legend, label > span, button:not([aria-haspopup="listbox"])'),
+    ]);
   });
 }

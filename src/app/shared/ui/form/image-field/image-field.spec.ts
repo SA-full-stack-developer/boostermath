@@ -136,7 +136,7 @@ describe('ImageField', () => {
       await fixture.whenStable();
       const element: HTMLElement = fixture.nativeElement;
       const link = element.querySelector('input[type="url"]') as HTMLInputElement;
-      const row = () => link.closest('.image-field__row') as HTMLElement;
+      const row = () => link.closest('[data-testid="image-link-row"]') as HTMLElement;
       const press = async (name: string) => {
         [...element.querySelectorAll('button')]
           .find((item) => (item.getAttribute('aria-label') ?? item.textContent?.trim()) === name)
@@ -163,7 +163,7 @@ describe('ImageField', () => {
       await press('common.image.remove');
       expect(host.model().image).toBe('');
       expect(element.textContent).toContain('common.image.add');
-      expect(element.querySelector('.image-field__remove')).toBeNull();
+      expect(element.querySelector('[aria-label="common.image.remove"]')).toBeNull();
     });
 
     it('opens to take the focus, and focuses at once when it is already open', async () => {

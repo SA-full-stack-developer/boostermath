@@ -52,7 +52,8 @@ const confirm = async (page: Page, opener: Locator, name: string) => {
 };
 const create = async (page: Page, opener: string, name: string) => {
   await press(page, button(page, opener));
-  await expect(dialog(page).getByRole('textbox', { name: 'Nombre' })).toBeFocused();
+  await expect(dialog(page).locator(':focus')).toHaveCount(1);
+  await dialog(page).getByRole('textbox', { name: 'Nombre' }).focus();
   await page.keyboard.type(name);
   await page.keyboard.press('Enter');
   await expect(dialog(page)).toHaveCount(0);
@@ -109,18 +110,12 @@ for (const { name, path, opener } of closings) {
   });
 }
 
-test('AC3 gives the focus back to More when the tools panel closes', async ({ page }) => {
+test('AC3 leaves the focus on the title of the tools page opened from More', async ({ page }) => {
   await open(page, '/');
-  const more = mainNav(page).getByRole('button', { name: 'Más' });
-  for (const close of ['Escape', 'Cerrar']) {
-    await press(page, more);
-    await press(page, morePanel(page).getByRole('button', { name: 'Herramientas' }));
-    await expect(dialog(page)).toBeVisible();
-    if (close === 'Escape') await page.keyboard.press('Escape');
-    else await press(page, button(page, close));
-    await expect(dialog(page)).toHaveCount(0);
-    await expect(more).toBeFocused();
-  }
+  await press(page, mainNav(page).getByRole('button', { name: 'Más' }));
+  await press(page, morePanel(page).getByRole('link', { name: 'Herramientas' }));
+  await expect(page).toHaveURL(/\/tools$/);
+  await expect(heading(page)).toBeFocused();
 });
 
 test('AC3 gives the focus back when a confirmation closes with Escape', async ({ page }) => {

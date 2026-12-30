@@ -80,7 +80,7 @@ describe('FindingSummary', () => {
       { ...FINDING, shop: 'Beta' },
       { ...FINDING, shop: 'Gamma' },
     ]);
-    const shops = Array.from(element.querySelectorAll('.finding-summary__shop'), (shop) =>
+    const shops = Array.from(element.querySelectorAll('[data-testid="finding-shop"]'), (shop) =>
       shop.textContent?.trim(),
     );
     expect(shops).toEqual(['Beta', 'Gamma', 'Alfa']);

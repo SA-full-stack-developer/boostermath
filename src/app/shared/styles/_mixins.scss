@@ -165,10 +165,6 @@
     z-index: 0;
   }
 
-  #{$control}:focus-visible {
-    outline: none;
-  }
-
   #{$control}:focus:not([aria-invalid='true']) {
     border-color: var(--color-brand-text);
   }
@@ -204,6 +200,8 @@
   #{$tile} #{$label} {
     position: static;
     max-width: none;
+    text-overflow: clip;
+    white-space: normal;
     transform: none;
     padding: 0;
     background: none;

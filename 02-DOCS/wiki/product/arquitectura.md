@@ -5,7 +5,7 @@ tags:
   - angular
   - sdd
 estado: aprobada
-actualizado: 2026-12-12
+actualizado: 2026-12-30
 basado_en:
   - "Template Sanitas / Angular 22 Starter Kit"
   - "ui-catalog-master (docs/arquitectura.md)"
@@ -64,7 +64,7 @@ features/<feature>/
 
 | Subcarpeta | Contiene |
 | --- | --- |
-| `games/` | Inicio, página del juego, formulario de juego y selector de icono. |
+| `games/` | Portada, selector de juego, sobres y su apertura, formulario de juego y selector de icono. |
 | `expansions/` | Página de la expansión, su formulario, su copia y el campo de límite. |
 | `products/` | La carta del producto y su panel, formularios, foto, notas, prioridad, extras y los servicios de edición y traspaso. |
 | `findings/` | Formulario, lista, resumen, tipos y servicio de hallazgos. |
@@ -133,6 +133,7 @@ flowchart LR
   - bloquea el dato dañado, más nuevo o sin leer hasta que se confirme (ADR-032);
   - sincroniza las pestañas.
 - Cada clave la abre un solo servicio, con `StorageService.open()`.
+- Claves generales: `calendar`, `homeGuide`, `language`, `library`, `list-filters`, `migration`, `motion`, `news`, `notes`, `preferences`, `rates`, `rates-in-use` y `theme`, todas bajo `boostermath.v2.`.
 - `boostermath.v2.list-filters` (versión 1): orden y filtros de cada lista (`expansion`, `favorite`, `wished`, `obtained`); la abre `UserDataRepository` (ADR-050). La búsqueda no se guarda.
 - Formato de export (ADR-060), un `.json` llamado `boostermath-<todo|id de expansión>-<AAAA-MM-DD>.json`:
   - `format: 'boostermath-backup'`, `version: 1`, `scope: 'all' | 'expansion'` y `exportedAt`.
@@ -179,15 +180,17 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 /faq                           público
 /metodologia                   público
 /sobre                         público
+/aviso-legal, /privacidad,
+/cookies, /condiciones         público · legales
 
 /favorites                     privado · noindex
 /wishlist                      privado · noindex
 /obtained                      privado · noindex
 /calendar                      privado · noindex
 /news                          privado · noindex
-/settings                      privado · noindex
 /tools                         privado · noindex · calculadora y conversor
 /data                          privado · noindex · exportar, importar y restablecer
+**                             página no encontrada · noindex
 ```
 
 - Guards funcionales en `core/guards`.
@@ -206,23 +209,14 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 
 | Componente | Uso |
 | --- | --- |
-| `app-form-text-field` | Texto/número |
-| `app-form-select` | Selects |
-| `app-form-autocomplete` | Autocomplete (productos, tiendas) |
-| `app-form-checkbox` | Booleanos |
-| `app-form-date` | Fechas |
-| `app-form-modal` | Marco de modal |
-| `app-confirm-dialog` | Confirmaciones |
-| `app-page-header` | Cabecera de página |
-| `app-empty-state` | Vacío |
-| `app-loading-overlay` | Carga |
-| `app-filter-panel` | Panel de filtros |
-| `app-status-tag` | Veredicto verde/ámbar/rojo |
-| `app-price-badge` | Precio y €/sobre |
-| `app-product-card` | Tarjeta de producto |
-| `app-finding-row` | Fila de hallazgo |
+| `dialog/` | `form-modal`, `confirm-dialog`, `reset-dialog`, `load-error-dialog` y botón de cerrar |
+| `form/` | `text-field`, `select-field`, `search-select-field`, `color-field`, `image-field`, `field-control`, `field-error`, `form-section`, `form-actions`, `save-notice` y la directiva `input[appNumericInput]` |
+| `own/` | Página, cabecera y fila de lo propio (calendario y noticias) |
+| `filter-panel`, `range-filter` | Panel lateral de filtros y rango de precio (ADR-082) |
+| `empty-state`, `mascot`, `rings` | Vacíos, mascota y anillos animados (ADR-078) |
+| `icon`, `picture`, `game-mark`, `status-tag`, `text-sections`, `updated-date` | Iconos, imágenes, veredicto, texto y fecha |
 
-- `shared/ui/` se agrupa por tema: `form/` (campos, errores, acciones y aviso de guardado), `dialog/` (modal, confirmación y error de carga) y `own/` (página, formulario y acciones de lo propio). `picture`, `game-mark`, `filter-panel` y `status-tag` quedan sueltos. Alias `@shared/ui/<tema>/<componente>/<componente>`.
+- `shared/ui/` se agrupa por tema: `form/` (campos, errores, acciones y aviso de guardado), `dialog/` (modal, confirmación y error de carga) y `own/` (página, formulario y acciones de lo propio). El resto queda suelto. Alias `@shared/ui/<tema>/<componente>/<componente>`.
 - Los campos implementan el contrato de Signal Forms (`FormValueControl`) para `[formField]`.
 - Componentes propios sobre HTML nativo; una feature no duplica los de `shared/ui` (ADR-034).
 - Estilos solo con tokens de `shared/styles`; sin colores literales.
@@ -233,7 +227,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 - Tema por `color-scheme` (ADR-063): `:root` declara `color-scheme: dark` y cada color es `light-dark(claro, oscuro)`; el claro se activa con `color-scheme: light` en `<html>`, sin segundo bloque de tokens. Un script en línea de `src/index.html` lo pone antes de la primera pintura cuando la elección guardada (`boostermath.v2.theme`) es el claro, y ajusta el estado del botón (`data-theme-toggle`) al tema pintado.
 - Variables de compilación en `shared/styles/_variables.scss`: lo que no puede ser propiedad CSS, como el punto de corte de las media queries, y los valores compuestos que usan un token de color (`$border-line`), para que `var()` se resuelva en cada elemento y siga al tema. Se importan con `@use 'variables';`.
 - Mixins en `shared/styles/_mixins.scss`: `flex`, `wrap-row`, `stack`, `plain-list`, `plain-fieldset`, `group-legend`, `muted-small`, `separated` y `from-medium`. Se importan con `@use 'mixins';`.
-- Bloques BEM globales en `src/styles.scss` para piezas con el mismo papel en varias páginas (`back-link`, `notice`), junto a la base global por etiqueta.
+- Bloques BEM globales en `src/styles.scss` para piezas con el mismo papel en varias páginas (`button`, `notice`), junto a la base global por etiqueta.
 - `shared/styles/` solo tiene `_mixins.scss`, `_tokens.scss` y `_variables.scss`; los estilos compartidos de página, lista y modal son mixins o bloques globales de `src/styles.scss`.
 - Un componente tiene `.scss` solo si lo necesita; no se deja un fichero vacío.
 - Lo transversal no se repite en los componentes: un valor o patrón que aparece dos veces o más pasa a token, variable, mixin o bloque global (§10.8). Un valor propio de un solo componente se queda en él; si se repite dentro del componente, como variable SCSS local.
@@ -331,44 +325,34 @@ Las marcas (favoritos, wishlist y obtenidos) no son una feature aparte: sus vist
 ```mermaid
 flowchart TB
     subgraph Features
-        CARDS[cards]
-        FINDS[findings]
+        CAT[catalog]
         CAL[calendar]
         NEWS[news]
         TOOLS[tools]
-        GIFTS[gifts]
+        DATA[data]
+        INFO[info]
+        NF[not-found]
     end
     subgraph Shared
         UI[shared/ui]
         PIPE[shared/pipes]
+        SERV[shared/services]
         STY[shared/styles]
-        TYPES[shared/types]
     end
     subgraph Core
-        SCHEMA[core/schemas]
-        ENGINE[core/engines]
-        PRICE[core/domain/pricing]
         REPO[core/data]
-        VAL[core/validators]
-        GUARD[core/guards]
+        PRICE[core/domain/pricing]
+        I18N[core/i18n]
+        ST[core/storage]
         SEO[core/seo]
+        OTHER[core guards, theme, motion, startup, migration]
     end
-    CARDS --> UI
-    CARDS --> ENGINE
-    CARDS --> PRICE
-    CARDS --> REPO
-    CARDS --> SEO
-    TOOLS --> SEO
-    FINDS --> UI
-    FINDS --> ENGINE
-    FINDS --> REPO
-    CAL --> UI
-    NEWS --> UI
-    TOOLS --> PRICE
-    FEATURES --> SCHEMA
-    FEATURES --> VAL
-    REPO --> TYPES
+    Features --> Shared
+    Features --> Core
+    Shared --> Core
     UI --> STY
+    REPO --> ST
+    REPO --> PRICE
 ```
 
 ## 14. SEO, prerender y datos estructurados
@@ -380,6 +364,7 @@ core/seo/
   seo.service.ts             title, description, canonical, OG, Twitter, noindex y JSON-LD
   structured-data.ts         funciones puras con los datos JSON-LD de cada página
   seo.config.ts              tipos, plantillas y rutas públicas
+  site-pages.ts              páginas de texto, su ruta y su grupo del pie
 ```
 
 - Los componentes no escriben metadatos directamente; usan `SeoService`.
@@ -407,7 +392,7 @@ core/seo/
 
 - `robots.txt` con `Sitemap:` y política explícita:
   - permitir `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`;
-  - decidir aparte `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`.
+  - bloquear `GPTBot`, `ClaudeBot`, `CCBot` y `Google-Extended` (ADR-022).
 - `sitemap.xml` generado con rutas públicas y `lastmod`.
 - `llms.txt` opcional; no se considera factor de ranking ni se usa como sustituto del HTML.
 - `noindex` en rutas privadas.

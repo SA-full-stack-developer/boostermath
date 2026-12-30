@@ -94,7 +94,7 @@ test('AC1 says there are none and offers to add one', async ({ page }) => {
   await open(page, POKEMON_30);
   await openFindings(page, ETB, 0);
   await expect(dialog(page).getByText('Este producto todavía no tiene hallazgos.')).toBeVisible();
-  await expect(dialog(page).getByRole('button', { name: 'Añadir hallazgo' })).toBeVisible();
+  await expect(field(page, 'Tienda')).toBeVisible();
 });
 
 test('AC7 marks a finding as unavailable and moves it back without touching the rest', async ({
@@ -256,7 +256,6 @@ const editRow = (page: Page, shop: string) =>
 test('AC3 adds a finding with every field and keeps it after reloading', async ({ page }) => {
   await open(page, POKEMON_30);
   await openFindings(page, ETB, 0);
-  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await expect(dialog(page).getByRole('combobox', { name: 'Idioma' })).toHaveValue('ES');
   await field(page, 'Tienda').fill('  Tienda Nueva ');
   await field(page, 'Precio (€)').fill('17,99');
@@ -264,7 +263,8 @@ test('AC3 adds a finding with every field and keeps it after reloading', async (
   await field(page, 'Enlace (opcional)').fill('https://shop.test/nueva');
   await field(page, 'Observaciones (opcional)').fill('Última unidad');
   await save(page);
-  await expect(field(page, 'Tienda')).toHaveCount(0);
+  await expect(dialog(page)).toHaveCount(0);
+  await section(page, 1).click();
   for (const text of ['Tienda Nueva', '17,99 €', 'JP', 'Última unidad'])
     await expect(rows(page)).toContainText(text);
   await expect(
@@ -292,7 +292,6 @@ test('AC3 adds a finding with every field and keeps it after reloading', async (
 test('AC4 does not save invalid fields and announces each error', async ({ page }) => {
   await open(page, POKEMON_30);
   await openFindings(page, ETB, 0);
-  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await save(page);
   await expect(dialog(page)).toContainText('Este campo es obligatorio.');
   await expect(dialog(page)).toContainText('Escribe un importe mayor que 0.');

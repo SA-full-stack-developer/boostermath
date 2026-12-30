@@ -6,6 +6,7 @@
   @include mixins.plain-fieldset;
 
   flex-direction: column;
+  min-width: 0;
 }
 
 .image-field__legend {
@@ -66,6 +67,11 @@
 
 @include mixins.floating-field('.image-field__link', '.image-field__label', '.image-field__input');
 
+.image-field__label {
+  text-overflow: clip;
+  white-space: normal;
+}
+
 .image-field__link {
   flex: 1 1 0;
   min-width: 0;
@@ -76,6 +82,7 @@
 }
 
 .image-field__input {
+  min-width: 0;
   min-height: var(--control-height);
 }
 

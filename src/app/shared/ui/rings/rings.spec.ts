@@ -14,17 +14,17 @@ describe('Rings', () => {
   it('spins the rings with their lights and the winking ghost by default', async () => {
     const all = await render();
 
-    expect(all('.rings__turn')).toHaveLength(6);
-    expect(all('.rings__light')).toHaveLength(5);
+    expect(all('circle')).toHaveLength(11);
+    expect(all('circle[stroke-dasharray="22 338"]')).toHaveLength(5);
     expect(all('app-mascot')).toHaveLength(2);
   });
 
   it.each([
-    { variant: 'mini', selector: '.rings__turn', count: 2 },
-    { variant: 'radar', selector: '.rings__blip', count: 24 },
-    { variant: 'pulse', selector: '.rings__flash', count: 6 },
-    { variant: 'lock', selector: '.rings__lock', count: 6 },
-    { variant: 'boot', selector: '.rings__boot', count: 6 },
+    { variant: 'mini', selector: 'circle', count: 2 },
+    { variant: 'radar', selector: 'circle', count: 24 },
+    { variant: 'pulse', selector: 'circle[pathLength]', count: 6 },
+    { variant: 'lock', selector: 'circle[style*="--from"]', count: 6 },
+    { variant: 'boot', selector: 'g[style*="animation-delay"]', count: 6 },
   ] as const)('draws the $variant variant', async ({ variant, selector, count }) => {
     const all = await render(variant);
 
@@ -35,6 +35,6 @@ describe('Rings', () => {
   it('turns slower when asked', async () => {
     const all = await render('gear', 5);
 
-    expect(all('.rings__turn')[0].style.animationDuration).toBe('70s');
+    expect(all('circle')[0].style.animationDuration).toBe('70s');
   });
 });

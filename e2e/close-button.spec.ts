@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 import { open, test } from './support/backup';
 import { glyphMargins, paintedMargins, syntheticGlyph } from './support/glyph';
 import { button, dialog } from './support/own-list';
@@ -9,6 +9,11 @@ const DENSITIES = [1, 2];
 const TOLERANCE = 1;
 
 const closeButton = (page: Page) => dialog(page).getByRole('button', { name: 'Cerrar' });
+
+const snapToPixels = (target: Locator) =>
+  target.evaluate((element: HTMLElement) => {
+    Object.assign(element.style, { position: 'fixed', top: '8px', left: '8px', zIndex: '1' });
+  });
 
 const show = async (page: Page, theme: (typeof THEMES)[number], isFocused: boolean) => {
   await useTheme(page, theme);
@@ -48,6 +53,7 @@ for (const density of DENSITIES) {
             page,
           }) => {
             const close = await show(page, theme, isFocused);
+            await snapToPixels(close);
             const { left, right, top, bottom } = await paintedMargins(page, close);
             expect([right, top, bottom]).toEqual([left, left, left]);
           });

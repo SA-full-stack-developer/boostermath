@@ -118,9 +118,17 @@ $card-narrow: 13rem;
 .product-item__name--line {
   flex: 1 1 auto;
   overflow: hidden;
-  font-size: clamp(0.65rem, calc(142cqw / var(--name-length)), 8.6cqw);
+  font-size: clamp(0.5625rem, calc(142cqw / var(--name-length)), 8.6cqw);
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  @include mixins.until-small {
+    white-space: normal;
+  }
+
+  @container (width < #{$card-narrow}) {
+    white-space: normal;
+  }
 }
 
 .product-item__seal {
@@ -206,6 +214,7 @@ $card-narrow: 13rem;
 }
 
 .product-item__turn--back {
+  z-index: 1;
   right: calc(-1 * #{$edge});
   bottom: calc(-1 * #{$edge});
   border-radius: 0 0 max(6px, 3cqw);
@@ -243,10 +252,6 @@ $card-narrow: 13rem;
   padding: 0 var(--space-small);
   font-size: 1rem;
   font-weight: var(--font-weight-bold);
-
-  &:focus-visible {
-    outline: none;
-  }
 
   &:focus:not([aria-invalid='true']) {
     border-color: var(--color-brand-text);

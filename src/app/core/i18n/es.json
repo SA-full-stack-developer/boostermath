@@ -592,7 +592,7 @@
       "clearSearch": "Vaciar búsqueda",
       "sort": "Ordenar",
       "panel": "Filtros",
-      "panelActive": "Filtros ({{count}})",
+      "panelActive": "Filtros: {{count}}",
       "clear": "Quitar filtros",
       "noResults": "Ningún producto coincide con la búsqueda o los filtros",
       "groups": {

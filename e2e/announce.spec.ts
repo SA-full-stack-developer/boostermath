@@ -125,16 +125,17 @@ test('AC6 announces the same action again when it is repeated', async ({ page })
   await expectHeard(page, ['Guardado', 'Guardado']);
 });
 
-test('AC6 announces a saved exchange rate inside the tools panel', async ({ page }) => {
+test('AC6 announces a saved exchange rate on the tools page', async ({ page }) => {
   await open(page, '/');
   await openTools(page);
   await openRates(page);
-  const rate = dialog(page).getByRole('textbox', { name: 'CNY', exact: true });
+  const tools = page.getByRole('main');
+  const rate = tools.getByRole('textbox', { name: 'CNY', exact: true });
   await rate.fill('9');
   await rate.press('Enter');
-  const region = dialog(page).getByRole('status').filter({ hasText: 'Guardado' });
+  const region = page.getByRole('status').filter({ hasText: 'Guardado' });
   await expect(region).toHaveCount(1);
-  await expectExactly(page, ['Guardado'], true);
+  await expectExactly(page, ['Guardado'], false);
   await expectHidden(region);
 });
 

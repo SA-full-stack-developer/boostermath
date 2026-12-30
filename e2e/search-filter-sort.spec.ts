@@ -1,6 +1,7 @@
 import { Locator, Page, expect, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { chooseLanguage } from './support/nav';
+import { closeFilters, filtersDialog, filtersToggle, openFilters } from './support/filters';
 import { cardDialog, findingsButton, flipCard, openFindings } from './support/card';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -9,7 +10,17 @@ const OTHER = '/juegos/mio/otra/';
 const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
 const FILTERS_KEY = 'boostermath.v2.list-filters';
 const NO_RESULTS = 'Ningún producto coincide con la búsqueda o los filtros';
-const NO_FILTER = { sort: 'list', statuses: [], languages: [], packs: [], extras: [] };
+const NO_FILTER = {
+  sort: 'list',
+  statuses: [],
+  languages: [],
+  packs: [],
+  extras: [],
+  verdicts: [],
+  releases: [],
+  pvp: {},
+  perPack: {},
+};
 const SORTS = [
   'Orden de la lista',
   'Mejor €/sobre primero',
@@ -178,8 +189,9 @@ const count = (page: Page) =>
     .filter({ hasText: /producto/ });
 const search = (page: Page) => main(page).getByRole('searchbox', { name: 'Buscar producto' });
 const sort = (page: Page) => main(page).getByRole('combobox', { name: 'Ordenar' });
-const panel = (page: Page) => main(page).getByRole('button', { name: /^Filtros/ });
-const group = (page: Page, name: string) => main(page).getByRole('group', { name, exact: true });
+const panel = filtersToggle;
+const group = (page: Page, name: string) =>
+  filtersDialog(page).getByRole('group', { name, exact: true });
 const option = (page: Page, groupName: string, name: string) =>
   group(page, groupName).getByRole('button', { name, exact: true });
 const optionNames = (page: Page, groupName: string) => group(page, groupName).getByRole('button');
@@ -221,8 +233,11 @@ test('AC1 AC2 searches by name without accents and empties the search', async ({
 test('AC3 offers only the languages of the list and takes any of them', async ({ page }) => {
   await seed(page, { products: [SINGLE, TIN] });
   await open(page);
-  await expect(panel(page)).toHaveAttribute('aria-expanded', 'false');
+  await expect(filtersDialog(page)).toBeHidden();
   await panel(page).click();
+  await expect(filtersDialog(page)).toBeVisible();
+  await closeFilters(page);
+  await openFilters(page);
   await expect(optionNames(page, 'Idioma')).toHaveText(['Español', 'Japonés']);
   await option(page, 'Idioma', 'Español').click();
   await option(page, 'Idioma', 'Japonés').click();
@@ -237,7 +252,7 @@ test('AC3 offers only the languages of the list and takes any of them', async ({
 test('AC4 narrows by number of boosters', async ({ page }) => {
   await seed(page, { products: [ELITE, SINGLE, TIN] });
   await open(page);
-  await panel(page).click();
+  await openFilters(page);
   await expect(optionNames(page, 'Sobres')).toHaveText(['Sin sobres', '1 sobre', '36 sobres']);
   for (const [name, expected] of [
     ['Sin sobres', TIN.name],
@@ -262,7 +277,7 @@ test('AC5 narrows by marks and asks for all the chosen ones', async ({ page }) =
     ],
   });
   await open(page);
-  await panel(page).click();
+  await openFilters(page);
   await expect(optionNames(page, 'Estado')).toHaveText([
     'Favoritos',
     'Wishlist',
@@ -287,7 +302,7 @@ test('AC6 tells apart having findings and having one available', async ({ page }
     findings: [finding(SINGLE, 8, false), finding(TIN, 12)],
   });
   await open(page);
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Estado', 'Con hallazgos').click();
   await expect(headings(page)).toHaveText([SINGLE.name, TIN.name]);
   await option(page, 'Estado', 'Disponible').click();
@@ -297,10 +312,11 @@ test('AC6 tells apart having findings and having one available', async ({ page }
 test('AC7 keeps what is within the ideal and follows the limits', async ({ page }) => {
   await seed(page, { products: [ELITE, SINGLE] });
   await open(page);
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Estado', 'Dentro del ideal').click();
   await expect(headings(page)).toHaveText([ELITE.name]);
   const ideal = main(page).getByRole('textbox', { name: 'Ideal' });
+  await closeFilters(page);
   await ideal.fill('2');
   await ideal.press('Tab');
   await expect(headings(page)).toHaveCount(0);
@@ -314,8 +330,9 @@ test('AC8 applies the search, a filter and a sort at once', async ({ page }) => 
   await seed(page, { products: [big, SINGLE, japanese, small] });
   await open(page);
   await search(page).fill('caja');
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Idioma', 'Español').click();
+  await closeFilters(page);
   await sort(page).selectOption({ label: 'Menos sobres primero' });
   await expect(headings(page)).toHaveText([small.name, big.name]);
   await expect(count(page)).toHaveText('2 de 4 productos');
@@ -347,18 +364,19 @@ test('AC10 AC11 sorts inside each block and leaves the obtained at the end', asy
 test('AC13 counts the filters and removes them keeping the sort', async ({ page }) => {
   await seed(page, { products: [ELITE, SINGLE, TIN] });
   await open(page);
-  await expect(panel(page)).toHaveText('Filtros');
+  await expect(panel(page)).toHaveAccessibleName('Filtros');
   await sort(page).selectOption({ label: 'Nombre A-Z' });
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Idioma', 'Español').click();
   await option(page, 'Sobres', '1 sobre').click();
-  await expect(panel(page)).toHaveText('Filtros (2)');
+  await expect(panel(page)).toHaveAccessibleName('Filtros: 2');
+  await closeFilters(page);
   await search(page).fill('sobre');
   await clearAll(page).click();
   await expect(search(page)).toBeFocused();
   await expect(search(page)).toHaveValue('');
-  await expect(panel(page)).toHaveText('Filtros');
-  await expect(main(page).getByRole('button', { pressed: true })).toHaveCount(0);
+  await expect(panel(page)).toHaveAccessibleName('Filtros');
+  await expect(filtersDialog(page).locator('[aria-pressed="true"]')).toHaveCount(0);
   await expect(clearAll(page)).toHaveCount(0);
   await expect(sort(page)).toHaveValue('name');
   await expect(headings(page)).toHaveText([ELITE.name, TIN.name, SINGLE.name]);
@@ -381,18 +399,19 @@ test('AC16 remembers sort and filters, not the search', async ({ page }) => {
   await seed(page, { products: [SINGLE, ELITE, TIN], others: [SINGLE, ELITE] });
   await open(page);
   await sort(page).selectOption({ label: 'Nombre A-Z' });
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Idioma', 'Español').click();
+  await closeFilters(page);
   await search(page).fill('caja');
   await expect(headings(page)).toHaveText([ELITE.name]);
   await page.reload();
   await expect(search(page)).toHaveValue('');
   await expect(sort(page)).toHaveValue('name');
-  await expect(panel(page)).toHaveText('Filtros (1)');
+  await expect(panel(page)).toHaveAccessibleName('Filtros: 1');
   await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
   await open(page, OTHER);
   await expect(sort(page)).toHaveValue('name');
-  await expect(panel(page)).toHaveText('Filtros (1)');
+  await expect(panel(page)).toHaveAccessibleName('Filtros: 1');
   await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
   expect(await stored(page)).toEqual({
     expansion: { ...NO_FILTER, sort: 'name', languages: ['ES'] },
@@ -408,7 +427,10 @@ test('AC16 empties the search when going straight to another expansion', async (
   await open(page, '/?juego=mio');
   await main(page).getByRole('link', { name: 'Mi expansión' }).click();
   await expect(search(page)).toBeVisible();
-  await main(page).getByRole('link', { name: 'Todas las expansiones de Mi juego' }).click();
+  await page.getByRole('link', { name: 'BoosterMath' }).first().click();
+  await main(page)
+    .getByRole('button', { name: /^Mi juego/ })
+    .click();
   await main(page).getByRole('link', { name: 'Otra expansión' }).click();
   await search(page).fill('caja');
   await page.evaluate(() => history.go(-2));
@@ -433,16 +455,17 @@ test('AC16b ignores a saved option that the list does not offer', async ({ page 
     filter: { languages: ['JP'] },
   });
   await open(page, OTHER);
-  await expect(panel(page)).toHaveText('Filtros');
+  await expect(panel(page)).toHaveAccessibleName('Filtros');
   await expect(count(page)).toHaveText('2 productos');
-  await panel(page).click();
+  await openFilters(page);
   await expect(optionNames(page, 'Idioma')).toHaveText(['Español']);
   await option(page, 'Sobres', '1 sobre').click();
-  await expect(panel(page)).toHaveText('Filtros (1)');
+  await expect(panel(page)).toHaveAccessibleName('Filtros: 1');
   expect((await stored(page)).expansion).toMatchObject({ languages: ['JP'], packs: [1] });
   await option(page, 'Sobres', '1 sobre').click();
+  await closeFilters(page);
   await open(page, MINE);
-  await expect(panel(page)).toHaveText('Filtros (1)');
+  await expect(panel(page)).toHaveAccessibleName('Filtros: 1');
   await expect(headings(page)).toHaveText([TIN.name]);
 });
 
@@ -453,16 +476,17 @@ test('AC16b removes the saved options that the list does not offer too', async (
     filter: { languages: ['JP'] },
   });
   await open(page, OTHER);
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Sobres', '1 sobre').click();
   expect((await stored(page)).expansion).toMatchObject({ languages: ['JP'], packs: [1] });
   await option(page, 'Idioma', 'Español').click();
   expect((await stored(page)).expansion).toMatchObject({ languages: ['JP', 'ES'] });
+  await closeFilters(page);
   await clearAll(page).click();
   await expect(count(page)).toHaveText('2 productos');
   expect((await stored(page)).expansion).toEqual(NO_FILTER);
   await open(page, MINE);
-  await expect(panel(page)).toHaveText('Filtros');
+  await expect(panel(page)).toHaveAccessibleName('Filtros');
   await expect(headings(page)).toHaveText([SINGLE.name, TIN.name]);
 });
 
@@ -472,18 +496,20 @@ for (const width of [360, 1280]) {
     await seed(page, { products: [SINGLE, ELITE, TIN] });
     await open(page);
     await search(page).fill('o');
-    await panel(page).click();
+    await openFilters(page);
     await option(page, 'Idioma', 'Español').click();
+    await closeFilters(page);
     await sort(page).selectOption({ label: 'Nombre A-Z' });
     await expect(headings(page)).toHaveText([SINGLE.name]);
     await expect(count(page)).toHaveText('1 de 3 productos');
     await clearAll(page).click();
     await expect(headings(page)).toHaveText([ELITE.name, TIN.name, SINGLE.name]);
+    await openFilters(page);
     await option(page, 'Idioma', 'Español').click();
     await page.reload();
     await expect(search(page)).toHaveValue('');
     await expect(sort(page)).toHaveValue('name');
-    await expect(panel(page)).toHaveText('Filtros (1)');
+    await expect(panel(page)).toHaveAccessibleName('Filtros: 1');
     await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
     await expect(count(page)).toHaveText('2 de 3 productos');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -495,7 +521,7 @@ for (const width of [360, 1280]) {
 test('marks a pressed filter with an icon, not only with color', async ({ page }) => {
   await seed(page, { products: [SINGLE, TIN] });
   await open(page);
-  await panel(page).click();
+  await openFilters(page);
   const japanese = option(page, 'Idioma', 'Japonés');
   const icon = japanese.locator('svg');
   await expect(icon).toHaveCount(0);
@@ -511,7 +537,7 @@ test('AC16c asks for all the chosen kinds of extra', async ({ page }) => {
   const coin = product('Blíster', { extras: [extra('Moneda')] });
   await seed(page, { products: [mat, coin, TIN] });
   await open(page);
-  await panel(page).click();
+  await openFilters(page);
   await expect(optionNames(page, 'Extras')).toHaveText([
     'Moneda',
     'Tapete',
@@ -533,12 +559,14 @@ test('AC17 warns when it cannot save and keeps what was chosen', async ({ page }
   });
   const warning = page.getByText('No se ha podido guardar.', { exact: false });
   await expect(warning).toHaveCount(0);
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Idioma', 'Español').click();
   await expect(warning).toBeVisible();
   await expect(headings(page)).toHaveText([SINGLE.name, ELITE.name]);
+  await closeFilters(page);
   await sort(page).selectOption({ label: 'Nombre A-Z' });
   await expect(headings(page)).toHaveText([ELITE.name, SINGLE.name]);
+  await openFilters(page);
   await expect(option(page, 'Idioma', 'Español')).toHaveAttribute('aria-pressed', 'true');
 });
 
@@ -567,12 +595,13 @@ test('AC23 removes search and filters, not the sort, to show an added product', 
   await seed(page, { products: [SINGLE, TIN] });
   await open(page);
   await sort(page).selectOption({ label: 'Nombre A-Z' });
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Idioma', 'Japonés').click();
+  await closeFilters(page);
   await search(page).fill('japonesa');
   await addProduct(page, 'Alfa');
   await expect(search(page)).toHaveValue('');
-  await expect(panel(page)).toHaveText('Filtros');
+  await expect(panel(page)).toHaveAccessibleName('Filtros');
   await expect(sort(page)).toHaveValue('name');
   await expect(headings(page)).toHaveText(['Alfa', TIN.name, SINGLE.name]);
   await expect(count(page)).toHaveText('3 productos');
@@ -591,12 +620,13 @@ test('AC23 removes the saved options that the list does not offer too', async ({
 test('AC23 keeps search and filters when the added product meets them', async ({ page }) => {
   await seed(page, { products: [SINGLE, TIN] });
   await open(page);
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Idioma', 'Español').click();
+  await closeFilters(page);
   await search(page).fill('sobre');
   await addProduct(page, 'Sobre nuevo');
   await expect(search(page)).toHaveValue('sobre');
-  await expect(panel(page)).toHaveText('Filtros (1)');
+  await expect(panel(page)).toHaveAccessibleName('Filtros: 1');
   await expect(headings(page)).toHaveText([SINGLE.name, 'Sobre nuevo']);
   await expect(count(page)).toHaveText('2 de 3 productos');
 });
@@ -668,10 +698,11 @@ for (const { path, flag } of VIEWS.slice(1)) {
       'Delta',
       'Gamma',
     ]);
-    await panel(page).click();
+    await openFilters(page);
     await option(page, 'Idioma', 'Japonés').click();
     await expect(headings(page)).toHaveText([OTHER_GROUP, 'Gamma']);
     await expect(count(page)).toHaveText('1 de 4 productos');
+    await closeFilters(page);
     await search(page).fill('nada');
     await expect(headings(page)).toHaveCount(0);
     await expect(page.getByText(NO_RESULTS)).toBeVisible();
@@ -692,8 +723,9 @@ test('AC12 filters and sorts a view with the findings of each expansion', async 
     findings: [finding(ELITE, 360), finding(SINGLE, 1)],
   });
   await open(page, '/wishlist');
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Estado', 'Disponible').click();
+  await closeFilters(page);
   await sort(page).selectOption({ label: 'Mejor €/sobre primero' });
   await expect(headings(page)).toHaveText([MINE_GROUP, SINGLE.name, ELITE.name]);
 });
@@ -722,11 +754,12 @@ for (const { path, button } of [{ path: MINE, button: 'Favorito' }, ...VIEWS]) {
       ],
     });
     await open(page, path);
-    await panel(page).click();
+    await openFilters(page);
     await option(page, 'Estado', 'Favoritos').click();
     await option(page, 'Estado', 'Wishlist').click();
     await option(page, 'Estado', 'Obtenidos').click();
     await expect(count(page)).toHaveText('2 de 2 productos');
+    await closeFilters(page);
     await pressWithKeyboard(page, `${button} ${ELITE.name}`);
     await expect(card(page, ELITE.name)).toHaveCount(0);
     await expect(count(page)).toHaveText(path === MINE ? '1 de 2 productos' : '1 de 1 producto');
@@ -863,7 +896,7 @@ test('AC15b keeps the focus on the button that moves its card', async ({ page })
   await expect(findingsButton(page, ELITE.name, 2)).toBeFocused();
 });
 
-test('AC15b keeps the focus on the extras box that moves its card', async ({ page }) => {
+test('AC15b keeps the focus on the extras button that moves its card', async ({ page }) => {
   const gift = product('Caja con regalo', {
     extras: [{ description: 'Regalo', values: [{ euros: 15 }] }],
   });
@@ -874,8 +907,9 @@ test('AC15b keeps the focus on the extras box that moves its card', async ({ pag
   });
   await open(page);
   await expect(headings(page)).toHaveText([gift.name, SINGLE.name, BOOSTER.name]);
-  await flipCard(page, gift.name);
-  const box = card(page, gift.name).getByRole('checkbox');
+  const box = card(page, gift.name).getByRole('button', {
+    name: `Descontar los extras del precio ${gift.name}`,
+  });
   await box.focus();
   await page.keyboard.press('Space');
   await expect(headings(page)).toHaveText([SINGLE.name, BOOSTER.name, gift.name]);
@@ -1125,18 +1159,19 @@ test('AC16 remembers sort and filters of each view apart', async ({ page }) => {
   });
   await open(page, '/favorites');
   await sort(page).selectOption({ label: 'Nombre A-Z' });
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Sobres', '1 sobre').click();
+  await closeFilters(page);
   await search(page).fill('sobre');
   await page.reload();
   await expect(sort(page)).toHaveValue('name');
-  await expect(panel(page)).toHaveText('Filtros (1)');
+  await expect(panel(page)).toHaveAccessibleName('Filtros: 1');
   await expect(search(page)).toHaveValue('');
   await expect(headings(page)).toHaveText([SINGLE.name]);
   for (const path of ['/wishlist', '/obtained', MINE]) {
     await open(page, path);
     await expect(sort(page)).toHaveValue('list');
-    await expect(panel(page)).toHaveText('Filtros');
+    await expect(panel(page)).toHaveAccessibleName('Filtros');
   }
   expect(await stored(page)).toEqual({
     expansion: NO_FILTER,
@@ -1173,8 +1208,9 @@ test('AC18 changes language without reloading and keeps search and filters', asy
   await seed(page, { products: [ELITE, SINGLE, TIN] });
   await open(page);
   await sort(page).selectOption({ label: 'Nombre A-Z' });
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Idioma', 'Japonés').click();
+  await closeFilters(page);
   await search(page).fill('nada');
   await expect(page.getByText(NO_RESULTS)).toBeVisible();
   await page.evaluate(() => document.body.setAttribute('data-same-page', ''));
@@ -1201,7 +1237,8 @@ test('AC18 changes language without reloading and keeps search and filters', asy
     'Release: newest first',
     'Favorite priority',
   ]);
-  await expect(main(page).getByRole('button', { name: 'Filters (1)' })).toBeVisible();
+  await expect(main(page).getByRole('button', { name: 'Filters: 1' })).toBeVisible();
+  await openFilters(page);
   await expect(optionNames(page, 'Status')).toHaveText([
     'Favorites',
     'Wishlist',
@@ -1220,6 +1257,7 @@ test('AC18 changes language without reloading and keeps search and filters', asy
   await expect(optionNames(page, 'Extras')).toHaveText(['Coin', 'Playmat', 'Tin / box / display']);
   await expect(englishCount).toHaveText('0 of 3 products');
   await expect(page.getByText('No product matches the search or the filters')).toBeVisible();
+  await closeFilters(page);
   await expect(main(page).getByRole('button', { name: 'Clear search' })).toBeVisible();
   await main(page).getByRole('button', { name: 'Remove filters' }).click();
   await expect(englishCount).toHaveText('3 products');
@@ -1242,8 +1280,9 @@ test('AC19 keeps the URL and the canonical when searching, filtering and sorting
   const address = page.url();
   const published = await canonical.getAttribute('href');
   await search(page).fill('sobres');
-  await panel(page).click();
+  await openFilters(page);
   await option(page, 'Estado', 'Dentro del ideal').click();
+  await closeFilters(page);
   await sort(page).selectOption({ label: 'Nombre A-Z' });
   await expect(count(page)).toHaveText(/ de /);
   await expect(canonical).toHaveAttribute('href', published ?? '');
@@ -1289,11 +1328,12 @@ for (const { path } of VIEWS) {
       0,
     );
     await expect(count(page)).toHaveText(`${total} productos`);
-    await panel(page).click();
+    await openFilters(page);
     const filtering = await timeToPaint(page, () => option(page, 'Idioma', 'Japonés').click());
     await expect(count(page)).toHaveText(new RegExp(` de ${total} productos`));
     await option(page, 'Idioma', 'Japonés').click();
     await expect(count(page)).toHaveText(`${total} productos`);
+    await closeFilters(page);
     await search(page).focus();
     const typing = await timeToPaint(page, () => page.keyboard.press('k'));
     await expect(count(page)).toHaveText(new RegExp(` de ${total} productos`));

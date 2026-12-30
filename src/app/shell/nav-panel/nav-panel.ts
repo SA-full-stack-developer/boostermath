@@ -12,6 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { InputModality } from '@shared/services/input-modality/input-modality';
 import { CloseButton } from '@shared/ui/dialog/close-button/close-button';
+import { veilPress } from '@shared/ui/dialog/veil-press';
 import { Icon, IconName } from '@shared/ui/icon/icon';
 import { filter, fromEvent } from 'rxjs';
 
@@ -24,6 +25,7 @@ export const DESKTOP_QUERY = '(min-width: 64rem)';
   styleUrl: './nav-panel.scss',
   host: {
     '(document:pointerdown)': 'closeOutside($event.target)',
+    '(pointerdown)': 'veil.press($event)',
     '(click)': 'pick($event)',
     '(keydown.escape)': 'dismiss($event)',
     '(focusout)': 'closeOutside($event.relatedTarget)',
@@ -42,6 +44,8 @@ export class NavPanel {
   private readonly _host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly _modality = inject(InputModality);
   private readonly _destroyRef = inject(DestroyRef);
+
+  protected readonly veil = veilPress(({ target }) => target === this._dialog().nativeElement);
 
   constructor() {
     inject(Router)
@@ -87,8 +91,9 @@ export class NavPanel {
     this.close(true);
   }
 
-  protected pick({ target }: MouseEvent) {
-    if (target === this._dialog().nativeElement) this.close(true);
+  protected pick(event: MouseEvent) {
+    const { target } = event;
+    if (this.veil.release(event)) this.close(true);
     else if (target instanceof Element && target.closest('a[href]')) this.close(false);
   }
 }

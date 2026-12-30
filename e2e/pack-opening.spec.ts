@@ -183,7 +183,10 @@ test('a short swipe leaves the pack whole', async ({ page }) => {
   await expect(packButton(page)).toHaveAttribute('aria-disabled', 'false');
   expect(
     await openingDialog(page).evaluate(
-      (element) => element.getAnimations({ subtree: true }).length,
+      (element) =>
+        element
+          .getAnimations({ subtree: true })
+          .filter(({ effect }) => !(effect as KeyframeEffect).target?.closest('app-rings')).length,
     ),
   ).toBe(0);
   expect(pathOf(page)).toBe('/');
@@ -453,7 +456,7 @@ test('4b-7 a system with no preference starts with animations', async ({ page })
   await expect(motionButton(page)).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('no animations also stops the fade and the turn of a card', async ({ page }) => {
+test('no animations keeps the page fade and the turn of a card', async ({ page }) => {
   await openSeeded(page, '/', DATA);
   const fades = () =>
     page.evaluate(
@@ -468,12 +471,12 @@ test('no animations also stops the fade and the turn of a card', async ({ page }
   await chooseGame(page, OWN_GAME);
   await packLink(page, 'Expansión propia').click();
   await expect(heading(page)).toHaveText('Expansión propia');
-  expect(await fades()).toBe(0);
+  expect(await fades()).toBeGreaterThan(0);
   const turn = () =>
     productCard(page, VERDICTS[0].product).evaluate(
       (face) => getComputedStyle(face.parentElement as Element).transitionDuration,
     );
-  expect(await turn()).toBe('0s');
+  expect(await turn()).not.toBe('0s');
   await motionButton(page).click();
   await expect.poll(turn).not.toBe('0s');
 });

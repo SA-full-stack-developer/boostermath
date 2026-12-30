@@ -52,11 +52,19 @@ describe('FilterPanel', () => {
     }
   });
 
-  it('closes on the veil but not on its content', async () => {
+  it('closes on the veil but not on its content, nor on a drag from it', async () => {
     const { root, dialog, button } = await setup();
+    const heading = root.querySelector('h2') as HTMLElement;
+    const press = (target: Element) =>
+      target.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
     button('Filters (2)').click();
-    root.querySelector('h2')?.click();
+    press(heading);
+    heading.click();
     expect(dialog.open).toBe(true);
+    press(heading);
+    dialog.click();
+    expect(dialog.open).toBe(true);
+    press(dialog);
     dialog.click();
     expect(dialog.open).toBe(false);
   });

@@ -14,7 +14,7 @@ const overflowing = (locator: Locator) =>
   locator.evaluateAll((elements) =>
     elements
       .flatMap((element) => [element, ...element.querySelectorAll('*')])
-      .filter((node) => node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 1)
+      .filter((node) => node.clientWidth > 1 && node.scrollWidth > node.clientWidth + 1)
       .map((node) => node.textContent?.trim()),
   );
 

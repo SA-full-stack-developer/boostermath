@@ -25,8 +25,9 @@
           <div class="finding-list__main">
             <p class="finding-list__status" [class.finding-list__status--ko]="!found.isAvailable">
               {{
-                (found.isAvailable ? 'catalog.finding.available' : 'catalog.finding.unavailable')
-                  | translate
+                found.isAvailable
+                  ? ('catalog.finding.available' | translate)
+                  : ('catalog.finding.unavailable' | translate)
               }}
             </p>
             @if (row.url) {
@@ -97,10 +98,9 @@
               [id]="row.id + ':available'"
               [attr.aria-labelledby]="row.id + ':available ' + row.id + ':shop'"
               [title]="
-                (found.isAvailable
-                  ? 'catalog.finding.markUnavailable'
-                  : 'catalog.finding.markAvailable'
-                ) | translate
+                found.isAvailable
+                  ? ('catalog.finding.markUnavailable' | translate)
+                  : ('catalog.finding.markAvailable' | translate)
               "
               (click)="
                 findingAction.emit({

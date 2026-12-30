@@ -82,7 +82,7 @@ describe('ToolsRates', () => {
   it('shows the rates without folding them', async () => {
     const { element } = await render('saved');
     expect(element.querySelector('details')).toBeNull();
-    expect(element.querySelectorAll('.tools-rates input').length).toBeGreaterThan(0);
+    expect(element.querySelectorAll('app-tools-rates input').length).toBeGreaterThan(0);
   });
 
   it('5a-10 shows the error when a rate is not valid', async () => {
@@ -94,12 +94,12 @@ describe('ToolsRates', () => {
 
   it('5a-10 tells that the rates are read-only when the data could not be saved', async () => {
     const { element } = await render('saved', { hasFailed: true, canEditRates: true });
-    expect(element.querySelector('.tools-rates .notice')?.textContent?.trim()).toBeTruthy();
+    expect(element.textContent).toContain('los tipos son de solo lectura');
   });
 
   it('5a-10 does not let the fields change when the rates cannot be edited', async () => {
     const { element } = await render('saved', { hasFailed: false, canEditRates: false });
-    const inputs = [...element.querySelectorAll('.tools-rates input')] as HTMLInputElement[];
+    const inputs = [...element.querySelectorAll('app-tools-rates input')] as HTMLInputElement[];
     expect(inputs.length).toBeGreaterThan(0);
     expect(inputs.every((input) => input.readOnly)).toBe(true);
   });

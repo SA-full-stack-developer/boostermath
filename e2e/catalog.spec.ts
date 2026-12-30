@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test as base } from '@playwright/test';
 import { chooseLanguage } from './support/nav';
-import { flipCard, productCard } from './support/card';
+import { flipCard, productCard, unflipCard } from './support/card';
 import { chooseGame, chosenGame, gamePicker, packLinks } from './support/home';
 
 const GAME = '/?juego=pokemon';
@@ -39,6 +39,8 @@ const item = (page: Page, name: string) =>
 const price = (page: Page, name: string) =>
   item(page, name).getByRole('textbox', { name: `Precio en tienda (€) ${name}`, exact: true });
 const result = (page: Page, name: string) => item(page, name).getByRole('status');
+const extras = (page: Page, name: string) =>
+  productCard(page, name).getByRole('button', { name: `Descontar los extras del precio ${name}` });
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const seed = (page: Page, data: Record<string, unknown>) =>
   page.addInitScript((entries) => {
@@ -76,7 +78,7 @@ test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
     await links.nth(index).click();
     await expect(page).toHaveURL(`${href}`);
     total += await page.locator('app-product-item').count();
-    await page.getByRole('link', { name: 'Todas las expansiones de Pokémon' }).click();
+    await page.goBack();
     await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
   }
   expect(total).toBe(171);
@@ -102,7 +104,7 @@ test('AC3 AC4 tells whether a price is worth it', async ({ page, errors }) => {
   await expect(result(page, ETB)).toContainText('al PVP');
   await expect(item(page, ETB)).toContainText(/Compra hasta\s*76,50 €/);
   await expect(item(page, ETB)).toContainText(/Máximo\s*85,50 €/);
-  await expect(productCard(page, ETB).getByRole('checkbox')).toBeHidden();
+  await expect(extras(page, ETB)).toHaveAttribute('aria-pressed', 'true');
   await price(page, ETB).fill('80');
   await expect(result(page, ETB)).toContainText('Aceptable');
   await expect(result(page, ETB)).toContainText('7,39 €/sobre');
@@ -121,7 +123,8 @@ test('AC5 keeps the choice about the extras and the other data', async ({ page }
   await open(page, EXPANSION);
   await flipCard(page, ETB);
   await expect(item(page, ETB)).toContainText('Mi nota');
-  await item(page, ETB).getByRole('checkbox').click();
+  await unflipCard(page, ETB);
+  await extras(page, ETB).click();
   await expect(result(page, ETB)).toContainText('6,66 €/sobre');
   await page.reload();
   await expect(result(page, ETB)).toContainText('6,66 €/sobre');
@@ -137,6 +140,8 @@ test('AC6 keeps the limits and rejects a wrong one', async ({ page }) => {
   await expect(result(page, can)).toContainText('Compra');
   const ideal = page.getByRole('textbox', { name: 'Ideal' });
   await max.fill('x');
+  await expect(max).toHaveValue('8,00');
+  await max.fill('0');
   await expect(page.getByText('Escribe un precio mayor que cero')).toBeHidden();
   await max.blur();
   await expect(page.getByText('Escribe un precio mayor que cero')).toBeVisible();
@@ -283,8 +288,7 @@ test('AC10 keeps working when it cannot save', async ({ page, errors }) => {
   await open(page, EXPANSION);
   const warning = page.getByText('no se pueden guardar en este navegador');
   await expect(warning).toHaveCount(0);
-  await flipCard(page, ETB);
-  await item(page, ETB).getByRole('checkbox').click();
+  await extras(page, ETB).click();
   await expect(warning).toBeVisible();
   await expect(result(page, ETB)).toContainText('6,66 €/sobre');
   expect(errors).toEqual([]);
@@ -299,9 +303,8 @@ test('AC10 does not write over damaged data', async ({ page }) => {
   await max.focus();
   await page.keyboard.type('3');
   await expect(max).toHaveValue('8,00');
-  await flipCard(page, ETB);
-  await item(page, ETB).getByRole('checkbox').click();
-  await expect(item(page, ETB).getByRole('checkbox')).toBeChecked();
+  await extras(page, ETB).click();
+  await expect(extras(page, ETB)).toHaveAttribute('aria-pressed', 'true');
   expect(await page.evaluate((name) => localStorage.getItem(name), key)).toBe('damaged');
 });
 
@@ -386,11 +389,21 @@ test('AC13 works with the keyboard', async ({ page }) => {
   await expect(page.getByRole('combobox', { name: 'Ordenar' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Filtros' })).toBeFocused();
-  await page.keyboard.press('Tab');
   const first = 'Blíster 2 sobres (Knock Out)';
-  await expect(
-    productCard(page, first).getByRole('button', { name: `Ver el reverso de ${first}` }),
-  ).toBeFocused();
+  const buttons = productCard(page, first).getByRole('button');
+  const total = await buttons.count();
+  for (let index = 0; index < total; index++) {
+    await page.keyboard.press('Tab');
+    await expect(buttons.nth(index)).toBeFocused();
+    if (!(await buttons.nth(index).getAttribute('id'))?.endsWith(':extras')) continue;
+    await page.keyboard.press('Space');
+    await expect(extras(page, first)).toHaveAttribute('aria-pressed', 'false');
+  }
+  const corner = productCard(page, first).getByRole('button', {
+    name: `Ver el reverso de ${first}`,
+  });
+  await expect(corner).toBeFocused();
+  await expect(extras(page, first)).toHaveAttribute('aria-pressed', 'false');
   await page.keyboard.press('Tab');
   await expect(price(page, first)).toBeFocused();
   await page.keyboard.type('30');
@@ -398,18 +411,6 @@ test('AC13 works with the keyboard', async ({ page }) => {
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Enter');
   await expect(productCard(page, first, 'back')).toBeVisible();
-  for (let step = 0; step < 6; step++) {
-    if (
-      await item(page, first)
-        .getByRole('checkbox')
-        .evaluate((box) => box === document.activeElement)
-    )
-      break;
-    await page.keyboard.press('Tab');
-  }
-  await expect(item(page, first).getByRole('checkbox')).toBeFocused();
-  await page.keyboard.press('Space');
-  await expect(item(page, first).getByRole('checkbox')).not.toBeChecked();
 });
 
 for (const path of ['/', GAME, EXPANSION]) {
@@ -418,7 +419,7 @@ for (const path of ['/', GAME, EXPANSION]) {
       await page.setViewportSize({ width, height: 800 });
       await open(page, path);
       await page.addStyleTag({ content: '* { letter-spacing: 0.12em !important }' });
-      for (const summary of await page.locator('summary').all()) await summary.click();
+      for (const summary of await page.locator('summary:visible').all()) await summary.click();
       for (const language of ['es', 'en'] as const) {
         await chooseLanguage(page, language);
         await expect(page.locator('html')).toHaveAttribute('lang', language);

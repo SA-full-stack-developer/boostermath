@@ -80,7 +80,7 @@ test.describe('AC21 a public expansion without JavaScript', () => {
     await expect(backs).toHaveCount(29);
     for (const back of await backs.all()) await expect(back).toHaveAttribute('inert', '');
     await expect(cards.getByRole('button')).toHaveCount(0);
-    await expect(cards.locator('[aria-pressed="true"]')).toHaveCount(0);
+    await expect(cards.locator('[aria-pressed="true"]:not([id$=":extras"])')).toHaveCount(0);
   });
 });
 

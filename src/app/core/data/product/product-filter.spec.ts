@@ -1,5 +1,6 @@
 import { decode, encode } from '@core/storage/stored-data';
 import { Finding } from '@core/data/finding/finding';
+import { localDay } from '@core/utils/day';
 import {
   DEFAULT_FILTER,
   LIST_FILTERS,
@@ -194,6 +195,15 @@ describe('productFacts', () => {
       verdict: 'ok',
       release: 'released',
     });
+  });
+
+  it('AC5 takes the best price from the available findings, whatever their order', () => {
+    const of = (findings: readonly Finding[]) =>
+      productFacts(product(), findings, SETTINGS).perPack;
+    expect([
+      of([finding(40, false), finding(55, true)]),
+      of([finding(40, false), finding(55, false)]),
+    ]).toEqual([5.5, 4]);
   });
 
   it('AC6 tells findings apart from available findings', () => {
@@ -484,6 +494,7 @@ describe('price, verdict and release filters', () => {
     const release = (date: string) => productFacts(product({ date }), [], SETTINGS).release;
     expect(release('2000-01-01')).toBe('released');
     expect(release('2999-01-01')).toBe('upcoming');
+    expect(release(localDay(new Date()))).toBe('released');
     expect(release('')).toBeNull();
   });
 

@@ -4,7 +4,7 @@ tags:
   - todo
   - plan
 estado: activo
-actualizado: 2026-12-12
+actualizado: 2026-12-30
 ---
 
 # TO-DO — BoosterMath Angular 22
@@ -307,8 +307,13 @@ actualizado: 2026-12-12
 
 > Pedida el 2026-12-23. Va antes de `pwa-release`, en `feature/visual-review-2`. Correcciones pequeñas, sobre todo de estilos, una a una en pair programming; la revisión del harness se hace una sola vez al final.
 
-- [ ] Aplicar las correcciones que vaya pidiendo el usuario `[ADAPTAR]`
-- [ ] Cierre: revisores, `npm run check`, documentación y PR contra `develop` `[RSC]`
+- [x] Aplicar las correcciones que vaya pidiendo el usuario `[ADAPTAR]` — detalle en [progreso](progress/visual-review-2.md); ADR-076 a ADR-087
+- [x] Fotos de producto 4:3 y logos de expansión en dos idiomas `[CREAR]` — ADR-079
+- [x] Cierre: revisores, `npm run check`, documentación y PR contra `develop` `[RSC]`
+- [ ] Pendiente del usuario: PVP que faltan (las cartas sin PVP se ven en gris) `[CREAR]`
+- [ ] Pendiente de confirmar: códigos europeos de Flowing Fists y 30 aniversario `[ADAPTAR]`
+- [ ] Pendiente del usuario: decidir si «Sin animaciones» vuelve a detener los anillos (ADR-077) `[ADAPTAR]`
+- [ ] Pendiente del usuario: decidir si la calculadora vuelve a tener una página pública indexable (ADR-076) `[ADAPTAR]`
 
 ### 1.15 PWA y entrega
 
@@ -378,7 +383,7 @@ actualizado: 2026-12-12
 
 ## Orden recomendado de las primeras specs
 
-> `angular-22` (§1.0) está integrada. Del 1 al 9 están integradas en `develop`; `revision-codigo` está lista para integrar y `tools` está en curso (PR 5 de 6, T005).
+> `angular-22` (§1.0) está integrada. Del 1 al 17 están integradas en `develop`; `visual-review-2` está lista para integrar y la siguiente es `pwa-release`.
 
 1. `bootstrap` — proyecto, capas, estilos, CI.
 2. `price-rule` — dominio de precios y tests.

@@ -10,9 +10,8 @@ import {
   FIRST_ID,
   FIRST_LOGO,
   LONG_LIBRARY,
-  OWN_EXPANSION,
   OWN_GAME,
-  WITHOUT_LOGO,
+  OWN_EXPANSION,
   library,
 } from './support/packs';
 
@@ -131,8 +130,9 @@ test('4a-4 shows the logo, or the name in the middle of the pack, and the name b
   await expect(logo(page)).toBeVisible();
   await expect(packLink(page, FIRST)).toHaveAccessibleName(startsWith(FIRST));
   await expect(packLink(page, FIRST).getByText(FIRST, { exact: true })).toHaveCount(1);
-  await packLink(page, WITHOUT_LOGO).scrollIntoViewIfNeeded();
-  await expectFallback(page, WITHOUT_LOGO);
+  await openSeeded(page, '/', library());
+  await gameButton(page, OWN_GAME).click();
+  await expectFallback(page, OWN_EXPANSION);
 });
 
 test('4a-4 keeps the name the user gives', async ({ page }) => {
