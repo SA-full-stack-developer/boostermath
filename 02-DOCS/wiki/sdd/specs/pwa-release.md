@@ -97,9 +97,13 @@ Publicar la nueva app como web normal y dejar la PWA para después. No basta: es
 
 **Acciones manuales del usuario** (la feature las documenta, no las ejecuta). Hoy GitHub Pages sirve la raíz de `main` con el dominio `boostermath.com.es`:
 
-1. Cambiar en los ajustes del repositorio el origen de Pages a la rama de despliegue, conservando el dominio. Debe hacerse **antes** de integrar la nueva app en `main`; si no, la web deja de funcionar.
-2. Lanzar la publicación e integrar en `main`.
-3. Probar la instalación en un móvil real, también sobre la app antigua ya instalada.
+Orden aceptado por el usuario el 2026-12-30. No se empieza hasta aprobar la paridad (TO-DO §1.16).
+
+1. Lanzar la primera publicación con una etiqueta `v*` sobre `develop`. Crea la rama de despliegue `gh-pages`; la web no cambia.
+2. Permitir la rama `gh-pages` en el entorno de publicación `github-pages`.
+3. Cambiar en los ajustes del repositorio el origen de Pages a `gh-pages`, conservando el dominio. Aquí la app nueva pasa a ser pública. Debe hacerse **antes** de integrarla en `main`; si no, la web deja de funcionar.
+4. Probar la instalación en un móvil real, también sobre la app antigua ya instalada.
+5. Integrar en `main`.
 
 ## Troceado
 
@@ -108,6 +112,8 @@ Supera una revisión de 400 líneas y 12 ficheros. Tres entregas, cada una con s
 1. Instalable, sin conexión, actualización y prueba en local: AC1 a AC7 y AC15.
 2. Botón instalar: AC8 a AC10.
 3. Publicación: AC11 a AC14.
+
+El plan divide las dos primeras en dos partes cada una para respetar ese límite: cinco entregas en total.
 
 ## Acceptance criteria
 
@@ -146,3 +152,5 @@ Supera una revisión de 400 líneas y 12 ficheros. Tres entregas, cada una con s
 - 2026-12-30 — P3, ¿cómo llega una versión nueva? → silenciosa, al abrir la próxima vez (AC5, AC7). Consecuencia: la primera apertura tras publicar puede mostrar la versión anterior, también en páginas públicas; arquitectura §14 y `seo-geo.md` §12 piden no servir HTML antiguo. El plan debe evitarlo si puede sin añadir aviso ni recarga; si no puede, se consulta.
 - 2026-12-30 — P4, ¿qué queda sin conexión? → catálogo entero; imágenes, las ya vistas (AC3).
 - 2026-12-30 — P5, ¿«Instalar» sin soporte del navegador? → pasos solo en Safari de iPhone (AC10).
+- 2026-12-30 — ¿Se acepta que GitHub Pages guarde cada página 10 minutos (AC7)? → sí. Quien abrió una página justo antes de publicar puede ver la anterior durante ese rato; el alojamiento no permite cambiarlo.
+- 2026-12-30 — ¿Orden del corte? → el de «Acciones manuales», después de aprobar la paridad (§1.16). La app nueva es pública antes de integrar en `main`.

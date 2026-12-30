@@ -105,8 +105,8 @@ actualizado: 2026-12-30
 | ADR-085 | Las páginas de expansión no muestran enlace de vuelta, fecha de actualización ni fecha del cambio | aprobada |
 | ADR-086 | Las expansiones del catálogo no se editan y las fechas de salida son opcionales | aprobada |
 | ADR-087 | Los controles compactos piden 24 px de objetivo táctil, no 44 | aprobada |
-| ADR-088 | Service worker oficial, con red primero para páginas y datos | propuesta |
-| ADR-089 | Publicar con una etiqueta `v*` a `gh-pages` | propuesta |
+| ADR-088 | Service worker oficial, con red primero para páginas y datos | aprobada |
+| ADR-089 | Publicar con una etiqueta `v*` a `gh-pages` | aprobada |
 
 ---
 
@@ -1539,7 +1539,7 @@ actualizado: 2026-12-30
 
 ## ADR-088 — Service worker oficial, con red primero para páginas y datos
 
-**Estado:** propuesta (2026-12-30). La dependencia, la actualización silenciosa y el catálogo entero sin conexión están aprobados por el usuario; la estrategia la propone el plan.
+**Estado:** aprobada por el usuario (2026-12-30), incluido el límite de los 10 minutos de caché de GitHub Pages.
 
 **Contexto:** La app debe abrir sin conexión y actualizarse sin aviso, pero una página pública no puede mostrar contenido antiguo con conexión.
 
@@ -1553,11 +1553,11 @@ actualizado: 2026-12-30
 
 ## ADR-089 — Publicar con una etiqueta `v*` a `gh-pages`
 
-**Estado:** propuesta (2026-12-30). Completa ADR-014.
+**Estado:** aprobada por el usuario (2026-12-30). Completa ADR-014.
 
 **Contexto:** El usuario publica siempre a mano. El botón manual de GitHub Actions exige tener el flujo en la rama por defecto, que es `main` y no se toca.
 
-**Decisión:** El usuario crea una etiqueta `v*`. El flujo ejecuta `npm run check:release` y, solo si pasa, sustituye el contenido de `gh-pages` con un push normal y pide a Pages que construya. La primera publicación va antes de cambiar el origen de Pages, y el cambio de origen antes de integrar en `main`.
+**Decisión:** El usuario crea una etiqueta `v*`. El flujo ejecuta `npm run check:release` y, solo si pasa, sustituye el contenido de `gh-pages` con un push normal y pide a Pages que construya. La primera publicación va antes de cambiar el origen de Pages, y el cambio de origen antes de integrar en `main`. Ningún paso del corte empieza hasta aprobar la paridad (TO-DO §1.16).
 
 **Consecuencias:** `develop` y las PR no publican nada. Para volver atrás se etiqueta el commit anterior. La petición a Pages no se puede probar hasta el corte.
 

@@ -6,12 +6,12 @@ tags: [sdd, plan, pwa, entrega]
 timestamp: 2026-12-30T00:00:00Z
 topic: sdd
 slug: pwa-release
-status: draft
+status: approved
 ---
 
 # Plan — PWA y entrega
 
-> Origen: [spec pwa-release](../specs/pwa-release.md), aprobada. Decisiones: [ADR-088 y ADR-089](../decisions.md). Rama `feature/pwa-release`. La lista de tareas la añade la fase `tasks`.
+> Aprobado por el usuario el 2026-12-30. Origen: [spec pwa-release](../specs/pwa-release.md), aprobada. Decisiones: [ADR-088 y ADR-089](../decisions.md), aprobadas. Rama `feature/pwa-release`.
 
 ## 0. Restricciones globales
 
@@ -24,8 +24,8 @@ Alcance y seguridad:
 
 Valores exactos:
 
-- Nombre `BoosterMath`; `id`, `start_url` y `scope` `/`; `display` `standalone`; `lang` `es`; `background_color` y `theme_color` `#08130c` (fondo del tema oscuro).
-- Iconos de 192 y 512 px copiados de `old/assets/`; el de 512 también como `maskable`.
+- `name` y `short_name` `BoosterMath`; `description` `Calculadora de precio por sobre de cartas TCG` (la de la app antigua); `id`, `start_url` y `scope` `/`; `display` `standalone`; `lang` `es`; `background_color` y `theme_color` `#08130c` (fondo del tema oscuro).
+- Iconos de 192 y 512 px copiados de `old/assets/`; el de 512 también como `maskable`. El de 192 es además el `apple-touch-icon` de `src/index.html`.
 - Service worker en `/ngsw-worker.js`, alcance `/`. Dominio `boostermath.com.es`. Rama de despliegue `gh-pages`. Disparador: etiqueta `v*`.
 - Paquete inicial: 500 kB como máximo (hoy 484 kB). El presupuesto no se sube sin preguntar.
 - LCP 2,5 s o menos, INP 200 ms o menos, CLS 0,1 o menos. WCAG 2.2 AA; controles nuevos de 44 px (ADR-087 solo exceptúa los que nombra).
@@ -141,7 +141,7 @@ prepare-release (último paso de build:site)
 publish.yml
   disparador: push de etiqueta v*, y ninguno más
   permisos por defecto: contents read
-  verify:  npm ci -> Chromium -> npm run check:release -> sube la build (con ficheros ocultos)
+  verify:  checkout con fetch-depth: 0 (check:secrets exige el historial completo) -> npm ci -> Chromium -> npm run check:release -> sube la build (con ficheros ocultos)
   publish: necesita verify; contents write y pages write
            descarga la build -> sustituye el contenido de gh-pages -> commit -> push normal
            si Pages ya sirve gh-pages, pide la construcción por la API
@@ -177,7 +177,7 @@ Títulos con `[pwa-release] ACn`. Los tests actuales bloquean el service worker 
 | AC11 | node + e2e | `404.html` es igual a `index.csr.html`; cada ruta, también las de cliente, abre directamente su pantalla | Servidor local que responde 404 como Pages |
 | AC12 | node | `CNAME` correcto, sin `old/` ni `sw.js`; la herramienta falla si falta una pieza | Carpetas temporales |
 | AC13 | node | El único disparador que publica es la etiqueta; ningún otro flujo escribe | Lee los flujos |
-| AC14 | node | `publish` depende de `verify` y este ejecuta `check:release`; `check:release` falla con textos pendientes | Lee el flujo; ya hay tests de `check-release` |
+| AC14 | node | `publish` depende de `verify`; este descarga el historial completo (`fetch-depth: 0`) y ejecuta `check:release`; `check:release` falla con textos pendientes | Lee el flujo; ya hay tests de `check-release` |
 
 - Cada herramienta nueva demuestra que falla y que pasa.
 - `check:perf` en móvil antes y después, con el service worker permitido.
@@ -190,16 +190,16 @@ Las tres entregas de la spec no caben cada una en 400 líneas y 12 ficheros. Se 
 | Entrega | Contenido | AC | Ficheros | Líneas | Depende de |
 | --- | --- | --- | --- | --- | --- |
 | 1a | Dependencia, manifiesto, iconos, `ngsw-config.json`, `angular.json`, `index.html`, registro, servidor local, bloqueo en los tests actuales, cambio de CA-16 | AC1-AC4, AC15 | 12 | 330 | — |
-| 1b | Interceptor, ayuda de «versión nueva» y pruebas de actualización y relevo | AC5-AC7 | 6 | 320 | 1a |
+| 1b | Interceptor, ayuda de «versión nueva» y pruebas de actualización y relevo | AC5-AC7 | 5 | 320 | 1a |
 | 2a | `InstallService`, su test y su arranque | AC8-AC10, lógica | 3 | 190 | 1a |
-| 2b | Botón, ventana de pasos, textos, cabecera, e2e y axe | AC8-AC10 | 11 | 330 | 2a |
+| 2b | Botón, ventana de pasos, textos, cabecera, e2e y axe | AC8-AC10 | 12 | 330 | 2a |
 | 3 | `prepare-release`, `publish.yml`, sus tests, rutas directas y `CONTRIBUTING.md` | AC11-AC14 | 7 | 340 | 1a |
 
 - Todo va en serie en una rama: 1a, 1b, 2a, 2b y 3. 1b y 2a tocan `app.config.ts`.
 - **Puerta en 1a:** medir el paquete inicial. Si 1a deja menos de 4 kB libres, parar y preguntar antes de 2b.
 - Documentación al cerrar: `arquitectura.md` (PWA y `core/install`), `seo-geo.md` si cambia algo y `CONTRIBUTING.md` con los pasos del usuario.
 
-**Pasos del usuario en el corte.** Precisan los de la spec, porque `gh-pages` nace con la primera publicación:
+**Pasos del usuario en el corte.** Orden aceptado por el usuario el 2026-12-30. **No se empieza hasta aprobar la paridad (TO-DO §1.16).** `gh-pages` nace con la primera publicación:
 
 1. Crear una etiqueta `v…` sobre `develop`, por ejemplo desde Releases en GitHub. La primera publicación solo crea `gh-pages`; la web no cambia.
 2. En el entorno `github-pages`, admitir la rama `gh-pages`.
@@ -212,7 +212,7 @@ Las tres entregas de la spec no caben cada una en 400 líneas y 12 ficheros. Se 
 | # | Riesgo | Impacto | Respuesta |
 | --- | --- | --- | --- |
 | R1 | Pages no se construye tras el push del flujo; no se ha probado que la petición por API valga con `GITHUB_TOKEN` | La publicación no se ve | El flujo falla de forma visible si la petición da error; alternativa documentada: pedirla el usuario con `gh`. El primer cambio de origen ya construye |
-| R2 | La caché HTTP de Pages dura 10 minutos y no se puede configurar | Quien abrió una página menos de 10 minutos antes puede ver su HTML anterior | Se acepta como límite del alojamiento; los datos se piden con `no-cache`. Es ajeno al service worker |
+| R2 | La caché HTTP de Pages dura 10 minutos y no se puede configurar | Quien abrió una página menos de 10 minutos antes puede ver su HTML anterior | Aceptado por el usuario el 2026-12-30 como límite del alojamiento; los datos se piden con `no-cache`. Es ajeno al service worker |
 | R3 | El paquete inicial supera 500 kB | La build falla | Pasos diferidos, puerta en 1a; subir el límite lo decide el usuario |
 | R4 | Un service worker defectuoso queda en los navegadores | Difícil de retirar | Publicar sin `ngsw.json` lo desactiva; `safety-worker.js` va en la build. Pruebas de 1b |
 | R5 | Con cobertura muy mala la navegación espera a la red, sin límite de tiempo | Apertura lenta | La app antigua hace lo mismo; sin red, el fallo es inmediato |
@@ -221,7 +221,7 @@ Las tres entregas de la spec no caben cada una en 400 líneas y 12 ficheros. Se 
 | R8 | En iPhone, Safari no dice si la app ya está instalada | Siguen saliendo los pasos en la pestaña | Aceptado; dentro de la app no salen |
 | R9 | Los tests actuales cambian al haber service worker | Fallos intermitentes | Bloqueado por defecto; comprobar que el bloqueo no añade errores de consola |
 
-**Decisiones abiertas:** ninguna que cambie lo que se construye. AC7 se cumple sin aviso ni recarga, con el límite de R2.
+**Decisiones abiertas:** ninguna. AC7 se cumple sin aviso ni recarga, con el límite de R2, que el usuario ha aceptado.
 
 **Privacidad y seguridad:** no se envían datos del usuario. Permiso de escritura solo en el trabajo `publish`. Las cachés solo guardan ficheros públicos.
 
@@ -236,7 +236,7 @@ Una tarea por entrega de §6, en serie. Cada done-check se ejecuta desde la raí
 | T002 |  | 1b: traer contenido nuevo con conexión y probar actualización y relevo de `old/` | `npx ng test --watch=false --include='**/fresh-data.interceptor.spec.ts'` (AC7); e2e `e2e/pwa-update.spec.ts` (AC5, AC6, AC7); `npm run check:fast` en verde | T001 | AC5, AC6, AC7 | 1 |
 | T003 |  | 2a: crear `InstallService` y crearlo en el arranque | `npx ng test --watch=false --include='**/install.service.spec.ts'` (AC8, AC9, AC10); `npm run check:fast` en verde | T002 | AC8, AC9, AC10 | 1 |
 | T004 |  | 2b: añadir el botón «Instalar» y la ventana de pasos de iPhone | e2e `e2e/install.spec.ts` (AC8, AC9, AC10); `npx ng build && npx playwright test --project=a11y e2e/install.a11y.spec.ts`; `npm run check:i18n` y `npm run check:fast` en verde | T003 | AC8, AC9, AC10 | 1 |
-| T005 |  | 3: preparar la build publicable y el flujo de publicación por etiqueta | `node --test tools/prepare-release.test.mjs tools/publish-workflow.test.mjs` (AC11-AC14); e2e `e2e/pwa-routes.spec.ts` (AC11); `npm run build:site` deja `404.html`, `.nojekyll` y `CNAME`; `npm run check:fast` en verde; `CONTRIBUTING.md` recoge los cinco pasos del usuario de §6 | T004 | AC11, AC12, AC13, AC14 | 2 |
+| T005 |  | 3: preparar la build publicable y el flujo de publicación por etiqueta | `node --test tools/prepare-release.test.mjs tools/publish-workflow.test.mjs` (AC11-AC14), que falla si el checkout de `verify` no lleva `fetch-depth: 0`; `npm run build:site` deja `404.html`, `.nojekyll` y `CNAME`; después, sin otro `ng build`, `npx playwright test --project=e2e e2e/pwa-routes.spec.ts` (AC11); `npm run check:fast` en verde; `CONTRIBUTING.md` recoge los cinco pasos del usuario de §6 y que no se empiezan hasta aprobar la paridad (§1.16) | T004 | AC11, AC12, AC13, AC14 | 2 |
 | T006 |  | Cierre, en la fase `verify`, sin `developer` | `npm run check`, `npm run check:traceability` y `npm run check:perf` (móvil) en verde; veredicto en `verifications/` con lo no ejecutado de §5 | T005 | AC1-AC15 | — |
 
 **T001 — Interfaces**
@@ -254,14 +254,15 @@ Una tarea por entrega de §6, en serie. Cada done-check se ejecuta desde la raí
 - Produce: `InstallService.mode` (signal de solo lectura `'none' | 'prompt' | 'steps'`) e `install()`, con las reglas de §3.
 
 **T004 — Interfaces**
-- Ficheros: `src/app/shell/install-action/` y `src/app/shell/install-steps/` (ts, html, scss), `src/app/core/i18n/es.json` y `en.json`, la plantilla del panel «Más» de la cabecera, `e2e/install.spec.ts`, `e2e/install.a11y.spec.ts`.
+- Ficheros: `src/app/shell/install-action/` y `src/app/shell/install-steps/` (ts, html, scss), `src/app/core/i18n/es.json` y `en.json`, `src/app/shell/site-header/site-header.html` y `site-header.ts` (panel «Más»), `e2e/install.spec.ts`, `e2e/install.a11y.spec.ts`. Son 12 con los dos scss; un scss solo se crea si hace falta.
 - Consume: `InstallService.mode` e `install()` de T003; `app-form-modal`; `@defer` como en §10.12 de `arquitectura.md`.
 - Produce: `app-install-action`; claves `common.install.*`.
 
 **T005 — Interfaces**
 - Ficheros: `tools/prepare-release.mjs` y su test, `.github/workflows/publish.yml`, `tools/publish-workflow.test.mjs`, `package.json` (`build:site`), `e2e/pwa-routes.spec.ts`, `CONTRIBUTING.md`.
 - Consume: `createPreviewServer` de T001; `tools/check-release.mjs` mediante `check:release`; la acción `.github/actions/chromium` existente.
-- Produce: los contratos `prepare-release` y `publish.yml` de §3. No se ejecuta ninguna publicación.
+- Produce: los contratos `prepare-release` y `publish.yml` de §3, con `fetch-depth: 0` en el checkout de `verify` y su comprobación en `tools/publish-workflow.test.mjs`. No se ejecuta ninguna publicación.
+- `npm run check:e2e` ejecuta solo `ng build`, que no crea `404.html`: `e2e/pwa-routes.spec.ts` prepara la build con la función exportada de `prepare-release` sobre una copia temporal de `dist` y sirve esa copia.
 - Los flujos de `.github/` usan los finales de línea que ya tengan los existentes.
 
 ## Review Workload Forecast
@@ -269,8 +270,8 @@ Una tarea por entrega de §6, en serie. Cada done-check se ejecuta desde la raí
 | Dimensión | Previsión | Por qué |
 | --- | --- | --- |
 | Líneas cambiadas | unas 1.500: T001 330, T002 320, T003 190, T004 330, T005 340 | Estimación de §6, sin iconos, `package-lock.json` ni documentación |
-| Ficheros por tarea | 12, 5, 3, 11, 7 | Cada tarea cabe en 400 líneas y 12 ficheros |
+| Ficheros por tarea | 12, 5, 3, 12, 7 | Cada tarea cabe en 400 líneas y 12 ficheros |
 | Riesgo | máximo tier 2 (T005, toca CI); el resto tier 1 | `rsc risk`: T005 pide tres revisores y aprobación humana |
 | Entrega | una rama, revisión por tarea | El total supera el presupuesto; una PR por entrega si el usuario lo quiere |
 
-El presupuesto de T001 va justo (12 ficheros): si hace falta otro, avisar antes de la revisión.
+El presupuesto de T001 y T004 va justo (12 ficheros): si hace falta otro, avisar antes de la revisión.
