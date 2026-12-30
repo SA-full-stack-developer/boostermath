@@ -1,7 +1,7 @@
 <a class="app__skip" [attr.href]="currentUrl()" (click)="skipToContent($event)">{{
   'common.skipToContent' | translate
 }}</a>
-<app-site-header (toolsRequested)="isToolsOpen.set(true)" />
+<app-site-header />
 <div class="app__notices" role="status">
   @if (languageService.hasLoadFailed()) {
     <p class="notice app__notice">
@@ -36,18 +36,20 @@
     </p>
   }
   @if (catalog.isLoading()) {
-    <p class="app__loading">{{ 'common.loading' | translate }}</p>
+    <div class="app__loading">
+      <app-rings class="app__rings" />
+      <p class="app__loading-text">{{ 'common.loading' | translate }}</p>
+    </div>
   }
 </div>
 <router-outlet />
 <app-site-footer />
-@defer (when isToolsOpen(); prefetch on idle) {
-  @if (isToolsOpen()) {
-    <app-tools-panel (closed)="isToolsOpen.set(false)" />
+<app-scroll-arrows />
+<div class="app__toast" role="status">
+  @if (announcer.notice(); as notice) {
+    <p class="notice notice--success app__toast-text">
+      <app-rings class="app__toast-rings" variant="lock" />{{ notice }}
+    </p>
   }
-} @error {
-  @if (isToolsOpen()) {
-    <app-load-error-dialog (closed)="isToolsOpen.set(false)" />
-  }
-}
+</div>
 <div class="app__announcer" role="status">{{ announcer.message() }}</div>

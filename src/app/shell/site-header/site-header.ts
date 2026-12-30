@@ -1,6 +1,5 @@
-import { Component, computed, inject, output } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { LanguageService } from '@core/i18n/language.service';
 import { translateKey } from '@core/i18n/translate-key';
 import { Mark, MARK_VIEWS } from '@core/data/product/marks';
@@ -19,6 +18,7 @@ const SECTIONS = [
   { path: 'calendar', icon: 'calendar', key: 'calendar.page.title' },
   { path: 'news', icon: 'newspaper', key: 'news.page.title' },
   { path: 'data', icon: 'database', key: 'data.page.title' },
+  { path: 'tools', icon: 'wrench', key: 'common.tools' },
 ] as const satisfies readonly { path: string; icon: IconName; key: string }[];
 
 @Component({
@@ -28,8 +28,6 @@ const SECTIONS = [
   styleUrl: './site-header.scss',
 })
 export class SiteHeader {
-  readonly toolsRequested = output();
-
   private readonly _language = inject(LanguageService);
 
   protected readonly marks = computed(() =>
@@ -47,25 +45,10 @@ export class SiteHeader {
     })),
   );
 
-  private readonly _catalog = inject(CatalogStore);
   private readonly _router = inject(Router);
-  private readonly _segments = computed(() => {
-    const url = this._router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? '/';
-    return this._router.parseUrl(url).root.children['primary']?.segments.map(({ path }) => path);
-  });
-
   readonly section = computed(() => {
-    const first = this._segments()?.[0];
-    if (first === 'juegos') return 'games';
+    const url = this._router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? '/';
+    const first = this._router.parseUrl(url).root.children['primary']?.segments[0]?.path;
     return SECTIONS.some(({ path }) => path === first) ? 'more' : null;
-  });
-
-  readonly gameTab = computed(() => {
-    const games = this._catalog.games();
-    if (games.length === 1) return { kind: 'link', game: games[0] } as const;
-    if (!games.length && !this._catalog.isLoading()) return null;
-    const [first, id] = this._segments() ?? [];
-    const current = first === 'juegos' ? games.find((game) => game.id === id) : undefined;
-    return { kind: 'panel', games, current } as const;
   });
 }

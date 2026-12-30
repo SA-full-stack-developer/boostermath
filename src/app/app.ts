@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { LanguageService } from '@core/i18n/language.service';
@@ -8,14 +8,14 @@ import { ThemeService } from '@core/theme/theme.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { PageFocus } from '@shared/services/page-focus/page-focus';
-import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
-import { ToolsPanel } from './features/tools/tools-panel/tools-panel';
+import { Rings } from '@shared/ui/rings/rings';
+import { ScrollArrows } from './shell/scroll-arrows/scroll-arrows';
 import { SiteFooter } from './shell/site-footer/site-footer';
 import { SiteHeader } from './shell/site-header/site-header';
 
 @Component({
   selector: 'app-root',
-  imports: [LoadErrorDialog, RouterOutlet, SiteFooter, SiteHeader, ToolsPanel, TranslatePipe],
+  imports: [Rings, RouterOutlet, ScrollArrows, SiteFooter, SiteHeader, TranslatePipe],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -32,8 +32,6 @@ export class App {
   protected readonly currentUrl = computed(
     () => this._router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? '/',
   );
-
-  protected readonly isToolsOpen = signal(false);
 
   constructor() {
     this._pageFocus.watchNavigation();

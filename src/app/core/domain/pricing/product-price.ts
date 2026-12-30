@@ -88,6 +88,7 @@ export function priceFacts(
     perPack: perPackOf(best),
     pvpPerPack: perPackOf(evaluate(pvp)),
     pvp,
-    isIdeal: best !== null && 'verdict' in best && best.verdict === 'ok',
+    verdict: best && verdictOf(best),
+    isIdeal: best !== null && verdictOf(best) === 'ok',
   };
 }

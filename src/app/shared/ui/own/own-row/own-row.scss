@@ -31,7 +31,9 @@
 }
 
 .own-row__action {
-  @include mixins.round-button;
+  @include mixins.flex($align: center, $justify: center);
 
   flex: none;
+  min-width: var(--control-height);
+  padding: 0;
 }

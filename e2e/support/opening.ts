@@ -13,7 +13,7 @@ export const cancelButton = (page: Page) =>
   openingDialog(page).getByRole('button', { name: /^(Cancelar|Cancel)$/ });
 
 export const motionButton = (page: Page) =>
-  page.getByRole('button', { name: /^(Sin animaciones|No animations)$/ });
+  page.getByRole('button', { name: /^(Animaciones|Animations)$/ });
 
 export const openPack = async (page: Page, link: Locator) => {
   await link.click();

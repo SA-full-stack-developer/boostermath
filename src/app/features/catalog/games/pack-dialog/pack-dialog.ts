@@ -8,6 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Rings } from '@shared/ui/rings/rings';
 import { PackOpening } from '../../shared/pack-opening';
 import { PackArt } from '../pack-art/pack-art';
 import { CUT_LINE, cutCoverage, isCut, isTap } from '../pack-cut';
@@ -16,7 +17,7 @@ const percent = (fraction: number) => `${Math.round(fraction * 100)}%`;
 
 @Component({
   selector: 'app-pack-dialog',
-  imports: [PackArt, TranslatePipe],
+  imports: [PackArt, Rings, TranslatePipe],
   templateUrl: './pack-dialog.html',
   styleUrl: './pack-dialog.scss',
   host: {

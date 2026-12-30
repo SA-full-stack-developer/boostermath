@@ -8,7 +8,7 @@ import { DESKTOP_QUERY, NavPanel } from './nav-panel';
 @Component({
   imports: [NavPanel],
   template: `
-    <app-nav-panel label="Juegos" icon="square-plus" panelId="panel-games">
+    <app-nav-panel label="Juegos" icon="cards" panelId="panel-games">
       <a href="/juegos/pokemon">Pokémon</a>
     </app-nav-panel>
   `,
@@ -65,6 +65,23 @@ describe('NavPanel', () => {
     query.dispatchEvent(new Event('change'));
     await fixture.whenStable();
     expect(HTMLDialogElement.prototype.close).toHaveBeenCalledOnce();
+    expect(tab.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('closes on a press that starts and ends on the veil, not on a drag from its content', async () => {
+    const { fixture, tab } = await render();
+    const element = fixture.nativeElement as HTMLElement;
+    const dialog = element.querySelector('dialog') as HTMLDialogElement;
+    const press = (target: Element) =>
+      target.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+    tab.click();
+    press(dialog.querySelector('h2') as Element);
+    dialog.click();
+    await fixture.whenStable();
+    expect(tab.getAttribute('aria-expanded')).toBe('true');
+    press(dialog);
+    dialog.click();
+    await fixture.whenStable();
     expect(tab.getAttribute('aria-expanded')).toBe('false');
   });
 });

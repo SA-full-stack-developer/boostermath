@@ -124,7 +124,6 @@ interface Watched {
 const PAGES = [
   { path: '/', title: 'BoosterMath: real price per TCG booster', spanish: '' },
   { path: '/faq/', title: 'Frequently asked questions about BoosterMath', spanish: '' },
-  { path: '/juegos/pokemon', title: /: price per booster \| BoosterMath$/, spanish: '' },
   { path: '/calendar', title: 'Calendar | BoosterMath', spanish: 'Calendario' },
 ];
 const watch = (page: Page, spanish: string) =>
@@ -171,7 +170,7 @@ test.describe('IB-4 opening with English stored', () => {
       await page.goto(path);
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await expect(page).toHaveTitle(title);
-      await expect(mainNav(page).getByRole('link', { name: 'Games' })).toBeVisible();
+      await expect(mainNav(page).getByRole('link', { name: 'Favorites' })).toBeVisible();
       await page.waitForLoadState('networkidle');
       expect(await watched(page)).toEqual({
         langs: ['en'],
@@ -185,7 +184,7 @@ test.describe('IB-4 opening with English stored', () => {
       await saveLanguage(page, 'es');
       await page.goto(path);
       await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-      await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).toBeVisible();
+      await expect(mainNav(page).getByRole('link', { name: 'Favoritos' })).toBeVisible();
       await page.waitForLoadState('networkidle');
       expect(requests).toEqual([]);
     });
@@ -203,7 +202,7 @@ test.describe('IB-15 English that does not answer', () => {
       await page.goto(path, { waitUntil: 'commit' });
       await expect(page.getByText(NOTICE.es)).toBeVisible({ timeout: 10_000 });
       await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-      await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).toBeVisible();
+      await expect(mainNav(page).getByRole('link', { name: 'Favoritos' })).toBeVisible();
       const theme = page.getByRole('banner').getByRole('button', { name: 'Tema oscuro' });
       await theme.click();
       await expect(theme).toHaveAttribute('aria-pressed', 'false');
@@ -212,7 +211,7 @@ test.describe('IB-15 English that does not answer', () => {
       await page.unrouteAll({ behavior: 'ignoreErrors' });
       await page.reload();
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-      await expect(mainNav(page).getByRole('link', { name: 'Games' })).toBeVisible();
+      await expect(mainNav(page).getByRole('link', { name: 'Favorites' })).toBeVisible();
       await expect(page.getByText(NOTICE.es)).toBeHidden();
     });
   }

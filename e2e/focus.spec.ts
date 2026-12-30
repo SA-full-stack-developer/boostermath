@@ -11,7 +11,8 @@ import {
   test,
 } from './support/backup';
 import { button, dialog, heading } from './support/own-list';
-import { mainNav, navLink, panel } from './support/nav';
+import { mainNav, navLink, morePanel } from './support/nav';
+import { chosenGame } from './support/home';
 import { cardDialog } from './support/card';
 
 const LIBRARY = {
@@ -51,7 +52,8 @@ const confirm = async (page: Page, opener: Locator, name: string) => {
 };
 const create = async (page: Page, opener: string, name: string) => {
   await press(page, button(page, opener));
-  await expect(dialog(page).getByRole('textbox', { name: 'Nombre' })).toBeFocused();
+  await expect(dialog(page).locator(':focus')).toHaveCount(1);
+  await dialog(page).getByRole('textbox', { name: 'Nombre' }).focus();
   await page.keyboard.type(name);
   await page.keyboard.press('Enter');
   await expect(dialog(page)).toHaveCount(0);
@@ -66,8 +68,8 @@ test('AC1 leaves the focus on the new page after creating a game and an expansio
 }) => {
   await open(page, '/');
   await create(page, 'Nuevo juego', 'Lorcana');
-  await expect(heading(page)).toHaveText('⚡Lorcana');
-  await expect(heading(page)).toBeFocused();
+  await expect(chosenGame(page)).toContainText('Lorcana');
+  await expect(button(page, 'Nuevo juego')).toBeFocused();
   await create(page, 'Nueva expansión', 'Primer capítulo');
   await expect(heading(page)).toHaveText('Primer capítulo');
   await expect(heading(page)).toBeFocused();
@@ -78,8 +80,8 @@ test('AC2 leaves the focus on the title after deleting an own expansion and game
 }) => {
   await openSeeded(page, '/juegos/mio/propia/', { [LIBRARY_KEY]: LIBRARY });
   await confirm(page, button(page, 'Borrar expansión'), 'Borrar');
-  await expect(page).toHaveURL(/\/juegos\/mio\/?$/);
-  await expect(heading(page)).toHaveText('🔥Mi juego');
+  await expect(page).toHaveURL('/');
+  await expect(chosenGame(page)).toContainText('Mi juego');
   await expect(heading(page)).toBeFocused();
   await confirm(page, button(page, 'Borrar juego'), 'Borrar');
   await expect(page).toHaveURL((url) => url.pathname === '/');
@@ -88,7 +90,7 @@ test('AC2 leaves the focus on the title after deleting an own expansion and game
 });
 
 const closings = [
-  { name: 'the expansion form', path: '/juegos/pokemon/', opener: 'Nueva expansión' },
+  { name: 'the expansion form', path: '/?juego=pokemon', opener: 'Nueva expansión' },
   { name: 'the product form', path: CATALOG_PAGE, opener: 'Añadir producto' },
 ];
 
@@ -108,22 +110,16 @@ for (const { name, path, opener } of closings) {
   });
 }
 
-test('AC3 gives the focus back to More when the tools panel closes', async ({ page }) => {
+test('AC3 leaves the focus on the title of the tools page opened from More', async ({ page }) => {
   await open(page, '/');
-  const more = mainNav(page).getByRole('button', { name: 'Más' });
-  for (const close of ['Escape', 'Cerrar']) {
-    await press(page, more);
-    await press(page, panel(page, 'Más').getByRole('button', { name: 'Herramientas' }));
-    await expect(dialog(page)).toBeVisible();
-    if (close === 'Escape') await page.keyboard.press('Escape');
-    else await press(page, button(page, close));
-    await expect(dialog(page)).toHaveCount(0);
-    await expect(more).toBeFocused();
-  }
+  await press(page, mainNav(page).getByRole('button', { name: 'Más' }));
+  await press(page, morePanel(page).getByRole('link', { name: 'Herramientas' }));
+  await expect(page).toHaveURL(/\/tools$/);
+  await expect(heading(page)).toBeFocused();
 });
 
 test('AC3 gives the focus back when a confirmation closes with Escape', async ({ page }) => {
-  await openSeeded(page, '/juegos/mio/', { [LIBRARY_KEY]: LIBRARY });
+  await openSeeded(page, '/?juego=mio', { [LIBRARY_KEY]: LIBRARY });
   const source = button(page, 'Borrar juego');
   await press(page, source);
   await expect(dialog(page)).toBeVisible();

@@ -1,27 +1,54 @@
-<fieldset class="image-field">
-  <legend class="image-field__legend">{{ label() }}</legend>
-  @if (value()) {
+<fieldset class="image-field" [class.image-field--hero]="isHero()">
+  <legend
+    class="image-field__legend"
+    [class.image-field__legend--hidden]="isHero() || isLegendHidden()"
+  >
+    {{ label() }}
+  </legend>
+  @if (isHero()) {
+    <div class="image-field__stage">
+      @if (sources().some(isPresent)) {
+        <app-picture class="image-field__logo" [sources]="sources()" />
+      }
+      <div class="image-field__actions">
+        <button
+          type="button"
+          class="button image-field__toggle"
+          [attr.aria-expanded]="isPanelShown()"
+          (click)="isOpen.set(!isOpen())"
+        >
+          {{ value() ? ('common.image.change' | translate) : ('common.image.add' | translate) }}
+        </button>
+        <ng-container [ngTemplateOutlet]="removal" />
+      </div>
+    </div>
+  } @else if (value()) {
     <app-picture class="image-field__preview" [sources]="[value()]" />
   }
-  <label class="image-field__link">
-    {{ 'common.image.link' | translate }}
-    <input
-      #linkInput
-      class="image-field__input"
-      type="url"
-      inputmode="url"
-      autocomplete="off"
-      [name]="name()"
-      [value]="link()"
-      [disabled]="isReading()"
-      [attr.aria-required]="required()"
-      [attr.aria-invalid]="isFlagged()"
-      [attr.aria-describedby]="isFlagged() ? errorId() : null"
-      (input)="write(linkInput.value)"
-      (blur)="touch.emit()"
-    />
-  </label>
-  <div class="form-actions">
+  <div
+    class="image-field__row"
+    data-testid="image-link-row"
+    [class.image-field__row--closed]="!isPanelShown()"
+  >
+    <label class="image-field__link">
+      <span class="image-field__label">{{ 'common.image.link' | translate }}</span>
+      <input
+        #linkInput
+        placeholder=" "
+        class="image-field__input"
+        type="url"
+        inputmode="url"
+        autocomplete="off"
+        [name]="name()"
+        [value]="link()"
+        [disabled]="isReading()"
+        [attr.aria-required]="required()"
+        [attr.aria-invalid]="isFlagged()"
+        [attr.aria-describedby]="isFlagged() ? errorId() : null"
+        (input)="write(linkInput.value)"
+        (blur)="touch.emit()"
+      />
+    </label>
     <input
       #picker
       class="image-field__picker"
@@ -34,16 +61,31 @@
     <button type="button" class="button" [disabled]="isReading()" (click)="picker.click()">
       {{ 'common.image.upload' | translate }}
     </button>
-    @if (value()) {
-      <button type="button" class="button" [disabled]="isReading()" (click)="remove()">
-        {{ 'common.image.remove' | translate }}
-      </button>
+    @if (!isHero()) {
+      <ng-container [ngTemplateOutlet]="removal" />
     }
   </div>
   @if (isReading()) {
     <p class="image-field__note">{{ 'common.image.reading' | translate }}</p>
-  } @else if (isUploaded()) {
+  } @else if (isUploaded() && isPanelShown()) {
     <p class="image-field__note">{{ 'common.image.uploaded' | translate }}</p>
   }
-  <app-field-error [errorId]="errorId()" [messages]="shown()" />
+  <app-field-error
+    [class.image-field__error--empty]="!shown().length"
+    [errorId]="errorId()"
+    [messages]="shown()"
+  />
 </fieldset>
+<ng-template #removal>
+  @if (value()) {
+    <button
+      type="button"
+      class="button button--danger image-field__remove"
+      [disabled]="isReading()"
+      [attr.aria-label]="'common.image.remove' | translate"
+      (click)="remove()"
+    >
+      <app-icon name="trash-2" />
+    </button>
+  }
+</ng-template>

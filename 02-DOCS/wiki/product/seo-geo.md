@@ -6,7 +6,7 @@ tags:
   - prerender
   - json-ld
 estado: aprobada
-actualizado: 2026-12-14
+actualizado: 2026-12-30
 ---
 
 # SEO y GEO — BoosterMath
@@ -26,20 +26,11 @@ Que BoosterMath sea encontrable y citable:
 
 ## 2. Situación actual
 
-| Elemento | Estado | Riesgo |
-| --- | --- | --- |
-| `title` / `description` | Globales, sin variación por vista | Bajo CTR y canibalización |
-| URLs por vista | No existen | No hay nada que indexar por producto |
-| Contenido en HTML inicial | No; se pinta con JS | Bots sin JS ven poco |
-| Canonical | No | Duplicados |
-| `hreflang` / inglés | No | Sin alcance internacional |
-| Open Graph / Twitter | No | Malas previsualizaciones |
-| JSON-LD | No | Sin entidades comprensibles |
-| `sitemap.xml` / `robots.txt` | No | Descubrimiento débil |
-| `noindex` privado | No | Vistas privadas indexables |
-| Core Web Vitals | Sin medir | Riesgo de rendimiento |
+La base técnica está implementada: rutas prerenderizadas, `title` y `description` por página, canonical, Open Graph y Twitter, JSON-LD, `sitemap.xml`, `robots.txt` y `noindex` en las páginas que no son públicas. `npm run check:meta` y `npm run check:hydration` la vigilan.
 
-Detalle completo en [App actual](app-actual.md) §10.
+Pendiente: medir Core Web Vitals con datos de campo, Search Console y el contenido editorial (fase 2). No hay `hreflang`: el inglés comparte URL (ADR-029).
+
+El punto de partida (la web antigua sin metadatos por vista) está en [App actual](app-actual.md) §10.
 
 ## 3. Rutas y arquitectura de información
 
@@ -47,16 +38,19 @@ Detalle completo en [App actual](app-actual.md) §10.
 
 ```text
 /                              es · inicio
-/juegos/:game                  es · hub de juego
+/juegos/:game                  redirige a la portada, sin indexar (ADR-075)
 /juegos/:game/:expansion       es · ficha de expansión
-/calculadora                   es
 /glosario                      es
 /faq                           es
 /metodologia                   es
 /sobre                         es
+/aviso-legal                   es
+/privacidad                    es
+/cookies                       es
+/condiciones                   es
 ```
 
-`/calculadora` muestra la misma calculadora y conversor que el panel transversal de herramientas, con el mismo borrador (ADR-058).
+La calculadora y el conversor están en `/tools`, que no se indexa (ADR-076).
 
 ### 3.2 Privadas (`noindex`)
 
@@ -66,7 +60,9 @@ Detalle completo en [App actual](app-actual.md) §10.
 /obtained
 /calendar
 /news
-/settings
+/data
+/tools
+/**                            página no encontrada (404)
 ```
 
 No llevan `Disallow` en `robots.txt`: el bot tiene que poder leer el `noindex` (ADR-062).
@@ -77,6 +73,8 @@ No llevan `Disallow` en `robots.txt`: el bot tiene que poder leer el `noindex` (
 - Solo se indexa el español; el inglés comparte URL y se elige en el navegador (ADR-029).
 - Las vistas privadas no se enlazan desde el HTML público ni entran en el sitemap.
 - El contenido generado por el usuario nunca se prerenderiza ni se indexa.
+
+El aviso legal publica el nombre y el correo de contacto de quien es titular de la web.
 
 ## 4. Metadatos
 
@@ -127,9 +125,9 @@ Validación: Rich Results Test, Schema Markup Validator y test unitario del JSON
 - **Answer-first**: la respuesta principal en las primeras 40–200 palabras.
 - Un H1 por página; H2/H3 por subintención.
 - Entidades consistentes: BoosterMath, juegos, expansiones y monedas con el mismo nombre.
-- Fechas de actualización visibles.
+- Fechas de actualización visibles en la portada y en las páginas de texto; las fichas de expansión no la muestran (ADR-085).
 - Fuentes y metodología citadas; estadísticas verificables.
-- Enlaces internos descriptivos entre calculadora, juegos y glosario.
+- Enlaces internos descriptivos entre juegos y glosario.
 - Sin páginas thin, duplicadas o generadas en masa.
 
 ### 6.2 Bloques que un motor generativo puede citar
@@ -207,7 +205,7 @@ Medidas:
 | Fase | Entregable |
 | --- | --- |
 | 1 | Prerender, rutas, metadatos, canonical, JSON-LD, sitemap, robots, noindex, CWV |
-| 1 | Calculadora (`/calculadora`, ADR-058) y fichas de juego/expansión indexables |
+| 1 | Fichas de juego/expansión indexables |
 | 2 | Glosario, FAQ y metodología ampliados |
 | 2 | Guías y comparativas con intención de búsqueda |
 | 2 | Enlaces internos y actualización editorial |

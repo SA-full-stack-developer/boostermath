@@ -9,12 +9,12 @@
       <app-text-field [label]="'calendar.form.title' | translate" [formField]="entry.title" />
     </app-form-section>
     <app-form-section [heading]="'calendar.form.sectionLook' | translate">
-      <app-text-field
-        type="color"
-        [label]="'calendar.form.color' | translate"
-        [formField]="entry.color"
-      />
+      <app-color-field [label]="'calendar.form.color' | translate" [formField]="entry.color" />
     </app-form-section>
-    <app-form-actions [result]="outcome.result()" (cancelled)="closed.emit()" />
+    <app-form-actions
+      [hasRequiredNote]="true"
+      [result]="outcome.result()"
+      (cancelled)="closed.emit()"
+    />
   </form>
 </app-form-modal>

@@ -1,41 +1,37 @@
-<app-form-section [heading]="'catalog.edit.product.extras' | translate">
+<div class="extras-field">
+  @if (field().length) {
+    <p class="extras-field__hint">{{ 'catalog.edit.product.extrasHint' | translate }}</p>
+  }
   @for (extra of field(); track extra; let index = $index) {
     @let number = index + 1;
-    <app-form-section [heading]="'catalog.edit.product.extra' | translate: { number }">
-      <app-text-field
-        [label]="'catalog.edit.product.description' | translate: { number }"
-        [formField]="extra.description"
-      />
-      @for (value of extra.values; track value; let position = $index) {
-        @let params = { number, value: position + 1 };
-        <div class="extras-field__value">
-          <app-select-field
-            [label]="'catalog.edit.product.valueLanguage' | translate: params"
-            [emptyLabel]="'catalog.edit.product.anyLanguage' | translate"
-            [options]="languages"
-            [formField]="value.language"
-          />
-          <app-text-field
-            [label]="'catalog.edit.product.euros' | translate: params"
-            [formField]="value.euros"
-          />
-          <button type="button" class="button" (click)="removeValue(index, position)">
-            {{ 'catalog.edit.product.removeValue' | translate: params }}
-          </button>
-        </div>
-      }
-      <app-field-error [errorId]="null" [messages]="messagesOf(extra.values())" />
-      <div class="extras-field__actions">
-        <button #valueButton type="button" class="button" (click)="addValue(index)">
-          {{ 'catalog.edit.product.addValue' | translate: { number } }}
-        </button>
-        <button type="button" class="button" (click)="removeExtra(index)">
-          {{ 'catalog.edit.product.removeExtra' | translate: { number } }}
+    <app-form-section
+      class="extras-field__extra"
+      [heading]="'catalog.edit.product.extra' | translate: { number }"
+    >
+      <div class="extras-field__row">
+        <app-text-field
+          class="extras-field__description"
+          [label]="'catalog.edit.product.description' | translate"
+          [formField]="extra.description"
+        />
+        <app-text-field
+          class="extras-field__euros"
+          [label]="'catalog.edit.product.euros' | translate"
+          numeric="decimal"
+          [formField]="extra.euros"
+        />
+        <button
+          type="button"
+          class="button button--danger extras-field__remove"
+          [attr.aria-label]="'catalog.edit.product.removeExtra' | translate: { number }"
+          (click)="removeExtra(index)"
+        >
+          <app-icon name="trash-2" />
         </button>
       </div>
     </app-form-section>
   }
-  <button #addButton type="button" class="button" (click)="addExtra()">
+  <button #addButton type="button" class="button extras-field__add" (click)="addExtra()">
     {{ 'catalog.edit.product.addExtra' | translate }}
   </button>
-</app-form-section>
+</div>

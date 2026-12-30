@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-13
+actualizado: 2026-12-30
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -75,7 +75,7 @@ actualizado: 2026-12-13
 | ADR-055 | `core/data` por tema, no por tipo de fichero | aprobada |
 | ADR-056 | `jscpd` comprueba el código repetido (`check:dup`) | aprobada |
 | ADR-057 | Tipos de cambio únicos y unión de los ya editados | aprobada |
-| ADR-058 | Herramientas en un panel transversal; `/calculadora` publicada después | aprobada; cambiada 2026-12-14 |
+| ADR-058 | Herramientas en un panel transversal; `/calculadora` publicada después | sustituida por ADR-076 |
 | ADR-059 | Copiar y mover un producto en una sola escritura de varias claves | aprobada |
 | ADR-060 | Importar combina en vez de reemplazar | aprobada |
 | ADR-061 | Foco al cambiar de página y anuncios propios, sin CDK | aprobada |
@@ -92,6 +92,19 @@ actualizado: 2026-12-13
 | ADR-072 | Listas propias: formulario en la ventana de 5a, cabecera y fila compartidas y plegado con `<details>` | aceptada |
 | ADR-073 | Índice de página con las anclas del router, id del título en español y foco en el encabezado | aprobada |
 | ADR-074 | Inglés y migración antigua fuera del paquete inicial, cargados solo cuando hacen falta | aprobada |
+| ADR-075 | La portada sustituye a la página de juego y a la pestaña «Juegos» | aprobada |
+| ADR-076 | Herramientas es la página `/tools`; se retiran el panel y `/calculadora` | aprobada |
+| ADR-077 | Las animaciones están siempre activas; «Sin animaciones» solo afecta al sobre y al reparto | aprobada |
+| ADR-078 | Anillos vectoriales `app-rings` como recurso de la identidad y página 404 | aprobada |
+| ADR-079 | Imágenes propias de producto y logos de expansión servidos desde el proyecto | aprobada |
+| ADR-080 | La carta de producto gira desde una esquina doblada y la propia carta es el formulario de alta y edición | aprobada |
+| ADR-081 | Las ventanas se cierran al pulsar fuera y bloquean el desplazamiento del fondo | aprobada |
+| ADR-082 | Filtros en un panel lateral con botón flotante | aprobada |
+| ADR-083 | Los hallazgos se ordenan por precio en la ventana y por disponibilidad en la carta | aprobada |
+| ADR-084 | Formularios con etiqueta flotante, obligatorios con asterisco y campos numéricos cerrados | aprobada |
+| ADR-085 | Las páginas de expansión no muestran enlace de vuelta, fecha de actualización ni fecha del cambio | aprobada |
+| ADR-086 | Las expansiones del catálogo no se editan y las fechas de salida son opcionales | aprobada |
+| ADR-087 | Los controles compactos piden 24 px de objetivo táctil, no 44 | aprobada |
 
 ---
 
@@ -1315,6 +1328,181 @@ actualizado: 2026-12-13
 
 ---
 
+## ADR-075 — La portada sustituye a la página de juego y a la pestaña «Juegos»
+
+**Estado:** aprobada (2026-12-23, decisión del usuario). Cambia de ADR-065 el panel de juegos y de ADR-067 que la página de juego conviva con la portada.
+
+**Contexto:** la portada ya elige juego y muestra sus sobres y acciones; `/juegos/:game` y la pestaña «Juegos» repetían lo mismo. La app nueva no está publicada, así que no hay posicionamiento que perder.
+
+**Decisión:**
+- `/juegos/:game` redirige a `/?juego=<id>` (`gameRedirect`). El juego elegido es el del historial y, si no hay, el de la dirección. Un juego desconocido sigue dando «no encontrada».
+- El build estático publica en `juegos/<id>/index.html` una página de redirección (`meta refresh`) por cada juego del catálogo, así que la dirección no da 404. `check:meta` lo comprueba.
+- Las páginas de expansión no cambian de dirección. Su «volver» lleva a `/` con el juego en el estado del historial, y sus migas son portada y expansión.
+- El sitemap y los datos estructurados dejan de incluir páginas de juego.
+- La portada no muestra fecha, introducción ni enlace al método en ninguna anchura; la fecha y la introducción siguen ocultas en el HTML porque `check:meta` las exige. El veredicto y los límites están en el pie.
+
+**Consecuencias:** un juego propio ya no tiene página `noindex`: se ve en la portada. Sin JavaScript la portada solo muestra los sobres del primer juego (hoy el catálogo tiene uno). Un juego del catálogo oculto, al abrir su dirección publicada, lleva a la portada con otro juego.
+
+**Alternativas:** mantener la página con `noindex` (dos sitios para lo mismo); quitar la ruta sin redirección (404 en direcciones ya conocidas).
+
+---
+
+## ADR-076 — Herramientas es la página `/tools`; se retiran el panel y `/calculadora`
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`. Sustituye a ADR-058.
+
+**Contexto:** las herramientas eran un panel sobre la página y, aparte, la página pública `/calculadora` repetía la misma calculadora. El usuario pide una página como las demás y da por sobrante `/calculadora`.
+
+**Decisión:** la ruta `/tools` carga `features/tools/tools-page`, se enlaza desde el menú «Más», se pinta en el cliente y no se indexa. `/calculadora` y el panel desaparecen. Los tipos de cambio se editan siempre en `/tools`, en un bloque visible, sin plegar. La calculadora arranca con 1 sobre y 6 euros.
+
+**Consecuencias:** no queda ninguna página pública indexable con la calculadora, que era la primera prioridad de SEO de la fase 1. La dirección `/calculadora` deja de existir, sin redirección.
+
+**Alternativas:** mantener `/calculadora` como versión pública (descartada por el usuario); publicar `/tools` indexable.
+
+---
+
+## ADR-077 — Las animaciones están siempre activas; «Sin animaciones» solo afecta al sobre y al reparto
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`. Cambia ADR-070.
+
+**Contexto:** Al añadir los anillos animados, el usuario pide que no se detengan aunque se elija «Sin animaciones», y que ese ajuste afecte de momento solo a la apertura del sobre y a la colocación de las cartas.
+
+**Decisión:** El ajuste «Sin animaciones» (`boostermath.v2.motion`), y con él la preferencia del sistema de reducir movimiento que lee `MotionService`, solo desactiva la apertura del sobre y el reparto de cartas. Los anillos y el resto de adornos no la consultan.
+
+**Consecuencias:** Quien pide reducir el movimiento sigue viendo anillos en bucle, algo que WCAG 2.2 (criterio 2.2.2) pide poder pausar. Se revisa si el ajuste debe volver a cubrirlos.
+
+**Alternativas:** Detener también los anillos (descartada por el usuario).
+
+---
+
+## ADR-078 — Anillos vectoriales `app-rings` como recurso de la identidad y página 404
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`.
+
+**Contexto:** El usuario quiere que los círculos del sobre sirvan como indicador de carga y como elemento de diseño, y falta una página 404.
+
+**Decisión:** `shared/ui/rings` dibuja los anillos en SVG con variantes. Se usan en la carga inicial, el aviso de «Obtenido», la cabecera de expansión (`gear`, centrada sobre el verde de los botones), los estados vacíos (`radar` con la mascota), el pulso del precio de compra (`pulse`, cada vez que cambia dentro del margen), la apertura del sobre (`boot`) y la página 404 (`features/not-found`, ruta `**`, sin indexar).
+
+**Consecuencias:** Sin dependencias ni imágenes nuevas. La variante `mini` queda disponible sin uso.
+
+**Alternativas:** Imágenes rasterizadas de los anillos; una librería de animación.
+
+---
+
+## ADR-079 — Imágenes propias de producto y logos de expansión servidos desde el proyecto
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`.
+
+**Contexto:** Las imágenes de producto eran altas, de calidad desigual y no representaban las variantes. El usuario pide una imagen mejor por producto y los logos en los dos idiomas.
+
+**Decisión:** Cada producto del catálogo usa una imagen 4:3 en `public/assets/productos/<expansión>/`; los logos de expansión en español e inglés viven en `public/assets/expansiones/` en WebP. El nombre de cada expansión incluye el código asiático y el europeo.
+
+**Consecuencias:** El repositorio crece en imágenes; una expansión nueva necesita preparar las suyas. Los códigos europeos de Flowing Fists y 30 aniversario están pendientes de confirmar.
+
+**Alternativas:** Enlazar imágenes externas (rompe sin red y depende de terceros).
+
+---
+
+## ADR-080 — La carta de producto gira desde una esquina doblada y la propia carta es el formulario de alta y edición
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`. Cambia ADR-066 y ADR-071.
+
+**Contexto:** El botón de girar no convencía, el reverso estaba desordenado y la ventana de nuevo producto era poco usable.
+
+**Decisión:** La carta se gira desde la esquina doblada, sin volteo en 3D. Las acciones son botones de icono bajo el título, el título ocupa una línea y el precio en tienda es un campo corto. Los extras tienen un único valor para todos los idiomas, desaparece «origen del PVP», la imagen se puede cambiar y la ventana de producto se edita sobre una carta.
+
+**Consecuencias:** El descuento de extras pasa a un icono del frontal. Los datos guardados con valores de extra por idioma conservan el formato.
+
+**Título de la carta:** el nombre va en una sola línea con letra adaptable (mínimo 9 px). Por debajo de 480 px de ventana o de 13rem de carta pasa a dos líneas. Desde 1280 px, los nombres muy largos (29 de 342) terminan en puntos suspensivos, con el nombre completo al pasar el ratón.
+
+**Alternativas:** Volteo en 3D (descartado por el usuario); mantener el formulario en lista.
+
+---
+
+## ADR-081 — Las ventanas se cierran al pulsar fuera y bloquean el desplazamiento del fondo
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`.
+
+**Contexto:** El usuario pide cerrar cualquier ventana pulsando fuera y que el fondo no se desplace mientras está abierta.
+
+**Decisión:** La ventana se cierra cuando la pulsación empieza y termina fuera de su caja; `html:has(dialog:modal)` oculta el desplazamiento del fondo. El botón de cerrar usa el diseño D.
+
+**Consecuencias:** Un formulario a medio escribir puede cerrarse al pulsar fuera.
+
+**Alternativas:** Cerrar solo con el botón y con Escape.
+
+---
+
+## ADR-082 — Filtros en un panel lateral con botón flotante
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`.
+
+**Contexto:** La barra de filtros ocupaba demasiado y faltaban filtros, como el de precio.
+
+**Decisión:** Un botón flotante de icono abre `shared/ui/filter-panel` desde el lateral, con las opciones como etiquetas pequeñas y un rango de precio (`shared/ui/range-filter`). La búsqueda y el orden quedan fuera.
+
+**Consecuencias:** Los filtros activos no se ven hasta abrir el panel.
+
+**Alternativas:** Las opciones B y C mostradas al usuario.
+
+---
+
+## ADR-083 — Los hallazgos se ordenan por precio en la ventana y por disponibilidad en la carta
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`.
+
+**Contexto:** El usuario quiere que la lista no se reordene al marcar un hallazgo como no disponible, y ver primero en la carta los disponibles.
+
+**Decisión:** La ventana ordena de más barato a más caro, estén o no disponibles, con una línea «Disponible» o «No disponible». El reverso de la carta muestra primero los disponibles. Sin hallazgos, «Añadir hallazgo» abre directamente el formulario.
+
+**Consecuencias:** El orden de la ventana y el de la carta pueden diferir.
+
+**Alternativas:** Ordenar la ventana por disponibilidad.
+
+---
+
+## ADR-084 — Formularios con etiqueta flotante, obligatorios con asterisco y campos numéricos cerrados
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`.
+
+**Contexto:** Los mensajes de error ocupaban sitio, los campos numéricos admitían letras y el desplegable de expansiones era largo.
+
+**Decisión:** Etiqueta flotante con el asterisco delante y una nota «Campos obligatorios»; el error se marca en rojo en campo y etiqueta, y su texto queda solo para lectores de pantalla. La directiva `input[appNumericInput]` y la opción `numeric` de `app-text-field` impiden escribir texto. El desplegable de expansión tiene buscador propio y los colores se eligen con muestras redondas.
+
+**Consecuencias:** Quien ve la pantalla no lee el motivo del error. Sin dependencias nuevas.
+
+**Alternativas:** Mantener el texto de error visible; una librería de selector con búsqueda.
+
+---
+
+## ADR-085 — Las páginas de expansión no muestran enlace de vuelta, fecha de actualización ni fecha del cambio
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`.
+
+**Contexto:** El usuario pide quitar los enlaces de vuelta de toda la web y, en las expansiones, los textos de fecha de actualización y de referencia de los tipos de cambio, el nombre de la serie y la frase de resumen (número de productos y precio por sobre ideal y máximo).
+
+**Decisión:** Se retiran. La fecha de actualización sigue en la portada y en las páginas de información.
+
+**Consecuencias:** Las páginas de expansión ya no cumplen la fecha visible que pide el apartado de SEO; se vuelve a la portada desde la cabecera.
+
+**Alternativas:** Mantener la fecha en texto pequeño.
+
+---
+
+## ADR-086 — Las expansiones del catálogo no se editan y las fechas de salida son opcionales
+
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`.
+
+**Contexto:** El usuario decide que lo que llega con los datos de la web no se modifica.
+
+**Decisión:** Solo las expansiones propias ofrecen editar y borrar. Una expansión del catálogo con cambios guardados de antes conserva «Restaurar». Las fechas de salida dejan de ser obligatorias.
+
+**Consecuencias:** Un dato erróneo del catálogo solo se corrige publicando una versión nueva.
+
+**Alternativas:** Permitir editar el catálogo como hasta ahora.
+
+---
+
 ## Plantilla para nuevas decisiones
 
 ```md
@@ -1330,3 +1518,17 @@ actualizado: 2026-12-13
 
 **Alternativas:** ...
 ```
+
+---
+
+## ADR-087 — Los controles compactos piden 24 px de objetivo táctil, no 44
+
+**Estado:** aprobada (2026-12-30), derivada de las peticiones del usuario en `visual-review-2`.
+
+**Contexto:** El usuario pide varios controles más pequeños (la X de cerrar, los botones de icono de la carta, los chips de los filtros). Specs anteriores exigían un objetivo de 44 por 44 px.
+
+**Decisión:** Los controles compactados en esta revisión cumplen el mínimo de WCAG 2.2 AA, 24 por 24 px: X de cerrar 24, marcas y extras 28, campo de precio 32, casillas de producto 28, controles de rango 28 y chips 32. El resto sigue en 44. Sustituye, solo para estos controles, lo que dicen las specs anteriores.
+
+**Consecuencias:** En pantalla táctil son más difíciles de acertar.
+
+**Alternativas:** Mantener 44 px con un área táctil invisible mayor que el dibujo.

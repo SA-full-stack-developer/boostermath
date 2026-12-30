@@ -1,0 +1,63 @@
+<div #root class="search-select-field">
+  <span class="search-select-field__label" [id]="name() + '-label'">{{ label() }}</span>
+  <button
+    #trigger
+    type="button"
+    class="search-select-field__trigger"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-labelledby]="name() + '-label ' + name() + '-value'"
+    (click)="toggle()"
+  >
+    <span class="search-select-field__value" [id]="name() + '-value'">{{ text(value()) }}</span>
+    <app-icon name="chevron-down" />
+  </button>
+  @if (isOpen()) {
+    <div class="search-select-field__menu">
+      <input
+        #search
+        type="search"
+        role="combobox"
+        class="search-select-field__search"
+        autocomplete="off"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        [attr.aria-label]="'common.searchSelect.search' | translate"
+        [attr.aria-controls]="name() + '-options'"
+        [attr.aria-activedescendant]="activeId()"
+        [placeholder]="'common.searchSelect.search' | translate"
+        (input)="find(search.value)"
+        (keydown)="press($event)"
+      />
+      <ul
+        #list
+        class="search-select-field__list"
+        role="listbox"
+        [id]="name() + '-options'"
+        [attr.aria-labelledby]="name() + '-label'"
+      >
+        @for (option of matches(); track option) {
+          <li role="presentation">
+            <button
+              type="button"
+              role="option"
+              tabindex="-1"
+              class="search-select-field__option"
+              [class.search-select-field__option--active]="$index === active()"
+              [id]="name() + '-option-' + $index"
+              [attr.aria-selected]="option === value()"
+              (click)="pick(option)"
+            >
+              {{ text(option) }}
+            </button>
+          </li>
+        }
+      </ul>
+      @if (!matches().length) {
+        <p class="search-select-field__empty" role="status">
+          {{ 'common.searchSelect.empty' | translate }}
+        </p>
+      }
+    </div>
+  }
+</div>

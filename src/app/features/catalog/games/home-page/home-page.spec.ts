@@ -12,7 +12,11 @@ import { HomePage } from './home-page';
 
 describe('HomePage', () => {
   it('AC6 announces the restored games', async () => {
-    const editor = { hiddenGames: signal(['pokemon']), showHiddenGames: () => 'saved' };
+    const editor = {
+      canRemoveGame: signal(false),
+      hiddenGames: signal(['pokemon']),
+      showHiddenGames: () => 'saved',
+    };
     TestBed.configureTestingModule({
       providers: [
         provideTestTranslate(),

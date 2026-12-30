@@ -41,7 +41,7 @@ export const EMPTY_SCREENS = [
   ),
   {
     name: 'game without expansions',
-    open: (page: Page) => openSeeded(page, '/juegos/vacio/', library()),
+    open: (page: Page) => openSeeded(page, '/?juego=vacio', library()),
     ...bareGame,
   },
   {

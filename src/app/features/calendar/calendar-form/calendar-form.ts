@@ -3,6 +3,7 @@ import { FormField, form } from '@angular/forms/signals';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
 import { FormActions } from '@shared/ui/form/form-actions/form-actions';
+import { ColorField } from '@shared/ui/form/color-field/color-field';
 import { FormSection } from '@shared/ui/form/form-section/form-section';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { TextField } from '@shared/ui/form/text-field/text-field';
@@ -11,7 +12,7 @@ import { CALENDAR_FORM_SCHEMA, CalendarForm as Fields, calendarRules } from '../
 
 @Component({
   selector: 'app-calendar-form',
-  imports: [FormActions, FormField, FormModal, FormSection, TextField, TranslatePipe],
+  imports: [ColorField, FormActions, FormField, FormModal, FormSection, TextField, TranslatePipe],
   templateUrl: './calendar-form.html',
 })
 export class CalendarForm {

@@ -1,0 +1,88 @@
+@let entry = game();
+<div class="game-detail__actions">
+  <ng-content />
+  <button type="button" class="button" (click)="dialog.set('expansion')">
+    <app-icon class="button__icon" name="plus" />{{ 'catalog.edit.expansion.new' | translate }}
+  </button>
+  <button type="button" class="button" (click)="dialog.set('edit')">
+    <app-icon class="button__icon" name="pencil" />{{ 'catalog.edit.game.edit' | translate }}
+  </button>
+  @if (editor.canRemoveGame()) {
+    <button type="button" class="button" (click)="dialog.set('remove')">
+      @if (entry.isOwn) {
+        {{ 'catalog.edit.game.delete' | translate }}
+      } @else {
+        {{ 'catalog.edit.game.hide' | translate }}
+      }
+    </button>
+  }
+</div>
+<app-save-notice [result]="outcome.result()" />
+@let isEditing = dialog() === 'edit';
+@defer (when isEditing) {
+  @if (isEditing) {
+    <app-game-form [game]="entry" (closed)="dialog.set(null)" />
+  }
+} @error {
+  @if (isEditing) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+<app-expansion-dialog
+  [gameId]="entry.id"
+  [isOpen]="dialog() === 'expansion'"
+  (closed)="dialog.set(null)"
+/>
+@switch (dialog()) {
+  @case ('remove') {
+    @if (entry.isOwn) {
+      <app-confirm-dialog
+        [heading]="'catalog.edit.game.delete' | translate"
+        [message]="
+          ownExpansions()
+            ? ('catalog.edit.game.deleteMessage'
+              | translate: { name: entry.name, expansions: ownExpansions() })
+            : ('catalog.edit.game.deleteMessageEmpty' | translate: { name: entry.name })
+        "
+        [confirmLabel]="'catalog.edit.delete' | translate"
+        (confirmed)="delete(entry.id)"
+        (closed)="dialog.set(null)"
+      />
+    } @else {
+      <app-confirm-dialog
+        [heading]="'catalog.edit.game.hide' | translate"
+        [message]="'catalog.edit.game.hideMessage' | translate: { name: entry.name }"
+        [confirmLabel]="'catalog.edit.hide' | translate"
+        (confirmed)="hide(entry.id)"
+        (closed)="dialog.set(null)"
+      />
+    }
+  }
+}
+<h2 class="game-detail__subtitle">
+  {{ 'home.page.expansions' | translate }}
+</h2>
+@if (expansions().length) {
+  <ul class="booster-list">
+    @for (expansion of expansions(); track expansion.id) {
+      <li class="booster-list__item">
+        <app-booster-pack
+          [gameId]="entry.id"
+          [expansion]="expansion"
+          [isPriority]="$first"
+          [canOpen]="!!expansion.count"
+        >
+          <span class="game-detail__meta">
+            {{ (expansion.date | appDay: language()) || ('catalog.game.noDate' | translate) }} ·
+            <app-product-count [count]="expansion.count" />
+          </span>
+          @if (expansion.isLast) {
+            <span class="game-detail__meta">{{ 'catalog.game.lastVisited' | translate }}</span>
+          }
+        </app-booster-pack>
+      </li>
+    }
+  </ul>
+} @else {
+  <app-game-empty (added)="dialog.set('expansion')" />
+}

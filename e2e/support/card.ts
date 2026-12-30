@@ -30,15 +30,12 @@ export const unflipCard = async (page: Page, name: string) => {
 export const cardDialog = (page: Page, name: string) =>
   page.getByRole('dialog', { name: new RegExp(`^(Hallazgos|Findings) · ${escape(name)}$`) });
 
-const EMPTY = '(Añadir hallazgo…|Add a finding…)';
+const EMPTY = '(Añadir hallazgo|Add finding)';
 
 export const findingsButton = (page: Page, name: string, total?: number) => {
-  const withName = `${total ?? '\\d+'} (de|for) ${escape(name)}`;
-  const empty = `0 ${EMPTY}`;
-  const tail = total === 0 ? empty : total === undefined ? `(${withName}|${empty})` : withName;
-  return productCard(page, name, 'back').getByRole('button', {
-    name: new RegExp(`^(Hallazgos|Findings) · ${tail}$`),
-  });
+  const withName = `(Hallazgos|Findings) · ${total ?? '\\d+'} (de|for) ${escape(name)}`;
+  const tail = total === 0 ? EMPTY : total === undefined ? `(${withName}|${EMPTY})` : withName;
+  return productCard(page, name, 'back').getByRole('button', { name: new RegExp(`^${tail}$`) });
 };
 
 export const openFindings = async (page: Page, name: string, total?: number) => {

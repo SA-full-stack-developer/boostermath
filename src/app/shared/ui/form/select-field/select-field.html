@@ -1,8 +1,9 @@
-<label class="select-field">
+<label class="select-field" [class.select-field--tile]="isTile()">
   <span class="select-field__label">{{ label() }}</span>
   <select
     #field
     class="select-field__select"
+    [attr.data-testid]="isTile() ? 'compact-control' : null"
     [name]="name()"
     [attr.aria-required]="required()"
     [attr.aria-invalid]="isShowingErrors()"

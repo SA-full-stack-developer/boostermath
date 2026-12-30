@@ -18,7 +18,7 @@ interface Press {
   time: number;
 }
 
-const CUT_TIMEOUT = 550;
+const CUT_TIMEOUT = 1550;
 const SCROLL_TIMEOUT = 1000;
 const ECHO_TIME = 600;
 const ECHO_DISTANCE = 12;

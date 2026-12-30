@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { CATALOG_PAGE, FINDING, SEED, backupOf, expansionKey, jsonFile } from './support/backup';
 import { audit, button, dialog as anyDialog, heading } from './support/own-list';
 import { flipCard, openFindings } from './support/card';
-import { chooseLanguage, openRates, openTools } from './support/nav';
+import { chooseLanguage } from './support/nav';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const LANGUAGES = ['es', 'en'] as const;
@@ -167,11 +167,6 @@ interface Screen {
 const screens: Screen[] = [
   { name: 'home', path: '/', title: (t) => t('home.meta.title') },
   {
-    name: 'game',
-    path: '/juegos/pokemon/',
-    title: (t) => t('catalog.gameMeta.title', { game: 'Pokémon' }),
-  },
-  {
     name: 'expansion',
     path: CATALOG_PAGE,
     title: (t) => t('catalog.expansionMeta.title', { name: 'Mi aniversario' }),
@@ -202,7 +197,7 @@ const screens: Screen[] = [
   },
   { name: 'news', path: '/news', title: (t) => t('news.page.metaTitle'), content: 'Mi tienda' },
   { name: 'data', path: '/data', title: (t) => t('data.page.metaTitle') },
-  { name: 'calculator', path: '/calculadora/', title: (t) => t('tools.page.meta.title') },
+  { name: 'tools', path: '/tools', title: (t) => t('tools.metaTitle') },
   { name: 'glossary', path: '/glosario/', title: (t) => t('pages.glossary.meta.title') },
   { name: 'faq', path: '/faq/', title: (t) => t('pages.faq.meta.title') },
   {
@@ -250,15 +245,6 @@ const emptyForm = async (page: Page, t: Translate, opener: string) => {
 
 const dialogs: Dialog[] = [
   {
-    name: 'tools panel',
-    path: '/',
-    text: (t) => t('tools.rates.scope'),
-    show: async (page) => {
-      await openTools(page);
-      await openRates(page);
-    },
-  },
-  {
     name: 'game form',
     path: '/',
     text: (t) => t('catalog.edit.game.new'),
@@ -266,7 +252,7 @@ const dialogs: Dialog[] = [
   },
   {
     name: 'expansion form',
-    path: '/juegos/pokemon/',
+    path: '/?juego=pokemon',
     text: (t) => t('catalog.edit.expansion.new'),
     show: (page, t) => emptyForm(page, t, t('catalog.edit.expansion.new')),
   },
@@ -332,13 +318,13 @@ const dialogs: Dialog[] = [
   },
   {
     name: 'hide game',
-    path: '/juegos/pokemon/',
+    path: '/?juego=pokemon',
     text: (t) => t('catalog.edit.game.hideMessage', { name: 'Pokémon' }),
     show: (page, t) => press(page, t('catalog.edit.game.hide')),
   },
   {
     name: 'delete game',
-    path: '/juegos/mio/',
+    path: '/?juego=mio',
     text: (t) =>
       t('catalog.edit.game.deleteMessage', { name: 'Mi juego', expansions: 'Origen, Destino' }),
     show: (page, t) => press(page, t('catalog.edit.game.delete')),

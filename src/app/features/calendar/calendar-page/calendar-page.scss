@@ -37,6 +37,7 @@ $grid-width: calc(7 * (var(--control-height) + 1.5px));
 
 .calendar-page__day {
   @include mixins.flex($align: center, $justify: center);
+  @include mixins.hover-glow;
 
   position: relative;
   flex-direction: column;
@@ -44,6 +45,7 @@ $grid-width: calc(7 * (var(--control-height) + 1.5px));
   min-height: var(--control-height);
   padding: 2px;
   border: 0;
+  border-radius: var(--radius-control);
   background: none;
   color: inherit;
   font: inherit;

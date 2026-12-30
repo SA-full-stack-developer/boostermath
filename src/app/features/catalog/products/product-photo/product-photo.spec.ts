@@ -46,10 +46,7 @@ describe('ProductPhoto', () => {
       await send();
     };
     const remove = async () => {
-      const button = [...element.querySelectorAll('button')].find(
-        ({ textContent }) => textContent?.trim() === 'Quitar imagen',
-      );
-      button?.click();
+      element.querySelector<HTMLButtonElement>('button[aria-label="Quitar imagen"]')?.click();
       await send();
     };
     return { element, editor, closed, announce, link, write, remove, send };

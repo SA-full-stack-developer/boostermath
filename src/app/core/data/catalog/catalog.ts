@@ -55,8 +55,10 @@ export interface CatalogExpansion extends ExpansionInfo {
   revision: number;
   ratesNote: string;
   ratesNoteEn?: string;
+  logoEn?: string;
   updated?: string;
   formerLogo?: string;
+  formerName?: string;
   shortName?: string;
   products: (ProductFields & { id: string; hasExtras: boolean; asset: string })[];
   findings: Finding[];
@@ -82,11 +84,13 @@ const isRawExpansion = isObjectOf(
   {
     ...RAW_INFO_SHAPE,
     rev: isNumber,
+    logoEn: isString,
     photos: isBoolean,
     fxNote: isString,
     fxNoteEn: isString,
     updated: isString,
     formerLogo: isString,
+    formerName: isString,
     shortName: isString,
     noex: isRecordOf(isBoolean),
     dates: isRecordOf(isString),
@@ -108,8 +112,10 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
     revision: raw.rev ?? 1,
     ratesNote: raw.fxNote ?? '',
     ratesNoteEn: raw.fxNoteEn ?? '',
+    logoEn: safeImage(raw.logoEn ?? ''),
     updated: raw.updated ?? '',
     formerLogo: raw.formerLogo,
+    formerName: raw.formerName,
     shortName: raw.shortName,
     products,
     findings: raw.finds.flatMap((finding) => {

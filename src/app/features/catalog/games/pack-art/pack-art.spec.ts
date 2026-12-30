@@ -24,17 +24,16 @@ class FakeObserver {
   }
 }
 
-const render = async (logo?: string, inputs: { shortName?: string; isShort?: boolean } = {}) => {
+const render = async (logo?: string, shortName?: string) => {
   TestBed.configureTestingModule({ providers: [provideRouter([]), provideTranslateService()] });
   const fixture = TestBed.createComponent(BoosterPack);
   fixture.componentRef.setInput('gameId', 'pokemon');
   fixture.componentRef.setInput('expansion', {
     id: 'x',
     name: 'Flowing Fists',
-    shortName: inputs.shortName,
+    shortName,
     logo,
   });
-  fixture.componentRef.setInput('isShort', inputs.isShort ?? false);
   await fixture.whenStable();
   const element: HTMLElement = fixture.nativeElement;
   return { fixture, element, logoImage: () => element.querySelector(`img[src="${LOGO}"]`) };
@@ -84,17 +83,13 @@ describe('BoosterPack', () => {
   });
 
   it.each([
-    { shortName: 'Fists', isShort: true, shown: 'Fists' },
-    { shortName: 'Fists', isShort: false, shown: 'Flowing Fists' },
-    { shortName: undefined, isShort: true, shown: 'Flowing Fists' },
-  ])(
-    '4a-4 writes $shown when isShort is $isShort and the short name is $shortName',
-    async (row) => {
-      const { element } = await render(undefined, row);
-      expect(fallbackText(element)).toBe(row.shown);
-      expect(element.querySelector('b')?.textContent?.trim()).toBe(row.shown);
-    },
-  );
+    { shortName: 'Fists', shown: 'Fists' },
+    { shortName: undefined, shown: 'Flowing Fists' },
+  ])('4a-4 writes $shown when the short name is $shortName', async (row) => {
+    const { element } = await render(undefined, row.shortName);
+    expect(fallbackText(element)).toBe(row.shown);
+    expect(element.querySelector('b')?.textContent?.trim()).toBe(row.shown);
+  });
 });
 
 describe('PackArt', () => {

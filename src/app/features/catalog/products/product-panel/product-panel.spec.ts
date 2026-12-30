@@ -37,6 +37,7 @@ describe('ProductPanel', () => {
   const render = async () => {
     stubShowModal();
     const productEditor = {
+      setMark: vi.fn(() => 'saved' as const),
       deleteProduct: vi.fn(() => 'saved' as const),
       restoreProduct: vi.fn(() => 'saved' as const),
     };
@@ -114,6 +115,40 @@ describe('ProductPanel', () => {
     await emit(fixture, list, 'closed', undefined);
     expect(fixture.debugElement.query(By.directive(FindingList))).toBeNull();
     expect(closed).toHaveBeenCalledOnce();
+  });
+
+  it('goes straight to the new finding form only when the product has no findings', async () => {
+    const { fixture, product } = await render();
+    const startsAdding = async (findings: readonly (typeof TARGET)[]) => {
+      fixture.componentRef.setInput('row', {
+        product,
+        isObtained: false,
+        isEdited: false,
+        isOwn: false,
+        findings,
+      });
+      await emit(fixture, item(fixture), 'findingsOpened', undefined);
+      const list = fixture.debugElement.query(By.directive(FindingList));
+      const isAdding = list.componentInstance.startAdding();
+      await emit(fixture, list, 'closed', undefined);
+      return isAdding;
+    };
+    expect(await startsAdding([])).toBe(true);
+    expect(await startsAdding([TARGET])).toBe(false);
+  });
+
+  it('says where the card went when the obtained mark changes', async () => {
+    const { fixture, product } = await render();
+    const notify = vi.spyOn(TestBed.inject(Announcer), 'notify');
+    const mark = (name: string, isOn: boolean) =>
+      emit(fixture, item(fixture), 'markChange', { mark: name, isOn });
+    await mark('obtained', true);
+    fixture.componentRef.setInput('obtainedNotices', { off: 'gone' });
+    await mark('obtained', true);
+    await mark('favorite', false);
+    expect(notify).not.toHaveBeenCalled();
+    await mark('obtained', false);
+    expect(notify).toHaveBeenCalledExactlyOnceWith('gone', product.name);
   });
 
   it('AC12 closes the findings when the list asks to close', async () => {

@@ -71,7 +71,7 @@ const openSection = async (page: Page, count: number) => {
   await expect(rows(page).first()).toBeVisible();
 };
 
-test('AC1 lists the available first and each group from the cheapest', async ({ page }) => {
+test('AC1 lists from the cheapest, available or not', async ({ page }) => {
   await seed(page, [
     finding('Tienda A', 30),
     finding('Tienda B', 20, { isAvailable: false }),
@@ -81,8 +81,8 @@ test('AC1 lists the available first and each group from the cheapest', async ({ 
   await open(page, POKEMON_30);
   await price(page).fill('25');
   await openSection(page, 4);
-  await expect(rows(page)).toContainText(['Tienda C', 'Tienda A', 'Tienda D', 'Tienda B']);
-  await expect(rows(page).first()).toContainText('25,00 €');
+  await expect(rows(page)).toContainText(['Tienda D', 'Tienda B', 'Tienda C', 'Tienda A']);
+  await expect(rows(page).first()).toContainText('10,00 €');
   const stamp = card(page).locator('app-status-tag').first();
   const verdict = ((await stamp.textContent()) ?? '').trim();
   expect(verdict).toMatch(/^(Compra|Aceptable|Caro)$/);
@@ -94,7 +94,7 @@ test('AC1 says there are none and offers to add one', async ({ page }) => {
   await open(page, POKEMON_30);
   await openFindings(page, ETB, 0);
   await expect(dialog(page).getByText('Este producto todavía no tiene hallazgos.')).toBeVisible();
-  await expect(dialog(page).getByRole('button', { name: 'Añadir hallazgo' })).toBeVisible();
+  await expect(field(page, 'Tienda')).toBeVisible();
 });
 
 test('AC7 marks a finding as unavailable and moves it back without touching the rest', async ({
@@ -110,8 +110,8 @@ test('AC7 marks a finding as unavailable and moves it back without touching the 
   await openSection(page, 2);
   await dialog(page).getByRole('button', { name: 'Marcar no disponible Tienda C' }).click();
   await expect(section(page, 2)).toBeVisible();
-  await expect(rows(page)).toContainText(['Tienda A', 'Tienda C']);
-  await expect(rows(page).nth(1)).toContainText('No disponible');
+  await expect(rows(page)).toContainText(['Tienda C', 'Tienda A']);
+  await expect(rows(page).nth(0)).toContainText('No disponible');
   const after = await stored(page);
   expect(after.findings).toHaveLength(3);
   expect(after.findings[2]).toEqual(finding('Tienda C', 25, { isAvailable: false }));
@@ -119,7 +119,7 @@ test('AC7 marks a finding as unavailable and moves it back without touching the 
   expect(after.findings[0]).toEqual(other);
   await page.reload();
   await openSection(page, 2);
-  await expect(rows(page).nth(1)).toContainText('No disponible');
+  await expect(rows(page).nth(0)).toContainText('No disponible');
   await dialog(page).getByRole('button', { name: 'Marcar disponible Tienda C' }).click();
   await expect(rows(page)).toContainText(['Tienda C', 'Tienda A']);
   const restored = await stored(page);
@@ -256,7 +256,6 @@ const editRow = (page: Page, shop: string) =>
 test('AC3 adds a finding with every field and keeps it after reloading', async ({ page }) => {
   await open(page, POKEMON_30);
   await openFindings(page, ETB, 0);
-  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await expect(dialog(page).getByRole('combobox', { name: 'Idioma' })).toHaveValue('ES');
   await field(page, 'Tienda').fill('  Tienda Nueva ');
   await field(page, 'Precio (€)').fill('17,99');
@@ -264,7 +263,8 @@ test('AC3 adds a finding with every field and keeps it after reloading', async (
   await field(page, 'Enlace (opcional)').fill('https://shop.test/nueva');
   await field(page, 'Observaciones (opcional)').fill('Última unidad');
   await save(page);
-  await expect(field(page, 'Tienda')).toHaveCount(0);
+  await expect(dialog(page)).toHaveCount(0);
+  await section(page, 1).click();
   for (const text of ['Tienda Nueva', '17,99 €', 'JP', 'Última unidad'])
     await expect(rows(page)).toContainText(text);
   await expect(
@@ -292,7 +292,6 @@ test('AC3 adds a finding with every field and keeps it after reloading', async (
 test('AC4 does not save invalid fields and announces each error', async ({ page }) => {
   await open(page, POKEMON_30);
   await openFindings(page, ETB, 0);
-  await dialog(page).getByRole('button', { name: 'Añadir hallazgo' }).click();
   await save(page);
   await expect(dialog(page)).toContainText('Este campo es obligatorio.');
   await expect(dialog(page)).toContainText('Escribe un importe mayor que 0.');

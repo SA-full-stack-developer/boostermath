@@ -1,6 +1,7 @@
 <dialog
   #dialog
   class="form-modal"
+  [class.form-modal--hero]="isHero()"
   [attr.aria-label]="heading()"
   [style.--visible-top.px]="gap().top"
   [style.--visible-bottom.px]="gap().bottom"

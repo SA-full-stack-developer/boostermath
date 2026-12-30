@@ -1,27 +1,17 @@
 import { Page, expect } from '@playwright/test';
 import { open, openSeeded, test } from './support/backup';
 import { NARROW_WIDTHS, boxOf, expectFits, expectTapTarget, useWideFont } from './support/fit';
-import {
-  chooseGame,
-  gamePicker,
-  openGamePage,
-  packLink,
-  packLinks,
-  packList,
-} from './support/home';
+import { chooseGame, gamePicker, packLink, packLinks, packList } from './support/home';
 import { chooseLanguage } from './support/nav';
 import { button, dialog, heading } from './support/own-list';
 import {
   BARE_GAME,
   FIRST,
-  FIRST_FULL,
   FIRST_ID,
   FIRST_LOGO,
-  LONG_GAME,
   LONG_LIBRARY,
-  OWN_EXPANSION,
   OWN_GAME,
-  WITHOUT_LOGO,
+  OWN_EXPANSION,
   library,
 } from './support/packs';
 
@@ -34,13 +24,14 @@ const expectChosen = async (page: Page, name: string) => {
   await expect(gameButton(page, name)).toHaveAttribute('aria-pressed', 'true');
   await expect(gamePicker(page).getByRole('button', { pressed: true })).toHaveCount(1);
 };
-const hrefs = (page: Page) =>
-  packLinks(page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
 const logo = (page: Page) => packLink(page, FIRST).locator(`img[src$="${FIRST_ID}.webp"]`);
 const expectFallback = async (page: Page, name: string) => {
-  await expect(packLink(page, name)).toHaveAccessibleName(name);
+  await expect(packLink(page, name)).toHaveAccessibleName(startsWith(name));
   await expect(packLink(page, name).getByText(name, { exact: true })).toHaveCount(2);
 };
+const startsWith = (name: string) =>
+  new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}( |$)`);
+
 const perRow = async (page: Page) => {
   const boxes = await Promise.all((await packLinks(page).all()).map(boxOf));
   const rows = [...new Set(boxes.map(({ y }) => Math.round(y)))].map((top) =>
@@ -67,8 +58,6 @@ test('4a-2 choosing another game shows only its packs, marked without colour', a
   await expect(page).toHaveURL(/localhost:\d+\/$/);
   await expect(packLinks(page)).toHaveCount(1);
   await expect(packLink(page, OWN_EXPANSION)).toBeVisible();
-  await expect(gameButton(page, OWN_GAME).locator('app-icon')).toHaveCount(1);
-  await expect(gameButton(page, 'Pokémon').locator('app-icon')).toHaveCount(0);
   expect(await border(OWN_GAME)).not.toBe(await border('Pokémon'));
 });
 
@@ -139,15 +128,14 @@ test('4a-4 shows the logo, or the name in the middle of the pack, and the name b
 }) => {
   await open(page, '/');
   await expect(logo(page)).toBeVisible();
-  await expect(packLink(page, FIRST)).toHaveAccessibleName(FIRST);
+  await expect(packLink(page, FIRST)).toHaveAccessibleName(startsWith(FIRST));
   await expect(packLink(page, FIRST).getByText(FIRST, { exact: true })).toHaveCount(1);
-  await packLink(page, WITHOUT_LOGO).scrollIntoViewIfNeeded();
-  await expectFallback(page, WITHOUT_LOGO);
+  await openSeeded(page, '/', library());
+  await gameButton(page, OWN_GAME).click();
+  await expectFallback(page, OWN_EXPANSION);
 });
 
-test('4a-4 keeps the full name on the game page, and the name the user gives', async ({ page }) => {
-  await open(page, '/juegos/pokemon/');
-  await expect(packList(page).getByText(FIRST_FULL, { exact: true })).toBeVisible();
+test('4a-4 keeps the name the user gives', async ({ page }) => {
   await openSeeded(
     page,
     '/',
@@ -213,9 +201,12 @@ for (const language of ['es', 'en'] as const) {
       await expectFits(page, width, [games, packLinks(page)]);
       expect((await perRow(page)).first).toBe(2);
       await games.last().click();
-      await expectFits(page, width, [games, packLinks(page), main.getByRole('heading')]);
-      await openGamePage(page, LONG_GAME);
-      await expectFits(page, width, [packLinks(page)]);
+      await expectFits(page, width, [
+        games,
+        packLinks(page),
+        main.getByRole('heading', { level: 2 }),
+        main.getByRole('heading', { level: 3 }),
+      ]);
     });
   }
 }
@@ -240,26 +231,43 @@ test('4a-8 shows own games, leaves hidden ones out and brings them back', async 
   await expectChosen(page, BARE_GAME);
 });
 
-test('4a-12 opens the game page with the same packs, their lines and the actions', async ({
-  page,
-}) => {
+test('4a-12 shows on the home the packs with their lines and the actions', async ({ page }) => {
   await open(page, '/');
   await packLink(page, FIRST).click();
   await expect(heading(page)).toContainText(FIRST_HEADING);
   await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
   await expect(packLinks(page)).toHaveCount(POKEMON_EXPANSIONS);
-  const onHome = await hrefs(page);
-  await openGamePage(page, 'Pokémon');
-  await expect(page).toHaveURL(/\/juegos\/pokemon\/?$/);
-  await expect(packLinks(page)).toHaveCount(POKEMON_EXPANSIONS);
-  expect(await hrefs(page)).toEqual(onHome);
   await expect(button(page, 'Nueva expansión')).toBeVisible();
   await expect(button(page, 'Editar juego')).toBeVisible();
   for (const link of await packLinks(page).all()) {
     await expect(link).toHaveAccessibleName(/(\d{4}|Sin fecha) · \d+ productos?/);
   }
   await expect(packLinks(page).filter({ hasText: 'Última visitada' })).toHaveCount(1);
-  await expect(packList(page).getByRole('link', { name: /^Celebración 30/ })).toHaveAccessibleName(
-    /Última visitada/,
-  );
+  await expect(packLink(page, FIRST)).toHaveAccessibleName(/Última visitada/);
+});
+
+for (const javaScriptEnabled of [true, false]) {
+  test.describe(`a game address with JavaScript ${javaScriptEnabled}`, () => {
+    test.use({ javaScriptEnabled });
+
+    test('lands on the home with that game, without a 404', async ({ page }) => {
+      const statuses: number[] = [];
+      page.on('response', (response) => {
+        if (response.request().isNavigationRequest()) statuses.push(response.status());
+      });
+      await page.goto('/juegos/pokemon');
+      await expect(page).toHaveURL('/?juego=pokemon');
+      await expectChosen(page, 'Pokémon');
+      expect(statuses).not.toContain(404);
+    });
+  });
+}
+
+test('a game address chooses that game, and a later choice survives a reload', async ({ page }) => {
+  await openSeeded(page, '/juegos/vacio', library());
+  await expect(page).toHaveURL('/?juego=vacio');
+  await expectChosen(page, BARE_GAME);
+  await chooseGame(page, 'Pokémon');
+  await page.reload();
+  await expectChosen(page, 'Pokémon');
 });

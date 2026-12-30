@@ -20,6 +20,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
+import { Announcer } from '@shared/services/announcer/announcer';
 import { InputModality } from '@shared/services/input-modality/input-modality';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { FindingEditor } from '../../findings/finding-editor';
@@ -60,11 +61,13 @@ export class ProductPanel {
   readonly origin = input<{ gameName: string } | null>(null);
   readonly headingLevel = input<2 | 3>(2);
   readonly addFinding = input(false);
+  readonly obtainedNotices = input<{ on?: string; off: string } | null>(null);
   readonly findingsClosed = output();
 
   private readonly _userData = inject(UserDataRepository);
   private readonly _productEditor = inject(ProductEditor);
   private readonly _findingEditor = inject(FindingEditor);
+  private readonly _announcer = inject(Announcer);
   private readonly _document = inject(DOCUMENT);
   private readonly _modality = inject(InputModality);
   private readonly _injector = inject(EnvironmentInjector);
@@ -76,6 +79,7 @@ export class ProductPanel {
     return dialog === 'copy' || dialog === 'move' ? dialog : null;
   });
   protected readonly isFindingsOpen = linkedSignal(() => this.addFinding());
+  protected readonly isAddingFirst = signal(false);
   protected readonly findingDialog = signal<FindingTarget | null>(null);
   readonly hasModal = computed(() => this.dialog() !== null || this.isFindingsOpen());
   protected readonly source = computed(() => {
@@ -97,8 +101,9 @@ export class ProductPanel {
   protected changeMark({ mark, isOn }: { mark: Mark; isOn: boolean }) {
     const { id } = this.row().product;
     const result = this._productEditor.setMark(this.expansion(), id, mark, isOn);
-    if (this.outcome().settle(result))
-      this._afterRender(() => this._modality.focus(this._document.getElementById(`${id}:${mark}`)));
+    if (!this.outcome().settle(result)) return;
+    if (mark === 'obtained') this._notifyMove(isOn);
+    this._afterRender(() => this._modality.focus(this._document.getElementById(`${id}:${mark}`)));
   }
 
   protected changePriority({ value, keepFocus }: PriorityChange) {
@@ -124,6 +129,11 @@ export class ProductPanel {
       this._productEditor.deleteProduct(this.expansion(), this.row().product.id),
       'deleted',
     );
+  }
+
+  protected openFindings() {
+    this.isAddingFirst.set(!this.row().findings.length);
+    this.isFindingsOpen.set(true);
   }
 
   protected closeFindings() {
@@ -153,6 +163,11 @@ export class ProductPanel {
 
   private _afterRender(task: () => void) {
     afterNextRender(task, { injector: this._injector });
+  }
+
+  private _notifyMove(isObtained: boolean) {
+    const key = this.obtainedNotices()?.[isObtained ? 'on' : 'off'];
+    if (key) this._announcer.notify(key, this.row().product.name);
   }
 
   private _position() {

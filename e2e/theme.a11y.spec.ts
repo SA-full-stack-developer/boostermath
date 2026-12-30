@@ -38,12 +38,12 @@ const COLORS = {
     'brand-text': '#74d983',
     focus: '#d6ffdc',
     'on-verdict': '#101211',
-    ok: '#4cc982',
-    'ok-soft': '#12301f',
+    ok: '#5ed36a',
+    'ok-soft': '#133219',
     wa: '#f0b04a',
     'wa-soft': '#33260c',
-    ko: '#ff7b7b',
-    'ko-soft': '#3a1616',
+    ko: '#b48cff',
+    'ko-soft': '#241a3d',
   },
 };
 const THEMES = ['dark', 'light'] as const;
@@ -130,11 +130,11 @@ const screens = [
   {
     name: 'herramientas',
     path: '/',
-    isDialog: true,
+    isDialog: false,
     show: async (page: Page) => {
       await openTools(page);
       await openRates(page);
-      await expect(dialog(page)).toContainText('Se guardan en este navegador.');
+      await expect(page.getByRole('main')).toContainText('Se guardan en este navegador.');
     },
   },
   {

@@ -1,10 +1,11 @@
 <footer class="site-footer">
+  <app-mascot class="site-footer__mascot" mood="asleep" />
   <nav class="site-footer__nav" [attr.aria-label]="'common.footer.nav' | translate">
     @for (group of groups(); track group.key) {
       @let isOpen = openGroups().has(group.key);
       <div class="site-footer__group">
         <h2 class="site-footer__heading">
-          <span class="site-footer__title">{{ group.label }}</span>
+          <span class="site-footer__title site-footer__title--collapsible">{{ group.label }}</span>
           <button
             class="site-footer__toggle"
             type="button"
@@ -36,4 +37,22 @@
       </div>
     }
   </nav>
+  @let about = explain();
+  <div class="site-footer__notes">
+    @for (section of about.sections; track section.heading; let first = $first) {
+      <div class="site-footer__column">
+        <h2 class="site-footer__heading">
+          <span class="site-footer__title">{{ section.heading }}</span>
+        </h2>
+        @for (paragraph of section.paragraphs; track paragraph) {
+          <p class="site-footer__note">{{ paragraph }}</p>
+        }
+        @if (first) {
+          <a class="site-footer__link site-footer__more" routerLink="/metodologia">{{
+            about.methodology
+          }}</a>
+        }
+      </div>
+    }
+  </div>
 </footer>

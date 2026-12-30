@@ -1,5 +1,6 @@
 import { Locator, Page, expect } from '@playwright/test';
 import { CATALOG_PAGE, LIBRARY_KEY, SEED, open, openSeeded, test } from './support/backup';
+import { chosenGame } from './support/home';
 import { breakStorage, button, dialog, heading } from './support/own-list';
 import { openRates, openTools } from './support/nav';
 
@@ -84,7 +85,7 @@ test('AC6 announces a saved form without showing anything', async ({ page }) => 
   await button(page, 'Nuevo juego').click();
   await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('Lorcana');
   await button(page, 'Guardar').click();
-  await expect(heading(page)).toHaveText('⚡Lorcana');
+  await expect(chosenGame(page)).toContainText('Lorcana');
   await expectHeard(page, ['Guardado']);
   await expectHidden(page.getByRole('status').filter({ hasText: 'Guardado' }));
 });
@@ -102,14 +103,14 @@ test('AC6 announces a saved product inside the first finding dialog', async ({ p
 });
 
 test('AC6 announces a deleted game', async ({ page }) => {
-  await openSeeded(page, '/juegos/mio/');
+  await openSeeded(page, '/?juego=mio');
   await confirm(page, 'Borrar juego', 'Borrar');
   await expect(heading(page)).toHaveText('BoosterMath');
   await expectHeard(page, ['Borrado']);
 });
 
 test('AC6 announces a hidden game and then the restored one', async ({ page }) => {
-  await openSeeded(page, '/juegos/pokemon/', { [LIBRARY_KEY]: SEED[LIBRARY_KEY] });
+  await openSeeded(page, '/?juego=pokemon', { [LIBRARY_KEY]: SEED[LIBRARY_KEY] });
   await confirm(page, 'Ocultar juego', 'Ocultar');
   await expectHeard(page, ['Oculto']);
   await button(page, 'Mostrar juegos ocultos (1)').click();
@@ -124,16 +125,17 @@ test('AC6 announces the same action again when it is repeated', async ({ page })
   await expectHeard(page, ['Guardado', 'Guardado']);
 });
 
-test('AC6 announces a saved exchange rate inside the tools panel', async ({ page }) => {
+test('AC6 announces a saved exchange rate on the tools page', async ({ page }) => {
   await open(page, '/');
   await openTools(page);
   await openRates(page);
-  const rate = dialog(page).getByRole('textbox', { name: 'CNY', exact: true });
+  const tools = page.getByRole('main');
+  const rate = tools.getByRole('textbox', { name: 'CNY', exact: true });
   await rate.fill('9');
   await rate.press('Enter');
-  const region = dialog(page).getByRole('status').filter({ hasText: 'Guardado' });
+  const region = page.getByRole('status').filter({ hasText: 'Guardado' });
   await expect(region).toHaveCount(1);
-  await expectExactly(page, ['Guardado'], true);
+  await expectExactly(page, ['Guardado'], false);
   await expectHidden(region);
 });
 
@@ -156,7 +158,7 @@ test('AC7 announces the error and no confirmation when adding fails', async ({ p
 });
 
 test('AC7 announces the error and no confirmation when hiding fails', async ({ page }) => {
-  await openSeeded(page, '/juegos/pokemon/', { [LIBRARY_KEY]: SEED[LIBRARY_KEY] });
+  await openSeeded(page, '/?juego=pokemon', { [LIBRARY_KEY]: SEED[LIBRARY_KEY] });
   await breakStorage(page);
   await confirm(page, 'Ocultar juego', 'Ocultar');
   await expect(page.getByRole('status').filter({ hasText: SAVE_FAILED })).toBeVisible();

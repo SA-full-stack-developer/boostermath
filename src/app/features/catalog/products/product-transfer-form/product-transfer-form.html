@@ -37,7 +37,11 @@
           />
         }
       </app-form-section>
-      <app-form-actions [result]="outcome.result()" (cancelled)="close()" />
+      <app-form-actions
+        [hasRequiredNote]="true"
+        [result]="outcome.result()"
+        (cancelled)="close()"
+      />
     </form>
   </app-form-modal>
 }

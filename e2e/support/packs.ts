@@ -1,7 +1,7 @@
 import { LIBRARY_KEY, SEED } from './backup';
 
 export const FIRST = '30.º Aniversario';
-export const FIRST_FULL = 'Celebración 30.º Aniversario (30th Celebration)';
+export const FIRST_FULL = 'Celebración 30.º Aniversario (30th Celebration, 30C)';
 export const WITHOUT_LOGO = 'Flowing Fists';
 export const FIRST_ID = '30-aniversario';
 export const FIRST_LOGO = '**/assets/expansiones/30-aniversario.webp';

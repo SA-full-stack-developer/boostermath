@@ -5,8 +5,8 @@ tags:
   - sdd
   - angular
 estado: activo
-version: 1.2
-actualizado: 2026-12-10
+version: 1.3
+actualizado: 2026-12-30
 autor: preparado para el agente SDD
 ---
 
@@ -67,7 +67,7 @@ Reescribir la app en **Angular 22** con:
 - La app antigua se conserva en `old/` como referencia, **fuera de la build** y sin publicar.
 - La base de datos de la fase 2 **no está decidida**.
 - El harness oficial es **Claude Code**; OpenCode queda como terminal auxiliar de documentación y git, y el remoto también queda fuera.
-- La fase 0 está completada; la fase 1 ha empezado con `bootstrap`, ya integrado en `develop`.
+- La fase 0 está completada y la fase 1 está casi cerrada: la app Angular está integrada en `develop`; quedan el cierre de la revisión visual 2, la PWA y el despliegue.
 - La documentación canónica vive en `02-DOCS`; el vault es espejo.
 
 ### 1.4 Entregable de esta fase
@@ -87,7 +87,7 @@ Documentación completa y un TO-DO por fases para que un agente SDD pueda empeza
 | Idioma | Código en inglés, UI en español e inglés |
 | i18n | Español + inglés |
 | UI | Componentes propios (ADR-034) |
-| Estado | NgRx Signals |
+| Estado | Signals y servicios; NgRx Signals aplazado (ADR-027) |
 | Tests | Vitest + Playwright + Chrome DevTools |
 | Agente | RSC Harness sobre **Claude Code** (target `claude`) |
 | Claude | Suscripción Pro/Max directamente con Claude Code |
@@ -136,7 +136,7 @@ Inventario detallado y modelo de datos: [App actual](app-actual.md).
 
 - Repo: `https://github.com/SA-full-stack-developer/boostermath.git`.
 - Rama actual de trabajo: `develop`. `main` publica la web actual.
-- Sin `.gitignore`.
+- Con `.gitignore`, CI en GitHub Actions y comprobaciones propias (`npm run check`).
 - Sin backend.
 
 ## 4. Objetivo, alcance y fases
@@ -198,7 +198,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 - **RF-015** Cuando el usuario cambie los umbrales, el sistema deberá recalcular todos los veredictos.
 - **RF-016** Si el precio no es válido, el sistema deberá mostrar un error y no calcular.
 - **RF-017** El sistema deberá aceptar el punto como separador de miles y la coma como separador decimal, en ambos idiomas (ADR-031).
-- **RF-018** El sistema deberá mostrar el detalle del producto: qué incluye, origen del PVP, foto y observaciones.
+- **RF-018** El sistema deberá mostrar el detalle del producto: qué incluye, foto y observaciones. El origen del PVP ya no se pide ni se muestra en el formulario.
 
 ### 5.3 Extras
 
@@ -209,7 +209,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 
 ### 5.4 Hallazgos
 
-- **RF-030** El sistema deberá listar los hallazgos de un producto ordenados por disponibilidad y precio.
+- **RF-030** El sistema deberá listar los hallazgos de un producto ordenados por precio en su ventana; en el reverso de la carta, los disponibles primero (ADR-083).
 - **RF-031** Cuando el usuario añada un hallazgo, el sistema deberá guardar tienda, precio, idioma, enlace, disponibilidad y observaciones.
 - **RF-032** El sistema deberá permitir editar y eliminar hallazgos.
 - **RF-033** Si el enlace no es `http` o `https`, el sistema deberá rechazarlo.
@@ -251,7 +251,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 
 ### 5.9 Herramientas
 
-- **RF-080** El sistema deberá ofrecer una calculadora libre de precio por sobre.
+- **RF-080** El sistema deberá ofrecer una calculadora libre de precio por sobre, en la página de herramientas (sin ruta indexable propia, ADR-076).
 - **RF-081** El sistema deberá ofrecer un conversor de CNY, JPY, KRW, TWD y HKD a EUR.
 - **RF-082** Cuando el usuario cambie un tipo de cambio, el sistema deberá recalcular las conversiones.
 - **RF-083** El sistema deberá conservar los tipos de cambio introducidos.
@@ -278,8 +278,8 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 
 - **RF-110** El sistema deberá permitir crear, editar y eliminar juegos.
 - **RF-111** El sistema deberá permitir crear, editar y eliminar expansiones personalizadas.
-- **RF-112** Cuando el usuario edite una expansión del catálogo, el sistema deberá guardar la edición local sin modificar el catálogo original.
-- **RF-113** El sistema deberá permitir restaurar una expansión a su estado original.
+- **RF-112** Las expansiones que vienen con el catálogo no se pueden editar; solo las creadas por el usuario (ADR-086).
+- **RF-113** El sistema deberá permitir restaurar una expansión del catálogo que tenga ediciones guardadas de versiones anteriores (ADR-086).
 
 ### 5.13 PWA e instalación
 
@@ -306,7 +306,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 - **RF-144** El sistema deberá incluir JSON-LD válido con tipos vivos: `WebApplication`, `WebSite`, `Organization`, `BreadcrumbList`, `ItemList` y `Dataset`.
 - **RF-145** El sistema no deberá emitir `Product`, `Offer`, valoraciones inventadas ni `FAQPage` para rich results.
 - **RF-146** Las rutas privadas deberán llevar `noindex` y no aparecer en el sitemap.
-- **RF-147** El contenido público deberá responder a la intención principal en las primeras 40–200 palabras y mostrar fecha de actualización.
+- **RF-147** El contenido público deberá responder a la intención principal en las primeras 40–200 palabras. La fecha de actualización se muestra en la portada y en las páginas de texto, no en las de expansión (ADR-085).
 - **RF-148** El sistema deberá permitir el acceso de los bots de búsqueda de IA y mantener una política explícita para los de entrenamiento.
 - **RF-149** El sistema deberá medir y mantener Core Web Vitals en verde a p75 (LCP <= 2,5 s, INP <= 200 ms, CLS <= 0,1).
 - **RF-150** El sistema deberá exponer el catálogo público como datos enlazables (`Dataset` + JSON) sin incluir datos del usuario.
@@ -341,7 +341,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 | Framework | Angular 22 |
 | Lenguaje | TypeScript estricto |
 | UI | Componentes propios + tokens (ADR-034) |
-| Estado | NgRx Signals |
+| Estado | Signals y servicios; NgRx Signals aplazado (ADR-027) |
 | Formularios | Signal Forms |
 | i18n | `@ngx-translate/core` |
 | Estilos | SCSS + tokens |
@@ -364,7 +364,7 @@ Resumen:
 ```text
 core/      lógica transversal, schemas, motores, dominio, repositorios
 shared/    UI reutilizable, pipes, estilos, tipos, constantes
-features/  cards, findings, marks, calendar, news, tools, gifts
+features/  calendar, catalog, data, news, site, tools
 ```
 
 Reglas clave:
@@ -372,7 +372,7 @@ Reglas clave:
 - `core` no importa `features`; ninguna feature importa otra.
 - Formularios y filtros con schema; tipos derivados.
 - Lógica de precio en funciones puras.
-- Lecturas por repositorios y stores; nada de `HttpClient` en componentes.
+- Lecturas por repositorios y servicios con signals; nada de `HttpClient` en componentes.
 - Catálogo y datos de usuario separados en repositorios.
 - Componentes propios en `shared/ui`.
 
@@ -515,16 +515,16 @@ Detalle: [RSC Harness](rsc-harness.md).
 | 0 | Documentación, decisiones, constitución | Completado |
 | 0 | Documentación canónica en repo, REVIEW | Completado |
 | 0 | Harness, CI de seguridad, ramas | Completado |
-| 1 | Bootstrap Angular + arquitectura | `bootstrap` integrado en `develop`; contratos de datos pendientes |
-| 1 | Dominio de precios + tests | Hecho en `price-rule`; pendiente de integrar |
-| 1 | Catálogo, productos, extras | Pendiente |
-| 1 | Hallazgos y marcas | Pendiente |
-| 1 | Búsqueda, filtros, orden | Pendiente |
-| 1 | Calendario, noticias, herramientas | Pendiente |
-| 1 | Datos, export/import, migración | Pendiente |
-| 1 | i18n, accesibilidad, PWA | i18n y a11y básicas en `bootstrap`; resto pendiente |
-| 1 | Base técnica SEO/GEO (prerender, metadatos, JSON-LD, sitemap, robots) | Metadatos mínimos en `bootstrap`; resto pendiente |
-| 1 | E2E, revisión, preview | E2E y revisión hechos en `bootstrap`; preview pendiente |
+| 1 | Bootstrap Angular y arquitectura | Hecho |
+| 1 | Dominio de precios y tests | Hecho |
+| 1 | Catálogo, productos, extras | Hecho |
+| 1 | Hallazgos y marcas | Hecho |
+| 1 | Búsqueda, filtros, orden | Hecho |
+| 1 | Calendario, noticias, herramientas | Hecho |
+| 1 | Datos, export/import, migración | Hecho |
+| 1 | i18n, accesibilidad, PWA | i18n y accesibilidad hechas; PWA pendiente |
+| 1 | Base técnica SEO/GEO (prerender, metadatos, JSON-LD, sitemap, robots) | Hecho |
+| 1 | Revisión visual (dos rondas), E2E y despliegue de preview | Revisión visual 2 en cierre; preview pendiente |
 | 2 | Contenido SEO editorial y enlaces | Futuro |
 | 2 | Backend, auth, sincronización | Futuro |
 
@@ -552,7 +552,7 @@ Detalle ejecutable: [TO-DO](../sdd/todo.md).
 1. **Base de datos de fase 2** (ADR-019).
 2. **Alcance exacto de las mejoras UX** (se concretará en specs).
 3. **Cobertura mínima de tests en stores críticos**; en `core/domain/pricing` es del 90 % (ADR-031).
-4. **Política de entrenamiento de bots** (`GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`): se decide aparte de la búsqueda.
+4. **Política de entrenamiento de bots**: decidida en ADR-022 (bloqueados; la búsqueda de IA, permitida).
 5. **Contenido SEO editorial**: se define después de la paridad.
 6. **Remoto**: fuera de fase 1; si se retoma, nueva ADR.
 
@@ -572,7 +572,7 @@ Reglas:
 - No implementes sin spec aprobada y plan con criterios de aceptación.
 - Paridad funcional primero; mejoras UX solo si están en la spec.
 - Código en inglés, UI en español e inglés.
-- Angular 22, signals, componentes propios (ADR-034), NgRx Signals, Vitest, Playwright.
+- Angular 22, signals, componentes propios (ADR-034), signals y servicios (NgRx aplazado, ADR-027), Vitest, Playwright.
 - SEO/GEO: prerender, metadatos, JSON-LD, sitemap y robots.
 - No toques main. No introduzcas secretos. No borres datos del usuario sin confirmación.
 - Si hay ambigüedad o contradicción, para y pregunta.
@@ -597,3 +597,4 @@ Empieza proponiendo la primera spec de la fase 1 y su plan, sin escribir código
 | --- | --- | --- |
 | 2026-12-07 | 1.0 | Reescritura completa para entrega al agente SDD |
 | 2026-12-07 | 1.1 | Constitución aprobada; Claude Code; requisitos SEO/GEO; docs canónicas en repo |
+| 2026-12-30 | 1.3 | Puesta al día con lo integrado y con la revisión visual 2: estado, requisitos RF-018, 030, 112, 113 y 147, arquitectura y roadmap |

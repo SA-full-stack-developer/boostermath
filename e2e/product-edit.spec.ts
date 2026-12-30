@@ -106,10 +106,10 @@ test('AC1 AC1b creates a product in an empty expansion and keeps it', async ({ p
   await page.getByRole('button', { name: 'Añadir producto' }).click();
   await field(page, 'Nombre').fill('Caja de sobres');
   await field(page, 'Sobres').fill('36');
-  await field(page, 'PVP (opcional)').fill('150');
+  await field(page, 'PVP').fill('150');
   await dialog(page).getByRole('button', { name: 'Añadir extra' }).click();
-  await field(page, 'Descripción del extra 1').fill('Carta promo');
-  await field(page, 'Euros del valor 1 del extra 1').fill('2');
+  await field(page, 'Qué incluye').fill('Carta promo');
+  await field(page, 'Euros').fill('2');
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
   await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
   await expect(dialog(page)).toHaveCount(0);
@@ -156,8 +156,8 @@ test('AC3 edits a catalog product, keeps its data and restores it', async ({ pag
   await expect(field(page, 'Nombre')).toHaveValue(ETB);
   await field(page, 'Nombre').fill('ETB grande');
   await field(page, 'Sobres').fill('10');
-  await field(page, 'PVP (opcional)').fill('70');
-  await field(page, 'Euros del valor 1 del extra 1').fill('3');
+  await field(page, 'PVP').fill('70');
+  await field(page, 'Euros').first().fill('3');
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
   await expect(dialog(page)).toHaveCount(0);
   await expect(item(page, 'ETB grande')).toContainText('10 sobres');
@@ -189,7 +189,7 @@ test('AC3b empties the PVP of a catalog product and restores it', async ({ page 
   await open(page, POKEMON_30);
   await details(page, ETB);
   await item(page, ETB).getByRole('button', { name: 'Editar producto' }).click();
-  await field(page, 'PVP (opcional)').fill('');
+  await field(page, 'PVP').fill('');
   await dialog(page).getByRole('button', { name: 'Guardar' }).click();
   await expect(item(page, ETB)).toContainText('PVP desconocido');
   await page.reload();

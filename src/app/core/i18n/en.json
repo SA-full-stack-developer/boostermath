@@ -5,6 +5,8 @@
     "brand": "BoosterMath",
     "shareImageAlt": "BoosterMath logo next to its name",
     "skipToContent": "Skip to content",
+    "scrollTop": "Go to the top of the page",
+    "scrollBottom": "Go to the bottom of the page",
     "done": {
       "saved": "Saved",
       "deleted": "Deleted",
@@ -12,18 +14,22 @@
       "restored": "Restored"
     },
     "languages": "Language",
-    "currentLanguage": "EN",
-    "otherLanguage": "Español",
     "languageNotSaved": "Your language could not be saved in this browser.",
     "languageLoadFailed": {
       "es": "No se ha podido cargar el inglés. Comprueba tu conexión y vuelve a intentarlo.",
       "en": "English could not be loaded. Check your connection and try again."
     },
+    "tooltip": {
+      "toLight": "Switch to light theme",
+      "toDark": "Switch to dark theme",
+      "animationsOn": "Turn animations on",
+      "animationsOff": "Turn animations off",
+      "language": "Change language"
+    },
     "themeDark": "Dark theme",
-    "motionOff": "No animations",
+    "motion": "Animations",
     "motionNotSaved": "Your animation choice could not be saved in this browser.",
     "themeNotSaved": "The theme could not be saved in this browser.",
-    "games": "Games",
     "marks": "My marks",
     "loading": "Loading…",
     "retry": "Try again",
@@ -41,6 +47,7 @@
       "cancel": "Cancel",
       "save": "Save",
       "required": "This field is required.",
+      "requiredNote": "* Required fields",
       "tooLong": "120 characters at most.",
       "saveFailed": "It could not be saved. Check the browser storage and try again.",
       "blocked": "This action is no longer possible. You may have changed it in another tab.",
@@ -50,6 +57,8 @@
     },
     "image": {
       "link": "Image link (http or https)",
+      "add": "Add image",
+      "change": "Change image",
       "upload": "Upload image",
       "remove": "Remove image",
       "reading": "Reading the image…",
@@ -90,7 +99,6 @@
       "label": "Information",
       "nav": "Site links",
       "legalGroup": "Legal",
-      "calculator": "Calculator",
       "glossary": "Glossary",
       "faq": "Frequently asked questions",
       "methodology": "Methodology",
@@ -102,15 +110,54 @@
     },
     "empty": {
       "title": "Empty pack"
+    },
+    "searchSelect": {
+      "search": "Search",
+      "empty": "No results"
+    },
+    "color": {
+      "blue": "Blue",
+      "teal": "Teal",
+      "green": "Green",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "red": "Red",
+      "pink": "Pink",
+      "purple": "Purple",
+      "custom": "Another color"
+    },
+    "range": {
+      "from": "From",
+      "to": "To"
     }
   },
   "home": {
+    "guide": {
+      "title": "How to use it",
+      "steps": [
+        {
+          "title": "Choose your expansion",
+          "text": "Pick the game and open the pack of the expansion you care about."
+        },
+        {
+          "title": "Enter the price",
+          "text": "Type what the shop charges. We take off the extras, divide by the boosters and give you the verdict."
+        },
+        {
+          "title": "Save findings",
+          "text": "Note shop, language, price and link, and compare how they change."
+        },
+        {
+          "title": "Organise and export",
+          "text": "Mark favourites, wishlist and owned, and export a copy of your data."
+        }
+      ]
+    },
     "page": {
       "title": "BoosterMath",
       "tagline": "Find out the real price of every booster.",
       "games": "Choose a game",
-      "gameLink": "Go to the {{name}} page",
-      "expansions": "{{name}} expansions"
+      "expansions": "Expansions"
     },
     "explain": {
       "intro": "The price per booster is what each booster in a product costs you. BoosterMath subtracts the value of the extras from the price and divides the result by the number of boosters.",
@@ -118,17 +165,17 @@
         {
           "heading": "What the verdict means",
           "paragraphs": [
-            "Each expansion has two limits per booster, Ideal and Maximum. “Buy”: the price per booster does not exceed the midpoint between the two, never above the Maximum. “Acceptable”: it is above that point but not above the Maximum. “Expensive”: it is above the Maximum."
+            "«Buy»: up to the midpoint between Ideal and Maximum. «Acceptable»: from there to the Maximum. «Expensive»: above the Maximum."
           ]
         },
         {
           "heading": "Limits",
           "paragraphs": [
-            "Prices are typed by hand and may be outdated or wrong. Exchange rates are indicative. The verdict is not buying or investment advice."
+            "Prices are entered by hand and may be outdated, and exchange rates are approximate. This is not buying or investment advice."
           ]
         }
       ],
-      "methodology": "How it is calculated, in detail"
+      "methodology": "How it is calculated"
     },
     "meta": {
       "title": "BoosterMath: real price per TCG booster",
@@ -157,8 +204,8 @@
   "notFound": {
     "page": {
       "title": "Page not found",
-      "message": "The address you are looking for does not exist.",
-      "homeLink": "Go to the home page"
+      "message": "The portal leads nowhere.",
+      "homeLink": "Back to home"
     },
     "meta": {
       "title": "Page not found | BoosterMath"
@@ -300,7 +347,7 @@
         {
           "heading": "Do exchange rates update on their own?",
           "paragraphs": [
-            "No. The catalog comes with reference rates and you can type your own in the Tools panel."
+            "No. The catalog comes with reference rates and you can type your own on the Tools page."
           ]
         },
         {
@@ -325,7 +372,7 @@
             "Price per booster = (product price − value of the extras) ÷ number of boosters. If the extras are worth more than the price, the result is 0.",
             "Extras are what the product includes besides the boosters, such as a promo card, sleeves or a figure. Each one has a recorded value, which you can edit, and you can stop deducting them on each product.",
             "When an extra has a different value per language, the one for the product’s language is used; failing that, the Spanish one and, as a last resort, the first available.",
-            "Without a typed price, the calculation uses the product’s RRP in euros. The calculator in the Tools panel only divides the price by the boosters: it does not deduct extras."
+            "Without a typed price, the calculation uses the product’s RRP in euros. The calculator on the Tools page only divides the price by the boosters: it does not deduct extras."
           ]
         },
         {
@@ -347,7 +394,7 @@
           "heading": "Exchange rates",
           "paragraphs": [
             "Prices in yuan, yen, won, Taiwan dollars or Hong Kong dollars are turned into euros by dividing the amount by the units of that currency per 1 euro.",
-            "The catalog comes with reference rates, with a note about their source in the Tools panel. They do not update on their own: you can type yours, which apply to the whole app."
+            "The catalog comes with reference rates, with a note about their source on the Tools page. They do not update on their own: you can type yours, which apply to the whole app."
           ]
         },
         {
@@ -372,7 +419,7 @@
           "paragraphs": [
             "Browse the catalog by game and expansion, with the price per booster and the verdict of each product.",
             "Record the prices you find in shops, mark favorites, wishlist and obtained products, and add your own games, expansions and products.",
-            "Calculate a price per booster and convert amounts to euros from the Tools panel, and check the calendar and the news sites."
+            "Calculate a price per booster and convert amounts to euros from the Tools page, and check the calendar and the news sites."
           ]
         },
         {
@@ -394,7 +441,10 @@
       "sections": [
         {
           "heading": "Owner",
-          "paragraphs": ["Name: [PENDING: owner name]", "Email: [PENDING: owner email]"]
+          "paragraphs": [
+            "Name: Cristian Salcedo Rodríguez",
+            "Email: salcedorodriguezcristian@gmail.com"
+          ]
         },
         {
           "heading": "Activity",
@@ -474,7 +524,7 @@
           "paragraphs": [
             "Your own games, expansions and products, your changes to the catalog and the expansions you have visited.",
             "Your findings, marks, notes, uploaded photos, Ideal and Maximum limits and exchange rates.",
-            "Your changes to the calendar and the news websites, the list filters, the chosen language, the chosen theme, whether you turned «No animations» on or off and internal settings of the application.",
+            "Your changes to the calendar and the news websites, the list filters, the chosen language, the chosen theme, whether you turned «Animations» on or off, whether you collapsed «How to use it» and internal settings of the application.",
             "The keys start with \"boostermath.\". If you used the previous application in this browser, its data is there too: it is copied to the current format and not deleted."
           ]
         },
@@ -542,14 +592,16 @@
       "clearSearch": "Clear search",
       "sort": "Sort",
       "panel": "Filters",
-      "panelActive": "Filters ({{count}})",
+      "panelActive": "Filters: {{count}}",
       "clear": "Remove filters",
       "noResults": "No product matches the search or the filters",
       "groups": {
         "statuses": "Status",
         "languages": "Language",
         "packs": "Boosters",
-        "extras": "Extras"
+        "extras": "Extras",
+        "verdicts": "Verdict",
+        "releases": "Release date"
       },
       "sorts": {
         "list": "List order",
@@ -594,12 +646,19 @@
         "box": "Tin / box / display",
         "energy": "Energy cards",
         "deck": "Deck"
+      },
+      "noPrice": "No price",
+      "show": "Show products ({{count}})",
+      "ranges": {
+        "pvp": "Price (RRP, €)",
+        "perPack": "Price per booster (€)"
+      },
+      "releases": {
+        "released": "Released",
+        "upcoming": "Coming soon"
       }
     },
     "game": {
-      "back": "Home",
-      "expansionsOne": "1 expansion. Open it to see its products.",
-      "expansionsMany": "{{count}} expansions. Choose one to see its products.",
       "empty": "This game has no expansions yet.",
       "noDate": "No date",
       "lastVisited": "Last visited",
@@ -610,21 +669,12 @@
       ],
       "emptyAction": "Add the first expansion"
     },
-    "gameSummary": {
-      "one": "{{name}}: 1 expansion with the price per booster of its products. Open it to see them.",
-      "many": "{{name}}: {{count}} expansions with the price per booster of their products. Choose one to see them."
-    },
-    "gameMeta": {
-      "title": "{{game}}: price per booster | BoosterMath",
-      "description": "{{game}} expansions with the price per booster of their products. Choose one and find out whether the shop price is worth it."
-    },
     "expansion": {
       "export": "Export expansion",
       "reset": "Reset expansion",
       "resetConfirm": "Reset",
       "resetMessage": "Your findings, own products, product and expansion edits, marks, notes, photos and limits in “{{name}}” will be deleted. It goes back to how it was the first time, with the catalogue sample findings. This cannot be undone.",
       "resetDone": "Expansion reset.",
-      "back": "All {{name}} expansions",
       "release": "Release:",
       "empty": "This expansion has no products yet.",
       "notSaved": "Your changes to this expansion cannot be saved in this browser.",
@@ -634,10 +684,6 @@
         "Record a finding to see the price per pack."
       ],
       "emptyAction": "Add the first product"
-    },
-    "expansionSummary": {
-      "one": "{{name}}: 1 product. Price per booster: ideal {{ideal}} € and maximum {{max}} €.",
-      "many": "{{name}}: {{count}} products. Price per booster: ideal {{ideal}} € and maximum {{max}} €."
     },
     "expansionMeta": {
       "title": "{{name}} | BoosterMath",
@@ -668,7 +714,7 @@
       "price": "Shop price (€)",
       "perPack": "{{price}} €/booster",
       "atPvp": "at RRP",
-      "atShop": "at your price",
+      "atShop": "your price",
       "percent": "{{percent}}%",
       "overPvp": "over RRP",
       "ask": "Enter a price to calculate",
@@ -679,7 +725,6 @@
       "maximum": "Maximum",
       "onlyPacks": "It has no extras.",
       "useExtras": "Subtract the extras from the price",
-      "origin": "RRP source: {{text}}",
       "notes": "Your notes: {{text}}",
       "extras": "Extras",
       "extrasDetail": "Show extras"
@@ -690,6 +735,7 @@
       "edit": "Edit",
       "delete": "Delete finding",
       "deleteMessage": "The finding from “{{shop}}” at {{price}} € will be deleted. This cannot be undone.",
+      "available": "Available",
       "unavailable": "Unavailable",
       "markAvailable": "Mark as available",
       "markUnavailable": "Mark as unavailable",
@@ -701,7 +747,6 @@
       "summary": "Findings · {{count}}",
       "open": "Findings · {{count}} for {{name}}",
       "more": "+ {{count}} more…",
-      "addFirst": "Add a finding…",
       "unavailableShort": "n/a",
       "dialogTitle": "Findings · {{name}}"
     },
@@ -713,9 +758,8 @@
         "edit": "Edit game",
         "name": "Name",
         "icon": "Icon",
-        "image": "Image (replaces the icon)",
-        "sectionGame": "Game",
-        "sectionLook": "Icon and image",
+        "image": "Image",
+        "imageHint": "** The image replaces the icon",
         "taken": "There is already a game with that name.",
         "showHidden": "Show hidden games ({{count}})",
         "hide": "Hide game",
@@ -731,11 +775,13 @@
         "series": "Series (optional)",
         "game": "Game",
         "releases": "Release dates",
-        "region": "Region {{number}}",
-        "date": "Date {{number}}",
-        "addRelease": "Add date",
-        "removeRelease": "Remove date {{number}}",
         "invalidDate": "Enter a valid date.",
+        "regions": {
+          "europe": "Europe",
+          "japan": "Japan",
+          "korea": "Korea",
+          "taiwan": "Taiwan/HK"
+        },
         "sectionExpansion": "Expansion",
         "sectionImage": "Image",
         "restore": "Restore",
@@ -747,9 +793,7 @@
         "taken": "There is already a product with that name in this expansion.",
         "invalidPacks": "Enter a whole number of packs, 0 or more.",
         "invalidPvp": "Enter an amount greater than 0.",
-        "noValues": "Add at least one value.",
         "invalidEuros": "Enter an amount in euros, 0 or more.",
-        "repeatedLanguage": "This language already has a value in this extra.",
         "add": "Add product",
         "firstFinding": "Add its first finding",
         "firstFindingMessage": "“{{name}}” was created. Do you want to add its first finding now?",
@@ -757,20 +801,16 @@
         "edit": "Edit product",
         "name": "Name",
         "packs": "Packs",
-        "pvpAmount": "RRP (optional)",
-        "pvpCurrency": "RRP currency",
-        "origin": "RRP source (optional)",
+        "pvpAmount": "RRP",
+        "pvpCurrency": "Currency",
         "language": "Language",
-        "date": "Release date (optional)",
-        "extras": "Extras",
+        "date": "Release date",
         "extra": "Extra {{number}}",
-        "description": "Description of extra {{number}}",
-        "valueLanguage": "Language of value {{value}} of extra {{number}}",
+        "description": "Includes",
         "anyLanguage": "Any language",
-        "euros": "Euros of value {{value}} of extra {{number}}",
-        "addValue": "Add value to extra {{number}}",
-        "removeValue": "Remove value {{value}} of extra {{number}}",
+        "euros": "Euros",
         "addExtra": "Add extra",
+        "extrasHint": "What comes with it besides the packs (promo card, coin, figure) and what it is worth.",
         "removeExtra": "Remove extra {{number}}",
         "restore": "Restore product",
         "restoreMessage": "Your changes to “{{name}}” will be removed: its data goes back to the catalog. Photo, notes and findings stay as they are.",
@@ -778,16 +818,10 @@
         "deleteMessage": "“{{name}}” will be deleted with its photo, notes, marks and findings. This cannot be undone.",
         "photo": "Change photo",
         "photoField": "Photo",
-        "preview": "Card preview",
-        "previewName": "Your product",
-        "sectionProduct": "Product",
-        "sectionPrice": "Price",
-        "sectionDetails": "Details",
         "notes": "Notes",
         "notesField": "Notes",
         "tooLongNotes": "1000 characters at most.",
-        "editNotes": "Edit notes",
-        "tooLongOrigin": "300 characters at most."
+        "editNotes": "Edit notes"
       },
       "finding": {
         "new": "New finding",
@@ -830,6 +864,11 @@
       "priority": {
         "label": "Priority",
         "error": "Enter a whole number of 1 or more."
+      },
+      "moved": {
+        "toEnd": "“{{name}}” has moved to the end, under Obtained.",
+        "back": "“{{name}}” is back in its original place.",
+        "removed": "“{{name}}” has been removed from Obtained."
       },
       "obtained": {
         "title": "Obtained",
@@ -991,35 +1030,9 @@
     }
   },
   "tools": {
+    "metaTitle": "Tools | BoosterMath",
     "page": {
-      "meta": {
-        "title": "Price per booster pack calculator | BoosterMath",
-        "description": "Work out the price per pack of a TCG product, see whether it is expensive or cheap for its expansion and convert other currencies to euros."
-      },
-      "title": "Price per pack calculator",
-      "intro": "Divide the price of a product by its packs and compare the result with the limits of its expansion. It also converts amounts in other currencies to euros.",
-      "use": "Run your numbers",
-      "sections": [
-        {
-          "heading": "How to work out the price per pack",
-          "paragraphs": [
-            "Choose an expansion and type how many packs the product has and what it costs in euros. You will see the price per pack and the verdict for that expansion’s Ideal and Maximum limits.",
-            "Here the price is only divided by the packs: extras are not deducted."
-          ]
-        },
-        {
-          "heading": "How to convert to euros",
-          "paragraphs": [
-            "Type an amount and choose its currency: yuan, yen, won, Taiwan dollars or Hong Kong dollars. The app’s exchange rates are used, which you can change in the Tools panel."
-          ]
-        },
-        {
-          "heading": "The same calculator as the panel",
-          "paragraphs": [
-            "What you type here also shows in the Tools panel, and the other way round. It is kept when you change page, until you reload."
-          ]
-        }
-      ]
+      "use": "Run your numbers"
     },
     "calculator": {
       "heading": "Price per pack",
@@ -1029,8 +1042,14 @@
       "packs": "Packs",
       "price": "Price €",
       "perPack": "€/pack",
+      "note": "The price is divided by the boosters, without deducting extras. The Ideal and Max limits are those of the chosen expansion.",
       "invalidPacks": "Enter a whole number of packs, greater than 0.",
       "invalidPrice": "Enter a price greater than 0, with up to 2 decimals."
+    },
+    "ranges": {
+      "heading": "What to pay per booster",
+      "upTo": "Up to",
+      "over": "Over"
     },
     "converter": {
       "heading": "Convert to euros",

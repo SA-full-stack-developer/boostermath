@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MARK_VIEWS } from '@core/data/product/marks';
 import { catalogGuard } from '@core/guards/catalog.guard';
+import { gameRedirect } from '@core/guards/game-redirect.guard';
 import { SITE_PAGES } from '@core/seo/site-pages';
 
 export const routes: Routes = [
@@ -14,8 +15,8 @@ export const routes: Routes = [
     path: 'juegos/:game',
     pathMatch: 'full',
     canMatch: [catalogGuard],
-    loadComponent: () =>
-      import('@features/catalog/games/game-page/game-page').then((module) => module.GamePage),
+    canActivate: [gameRedirect],
+    children: [],
   },
   {
     path: 'juegos/:game/:expansion',
@@ -49,15 +50,16 @@ export const routes: Routes = [
     loadComponent: () =>
       import('@features/data/data-page/data-page').then((module) => module.DataPage),
   },
+  {
+    path: 'tools',
+    loadComponent: () =>
+      import('@features/tools/tools-page/tools-page').then((module) => module.ToolsPage),
+  },
   ...SITE_PAGES.map(({ key, path }) => ({
     path,
     data: { key },
     loadComponent: () =>
-      key === 'calculator'
-        ? import('@features/tools/calculator-page/calculator-page').then(
-            (module) => module.CalculatorPage,
-          )
-        : import('@features/info/info-page/info-page').then((module) => module.InfoPage),
+      import('@features/info/info-page/info-page').then((module) => module.InfoPage),
   })),
   {
     path: '**',

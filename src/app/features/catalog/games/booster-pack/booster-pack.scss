@@ -11,6 +11,15 @@
   hyphens: auto;
 }
 
+.booster-pack__art {
+  transition: filter 0.3s;
+}
+
+.booster-pack:hover .booster-pack__art,
+.booster-pack:focus-visible .booster-pack__art {
+  filter: drop-shadow(0 0 0.9rem var(--color-glow));
+}
+
 .booster-pack__name {
   display: block;
   margin-top: var(--space-small);

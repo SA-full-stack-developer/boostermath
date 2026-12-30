@@ -17,6 +17,9 @@
 
   @include mixins.from-large {
     flex-wrap: nowrap;
+    min-height: 4.25rem;
+    padding-block: 0;
+    padding-inline: var(--space-large);
   }
 }
 
@@ -49,8 +52,10 @@
   @include mixins.from-large {
     flex: 1;
     flex-wrap: nowrap;
+    align-self: stretch;
     min-width: 0;
     justify-content: flex-end;
+    gap: var(--space-small);
   }
 
   @include mixins.until-large {
@@ -73,6 +78,7 @@
 
   @include mixins.from-large {
     display: block;
+    align-self: center;
   }
 }
 
@@ -88,22 +94,27 @@
   margin: 0;
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
+
+  @include mixins.from-large {
+    display: none;
+  }
 }
 
 .site-header__list {
   @include mixins.plain-list;
   @include mixins.stack($gap: var(--space-small));
+
+  @include mixins.from-large {
+    gap: 0;
+  }
 }
 
 .site-header__link {
   @include mixins.flex($gap: var(--space-small), $align: center);
 
   min-height: var(--control-height);
-  padding: 0 var(--space-compact);
-  border: 1px solid var(--color-control);
-  border-radius: var(--radius-control);
-  background: var(--color-background);
-  color: var(--color-text);
+  @include mixins.control-box;
+  color: var(--color-brand-text);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -112,16 +123,8 @@
     border-color: var(--color-brand-text);
     color: var(--color-brand-text);
   }
-}
 
-.site-header__tools {
-  @include mixins.flex($gap: var(--space-small), $align: center);
-
-  width: 100%;
-}
-
-@media (scripting: none) {
-  .site-header__tools {
-    display: none;
+  @include mixins.from-large {
+    @include mixins.menu-option;
   }
 }

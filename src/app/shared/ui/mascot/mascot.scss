@@ -1,0 +1,20 @@
+@use 'variables';
+
+:host {
+  display: inline-block;
+  rotate: var(--mascot-tilt, -8deg);
+}
+
+.mascot {
+  display: block;
+  width: auto;
+  height: var(--mascot-size, 4rem);
+}
+
+.mascot--wa {
+  filter: variables.$ghost-wa;
+}
+
+.mascot--ko {
+  filter: variables.$ghost-ko;
+}

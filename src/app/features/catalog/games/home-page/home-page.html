@@ -1,6 +1,7 @@
 <main>
-  <h1>{{ 'home.page.title' | translate }}</h1>
-  <p>{{ 'home.page.tagline' | translate }}</p>
+  <h1 class="home-page__title">{{ 'home.page.title' | translate }}</h1>
+  <p class="home-page__tagline">{{ 'home.page.tagline' | translate }}</p>
+  <app-home-guide />
   @let game = chosenGame();
   @if (game) {
     <app-game-picker
@@ -8,8 +9,15 @@
       [chosen]="game.id"
       (chosenChange)="choice.choose($event)"
     />
+    <app-game-detail [game]="game" (removed)="focusTitle()">
+      <ng-container [ngTemplateOutlet]="catalogActions" />
+    </app-game-detail>
+  } @else {
+    <div class="home-page__actions">
+      <ng-container [ngTemplateOutlet]="catalogActions" />
+    </div>
   }
-  <div class="home-page__actions">
+  <ng-template #catalogActions>
     @if (!isEmpty()) {
       <ng-container [ngTemplateOutlet]="newGame" />
     }
@@ -18,7 +26,7 @@
         {{ 'catalog.edit.game.showHidden' | translate: { count } }}
       </button>
     }
-  </div>
+  </ng-template>
   <app-save-notice [result]="outcome.result()" />
   <ng-template #newGame>
     <button
@@ -33,55 +41,21 @@
   @let isCreating = dialog() === 'game';
   @defer (when isCreating; prefetch on idle) {
     @if (isCreating) {
-      <app-game-form (closed)="dialog.set(null)" />
+      <app-game-form (created)="choice.choose($event)" (closed)="dialog.set(null)" />
     }
   } @error {
     @if (isCreating) {
       <app-load-error-dialog (closed)="dialog.set(null)" />
     }
   }
-  @if (game) {
-    <p>
-      <a [routerLink]="['/juegos', game.id]">{{
-        'home.page.gameLink' | translate: { name: game.name }
-      }}</a>
-    </p>
-    <h2 class="home-page__subtitle">
-      {{ 'home.page.expansions' | translate: { name: game.name } }}
-    </h2>
-    @if (game.expansions.length) {
-      <ul class="booster-list">
-        @for (expansion of game.expansions; track expansion.id) {
-          <li class="booster-list__item">
-            <app-booster-pack
-              [gameId]="game.id"
-              [expansion]="expansion"
-              [isShort]="true"
-              [isPriority]="$first"
-              [canOpen]="openable().has(expansion.id)"
-            />
-          </li>
-        }
-      </ul>
-    } @else {
-      <app-game-empty (added)="dialog.set('expansion')" />
-    }
-    <app-expansion-dialog
-      [gameId]="game.id"
-      [isOpen]="dialog() === 'expansion'"
-      (closed)="dialog.set(null)"
-    />
-  } @else if (isEmpty()) {
+  @if (!game && isEmpty()) {
     <app-empty-state [message]="'home.empty.message' | translate" [steps]="emptySteps()">
       <ng-container [ngTemplateOutlet]="newGame" />
     </app-empty-state>
   }
-  @let about = explain();
-  <app-updated-date [date]="updated()" />
-  <p>{{ about.intro }}</p>
-  <app-text-sections [sections]="about.sections" />
-  <p>
-    <a routerLink="/metodologia">{{ about.methodology }}</a>
-  </p>
+  <div class="home-page__about">
+    <app-updated-date [date]="updated()" />
+    <p>{{ 'home.explain.intro' | translate }}</p>
+  </div>
   <app-pack-dialog />
 </main>

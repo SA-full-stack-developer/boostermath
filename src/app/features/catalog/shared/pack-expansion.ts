@@ -3,4 +3,5 @@ export interface PackExpansion {
   name: string;
   shortName?: string;
   logo?: string;
+  logoEn?: string;
 }

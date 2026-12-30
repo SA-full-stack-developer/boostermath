@@ -1,65 +1,47 @@
 <main class="page--cards" [inert]="isLeaving()">
   @if (view(); as expansion) {
-    <a class="back-link" [routerLink]="['/juegos', game()]"
-      ><app-icon name="chevron-left" />{{
-        'catalog.expansion.back' | translate: { name: gameName() }
-      }}</a
-    >
     <div class="expansion-page__heading">
+      <app-rings class="expansion-page__rings" variant="gear" [slowness]="5" />
       @if (expansion.logo) {
         <app-picture class="expansion-page__logo" [sources]="[expansion.logo]" />
       }
-      <h1>{{ expansion.name }}</h1>
+      <h1 class="expansion-page__title">{{ expansion.name }}</h1>
     </div>
-    @if (expansion.series) {
-      <p class="expansion-page__note">{{ expansion.series }}</p>
-    }
-    @if (about(); as about) {
-      @let name = about.name;
-      @let ideal = about.ideal | appAmount;
-      @let max = about.max | appAmount;
-      @let count = about.products.length;
-      <p class="expansion-page__note">
-        @if (count === 1) {
-          {{ 'catalog.expansionSummary.one' | translate: { name, ideal, max } }}
-        } @else {
-          {{ 'catalog.expansionSummary.many' | translate: { name, count, ideal, max } }}
-        }
-      </p>
-      <app-updated-date [date]="about.updated" />
-      @if (ratesNote()) {
-        <p class="expansion-page__note">{{ ratesNote() }}</p>
-      }
-    }
     @let isOwn = found()?.isOwn;
     <div class="expansion-page__actions">
-      <button type="button" class="button" (click)="dialog.set('edit')">
-        <app-icon class="button__icon" name="pencil" />{{
-          'catalog.edit.expansion.edit' | translate
-        }}
-      </button>
+      @if (isOwn) {
+        <button type="button" class="expansion-page__action button" (click)="dialog.set('edit')">
+          <app-icon class="button__icon" name="pencil" />{{
+            'catalog.edit.expansion.edit' | translate
+          }}
+        </button>
+      }
       @if (!isOwn && editor.isEdited(expansion.id)) {
-        <button type="button" class="button" (click)="dialog.set('restore')">
+        <button type="button" class="expansion-page__action button" (click)="dialog.set('restore')">
           {{ 'catalog.edit.expansion.restore' | translate }}
         </button>
       }
       @if (isOwn) {
-        <button type="button" class="button" (click)="dialog.set('remove')">
+        <button
+          type="button"
+          class="expansion-page__action button button--danger"
+          (click)="dialog.set('remove')"
+        >
           <app-icon class="button__icon" name="trash-2" />{{
             'catalog.edit.expansion.delete' | translate
           }}
         </button>
       }
-      <button type="button" class="button" (click)="isAdding.set(true)">
+      <button type="button" class="expansion-page__action button" (click)="isAdding.set(true)">
         <app-icon class="button__icon" name="plus" />{{ 'catalog.edit.product.add' | translate }}
       </button>
-      <button type="button" class="button" (click)="backup.export()">
+      <button type="button" class="expansion-page__action button" (click)="backup.export()">
         {{ 'catalog.expansion.export' | translate }}
       </button>
       @if (!isOwn) {
         <button
           type="button"
-          class="button button--danger"
+          class="expansion-page__action button button--danger"
           [disabled]="!backup.canWrite()"
           (click)="backup.askReset()"
         >
@@ -70,7 +52,12 @@
     <ng-template #backupOutcome>
       @for (result of [backup.result()]; track result) {
         @if (result) {
-          <p [class.notice]="!result.isError" [class.form-error]="result.isError">
+          <p
+            class="notice"
+            [class.notice--success]="!result.isError"
+            [class.notice--error]="result.isError"
+          >
+            <app-icon [name]="result.isError ? 'x' : 'check'" />
             {{ result.message }}
           </p>
         }
@@ -236,6 +223,10 @@
                   [outcome]="outcome()"
                   [headingLevel]="block.isObtained ? 3 : 2"
                   [addFinding]="row.product.id === firstFindingId()"
+                  [obtainedNotices]="{
+                    on: 'catalog.marks.moved.toEnd',
+                    off: 'catalog.marks.moved.back',
+                  }"
                   (findingsClosed)="firstFindingId.set(null)"
                 />
               </li>

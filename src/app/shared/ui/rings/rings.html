@@ -1,0 +1,138 @@
+@let kind = variant();
+<div class="rings">
+  <svg class="rings__drawing" viewBox="0 0 200 200" aria-hidden="true">
+    @switch (kind) {
+      @case ('mini') {
+        <circle
+          class="rings__ring rings__turn"
+          cx="100"
+          cy="100"
+          r="80"
+          pathLength="360"
+          stroke-width="24"
+          stroke-dasharray="100 260"
+          style="animation-duration: 1s"
+        />
+        <circle
+          class="rings__ring rings__turn rings__turn--back"
+          cx="100"
+          cy="100"
+          r="40"
+          pathLength="360"
+          stroke-width="22"
+          stroke-dasharray="150 210"
+          style="animation-duration: 1.4s"
+        />
+      }
+      @case ('radar') {
+        @for (ring of rings; track ring.radius) {
+          @for (blip of ring.blips; track blip.dash) {
+            <circle
+              class="rings__ring rings__blip"
+              cx="100"
+              cy="100"
+              pathLength="360"
+              [attr.r]="ring.radius"
+              [attr.stroke-width]="ring.width"
+              [attr.stroke-dasharray]="blip.dash"
+              [style.animation-delay.s]="blip.delay"
+            />
+          }
+        }
+        <g class="rings__beam">
+          @for (wedge of beam; track wedge.turn) {
+            <path
+              class="rings__wedge"
+              [attr.d]="wedge.path"
+              [attr.transform]="wedge.turn"
+              [attr.opacity]="wedge.opacity"
+            />
+          }
+          <path class="rings__needle" d="M100 100V4" />
+        </g>
+      }
+      @case ('pulse') {
+        @for (ring of rings; track ring.radius) {
+          <circle
+            class="rings__ring rings__flash"
+            cx="100"
+            cy="100"
+            pathLength="360"
+            [attr.r]="ring.radius"
+            [attr.stroke-width]="ring.width"
+            [attr.stroke-dasharray]="ring.dash"
+          />
+        }
+        <circle class="rings__ring rings__pulse" cx="100" cy="100" r="92" stroke-width="8" />
+      }
+      @case ('lock') {
+        @for (ring of rings; track ring.radius) {
+          <circle
+            class="rings__ring rings__lock"
+            cx="100"
+            cy="100"
+            pathLength="360"
+            [attr.r]="ring.radius"
+            [attr.stroke-width]="ring.width"
+            [attr.stroke-dasharray]="ring.dash"
+            [style.--from]="ring.from"
+            [style.--middle]="ring.middle"
+            [style.--last]="ring.last"
+          />
+        }
+        <circle
+          class="rings__ring rings__pulse rings__pulse--locked"
+          cx="100"
+          cy="100"
+          r="92"
+          stroke-width="6"
+        />
+      }
+      @default {
+        @for (ring of rings; track ring.radius) {
+          <g
+            [class.rings__boot]="kind === 'boot'"
+            [style.animation-delay.s]="kind === 'boot' ? ring.bootDelay : null"
+          >
+            <circle
+              class="rings__ring rings__turn"
+              [class.rings__ring--soft]="kind === 'combo'"
+              [class.rings__turn--back]="ring.isBack"
+              cx="100"
+              cy="100"
+              pathLength="360"
+              [attr.r]="ring.radius"
+              [attr.stroke-width]="ring.width"
+              [attr.stroke-dasharray]="ring.dash"
+              [style.animation-duration.s]="ring.turn * slowness()"
+            />
+          </g>
+        }
+        @if (kind === 'combo') {
+          @for (light of lights; track light.radius) {
+            <circle
+              class="rings__light"
+              [class.rings__turn--back]="light.isBack"
+              cx="100"
+              cy="100"
+              pathLength="360"
+              stroke-dasharray="22 338"
+              [attr.r]="light.radius"
+              [attr.stroke-width]="light.width"
+              [style.animation-duration.s]="light.turn"
+              [style.animation-delay.s]="light.delay"
+            />
+          }
+        }
+      }
+    }
+  </svg>
+  @if (kind === 'combo') {
+    <span class="rings__centre rings__centre--floating">
+      <app-mascot class="rings__ghost" />
+      <app-mascot class="rings__ghost rings__ghost--wink" mood="wink" />
+    </span>
+  } @else {
+    <span class="rings__centre"><ng-content /></span>
+  }
+</div>

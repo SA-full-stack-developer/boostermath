@@ -17,8 +17,10 @@
 }
 
 .game-picker__button {
-  @include mixins.flex($gap: var(--space-compact), $align: center);
+  @include mixins.flex($align: center, $justify: center);
+  @include mixins.hover-glow;
 
+  flex-direction: column;
   min-height: 4rem;
   padding: var(--space-small) var(--space-medium);
   border: 1px solid var(--color-control);
@@ -26,7 +28,7 @@
   background: var(--color-surface);
   color: inherit;
   font: inherit;
-  text-align: start;
+  text-align: center;
   overflow-wrap: anywhere;
   cursor: pointer;
 
@@ -39,9 +41,9 @@
   }
 }
 
-.game-picker__check {
-  flex: none;
-  color: var(--color-brand-text);
+.game-picker__mark {
+  --game-mark-width: 6rem;
+  --game-mark-height: 2.25rem;
 }
 
 .game-picker__text {

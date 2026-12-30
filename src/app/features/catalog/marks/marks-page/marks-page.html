@@ -1,5 +1,5 @@
 <main class="page--cards">
-  <h1 tabindex="-1">{{ texts().title }}</h1>
+  <h1 tabindex="-1"><app-mascot class="title-mascot" />{{ texts().title }}</h1>
   <app-save-notice [result]="outcome.result()" [notice]="outcome.notice()" />
   <app-unsaved-notice [expansionIds]="expansionIds()">
     {{ 'catalog.marks.notSaved' | translate }}
@@ -27,6 +27,9 @@
               [outcome]="outcome"
               [origin]="card.origin"
               [headingLevel]="section.heading ? 3 : 2"
+              [obtainedNotices]="
+                kind() === 'obtained' ? { off: 'catalog.marks.moved.removed' } : null
+              "
             />
           </li>
         }

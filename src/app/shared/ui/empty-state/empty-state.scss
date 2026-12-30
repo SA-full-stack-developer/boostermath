@@ -17,8 +17,10 @@
   text-align: center;
 }
 
-.empty-state__ghost {
-  opacity: 0.6;
+.empty-state__rings {
+  margin-inline: auto;
+
+  --rings-size: 9rem;
 }
 
 .empty-state__title {

@@ -4,7 +4,6 @@ import { chooseLanguage, languageButton, languageGroup, mainNav } from './suppor
 const SPANISH = {
   lang: 'es' as const,
   tagline: 'Descubre el precio real de cada sobre.',
-  options: ['ES', 'English'],
   skip: 'Saltar al contenido',
   title: 'BoosterMath: precio real por sobre de productos TCG',
   description:
@@ -13,7 +12,6 @@ const SPANISH = {
 const ENGLISH = {
   lang: 'en' as const,
   tagline: 'Find out the real price of every booster.',
-  options: ['Español', 'EN'],
   skip: 'Skip to content',
   title: 'BoosterMath: real price per TCG booster',
   description:
@@ -31,9 +29,9 @@ const expectTexts = async (page: Page, home: Home) => {
 
 const expectHome = async (page: Page, home: Home) => {
   await expectTexts(page, home);
-  await expect(languageGroup(page).getByRole('button', { includeHidden: true })).toHaveText(
-    home.options,
-  );
+  await expect(
+    languageGroup(page).getByRole('button', { name: /^(ES|EN)$/, includeHidden: true }),
+  ).toHaveText(['ES', 'EN']);
   await expect(languageButton(page, home.lang)).toHaveAttribute('aria-current', 'true');
   await expect(page.locator('[aria-current]')).toHaveCount(2);
 };
@@ -113,12 +111,17 @@ for (const [home, other] of [
       await expect(link).toBeFocused();
     }
     await page.keyboard.press('Tab');
-    await expect(mainNav(page).getByRole('button', { name: /^(Más|More)$/ })).toBeFocused();
-    await page.keyboard.press('Tab');
     await expect(
       page.getByRole('banner').getByRole('button', { name: /^(Tema oscuro|Dark theme)$/ }),
     ).toBeFocused();
     await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const opener = languageGroup(page).getByRole('button', { name: /^(Idioma|Language)$/ });
+    await expect(opener).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(mainNav(page).getByRole('button', { name: /^(Más|More)$/ })).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     if (other === ENGLISH) await page.keyboard.press('Tab');
     await expect(target).toBeFocused();
@@ -126,7 +129,9 @@ for (const [home, other] of [
     await expect(target).toHaveCSS('outline-width', '3px');
     await page.keyboard.press('Enter');
     await expectHome(page, other);
-    await expect(target).toBeFocused();
+    await expect(
+      languageGroup(page).getByRole('button', { name: /^(Idioma|Language)$/ }),
+    ).toBeFocused();
   });
 }
 

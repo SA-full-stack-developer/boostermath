@@ -10,54 +10,97 @@
 >
   <div
     class="product-item__face product-item__face--front"
-    [class.product-item__face--static]="isStatic()"
     role="group"
-    [attr.aria-label]="
-      isStatic()
-        ? ('catalog.edit.product.preview' | translate)
-        : ('catalog.card.front' | translate: { name })
-    "
+    [attr.aria-label]="'catalog.card.front' | translate: { name }"
     [inert]="isFlipped()"
   >
     <div class="product-item__plate">
-      @if (isStatic()) {
-        <span class="product-item__name">{{ name }}</span>
-      } @else if (headingLevel() === 3) {
-        <h3 class="product-item__name" [id]="item.id">{{ name }}</h3>
+      @if (headingLevel() === 3) {
+        <h3
+          class="product-item__name product-item__name--line"
+          [id]="item.id"
+          [style.--name-length]="name.length"
+          [title]="name"
+        >
+          {{ name }}
+        </h3>
       } @else {
-        <h2 class="product-item__name" [id]="item.id">{{ name }}</h2>
+        <h2
+          class="product-item__name product-item__name--line"
+          [id]="item.id"
+          [style.--name-length]="name.length"
+          [title]="name"
+        >
+          {{ name }}
+        </h2>
       }
       <span class="product-item__seal"
         ><img
           class="product-item__ghost"
-          src="/brand-ghost.png"
+          src="/brand-ghost.webp"
           width="44"
           height="64"
           alt=""
           decoding="async"
       /></span>
     </div>
-    <p class="product-item__packs">
-      <span>{{ packsLabel() }}</span>
-      <span class="product-item__dots" aria-hidden="true">
-        @for (dot of dots(); track $index) {
-          <i class="product-item__dot"></i>
+    <div class="product-item__bar">
+      <div class="product-item__marks">
+        @for (toggle of marks(); track toggle.mark) {
+          @let toggleId = item.id + ':' + toggle.mark;
+          <button
+            type="button"
+            class="product-item__toggle"
+            data-testid="compact-control"
+            [id]="toggleId"
+            [attr.aria-labelledby]="toggleId + ' ' + item.id"
+            [attr.aria-pressed]="toggle.isOn"
+            (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
+          >
+            <app-icon [name]="toggle.icon" [isFilled]="toggle.isOn" /><span
+              class="product-item__sr"
+              >{{ toggle.label }}</span
+            >
+          </button>
         }
-      </span>
-    </p>
+        @if (item.packs > 0 && item.extras.length) {
+          @let extrasLabel = 'catalog.product.useExtras' | translate;
+          @let extrasId = item.id + ':extras';
+          <button
+            type="button"
+            class="product-item__toggle"
+            data-testid="compact-control"
+            [id]="extrasId"
+            [title]="extrasLabel"
+            [attr.aria-labelledby]="extrasId + ' ' + item.id"
+            [attr.aria-pressed]="item.hasExtras"
+            (click)="extrasChange.emit(!item.hasExtras)"
+          >
+            <app-icon name="gift" /><span class="product-item__sr">{{ extrasLabel }}</span>
+          </button>
+        }
+      </div>
+      <p class="product-item__packs">
+        <span>{{ packsLabel() }}</span>
+        <span class="product-item__dots" aria-hidden="true">
+          @for (dot of dots(); track $index) {
+            <i class="product-item__dot"></i>
+          }
+        </span>
+      </p>
+    </div>
     <div class="product-item__window">
       <app-picture class="product-item__picture" [sources]="[item.photo, item.image, item.asset]" />
-      @if (!isStatic()) {
-        <button
-          #turnFront
-          type="button"
-          class="product-item__turn"
-          [attr.aria-label]="'catalog.card.showBack' | translate: { name }"
-          (click)="flip()"
-        >
-          <app-icon name="rotate-cw" />
-        </button>
-      }
+      <button
+        #turnFront
+        type="button"
+        class="product-item__turn product-item__turn--corner"
+        data-testid="card-turn"
+        [attr.aria-label]="'catalog.card.showBack' | translate: { name }"
+        (click)="flip()"
+      >
+        <app-icon name="rotate-cw" />
+      </button>
     </div>
     <p class="product-item__line">
       {{ item.language }} ·
@@ -68,23 +111,24 @@
       }
     </p>
     <div class="product-item__offer">
-      @if (!isStatic()) {
-        <label class="product-item__label">
-          <span [id]="item.id + ':label'">{{ 'catalog.product.price' | translate }}</span>
-          <input
-            #field
-            class="product-item__price-input"
-            type="text"
-            inputmode="decimal"
-            autocomplete="off"
-            [value]="text()"
-            [attr.aria-labelledby]="item.id + ':label ' + item.id"
-            [attr.aria-describedby]="item.id + ':result'"
-            [attr.aria-invalid]="offer.kind === 'invalid'"
-            (input)="text.set(field.value)"
-          />
-        </label>
-      }
+      <label class="product-item__label">
+        <span class="product-item__label-text" [id]="item.id + ':label'">{{
+          'catalog.product.price' | translate
+        }}</span>
+        <input
+          #field
+          class="product-item__price-input"
+          data-testid="compact-control"
+          type="text"
+          appNumericInput="decimal"
+          autocomplete="off"
+          [value]="text()"
+          [attr.aria-labelledby]="item.id + ':label ' + item.id"
+          [attr.aria-describedby]="item.id + ':result'"
+          [attr.aria-invalid]="offer.kind === 'invalid'"
+          (input)="text.set(field.value)"
+        />
+      </label>
       @if (limits(); as prices) {
         <p class="product-item__limit">
           <span>{{ 'catalog.product.buyUpTo' | translate }}</span>
@@ -109,12 +153,13 @@
       } @else if (item.packs === 0 && pvp() !== null) {
         <p class="product-item__limit">{{ 'catalog.product.noPacks' | translate }}</p>
       }
-      <div
-        class="product-item__result"
-        [attr.role]="isStatic() ? null : 'status'"
-        [attr.id]="isStatic() ? null : item.id + ':result'"
-      >
+      <div class="product-item__result" role="status" [id]="item.id + ':result'">
         @if (tone(); as verdict) {
+          @if (verdict === 'ok' && text()) {
+            @for (price of [text()]; track price) {
+              <app-rings class="product-item__rings" variant="pulse" />
+            }
+          }
           <app-status-tag class="product-item__verdict" [verdict]="verdict" />
         }
         @switch (offer.kind) {
@@ -124,9 +169,7 @@
             }}</span>
           }
           @case ('ask') {
-            @if (!isStatic()) {
-              <small class="product-item__hint">{{ 'catalog.product.ask' | translate }}</small>
-            }
+            <small class="product-item__hint">{{ 'catalog.product.ask' | translate }}</small>
           }
           @case ('no-comparison') {
             <small class="product-item__hint">{{
@@ -155,30 +198,10 @@
         }
       </div>
     </div>
-    @if (!isStatic()) {
-      <div class="product-item__marks">
-        @for (toggle of marks(); track toggle.mark) {
-          @let toggleId = item.id + ':' + toggle.mark;
-          <button
-            type="button"
-            class="product-item__toggle"
-            [id]="toggleId"
-            [attr.aria-labelledby]="toggleId + ' ' + item.id"
-            [attr.aria-pressed]="toggle.isOn"
-            (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
-          >
-            <app-icon [name]="toggle.icon" [isFilled]="toggle.isOn" /><span
-              class="product-item__sr"
-              >{{ toggle.label }}</span
-            >
-          </button>
-        }
-      </div>
-    }
     <p class="product-item__foot">
       <img
         class="product-item__foot-ghost"
-        src="/brand-ghost.png"
+        src="/brand-ghost.webp"
         width="44"
         height="64"
         alt=""
@@ -196,46 +219,49 @@
       }
     </p>
   </div>
-  @if (!isStatic()) {
-    <div
-      class="product-item__face product-item__face--back"
-      role="group"
-      [attr.aria-label]="'catalog.card.back' | translate: { name }"
-      [inert]="!isFlipped()"
-    >
-      <div class="product-item__plate">
-        <span class="product-item__name">{{ name }}</span>
-        <button
-          #turnBack
-          type="button"
-          class="product-item__turn product-item__turn--back"
-          [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
-          (click)="flip()"
-        >
-          <app-icon name="chevron-left" />
-        </button>
-      </div>
-      <div
-        class="product-item__scroll"
-        role="region"
-        tabindex="0"
-        [attr.aria-label]="'catalog.card.back' | translate: { name }"
+  <div
+    class="product-item__face product-item__face--back"
+    role="group"
+    [attr.aria-label]="'catalog.card.back' | translate: { name }"
+    [inert]="!isFlipped()"
+  >
+    <div class="product-item__plate">
+      <span
+        class="product-item__name product-item__name--line"
+        [style.--name-length]="name.length"
+        [title]="name"
+        >{{ name }}</span
       >
-        <app-finding-summary
-          [product]="item"
-          [settings]="settings()"
-          [findings]="findings()"
-          (opened)="findingsOpened.emit()"
-        />
-        <app-product-back
-          [product]="item"
-          [isOwn]="isOwn()"
-          [isEdited]="isEdited()"
-          (extrasChange)="extrasChange.emit($event)"
-          (action)="action.emit($event)"
-          (priorityChange)="priorityChange.emit($event)"
-        />
-      </div>
     </div>
-  }
+    <button
+      #turnBack
+      type="button"
+      class="product-item__turn product-item__turn--corner product-item__turn--back"
+      data-testid="card-turn"
+      [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
+      (click)="flip()"
+    >
+      <app-icon name="rotate-cw" />
+    </button>
+    <div
+      class="product-item__scroll"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'catalog.card.back' | translate: { name }"
+    >
+      <app-finding-summary
+        [product]="item"
+        [settings]="settings()"
+        [findings]="findings()"
+        (opened)="findingsOpened.emit()"
+      />
+      <app-product-back
+        [product]="item"
+        [isOwn]="isOwn()"
+        [isEdited]="isEdited()"
+        (action)="action.emit($event)"
+        (priorityChange)="priorityChange.emit($event)"
+      />
+    </div>
+  </div>
 </div>

@@ -28,8 +28,10 @@ import { AmountPipe } from '@shared/pipes/amount.pipe';
 import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { InputModality } from '@shared/services/input-modality/input-modality';
+import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 import { Icon } from '@shared/ui/icon/icon';
 import { Picture } from '@shared/ui/picture/picture';
+import { Rings } from '@shared/ui/rings/rings';
 import { StatusTag } from '@shared/ui/status-tag/status-tag';
 import { FindingEntry } from '../../findings/finding-list/finding-list';
 import { FindingSummary } from '../../findings/finding-summary/finding-summary';
@@ -53,9 +55,11 @@ const MAX_DOTS = 12;
     DayPipe,
     FindingSummary,
     Icon,
+    NumericInput,
     PercentPipe,
     Picture,
     ProductBack,
+    Rings,
     RouterLink,
     StatusTag,
     TranslatePipe,
@@ -69,7 +73,6 @@ export class ProductItem {
   readonly settings = input.required<PriceSettings>();
   readonly isEdited = input(false);
   readonly isOwn = input(false);
-  readonly isStatic = input(false);
   readonly findings = input<readonly FindingEntry[]>([]);
   readonly collection = input.required<string>();
   readonly origin = input<{
@@ -131,7 +134,7 @@ export class ProductItem {
   }
 
   protected turnFromClick({ target }: MouseEvent) {
-    if (this.isStatic() || !(target instanceof Element) || target.closest(CONTROLS)) return;
+    if (!(target instanceof Element) || target.closest(CONTROLS)) return;
     if (this.isFlipped() && target.closest(SCROLL_REGION)) return;
     this.flip();
   }

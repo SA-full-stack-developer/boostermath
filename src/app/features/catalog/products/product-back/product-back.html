@@ -27,27 +27,10 @@
         }
       </ul>
     }
-    @if (item.packs > 0) {
-      <label class="product-back__use">
-        <input
-          #box
-          class="product-back__checkbox"
-          type="checkbox"
-          [checked]="item.hasExtras"
-          (change)="toggleExtras(box)"
-        />
-        {{ 'catalog.product.useExtras' | translate }}
-      </label>
-    }
   } @else {
     <p class="product-back__line">{{ 'catalog.product.onlyPacks' | translate }}</p>
   }
 </div>
-@if (item.origin) {
-  <p class="product-back__text">
-    {{ 'catalog.product.origin' | translate: { text: item.origin } }}
-  </p>
-}
 @if (item.notes) {
   <p class="product-back__text">
     {{ 'catalog.product.notes' | translate: { text: item.notes } }}

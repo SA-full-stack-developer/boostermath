@@ -152,7 +152,7 @@ describe('ToolsEditor', () => {
 
   it('AC6 converts with the rate of the newest expansion', async () => {
     const { editor, write } = await start();
-    expect(editor.conversion()).toBeNull();
+    expect(formatAmount(editor.conversion() ?? 0)).toBe('0,13');
     write({ amount: '68' });
     expect(formatAmount(editor.conversion() ?? 0)).toBe('9,04');
     write({ currency: 'JPY' });

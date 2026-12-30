@@ -1,6 +1,6 @@
 import { PriceSettings, priceFacts } from '@core/domain/pricing/product-price';
 import { StoredDefinition } from '@core/storage/stored-data';
-import { isDay } from '@core/utils/day';
+import { isDay, localDay } from '@core/utils/day';
 import { foldText } from '@core/utils/fold-text';
 import {
   Guarded,
@@ -45,6 +45,8 @@ export const PRODUCT_FILTER_SCHEMA = {
     'energy',
     'deck',
   ],
+  verdicts: ['ok', 'wa', 'ko', 'none'],
+  releases: ['released', 'upcoming'],
   lists: ['expansion', 'favorite', 'wished', 'obtained'],
 } as const satisfies Record<string, readonly string[]>;
 
@@ -52,9 +54,13 @@ export type ProductSort = (typeof PRODUCT_FILTER_SCHEMA.sorts)[number];
 export type ProductStatus = (typeof PRODUCT_FILTER_SCHEMA.statuses)[number];
 export type ExtraKind = (typeof PRODUCT_FILTER_SCHEMA.extras)[number];
 export type ListKind = (typeof PRODUCT_FILTER_SCHEMA.lists)[number];
+export type ReleaseState = (typeof PRODUCT_FILTER_SCHEMA.releases)[number];
 
 const isPackCount = (data: unknown): data is number =>
   isNumber(data) && Number.isInteger(data) && data >= 0;
+
+const isPriceRange = isObjectOf({}, { min: isNumber, max: isNumber });
+export type PriceRange = Guarded<typeof isPriceRange>;
 
 const isProductFilter = isObjectOf(
   {
@@ -64,16 +70,25 @@ const isProductFilter = isObjectOf(
     packs: isArrayOf(isPackCount),
     extras: isArrayOf(isOneOf(PRODUCT_FILTER_SCHEMA.extras)),
   },
-  {},
+  {
+    verdicts: isArrayOf(isOneOf(PRODUCT_FILTER_SCHEMA.verdicts)),
+    releases: isArrayOf(isOneOf(PRODUCT_FILTER_SCHEMA.releases)),
+    pvp: isPriceRange,
+    perPack: isPriceRange,
+  },
 );
 export type ProductFilter = Guarded<typeof isProductFilter>;
 
-export const DEFAULT_FILTER: ProductFilter = {
+export const DEFAULT_FILTER: Required<ProductFilter> = {
   sort: 'list',
   statuses: [],
   languages: [],
   packs: [],
   extras: [],
+  verdicts: [],
+  releases: [],
+  pvp: {},
+  perPack: {},
 };
 
 export const LIST_FILTERS: StoredDefinition<Record<ListKind, ProductFilter>> = {
@@ -117,6 +132,11 @@ export const extraKindsOf = ({ name, extras }: Pick<ProductFields, 'name' | 'ext
   return PRODUCT_FILTER_SCHEMA.extras.filter((kind) => EXTRA_PATTERNS[kind].test(text));
 };
 
+const releaseOf = (date: string) => {
+  if (!isDay(date)) return null;
+  return date > localDay(new Date()) ? 'upcoming' : 'released';
+};
+
 type ListedProduct = Pick<
   ReturnType<typeof viewExpansion>['products'][number],
   | 'name'
@@ -142,6 +162,7 @@ export const productFacts = (
   language: product.language,
   packs: product.packs,
   date: product.date,
+  release: releaseOf(product.date),
   priority: product.priority,
   isFavorite: product.isFavorite,
   isWished: product.isWished,
@@ -151,7 +172,9 @@ export const productFacts = (
   extras: extraKindsOf(product),
   ...priceFacts(
     product,
-    findings.map(({ price }) => price),
+    [...findings]
+      .sort((a, b) => Number(b.isAvailable) - Number(a.isAvailable))
+      .map(({ price }) => price),
     settings,
   ),
 });
@@ -160,30 +183,69 @@ export type ProductFacts = ReturnType<typeof productFacts>;
 export const matchesSearch = ({ foldedName }: ProductFacts, text: string) =>
   foldedName.includes(foldText(text));
 
+const boundsOf = (values: readonly (number | null)[]) => {
+  const known = values.filter((value) => value !== null);
+  if (!known.length) return null;
+  const min = Math.floor(Math.min(...known));
+  return { min, max: Math.max(Math.ceil(Math.max(...known)), min + 1) };
+};
+export type PriceBounds = NonNullable<ReturnType<typeof boundsOf>>;
+
+const verdictChoice = ({ verdict }: ProductFacts) => verdict ?? 'none';
+
 export const filterOptions = (facts: readonly ProductFacts[]) => {
   const languages = new Set(facts.map(({ language }) => language));
   const extras = new Set(facts.flatMap((item) => item.extras));
+  const verdicts = new Set(facts.map(verdictChoice));
+  const releases = new Set(facts.map(({ release }) => release));
   return {
     languages: [...new Set([...PRODUCT_LANGUAGES, ...languages])].filter((language) =>
       languages.has(language),
     ),
     packs: [...new Set(facts.map(({ packs }) => packs))].filter(isPackCount).sort((a, b) => a - b),
     extras: PRODUCT_FILTER_SCHEMA.extras.filter((kind) => extras.has(kind)),
+    verdicts: PRODUCT_FILTER_SCHEMA.verdicts.filter((verdict) => verdicts.has(verdict)),
+    releases: PRODUCT_FILTER_SCHEMA.releases.filter((release) => releases.has(release)),
+    pvp: boundsOf(facts.map(({ pvp }) => pvp)),
+    perPack: boundsOf(facts.map(({ perPack }) => perPack)),
   };
 };
+
+const within = <T>(chosen: readonly T[] = [], available: readonly T[]) =>
+  chosen.filter((value) => available.includes(value));
+
+const rangeWithin = ({ min, max }: PriceRange = {}, bounds: PriceBounds | null) =>
+  bounds
+    ? {
+        ...(min !== undefined && min > bounds.min && { min }),
+        ...(max !== undefined && max < bounds.max && { max }),
+      }
+    : {};
 
 export const effectiveFilter = (
   filter: ProductFilter,
   options: ReturnType<typeof filterOptions>,
 ) => ({
   ...filter,
-  languages: filter.languages.filter((language) => options.languages.includes(language)),
-  packs: filter.packs.filter((packs) => options.packs.includes(packs)),
-  extras: filter.extras.filter((kind) => options.extras.includes(kind)),
+  languages: within(filter.languages, options.languages),
+  packs: within(filter.packs, options.packs),
+  extras: within(filter.extras, options.extras),
+  verdicts: within(filter.verdicts, options.verdicts),
+  releases: within(filter.releases, options.releases),
+  pvp: rangeWithin(filter.pvp, options.pvp),
+  perPack: rangeWithin(filter.perPack, options.perPack),
 });
 
-export const activeCount = ({ statuses, languages, packs, extras }: ProductFilter) =>
-  statuses.length + languages.length + packs.length + extras.length;
+const isNarrowing = ({ min, max }: PriceRange) => min !== undefined || max !== undefined;
+
+export const activeCount = (filter: Required<ProductFilter>) =>
+  filter.statuses.length +
+  filter.languages.length +
+  filter.packs.length +
+  filter.extras.length +
+  filter.verdicts.length +
+  filter.releases.length +
+  [filter.pvp, filter.perPack].filter(isNarrowing).length;
 
 const STATUS_FACTS = {
   favorite: 'isFavorite',
@@ -194,12 +256,29 @@ const STATUS_FACTS = {
   ideal: 'isIdeal',
 } as const satisfies Record<ProductStatus, keyof ProductFacts>;
 
+const inRange = (value: number | null, range: PriceRange) =>
+  !isNarrowing(range) ||
+  (value !== null && value >= (range.min ?? 0) && value <= (range.max ?? Infinity));
+
 const matchesFilter = (
   facts: ProductFacts,
-  { statuses, languages, packs, extras }: ProductFilter,
+  {
+    statuses,
+    languages,
+    packs,
+    extras,
+    verdicts = [],
+    releases = [],
+    pvp = {},
+    perPack = {},
+  }: ProductFilter,
 ) =>
   (!languages.length || languages.includes(facts.language)) &&
   (!packs.length || packs.includes(facts.packs)) &&
+  (!verdicts.length || verdicts.includes(verdictChoice(facts))) &&
+  (!releases.length || releases.some((release) => release === facts.release)) &&
+  inRange(facts.pvp, pvp) &&
+  inRange(facts.perPack, perPack) &&
   statuses.every((status) => facts[STATUS_FACTS[status]]) &&
   extras.every((kind) => facts.extras.includes(kind));
 

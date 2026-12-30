@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { chooseLanguage } from './support/nav';
 
-const SPANISH = { lang: 'es' as const, heading: 'Página no encontrada', link: 'Ir a la portada' };
-const ENGLISH = { lang: 'en' as const, heading: 'Page not found', link: 'Go to the home page' };
+const SPANISH = { lang: 'es' as const, heading: 'Página no encontrada', link: 'Volver al inicio' };
+const ENGLISH = { lang: 'en' as const, heading: 'Page not found', link: 'Back to home' };
 
 for (const { path, lang, heading, link } of [
   { path: '/nope', ...SPANISH },

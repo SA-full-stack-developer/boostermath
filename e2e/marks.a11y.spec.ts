@@ -8,7 +8,7 @@ const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBR
 const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
 const ETB = 'ETB 9 sobres';
 const MINI = 'Minilata 2 sobres';
-const EXPANSION = 'Celebración 30.º Aniversario (30th Celebration)';
+const EXPANSION = 'Celebración 30.º Aniversario (30th Celebration, 30C)';
 const KEY = 'boostermath.v2.expansion.30-aniversario';
 const MARKED = {
   '30-aniversario/etb-9-sobres': { isFavorite: true, priority: 1, isWished: true },
@@ -177,7 +177,6 @@ test('AC19 the empty views and the sheet title follow the language', async ({ pa
   await header(page, 'Wishlist').click();
   await expect(page.getByText('Your wishlist is empty.')).toBeVisible();
   await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
-  await page.locator('a[href="/juegos/pokemon"]').first().click();
   await page.locator('a[href="/juegos/pokemon/30-aniversario"]').click();
   await page.getByRole('button', { name: `Obtained ${ETB}`, exact: true }).click();
   await expect(heading(page, 'Obtained', 2)).toBeVisible();
@@ -200,8 +199,7 @@ test('AC19 the warnings on a view follow the language', async ({ page }) => {
   });
   await mark(page, 'Wishlist', true).click();
   await expect(page.getByText('No se ha podido guardar.', { exact: false })).toBeVisible();
-  await flipCard(page, ETB);
-  await card.getByRole('checkbox').click();
+  await card.getByRole('button', { name: `Descontar los extras del precio ${ETB}` }).click();
   await expect(page.getByText('Parte de tus cambios no se pueden guardar')).toBeVisible();
   await english(page);
   await expect(page.getByText('Enter a whole number of 1 or more.')).toBeVisible();

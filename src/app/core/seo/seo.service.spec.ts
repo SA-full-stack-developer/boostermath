@@ -95,8 +95,8 @@ describe('SeoService', () => {
       (script) => script.textContent ?? '',
     );
   const listOf = (name: string): StructuredNode => ({
-    '@type': 'ItemList',
-    itemListElement: [{ '@type': 'ListItem', position: 1, name, url: '/' }],
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ '@type': 'ListItem', position: 1, name, item: '/' }],
   });
   const describeWithData = (name: string) =>
     seo.describe('/', {

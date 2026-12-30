@@ -53,8 +53,8 @@ describe('FindingSummary', () => {
   it('AC7 names the empty summary by its visible text so the name contains the label (WCAG 2.5.3)', async () => {
     const button = await summaryButton(0);
     expect(button.hasAttribute('aria-label')).toBe(false);
-    expect(button.textContent).toContain('Añadir hallazgo…');
-    expect(button.textContent).toContain('Hallazgos · 0');
+    expect(button.textContent?.trim()).toBe('Añadir hallazgo');
+    expect(button.classList).toContain('button');
   });
 
   it('AC7 keeps the product name in the accessible name when there are findings', async () => {
@@ -72,6 +72,18 @@ describe('FindingSummary', () => {
     expect(ok).toContain('Compra');
     expect(wa).toContain('Aceptable');
     expect(ko).toContain('Caro');
+  });
+
+  it('AC1 shows the available findings first', async () => {
+    const element = await render(3, [
+      { ...FINDING, shop: 'Alfa', isAvailable: false },
+      { ...FINDING, shop: 'Beta' },
+      { ...FINDING, shop: 'Gamma' },
+    ]);
+    const shops = Array.from(element.querySelectorAll('[data-testid="finding-shop"]'), (shop) =>
+      shop.textContent?.trim(),
+    );
+    expect(shops).toEqual(['Beta', 'Gamma', 'Alfa']);
   });
 
   it('AC12 marks only the unavailable line', async () => {

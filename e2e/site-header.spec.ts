@@ -1,17 +1,20 @@
 import { Locator, Page, Route, expect } from '@playwright/test';
 import { CATALOG_PAGE, LIBRARY_KEY, SEED, open, openSeeded, test } from './support/backup';
-import { closePanel, mainNav, openPanel, panel, tab } from './support/nav';
+import { closeMore, mainNav, morePanel, moreTab, openMore } from './support/nav';
+import { chosenGame } from './support/home';
 import { LANGUAGE_KEY } from './support/visual';
 
 const MIN_TARGET = 44;
+const CLOSE_TARGET = 24;
 const MAX_HEADER = 56;
+const MAX_WIDE_HEADER = 69;
 const LANGUAGES = ['es', 'en'] as const;
 const WIDTHS = [320, 360];
 const FOOTER_NAME = /^(Enlaces del sitio|Site links)$/;
 
 const FOOTER = {
   es: [
-    { title: 'Herramientas', links: ['Calculadora', 'Glosario'] },
+    { title: 'Herramientas', links: ['Glosario'] },
     { title: 'Información', links: ['Preguntas frecuentes', 'Metodología', 'Sobre BoosterMath'] },
     {
       title: 'Legal',
@@ -19,7 +22,7 @@ const FOOTER = {
     },
   ],
   en: [
-    { title: 'Tools', links: ['Calculator', 'Glossary'] },
+    { title: 'Tools', links: ['Glossary'] },
     {
       title: 'Information',
       links: ['Frequently asked questions', 'Methodology', 'About BoosterMath'],
@@ -35,7 +38,6 @@ const PUBLIC_LINKS = [
   '/calendar',
   '/news',
   '/data',
-  '/calculadora',
   '/glosario',
   '/faq',
   '/metodologia',
@@ -62,6 +64,7 @@ const measure = (scope: Locator) =>
           name: (element.getAttribute('aria-label') ?? element.textContent ?? '').trim(),
           width: Math.round(width * 100) / 100,
           height: Math.round(height * 100) / 100,
+          isClose: element.getAttribute('data-testid') === 'close-button',
           isClipped: [element, ...element.querySelectorAll('*')].some(
             (node) => node.clientWidth > 0 && node.scrollWidth > node.clientWidth,
           ),
@@ -72,9 +75,10 @@ const measure = (scope: Locator) =>
 const expectComfortable = async (scope: Locator) => {
   const controls = await measure(scope);
   expect(controls.length).toBeGreaterThan(0);
-  expect(controls.filter(({ width, height }) => width < MIN_TARGET || height < MIN_TARGET)).toEqual(
-    [],
+  const small = controls.filter(
+    ({ width, height, isClose }) => Math.min(width, height) < (isClose ? CLOSE_TARGET : MIN_TARGET),
   );
+  expect(small).toEqual([]);
   expect(controls.filter(({ isClipped }) => isClipped)).toEqual([]);
 };
 
@@ -119,11 +123,9 @@ for (const language of LANGUAGES) {
         ),
       ).toBe(true);
       await expectComfortable(header);
-      for (const name of ['Juegos', 'Más'] as const) {
-        await openPanel(page, name);
-        await expectComfortable(panel(page, name));
-        await closePanel(page, name);
-      }
+      await openMore(page);
+      await expectComfortable(morePanel(page));
+      await closeMore(page);
       await openFooter(page);
       await expectComfortable(footer(page));
     });
@@ -158,13 +160,12 @@ for (const name of LONG_NAMES) {
     [1024, 'es'],
     [1024, 'en'],
   ] as const) {
-    test(`AC1 AC2 AC3 AC11 keeps the bar in one row with the game "${name.slice(0, 12)}" at ${width} px in ${language}`, async ({
+    test(`AC1 AC2 AC3 AC11 keeps the bar in one row with the chosen game "${name.slice(0, 12)}" at ${width} px in ${language}`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 740 });
-      await openSeeded(page, '/juegos/largo', withLongGame(language, name));
-      const games = tab(page, 'Juegos');
-      await expect(games).toHaveAccessibleName(name);
+      await openSeeded(page, '/?juego=largo', withLongGame(language, name));
+      await expect(chosenGame(page)).toContainText(name);
       const bar = await mainNav(page).boundingBox();
       const header = await page.getByRole('banner').boundingBox();
       if (width < 1024) {
@@ -180,7 +181,7 @@ for (const name of LONG_NAMES) {
           )
           .toBeGreaterThanOrEqual(bar?.height ?? 0);
       } else {
-        expect(header?.height).toBeLessThanOrEqual(MAX_HEADER);
+        expect(header?.height).toBeLessThanOrEqual(MAX_WIDE_HEADER);
       }
       await expectTouchable(page);
       expect(
@@ -188,9 +189,6 @@ for (const name of LONG_NAMES) {
           () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
         ),
       ).toBe(true);
-      await openPanel(page, 'Juegos');
-      await expect(panel(page, 'Juegos').getByRole('link', { name, exact: true })).toBeVisible();
-      await expect(panel(page, 'Juegos').getByRole('heading', { name })).toBeVisible();
     });
   }
 }
@@ -240,18 +238,9 @@ test('AC9 marks the current brand tab in more than colour', async ({ page }) => 
   );
 });
 
-test('AC9 marks Juegos while inside a game', async ({ page }) => {
-  await openSeeded(page, CATALOG_PAGE);
-  await expectMarked(
-    page,
-    tab(page, 'Juegos'),
-    mainNav(page).getByRole('link', { name: 'Wishlist' }),
-  );
-});
-
 test('AC9 marks Más while inside a section', async ({ page }) => {
   await openSeeded(page, '/calendar');
-  await expectMarked(page, tab(page, 'Más'), mainNav(page).getByRole('link', { name: 'Wishlist' }));
+  await expectMarked(page, moreTab(page), mainNav(page).getByRole('link', { name: 'Wishlist' }));
 });
 
 test('AC1 serves the light logo at its real size', async ({ page }) => {
@@ -278,7 +267,7 @@ test('AC1 names the home link once and keeps the logo decorative', async ({ page
 test('AC2 gives every tab its own icon', async ({ page }) => {
   await openSeeded(page, '/');
   const tabs = mainNav(page).locator('a.tab, button.tab');
-  await expect(tabs).toHaveCount(5);
+  await expect(tabs).toHaveCount(4);
   for (const control of await tabs.all()) {
     await expect(control.locator('app-icon svg')).toHaveCount(1);
     expect(
@@ -317,16 +306,14 @@ const BROKEN_CATALOGS = [
 ];
 
 for (const { name, answer } of BROKEN_CATALOGS) {
-  test(`M3 shows no Juegos tab when the catalog ${name}`, async ({ page }) => {
+  test(`M3 keeps the three marks and More when the catalog ${name}`, async ({ page }) => {
     await page.route('**/data/*.json', answer);
     await open(page, '/favorites');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(mainNav(page).getByRole('link', { name: 'Favoritos' })).toBeVisible();
     await expect(mainNav(page).getByRole('link')).toHaveCount(3);
     await expect(mainNav(page).getByRole('button', { name: 'Más' })).toBeVisible();
-    await expect(mainNav(page).getByRole('button')).toHaveCount(1);
-    await expect(mainNav(page).locator('button[aria-controls="panel-games"]')).toHaveCount(0);
-    await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).toHaveCount(0);
+    await expect(mainNav(page).locator('button[aria-expanded]')).toHaveCount(1);
   });
 }
 
@@ -375,13 +362,13 @@ test('AC17 shows the three footer blocks at 1280 px', async ({ page }) => {
   }
 });
 
-for (const path of ['/', '/juegos/pokemon/', '/glosario/']) {
+for (const path of ['/', CATALOG_PAGE, '/glosario/']) {
   test(`AC15 serves the links and the title of ${path} without running JavaScript`, async ({
     request,
   }) => {
     const html = await (await request.get(path)).text();
     expect(html).toMatch(/<h1[\s>]/);
-    expect(html).toContain('href="/juegos/pokemon"');
+    expect(html).toContain('href="/"');
     for (const link of PUBLIC_LINKS) expect(html).toContain(`href="${link}"`);
   });
 }

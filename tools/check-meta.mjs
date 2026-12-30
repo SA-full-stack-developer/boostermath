@@ -40,22 +40,29 @@ const EXPECTED = {
 const readHtml = (path) => readFileSync(new URL(path, DIST), 'utf8');
 
 const readCatalogPages = () =>
-  readCatalog().flatMap((game) => [
-    {
-      path: `juegos/${game.id}/`,
-      heading: game.name,
-      names: game.expansions.map(({ name }) => name),
-    },
-    ...game.expansions.map(({ id, name, csv }) => ({
+  readCatalog().flatMap((game) =>
+    game.expansions.map(({ id, name, csv }) => ({
       path: `juegos/${game.id}/${id}/`,
       heading: name,
-      isExpansion: true,
       names: csv
         .split('\n')
         .filter((line) => line.trim() && !line.startsWith('#'))
         .map((line) => line.split(';')[0]),
     })),
-  ]);
+  );
+
+export const redirectProblems = (file, html, game) => {
+  const refresh =
+    html && new JSDOM(html).window.document.querySelector('meta[http-equiv="refresh"]');
+  return refresh?.content === `0; url=/?juego=${game}`
+    ? []
+    : [`${file}: does not redirect to the home with the game chosen`];
+};
+
+const checkRedirect = ({ id }) => {
+  const file = `juegos/${id}/index.html`;
+  return redirectProblems(file, existsSync(new URL(file, DIST)) && readHtml(file), id);
+};
 
 const readPublished = (path) => {
   const file = `${path}index.html`;
@@ -103,7 +110,7 @@ const firstWords = (main) => {
   return words.slice(0, 200);
 };
 
-const introChecks = (document, name) => {
+const introChecks = (document, name, isDated) => {
   const words = firstWords(document.querySelector('main'));
   const text = words
     .map(({ word }) => word)
@@ -113,14 +120,14 @@ const introChecks = (document, name) => {
     [text.includes('precio por sobre'), 'does not explain the price per pack at the start'],
     [text.includes(name.toLowerCase()), `does not name "${name}" at the start`],
     [
-      words.some(({ node }) => node.parentElement.closest('time[data-updated]')),
+      !isDated || words.some(({ node }) => node.parentElement.closest('time[data-updated]')),
       'shows no update date at the start',
     ],
   ];
 };
 
-export const introProblems = (file, document, name) =>
-  problemsOf(file, introChecks(document, name));
+export const introProblems = (file, document, name, isDated = true) =>
+  problemsOf(file, introChecks(document, name, isDated));
 
 export const checkSitePage = ({ path }) => {
   const published = readPublished(`${path}/`);
@@ -133,7 +140,7 @@ export const checkSitePage = ({ path }) => {
   ]);
 };
 
-const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
+export const checkCatalogPage = ({ path, heading, names }) => {
   const published = readPublished(path);
   const { file, html, document, headings } = published;
   if (!document) return [`${file}: missing`];
@@ -145,15 +152,19 @@ const checkCatalogPage = ({ path, heading, names, isExpansion = false }) => {
   const problems = problemsOf(file, [
     ...publicChecks(path, published),
     [isDeepStrictEqual(headings, [heading]), `has the headings ${JSON.stringify(headings)}`],
-    [isDeepStrictEqual([...listed].sort(), [...names].sort()), 'does not list its catalog'],
     [document.querySelectorAll('.notices p').length === 0, 'shows a notice'],
     [!html.includes('class="finding-list__item"'), 'publishes findings'],
-    [!document.querySelector('main [aria-pressed="true"]'), 'publishes marks'],
-    [!isExpansion || isDeepStrictEqual(listed, names), 'does not follow the catalog order'],
-    [!isExpansion || !names.length || count === expectedCount, `has the count "${count}"`],
+    [!document.querySelector('main [aria-pressed="true"]:not([id$=":extras"])'), 'publishes marks'],
+    [isDeepStrictEqual(listed, names), 'does not follow the catalog order'],
+    [!names.length || count === expectedCount, `has the count "${count}"`],
   ]);
-  return [...introProblems(file, document, heading), ...problems];
+  return [...introProblems(file, document, heading, false), ...problems];
 };
+
+export const checkCatalog = (games, pages) => [
+  ...pages.flatMap(checkCatalogPage),
+  ...games.flatMap(checkRedirect),
+];
 
 export const findRepeated = (name, pages) => {
   const values = pages.map((page) => page[name][0]);
@@ -176,7 +187,7 @@ const checkHome = ([path, expected]) => {
   ];
 };
 
-const run = () => {
+export const run = () => {
   const catalogPages = readCatalogPages();
   const publicPaths = [
     '',
@@ -194,7 +205,7 @@ const run = () => {
     ...Object.entries(EXPECTED).flatMap(checkHome),
     ...privateProblems,
     ...SITE_PAGES.flatMap(checkSitePage),
-    ...catalogPages.flatMap(checkCatalogPage),
+    ...checkCatalog(readCatalog(), catalogPages),
     ...findRepeated('title', published),
     ...findRepeated('description', published),
   ];

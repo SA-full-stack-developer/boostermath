@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Locator, Page, expect, test } from '@playwright/test';
+import { closeFilters, filtersDialog, filtersToggle, openFilters } from './support/filters';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
@@ -35,7 +36,6 @@ const audit = async (page: Page, width: number) => {
 };
 const main = (page: Page) => page.getByRole('main');
 const search = (page: Page) => main(page).getByRole('searchbox', { name: 'Buscar producto' });
-const panel = (page: Page) => main(page).getByRole('button', { name: /^Filtros/ });
 const count = (page: Page) =>
   main(page)
     .getByRole('status')
@@ -53,15 +53,16 @@ for (const width of [360, 1280]) {
   for (const path of LISTS) {
     test(`AC21 ${path} with the filters open passes the audit at ${width} px`, async ({ page }) => {
       await open(page, path, width);
-      await panel(page).click();
-      await expect(panel(page)).toHaveAttribute('aria-expanded', 'true');
+      const favorites = filtersDialog(page).getByRole('button', { name: 'Favoritos', exact: true });
+      await openFilters(page);
       await audit(page, width);
-      await main(page).getByRole('button', { name: 'Favoritos', exact: true }).click();
+      await favorites.click();
+      await closeFilters(page);
       await search(page).fill('nada');
-      await expect(
-        main(page).getByRole('button', { pressed: true, name: 'Favoritos' }),
-      ).toBeVisible();
       await expect(count(page)).toHaveText(/^\s*0 de /);
+      await audit(page, width);
+      await openFilters(page);
+      await expect(favorites).toHaveAttribute('aria-pressed', 'true');
       await audit(page, width);
     });
   }
@@ -89,10 +90,13 @@ for (const path of LISTS) {
     await page.keyboard.press('n');
     await expect(sort).toHaveValue('name');
     await page.keyboard.press('Tab');
-    await expect(panel(page)).toBeFocused();
+    await expect(filtersToggle(page)).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(panel(page)).toHaveAttribute('aria-expanded', 'true');
-    const favorites = main(page)
+    await expect(filtersDialog(page)).toBeVisible();
+    const state = filtersDialog(page).locator('summary').filter({ hasText: 'Estado' });
+    await tabTo(page, state);
+    await page.keyboard.press('Enter');
+    const favorites = filtersDialog(page)
       .getByRole('group', { name: 'Estado' })
       .getByRole('button', { name: 'Favoritos', exact: true });
     await page.keyboard.press('Tab');
@@ -102,20 +106,21 @@ for (const path of LISTS) {
     await expect(favorites).toHaveAttribute('aria-pressed', 'true');
     await expect(count(page)).toHaveText(/ de /);
     await expect(favorites).toBeFocused();
-    const clear = main(page).getByRole('button', { name: 'Quitar filtros' });
+    const clear = filtersDialog(page).getByRole('button', { name: 'Quitar filtros' });
     await tabTo(page, clear);
     await page.keyboard.press('Enter');
-    await expect(search(page)).toBeFocused();
     await expect(count(page)).toHaveText(total);
     await expect(favorites).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Escape');
+    await expect(filtersDialog(page)).toBeHidden();
+    await expect(filtersToggle(page)).toBeFocused();
   });
 }
 
 test('AC20 every filter has a name and says whether it is pressed', async ({ page }) => {
   await open(page, POKEMON_30);
-  await panel(page).click();
-  await expect(panel(page)).toHaveAttribute('aria-expanded', 'true');
-  const options = main(page)
+  await openFilters(page);
+  const options = filtersDialog(page)
     .getByRole('group', { name: /^(Estado|Idioma|Sobres|Extras)$/ })
     .getByRole('button');
   expect(await options.count()).toBeGreaterThan(6);

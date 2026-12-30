@@ -27,6 +27,7 @@ import { DayPipe } from '@shared/pipes/day.pipe';
 import { PercentPipe } from '@shared/pipes/percent.pipe';
 import { InputModality } from '@shared/services/input-modality/input-modality';
 import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
+import { Icon } from '@shared/ui/icon/icon';
 import { StatusTag } from '@shared/ui/status-tag/status-tag';
 import { FindingForm } from '../finding-form/finding-form';
 
@@ -46,7 +47,16 @@ const dayOf = (at: number) => {
 
 @Component({
   selector: 'app-finding-list',
-  imports: [AmountPipe, DayPipe, FindingForm, FormModal, PercentPipe, StatusTag, TranslatePipe],
+  imports: [
+    AmountPipe,
+    DayPipe,
+    FindingForm,
+    FormModal,
+    Icon,
+    PercentPipe,
+    StatusTag,
+    TranslatePipe,
+  ],
   templateUrl: './finding-list.html',
   styleUrl: './finding-list.scss',
 })

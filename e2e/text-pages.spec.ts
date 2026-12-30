@@ -20,7 +20,7 @@ const TEXT_PAGES = [
 ];
 const INDEXED = TEXT_PAGES.slice(0, 2);
 const UNINDEXED = TEXT_PAGES.slice(2);
-const MEASURED = [...TEXT_PAGES, { key: 'calculator', path: '/calculadora/' }];
+const MEASURED = TEXT_PAGES;
 const CENTERED = [...MEASURED, { key: 'data', path: '/data' }];
 const IDS = {
   faq: [
@@ -106,7 +106,9 @@ const textWidths = (page: Page) =>
     const style = getComputedStyle(main);
     const inner = main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const paragraphs = [...main.querySelectorAll('p')].filter(
-      (paragraph) => !paragraph.closest('nav, app-tools-calculator'),
+      (paragraph) =>
+        !paragraph.closest('nav, app-tools-calculator, app-home-guide') &&
+        paragraph.getClientRects().length > 0,
     );
     return {
       inner,
@@ -150,7 +152,7 @@ const columnOf = (page: Page) =>
     };
     const main = document.querySelector('main') as HTMLElement;
     return {
-      view: document.documentElement.clientWidth / 2,
+      view: document.body.getBoundingClientRect().width / 2,
       heading: box(main.querySelector('h1')),
       text: box(main.querySelector('p')),
     };

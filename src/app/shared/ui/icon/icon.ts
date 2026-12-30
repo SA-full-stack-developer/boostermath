@@ -7,6 +7,8 @@ export type IconName =
   | 'heart'
   | 'bookmark'
   | 'package'
+  | 'gift'
+  | 'ban'
   | 'sliders-horizontal'
   | 'plus'
   | 'pencil'
@@ -17,11 +19,15 @@ export type IconName =
   | 'database'
   | 'wrench'
   | 'chevron-down'
+  | 'chevron-up'
   | 'moon'
-  | 'zap-off'
-  | 'square-plus'
-  | 'ellipsis'
-  | 'rotate-cw';
+  | 'sun'
+  | 'running'
+  | 'globe'
+  | 'cards'
+  | 'ellipsis-vertical'
+  | 'rotate-cw'
+  | 'download';
 
 @Component({
   selector: 'app-icon',

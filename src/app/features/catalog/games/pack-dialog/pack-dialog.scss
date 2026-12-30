@@ -1,4 +1,7 @@
+@use 'sass:math';
 @use 'variables';
+
+$deal-duration: variables.$pack-cut-duration + variables.$pack-hold-duration;
 
 .pack-dialog {
   width: 100%;
@@ -30,6 +33,15 @@
 .pack-dialog__title,
 .pack-dialog__hint {
   margin: 0;
+}
+
+.pack-dialog__stage {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  justify-content: center;
+  margin-inline: calc(-1 * var(--space-medium));
 }
 
 .pack-dialog__pack {
@@ -64,6 +76,17 @@
   pointer-events: none;
 }
 
+.pack-dialog__rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  max-width: 100%;
+
+  --rings-size: calc(#{variables.$pack-dialog-width} * 1.6);
+  --rings-color: var(--color-glow);
+}
+
 .pack-dialog__half--top {
   clip-path: polygon(0 0, 100% 0, 100% var(--cut-end), 0 var(--cut-start));
 }
@@ -73,21 +96,25 @@
 }
 
 .pack-dialog__card {
-  inset: 16% 13% 40%;
-  border: 2px solid var(--color-brand);
+  inset: 16% 21% auto;
+  border: 2px solid var(--color-glow);
   border-radius: var(--radius);
-  background: var(--color-surface);
+  background: url('/card-back.webp') center / cover;
+  aspect-ratio: 5 / 7;
   opacity: 0;
 
   --tilt: 0deg;
+  --shift: 0%;
 }
 
 .pack-dialog__card--left {
   --tilt: -9deg;
+  --shift: -32%;
 }
 
 .pack-dialog__card--right {
   --tilt: 9deg;
+  --shift: 32%;
 }
 
 .pack-dialog__line {
@@ -97,14 +124,14 @@
 }
 
 .pack-dialog__guide {
-  stroke: var(--color-on-scrim);
+  stroke: var(--color-glow);
   stroke-dasharray: 8 6;
   stroke-width: 2;
   filter: drop-shadow(0 0 2px var(--color-scrim));
 }
 
 .pack-dialog__trace {
-  stroke: var(--color-on-scrim);
+  stroke: var(--color-glow);
   stroke-dasharray: var(--cut-progress) 1;
   stroke-width: 6;
 }
@@ -122,7 +149,7 @@
 }
 
 .pack-dialog--cutting .pack-dialog__card {
-  animation: pack-dialog-card variables.$pack-cut-duration ease-out forwards;
+  animation: pack-dialog-card $deal-duration ease-out forwards;
 }
 
 @keyframes pack-dialog-top {
@@ -145,8 +172,9 @@
     transform: translateY(0) rotate(0);
   }
 
+  #{math.percentage(math.div(variables.$pack-cut-duration, $deal-duration))},
   to {
     opacity: 1;
-    transform: translateY(-22%) rotate(var(--tilt));
+    transform: translate(var(--shift), -18%) rotate(var(--tilt));
   }
 }

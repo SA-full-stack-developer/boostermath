@@ -1,14 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  computed,
-  effect,
-  inject,
-  input,
-  linkedSignal,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { FormField, form, readonly } from '@angular/forms/signals';
 import { RATE_CURRENCIES, RateCurrency, parseRate } from '@core/data/rates/rates';
 import { formatRate } from '@core/domain/pricing/price-format';
@@ -19,24 +9,17 @@ import { FieldError } from '@shared/ui/form/field-error/field-error';
 import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice';
 import { ToolsEditor } from '../tools-editor';
 import { rateRules } from '../tools.types';
+import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
 
 @Component({
   selector: 'app-tools-rates',
-  imports: [FieldError, FormField, SaveNotice, TranslatePipe],
+  imports: [FieldError, FormField, NumericInput, SaveNotice, TranslatePipe],
   templateUrl: './tools-rates.html',
   styleUrl: './tools-rates.scss',
 })
 export class ToolsRates {
-  readonly isEditable = input.required<boolean>();
-
   protected readonly editor = inject(ToolsEditor);
   private readonly _announcer = inject(Announcer);
-  protected readonly shownRates = computed(() =>
-    RATE_CURRENCIES.map((currency) => ({
-      currency,
-      text: formatRate(this.editor.rates()[currency]),
-    })),
-  );
 
   private readonly _rateTexts = linkedSignal<
     Record<RateCurrency, number>,
@@ -73,15 +56,6 @@ export class ToolsRates {
     }),
   );
   protected readonly saveResult = signal<SaveResult | null>(null);
-  private readonly _details = viewChild.required<ElementRef<HTMLDetailsElement>>('details');
-
-  constructor() {
-    effect(() => {
-      if (this.rateFields().some(({ messages }) => messages.length > 0))
-        this._details().nativeElement.open = true;
-    });
-  }
-
   protected writeRate(currency: RateCurrency, text: string) {
     const value = parseRate(text);
     if (value === null) return;

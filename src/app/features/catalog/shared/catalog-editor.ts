@@ -10,6 +10,7 @@ import {
   deleteExpansion,
   deleteGame,
   editExpansion,
+  NewExpansion,
   editGame,
   hideGame,
   restoreExpansion,
@@ -76,13 +77,13 @@ export class CatalogEditor {
     return saveAtomic(this._library, showHiddenGames(this._library.value()));
   }
 
-  createExpansion(gameId: string, fields: Pick<ExpansionFields, 'name' | 'logo'>) {
+  createExpansion(gameId: string, fields: NewExpansion) {
     const created = this.newExpansion(gameId, fields);
     if (!created) return { result: 'blocked' as const, id: '' };
     return { result: saveAtomic(this._library, created.library), id: created.id };
   }
 
-  newExpansion(gameId: string, fields: Pick<ExpansionFields, 'name' | 'logo'>) {
+  newExpansion(gameId: string, fields: NewExpansion) {
     if (!this._catalog.findGame(gameId)) return null;
     const stored = this._storedExpansionIds();
     return createExpansion(this._library.value(), this._catalog.source(), gameId, fields, stored);

@@ -1,6 +1,5 @@
 import { Page, expect, test as base } from '@playwright/test';
-import { mainNav, openPanel, panel } from './support/nav';
-import { gamePicker } from './support/home';
+import { chosenGame, gamePicker } from './support/home';
 
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const BASE = 'http://localhost';
@@ -83,14 +82,12 @@ test.describe('games', () => {
     await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('  Lorcana  ');
     await dialog(page).getByRole('radio', { name: '🔥' }).check();
     await dialog(page).getByRole('button', { name: 'Guardar' }).click();
-    await expect(page).toHaveURL(/\/juegos\/lorcana\/?$/);
-    await expect(heading(page)).toHaveText('🔥Lorcana');
+    await expect(page).toHaveURL('/');
+    await expect(chosenGame(page)).toContainText('🔥');
+    await expect(chosenGame(page)).toContainText('Lorcana');
     await expect(page.getByText('Este juego todavía no tiene expansiones.')).toBeVisible();
     await page.reload();
-    await expect(heading(page)).toHaveText('🔥Lorcana');
-    await openPanel(page, 'Juegos');
-    await expect(panel(page, 'Juegos').getByRole('link', { name: 'Lorcana' })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(chosenGame(page)).toContainText('Lorcana');
   });
 
   test('AC5 uploads an image for a game, keeps it and removes it', async ({ page }) => {
@@ -123,8 +120,8 @@ test.describe('games', () => {
       dialog(page).getByText('Imagen subida: solo se guarda en este navegador.'),
     ).toBeVisible();
     await dialog(page).getByRole('button', { name: 'Guardar' }).click();
-    await expect(page).toHaveURL(/\/juegos\/lorcana\/?$/);
-    const image = heading(page).locator('img');
+    await expect(page).toHaveURL('/');
+    const image = chosenGame(page).locator('img');
     await expect(image).toHaveAttribute('src', /^data:image\/webp;base64,/);
     await page.reload();
     await expect(image).toHaveAttribute('src', /^data:image\/webp;base64,/);
@@ -132,7 +129,7 @@ test.describe('games', () => {
     await dialog(page).getByRole('button', { name: 'Quitar imagen' }).click();
     await dialog(page).getByRole('button', { name: 'Guardar' }).click();
     await expect(image).toHaveCount(0);
-    await expect(heading(page)).toHaveText('⚡Lorcana');
+    await expect(chosenGame(page)).toContainText('⚡');
   });
 
   test('AC4 keeps the form open with the error next to the field', async ({ page }) => {
@@ -178,21 +175,17 @@ test.describe('games', () => {
       [expansionKey('dos')]: EMPTY_DATA,
       [expansionKey('30-aniversario')]: EMPTY_DATA,
     });
-    await open(page, '/juegos/mio/');
+    await open(page, '/?juego=mio');
     await page.getByRole('button', { name: 'Borrar juego' }).click();
     await expect(dialog(page)).toContainText('«Mi juego»');
     await expect(dialog(page)).toContainText('Uno');
     await expect(dialog(page)).toContainText('Dos');
     await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
-    await expect(heading(page)).toHaveText('🔥Mi juego');
+    await expect(chosenGame(page)).toContainText('Mi juego');
     await page.getByRole('button', { name: 'Borrar juego' }).click();
     await dialog(page).getByRole('button', { name: 'Borrar', exact: true }).click();
-    await expect(page).toHaveURL(/\/$/);
-    await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).toHaveAttribute(
-      'href',
-      /pokemon/,
-    );
-    await expect(mainNav(page).getByRole('link', { name: 'Mi juego' })).toHaveCount(0);
+    await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
+    await expect(gamePicker(page).getByRole('button', { name: 'Mi juego' })).toHaveCount(0);
     expect(await stored(page, expansionKey('uno'))).toBeNull();
     expect(await stored(page, expansionKey('dos'))).toBeNull();
     expect(await stored(page, expansionKey('30-aniversario'))).not.toBeNull();
@@ -203,19 +196,13 @@ test.describe('games', () => {
       [LIBRARY_KEY]: { ...LIBRARY, games: [ownGame] },
       [expansionKey('30-aniversario')]: { ...EMPTY_DATA, ideal: 5 },
     });
-    await open(page, '/juegos/pokemon/');
+    await open(page, '/?juego=pokemon');
     await page.getByRole('button', { name: 'Ocultar juego' }).click();
     await expect(dialog(page)).toContainText('volver a mostrarlo');
     await dialog(page).getByRole('button', { name: 'Ocultar', exact: true }).click();
-    await expect(page).toHaveURL(/\/$/);
-    await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).not.toHaveAttribute(
-      'href',
-      /pokemon/,
-    );
-    await expect(mainNav(page).getByRole('link', { name: 'Pokémon' })).toHaveCount(0);
+    await expect(gamePicker(page).getByRole('button', { name: 'Pokémon' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Mostrar juegos ocultos (1)' }).click();
-    await openPanel(page, 'Juegos');
-    await expect(panel(page, 'Juegos').getByRole('link', { name: 'Pokémon' })).toBeVisible();
+    await expect(gamePicker(page).getByRole('button', { name: 'Pokémon' })).toBeVisible();
     await open(page, '/juegos/pokemon/30-aniversario/');
     await expect(page.getByRole('textbox', { name: 'Ideal' })).toHaveValue('5,00');
     const kept = JSON.parse((await stored(page, expansionKey('30-aniversario'))) ?? '{}');
@@ -223,7 +210,7 @@ test.describe('games', () => {
   });
 
   test('AC7 never offers to remove the last visible game', async ({ page }) => {
-    await open(page, '/juegos/pokemon/');
+    await open(page, '/?juego=pokemon');
     await expect(page.getByRole('button', { name: 'Editar juego' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Ocultar juego' })).toHaveCount(0);
   });
@@ -239,8 +226,9 @@ test.describe('games', () => {
         lastExpansions: { pokemon: '30-aniversario' },
       },
     });
-    await open(page, '/juegos/pokemon/');
-    await expect(heading(page)).toHaveText('Página no encontrada');
+    await page.goto('/?juego=pokemon');
+    await expect(page).toHaveURL('/?juego=pokemon');
+    await expect(chosenGame(page)).toContainText('Mi juego');
     await open(page, '/juegos/pokemon/30-aniversario/');
     await expect(heading(page)).toHaveText('Página no encontrada');
     await open(page, '/');
@@ -265,21 +253,17 @@ test.describe('games', () => {
       dialog(page).getByText('No se ha podido guardar.', { exact: false }),
     ).toBeVisible();
     await expect(dialog(page).getByRole('textbox', { name: 'Nombre' })).toHaveValue('Lorcana');
-    await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).toHaveAttribute(
-      'href',
-      /pokemon/,
-    );
-    await expect(mainNav(page).getByRole('link', { name: 'Lorcana' })).toHaveCount(0);
+    await expect(gamePicker(page).getByRole('button', { name: 'Lorcana' })).toHaveCount(0);
   });
 });
 
 test.describe('expansions', () => {
   const POKEMON_30 = '/juegos/pokemon/30-aniversario/';
-  const ORIGINAL = 'Celebración 30.º Aniversario (30th Celebration)';
+  const ORIGINAL = 'Celebración 30.º Aniversario (30th Celebration, 30C)';
 
   test('AC2 creates an expansion in an empty game', async ({ page }) => {
     await seed(page, { [LIBRARY_KEY]: { ...LIBRARY, games: [ownGame] } });
-    await open(page, '/juegos/mio/');
+    await open(page, '/?juego=mio');
     await expect(page.getByText('Este juego todavía no tiene expansiones.')).toBeVisible();
     await page.getByRole('button', { name: 'Nueva expansión' }).click();
     await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill(' Primer capítulo ');
@@ -295,8 +279,16 @@ test.describe('expansions', () => {
 
   test('AC3 edits a catalog expansion and restores it', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    const changes = {
+      name: 'Treinta',
+      series: 'Escarlata',
+      releases: [{ region: 'Europa', date: '2026-10-01' }],
+    };
+    await seed(page, {
+      [LIBRARY_KEY]: { ...LIBRARY, expansionEdits: { '30-aniversario': changes } },
+    });
     await open(page, POKEMON_30);
-    await expect(page.getByRole('button', { name: 'Restaurar' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Editar expansión' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Borrar expansión' })).toHaveCount(0);
     const ideal = page.getByRole('textbox', { name: 'Ideal' });
     await ideal.fill('5');
@@ -304,23 +296,15 @@ test.describe('expansions', () => {
     await expect
       .poll(async () => JSON.parse((await stored(page, expansionKey('30-aniversario'))) ?? '{}'))
       .toMatchObject({ data: { ideal: 5 } });
-    await page.getByRole('button', { name: 'Editar expansión' }).click();
-    await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('Treinta');
-    await dialog(page).getByRole('textbox', { name: 'Serie (opcional)' }).fill('Escarlata');
-    await dialog(page).getByLabel('Fecha 1').fill('2026-10-01');
-    await dialog(page).getByRole('button', { name: 'Guardar' }).click();
-    await expect(dialog(page)).toHaveCount(0);
     await expect(heading(page)).toHaveText('Treinta');
-    await expect(page.getByText('Escarlata')).toBeVisible();
+    await expect(page.getByText('Escarlata')).toHaveCount(0);
     await expect(page.getByText('Europa 1 oct 2026')).toBeVisible();
-    await open(page, '/juegos/pokemon/');
+    await open(page, '/?juego=pokemon');
     const card = page.getByRole('link', { name: /Treinta/ });
     await expect(card).toContainText('1 oct 2026');
     await expect(page.getByRole('link', { name: new RegExp(ORIGINAL.slice(0, 12)) })).toHaveCount(
       0,
     );
-    const edits = JSON.parse((await stored(page, LIBRARY_KEY)) ?? '{}').data.expansionEdits;
-    expect(Object.keys(edits['30-aniversario']).sort()).toEqual(['name', 'releases', 'series']);
     await card.click();
     await page.getByRole('button', { name: 'Restaurar' }).click();
     await expect(dialog(page)).toContainText('«Treinta»');
@@ -333,22 +317,29 @@ test.describe('expansions', () => {
     await page.reload();
     await expect(heading(page)).toHaveText(ORIGINAL);
     await expect(ideal).toHaveValue('5,00');
-    await open(page, '/juegos/pokemon/');
+    await open(page, '/?juego=pokemon');
     await expect(page.getByRole('link', { name: /Treinta/ })).toHaveCount(0);
     await expect(page.getByRole('link', { name: /30\.º Aniversario/ })).toContainText(
       '16 sept 2026',
     );
   });
 
-  test('AC4 rejects an invalid date and an empty region', async ({ page }) => {
-    await open(page, POKEMON_30);
+  test('AC4 keeps release dates optional and rejects an empty name', async ({ page }) => {
+    await seed(page, {
+      [LIBRARY_KEY]: { ...LIBRARY, games: [ownGame], expansions: [ownExpansion('uno', 'Uno')] },
+    });
+    await open(page, '/juegos/mio/uno/');
     await page.getByRole('button', { name: 'Editar expansión' }).click();
-    await dialog(page).getByRole('button', { name: 'Añadir fecha' }).click();
+    await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('');
     await dialog(page).getByRole('button', { name: 'Guardar' }).click();
-    await expect(dialog(page).getByText('Escribe una fecha válida.')).toBeVisible();
     await expect(dialog(page).getByText('Este campo es obligatorio.')).toBeVisible();
+    await expect(dialog(page).getByText('Escribe una fecha válida.')).toHaveCount(0);
     const saved = JSON.parse((await stored(page, LIBRARY_KEY)) ?? '{}').data;
-    expect(saved.expansionEdits).toEqual({});
+    expect(saved.expansions[0]).toMatchObject({ name: 'Uno', releases: [] });
+    await dialog(page).getByRole('textbox', { name: 'Nombre' }).fill('Uno bis');
+    await dialog(page).getByRole('button', { name: 'Guardar' }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(heading(page)).toHaveText('Uno bis');
   });
 
   test('AC5 uploads the logo of an expansion and keeps it', async ({ page }) => {
@@ -357,6 +348,9 @@ test.describe('expansions', () => {
     });
     await open(page, '/juegos/mio/uno/');
     await page.getByRole('button', { name: 'Editar expansión' }).click();
+    await dialog(page)
+      .getByRole('button', { name: /^(Añadir|Cambiar) imagen$/ })
+      .click();
     await dialog(page)
       .locator('input[type="file"]')
       .setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: PNG });
@@ -379,7 +373,7 @@ test.describe('expansions', () => {
     await page.getByRole('button', { name: 'Borrar expansión' }).click();
     await expect(dialog(page)).toContainText('«Uno»');
     await dialog(page).getByRole('button', { name: 'Borrar', exact: true }).click();
-    await expect(page).toHaveURL(/\/juegos\/mio\/?$/);
+    await expect(page).toHaveURL('/');
     await expect(page.getByText('Este juego todavía no tiene expansiones.')).toBeVisible();
     expect(await stored(page, expansionKey('uno'))).toBeNull();
   });
@@ -414,9 +408,9 @@ test.describe('expansions', () => {
     await expect(page).toHaveURL(/\/juegos\/mio\/perdida\/?$/);
     await page.reload();
     await expect(heading(page)).toHaveText('Perdida');
-    await open(page, '/juegos/mio/');
+    await open(page, '/?juego=mio');
     await expect(page.getByRole('link', { name: /Perdida/ })).toBeVisible();
-    await open(page, '/juegos/pokemon/');
+    await open(page, '/?juego=pokemon');
     await expect(page.getByRole('link', { name: /Perdida/ })).toHaveCount(0);
   });
 });

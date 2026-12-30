@@ -14,12 +14,19 @@
   overflow-y: auto;
 }
 
+.form-modal--hero {
+  padding-block-start: 0;
+  border: 1px solid var(--color-control);
+}
+
 .form-modal::backdrop {
   background: var(--color-backdrop);
 }
 
 .form-modal__announcer {
   @include mixins.visually-hidden;
+
+  top: 0;
 }
 
 .form-modal__content {
@@ -38,4 +45,18 @@
 .form-modal__heading {
   margin: 0;
   font-size: var(--font-size-subtitle);
+}
+
+.form-modal--hero .form-modal__header {
+  position: absolute;
+  top: var(--space-small);
+  right: var(--space-small);
+  z-index: 1;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--color-background);
+}
+
+.form-modal--hero .form-modal__heading {
+  @include mixins.visually-hidden;
 }

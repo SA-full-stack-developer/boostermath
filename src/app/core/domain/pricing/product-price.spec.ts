@@ -147,6 +147,7 @@ describe('priceFacts', () => {
       perPack: expect.closeTo(7.389),
       pvpPerPack: expect.closeTo(5.161),
       pvp: 59.95,
+      verdict: 'wa',
       isIdeal: false,
     });
     expect(facts({}, [40, 80])).toMatchObject({
@@ -160,6 +161,7 @@ describe('priceFacts', () => {
       perPack: expect.closeTo(5.161),
       pvpPerPack: expect.closeTo(5.161),
       pvp: 59.95,
+      verdict: 'ok',
       isIdeal: true,
     });
   });
@@ -170,6 +172,7 @@ describe('priceFacts', () => {
       perPack: null,
       pvpPerPack: null,
       pvp: 40,
+      verdict: 'ok',
       isIdeal: true,
     });
     expect(facts(change, [80])).toMatchObject({ perPack: null, isIdeal: false });
@@ -180,6 +183,7 @@ describe('priceFacts', () => {
       perPack: null,
       pvpPerPack: null,
       pvp: null,
+      verdict: null,
       isIdeal: false,
     });
   });
@@ -189,6 +193,7 @@ describe('priceFacts', () => {
       perPack: expect.closeTo(2.944),
       pvpPerPack: null,
       pvp: null,
+      verdict: 'ok',
       isIdeal: true,
     });
   });

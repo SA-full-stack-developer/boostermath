@@ -8,7 +8,6 @@ import {
   signal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { latestUpdate } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { injectTexts } from '@core/i18n/inject-texts';
@@ -22,15 +21,13 @@ import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
-import { TextSections } from '@shared/ui/text-sections/text-sections';
 import { UpdatedDate } from '@shared/ui/updated-date/updated-date';
-import { ExpansionDialog } from '../../expansions/expansion-dialog/expansion-dialog';
 import { CatalogEditor } from '../../shared/catalog-editor';
-import { BoosterPack } from '../booster-pack/booster-pack';
 import { injectGameChoice } from '../game-choice';
-import { GameEmpty } from '../game-empty/game-empty';
+import { GameDetail } from '../game-detail/game-detail';
 import { GameForm } from '../game-form/game-form';
 import { GamePicker } from '../game-picker/game-picker';
+import { HomeGuide } from '../home-guide/home-guide';
 import { PackDialog } from '../pack-dialog/pack-dialog';
 
 @Component({
@@ -38,15 +35,12 @@ import { PackDialog } from '../pack-dialog/pack-dialog';
   imports: [
     LoadErrorDialog,
     GameForm,
-    BoosterPack,
+    GameDetail,
     GamePicker,
-    GameEmpty,
+    HomeGuide,
     EmptyState,
-    ExpansionDialog,
     NgTemplateOutlet,
     PackDialog,
-    RouterLink,
-    TextSections,
     TranslatePipe,
     SaveNotice,
     UpdatedDate,
@@ -62,19 +56,10 @@ export class HomePage {
   private readonly _pageFocus = inject(PageFocus);
   private readonly _injector = inject(Injector);
 
-  protected readonly dialog = signal<'game' | 'expansion' | null>(null);
+  protected readonly dialog = signal<'game' | null>(null);
   protected readonly outcome = new SaveOutcome();
-  protected readonly explain = computed(() => this._dictionary().home.explain);
   protected readonly choice = injectGameChoice(this.catalog.games);
   protected readonly chosenGame = computed(() => this.catalog.findGame(this.choice.chosen() ?? ''));
-  protected readonly openable = computed(
-    () =>
-      new Set(
-        this.chosenGame()?.expansions.flatMap((expansion) =>
-          this.catalog.view(expansion).products.length ? [expansion.id] : [],
-        ),
-      ),
-  );
   protected readonly isEmpty = computed(
     () => !this.catalog.isLoading() && !this.catalog.hasFailed() && !this.catalog.games().length,
   );
@@ -93,7 +78,11 @@ export class HomePage {
 
   protected showHidden() {
     if (this.outcome.settle(this.editor.showHiddenGames(), 'restored')) {
-      afterNextRender(() => this._pageFocus.focusTitle(), { injector: this._injector });
+      this.focusTitle();
     }
+  }
+
+  protected focusTitle() {
+    afterNextRender(() => this._pageFocus.focusTitle(), { injector: this._injector });
   }
 }

@@ -29,15 +29,6 @@
 
 .data-page__reset {
   align-self: flex-start;
-  border-color: var(--color-ko);
-  background: transparent;
-  color: var(--color-ko);
-
-  &:hover,
-  &:active {
-    background: transparent;
-    text-decoration: underline;
-  }
 
   &:disabled {
     border-style: dashed;

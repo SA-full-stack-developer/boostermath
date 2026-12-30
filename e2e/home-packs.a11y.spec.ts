@@ -24,6 +24,7 @@ const PAGES = [
     name: 'the home with its logos',
     show: async (page: Page) => {
       await open(page, '/');
+      await packLink(page, FIRST).scrollIntoViewIfNeeded();
       await expect(packLink(page, FIRST).locator('img[src$=".webp"]')).toHaveCount(2);
     },
   },
@@ -32,13 +33,14 @@ const PAGES = [
     show: async (page: Page) => {
       await page.route(FIRST_LOGO, (route) => route.abort());
       await open(page, '/');
+      await packLink(page, FIRST).scrollIntoViewIfNeeded();
       await expect(packLink(page, FIRST).getByText(FIRST, { exact: true })).toHaveCount(2);
     },
   },
   {
-    name: 'the game page',
+    name: 'the home from a game address',
     show: async (page: Page) => {
-      await open(page, '/juegos/pokemon/');
+      await open(page, '/?juego=pokemon');
       await expect(packLinks(page)).toHaveCount(10);
     },
   },

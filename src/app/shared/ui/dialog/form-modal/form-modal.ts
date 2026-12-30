@@ -15,6 +15,7 @@ import { Announcer } from '../../../services/announcer/announcer';
 import { InputModality } from '../../../services/input-modality/input-modality';
 import { PageFocus } from '../../../services/page-focus/page-focus';
 import { CloseButton } from '../close-button/close-button';
+import { veilPress } from '../veil-press';
 import { hiddenGap } from './hidden-gap';
 
 const CONTROLS =
@@ -25,9 +26,15 @@ const CONTROLS =
   imports: [CloseButton],
   templateUrl: './form-modal.html',
   styleUrl: './form-modal.scss',
+  host: {
+    '(pointerdown)': 'veil.press($event)',
+    '(click)': 'dismiss($event)',
+  },
 })
 export class FormModal {
+  protected readonly veil = veilPress((event) => this._isOutside(event));
   readonly heading = input.required<string>();
+  readonly isHero = input(false);
   readonly closed = output();
 
   private readonly _dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
@@ -110,7 +117,19 @@ export class FormModal {
     else this._pageFocus.focusTitle();
   }
 
+  protected dismiss(event: MouseEvent) {
+    if (this.veil.release(event)) this.closed.emit();
+  }
+
+  private _isOutside({ target, clientX, clientY }: MouseEvent) {
+    const dialog = this._dialog().nativeElement;
+    if (target !== dialog) return false;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    return clientX < left || clientX > right || clientY < top || clientY > bottom;
+  }
+
   protected cancel(event: Event) {
+    if (event.target !== event.currentTarget) return;
     event.preventDefault();
     this.closed.emit();
   }

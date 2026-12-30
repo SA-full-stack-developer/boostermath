@@ -19,11 +19,7 @@ const replaceAt = (data: ExpansionData, index: number, next: readonly Finding[])
 });
 
 export const sortFindings = <T extends { finding: Finding }>(entries: readonly T[]) =>
-  [...entries].sort(
-    (a, b) =>
-      Number(b.finding.isAvailable) - Number(a.finding.isAvailable) ||
-      a.finding.price - b.finding.price,
-  );
+  [...entries].sort((a, b) => a.finding.price - b.finding.price);
 
 export const addFinding = (data: ExpansionData, fields: FindingFields, now: number) => ({
   ...data,

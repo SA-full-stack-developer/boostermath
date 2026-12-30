@@ -1,9 +1,21 @@
-import { Component, ElementRef, computed, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { isUploadedImage } from '@core/utils/safe-url';
 import { IMAGE_TYPES, ShrinkError, shrinkImage } from '@core/utils/shrink-image';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FieldError } from '../field-error/field-error';
 import { FieldControl } from '../field-control/field-control';
+import { Icon } from '../../icon/icon';
 import { Picture } from '../../picture/picture';
 
 const UPLOAD_ERRORS = {
@@ -15,12 +27,18 @@ const PASTED_DATA = 'common.image.invalidLink';
 
 @Component({
   selector: 'app-image-field',
-  imports: [FieldError, Picture, TranslatePipe],
+  imports: [FieldError, Icon, NgTemplateOutlet, Picture, TranslatePipe],
   templateUrl: './image-field.html',
   styleUrl: './image-field.scss',
 })
 export class ImageField extends FieldControl {
+  readonly isLegendHidden = input(false);
+  readonly isHero = input(false);
+  readonly fallbacks = input<readonly string[]>([]);
+
+  protected readonly isPresent = Boolean;
   protected readonly accept = IMAGE_TYPES.join(',');
+  protected readonly sources = computed(() => [this.value(), ...this.fallbacks()]);
   protected readonly isUploaded = computed(() => isUploadedImage(this.value()));
   protected readonly link = computed(() => (this.isUploaded() ? '' : this.value()));
   protected readonly isReading = signal(false);
@@ -35,10 +53,22 @@ export class ImageField extends FieldControl {
     return this.isPastedData() ? [PASTED_DATA] : this.messages();
   });
 
+  protected readonly isOpen = signal(false);
+  protected readonly isPanelShown = computed(
+    () => !this.isHero() || this.isOpen() || this.isFlagged(),
+  );
+
+  private readonly _injector = inject(Injector);
   private readonly _input = viewChild.required<ElementRef<HTMLInputElement>>('linkInput');
 
   focus() {
-    this._input().nativeElement.focus();
+    const link = this._input().nativeElement;
+    if (this.isPanelShown()) {
+      link.focus();
+      return;
+    }
+    this.isOpen.set(true);
+    afterNextRender(() => link.focus(), { injector: this._injector });
   }
 
   protected write(link: string) {

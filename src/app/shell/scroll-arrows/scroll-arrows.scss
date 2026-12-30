@@ -1,0 +1,28 @@
+@use 'mixins';
+
+$filter-button: 3.5rem;
+
+:host {
+  @include mixins.stack($gap: var(--space-small));
+
+  position: fixed;
+  right: calc(var(--space-medium) + (#{$filter-button} - var(--control-height)) / 2);
+  bottom: calc(var(--space-large) + #{$filter-button} + var(--space-small));
+  z-index: 2;
+
+  @include mixins.until-large {
+    bottom: calc(
+      var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-medium) +
+        #{$filter-button} + var(--space-small)
+    );
+  }
+}
+
+.scroll-arrows__button {
+  @include mixins.round-button;
+
+  &[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+}

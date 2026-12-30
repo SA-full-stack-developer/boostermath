@@ -6,6 +6,7 @@
   @include mixins.plain-fieldset;
 
   flex-direction: column;
+  min-width: 0;
 }
 
 .image-field__legend {
@@ -17,14 +18,83 @@
   height: 6rem;
 }
 
-.image-field__link {
-  @include mixins.flex($gap: var(--space-small));
+.image-field__legend--hidden {
+  @include mixins.visually-hidden;
+}
 
-  flex-direction: column;
+.image-field__row {
+  @include mixins.wrap-row($align: flex-end);
+}
+
+.image-field__row--closed {
+  display: none;
+}
+
+.image-field__stage {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
+  position: relative;
+  cursor: pointer;
+
+  flex-direction: var(--stage-direction, column);
+  justify-content: center;
+  margin-inline: calc(-1 * var(--stage-bleed, var(--space-medium)));
+  padding: var(--stage-padding, var(--space-medium) var(--space-medium) var(--space-small));
+  border: var(--stage-border, none);
+  background:
+    linear-gradient(color-mix(in srgb, var(--color-scrim) 40%, transparent), var(--color-scrim)),
+    url('/card-back.webp') center / cover;
+}
+
+.image-field__logo {
+  width: var(--logo-width, min(16rem, 80%));
+  height: var(--logo-height, 4.5rem);
+}
+
+.image-field__toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.image-field__actions {
+  @include mixins.wrap-row($align: center);
+
+  flex: none;
+
+  justify-content: center;
+}
+
+@include mixins.floating-field('.image-field__link', '.image-field__label', '.image-field__input');
+
+.image-field__label {
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.image-field__link {
+  flex: 1 1 0;
+  min-width: 0;
+
+  @include mixins.until-small {
+    flex-basis: 100%;
+  }
 }
 
 .image-field__input {
+  min-width: 0;
   min-height: var(--control-height);
+}
+
+.image-field__remove {
+  @include mixins.flex($align: center, $justify: center);
+
+  position: relative;
+  z-index: 1;
+}
+
+.image-field__error--empty {
+  position: absolute;
 }
 
 .image-field__picker {

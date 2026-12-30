@@ -17,6 +17,14 @@
 }
 
 html {
+  @include mixins.from-large {
+    scrollbar-gutter: stable;
+  }
+
+  &:has(dialog:modal) {
+    overflow: hidden;
+  }
+
   @include mixins.until-large {
     @media (scripting: enabled) {
       scroll-padding-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
@@ -37,6 +45,10 @@ main {
   max-width: var(--content-width);
   margin: 0 auto;
   padding: var(--space-large) var(--space-medium);
+
+  @include mixins.from-large {
+    padding-inline: var(--space-large);
+  }
 }
 
 h1,
@@ -51,6 +63,13 @@ h1 {
   font-size: clamp(1.5rem, 4vw, 2.1rem);
   line-height: 1.15;
   overflow-wrap: anywhere;
+}
+
+.title-mascot {
+  --mascot-size: 1.6em;
+
+  margin-right: 0.35em;
+  vertical-align: -0.35em;
 }
 
 a {
@@ -76,21 +95,38 @@ textarea {
   }
 }
 
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%),
+    linear-gradient(135deg, currentcolor 50%, transparent 50%);
+  background-position:
+    calc(100% - 1rem) 50%,
+    calc(100% - 0.65rem) 50%;
+  background-repeat: no-repeat;
+  background-size: 0.35rem 0.35rem;
+
+  &:enabled {
+    cursor: pointer;
+  }
+}
+
 textarea {
   padding-block: var(--space-small);
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
 }
 
 input[inputmode='decimal'] {
   text-align: right;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-small);
-}
-
 .button {
+  @include mixins.hover-glow;
+
   min-height: var(--control-height);
   padding: 0 var(--space-medium);
   border: 1px solid var(--color-control);
@@ -115,9 +151,10 @@ a.button {
 }
 
 .button--danger {
+  --button-glow: var(--color-ko);
+
   border-color: var(--color-ko);
-  background: var(--color-ko);
-  color: var(--color-background);
+  color: var(--color-ko);
 }
 
 .button[aria-pressed='true'],
@@ -182,17 +219,6 @@ a.button {
 .tab__label {
   max-width: 100%;
   overflow-wrap: break-word;
-}
-
-.tab__label--clamped {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  @include mixins.from-large {
-    max-width: 12rem;
-  }
 }
 
 .page--cards {
@@ -261,15 +287,32 @@ a.button {
   font-weight: var(--font-weight-semibold);
 }
 
+.short-field:has([aria-invalid='true']) {
+  color: var(--color-ko);
+}
+
+.short-field__label::before {
+  content: '* ' / '';
+}
+
 .short-field__input {
   width: 4.5rem;
+}
+
+.form-note {
+  @include mixins.muted-small;
+
+  margin: 0;
 }
 
 .form-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: var(--space-small);
+}
+
+.form-actions > .button {
+  flex: 1 1 auto;
 }
 
 .form-stack {
@@ -292,6 +335,10 @@ a.button {
   font-size: var(--font-size-small);
 }
 
+.form-error:empty {
+  margin: 0;
+}
+
 .notice {
   padding: var(--space-small) var(--space-medium);
   border-radius: var(--radius);
@@ -299,10 +346,19 @@ a.button {
   overflow-wrap: anywhere;
 }
 
-:root[data-motion='reduced']::view-transition-group(*),
-:root[data-motion='reduced']::view-transition-old(*),
-:root[data-motion='reduced']::view-transition-new(*) {
-  animation: none;
+.notice--success,
+.notice--error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  align-items: center;
+  border: 1px solid var(--color-ok);
+  background: var(--color-ok-soft);
+}
+
+.notice--error {
+  border-color: var(--color-ko);
+  background: var(--color-ko-soft);
 }
 
 :focus-visible {

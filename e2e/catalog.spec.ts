@@ -1,11 +1,11 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { Page, expect, test as base } from '@playwright/test';
-import { chooseLanguage, mainNav, openPanel, panel } from './support/nav';
-import { flipCard, productCard } from './support/card';
-import { openGamePage } from './support/home';
+import { chooseLanguage } from './support/nav';
+import { flipCard, productCard, unflipCard } from './support/card';
+import { chooseGame, chosenGame, gamePicker, packLinks } from './support/home';
 
-const GAME = '/juegos/pokemon/';
-const EXPANSION = `${GAME}30-aniversario/`;
+const GAME = '/?juego=pokemon';
+const EXPANSION = '/juegos/pokemon/30-aniversario/';
 const ETB = 'ETB 9 sobres';
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 
@@ -39,6 +39,8 @@ const item = (page: Page, name: string) =>
 const price = (page: Page, name: string) =>
   item(page, name).getByRole('textbox', { name: `Precio en tienda (€) ${name}`, exact: true });
 const result = (page: Page, name: string) => item(page, name).getByRole('status');
+const extras = (page: Page, name: string) =>
+  productCard(page, name).getByRole('button', { name: `Descontar los extras del precio ${name}` });
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const seed = (page: Page, data: Record<string, unknown>) =>
   page.addInitScript((entries) => {
@@ -68,18 +70,16 @@ const FIELDS = { packs: 2, pvp: null, extras: [], origin: '', language: 'ES', da
 test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
-  await openGamePage(page, 'Pokémon');
-  await expect(heading(page)).toHaveText('Pokémon');
-  const links = page.getByRole('main').getByRole('listitem').getByRole('link');
+  const links = packLinks(page);
   await expect(links).toHaveCount(10);
   let total = 0;
   for (let index = 0; index < 10; index++) {
-    const [name] = (await links.nth(index).innerText()).split('\n');
+    const href = await links.nth(index).getAttribute('href');
     await links.nth(index).click();
-    await expect(heading(page)).toHaveText(name);
+    await expect(page).toHaveURL(`${href}`);
     total += await page.locator('app-product-item').count();
-    await page.getByRole('link', { name: 'Todas las expansiones de Pokémon' }).click();
-    await expect(heading(page)).toHaveText('Pokémon');
+    await page.goBack();
+    await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
   }
   expect(total).toBe(171);
   expect(errors).toEqual([]);
@@ -104,11 +104,11 @@ test('AC3 AC4 tells whether a price is worth it', async ({ page, errors }) => {
   await expect(result(page, ETB)).toContainText('al PVP');
   await expect(item(page, ETB)).toContainText(/Compra hasta\s*76,50 €/);
   await expect(item(page, ETB)).toContainText(/Máximo\s*85,50 €/);
-  await expect(productCard(page, ETB).getByRole('checkbox')).toBeHidden();
+  await expect(extras(page, ETB)).toHaveAttribute('aria-pressed', 'true');
   await price(page, ETB).fill('80');
   await expect(result(page, ETB)).toContainText('Aceptable');
   await expect(result(page, ETB)).toContainText('7,39 €/sobre');
-  await expect(result(page, ETB)).toContainText('con tu precio');
+  await expect(result(page, ETB)).toContainText('tu precio');
   await price(page, ETB).fill('17.99');
   await expect(result(page, ETB)).toHaveText(/^\s*Precio no válido/);
   await expect(result(page, ETB)).not.toContainText('€/sobre');
@@ -123,7 +123,8 @@ test('AC5 keeps the choice about the extras and the other data', async ({ page }
   await open(page, EXPANSION);
   await flipCard(page, ETB);
   await expect(item(page, ETB)).toContainText('Mi nota');
-  await item(page, ETB).getByRole('checkbox').click();
+  await unflipCard(page, ETB);
+  await extras(page, ETB).click();
   await expect(result(page, ETB)).toContainText('6,66 €/sobre');
   await page.reload();
   await expect(result(page, ETB)).toContainText('6,66 €/sobre');
@@ -139,6 +140,8 @@ test('AC6 keeps the limits and rejects a wrong one', async ({ page }) => {
   await expect(result(page, can)).toContainText('Compra');
   const ideal = page.getByRole('textbox', { name: 'Ideal' });
   await max.fill('x');
+  await expect(max).toHaveValue('8,00');
+  await max.fill('0');
   await expect(page.getByText('Escribe un precio mayor que cero')).toBeHidden();
   await max.blur();
   await expect(page.getByText('Escribe un precio mayor que cero')).toBeVisible();
@@ -226,8 +229,8 @@ test('AC9 shows what the user owns', async ({ page, errors }) => {
   });
   await open(page, EXPANSION);
   await expect(item(page, 'Mi ETB')).toContainText('9 sobres');
-  await openPanel(page, 'Juegos');
-  await panel(page, 'Juegos').getByRole('link', { name: 'Mi juego' }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
+  await chooseGame(page, 'Mi juego');
   await page.getByRole('main').getByRole('link', { name: 'Mi expansión' }).click();
   await expect(item(page, 'Mi producto').locator('app-picture img')).toHaveAttribute('src', photo);
   await expect(result(page, 'Mi producto')).toContainText('Escribe un precio');
@@ -240,21 +243,22 @@ test('AC9 shows what the user owns', async ({ page, errors }) => {
 
 test('AC9 hides the hidden games', async ({ page }) => {
   await seed(page, { 'boostermath.v2.library': { ...LIBRARY, hiddenGames: ['pokemon'] } });
-  await page.goto(GAME);
+  await page.goto(EXPANSION);
   await expect(heading(page)).toHaveText('Página no encontrada');
-  await expect(mainNav(page).getByRole('button', { name: 'Juegos' })).toHaveCount(0);
-  await expect(mainNav(page).getByRole('link', { name: 'Juegos' })).toHaveCount(0);
+  await page.goto(GAME);
+  await expect(page.getByRole('region', { name: 'Sobre vacío' })).toBeVisible();
+  await expect(gamePicker(page)).toHaveCount(0);
 });
 
 test('AC10 tells which part is missing and recovers', async ({ page }) => {
   await page.route('**/data/gem-pack.json', (route) => route.abort());
   await open(page, '/nope');
   await expect(page.getByText('Alguna expansión no se ha podido cargar.')).toBeVisible();
-  await mainNav(page).getByRole('link', { name: 'Juegos' }).click();
-  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(9);
+  await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
+  await expect(packLinks(page)).toHaveCount(9);
   await page.unroute('**/data/gem-pack.json');
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(10);
+  await expect(packLinks(page)).toHaveCount(10);
   await expect(page.getByRole('button', { name: 'Reintentar' })).toHaveCount(0);
 });
 
@@ -267,7 +271,7 @@ test('AC10 does not find an unknown game with a partial catalog', async ({ page 
 
 test('AC10 tells that the catalog failed and recovers', async ({ page }) => {
   await page.route('**/data/*.json', (route) => route.abort());
-  await page.goto('/juegos/nope');
+  await page.goto('/juegos/nope/x');
   await expect(page.getByText('No se ha podido cargar el catálogo.')).toBeVisible();
   await expect(heading(page)).toHaveText('Ahora no se puede mostrar esta página');
   await page.unroute('**/data/*.json');
@@ -284,8 +288,7 @@ test('AC10 keeps working when it cannot save', async ({ page, errors }) => {
   await open(page, EXPANSION);
   const warning = page.getByText('no se pueden guardar en este navegador');
   await expect(warning).toHaveCount(0);
-  await flipCard(page, ETB);
-  await item(page, ETB).getByRole('checkbox').click();
+  await extras(page, ETB).click();
   await expect(warning).toBeVisible();
   await expect(result(page, ETB)).toContainText('6,66 €/sobre');
   expect(errors).toEqual([]);
@@ -300,9 +303,8 @@ test('AC10 does not write over damaged data', async ({ page }) => {
   await max.focus();
   await page.keyboard.type('3');
   await expect(max).toHaveValue('8,00');
-  await flipCard(page, ETB);
-  await item(page, ETB).getByRole('checkbox').click();
-  await expect(item(page, ETB).getByRole('checkbox')).toBeChecked();
+  await extras(page, ETB).click();
+  await expect(extras(page, ETB)).toHaveAttribute('aria-pressed', 'true');
   expect(await page.evaluate((name) => localStorage.getItem(name), key)).toBe('damaged');
 });
 
@@ -387,11 +389,21 @@ test('AC13 works with the keyboard', async ({ page }) => {
   await expect(page.getByRole('combobox', { name: 'Ordenar' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Filtros' })).toBeFocused();
-  await page.keyboard.press('Tab');
   const first = 'Blíster 2 sobres (Knock Out)';
-  await expect(
-    productCard(page, first).getByRole('button', { name: `Ver el reverso de ${first}` }),
-  ).toBeFocused();
+  const buttons = productCard(page, first).getByRole('button');
+  const total = await buttons.count();
+  for (let index = 0; index < total; index++) {
+    await page.keyboard.press('Tab');
+    await expect(buttons.nth(index)).toBeFocused();
+    if (!(await buttons.nth(index).getAttribute('id'))?.endsWith(':extras')) continue;
+    await page.keyboard.press('Space');
+    await expect(extras(page, first)).toHaveAttribute('aria-pressed', 'false');
+  }
+  const corner = productCard(page, first).getByRole('button', {
+    name: `Ver el reverso de ${first}`,
+  });
+  await expect(corner).toBeFocused();
+  await expect(extras(page, first)).toHaveAttribute('aria-pressed', 'false');
   await page.keyboard.press('Tab');
   await expect(price(page, first)).toBeFocused();
   await page.keyboard.type('30');
@@ -399,18 +411,6 @@ test('AC13 works with the keyboard', async ({ page }) => {
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Enter');
   await expect(productCard(page, first, 'back')).toBeVisible();
-  for (let step = 0; step < 6; step++) {
-    if (
-      await item(page, first)
-        .getByRole('checkbox')
-        .evaluate((box) => box === document.activeElement)
-    )
-      break;
-    await page.keyboard.press('Tab');
-  }
-  await expect(item(page, first).getByRole('checkbox')).toBeFocused();
-  await page.keyboard.press('Space');
-  await expect(item(page, first).getByRole('checkbox')).not.toBeChecked();
 });
 
 for (const path of ['/', GAME, EXPANSION]) {
@@ -419,7 +419,7 @@ for (const path of ['/', GAME, EXPANSION]) {
       await page.setViewportSize({ width, height: 800 });
       await open(page, path);
       await page.addStyleTag({ content: '* { letter-spacing: 0.12em !important }' });
-      for (const summary of await page.locator('summary').all()) await summary.click();
+      for (const summary of await page.locator('summary:visible').all()) await summary.click();
       for (const language of ['es', 'en'] as const) {
         await chooseLanguage(page, language);
         await expect(page.locator('html')).toHaveAttribute('lang', language);

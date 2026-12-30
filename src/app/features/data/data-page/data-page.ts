@@ -7,10 +7,12 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
 import { ResetDialog } from '@shared/ui/dialog/reset-dialog/reset-dialog';
 import { DataEditor } from '../data-editor';
+import { Icon } from '@shared/ui/icon/icon';
+import { Mascot } from '@shared/ui/mascot/mascot';
 
 @Component({
   selector: 'app-data-page',
-  imports: [ConfirmDialog, NgTemplateOutlet, ResetDialog, TranslatePipe],
+  imports: [ConfirmDialog, Icon, NgTemplateOutlet, ResetDialog, TranslatePipe, Mascot],
   templateUrl: './data-page.html',
   styleUrl: './data-page.scss',
   providers: [DataEditor],

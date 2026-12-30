@@ -1,11 +1,12 @@
 import { Page, expect, test } from '@playwright/test';
+import { chooseLanguage } from './support/nav';
 import { resolvedColors } from './support/visual';
 
 const KEY = 'boostermath.v2.theme';
 const DARK = 'rgb(8, 19, 12)';
 const LIGHT = 'rgb(238, 243, 238)';
 const PAGES = ['/', '/cookies/'];
-const CALCULATOR = '/calculadora/';
+const CALCULATOR = '/tools';
 
 const seed = (page: Page, text: string) =>
   page.addInitScript(([key, value]) => localStorage.setItem(key, value), [KEY, text]);
@@ -72,9 +73,8 @@ test('cambia sin recargar, conserva lo escrito y se recuerda', async ({ page }) 
   await open(page, CALCULATOR);
   const price = page.getByRole('textbox', { name: 'Precio €', exact: true });
   const result = page.getByRole('status').filter({ hasText: '€/sobre' });
-  await page
-    .getByRole('combobox', { name: 'Expansión', exact: true })
-    .selectOption('30-aniversario');
+  await page.getByRole('button', { name: /^Expansión / }).click();
+  await page.getByRole('option', { name: /30\.º Aniversario/ }).click();
   await page.getByRole('textbox', { name: 'Sobres', exact: true }).fill('9');
   await price.fill('67,50');
   await expect(result).toContainText('7,50 €/sobre');
@@ -102,7 +102,7 @@ test('cambia sin recargar, conserva lo escrito y se recuerda', async ({ page }) 
 
 test('el nombre del control está en inglés con el idioma inglés', async ({ page }) => {
   await open(page, '/');
-  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await chooseLanguage(page, 'en');
   await expect(toggle(page, 'Dark theme')).toHaveAttribute('aria-pressed', 'true');
 });
 

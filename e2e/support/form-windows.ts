@@ -5,22 +5,50 @@ import { button } from './own-list';
 
 export type Language = 'es' | 'en';
 
+const OWN_LIBRARY = {
+  games: [{ id: 'mio', name: 'Mi juego', icon: '🔥', image: '' }],
+  gameEdits: {},
+  hiddenGames: [],
+  expansions: [
+    {
+      id: 'uno',
+      gameId: 'mio',
+      name: 'Uno',
+      query: 'Uno',
+      series: '',
+      logo: '',
+      releases: [],
+      ideal: 6,
+      max: 7.5,
+      rates: {},
+    },
+  ],
+  expansionEdits: {},
+  game: '',
+  expansion: '',
+  lastExpansions: {},
+  recentExpansions: [],
+};
+
 export const WINDOWS = {
   game: {
     open: async (page: Page, language: Language) => {
       await open(page, '/');
       await button(page, language === 'es' ? 'Nuevo juego' : 'New game').click();
     },
-    groups: { es: ['Juego', 'Icono e imagen'], en: ['Game', 'Icon and image'] },
+    groups: { es: ['Icono', 'Imagen'], en: ['Icon', 'Image'] },
   },
   expansion: {
     open: async (page: Page, language: Language) => {
-      await open(page, CATALOG_PAGE);
+      await page.addInitScript((data) => {
+        localStorage.setItem('boostermath.v2.library', JSON.stringify({ v: 1, data }));
+      }, OWN_LIBRARY);
+      await open(page, '/juegos/mio/uno/');
       await button(page, language === 'es' ? 'Editar expansión' : 'Edit expansion').click();
     },
     groups: {
-      es: ['Expansión', 'Fechas de salida', 'Imagen'],
-      en: ['Expansion', 'Release dates', 'Image'],
+      es: ['Fechas de salida', 'Imagen'],
+      en: ['Release dates', 'Image'],
     },
   },
   product: {
@@ -29,8 +57,8 @@ export const WINDOWS = {
       await button(page, language === 'es' ? 'Añadir producto' : 'Add product').click();
     },
     groups: {
-      es: ['Producto', 'Precio', 'Detalles', 'Extras', 'Vista previa de la carta'],
-      en: ['Product', 'Price', 'Details', 'Extras', 'Card preview'],
+      es: ['Foto'],
+      en: ['Photo'],
     },
   },
   news: {

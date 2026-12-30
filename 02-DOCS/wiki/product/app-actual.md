@@ -246,7 +246,7 @@ precioPorSobre = (precio − extras) / sobres
 ### 6.3 Hallazgos
 
 - Un hallazgo pertenece a un producto por nombre.
-- Se ordenan por disponibilidad (disponibles primero) y luego por precio ascendente.
+- Se ordenan por disponibilidad (disponibles primero) y luego por precio ascendente. En la app Angular, la ventana de hallazgos ordena solo por precio y el reverso de la carta pone primero los disponibles (ADR-083).
 - El historial guarda hasta 10 precios anteriores.
 - Los enlaces solo se aceptan si son `http` o `https`.
 

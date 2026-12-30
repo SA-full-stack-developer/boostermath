@@ -3,7 +3,7 @@ import { GameFields } from '@core/data/library/library-edit';
 import { isDay } from '@core/utils/day';
 import { matchName } from '@core/utils/name-key';
 import { isUploadedImage, isWebLink } from '@core/utils/safe-url';
-import { requiredError, requiredNameError } from '@core/validators/required';
+import { markRequired, requiredNameError } from '@core/validators/required';
 
 export const GAME_ICONS = [
   '⚡',
@@ -58,7 +58,8 @@ export const nameRules = (
   path: SchemaPath<string>,
   taken: () => readonly string[] = () => [],
   takenMessage = 'catalog.edit.game.taken',
-) =>
+) => {
+  markRequired(path);
   validate(path, ({ value }) => {
     const name = value().trim();
     const error = requiredNameError(name);
@@ -68,6 +69,7 @@ export const nameRules = (
       ? { kind: 'taken', message: takenMessage }
       : null;
   });
+};
 
 export const imageRules = (path: SchemaPath<string>, kept: () => string = () => '') =>
   validate(path, ({ value }) => {
@@ -77,9 +79,9 @@ export const imageRules = (path: SchemaPath<string>, kept: () => string = () => 
       : { kind: 'link', message: 'common.image.invalidLink' };
   });
 
-export const releaseRules = (path: SchemaPathTree<{ region: string; date: string }>) => {
-  validate(path.region, ({ value }) => (value().trim() ? null : requiredError()));
+export const releaseRules = (path: SchemaPathTree<{ region: string; date: string }>) =>
   validate(path.date, ({ value }) =>
-    isDay(value()) ? null : { kind: 'day', message: 'catalog.edit.expansion.invalidDate' },
+    !value() || isDay(value())
+      ? null
+      : { kind: 'day', message: 'catalog.edit.expansion.invalidDate' },
   );
-};

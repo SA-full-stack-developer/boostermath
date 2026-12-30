@@ -11,6 +11,7 @@
       <app-text-field [label]="'catalog.edit.finding.shop' | translate" [formField]="entry.shop" />
       <app-text-field
         [label]="'catalog.edit.finding.price' | translate"
+        numeric="decimal"
         [formField]="entry.price"
       />
     </div>
@@ -35,5 +36,10 @@
       [formField]="entry.notes"
     />
   </app-form-section>
-  <app-form-actions [result]="outcome.result()" [isInline]="true" (cancelled)="cancel()" />
+  <app-form-actions
+    [hasRequiredNote]="true"
+    [result]="outcome.result()"
+    [isInline]="true"
+    (cancelled)="cancel()"
+  />
 </form>

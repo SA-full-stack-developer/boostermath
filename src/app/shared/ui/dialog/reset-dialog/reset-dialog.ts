@@ -1,10 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
+import { Icon } from '../../icon/icon';
 
 @Component({
   selector: 'app-reset-dialog',
-  imports: [ConfirmDialog, TranslatePipe],
+  imports: [ConfirmDialog, Icon, TranslatePipe],
   templateUrl: './reset-dialog.html',
 })
 export class ResetDialog {

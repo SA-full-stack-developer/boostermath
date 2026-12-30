@@ -28,21 +28,17 @@ const dateOf = ({ file, updated }) => {
 };
 
 export const expectedPages = (catalog, sitePages, homeUpdated) => {
-  const games = catalog.flatMap(({ id, expansions }) => {
+  const expansions = catalog.flatMap(({ id, expansions }) => {
     if (!expansions.length) throw new Error(`games.json: the game "${id}" has no expansions`);
-    const pages = expansions.map((expansion) => ({
+    return expansions.map((expansion) => ({
       path: `juegos/${id}/${expansion.id}`,
       lastmod: dateOf(expansion),
     }));
-    return [
-      { path: `juegos/${id}`, lastmod: latest(pages.map(({ lastmod }) => lastmod)) },
-      ...pages,
-    ];
   });
   return [
-    { path: '', lastmod: latest([homeUpdated, ...games.map(({ lastmod }) => lastmod)]) },
+    { path: '', lastmod: latest([homeUpdated, ...expansions.map(({ lastmod }) => lastmod)]) },
     ...sitePages.map(({ path, updated }) => ({ path, lastmod: updated })),
-    ...games,
+    ...expansions,
   ];
 };
 

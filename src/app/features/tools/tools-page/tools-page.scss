@@ -1,0 +1,9 @@
+@use 'mixins';
+
+.tools-page__subtitle {
+  @include mixins.visually-hidden;
+}
+
+.tools-page__calculator {
+  margin-top: var(--space-medium);
+}

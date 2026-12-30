@@ -24,6 +24,12 @@
           });
         }
       } catch {}
+      try {
+        const stored = JSON.parse(localStorage.getItem('boostermath.v2.homeGuide'));
+        if (stored.v === 1 && stored.data === false) {
+          document.documentElement.dataset.homeGuide = 'closed';
+        }
+      } catch {}
     </script>
     <link
       rel="preload"
