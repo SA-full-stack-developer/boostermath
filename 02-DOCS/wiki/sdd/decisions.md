@@ -107,6 +107,7 @@ actualizado: 2026-12-30
 | ADR-087 | Los controles compactos piden 24 px de objetivo táctil, no 44 | aprobada |
 | ADR-088 | Service worker oficial, con red primero para páginas y datos | aprobada |
 | ADR-089 | Publicar con una etiqueta `v*` a `gh-pages` | aprobada |
+| ADR-090 | Pasos de instalación con carga diferida y sin aviso de error | aprobada |
 
 ---
 
@@ -1562,3 +1563,13 @@ actualizado: 2026-12-30
 **Consecuencias:** `develop` y las PR no publican nada. Para volver atrás se etiqueta el commit anterior. La petición a Pages no se puede probar hasta el corte.
 
 **Alternativas:** Botón manual: solo funcionaría tras integrar en `main`. Despliegue de Pages por artefacto, sin `gh-pages`: evita la petición, pero cambia ADR-014 y no permite publicar antes de cambiar el origen.
+
+## ADR-090 — Pasos de instalación con carga diferida y sin aviso de error
+
+**Estado:** aprobada por el usuario (2026-12-30). Excepción a `arquitectura.md` §10.12.
+
+**Contexto:** Con import directo el paquete inicial queda en 499,20 kB de un máximo de 500. Con `@defer` y `@error` no se ahorra, porque el aviso de error arrastra la ventana al arranque.
+
+**Decisión:** Los pasos de instalación van con `@defer (when …; prefetch on idle)` y sin `@error`. El paquete inicial baja a 493,40 kB.
+
+**Consecuencias:** Si el archivo de los pasos no llega, no se abren y no hay aviso; el resto de la app sigue.

@@ -13,6 +13,13 @@
       "hidden": "Oculto",
       "restored": "Restaurado"
     },
+    "install": {
+      "action": "Instalar",
+      "heading": "Instalar BoosterMath",
+      "share": "Abre el menú Compartir de Safari.",
+      "add": "Elige «Añadir a pantalla de inicio».",
+      "confirm": "Pulsa «Añadir»."
+    },
     "languages": "Idioma",
     "languageNotSaved": "No se ha podido guardar el idioma en este navegador.",
     "languageLoadFailed": {

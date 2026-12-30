@@ -283,7 +283,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
     - Servicios únicos de la app con `@Service()`, no con `@Injectable({ providedIn: 'root' })`. Los que se proveen a mano, con `@Service({ autoProvided: false })`.
     - No se escribe `standalone: true` ni `changeDetection: ChangeDetectionStrategy.OnPush`: ya son el valor por defecto.
     - `strictUnclaimedEventNames` y `strictUnknownElements` se quedan activadas en `tsconfig.json`.
-    - `injectAsync` y `@defer` solo si una medida de la compilación muestra que ahorran descarga que compense su coste. Un formulario que se abre al pulsar va con `@defer (when abierto; prefetch on idle)`, el `@if` dentro (`when` solo dispara una vez) y `@error` con `app-load-error-dialog`.
+    - `injectAsync` y `@defer` solo si una medida de la compilación muestra que ahorran descarga que compense su coste. Un formulario que se abre al pulsar va con `@defer (when abierto; prefetch on idle)`, el `@if` dentro (`when` solo dispara una vez) y `@error` con `app-load-error-dialog`. Excepción (ADR-090): los pasos de instalación van sin `@error`.
     - `input()`, `output()` y `model()`, no los decoradores; los enlaces del elemento anfitrión van en `host`.
 
 ## 11. Mapeo desde `ui-catalog-master`

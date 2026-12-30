@@ -57,3 +57,18 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 - build: pasado. `ng build`, inicial 491,69 kB (antes 491,01; límite 500), 20 rutas prerenderizadas.
 - security: pasado. `check:audit`, 1 aviso moderate en `minimatch` (umbral high).
 - traceability: fallado. `check:traceability` sin test para AC11 a AC14 (T005); AC8, AC9 y AC10 ya están citados.
+
+## T004 (2b) — hecha (2026-12-30)
+
+- «Instalar» (`shell/install-action`) va en el panel «Más»; los pasos (`shell/install-steps`) se abren desde la cabecera, fuera del panel, que se cierra: dentro, su Escape cerraba el panel y no la ventana. Al cerrar, el foco vuelve a «Más».
+- Los pasos van con `@defer` sin `@error` (ADR-090, aprobado por el usuario): inicial 493,40 kB frente a 499,20 con import directo. Si el archivo no llega, no se abren.
+
+- Revisión de T004: al instalar desaparecía el botón con foco y «Más» quedaba abierto; ahora cualquier pulsación cierra el panel y devuelve el foco a «Más». Se quitó `install-action.spec.ts`, que repetía el e2e (ADR-042).
+- La tarea toca 13 ficheros de código y test (14 antes de quitar ese spec), más de 12.
+
+### Controles de T004
+
+- tests: pasado. `check:fast` EXIT 0 (node 233/0, vitest 1749/0), e2e completo 1007, a11y completo 716, `check:hydration` 45, `check:i18n` 638 claves; RED visto en el foco a 390 y 1280 px (2 fallos).
+- build: pasado. `ng build`, inicial 493,36 kB (antes de T004, 491,72; límite 500).
+- security: pasado. `check:audit` EXIT 0 (umbral high); 1 aviso moderate en `minimatch`.
+- traceability: fallado. `check:traceability` sin test para AC11 a AC14 (T005); AC8, AC9 y AC10 citados.
