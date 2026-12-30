@@ -1,5 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
@@ -7,7 +7,7 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withHttpTransferCacheOptions } from '@angular/platform-browser';
 import {
   Router,
   provideRouter,
@@ -16,6 +16,7 @@ import {
   withViewTransitions,
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
+import { freshDataInterceptor } from '@core/data/catalog/fresh-data.interceptor';
 import { LanguageService } from '@core/i18n/language.service';
 import { provideSpanishTranslate } from '@core/i18n/provide-spanish-translate';
 import { MotionService } from '@core/motion/motion.service';
@@ -27,7 +28,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([freshDataInterceptor])),
     provideRouter(
       routes,
       withComponentInputBinding(),
@@ -44,7 +45,7 @@ export const appConfig: ApplicationConfig = {
         },
       }),
     ),
-    provideClientHydration(),
+    provideClientHydration(withHttpTransferCacheOptions({ includeNonCacheableRequests: true })),
     provideSpanishTranslate(),
     provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode() }),
     provideAppInitializer(() => {

@@ -27,3 +27,18 @@
 7 pasan y 5 fallan, igual que después: LCP de `/juegos/pokemon/30-aniversario/` 1224 ms (límite 648) y de `/tools` 3068 ms (544); CLS 0,524 en `/tools` (dos pruebas); tiempo agotado al tocar un producto; ningún logo pedido en móvil pequeño.
 
 Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carga de `/tools` da a veces CLS 0,908 en lugar de 0,524 (1 de 6 repeticiones; 0 de 4 bloqueado). Pendiente para el cierre (T006 pide `check:perf` en verde).
+
+## T002 (1b) — hecha, sin commit (2026-12-30)
+
+- `freshDataInterceptor` como en §3 del plan. El plan no lo preveía: pedir con `cache: 'no-cache'` hace que Angular ignore la caché de hidratación; se activa `includeNonCacheableRequests` en `withHttpTransferCacheOptions` para que las páginas prerenderizadas no vuelvan a pedir el catálogo.
+- Paquete inicial: 491,01 kB (antes 489,99).
+- Relevo de la app antigua (AC6): la nueva se ve en la primera apertura. En unas 1 de 10 pruebas `ngsw-worker.js` queda en espera tras `sw.js` hasta cerrar la app y volver a abrirla; después toma el control y funciona sin conexión. Comprobarlo en el móvil al cortar.
+- La «versión nueva» de las pruebas (`e2e/support/pwa-version.ts`) renombra todo el JavaScript, así que una pestaña antigua solo abre otra pantalla con su caché.
+- Riesgo: los JSON de `/data` deben seguir siendo compatibles con la versión anterior de la app, porque una pestaña antigua pide los datos nuevos.
+
+### Controles de T002
+
+- tests: pasado. `check:fast` EXIT 0 (node 233/0, vitest 1730/0), interceptor 6/0, `check:e2e` 991 pasan, `pwa-update` repetido 20 veces 100/100; las pruebas de actualización se vieron fallar al quitar lo que protegen. La de «precio antiguo en página pública» (ya tras hidratar) falla sin navegación `freshness`, pero pasa sin el interceptor: el HTML nuevo trae los datos nuevos. El interceptor lo cubren el unitario y `/news`.
+- build: pasado. `ng build`, inicial 491,01 kB (límite 500).
+- security: pasado. `check:audit` EXIT 0 (umbral high); 1 aviso moderate en `minimatch`.
+- traceability: fallado. `check:traceability` sin test para AC8 a AC14 (T003 a T005); AC5, AC6 y AC7 ya están citados.
