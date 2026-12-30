@@ -17,6 +17,7 @@ import {
   showFrontButton,
   unflipCard,
 } from './support/card';
+import { useWideFont } from './support/fit';
 import { openMore, morePanel } from './support/nav';
 import { stored } from './support/own-list';
 import { DATA, LANGUAGE_KEY, VERDICTS } from './support/visual';
@@ -755,6 +756,57 @@ const expectWideFontToFit = async (page: Page, width: number) => {
   );
   expect(await clipped(page)).toEqual([]);
 };
+
+const boosterCounters = (page: Page) =>
+  page.locator('app-product-item').evaluateAll((cards) =>
+    cards.flatMap((card) => {
+      const toggles = [...card.querySelectorAll('button[aria-pressed]')];
+      const counter = [...card.querySelectorAll('p > span')].find((span) =>
+        /(sobres?|boosters?)$/i.test(span.textContent?.trim() ?? ''),
+      );
+      if (!counter || !toggles.length) return [];
+      const range = document.createRange();
+      range.selectNodeContents(counter);
+      const text = range.getBoundingClientRect();
+      const boxes = toggles.map((toggle) => toggle.getBoundingClientRect());
+      const edges = card.getBoundingClientRect();
+      return [
+        {
+          label: counter.textContent?.trim(),
+          covered:
+            text.left < edges.left ||
+            text.right > edges.right ||
+            boxes.some(
+              (box) =>
+                text.left < box.right &&
+                text.right > box.left &&
+                text.top < box.bottom &&
+                text.bottom > box.top,
+            ),
+          below: text.top >= Math.max(...boxes.map((box) => box.bottom)),
+        },
+      ];
+    }),
+  );
+
+for (const language of LANGUAGES) {
+  for (const width of [360, 375, 768]) {
+    test(`AC18 keeps the booster count clear of the marks in ${language} at ${width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await visit(page, { language });
+      await expect(page.locator('app-product-item').first()).toBeVisible();
+      const plain = await boosterCounters(page);
+      expect(plain.length).toBeGreaterThan(0);
+      expect(plain.filter(({ covered }) => covered)).toEqual([]);
+      if (width === 768) expect(plain.filter(({ below }) => below)).toEqual([]);
+      await useWideFont(page);
+      expect((await boosterCounters(page)).filter(({ covered }) => covered)).toEqual([]);
+      expect(await clipped(page)).toEqual([]);
+    });
+  }
+}
 
 for (const language of LANGUAGES) {
   for (const width of [320, 360, 375]) {

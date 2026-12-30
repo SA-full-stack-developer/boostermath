@@ -62,3 +62,10 @@ Revisión: tres revisores (corrección, seguridad y pruebas) y dos rondas de ver
 - Nombres muy largos con puntos suspensivos en la carta a partir de 1280 px (ADR-080).
 - Salto de contenido al cargar `/tools` (`check:perf`).
 - La guía de código del vault está sin regenerar.
+
+## Corrección tras la CI de la PR 90 (2026-12-30)
+
+- Fallo: en inglés, con las fuentes del servidor, "1 booster" pisaba los botones de marca en fichas estrechas (360, 375 y 768 px).
+- Arreglo: en fichas de menos de 13rem, botones de 24 px, huecos menores y contador a 0.625rem; el contador baja de línea solo si no cabe.
+- Controles: tests `check:fast` en verde (1723 unitarios) y Playwright product-card, product-preview y marks 196/196; build: no ejecutado aparte (lo cubre la CI); seguridad: no aplica (estilos y prueba); trazabilidad: AC18.
+- La accesibilidad trozo 1/4 se canceló al instalar el navegador (15 min) sin ejecutar pruebas.

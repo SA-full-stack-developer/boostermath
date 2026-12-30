@@ -153,7 +153,11 @@ $card-narrow: 13rem;
 }
 
 .product-item__bar {
-  @include mixins.flex($gap: var(--space-small), $align: center);
+  @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
+
+  @container (width < #{$card-narrow}) {
+    gap: 2px;
+  }
 }
 
 .product-item__packs {
@@ -161,10 +165,13 @@ $card-narrow: 13rem;
 
   flex: 1 1 0;
   align-items: flex-end;
-  min-width: 0;
   margin: 0;
   line-height: 1.1;
   color: var(--color-muted);
+
+  @container (width < #{$card-narrow}) {
+    font-size: 0.625rem;
+  }
 }
 
 .product-item__dots {
@@ -362,6 +369,10 @@ $card-narrow: 13rem;
 
 .product-item__marks {
   @include mixins.flex($gap: 0.25rem);
+
+  @container (width < #{$card-narrow}) {
+    gap: 1px;
+  }
 }
 
 .product-item__toggle {
@@ -376,6 +387,11 @@ $card-narrow: 13rem;
   color: inherit;
   cursor: pointer;
   outline-offset: -3px;
+
+  @container (width < #{$card-narrow}) {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+  }
 
   &[aria-pressed='true'] {
     border-color: var(--color-brand-text);
