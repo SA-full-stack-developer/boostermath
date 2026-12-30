@@ -181,6 +181,20 @@ describe('ProductPanel', () => {
     });
   });
 
+  it('reports a failed extras save and keeps the change on screen', async () => {
+    const { fixture, outcome } = await render();
+    const data = TestBed.inject(UserDataRepository).expansion('base');
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    await emit(fixture, item(fixture), 'extrasChange', true);
+    setItem.mockRestore();
+    expect(outcome.result()).toBe('failed');
+    expect(Object.values(data.value().products)).toContainEqual(
+      expect.objectContaining({ hasExtras: true }),
+    );
+  });
+
   it('settles an availability change without opening a dialog', async () => {
     const { fixture, findingEditor, outcome, announce } = await render();
     await listAction(fixture, {
