@@ -19,6 +19,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 import { freshDataInterceptor } from '@core/data/catalog/fresh-data.interceptor';
 import { LanguageService } from '@core/i18n/language.service';
 import { provideSpanishTranslate } from '@core/i18n/provide-spanish-translate';
+import { InstallService } from '@core/install/install.service';
 import { MotionService } from '@core/motion/motion.service';
 import { StartupService } from '@core/startup/startup.service';
 import { ThemeService } from '@core/theme/theme.service';
@@ -53,6 +54,7 @@ export const appConfig: ApplicationConfig = {
       inject(ThemeService);
       inject(MotionService);
       inject(InputModality);
+      inject(InstallService);
       inject(StartupService).start();
       inject(ViewportScroller).setOffset([0, 16]);
       return language.start();

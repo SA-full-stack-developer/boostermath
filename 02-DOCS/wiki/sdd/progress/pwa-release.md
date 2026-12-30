@@ -42,3 +42,18 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 - build: pasado. `ng build`, inicial 491,01 kB (límite 500).
 - security: pasado. `check:audit` EXIT 0 (umbral high); 1 aviso moderate en `minimatch`.
 - traceability: fallado. `check:traceability` sin test para AC8 a AC14 (T003 a T005); AC5, AC6 y AC7 ya están citados.
+
+## T003 (2a) — hecha, sin commit (2026-12-30)
+
+- `InstallService` no escucha nada si la app ya está abierta en ventana propia; `install()` no hace nada sin un diálogo guardado (en `'steps'` el botón sigue).
+- La prueba de que se crea en el arranque está en `src/app/app.spec.ts` (una prueba de `core/` no puede importar `app.config`: `check:layers`).
+- El done-check literal pasa sus pruebas pero sale con código 1: con `--include` la cobertura global no llega al umbral. La cobertura la comprueba `check:fast`.
+
+- Pasos solo en Safari: se excluyen DuckDuckGo (`Ddg/`, `DuckDuckGo/`, según `duckduckgo/apple-browsers`) y Yandex (`YaBrowser/`). Brave usa el mismo agente que Safari y no se distingue: ve los pasos.
+
+### Controles de T003
+
+- tests: pasado. `check:fast` EXIT 0 (node 233/0, vitest 1749/0), `install.service.spec.ts` 18/0; RED visto en el servicio (3 fallos) y en el arranque (1 fallo).
+- build: pasado. `ng build`, inicial 491,69 kB (antes 491,01; límite 500), 20 rutas prerenderizadas.
+- security: pasado. `check:audit`, 1 aviso moderate en `minimatch` (umbral high).
+- traceability: fallado. `check:traceability` sin test para AC11 a AC14 (T005); AC8, AC9 y AC10 ya están citados.

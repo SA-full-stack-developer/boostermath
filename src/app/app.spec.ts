@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
+import { InstallService } from '@core/install/install.service';
 import { Announcer } from '@shared/services/announcer/announcer';
 import { InputModality } from '@shared/services/input-modality/input-modality';
 import { catalogOf } from '@testing/catalog-fixture';
@@ -136,6 +137,12 @@ describe('App', () => {
     expect(TestBed.inject(InputModality).pressedButton).toBe(button);
     document.dispatchEvent(new KeyboardEvent('keydown'));
     element.remove();
+  });
+
+  it('[pwa-release] AC8 keeps the install offer made before anything asks for it', async () => {
+    await start('/');
+    window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), { prompt: vi.fn() }));
+    expect(TestBed.inject(InstallService).mode()).toBe('prompt');
   });
 
   it('shows the home in Spanish by default', async () => {
