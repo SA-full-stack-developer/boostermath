@@ -201,7 +201,7 @@ En la actualización de 4.2.3 a 4.2.4 (2026-12-09) volvió a instalarse `angular
 
 En la actualización de 4.2.4 a 4.2.8 (2026-12-16) volvió a instalarse `angular` y se desinstaló otra vez; el resto se conservó.
 
-En la actualización de 4.2.8 a 5.1.0 (2026-12-23) `angular` volvió a instalarse y `prune` la desinstaló sola; `check` salió sin diferencias y solo cambió `catalogVersion`. La 5.1.1 ya existe en npm. Versión instalada: 5.1.0.
+En la actualización de 4.2.8 a 5.1.0 (2026-12-23) `angular` volvió a instalarse y `prune` la desinstaló sola; `check` salió sin diferencias y solo cambió `catalogVersion`. En la actualización de 5.1.0 a 5.1.6 (2026-12-28) `prune` retiró `angular`; la única diferencia de `check` fue una línea nueva de RSC en el comando `typescript-review`, aceptada. Los 6 agentes editados se conservaron. Versión instalada: 5.1.6.
 
 ## 6. Modelos y temperatura
 
