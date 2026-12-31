@@ -104,3 +104,8 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 
 - `publish.yml`: `set -o pipefail` en la copia a `gh-pages`, con test visto en rojo; sin commit.
 - Puerta completa en verde; `check:perf` 5 de 12 como antes, pero `/tools` da CLS 0,908 en 2 de 9 cargas. Veredicto FAIL hasta que el usuario decida ([verificación](../verifications/pwa-release-2026-12-30.md)).
+
+## Diagnóstico de `/tools` (2026-12-31)
+
+- El CLS 0,908 es previo: 4 de 40 cargas sin la feature, 6 de 40 con ella. No se cambia código. El LCP sube 35 a 66 ms por los 9,41 kB de paquete inicial.
+- Nuevo: con service worker, el INP al escribir en el producto nuevo pasa de 200 ms en 7 de 15 (0 de 15 antes; 0 de 10 bloqueándolo). Sin diagnosticar ni tocar; pendiente de decisión ([verificación](../verifications/pwa-release-2026-12-31.md)).
