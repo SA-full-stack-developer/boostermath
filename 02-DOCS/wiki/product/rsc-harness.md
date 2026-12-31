@@ -7,7 +7,7 @@ tags:
   - modelos
   - mcp
 estado: referencia
-actualizado: 2026-12-08
+actualizado: 2026-12-10
 fuente: ericrisco/rsc-harness + docs de Claude Code
 ---
 
@@ -35,12 +35,12 @@ Documento principal: [Documentación](documentacion.md) · Constitución: [Const
 | Model routing | Asignación por capacidad | Sí, configurar |
 | Constitución | Reglas del proyecto | Sí, la nuestra manda |
 
-Datos del harness (verificados en el manifiesto 4.2.3):
+Datos del harness (recuentos verificados en el manifiesto 4.2.4, 2026-12-09):
 
 - Repo: `ericrisco/rsc-harness`, licencia MIT.
 - Instalación: `npx @ericrisco/rsc@latest onboard`.
-- 19 asistentes soportados; el oficial aquí es **Claude Code**.
-- Catálogo 4.2.3: 273 skills, 34 agentes y 53 comandos.
+- 19 asistentes soportados (dato de 4.2.3, sin volver a comprobar); el oficial aquí es **Claude Code**.
+- Catálogo 4.2.4: 273 skills, 34 agentes y 53 comandos, igual que en 4.2.3.
 - Instalado en BoosterMath: 48 skills (43 de RSC y 5 externas), 6 agentes y 8 comandos (6 de RSC y 2 propios); hooks y memoria activos.
 - En Claude Code crea `.claude/skills/`, `.claude/agents/`, `.claude/commands/` y `.claude/settings.json` con hooks.
 - Las skills reales viven una vez en `.rsc/skills/`; cada asistente enlaza a ellas.
@@ -105,7 +105,7 @@ Comandos de apoyo instalados: `/debug`, `/security-audit`, `/simplify-code`, `/r
 RSC trae el **cómo trabajar**, no el **qué construir**. Hay que crear:
 
 1. **Constitución concreta** → [Constitución](../sdd/constitution.md) (aprobada) y `02-DOCS/wiki/sdd/constitution.md`.
-2. **`AGENTS.md` / `CLAUDE.md`** con reglas Angular 22, PrimeNG, i18n, datos, rutas y SEO.
+2. **`AGENTS.md` / `CLAUDE.md`** con reglas Angular 22, componentes propios, i18n, datos, rutas y SEO.
 3. **Skills de dominio**:
    - `add-product-feature`
    - `add-finding`
@@ -136,7 +136,7 @@ RSC trae el **cómo trabajar**, no el **qué construir**. Hay que crear:
 10. **Mapeo de nombres curso → RSC** (tabla en §11).
 
 > [!note] Estado a 2026-12-08
-> Hechos: MCPs de fase 1, constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad, `bootstrap` integrado y comandos `/estado` y `/nueva-tarea`. Pendientes: skills, agentes y comandos de dominio; y la política de modelos ya está definida pero desactivada (`models.enabled: false`).
+> Hechos: MCPs de fase 1, constitución, `AGENTS.md`/`CLAUDE.md`, `config.yaml`, CI/seguridad, `bootstrap` integrado y comandos `/estado` y `/nueva-tarea`. Pendientes: skills, agentes y comandos de dominio. La política de modelos está definida y activa desde el 2026-12-10 (`models.enabled: true`).
 
 ## 5. Instalación (fase 0, ejecutada)
 
@@ -167,25 +167,65 @@ npx @ericrisco/rsc@latest onboard --technical-level technical \
   --software-scope complex --target claude --accept-plan <SHA256>
 ```
 
+### 5.1 Actualizar RSC sin perder lo nuestro
+
+Una actualización reescribe las skills, los hooks, los agentes y los comandos de RSC, y puede volver a instalar skills que quitamos.
+
+> [!important] Automatizado desde el 2026-12-09
+> Se actualiza con `/actualizar-rsc <versión>` (`.claude/commands/actualizar-rsc.md`). `tools/rsc-upgrade.mjs backup` hace la copia del paso 2, y `check` compara con ella todo lo nuestro: hooks, `skillOverrides`, permisos, `optOuts`, comandos, agentes, skills externas, `AGENTS.md`, `CLAUDE.md`, `REVIEW.md` y `.mcp.json`. Un hook bloquea la actualización si no hay copia reciente. La actualización automática de RSC está apagada con `.rsc/.no-auto-update`. Los pasos de abajo quedan como referencia de lo que el script no comprueba (`risk`, `doctor` y `.gitignore`).
+
+Antes de actualizar, siempre:
+
+1. **Comparar.** Descargar con `npm pack`, en el scratchpad, el paquete de la versión instalada (`catalogVersion` en `.rsc.json`) y el de la nueva. Comparar el paquete instalado con lo que hay en disco: `.rsc/skills/`, todo `.rsc/` salvo `memory/` y `backups/`, `.claude/agents/` y `.claude/commands/`. Lo que difiera es nuestro y hay que conservarlo. Anotar también las carpetas reales (no enlaces) de `.claude/skills/`: son skills externas.
+2. **Copiar.** Copiar `.claude/`, `.rsc/`, `.rsc.json`, `AGENTS.md`, `CLAUDE.md` y `REVIEW.md` a una carpeta hermana del proyecto, `../.rsc-backups/boostermath-<versión>-<fecha>/`. `.rsc/` no está en git, salvo `sello-config.json`: sin esta copia no se recupera.
+3. **Actualizar** con `npx @ericrisco/rsc@<versión>`, fijando la versión; nunca `@latest`.
+4. **Reaplicar y comprobar** lo que es nuestro:
+   - El tronco es `develop`, no `main`: `.rsc/sello-config.json` dice `"trunk": "origin/develop"` y `npx @ericrisco/rsc risk` muestra `base: origin/develop`. Es el único fichero de `.rsc/` que está en git (excepción en `.gitignore`); si la actualización lo cambia, `git diff` lo muestra.
+   - La skill `angular` de RSC no está instalada (spec `harness-skills`, AC1): ni en `.claude/skills/` ni en la lista `skills` de `.rsc.json`. Si vuelve, `npx @ericrisco/rsc uninstall angular`.
+   - Siguen las 5 skills externas versionadas en `.claude/skills/`: `angular-developer`, `codebase-design`, `ngrx-signals`, `vitest` y `web-design-guidelines`.
+   - Siguen los comandos propios `estado` y `nueva-tarea`, que comparan con `develop`.
+   - `.claude/settings.json` conserva:
+     - los cuatro hooks `PreToolUse` de guarda (`ship-guard`, `branch-guard`, `gitmoji-guard` y `danger-guard`) y los demás hooks de `rsc-bootstrap.mjs`;
+     - `"skillOverrides": {"ship-local": "off"}`;
+     - `attribution` con `commit` y `pr` vacíos;
+     - los permisos `allow` de `git commit`, `git push` y `gh pr create`, y `ask` para `git push --force`.
+   - `.rsc.json` mantiene `optOuts` (`emoji`, `knowledge-sync` y `trunk-open`), `gitPermissions: true` y el bloque `onboarding` con el plan aceptado.
+   - `git status` no muestra enlaces nuevos de skills sin ignorar; si aparecen, añadirlos a la lista de `.gitignore`.
+   - `git diff` solo muestra cambios esperados y `npx @ericrisco/rsc doctor` da `"healthy": true`.
+5. **Guardar** el cambio en una rama corta con PR a `develop`, y actualizar la versión en este documento y en el índice.
+
+En la actualización de 4.2.3 a 4.2.4 (2026-12-09) volvió a instalarse `angular`; el resto se conservó.
+
+> [!important] Retirada automática desde el 2026-12-23
+> `/actualizar-rsc` ejecuta `node tools/rsc-upgrade.mjs prune` justo después del `sync`, sin preguntar: desinstala con `npx @ericrisco/rsc uninstall <skill>` cada skill de `BANNED_SKILLS` (hoy `angular`) que la actualización haya reinstalado. El paso manual de `angular` de la lista de arriba queda cubierto por `prune`.
+
+En la actualización de 4.2.4 a 4.2.8 (2026-12-16) volvió a instalarse `angular` y se desinstaló otra vez; el resto se conservó.
+
+En la actualización de 4.2.8 a 5.1.0 (2026-12-23) `angular` volvió a instalarse y `prune` la desinstaló sola; `check` salió sin diferencias y solo cambió `catalogVersion`. En la actualización de 5.1.0 a 5.1.6 (2026-12-28) `prune` retiró `angular`; la única diferencia de `check` fue una línea nueva de RSC en el comando `typescript-review`, aceptada. Los 6 agentes editados se conservaron. En la actualización de 5.1.6 a 5.1.8 (2026-12-31) `prune` retiró `angular`, `check` salió sin diferencias y solo cambió `catalogVersion`. Versión instalada: 5.1.8.
+
 ## 6. Modelos y temperatura
 
 ### 6.1 Política por capacidad
 
-| Tier | Uso | Modelo sugerido |
+| Tier | Uso en este proyecto | Modelo sugerido |
 | --- | --- | --- |
-| `heavy` | Arquitectura, revisión adversarial, root-cause, migraciones delicadas | Modelo de máxima capacidad |
-| `balanced` | Specs, código, tests, tareas | Modelo equilibrado |
-| `light` | Scaffolding, búsquedas, git, formateo | Modelo rápido y barato |
+| `heavy` | `plan` y `debug`: arquitectura y root-cause | Modelo de máxima capacidad |
+| `balanced` | `constitution`, `specify`, `clarify`, `tasks`, `analyze`, `implement`, `verify` y `review`; el panel de cierre en tier 2, una sola vez | Modelo equilibrado |
+| `light` | `ship`, `worktrees`, `sdd-init`; scaffolding, búsquedas, git y formateo | Modelo rápido y barato |
 
-Configuración en `02-DOCS/wiki/sdd/config.yaml`:
+Configuración en `02-DOCS/wiki/sdd/config.yaml`, que es la única fuente de la política (la constitución, art. 11.3, no la duplica):
 
 ```yaml
 models:
-  enabled: false
+  enabled: true
   tiers:
     heavy: <modelo>
     balanced: <modelo>
     light: <modelo>
+  phases:
+    plan: heavy
+    debug: heavy
+    # el resto, balanced; ship, worktrees y sdd-init, light
 ```
 
 > [!important] Nombres de modelo
@@ -242,7 +282,7 @@ Reglas:
 - Máximo recomendado en fase 1: 5–6 MCPs.
 
 > [!success] Instalados el 2026-12-08
-> `angular-cli`, `playwright`, `chrome-devtools` y `context7`, declarados en `.mcp.json` (ADR-030). Uso: [Comandos y skills](../harness/comandos.md). Instalación: `01-TOOLS/MCP/README.md`.
+> `angular-cli` y `context7`, declarados en `.mcp.json` (ADR-030). `playwright` y `chrome-devtools` se retiraron el 2026-12-09 (ver `harness/decisions.md`). Uso: [Comandos y skills](../harness/comandos.md). Instalación: `01-TOOLS/MCP/README.md`.
 
 ## 9. Agentes y comandos
 
@@ -289,7 +329,7 @@ Reglas:
 - Tamaño máximo: **4096 bytes**.
 - No guarda prompts, respuestas, salidas de herramientas, contenido de ficheros ni secretos.
 - Worktrees: si otra sesión trabaja en la misma carpeta, el trabajo va a `.worktrees/<branch>/` y no se commitea.
-- Knowledge sync: `01-TOOLS/`, `02-DOCS/wiki/` y adjuntos viajan por la rama `rsc/knowledge`.
+- Knowledge sync: apagada; los documentos llegan a `develop` con las PR.
 - No hace push a `main` ni trae código de otros.
 
 ## 11. Mapeo curso → RSC
