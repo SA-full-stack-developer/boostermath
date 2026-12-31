@@ -178,6 +178,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec: RSC 5.1.0](sdd/specs/rsc-5.1.0.md) | Actualización de RSC 4.2.8 a 5.1.0 y retirada automática de `angular` |
 | [Progreso: RSC 5.1.0](sdd/progress/rsc-5.1.0.md) | Integrado en `develop` (PR #77) |
 | [Progreso: RSC 5.1.6](sdd/progress/rsc-5.1.6.md) | Actualización de RSC 5.1.0 a 5.1.6, integrada en `develop` (PR #89) |
+| [Progreso: RSC 5.1.8](sdd/progress/rsc-5.1.8.md) | Actualización de RSC 5.1.6 a 5.1.8, lista para integrar |
 | [Spec: revisión del arnés](sdd/specs/harness-revision.md) | Corrección de trazabilidad y coste, y reversión de #84-#86 (aprobada) |
 | [Progreso: revisión del arnés](sdd/progress/harness-revision.md) | Integrado en `develop` (PR #88) |
 | [Modelos y fases sin pasos manuales](ftd/auto-modelos.md) | Coordinador en Sonnet, subagente `architect` en Opus, piloto automático y compactación automática |
@@ -253,8 +254,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Revisión visual 1 (PR #66 a #74) integrada; revisión visual 2 y PWA y entrega (`pwa-release`) listas para integrar. `pwa-release` cerró con veredicto PASS con una observación; `check:perf` sigue en rojo por 5 fallos previos a la feature, en tarea aparte del TO-DO. Pendiente de la fase 1: aprobación de paridad y corte.
 - FTD `actualizar-catalogo`: revisión de los productos de las diez expansiones y del calendario (253 productos, 274 entradas), con `npm run check` en verde; ADR-091 propuesta y pendiente de aprobar; integrado en `develop` (PR #93).
 - FTD `fotos-catalogo`: 7 fotos nuevas en productos de cinco expansiones y sus marcas `noPhoto` retiradas; quedan 12 productos sin foto (9 de Flowing Fists, fuera del alcance, y 3 más); `npm run check` en verde según el FTD; integrado en `develop` (PR #94).
-- FTD `foto-first-partners`: la foto de la serie 1 de First Partners sustituida por una que muestra solo la caja de la serie 1; las series 2 y 3 ya mostraban solo la suya; `npm run check` en verde según el FTD; lista para integrar.
-- RSC Harness 5.1.6 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
+- FTD `foto-first-partners`: la foto de la serie 1 de First Partners sustituida por una que muestra solo la caja de la serie 1; las series 2 y 3 ya mostraban solo la suya; `npm run check` en verde según el FTD; integrado en `develop` (PR #95).
+- RSC Harness 5.1.8 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
 - Spec, plan y análisis de `bootstrap` aprobados.
