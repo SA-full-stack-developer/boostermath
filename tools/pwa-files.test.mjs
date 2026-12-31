@@ -114,3 +114,19 @@ test('[pwa-release] AC15 the local server serves a build and can change to anoth
     rmSync(folder, { recursive: true, force: true });
   }
 });
+
+test('[pwa-release] AC6 the local server answers 404 when the build has no fallback page', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'preview-'));
+  writeFileSync(join(root, 'index.html'), 'old app');
+  const server = createPreviewServer({ root });
+  try {
+    await new Promise((resolve) => server.listen(0, 'localhost', resolve));
+    const get = (path) => fetch(`http://localhost:${server.address().port}${path}`);
+    assert.equal((await get('/ngsw.json')).status, 404);
+    assert.equal(await (await get('/')).text(), 'old app');
+  } finally {
+    server.close();
+    server.closeAllConnections();
+    rmSync(root, { recursive: true, force: true });
+  }
+});

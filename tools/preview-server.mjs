@@ -60,7 +60,9 @@ export const createPreviewServer = ({ root = BUILD, fallback = 'index.csr.html' 
       response.writeHead(301, { location }).end();
       return;
     }
-    send(response, 404, join(current, fallback));
+    const page = join(current, fallback);
+    if (kindOf(page) === 'file') return send(response, 404, page);
+    response.writeHead(404).end();
   });
   return Object.assign(server, {
     setRoot: (next) => {

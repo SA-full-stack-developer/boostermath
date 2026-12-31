@@ -126,3 +126,9 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 - `arquitectura.md` §5.5 documenta la PWA y `core/install` (plan §6).
 - Pendiente para el corte (no ejecutado): `publish.yml` en GitHub, publicación real, petición de construcción a la API de Pages, instalación en móvil real y relevo de la app antigua en producción; comprobación manual del usuario en local; aprobación de paridad (§1.16) antes de los pasos de publicación.
 - Estado: **lista para integrar** en `develop` (sin PR todavía).
+
+## Fallo de CI en la PR #92 (2026-12-31)
+
+- Causa reproducida: el servidor de pruebas se caía (ENOENT) al pedir un fichero inexistente con `old/` como raíz. No se identificó la petición que lo provocó en CI.
+- Arreglo: `createPreviewServer` responde 404 sin fichero de fallback. Test en `tools/pwa-files.test.mjs` (AC6).
+- Controles: tests y compilación, `check:fast` PASS (tools 259, unitarios 1751) y `pwa-update.spec.ts` 5/5; seguridad, lo cubre el panel; trazabilidad, AC6. No ejecutado: `npm run check` completo.
