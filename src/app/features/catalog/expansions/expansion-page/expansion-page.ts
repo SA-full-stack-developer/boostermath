@@ -21,6 +21,7 @@ import { injectTexts } from '@core/i18n/inject-texts';
 import { LanguageService } from '@core/i18n/language.service';
 import { SeoService } from '@core/seo/seo.service';
 import { expansionGraph } from '@core/seo/structured-data';
+import { afterNextPaint } from '@core/utils/after-next-paint';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
@@ -186,6 +187,10 @@ export class ExpansionPage {
 
   protected endDeal({ target, currentTarget }: Event) {
     if (target === currentTarget) this.isDealing.set(false);
+  }
+
+  protected addProduct() {
+    afterNextPaint(() => this.isAdding.set(true));
   }
 
   protected showCreated(id: string) {

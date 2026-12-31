@@ -1546,7 +1546,7 @@ actualizado: 2026-12-30
 
 **Decisión:** `@angular/service-worker`, con la misma versión que `@angular/core`. Las páginas y los datos del catálogo se piden primero a la red y, si falla, a la caché. El código se sirve de la caché de su versión. Las imágenes propias se guardan al verlas. Sustituye el criterio CA-16 de `bootstrap`.
 
-**Consecuencias:** Con conexión no se ve contenido antiguo por culpa del service worker; queda la caché de 10 minutos de GitHub Pages. El paquete inicial crece unos 7 kB. Ver [plan](plans/pwa-release.md).
+**Consecuencias:** Con conexión no se ve contenido antiguo por culpa del service worker; queda la caché de 10 minutos de GitHub Pages. El paquete inicial crece unos 7 kB. Con los trozos en caché, el primer render de una ventana diferida cae dentro del clic y cuenta en el INP: la de producto nuevo se abre después de pintar el clic. El registro no se retrasa. Ver [plan](plans/pwa-release.md).
 
 **Alternativas:** Caché primero: más rápida, pero muestra la versión anterior al abrir. Service worker propio: más código crítico que mantener.
 

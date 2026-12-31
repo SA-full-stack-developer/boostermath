@@ -109,3 +109,9 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 
 - El CLS 0,908 es previo: 4 de 40 cargas sin la feature, 6 de 40 con ella. No se cambia código. El LCP sube 35 a 66 ms por los 9,41 kB de paquete inicial.
 - Nuevo: con service worker, el INP al escribir en el producto nuevo pasa de 200 ms en 7 de 15 (0 de 15 antes; 0 de 10 bloqueándolo). Sin diagnosticar ni tocar; pendiente de decisión ([verificación](../verifications/pwa-release-2026-12-31.md)).
+
+## INP al escribir en el producto nuevo (2026-12-31)
+
+- Causa demostrada: no es la precarga. El render de la ventana cuesta 150 a 200 ms a 4x de CPU. En la primera visita sin caché, su trozo tardaba más que el primer pintado y ese coste quedaba fuera del INP. Con el trozo ya cargado cae dentro del clic, con o sin service worker (sin él, esperando 4 s: 176 a 224 ms; en `origin/develop`, 176 a 192 ms).
+- Arreglo: `afterNextPaint` en `core/utils` abre la ventana después de pintar el clic. No se retrasa el registro: solo habría escondido el coste en la primera visita. La ventana tarda lo mismo en salir.
+- Las demás ventanas diferidas tienen el mismo patrón y no se han medido ni tocado.

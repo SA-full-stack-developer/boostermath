@@ -230,6 +230,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Análisis: PWA y entrega](sdd/analysis/pwa-release.md) | Contraste de constitución, spec, plan, tareas y ADR (GATE: PASS en la segunda pasada) |
 | [Verificación: PWA y entrega](sdd/verifications/pwa-release-2026-12-30.md) | AC1 a AC15 en verde; FAIL solo por `check:perf`, pendiente de decisión |
 | [Verificación: PWA y entrega, segunda pasada](sdd/verifications/pwa-release-2026-12-31.md) | El CLS de `/tools` era previo; FAIL por el INP con service worker |
+| [Verificación: PWA y entrega, tercera pasada](sdd/verifications/pwa-release-2026-12-31-r2.md) | INP del producto nuevo: coste previo de la ventana, abierta ya tras pintar el clic |
 | [Plan — Comprobaciones versionadas del paquete inicial](sdd/plans/bundle-checks.md) | Pasar a O3, a un test unitario y a un job nuevo de CI las comprobaciones de peso, de módulos y de hidratación que hoy son scripts sueltos. |
 | [P1 - Arreglos del arnes](ftd/harness-p1-fixes.md) | P1 - Arreglos del arnes |
 | [P2 - Trazabilidad AC-test](ftd/harness-p2-trazabilidad.md) | P2 - Trazabilidad AC-test |

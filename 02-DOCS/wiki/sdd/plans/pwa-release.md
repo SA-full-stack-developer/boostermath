@@ -219,6 +219,7 @@ Las tres entregas de la spec no caben cada una en 400 líneas y 12 ficheros. Se 
 | R5 | Con cobertura muy mala la navegación espera a la red, sin límite de tiempo | Apertura lenta | La app antigua hace lo mismo; sin red, el fallo es inmediato |
 | R6 | `beforeinstallprompt` llega antes que Angular | No sale el botón en esa visita | Servicio creado en el arranque; comprobar en el navegador real |
 | R7 | Las fotos de producto vistas antes de que el service worker tome el control no se guardan (las portadas van por adelantado) | Imagen de reserva sin red | Aceptado; se guardan al volver a verlas |
+| R8 | Con los trozos en caché, abrir una ventana diferida cuenta entera en el INP (el coste ya existía) | INP sobre 200 ms en producto nuevo | La ventana se abre después de pintar el clic (`afterNextPaint`); el registro de §3 no cambia |
 | R8 | En iPhone, Safari no dice si la app ya está instalada | Siguen saliendo los pasos en la pestaña | Aceptado; dentro de la app no salen |
 | R9 | Los tests actuales cambian al haber service worker | Fallos intermitentes | Bloqueado por defecto; comprobar que el bloqueo no añade errores de consola |
 
