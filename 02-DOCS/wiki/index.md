@@ -238,9 +238,11 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [P6 - Telemetria de coste por tarea](ftd/harness-p6-coste.md) | P6 - Telemetria de coste por tarea |
 | [Revisión de las mejoras de arnés P1-P6](ftd/harness-revision.md) | Revisión de las mejoras de arnés P1-P6 |
 | [FTD: actualizar catálogo y calendario](ftd/actualizar-catalogo.md) | Revisión de todos los productos y del calendario hasta 2027; 6 identificadores y 2 campos nuevos (ADR-091, propuesta) |
-| [Progreso: actualizar catálogo y calendario](sdd/progress/actualizar-catalogo.md) | Lista para integrar: 253 productos, 274 entradas de calendario y `npm run check` en verde; ADR-091 pendiente de aprobar |
+| [Progreso: actualizar catálogo y calendario](sdd/progress/actualizar-catalogo.md) | Integrado en `develop` (PR #93): 253 productos, 274 entradas de calendario y `npm run check` en verde; ADR-091 pendiente de aprobar |
 | [FTD: fotos pendientes del catálogo](ftd/fotos-catalogo.md) | 7 fotos nuevas en cinco expansiones y retirada de sus marcas `noPhoto`; quedan 12 productos sin foto |
-| [Progreso: fotos pendientes del catálogo](sdd/progress/fotos-catalogo.md) | Lista para integrar: 7 fotos añadidas y 7 marcas `noPhoto` retiradas; duda abierta del pack de Costco |
+| [Progreso: fotos pendientes del catálogo](sdd/progress/fotos-catalogo.md) | Integrado en `develop` (PR #94): 7 fotos añadidas y 7 marcas `noPhoto` retiradas; duda abierta del pack de Costco |
+| [FTD: foto de First Partners Serie 1](ftd/foto-first-partners.md) | La foto de la serie 1 muestra solo la caja de la serie 1; las series 2 y 3 ya mostraban solo la suya |
+| [Progreso: foto de First Partners Serie 1](sdd/progress/foto-first-partners.md) | Lista para integrar: foto de la serie 1 sustituida; `npm run check` en verde según el FTD |
 
 ## Estado
 
@@ -249,8 +251,9 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida y base publicada en `develop` (PR #48 a #62).
 - Revisión visual 1 (PR #66 a #74) integrada; revisión visual 2 y PWA y entrega (`pwa-release`) listas para integrar. `pwa-release` cerró con veredicto PASS con una observación; `check:perf` sigue en rojo por 5 fallos previos a la feature, en tarea aparte del TO-DO. Pendiente de la fase 1: aprobación de paridad y corte.
-- FTD `actualizar-catalogo`: revisión de los productos de las diez expansiones y del calendario (253 productos, 274 entradas), con `npm run check` en verde; ADR-091 propuesta y pendiente de aprobar; lista para integrar.
-- FTD `fotos-catalogo`: 7 fotos nuevas en productos de cinco expansiones y sus marcas `noPhoto` retiradas; quedan 12 productos sin foto (9 de Flowing Fists, fuera del alcance, y 3 más); `npm run check` en verde según el FTD; lista para integrar.
+- FTD `actualizar-catalogo`: revisión de los productos de las diez expansiones y del calendario (253 productos, 274 entradas), con `npm run check` en verde; ADR-091 propuesta y pendiente de aprobar; integrado en `develop` (PR #93).
+- FTD `fotos-catalogo`: 7 fotos nuevas en productos de cinco expansiones y sus marcas `noPhoto` retiradas; quedan 12 productos sin foto (9 de Flowing Fists, fuera del alcance, y 3 más); `npm run check` en verde según el FTD; integrado en `develop` (PR #94).
+- FTD `foto-first-partners`: la foto de la serie 1 de First Partners sustituida por una que muestra solo la caja de la serie 1; las series 2 y 3 ya mostraban solo la suya; `npm run check` en verde según el FTD; lista para integrar.
 - RSC Harness 5.1.6 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
