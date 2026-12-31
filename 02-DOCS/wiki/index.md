@@ -239,6 +239,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Revisión de las mejoras de arnés P1-P6](ftd/harness-revision.md) | Revisión de las mejoras de arnés P1-P6 |
 | [FTD: actualizar catálogo y calendario](ftd/actualizar-catalogo.md) | Revisión de todos los productos y del calendario hasta 2027; 6 identificadores y 2 campos nuevos (ADR-091, propuesta) |
 | [Progreso: actualizar catálogo y calendario](sdd/progress/actualizar-catalogo.md) | Lista para integrar: 253 productos, 274 entradas de calendario y `npm run check` en verde; ADR-091 pendiente de aprobar |
+| [FTD: fotos pendientes del catálogo](ftd/fotos-catalogo.md) | 7 fotos nuevas en cinco expansiones y retirada de sus marcas `noPhoto`; quedan 12 productos sin foto |
+| [Progreso: fotos pendientes del catálogo](sdd/progress/fotos-catalogo.md) | Lista para integrar: 7 fotos añadidas y 7 marcas `noPhoto` retiradas; duda abierta del pack de Costco |
 
 ## Estado
 
@@ -248,6 +250,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - Estrategia SEO/GEO definida y base publicada en `develop` (PR #48 a #62).
 - Revisión visual 1 (PR #66 a #74) integrada; revisión visual 2 y PWA y entrega (`pwa-release`) listas para integrar. `pwa-release` cerró con veredicto PASS con una observación; `check:perf` sigue en rojo por 5 fallos previos a la feature, en tarea aparte del TO-DO. Pendiente de la fase 1: aprobación de paridad y corte.
 - FTD `actualizar-catalogo`: revisión de los productos de las diez expansiones y del calendario (253 productos, 274 entradas), con `npm run check` en verde; ADR-091 propuesta y pendiente de aprobar; lista para integrar.
+- FTD `fotos-catalogo`: 7 fotos nuevas en productos de cinco expansiones y sus marcas `noPhoto` retiradas; quedan 12 productos sin foto (9 de Flowing Fists, fuera del alcance, y 3 más); `npm run check` en verde según el FTD; lista para integrar.
 - RSC Harness 5.1.6 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
