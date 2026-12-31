@@ -338,6 +338,7 @@ actualizado: 2026-12-30
 - [x] La prueba de hidratación (O12) no depende de webs de terceros `[ADAPTAR]` — PR #80
 - [x] Revisión adversarial `[RSC]`
 - [x] Actualizar documentación y ADR `[ADAPTAR]`
+- [ ] Poner en verde `check:perf` (móvil), que ya fallaba antes de `pwa-release` (5 de 12): LCP de una expansión y de `/tools`, CLS de `/tools` (0,524; con service worker a veces 0,908), toque en un producto y logos en móvil pequeño ([verificación](verifications/pwa-release-2026-12-30.md)) `[ADAPTAR]`
 - [ ] Aprobación de paridad — la paridad funcional empieza en las specs de producto
 - [ ] Merge a `main` y corte
 

@@ -60,6 +60,7 @@ jobs:
         env:
           SITE: ${{ runner.temp }}/site
         run: |
+          set -o pipefail
           found=0
           git ls-remote --exit-code --heads origin gh-pages > /dev/null || found=$?
           if [ "$found" -eq 0 ]; then

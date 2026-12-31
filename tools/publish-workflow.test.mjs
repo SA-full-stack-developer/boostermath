@@ -143,7 +143,7 @@ const publish = (root, files, tag) => {
   const site = join(root, `site-${tag}`);
   git(root, 'clone', '--quiet', '--depth=1', `file://${join(root, 'origin.git')}`, work);
   write(site, files);
-  execFileSync('bash', ['-eo', 'pipefail', '-c', stepScript('Publish to gh-pages')], {
+  execFileSync('bash', ['-e', '-c', stepScript('Publish to gh-pages')], {
     cwd: work,
     stdio: 'pipe',
     env: { ...process.env, SITE: site, GITHUB_REF_NAME: tag },
@@ -190,6 +190,21 @@ test('[pwa-release] AC12 never copies a .git of the build over the repository', 
     publish(root, { 'index.html': 'one', '.git/config': 'broken', 'data/.git/HEAD': 'x' }, 'v1');
     assert.deepEqual(published(root), ['index.html']);
     assert.equal(existsSync(join(root, 'work-v1/data/.git')), false);
+  });
+});
+
+test('[pwa-release] AC14 publishes nothing when a file of the build cannot be read', () => {
+  inTemp((root) => {
+    git(root, 'init', '--quiet', '--bare', '--initial-branch=develop', 'origin.git');
+    git(root, 'init', '--quiet', '--initial-branch=develop', 'seed');
+    write(join(root, 'seed'), { 'a.txt': 'source' });
+    commit(join(root, 'seed'), 'source');
+    git(join(root, 'seed'), 'push', '--quiet', join(root, 'origin.git'), 'develop');
+    write(join(root, 'site-v1'), { 'locked.js': 'secret' });
+    chmodSync(join(root, 'site-v1/locked.js'), 0);
+
+    assert.throws(() => publish(root, { 'index.html': 'one' }, 'v1'), /locked\.js/);
+    assert.equal(git(join(root, 'origin.git'), 'branch', '--list', 'gh-pages'), '');
   });
 });
 

@@ -99,3 +99,8 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 - AC5 en `pwa-update.spec.ts` recoge además cualquier texto nuevo en `role` `status` o `alert`.
 - `publish.yml`: la copia del artefacto excluye `.git`; el paso `Require develop` corta si el commit etiquetado no está en `develop` (spec AC14 y ADR-089).
 - Límite: esa comprobación evita un error, no un ataque; el flujo que corre es el del commit etiquetado.
+
+## T006 — verificación de cierre (2026-12-30)
+
+- `publish.yml`: `set -o pipefail` en la copia a `gh-pages`, con test visto en rojo; sin commit.
+- Puerta completa en verde; `check:perf` 5 de 12 como antes, pero `/tools` da CLS 0,908 en 2 de 9 cargas. Veredicto FAIL hasta que el usuario decida ([verificación](../verifications/pwa-release-2026-12-30.md)).
