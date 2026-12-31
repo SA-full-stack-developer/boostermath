@@ -147,7 +147,7 @@
           <i class="product-item__band product-item__band--ok" [style.width.%]="bar.ok"></i>
           <i class="product-item__band" [style.width.%]="bar.wa"></i>
           @if (bar.mark !== null) {
-            <em class="product-item__mark" [style.left.%]="bar.mark"></em>
+            <em class="product-item__mark" [style.--mark-position.%]="bar.mark"></em>
           }
         </div>
       } @else if (item.packs === 0 && pvp() !== null) {

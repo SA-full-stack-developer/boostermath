@@ -126,6 +126,15 @@ describe('CatalogRepository', () => {
     ]);
   });
 
+  it('offers no photo for a product the expansion marks as without one', async () => {
+    const flagged = expansion('a', { photos: true, noPhoto: { 'Box JP': true } });
+    const { expansions } = await load({ ...all, 'a.json': flagged });
+    expect(expansions[0].products.map(({ asset }) => asset)).toEqual([
+      '',
+      'assets/productos/a/deck.webp',
+    ]);
+  });
+
   it('reads the findings of known products', async () => {
     const { expansions } = await load(all);
     expect(expansions[0].findings).toEqual([

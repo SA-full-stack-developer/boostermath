@@ -67,7 +67,7 @@ const LIBRARY = {
 const DATA = { seedRevision: 1, seedKeys: [], findings: [], products: {}, rates: {} };
 const FIELDS = { packs: 2, pvp: null, extras: [], origin: '', language: 'ES', date: '', image: '' };
 
-test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
+test('AC1 goes from the home to the 253 products', async ({ page, errors }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
   const links = packLinks(page);
@@ -81,7 +81,7 @@ test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
     await page.goBack();
     await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
   }
-  expect(total).toBe(171);
+  expect(total).toBe(253);
   expect(errors).toEqual([]);
 });
 
@@ -362,7 +362,7 @@ test.describe('without JavaScript', () => {
 
   test('AC11 reads the products and their prices', async ({ page }) => {
     await page.goto(EXPANSION);
-    await expect(page.locator('app-product-item')).toHaveCount(29);
+    await expect(page.locator('app-product-item')).toHaveCount(41);
     await expect(item(page, ETB)).toContainText('5,16 €/sobre');
   });
 });

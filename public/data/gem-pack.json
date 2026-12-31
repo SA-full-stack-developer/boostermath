@@ -1,12 +1,13 @@
 {
   "v": 3,
   "id": "gem-pack",
-  "updated": "2026-12-08",
+  "updated": "2026-12-31",
   "photos": true,
   "name": "Gem Pack",
   "shortName": "Gem Pack",
   "q": "Gem Pack",
-  "rel": [],
+  "formerRel": [],
+  "rel": [["China", "2025-01-17"]],
   "rev": 2,
   "ok": 6,
   "mx": 7.5,
@@ -19,12 +20,17 @@
   },
   "fxNote": "CNY, HKD y KRW: referencia BCE del 14/10/2026. JPY: cierre del 16/10. TWD: aproximado.",
   "fxNoteEn": "CNY, HKD and KRW: ECB reference rate of 14/10/2026. JPY: closing rate of 16/10. TWD: approximate.",
-  "csv": "# nombre;sobres;pvp;extras (descripcion:valor|descripcion:valor);origen;idioma;fecha(AAAA-MM-DD)\n# Con 0 sobres el producto es solo referencia: se compara contra su PVP en euros\nGem Pack Badge Set (chino);3;39 CNY;Carta promo:0,25|Pin:1;Extras estimados;;2026-01-16;;gem-pack-badge-set-chino\nGem Pack Vol. 7 Booster Box (chino);18;180 CNY;;PVP: 10 CNY por sobre x sobres;;2026-11-16;;gem-pack-vol-7-booster-box-chino\nGem Pack Vol. 6 Booster Box (chino);15;150 CNY;;PVP: 10 CNY por sobre x sobres;;2026-08-07;;gem-pack-vol-6-booster-box-chino\nGem Pack Vol. 5 Booster Box (chino);15;150 CNY;;PVP: 10 CNY por sobre x sobres;;2026-04-24;;gem-pack-vol-5-booster-box-chino\nGem Pack Vol. 4 Booster Box (chino);15;150 CNY;;PVP: 10 CNY por sobre x sobres;;2026-02-06;;gem-pack-vol-4-booster-box-chino\nGem Pack Vol. 3 Booster Box (chino);15;150 CNY;;PVP: 10 CNY por sobre x sobres;;2025-09-26;;gem-pack-vol-3-booster-box-chino\nGem Pack Vol. 2 Booster Box (chino);15;150 CNY;;PVP: 10 CNY por sobre x sobres;;2025-05-16;;gem-pack-vol-2-booster-box-chino\nPokémon Gem Pack Vol. 4 Caja de sobres Chino + 16 XXL pocket Carpeta Mint Bundle;15;;carpeta x 1;;;;;pokemon-gem-pack-vol-4-caja-de-sobres-chino-16-xxl-pocket-carpeta-mint-bundle\nPokémon Gem Pack Vol. 4 Caja de sobres Chino + caja sorpresa de Eeveelutions durmientes Bundle;15;;carpeta x 1;;;;;pokemon-gem-pack-vol-4-caja-de-sobres-chino-caja-sorpresa-de-eeveelutions-durmientes-bundle\nPokemon - Gem Pack Vol.1 - Caja de sobres;15;;;;;;;pokemon-gem-pack-vol-1-caja-de-sobres",
+  "noPhoto": {
+    "Gem Pack Vol. 8 Booster Box (chino)": true,
+    "Gem Pack Badge Set Vol. 2 (chino)": true,
+    "Caja de Año Nuevo 2027 (chino)": true
+  },
+  "csv": "# nombre;sobres;pvp;extras (descripcion:valor|descripcion:valor);origen;idioma;fecha(AAAA-MM-DD)\n# Con 0 sobres el producto es solo referencia: se compara contra su PVP en euros\nGem Pack Badge Set (chino);3;39 CNY;Carta promo:0,25|Pin:1;Oficial China, valor de extras estimado;ZH;2026-01-16;;gem-pack-badge-set-chino\nGem Pack Vol. 7 Booster Box (chino);18;180 CNY;;PVP: 10 CNY oficial por sobre x sobres;ZH;2026-11-06;;gem-pack-vol-7-booster-box-chino\nGem Pack Vol. 6 Booster Box (chino);18;180 CNY;;PVP: 10 CNY oficial por sobre x sobres;ZH;2026-08-07;;gem-pack-vol-6-booster-box-chino\nGem Pack Vol. 5 Booster Box (chino);18;180 CNY;;PVP: 10 CNY oficial por sobre x sobres;ZH;2026-04-24;;gem-pack-vol-5-booster-box-chino\nGem Pack Vol. 4 Booster Box (chino);18;180 CNY;;PVP: 10 CNY oficial por sobre x sobres;ZH;2026-02-06;;gem-pack-vol-4-booster-box-chino\nGem Pack Vol. 3 Booster Box (chino);18;180 CNY;;PVP: 10 CNY oficial por sobre x sobres;ZH;2025-09-26;;gem-pack-vol-3-booster-box-chino\nGem Pack Vol. 2 Booster Box (chino);15;150 CNY;;PVP: 10 CNY oficial por sobre x sobres;ZH;2025-05-16;;gem-pack-vol-2-booster-box-chino\nGem Pack Vol. 4 Booster Box + carpeta XXL 16 bolsillos menta (chino);18;;Carpeta XXL de 16 bolsillos:33;Lote de tienda (Cardcosmos), no oficial;ZH;2026-02-06;;pokemon-gem-pack-vol-4-caja-de-sobres-chino-16-xxl-pocket-carpeta-mint-bundle\nGem Pack Vol. 4 Booster Box + caja sorpresa Eeveelutions durmientes (chino);18;;Caja sorpresa de Eeveelutions durmientes:16;Lote de tienda (Cardcosmos), no oficial;ZH;2026-02-06;;pokemon-gem-pack-vol-4-caja-de-sobres-chino-caja-sorpresa-de-eeveelutions-durmientes-bundle\nGem Pack Vol. 1 Booster Box (chino);15;150 CNY;;PVP: 10 CNY oficial por sobre x sobres;ZH;2025-01-17;;pokemon-gem-pack-vol-1-caja-de-sobres\n# --- China continental ---\nGem Pack Vol. 8 Booster Box (chino);18;180 CNY;;PVP: 10 CNY oficial por sobre x sobres;ZH;2027-01-15;;gem-pack-vol-8-booster-box-chino\nGem Pack Badge Set Vol. 2 (chino);3;39 CNY;Pin:1;Oficial China, valor del pin estimado;ZH;2026-11-06;;gem-pack-badge-set-vol-2-chino\nCaja de Año Nuevo 2027 (chino);5;99 CNY;Imán temático de Año Nuevo:0|Pegatinas de ventana x3:0;Oficial China, extras sin valorar;ZH;2027-01-15;;caja-de-ano-nuevo-2027-chino",
   "finds": [],
   "noex": {},
   "sealed": {},
   "dates": {
-    "Gem Pack Vol. 7 Booster Box (chino)": "2026-11-16"
+    "Gem Pack Vol. 7 Booster Box (chino)": "2026-11-06"
   },
   "logo": "assets/expansiones/gem-pack.webp",
   "formerLogo": "https://imgs.search.brave.com/hMlylLiW2kZziuDVOSr6hK6OFKbOZSHR_dzH25HXvZQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuc3F1YXJlc3Bh/Y2UtY2RuLmNvbS9j/b250ZW50L3YxLzY4/MmEzMzA3ZjZiZDk1/MGU0Yjk4Y2JiOS8w/ODlkMjA0My04N2E0/LTRhZjgtOWY5OC1l/MmIxM2Q3MTY4ODMv/Z2VtK3BhY2srdm9s/KzUrY2FyZCtsaXN0/K2xvZ28ud2VicA"

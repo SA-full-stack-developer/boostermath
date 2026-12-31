@@ -1,5 +1,15 @@
 [
   {
+    "d": "2025-01-17",
+    "t": "Gem Pack · Gem Pack Vol. 1 Booster Box (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2025-05-16",
+    "t": "Gem Pack · Gem Pack Vol. 2 Booster Box (chino)",
+    "c": "#0e7490"
+  },
+  {
     "d": "2025-08-01",
     "t": "Megaevolución · Caja 30 sobres Mega Brave JP",
     "c": "#0f766e"
@@ -40,6 +50,26 @@
     "c": "#0f766e"
   },
   {
+    "d": "2025-08-15",
+    "t": "Megaevolución · Set especial Lillie Mega Brave TW/HK (ZH)",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2025-08-15",
+    "t": "Megaevolución · Set especial Zarala Mega Symphonia TW/HK (ZH)",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2025-09-05",
+    "t": "Megaevolución · Starter Set MEGA Mega-Gengar ex o Mega-Diancie ex (JP)",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2025-09-19",
+    "t": "Megaevolución · Starter Set MEGA Mega-Gengar ex o Mega-Diancie ex TW/HK (ZH)",
+    "c": "#0f766e"
+  },
+  {
     "d": "2025-09-26",
     "t": "Fuegos Fantasmales · Caja 30 sobres JP (Inferno X)",
     "c": "#92400e"
@@ -55,6 +85,26 @@
     "c": "#0f766e"
   },
   {
+    "d": "2025-09-26",
+    "t": "Gem Pack · Gem Pack Vol. 3 Booster Box (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2025-09-26",
+    "t": "Megaevolución · ETB Pokémon Center 11 sobres (Mega-Lucario)",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2025-09-26",
+    "t": "Megaevolución · ETB Pokémon Center 11 sobres (Mega-Gardevoir)",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2025-09-26",
+    "t": "Megaevolución · Mini álbum + 1 sobre",
+    "c": "#0f766e"
+  },
+  {
     "d": "2025-10-09",
     "t": "Fuegos Fantasmales · Caja 30 sobres TW/HK",
     "c": "#92400e"
@@ -62,6 +112,11 @@
   {
     "d": "2025-10-09",
     "t": "Fuegos Fantasmales · Set valor 40 sobres TW/HK",
+    "c": "#92400e"
+  },
+  {
+    "d": "2025-10-09",
+    "t": "Fuegos Fantasmales · Set 10 sobres Plus TW (ZH)",
     "c": "#92400e"
   },
   {
@@ -81,17 +136,17 @@
   },
   {
     "d": "2025-10-10",
-    "t": "Megaevolución · Blíster Checklane",
+    "t": "Megaevolución · Blíster Checklane (Drifloon o Drifblim)",
     "c": "#0f766e"
   },
   {
     "d": "2025-10-10",
-    "t": "Megaevolución · Blíster Premium Checklane",
+    "t": "Megaevolución · Blíster Premium Checklane (Tyranitar o Meowscarada)",
     "c": "#0f766e"
   },
   {
     "d": "2025-10-10",
-    "t": "Megaevolución · Blíster 3 sobres",
+    "t": "Megaevolución · Blíster 3 sobres (Psyduck o Golduck)",
     "c": "#0f766e"
   },
   {
@@ -135,6 +190,16 @@
     "c": "#0f766e"
   },
   {
+    "d": "2025-10-24",
+    "t": "Megaevolución · Starter Set MEGA Mega-Gengar ex o Mega-Diancie ex (KR)",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2025-10-24",
+    "t": "Megaevolución · Premium Trainer Box MEGA (KR)",
+    "c": "#0f766e"
+  },
+  {
     "d": "2025-11-01",
     "t": "Fuegos Fantasmales · Caja Combina y Combate 4 sobres",
     "c": "#92400e"
@@ -161,7 +226,7 @@
   },
   {
     "d": "2025-11-14",
-    "t": "Fuegos Fantasmales · Blíster 3 sobres (Cyndaquil)",
+    "t": "Fuegos Fantasmales · Blíster 3 sobres (Sneasel o Weavile)",
     "c": "#92400e"
   },
   {
@@ -210,6 +275,21 @@
     "c": "#f97316"
   },
   {
+    "d": "2025-12-05",
+    "t": "Megaevolución · Colección prémium Mega-Venusaur ex",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2025-12-05",
+    "t": "Megaevolución · Mega Kangaskhan ex Box",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2025-12-05",
+    "t": "Héroes Ascendentes · Caja 10 sobres HK (ZH)",
+    "c": "#f97316"
+  },
+  {
     "d": "2025-12-19",
     "t": "Héroes Ascendentes · Start Deck 100 Battle Collection JP",
     "c": "#f97316"
@@ -217,6 +297,21 @@
   {
     "d": "2025-12-19",
     "t": "Héroes Ascendentes · Start Deck 100 Battle Collection CoroCiao Ver. JP",
+    "c": "#f97316"
+  },
+  {
+    "d": "2026-01-09",
+    "t": "Héroes Ascendentes · Set especial 3 sobres TW (ZH)",
+    "c": "#f97316"
+  },
+  {
+    "d": "2026-01-16",
+    "t": "Gem Pack · Gem Pack Badge Set (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2026-01-16",
+    "t": "Héroes Ascendentes · Start Deck 100 Battle Collection TW (ZH)",
     "c": "#f97316"
   },
   {
@@ -260,6 +355,66 @@
     "c": "#7c3aed"
   },
   {
+    "d": "2026-02-06",
+    "t": "Gem Pack · Gem Pack Vol. 4 Booster Box (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Gem Pack · Gem Pack Vol. 4 Booster Box + carpeta XXL 16 bolsillos menta (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Gem Pack · Gem Pack Vol. 4 Booster Box + caja sorpresa Eeveelutions durmientes (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Equilibrio Perfecto · Caja 30 sobres HK (ZH)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Equilibrio Perfecto · Set 10 sobres PLUS HK (ZH)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Equilibrio Perfecto · Set especial Mega Charizard Y TW (ZH)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Equilibrio Perfecto · Set especial Mega Charizard Y HK (ZH)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Equilibrio Perfecto · Set celebración Eevee TW (ZH)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Equilibrio Perfecto · Set celebración Eevee HK (ZH)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Equilibrio Perfecto · Set celebración Pikachu TW (ZH)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-02-06",
+    "t": "Equilibrio Perfecto · Set celebración Pikachu HK (ZH)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-02-13",
+    "t": "Héroes Ascendentes · Start Deck 100 Battle Collection (KR)",
+    "c": "#f97316"
+  },
+  {
     "d": "2026-02-20",
     "t": "Héroes Ascendentes · Colección Erika o Laureano",
     "c": "#f97316"
@@ -281,7 +436,7 @@
   },
   {
     "d": "2026-02-20",
-    "t": "Fuegos Fantasmales · Latas Mega-Charizard X o Y",
+    "t": "Fuegos Fantasmales · Lata Mega Charizard X ex / Mega Charizard Y ex (primavera 2026)",
     "c": "#92400e"
   },
   {
@@ -301,7 +456,7 @@
   },
   {
     "d": "2026-03-20",
-    "t": "30.º aniversario · First Partners Illustration Collection 3 sobres",
+    "t": "30.º aniversario · First Partners Illustration Collection Serie 1 2 sobres",
     "c": "#d0b011"
   },
   {
@@ -311,8 +466,13 @@
   },
   {
     "d": "2026-03-20",
-    "t": "Héroes Ascendentes · Colección Primeros Compañeros con pin de lujo",
+    "t": "Héroes Ascendentes · Colección con pin deluxe Primeros Compañeros",
     "c": "#f97316"
+  },
+  {
+    "d": "2026-03-20",
+    "t": "30.º aniversario · Primeros compañeros cartas ilustradas Vol.1 CN",
+    "c": "#d0b011"
   },
   {
     "d": "2026-03-27",
@@ -360,6 +520,56 @@
     "c": "#7c3aed"
   },
   {
+    "d": "2026-03-27",
+    "t": "Equilibrio Perfecto · Blíster Premium Checklane (Meganium)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Equilibrio Perfecto · Blíster Premium Checklane (Cinderace)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Equilibrio Perfecto · Blíster Premium Checklane (Steelix)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Equilibrio Perfecto · Blíster Premium Checklane (Clawitzer)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Equilibrio Perfecto · Mega Gallade ex Special Set (coreano)",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Caos Creciente · Caja 30 sobres TW (ZH)",
+    "c": "#db2777"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Caos Creciente · Caja 30 sobres HK (ZH)",
+    "c": "#db2777"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Caos Creciente · Pack 10 sobres PLUS TW (ZH)",
+    "c": "#db2777"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Caos Creciente · Pack 10 sobres PLUS HK (ZH)",
+    "c": "#db2777"
+  },
+  {
+    "d": "2026-03-27",
+    "t": "Caos Creciente · Set de valor 40 sobres HK (ZH)",
+    "c": "#db2777"
+  },
+  {
     "d": "2026-04-24",
     "t": "Héroes Ascendentes · Booster Bundle 6 sobres",
     "c": "#f97316"
@@ -370,8 +580,23 @@
     "c": "#f97316"
   },
   {
+    "d": "2026-04-24",
+    "t": "Gem Pack · Gem Pack Vol. 5 Booster Box (chino)",
+    "c": "#0e7490"
+  },
+  {
     "d": "2026-05-01",
     "t": "Caos Creciente · Caja 30 sobres KR",
+    "c": "#db2777"
+  },
+  {
+    "d": "2026-05-01",
+    "t": "Equilibrio Perfecto · Colección prémium Mega-Zygarde ex",
+    "c": "#7c3aed"
+  },
+  {
+    "d": "2026-05-01",
+    "t": "Caos Creciente · Kit especial Ninja Spinner KR",
     "c": "#db2777"
   },
   {
@@ -445,19 +670,49 @@
     "c": "#db2777"
   },
   {
-    "d": "2026-05-22",
-    "t": "Equilibrio Perfecto · Colección prémium Mega-Zygarde ex",
-    "c": "#7c3aed"
-  },
-  {
     "d": "2026-06-05",
     "t": "Oscuridad Absoluta · Caja 30 sobres TW/HK",
     "c": "#4a4c4f"
   },
   {
+    "d": "2026-06-05",
+    "t": "Caos Creciente · Minilata Ciudad Luminalia (5 diseños)",
+    "c": "#db2777"
+  },
+  {
+    "d": "2026-06-05",
+    "t": "Caos Creciente · Lata Mega Moonlit – Mega Gengar ex / Mega Clefable ex",
+    "c": "#db2777"
+  },
+  {
+    "d": "2026-06-05",
+    "t": "Oscuridad Absoluta · 10 sobres PLUS TW/HK",
+    "c": "#4a4c4f"
+  },
+  {
+    "d": "2026-06-05",
+    "t": "Oscuridad Absoluta · Pack Compañero Mega TW/HK",
+    "c": "#4a4c4f"
+  },
+  {
+    "d": "2026-06-19",
+    "t": "30.º aniversario · First Partners Illustration Collection Serie 2 2 sobres",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-06-19",
+    "t": "30.º aniversario · Primeros compañeros cartas ilustradas Vol.2 CN",
+    "c": "#d0b011"
+  },
+  {
     "d": "2026-06-26",
     "t": "Oscuridad Absoluta · Caja 30 sobres KR",
     "c": "#4a4c4f"
+  },
+  {
+    "d": "2026-07-03",
+    "t": "Caos Creciente · Colección Prémium Mega-Greninja ex",
+    "c": "#db2777"
   },
   {
     "d": "2026-07-04",
@@ -535,6 +790,11 @@
     "c": "#4a4c4f"
   },
   {
+    "d": "2026-07-21",
+    "t": "Héroes Ascendentes · Colección prémium Focused Fighters (Sam's Club, EN)",
+    "c": "#f97316"
+  },
+  {
     "d": "2026-07-31",
     "t": "Dominio Delta · Caja 30 sobres JP",
     "c": "#16a34a"
@@ -560,9 +820,39 @@
     "c": "#16a34a"
   },
   {
+    "d": "2026-08-07",
+    "t": "Gem Pack · Gem Pack Vol. 6 Booster Box (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2026-08-07",
+    "t": "Oscuridad Absoluta · Blíster 2 sobres Zarude",
+    "c": "#4a4c4f"
+  },
+  {
+    "d": "2026-08-07",
+    "t": "30.º aniversario · First Partners Illustration Collection Serie 3 2 sobres",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-08-07",
+    "t": "30.º aniversario · Primeros compañeros cartas ilustradas Vol.3 CN",
+    "c": "#d0b011"
+  },
+  {
     "d": "2026-08-21",
     "t": "Dominio Delta · Caja 30 sobres KR",
     "c": "#16a34a"
+  },
+  {
+    "d": "2026-08-28",
+    "t": "Héroes Ascendentes · Lata Héroes Ascendentes (Mega-Meganium, Mega-Emboar o Mega-Feraligatr)",
+    "c": "#f97316"
+  },
+  {
+    "d": "2026-08-28",
+    "t": "Oscuridad Absoluta · Lata Megapotencia (Mega Forces) – Mega Dragonite ex / Mega Darkrai ex / Mega Zeraora ex",
+    "c": "#4a4c4f"
   },
   {
     "d": "2026-09-16",
@@ -641,11 +931,6 @@
   },
   {
     "d": "2026-09-16",
-    "t": "30.º aniversario · Lata ex + 4 sobres",
-    "c": "#d0b011"
-  },
-  {
-    "d": "2026-09-16",
     "t": "30.º aniversario · Caja coleccionista Espeon+Umbreon CN",
     "c": "#d0b011"
   },
@@ -658,6 +943,31 @@
     "d": "2026-09-16",
     "t": "30.º aniversario · Mazo de lujo Espeon o Umbreon CN",
     "c": "#d0b011"
+  },
+  {
+    "d": "2026-09-16",
+    "t": "30.º aniversario · Blíster 2 sobres (Eevee)",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-09-16",
+    "t": "30.º aniversario · Premium Deck Set Espeon+Umbreon TW",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-09-16",
+    "t": "30.º aniversario · Mazo especial iniciales 4 sobres TW",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-09-16",
+    "t": "30.º aniversario · Llavero marco iniciales 1 sobre TW",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-09-30",
+    "t": "Dominio Delta · Starter Set ex KR (3 versiones)",
+    "c": "#16a34a"
   },
   {
     "d": "2026-10-02",
@@ -673,6 +983,16 @@
     "d": "2026-10-02",
     "t": "30.º aniversario · Álbum + 5 sobres",
     "c": "#d0b011"
+  },
+  {
+    "d": "2026-10-02",
+    "t": "Oscuridad Absoluta · Mini portafolio con 1 sobre",
+    "c": "#4a4c4f"
+  },
+  {
+    "d": "2026-10-02",
+    "t": "Oscuridad Absoluta · Enhanced 2-Pack Blister – Gengar / Marshadow / Mimikyu de Team Rocket (español)",
+    "c": "#4a4c4f"
   },
   {
     "d": "2026-10-16",
@@ -706,7 +1026,7 @@
   },
   {
     "d": "2026-11-06",
-    "t": "Dominio Delta · Blíster 1 sobre moneda grande",
+    "t": "Dominio Delta · Blíster 1 sobre (Spritzee)",
     "c": "#16a34a"
   },
   {
@@ -740,13 +1060,313 @@
     "c": "#16a34a"
   },
   {
+    "d": "2026-11-06",
+    "t": "Gem Pack · Gem Pack Vol. 7 Booster Box (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2026-11-06",
+    "t": "Gem Pack · Gem Pack Badge Set Vol. 2 (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2026-11-06",
+    "t": "Dominio Delta · Blíster Premium Checklane (Ampharos)",
+    "c": "#16a34a"
+  },
+  {
+    "d": "2026-11-06",
+    "t": "Dominio Delta · Blíster Premium Checklane (Delphox)",
+    "c": "#16a34a"
+  },
+  {
+    "d": "2026-11-06",
+    "t": "Dominio Delta · Blíster 1 sobre Target (Xerneas)",
+    "c": "#16a34a"
+  },
+  {
+    "d": "2026-11-06",
+    "t": "Dominio Delta · Blíster 1 sobre Target (Keldeo)",
+    "c": "#16a34a"
+  },
+  {
+    "d": "2026-11-06",
+    "t": "Dominio Delta · Sobre suelto",
+    "c": "#16a34a"
+  },
+  {
+    "d": "2026-11-06",
+    "t": "Dominio Delta · Sobre suelto enfundado",
+    "c": "#16a34a"
+  },
+  {
+    "d": "2026-11-24",
+    "t": "Pokémon · McDonald’s Happy Meal Pokémon (España)",
+    "c": "#475569"
+  },
+  {
     "d": "2026-11-27",
     "t": "Puños Fluidos · Caja 30 sobres JP (Aura Seeker)",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2026-11-27",
+    "t": "30.º aniversario · Colección figura con carta ilustrada JP",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-11-27",
+    "t": "30.º aniversario · Card Set KR iniciales 2 sobres",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-11-27",
+    "t": "Puños Fluidos · Funda de mazo Mega-Lucario Z (64 fundas) JP",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2026-11-27",
+    "t": "Puños Fluidos · Caja de mazo Mega-Lucario Z JP",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2026-11-27",
+    "t": "Puños Fluidos · Funda de mazo premium brillo Mega-Absol Z (64 fundas) JP",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2026-12-04",
+    "t": "30.º aniversario · Lata ex + 4 sobres",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-12-04",
+    "t": "Puños Fluidos · Caja 30 sobres TW/HK",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2026-12-04",
+    "t": "Puños Fluidos · 10 sobres PLUS TW/HK",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2026-12-04",
+    "t": "Puños Fluidos · Pack de valor 40 sobres TW/HK",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2026-12-04",
+    "t": "Pokémon · Colección prémium Unova Heavy Hitters, 12 sobres (EE. UU.) · 59,99 USD",
+    "c": "#475569"
+  },
+  {
+    "d": "2026-12-04",
+    "t": "Pokémon · Caja regalo Pikachu Teracristal (China) · 999 CNY",
+    "c": "#475569"
+  },
+  {
+    "d": "2026-12-04",
+    "t": "Megaevolución · Latas Mega Forces (EE. UU.) · 21,99 USD",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2026-12-09",
+    "t": "30.º aniversario · Premium Deck Set Espeon+Umbreon KR",
+    "c": "#d0b011"
+  },
+  {
+    "d": "2026-12-11",
+    "t": "Megaevolución · Mazo Combate de Liga Mega-Greninja ex (EE. UU.) · 29,99 USD",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2026-12-23",
+    "t": "Puños Fluidos · Caja 30 sobres KR",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-01-01",
+    "t": "Pokémon · Play! Pokémon Prize Pack Series Ten (sin confirmar)",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-01-15",
+    "t": "Gem Pack · Gem Pack Vol. 8 Booster Box (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2027-01-15",
+    "t": "Gem Pack · Caja de Año Nuevo 2027 (chino)",
+    "c": "#0e7490"
+  },
+  {
+    "d": "2027-01-15",
+    "t": "Pokémon · Colección San Valentín, 20 sobres de 3 cartas (EE. UU. y Reino Unido; España en el primer trimestre) · 14,99 USD",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-01-15",
+    "t": "Megaevolución · Sobres y cajas 超群划空 (China) · 10 CNY el sobre de 5 cartas",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2027-01-15",
+    "t": "Megaevolución · Sets de moneda, colgante y mini álbum 超群划空 (China) · 39-68 CNY",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2027-01-15",
+    "t": "Megaevolución · Cajas de colección, combate y regalo 决胜拍档 (China) · desde 68 CNY",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2027-01-23",
+    "t": "Puños Fluidos · Caja Combina y Combate 4 sobres",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-01-23",
+    "t": "Puños Fluidos · Torneos de presentación (hasta el 31)",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-01-29",
+    "t": "Pokémon · Colección Día de Pokémon 2027 (EE. UU.) · 14,99 USD",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-01-29",
+    "t": "Pokémon · Minilatas Wonderful Waters, 2 sobres (EE. UU.) · 9,99 USD",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-02-04",
+    "t": "Puños Fluidos · Disponible en JCC Pokémon Live",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Sobre suelto",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Sobre suelto enfundado",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Blíster 1 sobre (Tynamo)",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Blíster 3 sobres (Wimpod)",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Blíster Premium Checklane (Bastiodon)",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Blíster Premium Checklane (Primarina)",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Blíster Checklane Target (Silvally)",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Blíster Checklane Target (Armarouge)",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Booster Bundle 6 sobres",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · ETB Puños Fluidos",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · ETB Pokémon Center 11 sobres",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Media caja 18 sobres",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-06",
+    "t": "Puños Fluidos · Caja 36 sobres",
     "c": "#0ea5e9"
   },
   {
     "d": "2027-02-12",
     "t": "Dominio Delta · Mega Rayquaza ex Premium Tournament Collection (Dragon Shield)",
     "c": "#16a34a"
+  },
+  {
+    "d": "2027-02-12",
+    "t": "Puños Fluidos · Lata Heroic Charge – Pikachu ex / Eevee ex / Mega-Rayquaza ex",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-02-19",
+    "t": "Pokémon · Set de alta rareza MEGA×MEGA Parade (Japón, sin confirmar) · 550 JPY el sobre",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-03-06",
+    "t": "Puños Fluidos · Mega-Lucario Z ex Colección Prémium",
+    "c": "#0ea5e9"
+  },
+  {
+    "d": "2027-03-06",
+    "t": "Megaevolución · Latas apilables, 3 sobres (EE. UU., sin confirmar) · 14,99 USD",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2027-03-06",
+    "t": "Megaevolución · Blíster mejorado 2 sobres Flygon, Goodra o Kommo-o (EE. UU., sin confirmar)",
+    "c": "#0f766e"
+  },
+  {
+    "d": "2027-03-19",
+    "t": "Pokémon · Special Set MEGA Attack (Japón, rumor) · 3960 JPY",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-05-21",
+    "t": "Pokémon · Serie ex★: Magma Heartbeat (Japón, sin confirmar)",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-05-21",
+    "t": "Pokémon · Serie ex★: Lightning Impact (Japón, sin confirmar)",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-05-21",
+    "t": "Pokémon · Serie ex★: Aurora Ripples (Japón, sin confirmar)",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-05-21",
+    "t": "Pokémon · Serie ex★: 6 Battle Start Decks (Japón, sin confirmar)",
+    "c": "#475569"
+  },
+  {
+    "d": "2027-05-21",
+    "t": "Pokémon · Serie ex★: sets de miniálbum y accesorios de Johto (Japón, sin confirmar)",
+    "c": "#475569"
   }
 ]

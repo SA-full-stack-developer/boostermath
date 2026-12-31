@@ -13,12 +13,13 @@ export const releaseDay = ({ releases }: ExpansionInfo) => {
 };
 
 export const withoutFormerValues = (
-  { formerLogo, formerName }: CatalogExpansion,
+  { formerLogo, formerName, formerReleases }: CatalogExpansion,
   edit: Library['expansionEdits'][string] = {},
 ) => {
   const changes = { ...edit };
   if (changes.logo && changes.logo === formerLogo) delete changes.logo;
   if (changes.name && changes.name === formerName) delete changes.name;
+  if (JSON.stringify(changes.releases) === JSON.stringify(formerReleases)) delete changes.releases;
   return changes;
 };
 

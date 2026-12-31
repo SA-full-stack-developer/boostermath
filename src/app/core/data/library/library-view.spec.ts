@@ -85,6 +85,19 @@ describe('viewGames', () => {
     expect(logo('')).toMatchObject({ logo: '' });
   });
 
+  it('ignores a release edit that only repeats the former releases of the catalog', () => {
+    const before = [{ region: 'JP', date: '2026-01-01' }];
+    const after = [{ region: 'EU', date: '2026-02-02' }];
+    const catalog = {
+      ...CATALOG,
+      expansions: [{ ...expansion('old', 'g'), releases: after, formerReleases: before }],
+    };
+    const releases = (edited: typeof before) =>
+      view({ expansionEdits: { old: { releases: edited } } }, catalog)[0].expansions[0].releases;
+    expect(releases(before)).toEqual(after);
+    expect(releases([])).toEqual([]);
+  });
+
   it('drops the short name of the catalog when the user renames the expansion', () => {
     const catalog = { ...CATALOG, expansions: [{ ...expansion('old', 'g'), shortName: 'O' }] };
     const shown = (name?: string) =>
