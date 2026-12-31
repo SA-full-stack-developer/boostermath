@@ -19,7 +19,7 @@ Fuera: las 9 fotos de Flowing Fists, precios y datos de producto.
 
 - [x] Cada foto añadida corresponde a su producto. Prueba: revisión visual una a una.
 - [x] Sin marca `noPhoto` en los productos con foto.
-- [ ] `npm run check` termina con 0.
+- [x] `npm run check` termina con 0.
 
 ## Evidence
 
