@@ -5,8 +5,8 @@ import { navLink } from './support/nav';
 
 const DONE = 'boostermath.v2.migration';
 const SUMMARY = {
-  findings: { joined: 93, discarded: 128 },
-  marks: { joined: 32, discarded: 62 },
+  findings: { joined: 61, discarded: 128 },
+  marks: { joined: 27, discarded: 62 },
 };
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const catalogGames: { id: string; expansions: string[] }[] = readJson('public/data/games.json');
@@ -51,13 +51,13 @@ const stored = (page: Page, prefix: string) =>
 const waitUntilDone = (page: Page) =>
   expect.poll(() => page.evaluate((key) => localStorage.getItem(key), DONE)).not.toBeNull();
 
-test('AC1 publishes one game, ten expansions and 171 identified products', () => {
+test('AC1 publishes one game, ten expansions and 253 identified products', () => {
   const ids = catalog.flatMap((expansion) => expansion?.products.map(({ id }) => id) ?? []);
   expect(catalogGames).toHaveLength(1);
   expect(catalog).not.toContain(null);
   expect(catalog).toHaveLength(10);
-  expect(ids).toHaveLength(171);
-  expect(new Set(ids).size).toBe(171);
+  expect(ids).toHaveLength(253);
+  expect(new Set(ids).size).toBe(253);
 });
 
 test('AC7 AC10 migrates the v17 backup once, also with two tabs', async ({ page, context }) => {
@@ -79,7 +79,7 @@ test('AC7 AC10 migrates the v17 backup once, also with two tabs', async ({ page,
     (total, [, text]) => total + JSON.parse(text).data.findings.length,
     0,
   );
-  expect(after).toBe(before - 221);
+  expect(after).toBe(before - 190);
 
   await page.reload();
   await page.waitForLoadState('networkidle');

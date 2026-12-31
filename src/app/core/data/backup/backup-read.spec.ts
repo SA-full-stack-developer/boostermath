@@ -239,7 +239,7 @@ describe('readFile', () => {
     expect(Object.keys(result.data)).toHaveLength(exported.exps.length);
     expect(result.games.map(({ id }) => id)).toEqual(['g-deseados']);
     const findings = Object.values(result.data).flatMap((expansion) => expansion.findings);
-    expect(findings).toHaveLength(989);
+    expect(findings).toHaveLength(1020);
     expect(result.discarded).toEqual({ findings: 128, marks: 62 });
     expect(result.expansionEdits).toEqual({});
     expect(result.rates).toEqual({});

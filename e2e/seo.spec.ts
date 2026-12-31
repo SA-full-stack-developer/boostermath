@@ -73,11 +73,11 @@ test.describe('AC21 a public expansion without JavaScript', () => {
   }) => {
     await page.goto(CATALOG_PAGE);
     const cards = page.locator('app-product-item');
-    await expect(cards).toHaveCount(29);
+    await expect(cards).toHaveCount(41);
     await expect(page.getByRole('heading', { level: 2, name: ETB, exact: true })).toBeVisible();
-    await expect(cards.getByRole('heading', { level: 2 })).toHaveCount(29);
+    await expect(cards.getByRole('heading', { level: 2 })).toHaveCount(41);
     const backs = cards.getByRole('group', { name: /^(Reverso de|Back of) /, includeHidden: true });
-    await expect(backs).toHaveCount(29);
+    await expect(backs).toHaveCount(41);
     for (const back of await backs.all()) await expect(back).toHaveAttribute('inert', '');
     await expect(cards.getByRole('button')).toHaveCount(0);
     await expect(cards.locator('[aria-pressed="true"]:not([id$=":extras"])')).toHaveCount(0);

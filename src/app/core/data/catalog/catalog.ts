@@ -59,6 +59,7 @@ export interface CatalogExpansion extends ExpansionInfo {
   updated?: string;
   formerLogo?: string;
   formerName?: string;
+  formerReleases?: ExpansionInfo['releases'];
   shortName?: string;
   products: (ProductFields & { id: string; hasExtras: boolean; asset: string })[];
   findings: Finding[];
@@ -91,8 +92,10 @@ const isRawExpansion = isObjectOf(
     updated: isString,
     formerLogo: isString,
     formerName: isString,
+    formerRel: isOptional(isArrayOf(isRawRelease)),
     shortName: isString,
     noex: isRecordOf(isBoolean),
+    noPhoto: isRecordOf(isBoolean),
     dates: isRecordOf(isString),
   },
 );
@@ -103,7 +106,8 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
     ...fields,
     id: slug && `${raw.id}/${slug}`,
     hasExtras: !raw.noex?.[fields.name],
-    asset: raw.photos ? `assets/productos/${raw.id}/${slug}.webp` : '',
+    asset:
+      raw.photos && !raw.noPhoto?.[fields.name] ? `assets/productos/${raw.id}/${slug}.webp` : '',
   }));
   const ids = new Set(products.map(({ id }) => id));
   if (ids.has('') || ids.size < products.length) return null;
@@ -116,6 +120,7 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
     updated: raw.updated ?? '',
     formerLogo: raw.formerLogo,
     formerName: raw.formerName,
+    formerReleases: raw.formerRel ? readReleases(raw.formerRel) : undefined,
     shortName: raw.shortName,
     products,
     findings: raw.finds.flatMap((finding) => {

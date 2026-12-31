@@ -67,7 +67,7 @@ const LIBRARY = {
 const DATA = { seedRevision: 1, seedKeys: [], findings: [], products: {}, rates: {} };
 const FIELDS = { packs: 2, pvp: null, extras: [], origin: '', language: 'ES', date: '', image: '' };
 
-test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
+test('AC1 goes from the home to the 253 products', async ({ page, errors }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
   const links = packLinks(page);
@@ -81,7 +81,7 @@ test('AC1 goes from the home to the 171 products', async ({ page, errors }) => {
     await page.goBack();
     await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
   }
-  expect(total).toBe(171);
+  expect(total).toBe(253);
   expect(errors).toEqual([]);
 });
 
@@ -100,14 +100,14 @@ test('AC2 remembers the last expansion', async ({ page }) => {
 test('AC3 AC4 tells whether a price is worth it', async ({ page, errors }) => {
   await open(page, EXPANSION);
   await expect(result(page, ETB)).toContainText('Compra');
-  await expect(result(page, ETB)).toContainText('5,16 €/sobre');
+  await expect(result(page, ETB)).toContainText('5,24 €/sobre');
   await expect(result(page, ETB)).toContainText('al PVP');
-  await expect(item(page, ETB)).toContainText(/Compra hasta\s*76,50 €/);
-  await expect(item(page, ETB)).toContainText(/Máximo\s*85,50 €/);
+  await expect(item(page, ETB)).toContainText(/Compra hasta\s*75,80 €/);
+  await expect(item(page, ETB)).toContainText(/Máximo\s*84,80 €/);
   await expect(extras(page, ETB)).toHaveAttribute('aria-pressed', 'true');
   await price(page, ETB).fill('80');
   await expect(result(page, ETB)).toContainText('Aceptable');
-  await expect(result(page, ETB)).toContainText('7,39 €/sobre');
+  await expect(result(page, ETB)).toContainText('7,47 €/sobre');
   await expect(result(page, ETB)).toContainText('tu precio');
   await price(page, ETB).fill('17.99');
   await expect(result(page, ETB)).toHaveText(/^\s*Precio no válido/);
@@ -362,8 +362,8 @@ test.describe('without JavaScript', () => {
 
   test('AC11 reads the products and their prices', async ({ page }) => {
     await page.goto(EXPANSION);
-    await expect(page.locator('app-product-item')).toHaveCount(29);
-    await expect(item(page, ETB)).toContainText('5,16 €/sobre');
+    await expect(page.locator('app-product-item')).toHaveCount(41);
+    await expect(item(page, ETB)).toContainText('5,24 €/sobre');
   });
 });
 
@@ -372,7 +372,7 @@ test('AC12 changes to English without reloading', async ({ page, errors }) => {
   await price(page, ETB).fill('80');
   await chooseLanguage(page, 'en');
   await expect(result(page, ETB)).toContainText('Acceptable');
-  await expect(result(page, ETB)).toContainText('7,39 €/booster');
+  await expect(result(page, ETB)).toContainText('7,47 €/booster');
   await expect(heading(page)).toContainText('Celebración 30.º Aniversario');
   await page.reload();
   await expect(result(page, ETB)).toContainText('Buy');

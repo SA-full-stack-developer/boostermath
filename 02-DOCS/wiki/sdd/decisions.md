@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-30
+actualizado: 2026-12-31
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -108,6 +108,7 @@ actualizado: 2026-12-30
 | ADR-088 | Service worker oficial, con red primero para páginas y datos | aprobada |
 | ADR-089 | Publicar con una etiqueta `v*` a `gh-pages` | aprobada |
 | ADR-090 | Pasos de instalación con carga diferida y sin aviso de error | aprobada |
+| ADR-091 | Bajas y movimientos de identificadores del catálogo | propuesta |
 
 ---
 
@@ -1573,3 +1574,16 @@ actualizado: 2026-12-30
 **Decisión:** Los pasos de instalación van con `@defer (when …; prefetch on idle)` y sin `@error`. El paquete inicial baja a 493,40 kB.
 
 **Consecuencias:** Si el archivo de los pasos no llega, no se abren y no hay aviso; el resto de la app sigue.
+
+## ADR-091 — Actualización del catálogo: bajas y movimientos de identificadores
+
+**Estado:** propuesta (2026-12-31); la aprueba el usuario al integrar la PR.
+
+**Contexto:** La revisión de todos los productos encontró dos duplicados y cuatro productos en una expansión que no es la suya. El identificador es `<expansión>/<slug>`, así que mover un producto cambia su identificador.
+
+**Decisión:** Se quitan de `tools/catalog-ids.json` seis identificadores: el blíster checklane de Caos Creciente repetido, la colección con póster repetida en Megaevolución, la lata Mega Moonlit (pasa a Caos Creciente) y el Enhanced 2-Pack, la lata Megapotencia y el blíster Zarude (pasan a Oscuridad Absoluta). Los datos añaden `formerRel` (fechas de salida anteriores de una expansión) y `noPhoto` (producto sin foto publicada).
+
+**Consecuencias:** Las marcas y hallazgos guardados con esos identificadores dejan de verse en el producto del catálogo. Al importar una copia antigua, el producto movido aparece como propio en la expansión vieja, con sus datos, y vacío en la nueva.
+
+**Alternativas:** Dejarlos en la expansión equivocada: conserva los datos guardados, pero el catálogo queda mal. Tabla de equivalencias de identificadores: no pierde nada, pero es código nuevo y se puede añadir después.
+

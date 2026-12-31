@@ -308,6 +308,7 @@ $card-narrow: 13rem;
 
 .product-item__mark {
   position: absolute;
+  left: clamp(0.2rem, var(--mark-position), 100% - 0.2rem);
   top: -0.25rem;
   width: 0.4rem;
   height: 1.1rem;
