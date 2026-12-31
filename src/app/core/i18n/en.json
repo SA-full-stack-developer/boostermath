@@ -13,6 +13,13 @@
       "hidden": "Hidden",
       "restored": "Restored"
     },
+    "install": {
+      "action": "Install",
+      "heading": "Install BoosterMath",
+      "share": "Open the Share menu in Safari.",
+      "add": "Choose “Add to Home Screen”.",
+      "confirm": "Tap “Add”."
+    },
     "languages": "Language",
     "languageNotSaved": "Your language could not be saved in this browser.",
     "languageLoadFailed": {

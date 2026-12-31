@@ -32,7 +32,7 @@
           }}
         </button>
       }
-      <button type="button" class="expansion-page__action button" (click)="isAdding.set(true)">
+      <button type="button" class="expansion-page__action button" (click)="addProduct()">
         <app-icon class="button__icon" name="plus" />{{ 'catalog.edit.product.add' | translate }}
       </button>
       <button type="button" class="expansion-page__action button" (click)="backup.export()">
@@ -191,7 +191,7 @@
       />
     } @else {
       <app-empty-state [message]="'catalog.expansion.empty' | translate" [steps]="emptySteps()">
-        <button type="button" class="button button--primary" (click)="isAdding.set(true)">
+        <button type="button" class="button button--primary" (click)="addProduct()">
           {{ 'catalog.expansion.emptyAction' | translate }}
         </button>
       </app-empty-state>

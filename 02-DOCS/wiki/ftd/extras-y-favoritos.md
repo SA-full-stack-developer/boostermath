@@ -1,7 +1,7 @@
 ---
 author: SA-full-stack-developer
 branch: feature/extras-y-favoritos
-status: in-progress
+status: done
 ---
 # Aviso al guardar extras y lentitud en favoritos
 
@@ -23,7 +23,7 @@ Fuera: subir el umbral de 200 ms o debilitar la prueba (se pregunta antes); depe
 - [x] Un guardado fallido de extras muestra el mismo aviso que las demás acciones. Prueba: test unitario que falla antes del cambio.
 - [ ] La causa de la lentitud está medida (antes y después) y corregida. Prueba: medidas anotadas y el e2e `INP filters and searches ... /favorites` en verde en varias repeticiones.
 - [x] `npm run check:fast` y los e2e afectados terminan con 0.
-- [ ] CI de la PR en verde.
+- [x] CI de la PR en verde.
 
 ## Evidence
 
@@ -44,4 +44,4 @@ Medidas: `/favorites` con todo marcado, mediana de 15 repeticiones alternadas, d
 
 ## Next
 
-Decidir sobre la lentitud (aceptar el estado actual o permitir un cambio visible) y esperar la CI de la PR.
+Cerrado. PR 91 integrada en `develop` el 2026-12-30 con la CI en verde. El usuario decide dejar la lentitud como está: el límite sigue en 200 ms y, si la CI falla por poco con la máquina cargada, se relanza. La casilla de la lentitud queda sin marcar porque no se corrigió.

@@ -199,7 +199,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: revisión visual 2](sdd/verifications/visual-review-2-2026-12-30.md) | Cierre con reservas: un e2e de INP sensible a la carga y `check:perf` en `/tools` |
 | [Progreso — Revisión visual 2](sdd/progress/visual-review-2.md) | Correcciones visuales pedidas una a una por el usuario en la rama visual-review-2. |
 | [FTD: aviso al guardar extras y lentitud en favoritos](ftd/extras-y-favoritos.md) | Extras avisan si falla el guardado; causa de la lentitud de filtro y búsqueda en `/favorites` medida. |
-| [Progreso: extras y favoritos](sdd/progress/extras-y-favoritos.md) | Aviso de guardado de extras hecho; lentitud de `/favorites` pendiente de decisión del usuario; lista para integrar. |
+| [Progreso: extras y favoritos](sdd/progress/extras-y-favoritos.md) | Aviso de guardado de extras hecho; la lentitud de `/favorites` se deja como está; integrado en `develop` (PR #91). |
 | [Progreso — Revisión visual, trozo 5a (formularios y herramientas)](sdd/progress/visual-review-forms.md) | Estado de la feature visual-review-forms, entrega 5a — sesiones S-A (piezas compartidas), S-B (formularios y vista previa), S-C (herramientas) y S-D (cierre). |
 | [Progreso — Revisión visual, trozo 2 (cabecera y pie)](sdd/progress/visual-review-header.md) | Estado de la feature visual-review-header — spec y plan aprobados, tareas escritas y corregidas tras analyze, sin código. |
 | [Progreso — Revisión visual, trozo 4a (portada y pantallas vacías)](sdd/progress/visual-review-home.md) | Estado de la feature visual-review-home, entrega 4a — sesiones S-A a S-D hechas; pendiente la revisión de cierre. |
@@ -225,6 +225,13 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Analyze — Revisión visual, trozo 3 (producto y veredicto)](sdd/verifications/visual-review-product-analyze-2026-12-18.md) | Cruce de constitución, spec, plan y tareas T001-T040 de visual-review-product antes de implementar; veredicto apto tras las correcciones del mismo día (4 altos y 8... |
 | [Analyze — visual-review-text (5c)](sdd/verifications/visual-review-text-analyze-2026-12-23.md) | Lectura cruzada de constitución, spec 5c-1..11, plan y tareas T001–T019 con ADR-073 y el código real; comprobaciones en Chromium sobre el prototipo del plan. |
 | [Spec — Revisión de código de la migración](sdd/specs/revision-codigo.md) | Revisión pedida por la persona sobre el código ya hecho: estructura por temas, sin código repetido, tests donde hay lógica propia y arquitectura escrita como el código. |
+| [Spec — PWA y entrega](sdd/specs/pwa-release.md) | Instalar, usar sin conexión, actualizar y publicar la nueva app |
+| [Plan — PWA y entrega](sdd/plans/pwa-release.md) | Service worker oficial, datos frescos, botón Instalar y publicación manual, en cinco entregas (aprobado; ADR-088 y ADR-089 aprobadas) |
+| [Análisis: PWA y entrega](sdd/analysis/pwa-release.md) | Contraste de constitución, spec, plan, tareas y ADR (GATE: PASS en la segunda pasada) |
+| [Verificación: PWA y entrega](sdd/verifications/pwa-release-2026-12-30.md) | AC1 a AC15 en verde; FAIL solo por `check:perf`, pendiente de decisión |
+| [Verificación: PWA y entrega, segunda pasada](sdd/verifications/pwa-release-2026-12-31.md) | El CLS de `/tools` era previo; FAIL por el INP con service worker |
+| [Verificación: PWA y entrega, tercera pasada](sdd/verifications/pwa-release-2026-12-31-r2.md) | INP del producto nuevo: coste previo de la ventana, abierta ya tras pintar el clic |
+| [Progreso: PWA y entrega](sdd/progress/pwa-release.md) | T001 a T005 hechas, T006 verificada (PASS con observación); lista para integrar en `develop` |
 | [Plan — Comprobaciones versionadas del paquete inicial](sdd/plans/bundle-checks.md) | Pasar a O3, a un test unitario y a un job nuevo de CI las comprobaciones de peso, de módulos y de hidratación que hoy son scripts sueltos. |
 | [P1 - Arreglos del arnes](ftd/harness-p1-fixes.md) | P1 - Arreglos del arnes |
 | [P2 - Trazabilidad AC-test](ftd/harness-p2-trazabilidad.md) | P2 - Trazabilidad AC-test |
@@ -237,7 +244,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - ADR-018 y ADR-020 aprobadas; ADR-024 a ADR-087 registran el alcance y el diseño de las features de la fase 1, el papel de OpenCode, la URL única por página, los componentes propios de `catalog`, la pirámide de tests, BEM, la regla de trabajar con la última versión estable de Angular (ADR-051), la división de `core/data` por tema (ADR-055) y el control del código repetido con `jscpd` (ADR-056).
 - Claude Code es el harness oficial; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git, no para implementar.
 - Estrategia SEO/GEO definida y base publicada en `develop` (PR #48 a #62).
-- Revisión visual 1 (PR #66 a #74) integrada; revisión visual 2 lista para integrar. Pendiente de la fase 1: PWA y entrega.
+- Revisión visual 1 (PR #66 a #74) integrada; revisión visual 2 y PWA y entrega (`pwa-release`) listas para integrar. `pwa-release` cerró con veredicto PASS con una observación; `check:perf` sigue en rojo por 5 fallos previos a la feature, en tarea aparte del TO-DO. Pendiente de la fase 1: aprobación de paridad y corte.
 - RSC Harness 5.1.6 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.

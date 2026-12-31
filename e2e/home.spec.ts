@@ -169,15 +169,14 @@ for (const home of [SPANISH, ENGLISH]) {
   }
 }
 
-test('CA-16 leaves nothing installable or offline', async ({ page, context }) => {
+test('[pwa-release] AC1 offers the manifest and stores nothing on the first visit', async ({
+  page,
+  context,
+}) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
-  const leftovers = await page.evaluate(async () => ({
-    workers: (await navigator.serviceWorker.getRegistrations()).length,
-    caches: (await caches.keys()).length,
-    stored: localStorage.length + sessionStorage.length,
-  }));
-  expect(leftovers).toEqual({ workers: 0, caches: 0, stored: 0 });
+  await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
+  const stored = await page.evaluate(() => localStorage.length + sessionStorage.length);
+  expect(stored).toBe(0);
   expect(await context.cookies()).toEqual([]);
 });

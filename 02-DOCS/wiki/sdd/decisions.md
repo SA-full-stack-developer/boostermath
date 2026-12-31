@@ -105,6 +105,9 @@ actualizado: 2026-12-30
 | ADR-085 | Las páginas de expansión no muestran enlace de vuelta, fecha de actualización ni fecha del cambio | aprobada |
 | ADR-086 | Las expansiones del catálogo no se editan y las fechas de salida son opcionales | aprobada |
 | ADR-087 | Los controles compactos piden 24 px de objetivo táctil, no 44 | aprobada |
+| ADR-088 | Service worker oficial, con red primero para páginas y datos | aprobada |
+| ADR-089 | Publicar con una etiqueta `v*` a `gh-pages` | aprobada |
+| ADR-090 | Pasos de instalación con carga diferida y sin aviso de error | aprobada |
 
 ---
 
@@ -1532,3 +1535,41 @@ actualizado: 2026-12-30
 **Consecuencias:** En pantalla táctil son más difíciles de acertar.
 
 **Alternativas:** Mantener 44 px con un área táctil invisible mayor que el dibujo.
+
+---
+
+## ADR-088 — Service worker oficial, con red primero para páginas y datos
+
+**Estado:** aprobada por el usuario (2026-12-30), incluido el límite de los 10 minutos de caché de GitHub Pages.
+
+**Contexto:** La app debe abrir sin conexión y actualizarse sin aviso, pero una página pública no puede mostrar contenido antiguo con conexión.
+
+**Decisión:** `@angular/service-worker`, con la misma versión que `@angular/core`. Las páginas y los datos del catálogo se piden primero a la red y, si falla, a la caché. El código se sirve de la caché de su versión. Las imágenes propias se guardan al verlas. Sustituye el criterio CA-16 de `bootstrap`.
+
+**Consecuencias:** Con conexión no se ve contenido antiguo por culpa del service worker; queda la caché de 10 minutos de GitHub Pages. El paquete inicial crece unos 7 kB. Con los trozos en caché, el primer render de una ventana diferida cae dentro del clic y cuenta en el INP: la de producto nuevo se abre después de pintar el clic. El registro no se retrasa. Ver [plan](plans/pwa-release.md).
+
+**Alternativas:** Caché primero: más rápida, pero muestra la versión anterior al abrir. Service worker propio: más código crítico que mantener.
+
+---
+
+## ADR-089 — Publicar con una etiqueta `v*` a `gh-pages`
+
+**Estado:** aprobada por el usuario (2026-12-30). Completa ADR-014.
+
+**Contexto:** El usuario publica siempre a mano. El botón manual de GitHub Actions exige tener el flujo en la rama por defecto, que es `main` y no se toca.
+
+**Decisión:** El usuario crea una etiqueta `v*`. El flujo falla si el commit etiquetado no está en `develop` (decisión del usuario, 2026-12-30); si está, ejecuta `npm run check:release` y, solo si pasa, sustituye el contenido de `gh-pages` con un push normal y pide a Pages que construya. La primera publicación va antes de cambiar el origen de Pages, y el cambio de origen antes de integrar en `main`. Ningún paso del corte empieza hasta aprobar la paridad (TO-DO §1.16).
+
+**Consecuencias:** `develop` y las PR no publican nada. Para volver atrás se etiqueta el commit anterior. La petición a Pages no se puede probar hasta el corte. La comprobación de `develop` evita un error, no un ataque: el flujo que corre es el del commit etiquetado.
+
+**Alternativas:** Botón manual: solo funcionaría tras integrar en `main`. Despliegue de Pages por artefacto, sin `gh-pages`: evita la petición, pero cambia ADR-014 y no permite publicar antes de cambiar el origen.
+
+## ADR-090 — Pasos de instalación con carga diferida y sin aviso de error
+
+**Estado:** aprobada por el usuario (2026-12-30). Excepción a `arquitectura.md` §10.12.
+
+**Contexto:** Con import directo el paquete inicial queda en 499,20 kB de un máximo de 500. Con `@defer` y `@error` no se ahorra, porque el aviso de error arrastra la ventana al arranque.
+
+**Decisión:** Los pasos de instalación van con `@defer (when …; prefetch on idle)` y sin `@error`. El paquete inicial baja a 493,40 kB.
+
+**Consecuencias:** Si el archivo de los pasos no llega, no se abren y no hay aviso; el resto de la app sigue.

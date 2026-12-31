@@ -54,7 +54,13 @@
         <div class="site-header__more-preferences">
           <app-preferences />
         </div>
+        <app-install-action (pressed)="more.close(true); isShowingSteps.set($event)" />
       </app-nav-panel>
     </nav>
   </div>
 </header>
+@defer (when isShowingSteps(); prefetch on idle) {
+  @if (isShowingSteps()) {
+    <app-install-steps (closed)="isShowingSteps.set(false)" />
+  }
+}

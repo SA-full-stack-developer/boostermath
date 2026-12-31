@@ -4,6 +4,8 @@ import {
   collectHydrationErrors,
   prerenderedRoutes,
 } from './support/hydration';
+import { IPHONE_SAFARI, installButton } from './support/install';
+import { openMore } from './support/nav';
 import { LANGUAGE_KEY } from './support/visual';
 
 const LANGUAGES = ['es', 'en'] as const;
@@ -72,5 +74,19 @@ test.describe('hydration of the prerendered pages', () => {
       document.body.append(image);
     }, `${host}product.png`);
     await page.waitForLoadState('networkidle', { timeout: 5000 });
+  });
+});
+
+test.describe('hydration with «Instalar» on offer', () => {
+  test.use({ userAgent: IPHONE_SAFARI, viewport: { width: 390, height: 844 } });
+
+  test('[pwa-release] AC10 adds «Instalar» after hydrating without errors', async ({ page }) => {
+    const errors = collectHydrationErrors(page);
+    await blockExternalRequests(page);
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await openMore(page);
+    await expect(installButton(page)).toBeVisible();
+    expect(errors).toEqual([]);
   });
 });

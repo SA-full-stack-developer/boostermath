@@ -162,3 +162,9 @@
 - Contexto: `angular` vuelve con cada `sync` (2026-12-07, 2026-12-08, 2026-12-09) y depender de acordarse o de preguntar falla.
 - Decisión: `/actualizar-rsc` ejecuta `node tools/rsc-upgrade.mjs prune` tras el `sync`, sin preguntar (decisión del usuario). Desinstala con `npx @ericrisco/rsc uninstall <skill>` cada skill de `BANNED_SKILLS`, hoy `angular`; el hook no lo bloquea porque solo frena reescrituras.
 - Consecuencia: el paso se anota en `progress/<slug>.md` y el `check` no vuelve a preguntar por las `VUELVE` ya retiradas. Ver `02-DOCS/wiki/product/rsc-harness.md` §5.1.
+
+## 2026-12-31 — Atribuir un fallo de rendimiento exige muchas cargas y comparar sin la feature
+
+- Contexto: en `pwa-release`, `check:perf` culpó a la feature del salto de `/tools` y se sospechó de la precarga del service worker para el INP; las dos cosas eran falsas.
+- Decisión: antes de atribuir una métrica a un cambio, medir con y sin él con las mismas cargas (40 bastaron).
+- Consecuencia: un único fallo suelto se anota como observación, no como causa.

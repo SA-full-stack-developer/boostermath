@@ -127,6 +127,20 @@ describe('ExpansionPage', () => {
     expect(announce).toHaveBeenCalledExactlyOnceWith('restored');
   });
 
+  it('opens the new product window only once the click has been painted', async () => {
+    const { element, click, fixture } = await render();
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (frame: FrameRequestCallback) => frames.push(frame));
+    await click('Añadir producto');
+    expect(element.querySelector('app-product-edit-form')).toBeNull();
+    frames.splice(0).forEach((frame) => frame(0));
+    await vi.waitFor(async () => {
+      await fixture.whenStable();
+      expect(element.querySelector('app-product-edit-form')).not.toBeNull();
+    });
+    vi.unstubAllGlobals();
+  });
+
   it('AC6 announces the deleted expansion', async () => {
     const { announce, click } = await render(CATALOG, 'own');
     await click('Borrar expansión');
