@@ -115,3 +115,14 @@ Después: los mismos 5 fallos, 1216 ms y 3092 ms. Con el service worker, la carg
 - Causa demostrada: no es la precarga. El render de la ventana cuesta 150 a 200 ms a 4x de CPU. En la primera visita sin caché, su trozo tardaba más que el primer pintado y ese coste quedaba fuera del INP. Con el trozo ya cargado cae dentro del clic, con o sin service worker (sin él, esperando 4 s: 176 a 224 ms; en `origin/develop`, 176 a 192 ms).
 - Arreglo: `afterNextPaint` en `core/utils` abre la ventana después de pintar el clic. No se retrasa el registro: solo habría escondido el coste en la primera visita. La ventana tarda lo mismo en salir.
 - Las demás ventanas diferidas tienen el mismo patrón y no se han medido ni tocado.
+
+## Cierre de rama (2026-12-31)
+
+- El arreglo de `afterNextPaint` quedó en el commit `ca14e23`. La rama `feature/pwa-release` va 14 commits por delante de `origin/develop` (`0004758`) y 0 por detrás.
+- Las skills `performance`, `deployment` y `github-actions` se encendieron para esta tarea y quedan apagadas de nuevo.
+- Tareas T001 a T005 hechas y revisadas; T006 verificada. Criterios AC1 a AC15 con test citado y en verde. Puerta `npm run check` PASS (Vitest 1751/0, e2e 1027, a11y 716, hidratación 45, 0 clones; inicial 493,36 kB).
+- `check:perf`: FAIL con 7 pasan y 5 fallan; los 5 fallos son previos a la feature y están en `todo.md` como tarea aparte. Queda anotado un fallo de 208 ms de INP sin reproducir en una pasada completa de `perf`.
+- Veredicto de la [tercera verificación](../verifications/pwa-release-2026-12-31-r2.md): PASS con una observación; el INP deja de ser un punto abierto.
+- `arquitectura.md` §5.5 documenta la PWA y `core/install` (plan §6).
+- Pendiente para el corte (no ejecutado): `publish.yml` en GitHub, publicación real, petición de construcción a la API de Pages, instalación en móvil real y relevo de la app antigua en producción; comprobación manual del usuario en local; aprobación de paridad (§1.16) antes de los pasos de publicación.
+- Estado: **lista para integrar** en `develop` (sin PR todavía).
