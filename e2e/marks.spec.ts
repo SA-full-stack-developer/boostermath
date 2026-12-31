@@ -520,7 +520,7 @@ test('AC11 calculates, adds a finding and edits from a view', async ({ page }) =
   const item = card(page, ETB);
   await item.getByRole('textbox', { name: `Precio en tienda (€) ${ETB}` }).fill('45');
   await expect(item.getByRole('status').first()).toHaveText(
-    /^\s*Compra\s*3,50 €\/sobre tu precio\s*$/,
+    /^\s*Compra\s*3,58 €\/sobre tu precio\s*$/,
   );
   await openFindings(page, ETB);
   const dialog = cardDialog(page, ETB);

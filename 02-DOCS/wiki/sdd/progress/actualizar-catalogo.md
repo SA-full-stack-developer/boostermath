@@ -13,7 +13,7 @@ Rama `feature/actualizar-catalogo`. [FTD](../../ftd/actualizar-catalogo.md). Sin
 
 ## Estado — 2026-12-31
 
-- **Lista para integrar**, sin número de PR todavía.
+- **Lista para integrar** contra `develop`.
 - Datos: 253 productos (antes 171) y 274 entradas de calendario (antes 150), sin claves repetidas.
 - `npm run check` termina con 0 según el FTD: 1753 unitarias, 1027 de navegador, 716 y 45 en las pasadas siguientes, 264 identificadores y 0 clones. No se ejecutó en esta sesión de documentación.
 - `ADR-091` está en estado **propuesta**: la aprueba el usuario al integrar la PR.
@@ -27,22 +27,23 @@ Rama `feature/actualizar-catalogo`. [FTD](../../ftd/actualizar-catalogo.md). Sin
 - Pruebas actualizadas en `src/` y `e2e/` para los 253 productos, los recuentos de migración y las fotos ausentes.
 - ADR-091 registrada como propuesta en [Decisiones](../decisions.md#adr-091--actualización-del-catálogo-bajas-y-movimientos-de-identificadores).
 - `02-DOCS/raw/worklog/2026-12-31-actualizar-catalogo.md` con el resumen del trabajo.
+- Vault de Obsidian sincronizado: `00 - Indice.md` y `Decisiones (ADR).md`.
 
 ## Decidido
 
 - Solo Pokémon; sin dependencias nuevas ni cambios de app ajenos a los datos.
-- Las imágenes de productos nuevos no se descargan sin permiso: quedan 84 productos sin foto.
+- El usuario dio permiso el 2026-12-31 para descargar fotos: 65 añadidas, quedan 19 productos sin foto.
+- Duplicados: queda una sola copia de cada uno; los productos mal ubicados pasan a su expansión (indicado por el usuario).
+- Importar una copia antigua no se adapta a los movimientos: el usuario va a cambiar esa parte.
 - Lo no verificado no se inventa: queda sin PVP o marcado como estimación en `origen`.
 - Propuesto en ADR-091 (pendiente de aprobación): quitar de `tools/catalog-ids.json` seis identificadores (dos duplicados y cuatro productos movidos de expansión) y añadir `formerRel` y `noPhoto` a los datos.
 
 ## Pendiente de confirmar
 
 - Aprobación de ADR-091 por el usuario al integrar la PR.
-- Dudas del FTD: fecha de la colección premium de Zygarde (05-01), posible retraso de Álbum+5, colección Mega Lucario Z ex sin verificar y deck crafter fuera por no verificado.
-- Límites de la revisión: Cardmarket no se consultó directamente; muchos valores de promos son estimaciones; los PVP europeos no tienen fuente oficial; Dominio Delta usó la API pública de WikiDex; pendiente contrastar precios en Cardmarket con Chrome conectado y conseguir fotos.
+- Segunda pasada (2026-12-31): 14 PVP, 23 valores de promos con Cardmarket, 65 fotos y las tres fechas dudosas aclaradas; detalle y límites en el FTD.
 - No se ejecutó `rsc risk`. Hubo un revisor de corrección sobre `src` y `e2e` (lectura, sin ejecutar pruebas): 0 defectos.
 - Control por tarea (verify): pruebas y build, `npm run check` con 0; seguridad, sin entrada de usuario ni permisos nuevos; trazabilidad, sin spec (FTD).
-- Vault de Obsidian no sincronizado: `BOOSTERMATH_VAULT` está vacía en esta sesión.
 
 ## Decision queue
 
@@ -51,13 +52,13 @@ Rama `feature/actualizar-catalogo`. [FTD](../../ftd/actualizar-catalogo.md). Sin
 ## Archivos tocados
 
 - `public/data/*.json` (diez expansiones y `calendario.json`)
-- `public/assets/productos/` (2 imágenes borradas y 4 movidas)
+- `public/assets/productos/` (2 imágenes borradas, 4 movidas y 65 nuevas)
 - `tools/catalog-ids.json`
 - `src/app/core/data/catalog/catalog.ts` y `catalog.repository.spec.ts`
 - `src/app/core/data/library/library-view.ts` y `library-view.spec.ts`
 - `src/app/core/data/backup/backup-read.spec.ts`
 - `src/app/features/catalog/products/product-item/product-item.html` y `product-item.scss`
-- `e2e/catalog.spec.ts`, `e2e/migration.spec.ts` y `e2e/seo.spec.ts`
+- `e2e/catalog.spec.ts`, `e2e/marks.spec.ts`, `e2e/migration.spec.ts` y `e2e/seo.spec.ts`
 - `02-DOCS/wiki/ftd/actualizar-catalogo.md`
 - `02-DOCS/wiki/sdd/decisions.md` (ADR-091, propuesta)
 - `02-DOCS/wiki/sdd/progress/actualizar-catalogo.md` (este archivo)
@@ -66,4 +67,4 @@ Rama `feature/actualizar-catalogo`. [FTD](../../ftd/actualizar-catalogo.md). Sin
 
 ## Siguiente paso
 
-- El usuario revisa la PR y decide sobre ADR-091; después, integrar en `develop`. Queda pendiente contrastar precios en Cardmarket y conseguir fotos.
+- El usuario revisa la PR y la integra en `develop`.
