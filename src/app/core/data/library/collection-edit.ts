@@ -5,12 +5,12 @@ import { CatalogSource } from './library-edit';
 
 export type CollectionFields = Pick<Library['collections'][number], 'name' | 'logo'>;
 
-const isPublished = ({ collections }: CatalogSource, gameId: string, id: string) =>
-  collections.some((collection) => collection.gameId === gameId && collection.id === id);
+const isTarget =
+  (gameId: string, id: string) => (collection: CatalogSource['collections'][number]) =>
+    collection.gameId === gameId && collection.id === id;
 
 const isOwnCollection = (library: Library, catalog: CatalogSource, gameId: string, id: string) =>
-  !isPublished(catalog, gameId, id) &&
-  library.collections.some((collection) => collection.gameId === gameId && collection.id === id);
+  !catalog.collections.some(isTarget(gameId, id)) && library.collections.some(isTarget(gameId, id));
 
 export const createCollection = (
   library: Library,
@@ -39,7 +39,7 @@ export const editCollection = (
   return {
     ...library,
     collections: library.collections.map((collection) =>
-      collection.gameId === gameId && collection.id === id ? { id, gameId, ...fields } : collection,
+      isTarget(gameId, id)(collection) ? { id, gameId, ...fields } : collection,
     ),
   };
 };
@@ -53,9 +53,7 @@ export const deleteCollection = (
   if (!isOwnCollection(library, catalog, gameId, id)) return library;
   return {
     ...library,
-    collections: library.collections.filter(
-      (collection) => collection.gameId !== gameId || collection.id !== id,
-    ),
+    collections: library.collections.filter((collection) => !isTarget(gameId, id)(collection)),
     expansions: library.expansions.map((expansion) =>
       expansion.gameId === gameId && expansion.collectionId === id
         ? defined({ ...expansion, collectionId: undefined })

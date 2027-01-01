@@ -40,7 +40,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - Controles: `check:fast` en verde (1798 unitarios), `ng build` con 495,29 kB de paquete inicial (quedan 4,7 kB). Trazabilidad: AC6, AC7 y AC9 citados.
 - Pendiente de T003, obligatorio antes de publicar: `readBackup` descarta `collections` y `collectionId`, así que un archivo de la app antigua importado pierde hoy la «serie», que `convertLegacy` ya ha pasado a colección. `exportAll` y `exportExpansion` tampoco las llevan.
 - Una «serie» de más de 120 caracteres da una colección con el nombre recortado y la expansión conserva la «serie» entera.
-- `mergeLibraries` casa primero por nombre (`matchName`) y después por id, dentro del mismo juego.
+- `mergeLibraries` casa solo por nombre (`matchName`) dentro del juego; un id ocupado por otro nombre recibe uno libre.
 - `viewGames` muestra la del catálogo en lugar de una propia con el mismo nombre o id, y deja sin colección la expansión de un juego que ya no existe. No reescribe datos.
 - `createCollection` no usa ids de colecciones del catálogo. Editar o borrar un id del catálogo devuelve la misma biblioteca.
 - `editExpansion`: `collectionId` ausente conserva, vacío quita; al cambiar de juego solo queda el que traiga el formulario, si es del juego nuevo.

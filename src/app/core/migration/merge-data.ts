@@ -2,7 +2,7 @@ import { Calendar } from '@core/data/lists/calendar';
 import { findingKey } from '@core/data/finding/finding';
 import { News } from '@core/data/lists/news';
 import { ExpansionData, Library } from '@core/data/user/user-data';
-import { matchName } from '@core/utils/name-key';
+import { matchName, uniqueId } from '@core/utils/name-key';
 
 const union = <T>(saved: T[], migrated: T[], keyOf: (item: T) => unknown) => {
   const known = new Set(saved.map(keyOf));
@@ -33,12 +33,16 @@ const mergeCollections = (saved: Library, migrated: Library) => {
   const targets = new Map<string, string>();
   const added: Library['collections'] = [];
   for (const collection of migrated.collections) {
-    const ofGame = saved.collections.filter(({ gameId }) => gameId === collection.gameId);
-    const match =
-      ofGame.find(({ name }) => matchName(name) === matchName(collection.name)) ??
-      ofGame.find(({ id }) => id === collection.id);
-    if (match) targets.set(keyOf(collection.gameId, collection.id), match.id);
-    else added.push(collection);
+    const ofGame = [...saved.collections, ...added].filter(
+      ({ gameId }) => gameId === collection.gameId,
+    );
+    const match = ofGame.find(({ name }) => matchName(name) === matchName(collection.name));
+    const taken = new Set(ofGame.map(idOf));
+    const id =
+      match?.id ??
+      (taken.has(collection.id) ? uniqueId(collection.name, 'coleccion', taken) : collection.id);
+    targets.set(keyOf(collection.gameId, collection.id), id);
+    if (!match) added.push({ ...collection, id });
   }
   const expansions = migrated.expansions.map((expansion) => {
     const target = targets.get(keyOf(expansion.gameId, expansion.collectionId ?? ''));

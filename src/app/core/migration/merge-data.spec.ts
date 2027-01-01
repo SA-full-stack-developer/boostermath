@@ -136,10 +136,11 @@ describe('mergeLibraries with collections', () => {
   };
   const merged = mergeLibraries(saved, migrated);
 
-  it('[coleccion-expansiones] AC9 joins by game and id or name and loses no collection', () => {
+  it('[coleccion-expansiones] AC9 joins by game and name and loses no collection', () => {
     expect(merged.collections).toEqual([
       collection('mine', 'Base'),
       collection('kept', 'Renamed'),
+      collection('old-name', 'Old name'),
       collection('base', 'Base', 'h'),
     ]);
   });
@@ -148,13 +149,29 @@ describe('mergeLibraries with collections', () => {
     expect(merged.expansions.map(({ id, collectionId }) => [id, collectionId])).toEqual([
       ['x', 'mine'],
       ['y', 'mine'],
-      ['z', 'kept'],
+      ['z', 'old-name'],
       ['w', 'base'],
     ]);
   });
 
   it('[coleccion-expansiones] AC9 changes nothing when repeated', () => {
     expect(mergeLibraries(merged, migrated)).toEqual(merged);
+  });
+
+  it('[coleccion-expansiones] AC9 prefers the name to the id and frees a taken id', () => {
+    const renamed = { ...LIBRARY.initial, collections: [collection('base', 'Promos')] };
+    const old = {
+      ...LIBRARY.initial,
+      collections: [collection('base', 'Base'), collection('base-2', 'Promos')],
+      expansions: [expansion('a', 'base'), expansion('b', 'base-2')],
+    };
+    const result = mergeLibraries(renamed, old);
+
+    expect(result.collections).toEqual([
+      collection('base', 'Promos'),
+      collection('base-2', 'Base'),
+    ]);
+    expect(result.expansions.map(({ collectionId }) => collectionId)).toEqual(['base-2', 'base']);
   });
 });
 
