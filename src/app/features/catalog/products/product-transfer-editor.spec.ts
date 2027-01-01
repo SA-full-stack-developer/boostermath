@@ -141,7 +141,6 @@ describe('ProductTransferEditor', () => {
     products.createProduct(expansion(id), FIELDS);
     catalog.editExpansion(id, {
       name: 'Dos',
-      series: '',
       logo: '',
       releases: [],
       gameId: 'lorcana',

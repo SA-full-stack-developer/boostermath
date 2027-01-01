@@ -781,7 +781,8 @@
         "new": "New expansion",
         "edit": "Edit expansion",
         "name": "Name",
-        "series": "Series (optional)",
+        "collection": "Collection",
+        "noCollection": "No collection",
         "game": "Game",
         "releases": "Release dates",
         "invalidDate": "Enter a valid date.",
@@ -796,7 +797,7 @@
         "restore": "Restore",
         "delete": "Delete expansion",
         "deleteMessage": "“{{name}}” will be deleted with all its data: limits, findings, marks and photos. This cannot be undone.",
-        "restoreMessage": "Your changes to “{{name}}” will be removed: the name, series, dates and logo go back to the catalog ones. Your limits and product data do not change."
+        "restoreMessage": "Your changes to “{{name}}” will be removed: the name, dates and logo go back to the catalog ones. Your limits and product data do not change."
       },
       "product": {
         "taken": "There is already a product with that name in this expansion.",

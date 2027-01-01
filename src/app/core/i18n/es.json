@@ -781,7 +781,8 @@
         "new": "Nueva expansión",
         "edit": "Editar expansión",
         "name": "Nombre",
-        "series": "Serie (opcional)",
+        "collection": "Colección",
+        "noCollection": "Sin colección",
         "game": "Juego",
         "releases": "Fechas de salida",
         "invalidDate": "Escribe una fecha válida.",
@@ -796,7 +797,7 @@
         "restore": "Restaurar",
         "delete": "Borrar expansión",
         "deleteMessage": "Se borrará «{{name}}» con todos sus datos: límites, hallazgos, marcas y fotos. No se puede deshacer.",
-        "restoreMessage": "Se quitarán tus cambios en «{{name}}»: el nombre, la serie, las fechas y el logo vuelven a los del catálogo. Tus límites y los datos de los productos no cambian."
+        "restoreMessage": "Se quitarán tus cambios en «{{name}}»: el nombre, las fechas y el logo vuelven a los del catálogo. Tus límites y los datos de los productos no cambian."
       },
       "product": {
         "taken": "Ya hay un producto con ese nombre en esta expansión.",

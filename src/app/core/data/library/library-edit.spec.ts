@@ -207,7 +207,7 @@ describe('library-edit', () => {
   });
 
   describe('editExpansion', () => {
-    const change = { name: 'Nueva', series: 'T', logo: 'https://x/y.png', releases: [] };
+    const change = { name: 'Nueva', logo: 'https://x/y.png', releases: [] };
 
     it('AC8b changes an own expansion and keeps its id', () => {
       const next = editExpansion(
@@ -276,7 +276,7 @@ describe('library-edit', () => {
       expansions: [{ ...info('x', 'own'), collectionId: 'a' }],
     });
     const edited = (change: { gameId?: string; collectionId?: string }) => {
-      const current = { name: 'X', series: 'S', logo: '', releases: [], ...change };
+      const current = { name: 'X', logo: '', releases: [], ...change };
       return editExpansion(before, catalog, 'x', current).expansions[0];
     };
 
@@ -303,7 +303,7 @@ describe('library-edit', () => {
     it('drops the collection on a change of game unless it is one of the new game', () => {
       expect(edited({ gameId: 'two' })).not.toHaveProperty('collectionId');
       const namesake = { ...before, collections: [...before.collections, collection('a', 'two')] };
-      const moved = { name: 'X', series: '', logo: '', releases: [], gameId: 'two' };
+      const moved = { name: 'X', logo: '', releases: [], gameId: 'two' };
       expect(editExpansion(namesake, catalog, 'x', moved).expansions[0]).not.toHaveProperty(
         'collectionId',
       );

@@ -9,7 +9,7 @@ export interface CatalogSource {
   collections: Omit<Library['collections'][number], 'logo'>[];
 }
 export type GameFields = Omit<Library['games'][number], 'id'>;
-export type ExpansionFields = Pick<ExpansionInfo, 'name' | 'series' | 'logo' | 'releases'> & {
+export type ExpansionFields = Pick<ExpansionInfo, 'name' | 'logo' | 'releases'> & {
   gameId?: string;
   collectionId?: string;
 };

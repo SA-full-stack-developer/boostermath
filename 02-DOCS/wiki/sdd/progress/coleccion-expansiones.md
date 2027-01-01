@@ -14,7 +14,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 ## Estado — 2027-01-01
 
 - Spec aprobada, plan aprobado en piloto automático, ADR-092 aceptada, tareas y `analyze` hechos con sus ajustes aplicados.
-- T001 a T005 hechas. Revisión de T005 aprobada y sus cuatro hallazgos corregidos. Siguiente: T006.
+- T001 a T006 hechas. Revisión de T005 aprobada y sus cuatro hallazgos corregidos. Siguiente: revisión de T006 y después T007 (selectores).
 
 ## Tareas
 
@@ -23,7 +23,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - [x] T003 Copias
 - [x] T004 Secciones
 - [x] T005 Gestión
-- [ ] T006 Formulario de expansión
+- [x] T006 Formulario de expansión
 - [ ] T007 Selectores
 - [ ] T008 Recorridos
 - [ ] T009 Cierre
@@ -81,3 +81,13 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - Revisión de T005: `confirm-content` (en `shared/ui/dialog`) es la pieza común de `confirm-dialog` y del borrado de colecciones; describe el botón Cancelar con el mensaje en todas las confirmaciones.
 - Escape en el formulario o en la confirmación vuelve a la lista (`keydown`, sin tocar `form-modal`); comprobado en Chromium. El gesto «atrás» del móvil sigue cerrando la ventana.
 - Tras las correcciones: `check:fast` (1850 unitarios), `check:i18n` y `npm run build` en verde, 496,19 kB.
+
+## T006
+
+- Controles: tests, `check:fast` en verde (1868 unitarios); build, paquete inicial 496,21 kB (quedan 3,79 kB) y `check:i18n` en verde; seguridad, sin dependencias nuevas y `check:audit` con 2 moderadas, ninguna alta; trazabilidad, AC4 y AC4b citados. `rsc risk --base HEAD`: tier 1. Recorridos `catalog-edit`, `catalog`, `collections` y `focus` en verde (67).
+- La colección nueva no usa un método `saveExpansion`: `createExpansion` y `editExpansion` de `CatalogEditor` aceptan la colección como tercer argumento y guardan una sola vez.
+- El formulario solo envía `collectionId` si cambia la elección o el juego: guardar sin tocar nada conserva el dato almacenado, también uno que la vista muestra como otra colección.
+- `ExpansionFields` ya no admite `series`; el dato guardado se conserva.
+- Los campos de «Nueva colección» van en un grupo con ese título para distinguir sus dos «Nombre».
+- Dos commits por presupuesto de revisión: escritura única y formulario.
+

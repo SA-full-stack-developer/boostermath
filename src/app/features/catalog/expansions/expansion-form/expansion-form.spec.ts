@@ -36,8 +36,12 @@ describe('ExpansionForm', () => {
           provide: CatalogStore,
           useValue: {
             games: signal([
-              { id: 'pokemon', name: 'Pokémon' },
-              { id: 'magic', name: 'Magic' },
+              {
+                id: 'pokemon',
+                name: 'Pokémon',
+                collections: [{ id: 'mega', name: 'Megaevolución' }],
+              },
+              { id: 'magic', name: 'Magic', collections: [{ id: 'core', name: 'Core' }] },
             ]),
           },
         },
@@ -68,17 +72,51 @@ describe('ExpansionForm', () => {
       button?.click();
       await fixture.whenStable();
     };
-    const pickGame = async (id: string) => {
-      const select = element.querySelector('select') as HTMLSelectElement;
-      select.value = id;
-      select.dispatchEvent(new Event('input'));
+    const select = (label: string) =>
+      [...element.querySelectorAll('label')]
+        .find((item) => item.querySelector('span')?.textContent?.trim() === label)
+        ?.querySelector('select') as HTMLSelectElement;
+    const pick = async (label: string, value: string) => {
+      select(label).value = value;
+      select(label).dispatchEvent(new Event('input'));
+      select(label).dispatchEvent(new Event('change'));
       await fixture.whenStable();
+    };
+    const pickGame = (id: string) => pick('Juego', id);
+    const choices = () => [...select('Colección').options].map(({ text }) => text.trim());
+    const chooseNew = () => pick('Colección', [...select('Colección').options].at(-1)?.value ?? '');
+    const group = () =>
+      [...element.querySelectorAll('fieldset')].find(
+        (item) => item.querySelector('legend')?.textContent?.trim() === 'Nueva colección',
+      );
+    const writeNew = async (label: string, text: string) => {
+      const field = [...(group()?.querySelectorAll('label') ?? [])]
+        .find((item) => item.querySelector('span')?.textContent?.trim() === label)
+        ?.querySelector('input') as HTMLInputElement;
+      await write(field, text);
     };
     const send = async () => {
       element.querySelector('form')?.dispatchEvent(new Event('submit'));
       await fixture.whenStable();
     };
-    return { element, editor, router, closed, announce, input, write, press, pickGame, send };
+    return {
+      element,
+      editor,
+      router,
+      closed,
+      announce,
+      input,
+      write,
+      press,
+      pick,
+      pickGame,
+      select,
+      choices,
+      chooseNew,
+      group,
+      writeNew,
+      send,
+    };
   };
 
   it('offers a date for each region and keeps the other ones it had', async () => {
@@ -103,6 +141,7 @@ describe('ExpansionForm', () => {
     expect(editor.editExpansion).toHaveBeenCalledWith(
       'mine',
       expect.objectContaining({ releases: [{ region: 'Corea', date: '2026-03-01' }] }),
+      undefined,
     );
   });
 
@@ -121,31 +160,31 @@ describe('ExpansionForm', () => {
     expect(announce).toHaveBeenCalledExactlyOnceWith('saved');
   });
 
-  it('trims name and series when it saves', async () => {
+  it('trims the name when it saves', async () => {
     const { editor, input, write, send } = await render(OWN);
     await write(input('Nombre'), '  Nueva  ');
-    await write(input('Serie (opcional)'), '  Otra  ');
     await send();
-    expect(editor.editExpansion).toHaveBeenCalledWith('mine', {
-      name: 'Nueva',
-      series: 'Otra',
-      logo: '',
-      releases: [{ region: 'Europa', date: '2024-05-01' }],
-      gameId: 'pokemon',
-    });
+    expect(editor.editExpansion).toHaveBeenCalledWith(
+      'mine',
+      {
+        name: 'Nueva',
+        logo: '',
+        releases: [{ region: 'Europa', date: '2024-05-01' }],
+        gameId: 'pokemon',
+      },
+      undefined,
+    );
   });
 
   it('creates with the game id, closes and goes to the new expansion', async () => {
     const { editor, router, closed, input, write, send } = await render(null);
     await write(input('Nombre'), '  Nueva  ');
     await send();
-    expect(editor.createExpansion).toHaveBeenCalledWith('pokemon', {
-      name: 'Nueva',
-      series: '',
-      logo: '',
-      releases: [],
-      gameId: 'pokemon',
-    });
+    expect(editor.createExpansion).toHaveBeenCalledWith(
+      'pokemon',
+      { name: 'Nueva', logo: '', releases: [], gameId: 'pokemon', collectionId: '' },
+      undefined,
+    );
     expect(editor.editExpansion).not.toHaveBeenCalled();
     expect(closed).toHaveBeenCalledOnce();
     expect(router.navigate).toHaveBeenCalledWith(['/juegos', 'pokemon', 'nueva']);
@@ -165,7 +204,8 @@ describe('ExpansionForm', () => {
     await send();
     expect(editor.editExpansion).toHaveBeenCalledWith(
       'mine',
-      expect.objectContaining({ gameId: 'magic' }),
+      expect.objectContaining({ gameId: 'magic', collectionId: '' }),
+      undefined,
     );
     expect(router.navigate).toHaveBeenCalledWith(['/juegos', 'magic', 'mine']);
   });
@@ -177,5 +217,117 @@ describe('ExpansionForm', () => {
     expect(editor.editExpansion).not.toHaveBeenCalled();
     expect(closed).not.toHaveBeenCalled();
     expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  const LINK = 'Enlace de la imagen (http o https)';
+
+  it('[coleccion-expansiones] AC4b offers no collection, those of the game and a new one', async () => {
+    const { element, choices, select, group } = await render({ ...OWN, collectionId: 'mega' });
+    expect(element.textContent).not.toContain('Serie');
+    expect(choices()).toEqual(['Sin colección', 'Megaevolución', 'Nueva colección']);
+    expect(select('Colección').value).toBe('mega');
+    expect(group()).toBeUndefined();
+  });
+
+  it('[coleccion-expansiones] AC4 assigns and removes the collection', async () => {
+    const { editor, pick, send } = await render(OWN);
+    await pick('Colección', 'mega');
+    await send();
+    expect(editor.editExpansion).toHaveBeenLastCalledWith(
+      'mine',
+      expect.objectContaining({ collectionId: 'mega' }),
+      undefined,
+    );
+  });
+
+  it('[coleccion-expansiones] AC4 removes the collection it had', async () => {
+    const { editor, pick, send } = await render({ ...OWN, collectionId: 'mega' });
+    await pick('Colección', '');
+    await send();
+    expect(editor.editExpansion).toHaveBeenCalledWith(
+      'mine',
+      expect.objectContaining({ collectionId: '' }),
+      undefined,
+    );
+  });
+
+  it('[coleccion-expansiones] AC4 empties the choice when the game changes', async () => {
+    const { editor, pickGame, choices, select, send } = await render({
+      ...OWN,
+      collectionId: 'mega',
+    });
+    await pickGame('magic');
+    expect(choices()).toEqual(['Sin colección', 'Core', 'Nueva colección']);
+    expect(select('Colección').value).toBe('');
+    await pickGame('pokemon');
+    await send();
+    expect(editor.editExpansion).toHaveBeenCalledWith(
+      'mine',
+      expect.objectContaining({ collectionId: '' }),
+      undefined,
+    );
+  });
+
+  it('[coleccion-expansiones] AC4b asks for name and logo and sends them with the expansion', async () => {
+    const { editor, input, write, chooseNew, writeNew, send } = await render(null);
+    await write(input('Nombre'), 'Uno');
+    await chooseNew();
+    await writeNew('Nombre', '  Promos ');
+    await writeNew(LINK, 'https://example.com/logo.png');
+    await send();
+    expect(editor.createExpansion).toHaveBeenCalledWith(
+      'pokemon',
+      expect.not.objectContaining({ collectionId: expect.anything() }),
+      { name: 'Promos', logo: 'https://example.com/logo.png' },
+    );
+  });
+
+  it('[coleccion-expansiones] AC4b accepts a new collection without logo when editing', async () => {
+    const { editor, chooseNew, writeNew, send } = await render(OWN);
+    await chooseNew();
+    await writeNew('Nombre', 'Promos');
+    await send();
+    expect(editor.editExpansion).toHaveBeenCalledWith('mine', expect.anything(), {
+      name: 'Promos',
+      logo: '',
+    });
+  });
+
+  it.each([
+    ['an empty name', ' ', '', 'Este campo es obligatorio.'],
+    ['a repeated name', ' MEGAEVOLUCIÓN ', '', 'Ya hay una colección con ese nombre.'],
+    ['a long name', 'a'.repeat(121), '', '120'],
+    ['an invalid image', 'Promos', 'nada', 'El enlace debe empezar por'],
+  ])('[coleccion-expansiones] AC4b saves nothing with %s', async (_, name, logo, message) => {
+    const { element, editor, closed, chooseNew, writeNew, send } = await render(OWN);
+    await chooseNew();
+    await writeNew('Nombre', name);
+    await writeNew(LINK, logo);
+    await send();
+    expect(element.textContent).toContain(message);
+    expect(editor.editExpansion).not.toHaveBeenCalled();
+    expect(closed).not.toHaveBeenCalled();
+  });
+
+  it('[coleccion-expansiones] AC4b ignores the new collection once another choice is made', async () => {
+    const { editor, pick, chooseNew, send } = await render(OWN);
+    await chooseNew();
+    await pick('Colección', 'mega');
+    await send();
+    expect(editor.editExpansion).toHaveBeenCalledWith(
+      'mine',
+      expect.objectContaining({ collectionId: 'mega' }),
+      undefined,
+    );
+  });
+
+  it('[coleccion-expansiones] AC4b creates nothing when the form is cancelled', async () => {
+    const { editor, closed, chooseNew, writeNew, press } = await render(null);
+    await chooseNew();
+    await writeNew('Nombre', 'Promos');
+    await press('Cancelar');
+    expect(closed).toHaveBeenCalledOnce();
+    expect(editor.createExpansion).not.toHaveBeenCalled();
+    expect(editor.editExpansion).not.toHaveBeenCalled();
   });
 });

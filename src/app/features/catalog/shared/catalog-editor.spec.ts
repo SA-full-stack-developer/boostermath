@@ -123,9 +123,7 @@ describe('CatalogEditor', () => {
   it('blocks editing a game or an expansion that no longer exists', async () => {
     const editor = await start();
     expect(editor.editGame('gone', game)).toBe('blocked');
-    expect(editor.editExpansion('gone', { name: 'X', series: '', logo: '', releases: [] })).toBe(
-      'blocked',
-    );
+    expect(editor.editExpansion('gone', { name: 'X', logo: '', releases: [] })).toBe('blocked');
     expect(library()).toBeUndefined();
   });
 
@@ -133,7 +131,7 @@ describe('CatalogEditor', () => {
     const editor = await start();
     expect(editor.createExpansion('gone', { name: 'Uno', logo: '' }).result).toBe('blocked');
     const { id } = editor.createExpansion('pokemon', { name: 'Uno', logo: '' });
-    const fields = { name: 'Uno', series: '', logo: '', releases: [], gameId: 'gone' };
+    const fields = { name: 'Uno', logo: '', releases: [], gameId: 'gone' };
     expect(editor.editExpansion(id, fields)).toBe('blocked');
     expect(library().expansions.map(({ gameId }: { gameId: string }) => gameId)).toEqual([
       'pokemon',
@@ -151,7 +149,7 @@ describe('CatalogEditor', () => {
     const editor = await start();
     editor.createGame(game);
     const { id } = editor.createExpansion('pokemon', { name: 'Uno', logo: '' });
-    const fields = { name: 'Otra', series: '', logo: '', releases: [] };
+    const fields = { name: 'Otra', logo: '', releases: [] };
     expect(editor.editExpansion(id, fields)).toBe('saved');
     editor.hideGame('pokemon');
     const before = library();
@@ -184,7 +182,7 @@ describe('CatalogEditor', () => {
 
   const PROMOS = { name: 'Promos', logo: 'https://example.com/logo.png' };
   const created = { id: 'promos', gameId: 'pokemon', ...PROMOS };
-  const edit = { name: 'Uno', series: '', logo: '', releases: [] };
+  const edit = { name: 'Uno', logo: '', releases: [] };
 
   it('[coleccion-expansiones] AC4b creates the collection and the expansion in one write', async () => {
     const editor = await start();
