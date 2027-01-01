@@ -16,8 +16,8 @@ Rama `feature/completar-catalogo`, desde `develop`. [FTD](../../ftd/completar-ca
 - 25 productos nuevos; expansiones `productos-especiales`, `mega-sky-streak`, `mega-parade` y `ex-star`; colección «ex★».
 - Copia v17 de la app antigua convertida en `resources/nav_backups/boostermath-kz-v17-nueva-app.json`.
 - Pruebas de navegador ajustadas a 14 expansiones, 278 productos y 2 colecciones.
-- [ADR-093](../decisions.md) en estado propuesta.
-- `npm run check` en verde según el FTD; cambios sin commit en la rama. Lista para integrar, sin PR abierta todavía.
+- [ADR-093](../decisions.md) aceptada.
+- `npm run check` en verde según el FTD; integrada en `develop` (PR #99).
 
 ## Archivos tocados
 
