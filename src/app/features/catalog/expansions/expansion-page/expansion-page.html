@@ -5,7 +5,12 @@
       @if (expansion.logo) {
         <app-picture class="expansion-page__logo" [sources]="[expansion.logo]" />
       }
-      <h1 class="expansion-page__title">{{ expansion.name }}</h1>
+      <div class="expansion-page__name">
+        <h1 class="expansion-page__title">{{ expansion.name }}</h1>
+        @if (collectionName(); as collection) {
+          <p class="expansion-page__collection">{{ collection }}</p>
+        }
+      </div>
     </div>
     @let isOwn = found()?.isOwn;
     <div class="expansion-page__actions">

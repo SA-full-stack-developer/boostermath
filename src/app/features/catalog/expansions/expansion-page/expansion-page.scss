@@ -60,9 +60,17 @@
   filter: drop-shadow(0 0 12px var(--color-backdrop));
 }
 
-.expansion-page__title {
+.expansion-page__name {
   position: relative;
   min-width: 0;
+}
+
+.expansion-page__collection {
+  margin: var(--space-small) 0 0;
+  color: var(--color-muted);
+}
+
+.expansion-page__title {
   margin: 0;
   font-size: 2.25rem;
 

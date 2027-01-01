@@ -668,6 +668,7 @@
     "game": {
       "empty": "Este juego todavía no tiene expansiones.",
       "noDate": "Sin fecha",
+      "otherExpansions": "Otras expansiones",
       "lastVisited": "Última visitada",
       "emptySteps": [
         "Añade una expansión con su nombre y su logo.",

@@ -13,9 +13,3 @@
 .game-detail__subtitle {
   font-size: var(--font-size-subtitle);
 }
-
-.game-detail__meta {
-  @include mixins.muted-small;
-
-  display: block;
-}

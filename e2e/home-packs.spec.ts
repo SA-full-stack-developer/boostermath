@@ -127,6 +127,7 @@ test('4a-4 shows the logo, or the name in the middle of the pack, and the name b
   page,
 }) => {
   await open(page, '/');
+  await packLink(page, FIRST).scrollIntoViewIfNeeded();
   await expect(logo(page)).toBeVisible();
   await expect(packLink(page, FIRST)).toHaveAccessibleName(startsWith(FIRST));
   await expect(packLink(page, FIRST).getByText(FIRST, { exact: true })).toHaveCount(1);
@@ -148,6 +149,7 @@ test('4a-4 keeps the name the user gives', async ({ page }) => {
 test('4a-4 shows the name when the logo fails', async ({ page }) => {
   await page.route(FIRST_LOGO, (route) => route.abort());
   await open(page, '/');
+  await packLink(page, FIRST).scrollIntoViewIfNeeded();
   await expectFallback(page, FIRST);
   await expect(logo(page)).toHaveCount(0);
 });
@@ -178,11 +180,8 @@ for (const language of ['es', 'en'] as const) {
       await expect(packLinks(page)).toHaveCount(POKEMON_EXPANSIONS);
       const { first, last } = await perRow(page);
       expect(first).toBe(expected);
-      const list = await boxOf(packList(page));
-      const final = last[last.length - 1];
-      const start = last[0].x - list.x;
-      const end = list.x + list.width - (final.x + final.width);
-      expect(Math.abs(start - end)).toBeLessThanOrEqual(1);
+      const list = await boxOf(packList(page).last());
+      expect(Math.abs(last[0].x - list.x)).toBeLessThanOrEqual(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
       );

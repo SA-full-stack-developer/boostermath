@@ -140,6 +140,11 @@ export const ratesNoteIn = (
   expansion?: Pick<CatalogExpansion, 'ratesNote' | 'ratesNoteEn'>,
 ) => (language === 'en' ? expansion?.ratesNoteEn : expansion?.ratesNote) ?? '';
 
+export const logosIn = (
+  language: Language,
+  { logo = '', logoEn = '' }: { logo?: string; logoEn?: string },
+) => (language === 'en' ? [logoEn, logo] : [logo]);
+
 export const latestUpdate = (dates: string[]) => [...dates].sort().at(-1) ?? '';
 
 const isRawCollection = isObjectOf(

@@ -1,0 +1,35 @@
+@let gameId = game().id;
+@for (section of sections(); track section.collection?.id) {
+  @let isFirstSection = $first;
+  @if (hasTitles()) {
+    <h3 class="pack-sections__title">
+      @if (section.collection; as collection) {
+        <app-picture class="pack-sections__logo" [sources]="section.logos" [alt]="collection.name">
+          <span class="pack-sections__name">{{ collection.name }}</span>
+        </app-picture>
+      } @else {
+        {{ 'catalog.game.otherExpansions' | translate }}
+      }
+    </h3>
+  }
+  <ul class="booster-list">
+    @for (expansion of section.expansions; track expansion.id) {
+      <li class="booster-list__item">
+        <app-booster-pack
+          [gameId]="gameId"
+          [expansion]="expansion"
+          [isPriority]="isFirstSection && $first"
+          [canOpen]="!!expansion.count"
+        >
+          <span class="pack-sections__meta">
+            {{ (expansion.date | appDay: language()) || ('catalog.game.noDate' | translate) }} ·
+            <app-product-count [count]="expansion.count" />
+          </span>
+          @if (expansion.isLast) {
+            <span class="pack-sections__meta">{{ 'catalog.game.lastVisited' | translate }}</span>
+          }
+        </app-booster-pack>
+      </li>
+    }
+  </ul>
+}

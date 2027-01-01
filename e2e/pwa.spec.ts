@@ -89,8 +89,8 @@ test('[pwa-release] AC3 shows a cover of the first visit without network', async
   await session.send('Network.clearBrowserCache');
   await cutNetwork(context, server);
   await page.reload();
+  await packLink(page, FIRST).scrollIntoViewIfNeeded();
   const cover = packLink(page, FIRST).locator('img.picture__image');
-  await cover.scrollIntoViewIfNeeded();
   await expect(cover).toHaveJSProperty('complete', true);
   await expect(cover).not.toHaveJSProperty('naturalWidth', 0);
 });

@@ -14,14 +14,14 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 ## Estado — 2027-01-01
 
 - Spec aprobada, plan aprobado en piloto automático, ADR-092 aceptada, tareas y `analyze` hechos con sus ajustes aplicados.
-- T001, T002 y T003 hechas. Siguiente: revisión de T003 y T004.
+- T001 a T004 hechas. Siguiente: revisión de T004 y T005.
 
 ## Tareas
 
 - [x] T001 Catálogo
 - [x] T002 Biblioteca
 - [x] T003 Copias
-- [ ] T004 Secciones
+- [x] T004 Secciones
 - [ ] T005 Gestión
 - [ ] T006 Formulario de expansión
 - [ ] T007 Selectores
@@ -56,3 +56,15 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - La expansión del archivo sin colección conserva la local del mismo juego antes de convertir la «serie», así que un archivo anterior no la mueve.
 - `core/data/library/collection-match.ts` reúne el emparejado por `matchName` y la reasignación; lo usan copias, migración y conversión.
 - `backupOf` de `backup.service.spec.ts` representa ya un archivo anterior, sin `collections`.
+
+## T004
+
+- Controles: `check:fast` (1832 unitarios) y `check:i18n` en verde; `npm run build` con 495,63 kB de paquete inicial (quedan 4,37 kB). `rsc risk --base HEAD`: tier 1. AC1, AC2, AC3, AC8 y AC12 citados.
+- `pack-sections` calcula fecha, recuento y última visitada; `game-detail` conserva el `h2`, las acciones, las ventanas y el estado vacío.
+- `picture.scss` admite `--picture-position` para alinear a la izquierda un logo de otra proporción; sin la variable sigue centrado.
+- `logosIn` está en `core/data/catalog/catalog.ts` y lo usan `pack-art` y `pack-sections`.
+- El nombre de la colección en la página de la expansión se comprueba en `e2e/collections.spec.ts`, que T008 amplía.
+- Capturas en `verifications/coleccion-expansiones/`: el logo se lee en los dos temas (R5).
+- Más de 12 ficheros de código: 17 con tests; unas 300 líneas.
+- Recorridos `e2e` y `a11y` completos en verde (1741). Se ajustaron los que suponían una sola lista, sobres centrados o «30.º Aniversario» en primer lugar (`home-packs`, `control-contrast`, `pwa`).
+- Seguridad: sin dependencias nuevas; `check:audit` con 2 moderadas, ninguna alta.
