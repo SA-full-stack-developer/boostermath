@@ -14,7 +14,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 ## Estado — 2027-01-01
 
 - Spec aprobada, plan aprobado en piloto automático, ADR-092 aceptada, tareas y `analyze` hechos con sus ajustes aplicados.
-- T001 a T005 hechas. Siguiente: revisión de T005 y después T006.
+- T001 a T005 hechas. Revisión de T005 aprobada y sus cuatro hallazgos corregidos. Siguiente: T006.
 
 ## Tareas
 
@@ -78,3 +78,6 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - La clave del título se elige en la plantilla: `check:i18n` exige claves literales en el `translate`.
 - Dos commits por presupuesto de revisión: edición, formulario y aviso al borrar el juego; después la ventana y su botón (unas 370 líneas, más de la mitad pruebas).
 - `e2e` no se ha ejecutado en esta tarea; queda para T008.
+- Revisión de T005: `confirm-content` (en `shared/ui/dialog`) es la pieza común de `confirm-dialog` y del borrado de colecciones; describe el botón Cancelar con el mensaje en todas las confirmaciones.
+- Escape en el formulario o en la confirmación vuelve a la lista (`keydown`, sin tocar `form-modal`); comprobado en Chromium. El gesto «atrás» del móvil sigue cerrando la ventana.
+- Tras las correcciones: `check:fast` (1850 unitarios), `check:i18n` y `npm run build` en verde, 496,19 kB.

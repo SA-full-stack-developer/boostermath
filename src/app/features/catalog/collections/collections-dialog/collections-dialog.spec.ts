@@ -1,3 +1,4 @@
+import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { CatalogRepository } from '@core/data/catalog/catalog.repository';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
@@ -105,6 +106,14 @@ describe('CollectionsDialog', () => {
     });
   });
 
+  it('[coleccion-expansiones] AC5 saves a new logo keeping the same name', async () => {
+    const { press, write, save } = await render(['Promos']);
+    await press('Editar Promos');
+    await write(LINK, 'https://example.com/otro.png');
+    await save();
+    expect(stored()).toMatchObject([{ name: 'Promos', logo: 'https://example.com/otro.png' }]);
+  });
+
   it('[coleccion-expansiones] AC6 deletes after confirming and keeps the expansions', async () => {
     const { editor, press, names, element } = await render(['Promos']);
     editor.createExpansion('pokemon', { name: 'Uno', logo: '', collectionId: 'promos' });
@@ -174,4 +183,36 @@ describe('CollectionsDialog', () => {
     await press('Borrar');
     expect(document.activeElement).toBe(button('Nueva colección'));
   });
+
+  it('[coleccion-expansiones] AC6 describes what is deleted on the focused button', async () => {
+    const { press } = await render(['Promos']);
+    await press('Borrar Promos');
+    const id = document.activeElement?.getAttribute('aria-describedby') ?? '';
+    const description = document.getElementById(id)?.textContent;
+    expect(description).toContain('Promos');
+    expect(description).toContain('quedan sin colección');
+  });
+
+  it.each(['Editar Promos', 'Borrar Promos'])(
+    '[coleccion-expansiones] AC4c returns to the list with Escape after %s',
+    async (action) => {
+      const { press, names, element, button } = await render(['Promos']);
+      const escape = () => {
+        const event = new KeyboardEvent('keydown', {
+          key: 'Escape',
+          bubbles: true,
+          cancelable: true,
+        });
+        document.activeElement?.dispatchEvent(event);
+        return event.defaultPrevented;
+      };
+      expect(escape()).toBe(false);
+      await press(action);
+      expect(escape()).toBe(true);
+      await TestBed.inject(ApplicationRef).whenStable();
+      expect(element.querySelector('form, [aria-describedby]')).toBeNull();
+      expect(names()).toEqual(['Promos']);
+      expect(document.activeElement).toBe(button(action));
+    },
+  );
 });

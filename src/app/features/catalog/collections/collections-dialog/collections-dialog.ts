@@ -12,6 +12,7 @@ import {
 import { ViewGame } from '@core/data/catalog/catalog.store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InputModality } from '@shared/services/input-modality/input-modality';
+import { ConfirmContent } from '@shared/ui/dialog/confirm-content/confirm-content';
 import { FormModal } from '@shared/ui/dialog/form-modal/form-modal';
 import { SaveNotice } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
@@ -28,7 +29,7 @@ interface Step {
 
 @Component({
   selector: 'app-collections-dialog',
-  imports: [CollectionForm, FormModal, Icon, SaveNotice, TranslatePipe],
+  imports: [CollectionForm, ConfirmContent, FormModal, Icon, SaveNotice, TranslatePipe],
   templateUrl: './collections-dialog.html',
   styleUrl: './collections-dialog.scss',
 })
@@ -60,6 +61,12 @@ export class CollectionsDialog {
     this._opener = opener;
     this.outcome.result.set(null);
     this.step.set({ action, collection });
+  }
+
+  protected back(event: Event) {
+    if (!this.step()) return;
+    event.preventDefault();
+    this.step.set(null);
   }
 
   protected remove(id: string) {

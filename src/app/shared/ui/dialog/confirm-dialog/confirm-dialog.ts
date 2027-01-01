@@ -1,11 +1,10 @@
 import { Component, input, output } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
-import { Icon } from '../../icon/icon';
+import { ConfirmContent } from '../confirm-content/confirm-content';
 import { FormModal } from '../form-modal/form-modal';
 
 @Component({
   selector: 'app-confirm-dialog',
-  imports: [FormModal, Icon, TranslatePipe],
+  imports: [ConfirmContent, FormModal],
   templateUrl: './confirm-dialog.html',
 })
 export class ConfirmDialog {

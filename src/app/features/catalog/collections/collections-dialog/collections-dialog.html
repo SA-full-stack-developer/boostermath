@@ -10,6 +10,7 @@
           : ('catalog.edit.collection.new' | translate)
   "
   (closed)="closed.emit()"
+  (keydown.escape)="back($event)"
 >
   <div [hidden]="current">
     @if (!collections().length) {
@@ -57,18 +58,14 @@
           (done)="step.set(null)"
         />
       } @else if (current.collection; as collection) {
-        <p class="form-message">
-          {{ 'catalog.edit.collection.deleteMessage' | translate: { name: collection.name } }}
-        </p>
-        <app-save-notice [result]="outcome.result()" />
-        <div class="form-actions">
-          <button type="button" class="button" (click)="step.set(null)">
-            <app-icon class="button__icon" name="x" />{{ 'common.form.cancel' | translate }}
-          </button>
-          <button type="button" class="button button--danger" (click)="remove(collection.id)">
-            <app-icon class="button__icon" name="check" />{{ 'catalog.edit.delete' | translate }}
-          </button>
-        </div>
+        <app-confirm-content
+          [message]="'catalog.edit.collection.deleteMessage' | translate: { name: collection.name }"
+          [confirmLabel]="'catalog.edit.delete' | translate"
+          (confirmed)="remove(collection.id)"
+          (cancelled)="step.set(null)"
+        >
+          <app-save-notice [result]="outcome.result()" />
+        </app-confirm-content>
       }
     </div>
   }
