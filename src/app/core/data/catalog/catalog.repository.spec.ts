@@ -57,6 +57,18 @@ describe('CatalogRepository', () => {
     'noticias.json': NEWS,
   };
 
+  it('puts each expansion in the collection that games.json gives it', async () => {
+    const collections = [{ id: 'c', name: 'C', expansions: ['b.json'] }];
+    const catalog = await load({ ...all, 'games.json': [{ ...GAMES[0], collections }] });
+    expect(catalog.collections).toEqual([
+      { id: 'c', gameId: 'g', name: 'C', logo: '', logoEn: '' },
+    ]);
+    expect(catalog.expansions.map(({ id, collectionId }) => [id, collectionId])).toEqual([
+      ['a', undefined],
+      ['b', 'c'],
+    ]);
+  });
+
   it('AC1 reads the whole catalog', async () => {
     const catalog = await load(all);
     expect(catalog.missing).toEqual([]);

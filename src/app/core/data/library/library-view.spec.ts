@@ -24,6 +24,7 @@ const expansion = (id: string, gameId: string, date = ''): CatalogExpansion => (
 });
 const CATALOG = {
   games: [game('g'), game('h')],
+  collections: [{ id: 'c', gameId: 'g', name: 'C', logo: '' }],
   expansions: [expansion('old', 'g', '2025-01-01'), expansion('new', 'g', '2026-01-01')],
 };
 const view = (change: Partial<Library> = {}, catalog = CATALOG) =>
@@ -34,6 +35,13 @@ const ids = (games: ReturnType<typeof viewGames>) =>
 describe('viewGames', () => {
   it('AC1 puts the newest expansions first', () => {
     expect(ids(view())).toEqual([['g', 'new', 'old'], ['h']]);
+  });
+
+  it('gives each game its collections of the catalog, also the empty ones', () => {
+    expect(view().map(({ collections }) => collections)).toEqual([
+      [{ id: 'c', gameId: 'g', name: 'C', logo: '', isOwn: false }],
+      [],
+    ]);
   });
 
   it('leaves the expansions without a date at the end', () => {
@@ -135,7 +143,7 @@ describe('viewGames', () => {
   });
 
   it('survives without any game', () => {
-    const empty = { games: [], expansions: [] };
+    const empty = { games: [], collections: [], expansions: [] };
     expect(view({ expansions: [info('lost', 'gone')] }, empty)).toEqual([]);
   });
 });

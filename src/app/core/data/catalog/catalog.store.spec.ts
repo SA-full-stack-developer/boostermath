@@ -13,6 +13,7 @@ const EXPANSION = readExpansion(
 );
 const CATALOG = {
   games: [{ id: 'g', name: 'G', icon: '', image: '' }],
+  collections: [],
   expansions: EXPANSION ? [EXPANSION] : [],
   calendar: readCalendar([{ d: '2026-11-06', t: 'Release' }]) ?? [],
   news: readNews([{ n: 'Official', u: 'https://official.test' }]) ?? [],

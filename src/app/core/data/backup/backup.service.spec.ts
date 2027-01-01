@@ -63,6 +63,7 @@ const backupOf = (file: object = {}) => ({
   scope: 'all',
   exportedAt: 1,
   games: [],
+  collections: [],
   gameEdits: {},
   hiddenGames: [],
   expansions: [],

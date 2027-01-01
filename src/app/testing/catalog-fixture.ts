@@ -7,6 +7,7 @@ export const expansionOf = (csv: string, finds: unknown[] = []) =>
 
 export const catalogOf = (expansions: CatalogExpansion[] = [], games = [POKEMON]) => ({
   games,
+  collections: [],
   expansions,
   calendar: [],
   news: [],

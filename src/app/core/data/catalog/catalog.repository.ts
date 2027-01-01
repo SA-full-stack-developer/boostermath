@@ -19,11 +19,14 @@ export class CatalogRepository {
       switchMap(({ games, calendar, news }) => {
         const listed = games.value ?? [];
         const reads = listed.flatMap(({ game, files }) =>
-          files.map((file) => this._read(file, (raw) => readExpansion(raw, game.id))),
+          files.map(({ file, collectionId }) =>
+            this._read(file, (raw) => readExpansion(raw, game.id, collectionId)),
+          ),
         );
         return (reads.length ? forkJoin(reads) : of([])).pipe(
           map((expansions) => ({
             games: listed.map(({ game }) => game),
+            collections: listed.flatMap(({ collections }) => collections),
             expansions: expansions.flatMap(({ value }) => value ?? []),
             calendar: calendar.value ?? [],
             news: news.value ?? [],

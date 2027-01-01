@@ -7,6 +7,14 @@ interface Catalog {
   expansions: CatalogExpansion[];
 }
 
+export interface CatalogCollection {
+  id: string;
+  gameId: string;
+  name: string;
+  logo: string;
+  logoEn?: string;
+}
+
 export const releaseDay = ({ releases }: ExpansionInfo) => {
   const date = releases.at(0)?.date ?? '';
   return isDay(date) ? date : '';
@@ -55,7 +63,10 @@ export const viewExpansions = ({ expansions }: Pick<Catalog, 'expansions'>, libr
   ].sort((one, other) => releaseDay(other).localeCompare(releaseDay(one)));
 };
 
-export const viewGames = (catalog: Catalog, library: Library) => {
+export const viewGames = (
+  catalog: Catalog & { collections: CatalogCollection[] },
+  library: Library,
+) => {
   const gameIds = new Set(catalog.games.map(({ id }) => id));
   const hidden = new Set(library.hiddenGames.filter((id) => gameIds.has(id)));
   const games = [
@@ -72,6 +83,9 @@ export const viewGames = (catalog: Catalog, library: Library) => {
   );
   return games.map((game) => ({
     ...game,
+    collections: catalog.collections
+      .filter(({ gameId }) => gameId === game.id)
+      .map((collection) => ({ ...collection, isOwn: false })),
     expansions: expansions.filter(({ gameId }) => gameId === game.id),
   }));
 };
