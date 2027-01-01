@@ -57,6 +57,8 @@ for (const theme of THEMES) {
         .selectOption('new:collection');
       await expect(field(page, 'Nombre')).toHaveCount(2);
       await save(page);
+      await expect(dialog(page).getByText('Este campo es obligatorio.')).toBeVisible();
+      await expect(dialog(page)).toBeVisible();
       await auditBoth(page);
 
       await open(page, '/tools');

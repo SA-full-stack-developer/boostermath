@@ -5,6 +5,7 @@ import {
   chooseFile,
   downloadWith,
   everything,
+  expansionKey,
   FINDING,
   open,
   test,
@@ -25,7 +26,7 @@ import {
   uploadLogo,
 } from './support/collections';
 import { chooseLanguage } from './support/nav';
-import { button, dialog, field, heading } from './support/own-list';
+import { button, dialog, field, stored } from './support/own-list';
 import { library } from './support/packs';
 
 const MEGA_EXPANSIONS = [
@@ -307,12 +308,14 @@ for (const [screen, viewport] of SCREENS) {
     test('[coleccion-expansiones] AC10 imports a file without collections as before', async ({
       page,
     }) => {
-      await open(page);
+      await openCollections(page);
+      const { collections } = await storedLibrary(page);
       await chooseFile(page, backupOf(FINDING));
       await button(page, 'Importar').click();
       await expect(page.getByRole('status').filter({ hasText: 'Datos importados.' })).toBeVisible();
-      await open(page, '/juegos/pokemon/30-aniversario/');
-      await expect(heading(page)).toBeVisible();
+
+      expect((await storedLibrary(page)).collections).toEqual(collections);
+      expect((await stored(page, expansionKey('30-aniversario'))).findings).toEqual([FINDING]);
     });
 
     test('[coleccion-expansiones] AC11 groups the calculator options by collection', async ({
@@ -367,6 +370,8 @@ for (const [screen, viewport] of SCREENS) {
       await expect(groups).toHaveCount(2);
       await expect(groups.first()).toHaveAttribute('label', OTHER);
       await expect(groups.last()).toHaveAttribute('label', OWN_COLLECTION);
+      await expect(groups.first().locator('option')).toHaveText(['Suelta']);
+      await expect(groups.last().locator('option')).toHaveText(['Antigua']);
     });
 
     test('[coleccion-expansiones] AC12 shows English texts and the English catalog logo', async ({
