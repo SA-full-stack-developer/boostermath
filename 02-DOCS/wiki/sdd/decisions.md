@@ -1622,4 +1622,6 @@ actualizado: 2026-12-31
 
 **Consecuencias:** 14 expansiones, 2 colecciones y 278 productos. Dieciséis fichas quedan sin foto. Varias fechas y precios de 2027 pueden cambiar.
 
+**Enmienda (2027-01-01, `logo-productos-especiales`):** `mega-sky-streak` deja de ser una expansión. Es la edición en chino simplificado, sobre todo, de «Megaevolución», y sus 8 productos pasan a esa expansión, en una sección propia. Quedan 13 expansiones y los mismos 278 productos. La fecha de China no se añade a `rel`: la importación de una copia antigua la tomaría por un cambio del usuario y pisaría las fechas del catálogo.
+
 **Alternativas:** Meter los productos mixtos en la expansión más cercana: menos expansiones, pero el catálogo diría algo falso. Esperar a que todo esté confirmado: el usuario pidió completar ahora.

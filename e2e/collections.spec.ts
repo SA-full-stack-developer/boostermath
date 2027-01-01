@@ -32,7 +32,6 @@ import { library } from './support/packs';
 const MEGA_EXPANSIONS = [
   'MEGA×MEGA Parade',
   'Puños Fluidos',
-  'Mega Sky Streak',
   'Dominio Delta',
   'Oscuridad Absoluta',
   'Caos Creciente',

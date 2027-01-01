@@ -17,7 +17,7 @@ import {
 
 test.use({ reducedMotion: 'reduce' });
 
-const POKEMON_EXPANSIONS = 14;
+const POKEMON_EXPANSIONS = 13;
 const FIRST_HEADING = 'Celebración 30';
 const gameButton = (page: Page, name: string) => gamePicker(page).getByRole('button', { name });
 const expectChosen = async (page: Page, name: string) => {

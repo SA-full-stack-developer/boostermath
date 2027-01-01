@@ -349,8 +349,10 @@ actualizado: 2027-01-01
 - [x] Ficha para cada producto del calendario: 25 productos nuevos, 4 expansiones y la colección «ex★» `[CREAR]`
 - [x] Copia v17 de la app antigua convertida al formato de importación nuevo, en `resources/nav_backups/` `[CREAR]`
 - [ ] Probar en el navegador la importación de `boostermath-kz-v17-nueva-app.json` `[ADAPTAR]`
-- [ ] Fotos que faltan en 16 fichas `[CREAR]`
+- [ ] Fotos que faltan en 15 fichas `[CREAR]`
 - [ ] Confirmar fechas y precios de 2027 `[ADAPTAR]`
+- [x] Logo del sobre de «Productos especiales»: emblema propio en español e inglés (`logo-productos-especiales`) `[CREAR]`
+- [x] Mega Sky Streak (China) integrada en «Megaevolución»: quedan 13 expansiones (`logo-productos-especiales`)
 
 ## Fase 2 — Backend y contenido (futuro)
 
