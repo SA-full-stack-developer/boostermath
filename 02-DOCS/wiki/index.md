@@ -248,7 +248,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [FTD: recorrido inestable de los 200 ms](ftd/inp-inestable.md) | La medida de filtrar y buscar con todo marcado pasa a `check:perf`, manual; la CI ya no la vigila |
 | [Progreso: recorrido inestable de los 200 ms](sdd/progress/inp-inestable.md) | Lista para integrar: caso de INP movido a `e2e/list-filters.perf.spec.ts` (proyecto `perf`); la CI ya no lo ejecuta |
 | [Progreso: foto de First Partners Serie 1](sdd/progress/foto-first-partners.md) | Lista para integrar: foto de la serie 1 sustituida; `npm run check` en verde según el FTD |
-| [Progreso: colecciones de expansiones](sdd/progress/coleccion-expansiones.md) | En curso: diseño cerrado, sin código |
+| [Progreso: colecciones de expansiones](sdd/progress/coleccion-expansiones.md) | Lista para integrar: T001–T009; panel de cierre sin bloqueantes y correcciones en `bf72185` |
 
 ## Estado
 
@@ -261,6 +261,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `fotos-catalogo`: 7 fotos nuevas en productos de cinco expansiones y sus marcas `noPhoto` retiradas; quedan 12 productos sin foto (9 de Flowing Fists, fuera del alcance, y 3 más); `npm run check` en verde según el FTD; integrado en `develop` (PR #94).
 - FTD `foto-first-partners`: la foto de la serie 1 de First Partners sustituida por una que muestra solo la caja de la serie 1; las series 2 y 3 ya mostraban solo la suya; `npm run check` en verde según el FTD; integrado en `develop` (PR #95).
 - FTD `inp-inestable`: el recorrido de INP de filtrar y buscar con todo marcado pasa a `e2e/list-filters.perf.spec.ts` (proyecto `perf`, manual con `npm run check:perf`); el proyecto `e2e` ya no lo ejecuta, así que la CI deja de vigilar el límite de 200 ms en esas vistas; comprobaciones en verde según el FTD; lista para integrar.
+- `coleccion-expansiones`: expansiones agrupadas por colección, con colecciones propias (ADR-092); `npm run check` en verde y panel de cierre sin bloqueantes (correcciones en `bf72185`); lista para integrar.
 - RSC Harness 5.1.8 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.

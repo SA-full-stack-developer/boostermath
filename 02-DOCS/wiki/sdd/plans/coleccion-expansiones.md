@@ -259,7 +259,7 @@ Subagentes: un `developer` y un revisor por tarea, 16 en total. T002 sale tier 2
 | T006 (hecha) |  | Sustituir «Serie» por «Colección» en `expansion-form`, con «Nueva colección» en una sola escritura (trozo 6) | `npm run check:fast` y `npm run check:i18n` en verde con tests de AC4b (con y sin logo, imagen no válida, cancelar, fallo de almacenamiento); `npm run build` en verde, 500 kB o menos | T005 | AC4, AC4b | 1 |
 | T007 (hecha) |  | Agrupar los selectores: `groups` en `select-field` y `search-select-field`, calculadora y copiar o mover (trozo 7) | `npm run check:fast` y `npm run check:i18n` en verde con tests de AC11: nombre accesible del grupo, flechas entre grupos, búsqueda sin grupos vacíos, valor inicial sin cambios | T006 | AC5, AC11 | 1 |
 | T008 (hecha) |  | Añadir recorridos, axe, comprobación del HTML publicado y capturas, y ajustar las pruebas que dependen del orden o de `v: 1` (trozo 8) | `npm run check:fast`, `npm run check:e2e`, `npm run check:a11y`, `npm run check:meta` y `npm run check:traceability` en verde; capturas y resultados en `verifications/` | T007 | AC1, AC2, AC4, AC4b, AC4c, AC5, AC6, AC8, AC10, AC11, AC12, AC13, AC14 | 1 |
-| T009 |  | Cierre (sin `developer`) | Filas anteriores hechas y `npm run check` en verde; panel de cierre pasado | T001-T008 | todos | — |
+| T009 (hecha) |  | Cierre (sin `developer`) | Filas anteriores hechas y `npm run check` en verde; panel de cierre pasado | T001-T008 | todos | — |
 
 Dependencias: el orden en serie es más estricto que §6 a propósito, porque se comparte carpeta y diccionarios.
 

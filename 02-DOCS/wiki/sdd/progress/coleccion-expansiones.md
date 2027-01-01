@@ -116,5 +116,15 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - Resultado: sin bloqueantes. Corregidos los cinco puntos que trajo.
 - Fallos corregidos (rojo y verde): al unir por nombre, la colección local sin logo toma el del archivo; cambiar de juego y volver al original recupera la colección de la expansión, así que no se envía cambio.
 - Pruebas que fijan lo que ya había, probadas con mutante: colección propia o ninguna en la página de expansión, mover de A a B al importar, `collections` mal formado, serie de más de 120 y juego en archivos de la app antigua, y reinicio del aviso en la ventana de colecciones.
-- Pendiente del usuario, sin tocar: una colección del archivo con el mismo id pisa nombre y logo.
+- Decisión del usuario (2027-01-01): una colección del archivo con el mismo id pisa nombre y logo («gana el archivo»), igual que expansiones y productos. No se cambia.
 - Controles: check:fast (1884 unitarios), check:i18n, build (inicial 496,21 kB) y check:e2e (1059) en verde. check:audit y check:traceability, no ejecutados en esta ronda.
+
+## Cierre (T009), 2027-01-01
+
+Estado: lista para integrar.
+
+- `npm run check` completo en verde sobre `e90b5c8` (e2e 1059, a11y 722, hydration 45, inicial 496,21 kB).
+- Panel de cierre: seguridad y corrección sin bloqueantes; pruebas pidió dos tests. Corregido en `bf72185`.
+- Ronda 2, un verificador sobre el delta: sin fallos.
+- Sobre `bf72185`: check:fast, check:i18n, build y check:e2e en verde. a11y, meta, hydration y traceability no se repitieron en local; los cubre la CI de la PR.
+- Observado una vez: 3 recorridos de `text-pages.spec.ts` fallaron en una pasada (página sin cargar) y no se repitió. Causa sin investigar.
