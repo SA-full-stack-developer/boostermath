@@ -17,7 +17,7 @@
     @if (expansion()) {
       <label class="expansion-form__game">
         <span>{{ 'catalog.edit.expansion.game' | translate }}</span>
-        <select [formField]="entry.gameId" (change)="entry.collectionId().value.set('')">
+        <select [formField]="entry.gameId" (change)="changeGame()">
           @for (game of games(); track game.id) {
             <option [value]="game.id">{{ game.name }}</option>
           }

@@ -110,3 +110,11 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - Los datos sembrados llevan `v: 2` en la biblioteca: con `v: 1` la conversión de «serie» descarta `collections`. No hubo que ajustar pruebas anteriores.
 - Los recorridos cubren código ya hecho: como RED se rompieron el orden de los grupos y el borrado (9 fallos) y antes la lista de ocho sobres.
 - Capturas en `verifications/coleccion-expansiones/` (`collections.capture.spec.ts`).
+
+## Panel de cierre (sobre e90b5c8)
+
+- Resultado: sin bloqueantes. Corregidos los cinco puntos que trajo.
+- Fallos corregidos (rojo y verde): al unir por nombre, la colección local sin logo toma el del archivo; cambiar de juego y volver al original recupera la colección de la expansión, así que no se envía cambio.
+- Pruebas que fijan lo que ya había, probadas con mutante: colección propia o ninguna en la página de expansión, mover de A a B al importar, `collections` mal formado, serie de más de 120 y juego en archivos de la app antigua, y reinicio del aviso en la ventana de colecciones.
+- Pendiente del usuario, sin tocar: una colección del archivo con el mismo id pisa nombre y logo.
+- Controles: check:fast (1884 unitarios), check:i18n, build (inicial 496,21 kB) y check:e2e (1059) en verde. check:audit y check:traceability, no ejecutados en esta ronda.

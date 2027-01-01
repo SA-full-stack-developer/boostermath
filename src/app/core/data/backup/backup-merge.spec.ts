@@ -579,6 +579,37 @@ describe('mergeBackup collections', () => {
     expect(libraryAfter(current, file).collections).toEqual([collection('a', 'Serie', LOGO)]);
   });
 
+  it('[coleccion-expansiones] AC10 moves the expansion to the collection of the file', () => {
+    const current = holding({
+      collections: [collection('a', 'Una')],
+      expansions: [{ ...INFO, collectionId: 'a' }],
+    });
+    const file = incoming({
+      collections: [collection('b', 'Otra')],
+      expansions: [{ ...INFO, collectionId: 'b' }],
+    });
+
+    expect(libraryAfter(current, file).expansions).toEqual([{ ...INFO, collectionId: 'b' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 gives the file logo to the local one with the same name', () => {
+    const current = holding({ collections: [collection('local', 'Serie')] });
+    const file = incoming({ collections: [collection('otra', ' SERIE ', LOGO)] });
+    const library = libraryAfter(current, file);
+
+    expect(library.collections).toEqual([collection('local', 'Serie', LOGO)]);
+    expect(libraryAfter(holding(library), file).collections).toEqual(library.collections);
+  });
+
+  it('[coleccion-expansiones] AC10 keeps the local logo of the one with the same name', () => {
+    const current = holding({ collections: [collection('local', 'Serie', LOGO)] });
+    const file = incoming({
+      collections: [collection('otra', 'Serie', 'https://img.test/otro.png')],
+    });
+
+    expect(libraryAfter(current, file).collections).toEqual([collection('local', 'Serie', LOGO)]);
+  });
+
   it('[coleccion-expansiones] AC10 uses the local one with the same name and another id', () => {
     const current = holding({ collections: [collection('local', 'Serie', LOGO)] });
     const file = incoming({

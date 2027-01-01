@@ -182,7 +182,7 @@ const joinCollections = (
     const match = same ? undefined : sameName(unclaimed, collection);
     if (!match) return [{ ...collection, logo: collection.logo || (same?.logo ?? '') }];
     targets.set(key, match.id);
-    return [];
+    return match.logo || !collection.logo ? [] : [{ ...match, logo: collection.logo }];
   });
   return {
     collections: upsert(local, added, keyOfCollection),

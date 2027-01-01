@@ -251,7 +251,7 @@ describe('ExpansionForm', () => {
     );
   });
 
-  it('[coleccion-expansiones] AC4 empties the choice when the game changes', async () => {
+  it('[coleccion-expansiones] AC4 empties the choice on another game and recovers it', async () => {
     const { editor, pickGame, choices, select, send } = await render({
       ...OWN,
       collectionId: 'mega',
@@ -260,10 +260,11 @@ describe('ExpansionForm', () => {
     expect(choices()).toEqual(['Sin colección', 'Core', 'Nueva colección']);
     expect(select('Colección').value).toBe('');
     await pickGame('pokemon');
+    expect(select('Colección').value).toBe('mega');
     await send();
     expect(editor.editExpansion).toHaveBeenCalledWith(
       'mine',
-      expect.objectContaining({ collectionId: '' }),
+      expect.not.objectContaining({ collectionId: expect.anything() }),
       undefined,
     );
   });

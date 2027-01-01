@@ -167,6 +167,18 @@ describe('CollectionsDialog', () => {
     expect(names()).toEqual(['Promos']);
   });
 
+  it('[coleccion-expansiones] AC6 forgets the failed save when another action opens', async () => {
+    const { press, element } = await render(['Promos']);
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    await press('Borrar Promos');
+    await press('Borrar');
+    await press('Cancelar');
+    await press('Borrar Promos');
+    expect(element.textContent).not.toContain('No se ha podido guardar');
+  });
+
   it('[coleccion-expansiones] AC4c keeps the focus inside the window on each change', async () => {
     const { press, write, save, button, input } = await render(['Promos']);
     expect(document.activeElement).toBe(button('Editar Promos'));

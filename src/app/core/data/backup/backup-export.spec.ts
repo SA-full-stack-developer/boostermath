@@ -359,4 +359,34 @@ describe('export collections', () => {
     expect(library.collections).toEqual([collectionOf('otra', 'Otra')]);
     expect(library.expansions).toMatchObject([{ collectionId: 'otra' }]);
   });
+
+  const oldFileOf = (...series: [game: string, serie: string][]) =>
+    JSON.stringify({
+      all: true,
+      exps: series.map(([game, serie], index) => ({
+        id: `vieja-${index}`,
+        csv: '',
+        game,
+        name: 'Vieja',
+        serie,
+      })),
+    });
+
+  it('[coleccion-expansiones] AC9 keeps the whole series of an old app file when it is too long', () => {
+    const long = 'x'.repeat(130);
+    const library = valueOf(imported(oldFileOf(['pokemon', long])).library);
+
+    expect(library.collections.map(({ name }) => name)).toEqual(['x'.repeat(120)]);
+    expect(library.expansions).toMatchObject([{ series: long }]);
+  });
+
+  it('[coleccion-expansiones] AC9 names each collection of an old app file after its own game', () => {
+    const text = oldFileOf(['pokemon', 'Antigua'], ['magic', 'ANTIGUA']);
+    const library = valueOf(imported(text).library);
+
+    expect(library.collections).toEqual([
+      collectionOf('antigua', 'Antigua'),
+      { ...collectionOf('antigua', 'ANTIGUA'), gameId: 'magic' },
+    ]);
+  });
 });

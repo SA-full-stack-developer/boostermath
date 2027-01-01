@@ -118,6 +118,12 @@ export class ExpansionForm {
     );
   });
 
+  protected changeGame() {
+    const expansion = this.expansion();
+    const isOriginal = this.entry.gameId().value() === expansion?.gameId;
+    this.entry.collectionId().value.set(isOriginal ? (expansion.collectionId ?? '') : '');
+  }
+
   protected async save(event: Event) {
     const expansion = this.expansion();
     const { collectionId, newCollection, ...entry } = this.model();

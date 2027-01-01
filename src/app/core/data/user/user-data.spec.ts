@@ -54,6 +54,17 @@ describe('LIBRARY', () => {
     expect(decode(LIBRARY, stored(1, data))).toEqual({ status: 'damaged' });
   });
 
+  it('is damaged when a collection is malformed', () => {
+    const collection = { id: 'a', gameId: 'pokemon', name: 'A', logo: '' };
+    const withCollections = (collections: unknown) =>
+      decode(LIBRARY, stored(2, { ...V1, collections })).status;
+
+    expect(withCollections([collection])).toBe('valid');
+    expect(withCollections([{ ...collection, logo: undefined }])).toBe('damaged');
+    expect(withCollections([{ ...collection, name: 1 }])).toBe('damaged');
+    expect(withCollections({})).toBe('damaged');
+  });
+
   it('is damaged in version 2 without collections and newer in version 3', () => {
     expect(decode(LIBRARY, stored(2, V1))).toEqual({ status: 'damaged' });
     expect(decode(LIBRARY, stored(3, V1))).toEqual({ status: 'newer' });
