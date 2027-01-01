@@ -74,7 +74,12 @@ describe('optionGroups', () => {
 
   it('has no title when no expansion has a collection', () => {
     const loose = { ...game, expansions: [item('b')] };
-    expect(optionGroups(loose, 'Others', 'Game')).toEqual([{ label: '', options: ['b'] }]);
+    expect(optionGroups(loose, 'Others')).toEqual([{ label: '', options: ['b'] }]);
+  });
+
+  it('[coleccion-expansiones] AC11 titles a game without collections with its own name', () => {
+    const loose = { ...game, expansions: [item('b')] };
+    expect(optionGroups(loose, 'Others', 'Game')).toEqual([{ label: 'Game', options: ['b'] }]);
   });
 });
 

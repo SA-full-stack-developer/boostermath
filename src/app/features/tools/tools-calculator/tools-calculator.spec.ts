@@ -9,15 +9,25 @@ import { provideTestTranslate } from '@testing/translate';
 import { firstValueFrom, of } from 'rxjs';
 import { ToolsCalculator } from './tools-calculator';
 
-const released = (id: string, date: string, collectionId?: string) => ({
+const released = (id: string, date: string, collectionId?: string, gameId = 'pokemon') => ({
   ...(readExpansion(
     { id, name: id, csv: '', finds: [], rel: [['Europa', date]] },
-    'pokemon',
+    gameId,
   ) as CatalogExpansion),
   collectionId,
 });
 const CATALOG = {
-  ...catalogOf([released('loose', '2026-01-01'), released('mega', '2025-01-01', 'mega')]),
+  ...catalogOf(
+    [
+      released('loose', '2026-01-01'),
+      released('mega', '2025-01-01', 'mega'),
+      released('lorcana-one', '2024-01-01', undefined, 'lorcana'),
+    ],
+    [
+      { id: 'pokemon', name: 'Pokémon', icon: '', image: '' },
+      { id: 'lorcana', name: 'Lorcana', icon: '', image: '' },
+    ],
+  ),
   collections: [{ id: 'mega', gameId: 'pokemon', name: 'Megaevolución', logo: '' }],
 };
 
@@ -50,6 +60,7 @@ describe('ToolsCalculator', () => {
     expect(groups).toEqual([
       ['Pokémon · Megaevolución', 'Pokémon · mega'],
       ['Pokémon · Otras expansiones', 'Pokémon · loose'],
+      ['Lorcana', 'Lorcana · lorcana-one'],
     ]);
   });
 });

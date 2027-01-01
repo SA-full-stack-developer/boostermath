@@ -98,6 +98,24 @@ describe('SearchSelectField', () => {
     expect(value()).toBe('a');
   });
 
+  it('[coleccion-expansiones] AC11 moves in the visible order when the groups reorder the options', async () => {
+    const { fixture, search, options, texts, value, open, press, settle } = await renderGrouped();
+    fixture.componentInstance.groups.set([
+      { label: 'Primera', options: ['c'] },
+      { label: 'Segunda', options: ['a', 'b'] },
+    ]);
+    await settle();
+    await open();
+    expect(texts()).toEqual(['c', 'Megaevolución', 'Fuegos']);
+    expect(search().getAttribute('aria-activedescendant')).toBe(options()[2].id);
+    await press('ArrowUp');
+    await press('ArrowUp');
+    expect(search().getAttribute('aria-activedescendant')).toBe(options()[0].id);
+    await press('ArrowDown');
+    await press('Enter');
+    expect(value()).toBe('a');
+  });
+
   it('opens on the search box with every option and closes again', async () => {
     const { trigger, search, texts, open } = await render();
     expect(trigger.textContent).toContain('Fuegos');

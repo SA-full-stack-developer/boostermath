@@ -32,7 +32,7 @@ export const optionGroups = (game: Grouped<Item>, otherLabel: string, prefix = '
   return groups.map(({ collection, expansions }) => {
     const name = collection?.name ?? otherLabel;
     return {
-      label: hasTitles ? [prefix, name].filter(Boolean).join(' · ') : '',
+      label: hasTitles ? [prefix, name].filter(Boolean).join(' · ') : prefix,
       options: expansions.map(({ id }) => id),
     };
   });
