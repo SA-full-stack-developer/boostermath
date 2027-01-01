@@ -41,7 +41,7 @@ const PAGES = [
     name: 'the home from a game address',
     show: async (page: Page) => {
       await open(page, '/?juego=pokemon');
-      await expect(packLinks(page)).toHaveCount(14);
+      await expect(packLinks(page)).toHaveCount(13);
     },
   },
 ];

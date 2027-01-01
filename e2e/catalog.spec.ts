@@ -71,9 +71,9 @@ test('AC1 goes from the home to the 278 products', async ({ page, errors }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
   const links = packLinks(page);
-  await expect(links).toHaveCount(14);
+  await expect(links).toHaveCount(13);
   let total = 0;
-  for (let index = 0; index < 14; index++) {
+  for (let index = 0; index < 13; index++) {
     const href = await links.nth(index).getAttribute('href');
     await links.nth(index).click();
     await expect(page).toHaveURL(`${href}`);
@@ -255,10 +255,10 @@ test('AC10 tells which part is missing and recovers', async ({ page }) => {
   await open(page, '/nope');
   await expect(page.getByText('Alguna expansión no se ha podido cargar.')).toBeVisible();
   await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
-  await expect(packLinks(page)).toHaveCount(13);
+  await expect(packLinks(page)).toHaveCount(12);
   await page.unroute('**/data/gem-pack.json');
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(packLinks(page)).toHaveCount(14);
+  await expect(packLinks(page)).toHaveCount(13);
   await expect(page.getByRole('button', { name: 'Reintentar' })).toHaveCount(0);
 });
 

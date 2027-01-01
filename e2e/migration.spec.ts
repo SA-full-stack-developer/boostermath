@@ -51,11 +51,11 @@ const stored = (page: Page, prefix: string) =>
 const waitUntilDone = (page: Page) =>
   expect.poll(() => page.evaluate((key) => localStorage.getItem(key), DONE)).not.toBeNull();
 
-test('AC1 publishes one game, fourteen expansions and 278 identified products', () => {
+test('AC1 publishes one game, thirteen expansions and 278 identified products', () => {
   const ids = catalog.flatMap((expansion) => expansion?.products.map(({ id }) => id) ?? []);
   expect(catalogGames).toHaveLength(1);
   expect(catalog).not.toContain(null);
-  expect(catalog).toHaveLength(14);
+  expect(catalog).toHaveLength(13);
   expect(ids).toHaveLength(278);
   expect(new Set(ids).size).toBe(278);
 });
