@@ -29,6 +29,7 @@ const info = (id: string, gameId: string): ExpansionInfo => ({
 });
 const CATALOG: CatalogSource = {
   games: [game('pokemon')],
+  collections: [],
   expansions: [info('base', 'pokemon')],
 };
 const library = (change: Partial<Library> = {}) => ({ ...LIBRARY.initial, ...change });
@@ -263,6 +264,54 @@ describe('library-edit', () => {
     it('AC8 does not delete a catalog expansion', () => {
       const start = library();
       expect(deleteExpansion(start, CATALOG, 'base')).toBe(start);
+    });
+  });
+
+  describe('collections of the expansions', () => {
+    const collection = (id: string, gameId: string) => ({ id, gameId, name: id, logo: '' });
+    const catalog = { ...CATALOG, collections: [collection('published', 'pokemon')] };
+    const before = library({
+      games: [game('own'), game('two')],
+      collections: [collection('a', 'own'), collection('b', 'two')],
+      expansions: [{ ...info('x', 'own'), collectionId: 'a' }],
+    });
+    const edited = (change: { gameId?: string; collectionId?: string }) => {
+      const current = { name: 'X', series: 'S', logo: '', releases: [], ...change };
+      return editExpansion(before, catalog, 'x', current).expansions[0];
+    };
+
+    it('[coleccion-expansiones] AC6 deletes the collections of a deleted own game', () => {
+      expect(deleteGame(before, catalog, 'own').library.collections).toEqual([
+        collection('b', 'two'),
+      ]);
+    });
+
+    it('creates an expansion in a collection', () => {
+      const fields = { name: 'N', logo: '', collectionId: 'a' };
+      const { library: next } = createExpansion(before, catalog, 'own', fields);
+      expect(next.expansions.at(-1)?.collectionId).toBe('a');
+      const loose = createExpansion(before, catalog, 'own', { ...fields, collectionId: '' });
+      expect(loose.library.expansions.at(-1)).not.toHaveProperty('collectionId');
+    });
+
+    it('keeps, changes or removes the collection of an edited expansion', () => {
+      expect(edited({}).collectionId).toBe('a');
+      expect(edited({ collectionId: 'c' }).collectionId).toBe('c');
+      expect(edited({ collectionId: '' })).not.toHaveProperty('collectionId');
+    });
+
+    it('drops the collection on a change of game unless it is one of the new game', () => {
+      expect(edited({ gameId: 'two' })).not.toHaveProperty('collectionId');
+      const namesake = { ...before, collections: [...before.collections, collection('a', 'two')] };
+      const moved = { name: 'X', series: '', logo: '', releases: [], gameId: 'two' };
+      expect(editExpansion(namesake, catalog, 'x', moved).expansions[0]).not.toHaveProperty(
+        'collectionId',
+      );
+      expect(edited({ gameId: 'two', collectionId: 'a' })).not.toHaveProperty('collectionId');
+      expect(edited({ gameId: 'two', collectionId: 'b' }).collectionId).toBe('b');
+      expect(edited({ gameId: 'pokemon', collectionId: 'published' }).collectionId).toBe(
+        'published',
+      );
     });
   });
 });

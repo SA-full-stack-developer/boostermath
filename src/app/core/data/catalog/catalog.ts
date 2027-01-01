@@ -47,7 +47,7 @@ export const isInfo = isObjectOf(
     max: isNumber,
     rates: isRecordOf(isNumber),
   },
-  {},
+  { collectionId: isString },
 );
 export type ExpansionInfo = Guarded<typeof isInfo>;
 
@@ -55,7 +55,6 @@ export interface CatalogExpansion extends ExpansionInfo {
   revision: number;
   ratesNote: string;
   ratesNoteEn?: string;
-  collectionId?: string;
   logoEn?: string;
   updated?: string;
   formerLogo?: string;
@@ -179,8 +178,8 @@ export const readGames = (raw: unknown) =>
           id: collection.id,
           gameId: id,
           name: collection.name,
-          logo: safeImage(collection.logo ?? ''),
-          logoEn: safeImage(collection.logoEn ?? ''),
+          logo: safeImage(collection.logo),
+          logoEn: safeImage(collection.logoEn),
         })),
         files: expansions.map((file) => ({
           file,

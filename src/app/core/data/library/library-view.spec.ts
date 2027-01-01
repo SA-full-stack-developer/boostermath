@@ -146,4 +146,57 @@ describe('viewGames', () => {
     const empty = { games: [], collections: [], expansions: [] };
     expect(view({ expansions: [info('lost', 'gone')] }, empty)).toEqual([]);
   });
+
+  describe('own collections', () => {
+    const own = (id: string, name: string, gameId = 'g') => ({ id, gameId, name, logo: '' });
+    const assigned = (id: string, collectionId: string) => ({ ...info(id, 'g'), collectionId });
+    const first = (change: Partial<Library>) => {
+      const [{ collections, expansions }] = view(change);
+      return {
+        collections: collections.map(({ id, isOwn }) => [id, isOwn]),
+        assigned: Object.fromEntries(expansions.map(({ id, collectionId }) => [id, collectionId])),
+      };
+    };
+
+    it('[coleccion-expansiones] AC9 adds them after those of the catalog, also the empty ones', () => {
+      expect(
+        first({
+          collections: [own('mine', 'Mine'), own('other', 'Other', 'h')],
+          expansions: [assigned('x', 'mine')],
+        }),
+      ).toMatchObject({
+        collections: [
+          ['c', false],
+          ['mine', true],
+        ],
+        assigned: { x: 'mine' },
+      });
+    });
+
+    it.each([
+      ['name', own('mine', ' c ')],
+      ['id', own('c', 'Other name')],
+    ])(
+      '[coleccion-expansiones] AC9 shows the one of the catalog instead of one with the same %s',
+      (_, collection) => {
+        expect(
+          first({ collections: [collection], expansions: [assigned('x', collection.id)] }),
+        ).toMatchObject({ collections: [['c', false]], assigned: { x: 'c' } });
+      },
+    );
+
+    it('leaves without collection an expansion of one that does not exist', () => {
+      expect(
+        first({
+          collections: [own('other', 'Other', 'h')],
+          expansions: [assigned('x', 'gone'), assigned('y', 'other')],
+        }).assigned,
+      ).toMatchObject({ x: undefined, y: undefined });
+    });
+
+    it('does not carry the collection of a missing game to the first one', () => {
+      const expansions = [{ ...info('x', 'gone'), collectionId: 'c' }];
+      expect(first({ expansions }).assigned).toMatchObject({ x: undefined });
+    });
+  });
 });

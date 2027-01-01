@@ -12,3 +12,10 @@ export const nameKey = (name: string) =>
     ?.join('-') ?? '';
 
 export const matchName = (name: string) => name.trim().toLocaleLowerCase();
+
+export const uniqueId = (name: string, fallback: string, taken: ReadonlySet<string>) => {
+  const base = nameKey(name) || fallback;
+  let id = base;
+  for (let suffix = 2; taken.has(id) || RESERVED_KEYS.has(id); suffix++) id = `${base}-${suffix}`;
+  return id;
+};

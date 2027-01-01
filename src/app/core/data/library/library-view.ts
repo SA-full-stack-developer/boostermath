@@ -1,6 +1,7 @@
 import { isDay } from '@core/utils/day';
 import { CatalogExpansion, ExpansionInfo } from '@core/data/catalog/catalog';
 import { Library } from '@core/data/user/user-data';
+import { matchName } from '@core/utils/name-key';
 
 interface Catalog {
   games: Library['games'];
@@ -63,6 +64,19 @@ export const viewExpansions = ({ expansions }: Pick<Catalog, 'expansions'>, libr
   ].sort((one, other) => releaseDay(other).localeCompare(releaseDay(one)));
 };
 
+const collectionsOf = (published: CatalogCollection[], own: CatalogCollection[]) => {
+  const shownAs = new Map(published.map(({ id }) => [id, id]));
+  const collections = published.map((collection) => ({ ...collection, isOwn: false }));
+  for (const collection of own) {
+    const shadow = published.find(
+      ({ id, name }) => id === collection.id || matchName(name) === matchName(collection.name),
+    );
+    shownAs.set(collection.id, shadow?.id ?? collection.id);
+    if (!shadow) collections.push({ ...collection, isOwn: true });
+  }
+  return { collections, shownAs };
+};
+
 export const viewGames = (
   catalog: Catalog & { collections: CatalogCollection[] },
   library: Library,
@@ -79,13 +93,21 @@ export const viewGames = (
   const expansions = viewExpansions(catalog, library).map((expansion) =>
     visible.has(expansion.gameId) || hidden.has(expansion.gameId)
       ? expansion
-      : { ...expansion, gameId: games.at(0)?.id ?? '' },
+      : { ...expansion, gameId: games.at(0)?.id ?? '', collectionId: undefined },
   );
-  return games.map((game) => ({
-    ...game,
-    collections: catalog.collections
-      .filter(({ gameId }) => gameId === game.id)
-      .map((collection) => ({ ...collection, isOwn: false })),
-    expansions: expansions.filter(({ gameId }) => gameId === game.id),
-  }));
+  return games.map((game) => {
+    const ofGame = ({ gameId }: { gameId: string }) => gameId === game.id;
+    const { collections, shownAs } = collectionsOf(
+      catalog.collections.filter(ofGame),
+      library.collections.filter(ofGame),
+    );
+    return {
+      ...game,
+      collections,
+      expansions: expansions.filter(ofGame).map((expansion) => ({
+        ...expansion,
+        collectionId: shownAs.get(expansion.collectionId ?? ''),
+      })),
+    };
+  });
 };

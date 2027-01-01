@@ -25,11 +25,16 @@ describe('readGames', () => {
 
   it('tells which collection each expansion file belongs to', () => {
     const [{ files, collections }] = read([
-      { ...group('c', 'a.json'), logo: 'assets/logo.webp', logoEn: 'javascript:x' },
+      { ...group('c', 'a.json'), logo: 'javascript:x', logoEn: 'javascript:x' },
+      { ...group('d', 'b.json'), logo: 'assets/logo.webp' },
     ]) ?? [{ files: [], collections: [] }];
-    expect(files).toEqual([{ file: 'a.json', collectionId: 'c' }, { file: 'b.json' }]);
+    expect(files).toEqual([
+      { file: 'a.json', collectionId: 'c' },
+      { file: 'b.json', collectionId: 'd' },
+    ]);
     expect(collections).toEqual([
-      { id: 'c', gameId: 'g', name: 'c', logo: 'assets/logo.webp', logoEn: '' },
+      { id: 'c', gameId: 'g', name: 'c', logo: '', logoEn: '' },
+      { id: 'd', gameId: 'g', name: 'd', logo: 'assets/logo.webp', logoEn: '' },
     ]);
   });
 

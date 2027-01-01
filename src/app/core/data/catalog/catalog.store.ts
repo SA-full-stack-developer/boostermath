@@ -21,6 +21,7 @@ export class CatalogStore {
   readonly source = computed(() => ({
     games: this._catalog()?.games ?? [],
     expansions: this._catalog()?.expansions ?? [],
+    collections: this._catalog()?.collections ?? [],
   }));
   readonly dataUpdated = computed(() =>
     latestUpdate(this.source().expansions.map(({ updated = '' }) => updated)),

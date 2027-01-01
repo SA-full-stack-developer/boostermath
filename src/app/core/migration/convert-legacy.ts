@@ -1,6 +1,7 @@
 import { CatalogExpansion, readInfo, readReleases } from '@core/data/catalog/catalog';
 import { DEFAULT_ENTRY_COLOR } from '@core/data/lists/entry-color';
 import { findingKey, readFinding } from '@core/data/finding/finding';
+import { seriesToCollections } from '@core/data/library/series-to-collections';
 import { ProductFields, changedFields, parseProducts } from '@core/data/product/product';
 import { ExpansionData, ProductData } from '@core/data/user/user-data';
 import { nameKey } from '@core/utils/name-key';
@@ -234,7 +235,7 @@ const toLibrary = ({ meta }: Legacy, expansions: ReturnType<typeof readInfo>[]) 
     Object.entries(meta.gameOv ?? {}).map(([id, game]) => [id, readGame(game)]),
   ),
   hiddenGames: meta.hiddenGames ?? [],
-  expansions,
+  ...seriesToCollections({ collections: [], expansions }),
   expansionEdits: Object.fromEntries(
     Object.entries(meta.expOv ?? {}).map(([id, { name, serie, logo, rel }]) => [
       id,

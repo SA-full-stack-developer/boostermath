@@ -15,7 +15,7 @@ import { TextField } from '@shared/ui/form/text-field/text-field';
 import { CatalogEditor } from '../../shared/catalog-editor';
 import { imageRules, nameRules, releaseRules } from '../../shared/catalog-edit.types';
 
-type Entry = Required<ExpansionFields>;
+type Entry = Required<Omit<ExpansionFields, 'collectionId'>>;
 type Release = Entry['releases'][number];
 type Editing = Omit<Entry, 'releases'> & { id: string; releases: readonly Release[] };
 
