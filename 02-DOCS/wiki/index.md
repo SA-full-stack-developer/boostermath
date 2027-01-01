@@ -253,7 +253,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: foto de First Partners Serie 1](sdd/progress/foto-first-partners.md) | Lista para integrar: foto de la serie 1 sustituida; `npm run check` en verde según el FTD |
 | [Progreso: colecciones de expansiones](sdd/progress/coleccion-expansiones.md) | Lista para integrar: T001–T009; panel de cierre sin bloqueantes y correcciones en `bf72185` |
 | [FTD: logo del sobre de Productos especiales](ftd/logo-productos-especiales.md) | Emblema propio en español e inglés, lata apilable renombrada y Mega Sky Streak integrada en Megaevolución |
-| [Progreso: logo del sobre de Productos especiales](sdd/progress/logo-productos-especiales.md) | Lista para integrar: logo en español e inglés, lata apilable renombrada y 13 expansiones |
+| [Progreso: logo del sobre de Productos especiales](sdd/progress/logo-productos-especiales.md) | Integrada (PR #101): logo en español e inglés, lata apilable renombrada y 13 expansiones |
 
 ## Estado
 
@@ -268,7 +268,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `inp-inestable`: el recorrido de INP de filtrar y buscar con todo marcado pasa a `e2e/list-filters.perf.spec.ts` (proyecto `perf`, manual con `npm run check:perf`); el proyecto `e2e` ya no lo ejecuta, así que la CI deja de vigilar el límite de 200 ms en esas vistas; comprobaciones en verde según el FTD; lista para integrar.
 - `coleccion-expansiones`: expansiones agrupadas por colección, con colecciones propias (ADR-092); `npm run check` en verde y panel de cierre sin bloqueantes (correcciones en `bf72185`); lista para integrar.
 - FTD `completar-catalogo`: 25 productos nuevos para el calendario, 4 expansiones (`productos-especiales`, `mega-sky-streak`, `mega-parade` y `ex-star`), la colección «ex★» y la copia v17 convertida; `npm run check` en verde según el FTD; ADR-093 aceptada; integrada (PR #99).
-- FTD `logo-productos-especiales`: emblema propio del sobre de «Productos especiales» en español e inglés, lata apilable renombrada a «Latas apilables Mega Evolución» y `mega-sky-streak` integrada en «Megaevolución» (13 expansiones, 278 productos; ADR-093 enmendada); `npm run check` completo en 0; lista para integrar.
+- FTD `logo-productos-especiales`: emblema propio del sobre de «Productos especiales» en español e inglés, lata apilable renombrada a «Latas apilables Mega Evolución» y `mega-sky-streak` integrada en «Megaevolución» (13 expansiones, 278 productos; ADR-093 enmendada); `npm run check` completo en 0; integrada (PR #101).
 - RSC Harness 5.1.8 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.
