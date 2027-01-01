@@ -36,20 +36,29 @@
         [id]="name() + '-options'"
         [attr.aria-labelledby]="name() + '-label'"
       >
-        @for (option of matches(); track option) {
-          <li role="presentation">
-            <button
-              type="button"
-              role="option"
-              tabindex="-1"
-              class="search-select-field__option"
-              [class.search-select-field__option--active]="$index === active()"
-              [id]="name() + '-option-' + $index"
-              [attr.aria-selected]="option === value()"
-              (click)="pick(option)"
-            >
-              {{ text(option) }}
-            </button>
+        @for (section of sections(); track section.options[0]) {
+          <li
+            [attr.role]="section.label ? 'group' : 'presentation'"
+            [attr.aria-label]="section.label || null"
+          >
+            @if (section.label) {
+              <span class="search-select-field__group" aria-hidden="true">{{ section.label }}</span>
+            }
+            @for (option of section.options; track option) {
+              @let index = matches().indexOf(option);
+              <button
+                type="button"
+                role="option"
+                tabindex="-1"
+                class="search-select-field__option"
+                [class.search-select-field__option--active]="index === active()"
+                [id]="name() + '-option-' + index"
+                [attr.aria-selected]="option === value()"
+                (click)="pick(option)"
+              >
+                {{ text(option) }}
+              </button>
+            }
           </li>
         }
       </ul>

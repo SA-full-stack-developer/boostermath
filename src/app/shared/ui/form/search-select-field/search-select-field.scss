@@ -58,6 +58,14 @@
   overflow-y: auto;
 }
 
+.search-select-field__group {
+  @include mixins.muted-small;
+
+  display: block;
+  padding: var(--space-small) var(--space-small) 0;
+  font-weight: var(--font-weight-bold);
+}
+
 .search-select-field__option {
   @include mixins.menu-option;
 

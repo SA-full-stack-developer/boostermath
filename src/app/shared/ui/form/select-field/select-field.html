@@ -14,11 +14,22 @@
     @if (emptyLabel()) {
       <option value="" [selected]="!value()">{{ emptyLabel() }}</option>
     }
-    @for (choice of choices(); track choice) {
-      <option [value]="choice" [selected]="choice === value()">
-        {{ labels()[choice] ?? choice }}
-      </option>
+    @for (section of sections(); track section.options[0]) {
+      @if (section.label) {
+        <optgroup [label]="section.label">
+          <ng-container *ngTemplateOutlet="choices; context: { $implicit: section.options }" />
+        </optgroup>
+      } @else {
+        <ng-container *ngTemplateOutlet="choices; context: { $implicit: section.options }" />
+      }
     }
   </select>
 </label>
+<ng-template #choices let-options>
+  @for (choice of options; track choice) {
+    <option [value]="choice" [selected]="choice === value()">
+      {{ labels()[choice] ?? choice }}
+    </option>
+  }
+</ng-template>
 <app-field-error [errorId]="errorId()" [messages]="messages()" />
