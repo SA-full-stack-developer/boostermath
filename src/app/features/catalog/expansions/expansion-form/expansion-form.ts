@@ -113,10 +113,8 @@ export class ExpansionForm {
     nameRules(path.name);
     imageRules(path.logo, () => this.expansion()?.logo ?? '');
     applyEach(path.releases, releaseRules);
-    applyWhen(
-      path.newCollection,
-      () => this.isNewCollection(),
-      (collection) => collectionRules(collection, this._taken, () => ''),
+    applyWhen(path.newCollection, this.isNewCollection, (collection) =>
+      collectionRules(collection, this._taken, () => ''),
     );
   });
 
