@@ -6,7 +6,7 @@ tags:
 estado: aprobada
 requiere_aprobacion: false
 aprobada: 2026-12-07
-actualizado: 2026-12-11
+actualizado: 2027-01-01
 ---
 
 # Constitución del proyecto — BoosterMath
@@ -95,11 +95,11 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 
 ## Artículo 9 — Git y entrega
 
-1. `develop` contiene la nueva app Angular; `main` conserva la web actual hasta el corte final.
+1. `develop` es la rama de integración y prueba; `main` es producción. Integrar en `main` publica la web. Hasta el primer corte, `main` conserva la web antigua.
 2. La app antigua se conserva en `old/` dentro de `develop` como referencia. `old/` queda **fuera de la build**, no se publica y no se incluye en lint ni tests.
 3. Commits pequeños con mensaje en el formato acordado.
 4. Despliegue a GitHub Pages mediante Actions a `gh-pages`.
-5. No se hace merge a `main` sin paridad verificada y aprobación.
+5. `main` solo cambia mediante una PR desde `develop`, que integra el usuario. La primera exige paridad verificada y aprobada.
 
 ## Artículo 10 — Documentación y SDD
 
@@ -163,3 +163,4 @@ BoosterMath ayuda a decidir si un producto TCG está caro o barato calculando su
 | 2026-12-09 | 1.4 | ADR-042: pirámide de tests ligera (art. 7) |
 | 2026-12-10 | 1.5 | Política de modelos en `config.yaml` (art. 11.3-11.4), lectura por artículo (art. 10.6) y reglas de sesión, fases y verificación (arts. 11.8-11.9) |
 | 2026-12-11 | 1.6 | ADR-056: la repetición de código se comprueba con `check:dup` (art. 4.7) |
+| 2027-01-01 | 1.7 | ADR-094: `develop` integra, `main` es producción y publica al integrar (arts. 9.1 y 9.5) |

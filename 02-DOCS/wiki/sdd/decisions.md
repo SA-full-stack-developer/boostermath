@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2026-12-31
+actualizado: 2027-01-01
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -106,10 +106,12 @@ actualizado: 2026-12-31
 | ADR-086 | Las expansiones del catálogo no se editan y las fechas de salida son opcionales | aprobada |
 | ADR-087 | Los controles compactos piden 24 px de objetivo táctil, no 44 | aprobada |
 | ADR-088 | Service worker oficial, con red primero para páginas y datos | aprobada |
-| ADR-089 | Publicar con una etiqueta `v*` a `gh-pages` | aprobada |
+| ADR-089 | Publicar con una etiqueta `v*` a `gh-pages` | sustituida por ADR-094 |
 | ADR-090 | Pasos de instalación con carga diferida y sin aviso de error | aprobada |
 | ADR-091 | Bajas y movimientos de identificadores del catálogo | propuesta |
 | ADR-092 | Colecciones como entidad propia y conversión de «serie» | aceptada |
+| ADR-093 | Ficha para todo producto del calendario | aceptada |
+| ADR-094 | Publicar al integrar en `main`; `develop` integra | aprobada |
 
 ---
 
@@ -1556,7 +1558,7 @@ actualizado: 2026-12-31
 
 ## ADR-089 — Publicar con una etiqueta `v*` a `gh-pages`
 
-**Estado:** aprobada por el usuario (2026-12-30). Completa ADR-014.
+**Estado:** sustituida por ADR-094 (2027-01-01). Completa ADR-014.
 
 **Contexto:** El usuario publica siempre a mano. El botón manual de GitHub Actions exige tener el flujo en la rama por defecto, que es `main` y no se toca.
 
@@ -1625,3 +1627,21 @@ actualizado: 2026-12-31
 **Enmienda (2027-01-01, `logo-productos-especiales`):** `mega-sky-streak` deja de ser una expansión. Es la edición en chino simplificado, sobre todo, de «Megaevolución», y sus 8 productos pasan a esa expansión, en una sección propia. Quedan 13 expansiones y los mismos 278 productos. La fecha de China no se añade a `rel`: la importación de una copia antigua la tomaría por un cambio del usuario y pisaría las fechas del catálogo.
 
 **Alternativas:** Meter los productos mixtos en la expansión más cercana: menos expansiones, pero el catálogo diría algo falso. Esperar a que todo esté confirmado: el usuario pidió completar ahora.
+
+## ADR-094 — Publicar al integrar en `main`; `develop` integra
+
+**Estado:** aprobada por el usuario (2027-01-01). Sustituye a ADR-089 y cierra ADR-003 con el primer corte. ADR-014 sigue vigente.
+
+**Contexto:** La aplicación nueva está completa en `develop` y la web pública sigue siendo la antigua, en la raíz de `main`. El usuario quiere que `main` sea producción y que integrar en ella publique sin más pasos. ADR-089 publica con una etiqueta y deja `main` fuera.
+
+**Decisión:**
+- Las features van por PR a `develop`. Un paquete listo va por PR de `develop` a `main`, que abre el agente solo si se le pide e integra siempre el usuario.
+- Un push a `main` lanza `Publish`: `npm run check:release` y, solo si pasa, `gh-pages` y la petición a Pages.
+- La etiqueta `v*` se conserva para crear `gh-pages` en el primer corte y se retira después, en una segunda PR. Mientras exista, solo publica commits de `develop`.
+- Las PR a `main` pasan las mismas comprobaciones que las de `develop` y se integran con commit de merge, sin *squash* ni *rebase*.
+- Volver atrás y las urgencias van por `develop` y de ahí a `main`.
+- El primer corte exige `check:perf` en verde y paridad aprobada, y cambia el origen de Pages antes de integrar en `main`.
+
+**Consecuencias:** `main` refleja producción. Una urgencia tarda lo que tarden dos PR y la publicación. Tras el corte, devolver el origen de Pages a `main` deja de servir. Que la PR a `main` venga de `develop` es una regla escrita, no una comprobación. Cambia el art. 9 de la constitución.
+
+**Alternativas:** Seguir con la etiqueta: deja `main` con la web antigua y un paso manual por versión. Un flujo aparte para `main`: duplica pasos y permite publicar dos veces a la vez. Retirar la etiqueta ya: habría que integrar en `main` antes de que exista `gh-pages`, con la web caída. Guardar la build en `main`: mezcla código y salida.
