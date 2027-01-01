@@ -1,4 +1,6 @@
 import { CatalogExpansion } from '@core/data/catalog/catalog';
+import { collectionKey, retarget, sameName } from '@core/data/library/collection-match';
+import { seriesToCollections } from '@core/data/library/series-to-collections';
 import { createProduct } from '@core/data/product/product-edit';
 import { RATES } from '@core/data/rates/rates';
 import {
@@ -162,19 +164,68 @@ const mergeData = (
   return { data, added: added.length };
 };
 
-const mergeLibrary = (local: Library, file: Incoming, expansionIds: Set<string>) => ({
-  ...local,
-  games: upsert(local.games, file.games, idOf),
-  gameEdits: { ...local.gameEdits, ...file.gameEdits },
-  hiddenGames: union(local.hiddenGames, file.hiddenGames),
-  expansions: upsert(local.expansions, file.expansions, idOf),
-  expansionEdits: {
-    ...Object.fromEntries(
-      Object.entries(local.expansionEdits).filter(([id]) => !expansionIds.has(id)),
-    ),
-    ...file.expansionEdits,
-  },
-});
+const keyOfCollection = ({ gameId, id }: Library['collections'][number]) =>
+  collectionKey(gameId, id);
+
+const joinCollections = (
+  local: Library['collections'],
+  file: Library['collections'],
+  expansions: Incoming['expansions'],
+) => {
+  const known = new Map(local.map((collection) => [keyOfCollection(collection), collection]));
+  const written = new Set(file.map(keyOfCollection));
+  const unclaimed = local.filter((collection) => !written.has(keyOfCollection(collection)));
+  const targets = new Map<string, string>();
+  const added = file.flatMap((collection) => {
+    const key = keyOfCollection(collection);
+    const same = known.get(key);
+    const match = same ? undefined : sameName(unclaimed, collection);
+    if (!match) return [{ ...collection, logo: collection.logo || (same?.logo ?? '') }];
+    targets.set(key, match.id);
+    return [];
+  });
+  return {
+    collections: upsert(local, added, keyOfCollection),
+    expansions: retarget(expansions, targets),
+  };
+};
+
+const keepAssigned = (local: Incoming['expansions'], file: Incoming['expansions']) => {
+  const known = new Map(local.map((expansion) => [expansion.id, expansion]));
+  return file.map((expansion) => {
+    const current = known.get(expansion.id);
+    return !expansion.collectionId && current?.collectionId && current.gameId === expansion.gameId
+      ? { ...expansion, collectionId: current.collectionId }
+      : expansion;
+  });
+};
+
+const mergeGroups = (local: Library, file: Incoming) => {
+  if (!file.collections) {
+    const expansions = keepAssigned(local.expansions, file.expansions);
+    return seriesToCollections({ collections: local.collections, expansions });
+  }
+  const joined = joinCollections(local.collections, file.collections, file.expansions);
+  return { ...joined, expansions: keepAssigned(local.expansions, joined.expansions) };
+};
+
+const mergeLibrary = (local: Library, file: Incoming, expansionIds: Set<string>) => {
+  const { collections, expansions } = mergeGroups(local, file);
+  return {
+    ...local,
+    collections,
+    games: upsert(local.games, file.games, idOf),
+    gameEdits: { ...local.gameEdits, ...file.gameEdits },
+    hiddenGames: union(local.hiddenGames, file.hiddenGames),
+    expansions: upsert(local.expansions, expansions, idOf),
+    expansionEdits: {
+      ...Object.fromEntries(
+        Object.entries(local.expansionEdits).filter(([id]) => !expansionIds.has(id)),
+      ),
+      ...file.expansionEdits,
+    },
+  };
+};
 
 const infoOf = ({ expansions }: Library) =>
   new Map(expansions.map((expansion) => [expansion.id, expansion]));
@@ -227,6 +278,7 @@ export const mergeBackup = (
     incoming.games,
     incoming.hiddenGames,
     incoming.expansions,
+    incoming.collections ?? [],
     Object.keys(incoming.gameEdits),
     Object.keys(incoming.expansionEdits),
   ].some((entries) => entries.length);

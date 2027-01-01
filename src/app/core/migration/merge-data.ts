@@ -1,8 +1,9 @@
+import { collectionKey, retarget, sameName } from '@core/data/library/collection-match';
 import { Calendar } from '@core/data/lists/calendar';
 import { findingKey } from '@core/data/finding/finding';
 import { News } from '@core/data/lists/news';
 import { ExpansionData, Library } from '@core/data/user/user-data';
-import { matchName, uniqueId } from '@core/utils/name-key';
+import { uniqueId } from '@core/utils/name-key';
 
 const union = <T>(saved: T[], migrated: T[], keyOf: (item: T) => unknown) => {
   const known = new Set(saved.map(keyOf));
@@ -27,28 +28,23 @@ export const mergeExpansions = (saved: ExpansionData, migrated: ExpansionData) =
   ),
 });
 
-const keyOf = (gameId: string, id: string) => JSON.stringify([gameId, id]);
-
 const mergeCollections = (saved: Library, migrated: Library) => {
   const targets = new Map<string, string>();
   const added: Library['collections'] = [];
   for (const collection of migrated.collections) {
-    const ofGame = [...saved.collections, ...added].filter(
-      ({ gameId }) => gameId === collection.gameId,
-    );
-    const match = ofGame.find(({ name }) => matchName(name) === matchName(collection.name));
-    const taken = new Set(ofGame.map(idOf));
+    const known = [...saved.collections, ...added];
+    const match = sameName(known, collection);
+    const taken = new Set(known.filter(({ gameId }) => gameId === collection.gameId).map(idOf));
     const id =
       match?.id ??
       (taken.has(collection.id) ? uniqueId(collection.name, 'coleccion', taken) : collection.id);
-    targets.set(keyOf(collection.gameId, collection.id), id);
+    targets.set(collectionKey(collection.gameId, collection.id), id);
     if (!match) added.push({ ...collection, id });
   }
-  const expansions = migrated.expansions.map((expansion) => {
-    const target = targets.get(keyOf(expansion.gameId, expansion.collectionId ?? ''));
-    return target ? { ...expansion, collectionId: target } : expansion;
-  });
-  return { collections: [...saved.collections, ...added], expansions };
+  return {
+    collections: [...saved.collections, ...added],
+    expansions: retarget(migrated.expansions, targets),
+  };
 };
 
 export const mergeLibraries = (saved: Library, migrated: Library) => {

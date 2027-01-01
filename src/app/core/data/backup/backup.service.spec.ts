@@ -63,7 +63,6 @@ const backupOf = (file: object = {}) => ({
   scope: 'all',
   exportedAt: 1,
   games: [],
-  collections: [],
   gameEdits: {},
   hiddenGames: [],
   expansions: [],
@@ -338,6 +337,18 @@ describe('BackupService', () => {
       expect(savedData(A)).toEqual(marked('base'));
       expect(savedData(B)).toEqual(marked('more'));
       expect(savedData(RATES.key)).toEqual({ edits: { CNY: 8, JPY: 190 } });
+    });
+
+    it('[coleccion-expansiones] AC10 imports twice an exported file without duplicates', async () => {
+      const collections = [{ id: 'mia', gameId: 'pokemon', name: 'Mía', logo: '' }];
+      put(LIBRARY, { ...LIBRARY.initial, collections });
+      const service = await start();
+      service.exportAll();
+      const file = await downloaded();
+      localStorage.clear();
+      expect(service.apply(await previewOf(service, file))).toBe('saved');
+      expect(service.apply(await previewOf(service, file))).toBe('saved');
+      expect(savedData(LIBRARY.key).collections).toEqual(collections);
     });
 
     it.each([

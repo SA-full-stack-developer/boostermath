@@ -14,13 +14,13 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 ## Estado — 2027-01-01
 
 - Spec aprobada, plan aprobado en piloto automático, ADR-092 aceptada, tareas y `analyze` hechos con sus ajustes aplicados.
-- T001 y T002 hechas. Siguiente: revisión de T002 y T003.
+- T001, T002 y T003 hechas. Siguiente: revisión de T003 y T004.
 
 ## Tareas
 
 - [x] T001 Catálogo
 - [x] T002 Biblioteca
-- [ ] T003 Copias
+- [x] T003 Copias
 - [ ] T004 Secciones
 - [ ] T005 Gestión
 - [ ] T006 Formulario de expansión
@@ -46,3 +46,12 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - `editExpansion`: `collectionId` ausente conserva, vacío quita; al cambiar de juego solo queda el que traiga el formulario, si es del juego nuevo.
 - `uniqueId` pasa a `core/utils/name-key.ts`. Las acciones de `CatalogEditor` para colecciones son de T005.
 - Seguridad: sin dependencias nuevas; `npm audit --audit-level=high` termina con código 0. Los logos importados de colecciones propias son texto validado; T006 y siguientes deben pintarlos como los demás logos.
+
+## T003
+
+- Controles: tests, `check:fast` en verde (1824 unitarios); build, paquete inicial 495,55 kB (quedan 4,45 kB); seguridad, colecciones importadas validadas, sin dependencias nuevas y `check:audit` con 2 moderadas, ninguna alta; trazabilidad, AC9 y AC10 citados. `rsc risk --base HEAD`: tier 2 por `merge-data.ts`, no el 1 previsto.
+- `BackupFile.collections` es opcional. Exportar siempre la escribe, también vacía; si falta, la «serie» del archivo se convierte contra las colecciones locales (reutiliza por nombre y nunca pisa por id).
+- Un logo vacío del archivo no borra el local con el mismo juego e id (como la imagen de los productos). Importa sobre todo en un archivo de la app antigua, cuyos ids salen del nombre y llegan sin logo.
+- La expansión del archivo sin colección conserva la local del mismo juego antes de convertir la «serie», así que un archivo anterior no la mueve.
+- `core/data/library/collection-match.ts` reúne el emparejado por `matchName` y la reasignación; lo usan copias, migración y conversión.
+- `backupOf` de `backup.service.spec.ts` representa ya un archivo anterior, sin `collections`.

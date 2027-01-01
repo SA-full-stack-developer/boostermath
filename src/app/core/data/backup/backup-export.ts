@@ -14,7 +14,7 @@ import { ownValue } from '@core/utils/own-value';
 
 type LibraryPart = Pick<
   BackupFile,
-  'games' | 'gameEdits' | 'hiddenGames' | 'expansions' | 'expansionEdits'
+  'games' | 'gameEdits' | 'hiddenGames' | 'collections' | 'expansions' | 'expansionEdits'
 >;
 
 const readable = <T>(slot: Slot<T> | undefined) =>
@@ -52,9 +52,9 @@ const fileOf = (
 });
 
 export const exportAll = (snapshot: Snapshot, rates: Record<string, number>, now: number) => {
-  const { games, gameEdits, hiddenGames, expansions, expansionEdits } =
+  const { games, gameEdits, hiddenGames, collections, expansions, expansionEdits } =
     readable(snapshot.library) ?? LIBRARY.initial;
-  const library = { games, gameEdits, hiddenGames, expansions, expansionEdits };
+  const library = { games, gameEdits, hiddenGames, collections, expansions, expansionEdits };
   const file: BackupFile = {
     ...fileOf('all', now, library, snapshot.expansions),
     ...defined({ calendar: readable(snapshot.calendar), news: readable(snapshot.news) }),
@@ -77,6 +77,12 @@ const libraryOf = (library: Library, expansionId: string) => {
     games: library.games.filter(({ id }) => expansions.some(({ gameId }) => gameId === id)),
     gameEdits: {},
     hiddenGames: [],
+    collections: library.collections.filter((collection) =>
+      expansions.some(
+        ({ gameId, collectionId }) =>
+          gameId === collection.gameId && collectionId === collection.id,
+      ),
+    ),
     expansions,
     expansionEdits: edit ? { [expansionId]: edit } : {},
   };

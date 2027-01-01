@@ -1,6 +1,7 @@
 import { ExpansionInfo, NAME_LIMIT } from '@core/data/catalog/catalog';
 import { Library } from '@core/data/user/user-data';
-import { matchName, uniqueId } from '@core/utils/name-key';
+import { uniqueId } from '@core/utils/name-key';
+import { sameName } from './collection-match';
 
 export const seriesToCollections = ({
   collections,
@@ -15,9 +16,9 @@ export const seriesToCollections = ({
     const full = series.trim();
     const name = full.slice(0, NAME_LIMIT).trim();
     if (!name || collectionId) return expansion;
-    const ofGame = all.filter((collection) => collection.gameId === gameId);
-    let id = ofGame.find((collection) => matchName(collection.name) === matchName(name))?.id;
+    let id = sameName(all, { gameId, name })?.id;
     if (!id) {
+      const ofGame = all.filter((collection) => collection.gameId === gameId);
       id = uniqueId(name, 'coleccion', new Set(ofGame.map((collection) => collection.id)));
       all.push({ id, gameId, name, logo: '' });
     }

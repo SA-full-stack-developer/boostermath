@@ -1,4 +1,4 @@
-import { ExpansionInfo, isInfo } from '@core/data/catalog/catalog';
+import { ExpansionInfo, NAME_LIMIT, isInfo } from '@core/data/catalog/catalog';
 import { isFinding } from '@core/data/finding/finding';
 import { HISTORY_LIMIT } from '@core/data/finding/finding-edit';
 import { safeColor } from '@core/data/lists/calendar';
@@ -17,6 +17,7 @@ export interface BackupFile {
   games: Library['games'];
   gameEdits: Library['gameEdits'];
   hiddenGames: string[];
+  collections?: Library['collections'];
   expansions: ExpansionInfo[];
   expansionEdits: Library['expansionEdits'];
   data: Record<string, Omit<ExpansionData, 'rates'>>;
@@ -174,9 +175,15 @@ const info = guarded(
       max: number,
       rates: table(positive),
     },
-    {},
+    { collectionId: id },
   ),
 );
+
+const collectionName = leaf(
+  isString,
+  (value) => !!value.trim() && value.trim().length <= NAME_LIMIT,
+);
+const collection = object({ id, gameId: id, name: collectionName, logo: image }, {});
 
 const calendar = object(
   { mine: list(object({ id, date: text, title: text, color }, {})), hidden: list(text) },
@@ -207,7 +214,7 @@ const backupFile = object(
     expansionEdits: table(object({}, { name: text, series: text, logo: image, releases })),
     data: table(expansionData),
   },
-  { calendar, news, rates },
+  { collections: list(collection), calendar, news, rates },
 );
 
 export const hasForbiddenKey = (data: unknown) => {
