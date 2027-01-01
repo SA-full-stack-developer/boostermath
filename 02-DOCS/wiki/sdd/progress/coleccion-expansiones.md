@@ -14,7 +14,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 ## Estado — 2027-01-01
 
 - Spec aprobada, plan aprobado en piloto automático, ADR-092 aceptada, tareas y `analyze` hechos con sus ajustes aplicados.
-- T001 a T007 hechas. Revisión de T005 aprobada y sus cuatro hallazgos corregidos; revisiones de T006 y T007 hechas y aprobadas. Siguiente: T008 (recorridos).
+- T001 a T007 hechas. Revisión de T005 aprobada y sus cuatro hallazgos corregidos; revisiones de T006 y T007 hechas y aprobadas. T008 hecha. Siguiente: T009 (cierre).
 
 ## Tareas
 
@@ -25,7 +25,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - [x] T005 Gestión
 - [x] T006 Formulario de expansión
 - [x] T007 Selectores
-- [ ] T008 Recorridos
+- [x] T008 Recorridos
 - [ ] T009 Cierre
 
 ## T001
@@ -101,3 +101,12 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - La lista completa de `playwright test` regenera capturas de `verifications/visual-review-forms`; se han descartado.
 - Incluye el arreglo de la revisión de T006 (`applyWhen` recibe `isNewCollection`).
 - Seguridad: sin dependencias nuevas; `check:audit` con 2 moderadas, ninguna alta.
+
+## T008
+
+- Controles: `check:fast`, `check:traceability` (todos los AC citados), `check:i18n`, `build`, `check:a11y` (722), `check:meta` y `check:e2e` (1059) en verde; `check:audit` sin altas. Paquete inicial de 496,21 kB.
+- La primera pasada de `check:e2e` falló en 3 de `text-pages.spec.ts` (la página no llegó a cargar); el fichero solo (121) y la segunda pasada completa quedaron en verde. No se ha buscado la causa.
+- `e2e/collections.spec.ts` corre en móvil (360) y escritorio; el HTML publicado se comprueba sin JavaScript. `collections.a11y.spec.ts` pasa axe en ambos temas y anchos.
+- Los datos sembrados llevan `v: 2` en la biblioteca: con `v: 1` la conversión de «serie» descarta `collections`. No hubo que ajustar pruebas anteriores.
+- Los recorridos cubren código ya hecho: como RED se rompieron el orden de los grupos y el borrado (9 fallos) y antes la lista de ocho sobres.
+- Capturas en `verifications/coleccion-expansiones/` (`collections.capture.spec.ts`).
