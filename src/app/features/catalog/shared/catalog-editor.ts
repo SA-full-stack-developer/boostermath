@@ -1,6 +1,12 @@
 import { computed, inject, Service } from '@angular/core';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import {
+  CollectionFields,
+  createCollection,
+  deleteCollection,
+  editCollection,
+} from '@core/data/library/collection-edit';
+import {
   CatalogSource,
   canRemoveGame,
   ExpansionFields,
@@ -75,6 +81,21 @@ export class CatalogEditor {
   showHiddenGames() {
     if (!this.hiddenGames().length) return 'blocked';
     return saveAtomic(this._library, showHiddenGames(this._library.value()));
+  }
+
+  createCollection(gameId: string, fields: CollectionFields) {
+    if (!this._catalog.findGame(gameId)) return 'blocked';
+    return this._apply(
+      (library, catalog) => createCollection(library, catalog, gameId, fields).library,
+    );
+  }
+
+  editCollection(gameId: string, id: string, fields: CollectionFields) {
+    return this._apply((library, catalog) => editCollection(library, catalog, gameId, id, fields));
+  }
+
+  deleteCollection(gameId: string, id: string) {
+    return this._apply((library, catalog) => deleteCollection(library, catalog, gameId, id));
   }
 
   createExpansion(gameId: string, fields: NewExpansion) {

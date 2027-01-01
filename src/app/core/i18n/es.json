@@ -774,7 +774,8 @@
         "delete": "Borrar juego",
         "hideMessage": "«{{name}}» dejará de verse en este navegador. Sus datos se conservan y puedes volver a mostrarlo desde la portada.",
         "deleteMessage": "Se borrarán «{{name}}» y sus expansiones propias, con todos sus datos: {{expansions}}. No se puede deshacer.",
-        "deleteMessageEmpty": "Se borrará «{{name}}» de este navegador. No se puede deshacer."
+        "deleteMessageEmpty": "Se borrará «{{name}}» de este navegador. No se puede deshacer.",
+        "deleteCollections": "También se borrarán sus colecciones: {{collections}}."
       },
       "expansion": {
         "new": "Nueva expansión",
@@ -844,6 +845,19 @@
         "tooLongShop": "Máximo 80 caracteres.",
         "invalidLanguage": "Elige un idioma de la lista.",
         "invalidUrl": "Escribe un enlace http o https válido, o déjalo vacío."
+      },
+      "collection": {
+        "title": "Colecciones",
+        "new": "Nueva colección",
+        "edit": "Editar colección",
+        "name": "Nombre",
+        "logo": "Logo (opcional)",
+        "taken": "Ya hay una colección con ese nombre.",
+        "empty": "Todavía no tienes colecciones propias en este juego.",
+        "editNamed": "Editar {{name}}",
+        "deleteNamed": "Borrar {{name}}",
+        "delete": "Borrar colección",
+        "deleteMessage": "Se borrará «{{name}}». Sus expansiones no se borran: quedan sin colección."
       }
     },
     "transfer": {

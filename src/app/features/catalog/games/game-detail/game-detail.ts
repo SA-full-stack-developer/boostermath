@@ -42,6 +42,13 @@ export class GameDetail {
     this.editor.expansionsLostWith(this.game().id).join(', '),
   );
 
+  protected readonly ownCollections = computed(() =>
+    this.game()
+      .collections.filter(({ isOwn }) => isOwn)
+      .map(({ name }) => name)
+      .join(', '),
+  );
+
   protected hide(id: string) {
     this._finish(this.editor.hideGame(id), 'hidden');
   }

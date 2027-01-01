@@ -47,7 +47,15 @@
         [confirmLabel]="'catalog.edit.delete' | translate"
         (confirmed)="delete(entry.id)"
         (closed)="dialog.set(null)"
-      />
+      >
+        @if (ownCollections()) {
+          <p class="form-message">
+            {{
+              'catalog.edit.game.deleteCollections' | translate: { collections: ownCollections() }
+            }}
+          </p>
+        }
+      </app-confirm-dialog>
     } @else {
       <app-confirm-dialog
         [heading]="'catalog.edit.game.hide' | translate"

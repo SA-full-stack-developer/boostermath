@@ -1,4 +1,5 @@
 import { SchemaPath, SchemaPathTree, validate } from '@angular/forms/signals';
+import { CollectionFields } from '@core/data/library/collection-edit';
 import { GameFields } from '@core/data/library/library-edit';
 import { isDay } from '@core/utils/day';
 import { matchName } from '@core/utils/name-key';
@@ -78,6 +79,15 @@ export const imageRules = (path: SchemaPath<string>, kept: () => string = () => 
       ? null
       : { kind: 'link', message: 'common.image.invalidLink' };
   });
+
+export const collectionRules = (
+  path: SchemaPathTree<CollectionFields>,
+  taken: () => readonly string[],
+  kept: () => string,
+) => {
+  nameRules(path.name, taken, 'catalog.edit.collection.taken');
+  imageRules(path.logo, kept);
+};
 
 export const releaseRules = (path: SchemaPathTree<{ region: string; date: string }>) =>
   validate(path.date, ({ value }) =>

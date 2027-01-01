@@ -774,7 +774,8 @@
         "delete": "Delete game",
         "hideMessage": "“{{name}}” will no longer show in this browser. Its data is kept and you can show it again from the home page.",
         "deleteMessage": "“{{name}}” and its own expansions will be deleted with all their data: {{expansions}}. This cannot be undone.",
-        "deleteMessageEmpty": "“{{name}}” will be deleted from this browser. This cannot be undone."
+        "deleteMessageEmpty": "“{{name}}” will be deleted from this browser. This cannot be undone.",
+        "deleteCollections": "Its collections will also be deleted: {{collections}}."
       },
       "expansion": {
         "new": "New expansion",
@@ -844,6 +845,19 @@
         "tooLongShop": "80 characters at most.",
         "invalidUrl": "Enter a valid http or https link, or leave it empty.",
         "invalidLanguage": "Choose a language from the list."
+      },
+      "collection": {
+        "title": "Collections",
+        "new": "New collection",
+        "edit": "Edit collection",
+        "name": "Name",
+        "logo": "Logo (optional)",
+        "taken": "There is already a collection with that name.",
+        "empty": "You have no collections of your own in this game yet.",
+        "editNamed": "Edit {{name}}",
+        "deleteNamed": "Delete {{name}}",
+        "delete": "Delete collection",
+        "deleteMessage": "“{{name}}” will be deleted. Its expansions are kept and left without a collection."
       }
     },
     "transfer": {

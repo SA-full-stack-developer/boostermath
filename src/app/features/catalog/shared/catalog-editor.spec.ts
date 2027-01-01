@@ -7,7 +7,10 @@ import { savedData } from '@testing/storage';
 import { of } from 'rxjs';
 import { CatalogEditor } from './catalog-editor';
 
-const CATALOG = catalogOf([expansionOf('Box;9;50;;;ES;;;box')]);
+const CATALOG = {
+  ...catalogOf([expansionOf('Box;9;50;;;ES;;;box')]),
+  collections: [{ id: 'mega', gameId: 'pokemon', name: 'Mega', logo: '' }],
+};
 const KEY = 'boostermath.v2.library';
 const expansionKey = (id: string) => `boostermath.v2.expansion.${id}`;
 const DATA =
@@ -168,5 +171,14 @@ describe('CatalogEditor', () => {
     editor.createExpansion('lorcana', { name: 'Uno', logo: '' });
     expect(editor.expansionsLostWith('lorcana')).toEqual(['Uno']);
     expect(editor.expansionsLostWith('pokemon')).toEqual([]);
+  });
+
+  it('[coleccion-expansiones] AC7 never edits or deletes a collection of the catalog', async () => {
+    const editor = await start();
+    const fields = { name: 'Otra', logo: '' };
+    expect(editor.editCollection('pokemon', 'mega', fields)).toBe('blocked');
+    expect(editor.deleteCollection('pokemon', 'mega')).toBe('blocked');
+    expect(editor.createCollection('nada', fields)).toBe('blocked');
+    expect(localStorage.getItem(KEY)).toBeNull();
   });
 });
