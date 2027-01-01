@@ -14,7 +14,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 ## Estado — 2027-01-01
 
 - Spec aprobada, plan aprobado en piloto automático, ADR-092 aceptada, tareas y `analyze` hechos con sus ajustes aplicados.
-- T001 a T004 hechas. Siguiente: revisión de T004 y T005.
+- T001 a T005 hechas. Siguiente: revisión de T005 y después T006.
 
 ## Tareas
 
@@ -22,7 +22,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - [x] T002 Biblioteca
 - [x] T003 Copias
 - [x] T004 Secciones
-- [ ] T005 Gestión
+- [x] T005 Gestión
 - [ ] T006 Formulario de expansión
 - [ ] T007 Selectores
 - [ ] T008 Recorridos
@@ -68,3 +68,13 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - Más de 12 ficheros de código: 17 con tests; unas 300 líneas.
 - Recorridos `e2e` y `a11y` completos en verde (1741). Se ajustaron los que suponían una sola lista, sobres centrados o «30.º Aniversario» en primer lugar (`home-packs`, `control-contrast`, `pwa`).
 - Seguridad: sin dependencias nuevas; `check:audit` con 2 moderadas, ninguna alta.
+
+## T005
+
+- Controles: `check:fast` (1846 unitarios), `check:i18n` y `npm run build` en verde; paquete inicial de 496,19 kB (quedan 3,81 kB). `rsc risk`: tier 1. AC4c, AC5, AC6 y AC7 citados.
+- Seguridad: sin dependencias nuevas; `check:audit` sin avisos altos.
+- `collections-dialog` va en `@defer` (7,5 kB aparte). Lista, formulario y confirmación se sustituyen dentro de una sola ventana; el borrado se confirma en ella, sin `confirm-dialog` apilado.
+- `collection-fields` recibe un `FieldTree` y `collectionRules` (en `catalog-edit.types.ts`) da sus reglas; T006 reutiliza las dos.
+- La clave del título se elige en la plantilla: `check:i18n` exige claves literales en el `translate`.
+- Dos commits por presupuesto de revisión: edición, formulario y aviso al borrar el juego; después la ventana y su botón (unas 370 líneas, más de la mitad pruebas).
+- `e2e` no se ha ejecutado en esta tarea; queda para T008.

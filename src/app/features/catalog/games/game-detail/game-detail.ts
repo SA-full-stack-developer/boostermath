@@ -7,6 +7,7 @@ import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-
 import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice';
 import { SaveOutcome } from '@shared/ui/form/save-notice/save-outcome';
 import { Icon } from '@shared/ui/icon/icon';
+import { CollectionsDialog } from '../../collections/collections-dialog/collections-dialog';
 import { ExpansionDialog } from '../../expansions/expansion-dialog/expansion-dialog';
 import { CatalogEditor } from '../../shared/catalog-editor';
 import { GameEmpty } from '../game-empty/game-empty';
@@ -16,6 +17,7 @@ import { PackSections } from '../pack-sections/pack-sections';
 @Component({
   selector: 'app-game-detail',
   imports: [
+    CollectionsDialog,
     ConfirmDialog,
     ExpansionDialog,
     GameEmpty,
@@ -35,7 +37,7 @@ export class GameDetail {
 
   protected readonly editor = inject(CatalogEditor);
 
-  protected readonly dialog = signal<'edit' | 'remove' | 'expansion' | null>(null);
+  protected readonly dialog = signal<'edit' | 'collections' | 'remove' | 'expansion' | null>(null);
   protected readonly outcome = new SaveOutcome();
 
   protected readonly ownExpansions = computed(() =>

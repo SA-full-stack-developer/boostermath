@@ -53,7 +53,7 @@ describe('GameDetail', () => {
     expect(announce).toHaveBeenCalledExactlyOnceWith(kind);
   });
 
-  it('[coleccion-expansiones] AC4c names the own collections when deleting an own game', async () => {
+  it('[coleccion-expansiones] AC4c names the own collections when deleting and opens their window', async () => {
     stubShowModal();
     localStorage.clear();
     TestBed.configureTestingModule({
@@ -83,5 +83,8 @@ describe('GameDetail', () => {
     };
     await press('Borrar juego');
     expect(element.textContent).toContain('También se borrarán sus colecciones: Promos.');
+    await press('Cancelar');
+    await press('Colecciones');
+    expect(element.querySelector('dialog')?.getAttribute('aria-label')).toBe('Colecciones');
   });
 });

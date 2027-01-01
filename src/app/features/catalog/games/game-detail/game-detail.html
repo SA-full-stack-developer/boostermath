@@ -7,6 +7,9 @@
   <button type="button" class="button" (click)="dialog.set('edit')">
     <app-icon class="button__icon" name="pencil" />{{ 'catalog.edit.game.edit' | translate }}
   </button>
+  <button type="button" class="button" (click)="dialog.set('collections')">
+    <app-icon class="button__icon" name="cards" />{{ 'catalog.edit.collection.title' | translate }}
+  </button>
   @if (editor.canRemoveGame()) {
     <button type="button" class="button" (click)="dialog.set('remove')">
       @if (entry.isOwn) {
@@ -25,6 +28,16 @@
   }
 } @error {
   @if (isEditing) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@let isManaging = dialog() === 'collections';
+@defer (when isManaging; prefetch on idle) {
+  @if (isManaging) {
+    <app-collections-dialog [game]="entry" (closed)="dialog.set(null)" />
+  }
+} @error {
+  @if (isManaging) {
     <app-load-error-dialog (closed)="dialog.set(null)" />
   }
 }

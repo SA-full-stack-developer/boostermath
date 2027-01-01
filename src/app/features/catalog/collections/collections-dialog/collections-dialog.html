@@ -1,0 +1,75 @@
+@let current = step();
+<app-form-modal
+  [heading]="
+    !current
+      ? ('catalog.edit.collection.title' | translate)
+      : current.action === 'remove'
+        ? ('catalog.edit.collection.delete' | translate)
+        : current.collection
+          ? ('catalog.edit.collection.edit' | translate)
+          : ('catalog.edit.collection.new' | translate)
+  "
+  (closed)="closed.emit()"
+>
+  <div [hidden]="current">
+    @if (!collections().length) {
+      <p class="form-message">{{ 'catalog.edit.collection.empty' | translate }}</p>
+    }
+    <ul class="collections-dialog__list">
+      @for (collection of collections(); track collection.id) {
+        <li class="collections-dialog__item">
+          <b class="collections-dialog__name">{{ collection.name }}</b>
+          <button
+            #edit
+            type="button"
+            class="button collections-dialog__action"
+            [attr.aria-label]="
+              'catalog.edit.collection.editNamed' | translate: { name: collection.name }
+            "
+            (click)="open('edit', collection, edit)"
+          >
+            <app-icon name="pencil" />
+          </button>
+          <button
+            #remover
+            type="button"
+            class="button button--danger collections-dialog__action"
+            [attr.aria-label]="
+              'catalog.edit.collection.deleteNamed' | translate: { name: collection.name }
+            "
+            (click)="open('remove', collection, remover)"
+          >
+            <app-icon name="trash-2" />
+          </button>
+        </li>
+      }
+    </ul>
+    <button #add type="button" class="button button--primary" (click)="open('edit', null, add)">
+      <app-icon class="button__icon" name="plus" />{{ 'catalog.edit.collection.new' | translate }}
+    </button>
+  </div>
+  @if (current) {
+    <div #view>
+      @if (current.action === 'edit') {
+        <app-collection-form
+          [game]="game()"
+          [collection]="current.collection"
+          (done)="step.set(null)"
+        />
+      } @else if (current.collection; as collection) {
+        <p class="form-message">
+          {{ 'catalog.edit.collection.deleteMessage' | translate: { name: collection.name } }}
+        </p>
+        <app-save-notice [result]="outcome.result()" />
+        <div class="form-actions">
+          <button type="button" class="button" (click)="step.set(null)">
+            <app-icon class="button__icon" name="x" />{{ 'common.form.cancel' | translate }}
+          </button>
+          <button type="button" class="button button--danger" (click)="remove(collection.id)">
+            <app-icon class="button__icon" name="check" />{{ 'catalog.edit.delete' | translate }}
+          </button>
+        </div>
+      }
+    </div>
+  }
+</app-form-modal>
