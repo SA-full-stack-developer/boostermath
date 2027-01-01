@@ -47,7 +47,7 @@ export const isInfo = isObjectOf(
     max: isNumber,
     rates: isRecordOf(isNumber),
   },
-  {},
+  { collectionId: isString },
 );
 export type ExpansionInfo = Guarded<typeof isInfo>;
 
@@ -100,7 +100,11 @@ const isRawExpansion = isObjectOf(
   },
 );
 
-export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | null => {
+export const readExpansion = (
+  raw: unknown,
+  gameId: string,
+  collectionId?: string,
+): CatalogExpansion | null => {
   if (!isRawExpansion(raw)) return null;
   const products = parseProducts(raw.csv, raw.dates).map(({ slug, fields }) => ({
     ...fields,
@@ -113,6 +117,7 @@ export const readExpansion = (raw: unknown, gameId: string): CatalogExpansion | 
   if (ids.has('') || ids.size < products.length) return null;
   return {
     ...readInfo(raw, gameId),
+    collectionId,
     revision: raw.rev ?? 1,
     ratesNote: raw.fxNote ?? '',
     ratesNoteEn: raw.fxNoteEn ?? '',
@@ -135,22 +140,56 @@ export const ratesNoteIn = (
   expansion?: Pick<CatalogExpansion, 'ratesNote' | 'ratesNoteEn'>,
 ) => (language === 'en' ? expansion?.ratesNoteEn : expansion?.ratesNote) ?? '';
 
+export const logosIn = (
+  language: Language,
+  { logo = '', logoEn = '' }: { logo?: string; logoEn?: string },
+) => (language === 'en' ? [logoEn, logo] : [logo]);
+
 export const latestUpdate = (dates: string[]) => [...dates].sort().at(-1) ?? '';
 
+const isRawCollection = isObjectOf(
+  { id: isString, name: isString, expansions: isArrayOf(isString) },
+  { logo: isString, logoEn: isString },
+);
 const isRawGames = isArrayOf(
   isObjectOf(
     { id: isString, name: isString, expansions: isArrayOf(isString) },
-    { icon: isString, img: isString },
+    { icon: isString, img: isString, collections: isArrayOf(isRawCollection) },
   ),
 );
 const isRawCalendar = isArrayOf(isObjectOf({ d: isString, t: isString }, { c: isString }));
 const isRawNews = isArrayOf(isObjectOf({ n: isString, u: isString }, {}));
 
+const areConsistent = ({
+  expansions,
+  collections = [],
+}: {
+  expansions: string[];
+  collections?: Guarded<typeof isRawCollection>[];
+}) => {
+  const grouped = collections.flatMap((collection) => collection.expansions);
+  return (
+    new Set(collections.map(({ id }) => id)).size === collections.length &&
+    new Set(grouped).size === grouped.length &&
+    grouped.every((file) => expansions.includes(file))
+  );
+};
+
 export const readGames = (raw: unknown) =>
-  isRawGames(raw)
-    ? raw.map(({ id, name, icon = '', img, expansions }) => ({
+  isRawGames(raw) && raw.every(areConsistent)
+    ? raw.map(({ id, name, icon = '', img, expansions, collections = [] }) => ({
         game: { id, name, icon, image: safeImage(img) },
-        files: expansions,
+        collections: collections.map((collection) => ({
+          id: collection.id,
+          gameId: id,
+          name: collection.name,
+          logo: safeImage(collection.logo),
+          logoEn: safeImage(collection.logoEn),
+        })),
+        files: expansions.map((file) => ({
+          file,
+          collectionId: collections.find((collection) => collection.expansions.includes(file))?.id,
+        })),
       }))
     : null;
 

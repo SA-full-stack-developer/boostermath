@@ -45,10 +45,46 @@ describe('GameDetail', () => {
     const fixture = TestBed.createComponent(GameDetail);
     fixture.componentRef.setInput('game', store.findGame(POKEMON.id));
     await fixture.whenStable();
-    const buttons = (fixture.nativeElement as HTMLElement).querySelectorAll('button');
-    buttons[2].click();
+    const buttons = [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')];
+    const removal = isOwn ? 'Borrar juego' : 'Ocultar juego';
+    buttons.find((button) => button.textContent?.trim() === removal)?.click();
     await fixture.whenStable();
     fixture.debugElement.query(By.directive(ConfirmDialog)).triggerEventHandler('confirmed');
     expect(announce).toHaveBeenCalledExactlyOnceWith(kind);
+  });
+
+  it('[coleccion-expansiones] AC4c names the own collections when deleting and opens their window', async () => {
+    stubShowModal();
+    localStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [
+        provideTestTranslate(),
+        provideRouter([]),
+        { provide: CatalogRepository, useValue: { load: () => of(catalogOf()) } },
+      ],
+    });
+    const store = TestBed.inject(CatalogStore);
+    await store.whenLoaded();
+    const { library } = TestBed.inject(UserDataRepository);
+    library.save({
+      ...library.value(),
+      games: [{ ...POKEMON, id: 'lorcana', name: 'Lorcana' }],
+      collections: [{ id: 'promos', gameId: 'lorcana', name: 'Promos', logo: '' }],
+    });
+    const fixture = TestBed.createComponent(GameDetail);
+    fixture.componentRef.setInput('game', store.findGame('lorcana'));
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    const press = async (name: string) => {
+      [...element.querySelectorAll('button')]
+        .find((button) => button.textContent?.trim() === name)
+        ?.click();
+      await fixture.whenStable();
+    };
+    await press('Borrar juego');
+    expect(element.textContent).toContain('También se borrarán sus colecciones: Promos.');
+    await press('Cancelar');
+    await press('Colecciones');
+    expect(element.querySelector('dialog')?.getAttribute('aria-label')).toBe('Colecciones');
   });
 });

@@ -1,25 +1,22 @@
-import { RESERVED_KEYS, nameKey } from '@core/utils/name-key';
+import { defined } from '@core/utils/defined';
+import { uniqueId } from '@core/utils/name-key';
 import { DEFAULT_LIMITS, DEFAULT_RATES, ExpansionInfo } from '@core/data/catalog/catalog';
 import { Library } from '@core/data/user/user-data';
 
 export interface CatalogSource {
   games: Library['games'];
   expansions: ExpansionInfo[];
+  collections: Omit<Library['collections'][number], 'logo'>[];
 }
 export type GameFields = Omit<Library['games'][number], 'id'>;
-export type ExpansionFields = Pick<ExpansionInfo, 'name' | 'series' | 'logo' | 'releases'> & {
+export type ExpansionFields = Pick<ExpansionInfo, 'name' | 'logo' | 'releases'> & {
   gameId?: string;
+  collectionId?: string;
 };
 
 export type NewExpansion = Pick<ExpansionInfo, 'name' | 'logo'> & {
   releases?: ExpansionInfo['releases'];
-};
-
-const uniqueId = (name: string, fallback: string, taken: ReadonlySet<string>) => {
-  const base = nameKey(name) || fallback;
-  let id = base;
-  for (let suffix = 2; taken.has(id) || RESERVED_KEYS.has(id); suffix++) id = `${base}-${suffix}`;
-  return id;
+  collectionId?: string;
 };
 
 const without = <T>(record: Record<string, T>, keys: readonly string[]) =>
@@ -91,6 +88,7 @@ export const deleteGame = (library: Library, catalog: CatalogSource, id: string)
   return {
     library: {
       ...rest,
+      collections: rest.collections.filter((collection) => collection.gameId !== id),
       games: rest.games.filter((game) => game.id !== id),
       gameEdits: without(rest.gameEdits, [id]),
       lastExpansions: without(rest.lastExpansions, [id]),
@@ -111,7 +109,7 @@ export const createExpansion = (
   library: Library,
   catalog: CatalogSource,
   gameId: string,
-  { name, logo, releases = [] }: NewExpansion,
+  { name, logo, releases = [], collectionId }: NewExpansion,
   storedIds: readonly string[] = [],
 ) => {
   const taken = new Set([
@@ -129,6 +127,7 @@ export const createExpansion = (
     releases,
     ...DEFAULT_LIMITS,
     rates: { ...DEFAULT_RATES },
+    ...(collectionId ? { collectionId } : {}),
   };
   return { library: { ...library, expansions: [...library.expansions, expansion] }, id };
 };
@@ -137,17 +136,27 @@ export const editExpansion = (
   library: Library,
   catalog: CatalogSource,
   id: string,
-  { gameId, ...fields }: ExpansionFields,
+  { gameId, collectionId, ...fields }: ExpansionFields,
 ) => {
   const current = library.expansions.find((expansion) => expansion.id === id);
   if (!current || !isOwnExpansion(library, catalog, id)) return library;
   const target = gameId ?? current.gameId;
   const isMoved = target !== current.gameId;
+  const chosen = collectionId ?? (isMoved ? '' : current.collectionId);
+  const isKept =
+    !isMoved ||
+    [...catalog.collections, ...library.collections].some(
+      (collection) => collection.gameId === target && collection.id === chosen,
+    );
+  const edited = defined({
+    ...current,
+    ...fields,
+    gameId: target,
+    collectionId: (isKept && chosen) || undefined,
+  });
   return {
     ...library,
-    expansions: library.expansions.map((expansion) =>
-      expansion.id === id ? { ...expansion, ...fields, gameId: target } : expansion,
-    ),
+    expansions: library.expansions.map((expansion) => (expansion.id === id ? edited : expansion)),
     lastExpansions:
       isMoved && library.lastExpansions[current.gameId] === id
         ? without(library.lastExpansions, [current.gameId])

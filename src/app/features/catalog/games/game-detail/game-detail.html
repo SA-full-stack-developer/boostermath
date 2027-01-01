@@ -7,6 +7,9 @@
   <button type="button" class="button" (click)="dialog.set('edit')">
     <app-icon class="button__icon" name="pencil" />{{ 'catalog.edit.game.edit' | translate }}
   </button>
+  <button type="button" class="button" (click)="dialog.set('collections')">
+    <app-icon class="button__icon" name="cards" />{{ 'catalog.edit.collection.title' | translate }}
+  </button>
   @if (editor.canRemoveGame()) {
     <button type="button" class="button" (click)="dialog.set('remove')">
       @if (entry.isOwn) {
@@ -25,6 +28,16 @@
   }
 } @error {
   @if (isEditing) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@let isManaging = dialog() === 'collections';
+@defer (when isManaging; prefetch on idle) {
+  @if (isManaging) {
+    <app-collections-dialog [game]="entry" (closed)="dialog.set(null)" />
+  }
+} @error {
+  @if (isManaging) {
     <app-load-error-dialog (closed)="dialog.set(null)" />
   }
 }
@@ -47,7 +60,15 @@
         [confirmLabel]="'catalog.edit.delete' | translate"
         (confirmed)="delete(entry.id)"
         (closed)="dialog.set(null)"
-      />
+      >
+        @if (ownCollections()) {
+          <p class="form-message">
+            {{
+              'catalog.edit.game.deleteCollections' | translate: { collections: ownCollections() }
+            }}
+          </p>
+        }
+      </app-confirm-dialog>
     } @else {
       <app-confirm-dialog
         [heading]="'catalog.edit.game.hide' | translate"
@@ -62,27 +83,8 @@
 <h2 class="game-detail__subtitle">
   {{ 'home.page.expansions' | translate }}
 </h2>
-@if (expansions().length) {
-  <ul class="booster-list">
-    @for (expansion of expansions(); track expansion.id) {
-      <li class="booster-list__item">
-        <app-booster-pack
-          [gameId]="entry.id"
-          [expansion]="expansion"
-          [isPriority]="$first"
-          [canOpen]="!!expansion.count"
-        >
-          <span class="game-detail__meta">
-            {{ (expansion.date | appDay: language()) || ('catalog.game.noDate' | translate) }} ·
-            <app-product-count [count]="expansion.count" />
-          </span>
-          @if (expansion.isLast) {
-            <span class="game-detail__meta">{{ 'catalog.game.lastVisited' | translate }}</span>
-          }
-        </app-booster-pack>
-      </li>
-    }
-  </ul>
+@if (entry.expansions.length) {
+  <app-pack-sections [game]="entry" />
 } @else {
   <app-game-empty (added)="dialog.set('expansion')" />
 }

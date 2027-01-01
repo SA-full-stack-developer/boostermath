@@ -554,3 +554,153 @@ describe('mergeBackup blocked keys', () => {
     expect(summary).toMatchObject({ replacedLists: [], hasCalendar: false, hasNews: false });
   });
 });
+
+describe('mergeBackup collections', () => {
+  const LOGO = 'https://img.test/logo.png';
+  const collection = (id: string, name: string, logo = '') => ({ id, gameId: 'mio', name, logo });
+  const holding = (library: Partial<Library>): Snapshot => ({
+    ...snapshot(),
+    library: valid(libraryOf(library)),
+  });
+  const libraryAfter = (current: Snapshot, file: Incoming) =>
+    valueOf<Library>(merge(current, file).next.library);
+
+  it('[coleccion-expansiones] AC10 takes the collection of the file with the same id', () => {
+    const current = holding({ collections: [collection('a', 'Antes')] });
+    const file = incoming({ collections: [collection('a', 'Después', LOGO)] });
+
+    expect(libraryAfter(current, file).collections).toEqual([collection('a', 'Después', LOGO)]);
+  });
+
+  it('[coleccion-expansiones] AC10 keeps the local logo when the file brings none', () => {
+    const current = holding({ collections: [collection('a', 'Serie', LOGO)] });
+    const file = incoming({ collections: [collection('a', 'Serie')] });
+
+    expect(libraryAfter(current, file).collections).toEqual([collection('a', 'Serie', LOGO)]);
+  });
+
+  it('[coleccion-expansiones] AC10 moves the expansion to the collection of the file', () => {
+    const current = holding({
+      collections: [collection('a', 'Una')],
+      expansions: [{ ...INFO, collectionId: 'a' }],
+    });
+    const file = incoming({
+      collections: [collection('b', 'Otra')],
+      expansions: [{ ...INFO, collectionId: 'b' }],
+    });
+
+    expect(libraryAfter(current, file).expansions).toEqual([{ ...INFO, collectionId: 'b' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 gives the file logo to the local one with the same name', () => {
+    const current = holding({ collections: [collection('local', 'Serie')] });
+    const file = incoming({ collections: [collection('otra', ' SERIE ', LOGO)] });
+    const library = libraryAfter(current, file);
+
+    expect(library.collections).toEqual([collection('local', 'Serie', LOGO)]);
+    expect(libraryAfter(holding(library), file).collections).toEqual(library.collections);
+  });
+
+  it('[coleccion-expansiones] AC10 keeps the local logo of the one with the same name', () => {
+    const current = holding({ collections: [collection('local', 'Serie', LOGO)] });
+    const file = incoming({
+      collections: [collection('otra', 'Serie', 'https://img.test/otro.png')],
+    });
+
+    expect(libraryAfter(current, file).collections).toEqual([collection('local', 'Serie', LOGO)]);
+  });
+
+  it('[coleccion-expansiones] AC10 uses the local one with the same name and another id', () => {
+    const current = holding({ collections: [collection('local', 'Serie', LOGO)] });
+    const file = incoming({
+      collections: [collection('otra', ' SERIE ')],
+      expansions: [{ ...INFO, collectionId: 'otra' }],
+    });
+    const library = libraryAfter(current, file);
+
+    expect(library.collections).toEqual([collection('local', 'Serie', LOGO)]);
+    expect(library.expansions).toEqual([{ ...INFO, collectionId: 'local' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 does not match by name a local one whose id is in the file', () => {
+    const current = holding({ collections: [collection('a', 'Serie')] });
+    const file = incoming({
+      collections: [collection('a', 'Renombrada'), collection('b', 'Serie')],
+      expansions: [{ ...INFO, collectionId: 'b' }],
+    });
+    const library = libraryAfter(current, file);
+
+    expect(library.collections).toEqual([collection('a', 'Renombrada'), collection('b', 'Serie')]);
+    expect(library.expansions).toEqual([{ ...INFO, collectionId: 'b' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 does not match a collection of another game', () => {
+    const local = { ...collection('a', 'Serie'), gameId: 'otro' };
+    const file = incoming({ collections: [collection('a', 'Serie')] });
+
+    expect(libraryAfter(holding({ collections: [local] }), file).collections).toEqual([
+      local,
+      collection('a', 'Serie'),
+    ]);
+  });
+
+  it('[coleccion-expansiones] AC10 does not duplicate on a second import', () => {
+    const current = holding({ collections: [collection('local', 'Serie')] });
+    const file = incoming({
+      collections: [collection('otra', 'Serie'), collection('nueva', 'Nueva')],
+      expansions: [{ ...INFO, collectionId: 'otra' }],
+    });
+    const once = merge(current, file).next;
+
+    expect(merge(once, file).next.library).toBe(once.library);
+  });
+
+  it.each([{ collections: [] }, {}])(
+    '[coleccion-expansiones] AC10 keeps the local assignment when the file brings none in %o',
+    (format) => {
+      const current = holding({
+        collections: [collection('a', 'Mía')],
+        expansions: [{ ...INFO, collectionId: 'a' }],
+      });
+      const file = incoming({ ...format, expansions: [{ ...INFO, series: 'Vieja' }] });
+      const library = libraryAfter(current, file);
+
+      expect(library.collections).toEqual([collection('a', 'Mía')]);
+      expect(library.expansions).toEqual([{ ...INFO, series: 'Vieja', collectionId: 'a' }]);
+    },
+  );
+
+  it('[coleccion-expansiones] AC10 drops the local assignment when the game changes', () => {
+    const current = holding({ expansions: [{ ...INFO, collectionId: 'a' }] });
+    const file = incoming({ expansions: [{ ...INFO, gameId: 'otro' }] });
+
+    expect(libraryAfter(current, file).expansions).toEqual([{ ...INFO, gameId: 'otro' }]);
+  });
+
+  it('[coleccion-expansiones] AC9 converts the series of an older file against the local ones', () => {
+    const current = holding({ collections: [collection('serie', 'Renombrada', LOGO)] });
+    const file = incoming({ expansions: [{ ...INFO, series: 'Serie' }] });
+    const library = libraryAfter(current, file);
+
+    expect(library.collections).toEqual([
+      collection('serie', 'Renombrada', LOGO),
+      collection('serie-2', 'Serie'),
+    ]);
+    expect(library.expansions).toEqual([{ ...INFO, collectionId: 'serie-2' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 counts a file with only collections as library content', () => {
+    const current: Snapshot = { ...snapshot(), library: { status: 'damaged' } };
+    const file = incoming({ collections: [collection('a', 'Serie')] });
+    const { next, summary } = merge(current, file);
+
+    expect(valueOf<Library>(next.library).collections).toEqual([collection('a', 'Serie')]);
+    expect(summary.replacedLists).toEqual(['library']);
+  });
+
+  it('[coleccion-expansiones] AC10 leaves the library alone with an older file without library content', () => {
+    const current: Snapshot = { ...snapshot(), library: { status: 'damaged' } };
+
+    expect(merge(current, incoming({ rates: { JPY: 180 } })).next.library).toBe(current.library);
+  });
+});

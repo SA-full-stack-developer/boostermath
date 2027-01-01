@@ -113,6 +113,12 @@ export class ExpansionPage {
   );
   protected readonly found = this._entry.value;
   protected readonly isLeaving = this._entry.isKept;
+  protected readonly collectionName = computed(
+    () =>
+      this._catalog
+        .findGame(this.game())
+        ?.collections.find(({ id }) => id === this.found()?.collectionId)?.name,
+  );
   protected readonly about = computed(() =>
     this._catalog.source().expansions.find(({ id }) => id === this.found()?.id),
   );

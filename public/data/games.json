@@ -15,6 +15,24 @@
       "30-aniversario.json",
       "dominio-delta.json",
       "flowing-fists.json"
+    ],
+    "collections": [
+      {
+        "id": "megaevolucion",
+        "name": "Megaevolución",
+        "logo": "assets/expansiones/megaevolucion.webp",
+        "logoEn": "assets/expansiones/megaevolucion-en.webp",
+        "expansions": [
+          "megaevolucion.json",
+          "fuegos-fantasmales.json",
+          "heroes-ascendentes.json",
+          "equilibrio-perfecto.json",
+          "caos-creciente.json",
+          "oscuridad-absoluta.json",
+          "dominio-delta.json",
+          "flowing-fists.json"
+        ]
+      }
     ]
   }
 ]

@@ -260,11 +260,7 @@ a.button {
 
 .booster-list {
   @include mixins.plain-list;
-  @include mixins.flex(
-    $gap: variables.$pack-gap-row variables.$pack-gap,
-    $wrap: true,
-    $justify: center
-  );
+  @include mixins.flex($gap: variables.$pack-gap-row variables.$pack-gap, $wrap: true);
 }
 
 .booster-list__item {

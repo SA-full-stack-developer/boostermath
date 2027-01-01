@@ -4,7 +4,7 @@ import { openFindings } from './support/card';
 import { gamePicker, packLink } from './support/home';
 import { closeMore, openMore, openTools } from './support/nav';
 import { cancelButton, motionButton, openPack, openingDialog } from './support/opening';
-import { FIRST, OWN_GAME, library } from './support/packs';
+import { FIRST, FIRST_SHOWN, OWN_GAME, library } from './support/packs';
 import { SCREENS, THEMES, VERDICTS, openScreen, useTheme } from './support/visual';
 
 const MIN_RATIO = 3;
@@ -386,7 +386,7 @@ for (const theme of THEMES) {
         await page.keyboard.press('Tab');
         focused.push(...(await collectEdges(page, true)));
       }
-      expect(focused.filter(({ control }) => control.includes(FIRST.slice(0, 20)))).not.toEqual([]);
+      expect(focused.filter(({ control }) => control.includes(FIRST_SHOWN))).not.toEqual([]);
       expect(weak(focused)).toEqual([]);
     });
 

@@ -668,6 +668,7 @@
     "game": {
       "empty": "Este juego todavía no tiene expansiones.",
       "noDate": "Sin fecha",
+      "otherExpansions": "Otras expansiones",
       "lastVisited": "Última visitada",
       "emptySteps": [
         "Añade una expansión con su nombre y su logo.",
@@ -773,13 +774,15 @@
         "delete": "Borrar juego",
         "hideMessage": "«{{name}}» dejará de verse en este navegador. Sus datos se conservan y puedes volver a mostrarlo desde la portada.",
         "deleteMessage": "Se borrarán «{{name}}» y sus expansiones propias, con todos sus datos: {{expansions}}. No se puede deshacer.",
-        "deleteMessageEmpty": "Se borrará «{{name}}» de este navegador. No se puede deshacer."
+        "deleteMessageEmpty": "Se borrará «{{name}}» de este navegador. No se puede deshacer.",
+        "deleteCollections": "También se borrarán sus colecciones: {{collections}}."
       },
       "expansion": {
         "new": "Nueva expansión",
         "edit": "Editar expansión",
         "name": "Nombre",
-        "series": "Serie (opcional)",
+        "collection": "Colección",
+        "noCollection": "Sin colección",
         "game": "Juego",
         "releases": "Fechas de salida",
         "invalidDate": "Escribe una fecha válida.",
@@ -794,7 +797,7 @@
         "restore": "Restaurar",
         "delete": "Borrar expansión",
         "deleteMessage": "Se borrará «{{name}}» con todos sus datos: límites, hallazgos, marcas y fotos. No se puede deshacer.",
-        "restoreMessage": "Se quitarán tus cambios en «{{name}}»: el nombre, la serie, las fechas y el logo vuelven a los del catálogo. Tus límites y los datos de los productos no cambian."
+        "restoreMessage": "Se quitarán tus cambios en «{{name}}»: el nombre, las fechas y el logo vuelven a los del catálogo. Tus límites y los datos de los productos no cambian."
       },
       "product": {
         "taken": "Ya hay un producto con ese nombre en esta expansión.",
@@ -843,6 +846,19 @@
         "tooLongShop": "Máximo 80 caracteres.",
         "invalidLanguage": "Elige un idioma de la lista.",
         "invalidUrl": "Escribe un enlace http o https válido, o déjalo vacío."
+      },
+      "collection": {
+        "title": "Colecciones",
+        "new": "Nueva colección",
+        "edit": "Editar colección",
+        "name": "Nombre",
+        "logo": "Logo (opcional)",
+        "taken": "Ya hay una colección con ese nombre.",
+        "empty": "Todavía no tienes colecciones propias en este juego.",
+        "editNamed": "Editar {{name}}",
+        "deleteNamed": "Borrar {{name}}",
+        "delete": "Borrar colección",
+        "deleteMessage": "Se borrará «{{name}}». Sus expansiones no se borran: quedan sin colección."
       }
     },
     "transfer": {

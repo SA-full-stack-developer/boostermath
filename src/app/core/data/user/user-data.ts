@@ -9,6 +9,7 @@ import {
   isString,
 } from '@core/utils/type-guards';
 import { isInfo } from '@core/data/catalog/catalog';
+import { seriesToCollections } from '@core/data/library/series-to-collections';
 import { isFinding } from '@core/data/finding/finding';
 import { isProductEdits, isProductFields } from '@core/data/product/product';
 
@@ -49,7 +50,7 @@ export const expansionDefinition = (id: string): StoredDefinition<ExpansionData>
 
 const GAME_SHAPE = { name: isString, icon: isString, image: isString };
 
-const isLibrary = isObjectOf(
+const isLibraryV1 = isObjectOf(
   {
     games: isArrayOf(isObjectOf({ id: isString, ...GAME_SHAPE }, {})),
     gameEdits: isRecordOf(isObjectOf(GAME_SHAPE, {})),
@@ -73,12 +74,27 @@ const isLibrary = isObjectOf(
   },
   {},
 );
+
+const isCollections = isObjectOf(
+  {
+    collections: isArrayOf(
+      isObjectOf({ id: isString, gameId: isString, name: isString, logo: isString }, {}),
+    ),
+  },
+  {},
+);
+
+const isLibrary = (
+  data: unknown,
+): data is Guarded<typeof isLibraryV1> & Guarded<typeof isCollections> =>
+  isLibraryV1(data) && isCollections(data);
 export type Library = Guarded<typeof isLibrary>;
 
 export const LIBRARY: StoredDefinition<Library> = {
   key: 'boostermath.v2.library',
-  version: 1,
+  version: 2,
   initial: {
+    collections: [],
     games: [],
     gameEdits: {},
     hiddenGames: [],
@@ -90,6 +106,10 @@ export const LIBRARY: StoredDefinition<Library> = {
     recentExpansions: [],
   },
   isValid: isLibrary,
+  upgrade: (data) =>
+    isLibraryV1(data)
+      ? { ...data, ...seriesToCollections({ collections: [], expansions: data.expansions }) }
+      : undefined,
 };
 
 const isCalendar = isObjectOf(

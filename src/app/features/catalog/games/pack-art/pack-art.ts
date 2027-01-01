@@ -8,6 +8,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { logosIn } from '@core/data/catalog/catalog';
 import { LanguageService } from '@core/i18n/language.service';
 import { Picture } from '@shared/ui/picture/picture';
 import { PackExpansion } from '../../shared/pack-expansion';
@@ -30,10 +31,7 @@ export class PackArt {
 
   protected readonly isNear = signal(false);
 
-  protected readonly logos = computed(() => {
-    const { logo = '', logoEn = '' } = this.expansion();
-    return this._language() === 'en' ? [logoEn, logo] : [logo];
-  });
+  protected readonly logos = computed(() => logosIn(this._language(), this.expansion()));
 
   constructor() {
     afterNextRender(() => {

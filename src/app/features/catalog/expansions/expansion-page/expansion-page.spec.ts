@@ -19,7 +19,7 @@ const CATALOG = catalogOf([EXPANSION]);
 
 describe('ExpansionPage', () => {
   const render = async (
-    catalog = CATALOG,
+    catalog: Omit<typeof CATALOG, 'collections'> & { collections: { id: string }[] } = CATALOG,
     id = 'base',
     load = () => of(catalog),
     isDealt = false,
@@ -71,6 +71,24 @@ describe('ExpansionPage', () => {
   beforeEach(() => localStorage.clear());
 
   afterEach(() => localStorage.clear());
+
+  it.each([
+    ['its own collection', 'gala', 'Gala'],
+    ['no collection when it is loose', undefined, null],
+  ])('[coleccion-expansiones] AC7 shows %s', async (_, collectionId, shown) => {
+    const grouped = {
+      ...catalogOf([{ ...EXPANSION, collectionId }]),
+      collections: ['Promos', 'Gala'].map((name) => ({
+        id: name.toLowerCase(),
+        gameId: 'pokemon',
+        name,
+        logo: '',
+      })),
+    };
+    const { element } = await render(grouped, 'base', () => of(grouped));
+    const title = element.querySelector('h1') as HTMLElement;
+    expect(title.nextElementSibling?.textContent?.trim() ?? null).toBe(shown);
+  });
 
   it('4b-4 ends the deal with the last card of the last block, not of the first', async () => {
     const two = catalogOf([expansionOf('Box;9;50;;;ES;;;box\nTin;4;20;;;ES;;;tin')]);

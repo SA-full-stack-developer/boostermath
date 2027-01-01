@@ -668,6 +668,7 @@
     "game": {
       "empty": "This game has no expansions yet.",
       "noDate": "No date",
+      "otherExpansions": "Other expansions",
       "lastVisited": "Last visited",
       "emptySteps": [
         "Add an expansion with its name and logo.",
@@ -773,13 +774,15 @@
         "delete": "Delete game",
         "hideMessage": "“{{name}}” will no longer show in this browser. Its data is kept and you can show it again from the home page.",
         "deleteMessage": "“{{name}}” and its own expansions will be deleted with all their data: {{expansions}}. This cannot be undone.",
-        "deleteMessageEmpty": "“{{name}}” will be deleted from this browser. This cannot be undone."
+        "deleteMessageEmpty": "“{{name}}” will be deleted from this browser. This cannot be undone.",
+        "deleteCollections": "Its collections will also be deleted: {{collections}}."
       },
       "expansion": {
         "new": "New expansion",
         "edit": "Edit expansion",
         "name": "Name",
-        "series": "Series (optional)",
+        "collection": "Collection",
+        "noCollection": "No collection",
         "game": "Game",
         "releases": "Release dates",
         "invalidDate": "Enter a valid date.",
@@ -794,7 +797,7 @@
         "restore": "Restore",
         "delete": "Delete expansion",
         "deleteMessage": "“{{name}}” will be deleted with all its data: limits, findings, marks and photos. This cannot be undone.",
-        "restoreMessage": "Your changes to “{{name}}” will be removed: the name, series, dates and logo go back to the catalog ones. Your limits and product data do not change."
+        "restoreMessage": "Your changes to “{{name}}” will be removed: the name, dates and logo go back to the catalog ones. Your limits and product data do not change."
       },
       "product": {
         "taken": "There is already a product with that name in this expansion.",
@@ -843,6 +846,19 @@
         "tooLongShop": "80 characters at most.",
         "invalidUrl": "Enter a valid http or https link, or leave it empty.",
         "invalidLanguage": "Choose a language from the list."
+      },
+      "collection": {
+        "title": "Collections",
+        "new": "New collection",
+        "edit": "Edit collection",
+        "name": "Name",
+        "logo": "Logo (optional)",
+        "taken": "There is already a collection with that name.",
+        "empty": "You have no collections of your own in this game yet.",
+        "editNamed": "Edit {{name}}",
+        "deleteNamed": "Delete {{name}}",
+        "delete": "Delete collection",
+        "deleteMessage": "“{{name}}” will be deleted. Its expansions are kept and left without a collection."
       }
     },
     "transfer": {

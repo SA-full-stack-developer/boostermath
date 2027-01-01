@@ -1,7 +1,9 @@
+import { collectionKey, retarget, sameName } from '@core/data/library/collection-match';
 import { Calendar } from '@core/data/lists/calendar';
 import { findingKey } from '@core/data/finding/finding';
 import { News } from '@core/data/lists/news';
 import { ExpansionData, Library } from '@core/data/user/user-data';
+import { uniqueId } from '@core/utils/name-key';
 
 const union = <T>(saved: T[], migrated: T[], keyOf: (item: T) => unknown) => {
   const known = new Set(saved.map(keyOf));
@@ -26,17 +28,40 @@ export const mergeExpansions = (saved: ExpansionData, migrated: ExpansionData) =
   ),
 });
 
-export const mergeLibraries = (saved: Library, migrated: Library) => ({
-  games: union(saved.games, migrated.games, idOf),
-  gameEdits: { ...migrated.gameEdits, ...saved.gameEdits },
-  hiddenGames: union(saved.hiddenGames, migrated.hiddenGames, itself),
-  expansions: union(saved.expansions, migrated.expansions, idOf),
-  expansionEdits: { ...migrated.expansionEdits, ...saved.expansionEdits },
-  game: saved.game || migrated.game,
-  expansion: saved.expansion || migrated.expansion,
-  lastExpansions: { ...migrated.lastExpansions, ...saved.lastExpansions },
-  recentExpansions: union(saved.recentExpansions, migrated.recentExpansions, itself),
-});
+const mergeCollections = (saved: Library, migrated: Library) => {
+  const targets = new Map<string, string>();
+  const added: Library['collections'] = [];
+  for (const collection of migrated.collections) {
+    const known = [...saved.collections, ...added];
+    const match = sameName(known, collection);
+    const taken = new Set(known.filter(({ gameId }) => gameId === collection.gameId).map(idOf));
+    const id =
+      match?.id ??
+      (taken.has(collection.id) ? uniqueId(collection.name, 'coleccion', taken) : collection.id);
+    targets.set(collectionKey(collection.gameId, collection.id), id);
+    if (!match) added.push({ ...collection, id });
+  }
+  return {
+    collections: [...saved.collections, ...added],
+    expansions: retarget(migrated.expansions, targets),
+  };
+};
+
+export const mergeLibraries = (saved: Library, migrated: Library) => {
+  const { collections, expansions } = mergeCollections(saved, migrated);
+  return {
+    games: union(saved.games, migrated.games, idOf),
+    gameEdits: { ...migrated.gameEdits, ...saved.gameEdits },
+    hiddenGames: union(saved.hiddenGames, migrated.hiddenGames, itself),
+    collections,
+    expansions: union(saved.expansions, expansions, idOf),
+    expansionEdits: { ...migrated.expansionEdits, ...saved.expansionEdits },
+    game: saved.game || migrated.game,
+    expansion: saved.expansion || migrated.expansion,
+    lastExpansions: { ...migrated.lastExpansions, ...saved.lastExpansions },
+    recentExpansions: union(saved.recentExpansions, migrated.recentExpansions, itself),
+  };
+};
 
 export const mergeCalendars = (saved: Calendar, migrated: Calendar) => ({
   mine: union(saved.mine, migrated.mine, idOf),

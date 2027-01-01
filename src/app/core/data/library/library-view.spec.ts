@@ -24,6 +24,7 @@ const expansion = (id: string, gameId: string, date = ''): CatalogExpansion => (
 });
 const CATALOG = {
   games: [game('g'), game('h')],
+  collections: [{ id: 'c', gameId: 'g', name: 'C', logo: '' }],
   expansions: [expansion('old', 'g', '2025-01-01'), expansion('new', 'g', '2026-01-01')],
 };
 const view = (change: Partial<Library> = {}, catalog = CATALOG) =>
@@ -34,6 +35,13 @@ const ids = (games: ReturnType<typeof viewGames>) =>
 describe('viewGames', () => {
   it('AC1 puts the newest expansions first', () => {
     expect(ids(view())).toEqual([['g', 'new', 'old'], ['h']]);
+  });
+
+  it('gives each game its collections of the catalog, also the empty ones', () => {
+    expect(view().map(({ collections }) => collections)).toEqual([
+      [{ id: 'c', gameId: 'g', name: 'C', logo: '', isOwn: false }],
+      [],
+    ]);
   });
 
   it('leaves the expansions without a date at the end', () => {
@@ -135,7 +143,60 @@ describe('viewGames', () => {
   });
 
   it('survives without any game', () => {
-    const empty = { games: [], expansions: [] };
+    const empty = { games: [], collections: [], expansions: [] };
     expect(view({ expansions: [info('lost', 'gone')] }, empty)).toEqual([]);
+  });
+
+  describe('own collections', () => {
+    const own = (id: string, name: string, gameId = 'g') => ({ id, gameId, name, logo: '' });
+    const assigned = (id: string, collectionId: string) => ({ ...info(id, 'g'), collectionId });
+    const first = (change: Partial<Library>) => {
+      const [{ collections, expansions }] = view(change);
+      return {
+        collections: collections.map(({ id, isOwn }) => [id, isOwn]),
+        assigned: Object.fromEntries(expansions.map(({ id, collectionId }) => [id, collectionId])),
+      };
+    };
+
+    it('[coleccion-expansiones] AC9 adds them after those of the catalog, also the empty ones', () => {
+      expect(
+        first({
+          collections: [own('mine', 'Mine'), own('other', 'Other', 'h')],
+          expansions: [assigned('x', 'mine')],
+        }),
+      ).toMatchObject({
+        collections: [
+          ['c', false],
+          ['mine', true],
+        ],
+        assigned: { x: 'mine' },
+      });
+    });
+
+    it.each([
+      ['name', own('mine', ' c ')],
+      ['id', own('c', 'Other name')],
+    ])(
+      '[coleccion-expansiones] AC9 shows the one of the catalog instead of one with the same %s',
+      (_, collection) => {
+        expect(
+          first({ collections: [collection], expansions: [assigned('x', collection.id)] }),
+        ).toMatchObject({ collections: [['c', false]], assigned: { x: 'c' } });
+      },
+    );
+
+    it('leaves without collection an expansion of one that does not exist', () => {
+      expect(
+        first({
+          collections: [own('other', 'Other', 'h')],
+          expansions: [assigned('x', 'gone'), assigned('y', 'other')],
+        }).assigned,
+      ).toMatchObject({ x: undefined, y: undefined });
+    });
+
+    it('does not carry the collection of a missing game to the first one', () => {
+      const expansions = [{ ...info('x', 'gone'), collectionId: 'c' }];
+      expect(first({ expansions }).assigned).toMatchObject({ x: undefined });
+    });
   });
 });

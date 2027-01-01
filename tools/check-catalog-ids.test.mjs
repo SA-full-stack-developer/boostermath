@@ -45,6 +45,18 @@ test('collects game, expansion and product ids sorted', () => {
   rmSync(dir, { recursive: true });
 });
 
+test('collects the ids of the collections of each game', () => {
+  const { dir } = fixture();
+  writeFileSync(
+    join(dir, 'games.json'),
+    JSON.stringify([
+      { id: 'g', name: 'G', expansions: ['e.json'], collections: [{ id: 'c', name: 'C' }] },
+    ]),
+  );
+  assert.ok(collectIds(dir).includes('collection:g/c'));
+  rmSync(dir, { recursive: true });
+});
+
 test('fails when a reference id disappears', () => {
   const { dir, reference, writeExpansion } = fixture();
   quiet(() => run({ dataDir: dir, referencePath: reference, update: true }));

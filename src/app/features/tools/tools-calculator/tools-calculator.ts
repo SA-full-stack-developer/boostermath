@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { optionGroups } from '@core/data/library/collection-view';
 import { okLimit } from '@core/domain/pricing/price-rule';
 import { FormField, form } from '@angular/forms/signals';
 import { RATE_CURRENCIES } from '@core/data/rates/rates';
@@ -37,6 +39,7 @@ export class ToolsCalculator {
   protected readonly moods = { ok: 'wink', wa: 'surprised', ko: 'angry' } as const;
   protected readonly entry = form(this.editor.draft, toolsRules);
   private readonly _dictionary = inject(LanguageService).dictionary;
+  private readonly _catalog = inject(CatalogStore);
   protected readonly ranges = computed(() => {
     const dictionary = this._dictionary();
     const upTo = translateKey(dictionary, 'tools.ranges.upTo');
@@ -50,9 +53,11 @@ export class ToolsCalculator {
   });
   protected readonly expansions = computed(() => {
     const options = this.editor.expansions();
+    const other = translateKey(this._dictionary(), 'catalog.game.otherExpansions');
     return {
       ids: options.map(({ id }) => id),
       labels: Object.fromEntries(options.map(({ id, label }) => [id, label])),
+      groups: this._catalog.games().flatMap((game) => optionGroups(game, other, game.name)),
     };
   });
 }

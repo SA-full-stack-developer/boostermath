@@ -1,13 +1,11 @@
 <app-form-modal [heading]="heading()" (closed)="closed.emit()">
-  <p class="form-message">{{ message() }}</p>
-  <ng-content />
-  <div class="form-actions">
-    <button type="button" class="button" (click)="closed.emit()">
-      <app-icon class="button__icon" name="x" />{{ 'common.form.cancel' | translate }}
-    </button>
-    <ng-content select="[confirmAction]" />
-    <button type="button" class="button button--danger" (click)="confirmed.emit()">
-      <app-icon class="button__icon" name="check" />{{ confirmLabel() }}
-    </button>
-  </div>
+  <app-confirm-content
+    [message]="message()"
+    [confirmLabel]="confirmLabel()"
+    (confirmed)="confirmed.emit()"
+    (cancelled)="closed.emit()"
+  >
+    <ng-content />
+    <ng-content select="[confirmAction]" ngProjectAs="[confirmAction]" />
+  </app-confirm-content>
 </app-form-modal>

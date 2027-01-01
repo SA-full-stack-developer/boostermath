@@ -211,6 +211,7 @@ describe('convertLegacy', () => {
       games: [{ id: 'g-mine', name: 'Mine', icon: 'i', image: 'data:image/png;base64,x' }],
       gameEdits: { g: { name: 'Renamed', icon: '', image: '' } },
       hiddenGames: ['h'],
+      collections: [],
       expansions: [
         {
           id: 'x',
@@ -234,6 +235,22 @@ describe('convertLegacy', () => {
       recentExpansions: ['x', 'a'],
     });
     expect(data.expansions.get('x')?.products['x/thing'].own).toMatchObject({ name: 'Thing' });
+  });
+
+  it('[coleccion-expansiones] AC9 turns the series of own expansions into collections', () => {
+    const custom = [
+      { id: 'x', name: 'X', game: 'g', serie: 'Megaevolución' },
+      { id: 'y', name: 'Y', game: 'g', serie: 'megaevolución' },
+    ];
+    const { library } = convert({ meta: { custom, expOv: { a: { serie: 'Kept' } } } });
+    expect(library.collections).toEqual([
+      { id: 'megaevolucion', gameId: 'g', name: 'Megaevolución', logo: '' },
+    ]);
+    expect(library.expansions.map(({ series, collectionId }) => [series, collectionId])).toEqual([
+      ['', 'megaevolucion'],
+      ['', 'megaevolucion'],
+    ]);
+    expect(library.expansionEdits).toEqual({ a: { series: 'Kept' } });
   });
 
   it('AC6 recovers an expansion that is nowhere else', () => {

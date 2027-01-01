@@ -51,6 +51,7 @@ export const collectIds = (dataDir = DATA) => {
   const ids = [];
   for (const game of readJson(join(dataDir, 'games.json'))) {
     ids.push(`game:${game.id}`);
+    for (const { id } of game.collections ?? []) ids.push(`collection:${game.id}/${id}`);
     for (const { expansion } of expansionsOf(game, dataDir)) {
       ids.push(`expansion:${expansion.id}`);
       for (const slug of productSlugs(expansion.csv)) ids.push(`product:${expansion.id}/${slug}`);

@@ -11,6 +11,7 @@
 .picture__image {
   display: block;
   object-fit: contain;
+  object-position: var(--picture-position, center);
 }
 
 .picture__placeholder {

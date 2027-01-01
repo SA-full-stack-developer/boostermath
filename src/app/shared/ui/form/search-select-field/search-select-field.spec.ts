@@ -10,6 +10,7 @@ import { SearchSelectField } from './search-select-field';
       name="expansion"
       [options]="['a', 'b', 'c']"
       [labels]="labels"
+      [groups]="groups()"
       [(value)]="value"
     />
     <button type="button" data-testid="outside">fuera</button>`,
@@ -17,6 +18,7 @@ import { SearchSelectField } from './search-select-field';
 class Host {
   readonly labels = { a: 'Megaevolución', b: 'Fuegos' };
   readonly value = signal('b');
+  readonly groups = signal<{ label: string; options: string[] }[]>([]);
 }
 
 describe('SearchSelectField', () => {
@@ -48,10 +50,71 @@ describe('SearchSelectField', () => {
     };
     const texts = () => options().map(({ textContent }) => textContent?.trim());
     const value = () => fixture.componentInstance.value();
-    return { element, trigger, search, options, texts, value, open, write, press, settle };
+    return { fixture, element, trigger, search, options, texts, value, open, write, press, settle };
   };
 
   afterEach(() => document.body.replaceChildren());
+
+  const renderGrouped = async () => {
+    const rendered = await render();
+    rendered.fixture.componentInstance.groups.set([
+      { label: 'Primera', options: ['a'] },
+      { label: 'Segunda', options: ['b', 'c'] },
+    ]);
+    const groups = () =>
+      [...rendered.element.querySelectorAll('[role="group"]')].map((group) => [
+        group.getAttribute('aria-label'),
+        ...[...group.querySelectorAll('[role="option"]')].map(({ textContent }) =>
+          textContent?.trim(),
+        ),
+      ]);
+    return { ...rendered, groups };
+  };
+
+  it('[coleccion-expansiones] AC11 names each group and moves across them with the arrows', async () => {
+    const { search, options, groups, value, open, press } = await renderGrouped();
+    await open();
+    expect(groups()).toEqual([
+      ['Primera', 'Megaevolución'],
+      ['Segunda', 'Fuegos', 'c'],
+    ]);
+    await press('ArrowUp');
+    expect(search().getAttribute('aria-activedescendant')).toBe(options()[0].id);
+    await press('ArrowDown');
+    await press('ArrowDown');
+    expect(search().getAttribute('aria-activedescendant')).toBe(options()[2].id);
+    await press('Enter');
+    expect(value()).toBe('c');
+  });
+
+  it('[coleccion-expansiones] AC11 hides the groups that the search leaves empty', async () => {
+    const { groups, value, open, write, press } = await renderGrouped();
+    await open();
+    await write('fue');
+    expect(groups()).toEqual([['Segunda', 'Fuegos']]);
+    await write('evolucion');
+    expect(groups()).toEqual([['Primera', 'Megaevolución']]);
+    await press('Enter');
+    expect(value()).toBe('a');
+  });
+
+  it('[coleccion-expansiones] AC11 moves in the visible order when the groups reorder the options', async () => {
+    const { fixture, search, options, texts, value, open, press, settle } = await renderGrouped();
+    fixture.componentInstance.groups.set([
+      { label: 'Primera', options: ['c'] },
+      { label: 'Segunda', options: ['a', 'b'] },
+    ]);
+    await settle();
+    await open();
+    expect(texts()).toEqual(['c', 'Megaevolución', 'Fuegos']);
+    expect(search().getAttribute('aria-activedescendant')).toBe(options()[2].id);
+    await press('ArrowUp');
+    await press('ArrowUp');
+    expect(search().getAttribute('aria-activedescendant')).toBe(options()[0].id);
+    await press('ArrowDown');
+    await press('Enter');
+    expect(value()).toBe('a');
+  });
 
   it('opens on the search box with every option and closes again', async () => {
     const { trigger, search, texts, open } = await render();

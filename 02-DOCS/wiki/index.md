@@ -227,6 +227,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Analyze — visual-review-text (5c)](sdd/verifications/visual-review-text-analyze-2026-12-23.md) | Lectura cruzada de constitución, spec 5c-1..11, plan y tareas T001–T019 con ADR-073 y el código real; comprobaciones en Chromium sobre el prototipo del plan. |
 | [Spec — Revisión de código de la migración](sdd/specs/revision-codigo.md) | Revisión pedida por la persona sobre el código ya hecho: estructura por temas, sin código repetido, tests donde hay lógica propia y arquitectura escrita como el código. |
 | [Spec — PWA y entrega](sdd/specs/pwa-release.md) | Instalar, usar sin conexión, actualizar y publicar la nueva app |
+| [Spec — colecciones de expansiones](sdd/specs/coleccion-expansiones.md) | Agrupar expansiones por colección con logo (aprobada) |
+| [Plan — colecciones de expansiones](sdd/plans/coleccion-expansiones.md) | Colecciones en `games.json` y en la biblioteca (versión 2), conversión de «serie», sobres en secciones y selectores agrupados; ocho trozos (aprobado en piloto automático; ADR-092 aceptada) |
 | [Plan — PWA y entrega](sdd/plans/pwa-release.md) | Service worker oficial, datos frescos, botón Instalar y publicación manual, en cinco entregas (aprobado; ADR-088 y ADR-089 aprobadas) |
 | [Análisis: PWA y entrega](sdd/analysis/pwa-release.md) | Contraste de constitución, spec, plan, tareas y ADR (GATE: PASS en la segunda pasada) |
 | [Verificación: PWA y entrega](sdd/verifications/pwa-release-2026-12-30.md) | AC1 a AC15 en verde; FAIL solo por `check:perf`, pendiente de decisión |
@@ -246,6 +248,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [FTD: recorrido inestable de los 200 ms](ftd/inp-inestable.md) | La medida de filtrar y buscar con todo marcado pasa a `check:perf`, manual; la CI ya no la vigila |
 | [Progreso: recorrido inestable de los 200 ms](sdd/progress/inp-inestable.md) | Lista para integrar: caso de INP movido a `e2e/list-filters.perf.spec.ts` (proyecto `perf`); la CI ya no lo ejecuta |
 | [Progreso: foto de First Partners Serie 1](sdd/progress/foto-first-partners.md) | Lista para integrar: foto de la serie 1 sustituida; `npm run check` en verde según el FTD |
+| [Progreso: colecciones de expansiones](sdd/progress/coleccion-expansiones.md) | Lista para integrar: T001–T009; panel de cierre sin bloqueantes y correcciones en `bf72185` |
 
 ## Estado
 
@@ -258,6 +261,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `fotos-catalogo`: 7 fotos nuevas en productos de cinco expansiones y sus marcas `noPhoto` retiradas; quedan 12 productos sin foto (9 de Flowing Fists, fuera del alcance, y 3 más); `npm run check` en verde según el FTD; integrado en `develop` (PR #94).
 - FTD `foto-first-partners`: la foto de la serie 1 de First Partners sustituida por una que muestra solo la caja de la serie 1; las series 2 y 3 ya mostraban solo la suya; `npm run check` en verde según el FTD; integrado en `develop` (PR #95).
 - FTD `inp-inestable`: el recorrido de INP de filtrar y buscar con todo marcado pasa a `e2e/list-filters.perf.spec.ts` (proyecto `perf`, manual con `npm run check:perf`); el proyecto `e2e` ya no lo ejecuta, así que la CI deja de vigilar el límite de 200 ms en esas vistas; comprobaciones en verde según el FTD; lista para integrar.
+- `coleccion-expansiones`: expansiones agrupadas por colección, con colecciones propias (ADR-092); `npm run check` en verde y panel de cierre sin bloqueantes (correcciones en `bf72185`); lista para integrar.
 - RSC Harness 5.1.8 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.

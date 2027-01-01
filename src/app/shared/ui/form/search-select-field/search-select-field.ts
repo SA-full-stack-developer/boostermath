@@ -2,6 +2,7 @@ import { Component, ElementRef, computed, input, model, signal, viewChild } from
 import { foldText } from '@core/utils/fold-text';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Icon } from '../../icon/icon';
+import { OptionGroup, toSections } from '../option-sections';
 
 @Component({
   selector: 'app-search-select-field',
@@ -15,15 +16,18 @@ export class SearchSelectField {
   readonly name = input.required<string>();
   readonly options = input.required<readonly string[]>();
   readonly labels = input<Readonly<Record<string, string>>>({});
+  readonly groups = input<readonly OptionGroup[]>([]);
   readonly value = model('');
 
   protected readonly isOpen = signal(false);
   protected readonly query = signal('');
   protected readonly active = signal(0);
-  protected readonly matches = computed(() => {
+  protected readonly sections = computed(() => {
     const wanted = foldText(this.query());
-    return this.options().filter((option) => foldText(this.text(option)).includes(wanted));
+    const found = this.options().filter((option) => foldText(this.text(option)).includes(wanted));
+    return toSections(found, this.groups());
   });
+  protected readonly matches = computed(() => this.sections().flatMap(({ options }) => options));
   protected readonly activeId = computed(() =>
     this.matches().length ? `${this.name()}-option-${this.active()}` : null,
   );
@@ -40,7 +44,7 @@ export class SearchSelectField {
   protected toggle() {
     if (this.isOpen()) return this.isOpen.set(false);
     this.query.set('');
-    this.active.set(Math.max(0, this.options().indexOf(this.value())));
+    this.active.set(Math.max(0, this.matches().indexOf(this.value())));
     this.isOpen.set(true);
     setTimeout(() => {
       this._search()?.nativeElement.focus();
@@ -85,6 +89,8 @@ export class SearchSelectField {
   }
 
   private reveal() {
-    this._list()?.nativeElement.children[this.active()]?.scrollIntoView?.({ block: 'nearest' });
+    this._list()
+      ?.nativeElement.querySelector(`[id="${this.activeId()}"]`)
+      ?.scrollIntoView?.({ block: 'nearest' });
   }
 }

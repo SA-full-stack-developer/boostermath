@@ -51,10 +51,10 @@ const empty = (): Snapshot => ({
 
 const valueOf = <T>(slot: { status: string; value?: T }) => slot.value as T;
 
-const imported = (text: string) => {
+const imported = (text: string, current = empty()) => {
   const incoming = readFile(text, catalog);
   if (typeof incoming === 'string') throw new Error(incoming);
-  return mergeBackup(empty(), incoming, catalog).next;
+  return mergeBackup(current, incoming, catalog).next;
 };
 
 const migrated = () => imported(JSON.stringify(exported));
@@ -184,6 +184,7 @@ describe('exportAll', () => {
       games: [],
       gameEdits: {},
       hiddenGames: [],
+      collections: [],
       expansions: [],
       expansionEdits: {},
       data: { base: { seedRevision: 0, seedKeys: [], findings: [], products: {} } },
@@ -273,5 +274,119 @@ describe('exportExpansion', () => {
       5,
     );
     expect(missing).toEqual(['boostermath.v2.library', 'boostermath.v2.expansion.base']);
+  });
+});
+
+describe('export collections', () => {
+  const OWN_LOGO = { id: 'propia', gameId: 'pokemon', name: 'Propia', logo: SVG };
+  const EMPTY_ONE = { id: 'vacia', gameId: 'pokemon', name: 'Vacía', logo: '' };
+  const expansion = {
+    id: 'mia',
+    gameId: 'pokemon',
+    name: 'Mía',
+    query: '',
+    series: '',
+    logo: '',
+    releases: [],
+    ideal: 6,
+    max: 7,
+    rates: {},
+    collectionId: 'propia',
+  };
+  const snapshot = (): Snapshot => ({
+    ...empty(),
+    library: valid({
+      ...LIBRARY.initial,
+      collections: [OWN_LOGO, EMPTY_ONE, { ...OWN_LOGO, gameId: 'otro' }],
+      expansions: [expansion],
+    }),
+  });
+
+  it('[coleccion-expansiones] AC10 brings collections, logos and assignments back', () => {
+    const before = valueOf(snapshot().library);
+    const after = valueOf(roundTrip(snapshot()).library);
+
+    expect(after.collections).toEqual(before.collections);
+    expect(after.expansions).toEqual(before.expansions);
+  });
+
+  it('[coleccion-expansiones] AC10 carries only the collection of the exported expansion', () => {
+    expect(exportExpansion(snapshot(), 'mia', 5).file.collections).toEqual([OWN_LOGO]);
+    expect(exportExpansion(snapshot(), 'gem-pack', 5).file.collections).toEqual([]);
+  });
+
+  const oldText = JSON.stringify({
+    all: true,
+    exps: [{ id: 'vieja', csv: '', game: 'pokemon', name: 'Vieja', serie: 'Antigua' }],
+  });
+  const collectionOf = (id: string, name: string) => ({
+    id,
+    gameId: 'pokemon',
+    name,
+    logo: '',
+  });
+
+  it('[coleccion-expansiones] AC9 turns the series of an old app file into a collection', () => {
+    const library = valueOf(imported(oldText).library);
+
+    expect(library.collections).toEqual([collectionOf('antigua', 'Antigua')]);
+    expect(library.expansions).toMatchObject([{ series: '', collectionId: 'antigua' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 keeps the name of a renamed collection with an old app file', () => {
+    const current = imported(oldText);
+    const renamed = { ...valueOf(current.library), collections: [collectionOf('antigua', 'Mías')] };
+    const moved = { ...renamed, expansions: [] };
+    const library = valueOf(imported(oldText, { ...current, library: valid(moved) }).library);
+
+    expect(library.collections).toEqual([
+      collectionOf('antigua', 'Mías'),
+      collectionOf('antigua-2', 'Antigua'),
+    ]);
+    expect(library.expansions).toMatchObject([{ collectionId: 'antigua-2' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 leaves a reassigned expansion where it is with an old app file', () => {
+    const current = imported(oldText);
+    const before = valueOf(current.library);
+    const moved = {
+      ...before,
+      collections: [collectionOf('otra', 'Otra')],
+      expansions: before.expansions.map((expansion) => ({ ...expansion, collectionId: 'otra' })),
+    };
+    const library = valueOf(imported(oldText, { ...current, library: valid(moved) }).library);
+
+    expect(library.collections).toEqual([collectionOf('otra', 'Otra')]);
+    expect(library.expansions).toMatchObject([{ collectionId: 'otra' }]);
+  });
+
+  const oldFileOf = (...series: [game: string, serie: string][]) =>
+    JSON.stringify({
+      all: true,
+      exps: series.map(([game, serie], index) => ({
+        id: `vieja-${index}`,
+        csv: '',
+        game,
+        name: 'Vieja',
+        serie,
+      })),
+    });
+
+  it('[coleccion-expansiones] AC9 keeps the whole series of an old app file when it is too long', () => {
+    const long = 'x'.repeat(130);
+    const library = valueOf(imported(oldFileOf(['pokemon', long])).library);
+
+    expect(library.collections.map(({ name }) => name)).toEqual(['x'.repeat(120)]);
+    expect(library.expansions).toMatchObject([{ series: long }]);
+  });
+
+  it('[coleccion-expansiones] AC9 names each collection of an old app file after its own game', () => {
+    const text = oldFileOf(['pokemon', 'Antigua'], ['magic', 'ANTIGUA']);
+    const library = valueOf(imported(text).library);
+
+    expect(library.collections).toEqual([
+      collectionOf('antigua', 'Antigua'),
+      { ...collectionOf('antigua', 'ANTIGUA'), gameId: 'magic' },
+    ]);
   });
 });

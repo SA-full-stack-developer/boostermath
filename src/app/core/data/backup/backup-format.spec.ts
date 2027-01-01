@@ -264,3 +264,41 @@ describe('readBackup', () => {
     expect(readBackup(file)).toMatchObject({ calendar: { mine: [{ color: '#2563eb' }] } });
   });
 });
+
+const COLLECTION = { id: 'sv', gameId: 'mio', name: 'Serie', logo: 'https://img.test/sv.png' };
+
+const grouped = (collection: object = COLLECTION) => {
+  const file = backup();
+  return {
+    ...file,
+    collections: [collection],
+    expansions: file.expansions.map((expansion) => ({ ...expansion, collectionId: 'sv' })),
+  };
+};
+
+describe('readBackup collections', () => {
+  it('[coleccion-expansiones] AC10 keeps the collections and the assignment', () => {
+    expect(readBackup(grouped())).toEqual({ ...grouped(), discarded: { findings: 0, marks: 0 } });
+  });
+
+  it('[coleccion-expansiones] AC10 accepts a name of 120 characters and no logo', () => {
+    const file = grouped({ ...COLLECTION, name: 'a'.repeat(120), logo: '' });
+    expect(readBackup(file)).not.toBe('invalid');
+  });
+
+  it.each([
+    { logo: 'javascript:alert(1)' },
+    { logo: undefined },
+    { name: '' },
+    { name: '   ' },
+    { name: 'a'.repeat(121) },
+    { id: 'constructor' },
+    { gameId: '' },
+  ])('[coleccion-expansiones] AC10 rejects a collection with %o', (change) => {
+    expect(readBackup(grouped({ ...COLLECTION, ...change }))).toBe('invalid');
+  });
+
+  it('[coleccion-expansiones] AC10 rejects an assignment that is not an id', () => {
+    expect(readBackup(withValue([...INFO, 'collectionId'], 7))).toBe('invalid');
+  });
+});

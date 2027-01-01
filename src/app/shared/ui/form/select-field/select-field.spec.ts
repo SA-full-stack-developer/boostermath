@@ -66,3 +66,42 @@ describe('SelectField', () => {
     expect(document.activeElement).toBe(select);
   });
 });
+
+@Component({
+  imports: [SelectField],
+  template: `<app-select-field
+    label="Expansión"
+    name="expansion"
+    emptyLabel="Elige"
+    [options]="['a', 'b', 'c', 'new']"
+    [groups]="groups"
+    value="c"
+  />`,
+})
+class GroupedHost {
+  readonly groups = [
+    { label: 'Megaevolución', options: ['a', 'b'] },
+    { label: 'Otras expansiones', options: ['c'] },
+  ];
+}
+
+describe('SelectField with groups', () => {
+  it('[coleccion-expansiones] AC11 names each group and leaves the other options outside', async () => {
+    TestBed.configureTestingModule({ providers: [provideTranslateService()] });
+    const fixture = TestBed.createComponent(GroupedHost);
+    await fixture.whenStable();
+    const select = (fixture.nativeElement as HTMLElement).querySelector(
+      'select',
+    ) as HTMLSelectElement;
+    const groups = [...select.querySelectorAll('optgroup')].map((group) => [
+      group.label,
+      ...[...group.querySelectorAll('option')].map(({ value }) => value),
+    ]);
+    expect(groups).toEqual([
+      ['Megaevolución', 'a', 'b'],
+      ['Otras expansiones', 'c'],
+    ]);
+    expect([...select.options].map(({ value }) => value)).toEqual(['', 'a', 'b', 'c', 'new']);
+    expect(select.value).toBe('c');
+  });
+});

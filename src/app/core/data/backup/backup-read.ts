@@ -42,6 +42,22 @@ const editedRates = (states: Legacy['states'], newestFirst: { id: string }[]) =>
     }),
   );
 
+const asOldFile = ({
+  collections,
+  expansions,
+  ...library
+}: ReturnType<typeof convertLegacy>['library']) => ({
+  ...library,
+  expansions: expansions.map(({ collectionId, ...expansion }) => ({
+    ...expansion,
+    series:
+      expansion.series ||
+      (collections.find(({ id, gameId }) => id === collectionId && gameId === expansion.gameId)
+        ?.name ??
+        ''),
+  })),
+});
+
 const filled = (list: { mine: unknown[]; hidden: string[] }) =>
   list.mine.length + list.hidden.length > 0;
 
@@ -52,7 +68,7 @@ const convert = (legacy: Legacy | null, scope: BackupFile['scope'], catalog: Cat
     catalog,
   );
   const incoming = readBackup({
-    ...library,
+    ...asOldFile(library),
     format: 'boostermath-backup',
     version: 1,
     scope,

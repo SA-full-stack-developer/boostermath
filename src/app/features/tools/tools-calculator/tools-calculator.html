@@ -5,6 +5,7 @@
     [label]="'tools.calculator.expansion' | translate"
     [options]="expansions().ids"
     [labels]="expansions().labels"
+    [groups]="expansions().groups"
     [value]="editor.expansionId()"
     (valueChange)="editor.expansionId.set($event)"
   />
