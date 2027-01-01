@@ -109,6 +109,7 @@ actualizado: 2026-12-31
 | ADR-089 | Publicar con una etiqueta `v*` a `gh-pages` | aprobada |
 | ADR-090 | Pasos de instalación con carga diferida y sin aviso de error | aprobada |
 | ADR-091 | Bajas y movimientos de identificadores del catálogo | propuesta |
+| ADR-092 | Colecciones como entidad propia y conversión de «serie» | aceptada |
 
 ---
 
@@ -1587,3 +1588,20 @@ actualizado: 2026-12-31
 
 **Alternativas:** Dejarlos en la expansión equivocada: conserva los datos guardados, pero el catálogo queda mal. Tabla de equivalencias de identificadores: no pierde nada, pero es código nuevo y se puede añadir después.
 
+## ADR-092 — Colecciones como entidad propia y conversión de «serie»
+
+**Estado:** aceptada (2027-01-01), aprobada por el usuario con el [plan](plans/coleccion-expansiones.md) de `coleccion-expansiones`.
+
+**Contexto:** La spec agrupa las expansiones por colección, con logo, cambio de nombre y colecciones vacías. Hoy solo existe el texto `series` de cada expansión, que no se muestra. En el catálogo no coincide con la agrupación pedida: «30.º Aniversario» tiene serie y va sin colección.
+
+**Decisión:**
+- Una colección se identifica por su juego y su id. Las del catálogo se declaran en `games.json`, con la lista de sus expansiones; las propias, en la biblioteca, que pasa a la versión 2. La expansión propia guarda un `collectionId` opcional.
+- La «serie» de las expansiones propias se convierte en colección propia con una sola función, en tres entradas: datos guardados, app antigua y copias anteriores.
+- Si una colección propia coincide en nombre o id con una del catálogo en su juego, manda la del catálogo. Se resuelve al mostrar, sin reescribir datos.
+- La «serie» puesta por el usuario a expansiones del catálogo se conserva en `expansionEdits`, pero no agrupa (ADR-086).
+- El archivo de copia sigue en la versión 1, con las colecciones como campo opcional. Importar combina (ADR-060) y una expansión sin colección en el archivo no borra la asignación local.
+- `tools/catalog-ids.json` vigila también los ids de colección.
+
+**Consecuencias:** Los archivos anteriores se siguen importando. Una versión de la app anterior a esta ve la biblioteca como más nueva y no la modifica, así que volver atrás después de publicar exige una corrección. `series` queda como dato histórico, sin campo en los formularios.
+
+**Alternativas:** Agrupar por el texto `series`: sin migración, pero sin logo ni colecciones vacías, y cambiar el nombre tocaría todas las expansiones. Declarar la colección en cada fichero de expansión: ocho ficheros en vez de uno y el logo seguiría necesitando otro sitio. Subir el archivo de copia a la versión 2: no aporta nada a los lectores actuales, que ya admiten campos opcionales.
