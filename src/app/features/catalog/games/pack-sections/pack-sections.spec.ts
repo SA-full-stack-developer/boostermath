@@ -94,4 +94,12 @@ describe('PackSections', () => {
     expect(headings()[0].querySelector('img')?.getAttribute('src')).toBe(LOGO_EN);
     expect(headings()[1].textContent?.trim()).toBe('Other expansions');
   });
+
+  it('[coleccion-expansiones] AC1 gives loading priority only to the first pack of the page', async () => {
+    const { element } = await render([MEGA]);
+    const prior = [...element.querySelectorAll('img[fetchpriority="high"]')];
+    expect(prior.map((image) => image.closest('a')?.querySelector('b')?.textContent)).toEqual([
+      'Segunda',
+    ]);
+  });
 });

@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { ViewGame } from '@core/data/catalog/catalog.store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Confirmation } from '@shared/services/announcer/announcer';
 import { ConfirmDialog } from '@shared/ui/dialog/confirm-dialog/confirm-dialog';
@@ -30,7 +30,7 @@ import { PackSections } from '../pack-sections/pack-sections';
   styleUrl: './game-detail.scss',
 })
 export class GameDetail {
-  readonly game = input.required<NonNullable<ReturnType<CatalogStore['findGame']>>>();
+  readonly game = input.required<ViewGame>();
   readonly removed = output();
 
   protected readonly editor = inject(CatalogEditor);

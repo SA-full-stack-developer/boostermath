@@ -9,6 +9,8 @@ import { viewExpansions, viewGames } from '@core/data/library/library-view';
 import { PUBLISHED_RATES, effectiveRates } from '@core/data/rates/rates';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
 
+export type ViewGame = NonNullable<ReturnType<CatalogStore['findGame']>>;
+
 @Service()
 export class CatalogStore {
   private readonly _repository = inject(CatalogRepository);

@@ -1,6 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { logosIn } from '@core/data/catalog/catalog';
-import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { CatalogStore, ViewGame } from '@core/data/catalog/catalog.store';
 import { groupExpansions } from '@core/data/library/collection-view';
 import { releaseDay } from '@core/data/library/library-view';
 import { UserDataRepository } from '@core/data/user/user-data.repository';
@@ -18,7 +18,7 @@ import { BoosterPack } from '../booster-pack/booster-pack';
   styleUrl: './pack-sections.scss',
 })
 export class PackSections {
-  readonly game = input.required<NonNullable<ReturnType<CatalogStore['findGame']>>>();
+  readonly game = input.required<ViewGame>();
 
   protected readonly language = inject(LanguageService).language;
   private readonly _catalog = inject(CatalogStore);
