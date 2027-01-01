@@ -13,7 +13,7 @@ const VIEWPORTS = [
 const PACK_PAGES = [{ name: 'portada', path: '/' }];
 
 const showPacks = async (page: Page) => {
-  await expect(packLinks(page)).toHaveCount(10);
+  await expect(packLinks(page)).toHaveCount(14);
   for (const link of await packLinks(page).all()) await link.scrollIntoViewIfNeeded();
   await page.waitForLoadState('networkidle');
   await page.evaluate(async () => {

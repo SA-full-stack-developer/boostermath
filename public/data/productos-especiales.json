@@ -1,0 +1,29 @@
+{
+  "v": 3,
+  "id": "productos-especiales",
+  "updated": "2027-01-01",
+  "photos": true,
+  "name": "Productos especiales (Special products)",
+  "shortName": "Productos especiales",
+  "q": "Pokemon TCG",
+  "rev": 1,
+  "ok": 6,
+  "mx": 7.5,
+  "fx": {
+    "CNY": 7.524,
+    "JPY": 177.58,
+    "KRW": 1499.01,
+    "TWD": 36.8,
+    "HKD": 8.8316
+  },
+  "fxNote": "CNY, HKD y KRW: referencia BCE del 16/10/2026. JPY y TWD: aproximados (mercado, mediados de octubre).",
+  "fxNoteEn": "CNY, HKD and KRW: ECB reference rate of 16/10/2026. JPY and TWD: approximate (market, mid-October).",
+  "noPhoto": {
+    "Lata apilable marzo 2027": true
+  },
+  "csv": "# nombre;sobres;pvp;extras (descripcion:valor|descripcion:valor);origen;idioma;fecha(AAAA-MM-DD);foto\n# Con 0 sobres el producto es solo referencia: se compara contra su PVP en euros\nHappy Meal Pokémon 2026 McDonald's;0;4,4;;Menú en España con juguete y 2 cartas promo al azar de una serie de 15 (M26). Del 24/11 al 28/12/2026 o hasta agotar existencias. PVP: máximo en restaurante;ES;2026-11-24;;happy-meal-pokemon-2026-mcdonald-s\nUnova Heavy Hitters Colección Prémium;12;59,99 USD;;6 sobres de Black Bolt y 6 de White Flare, promos Zekrom ex, Reshiram ex, Victini y Zoroark, y carta gigante de Kyurem ex;EN;2026-12-04;;unova-heavy-hitters-coleccion-premium\nCaja regalo Pikachu ex Teracristal (chino);21;999 CNY;;璀璨晶耀 皮卡丘专属礼盒: 21 sobres de siete expansiones chinas, carta especial de Pikachu ex, 64 fundas, caja de mazo y marco;CN;2026-12-04;;caja-regalo-pikachu-ex-teracristal-chino\nColección San Valentín 2027;20;14,99 USD;;20 sobres Collect & Share de 3 cartas, pegatinas y caja buzón. PVP según distribuidores, no publicado por Pokémon;EN;2027-01-15;;coleccion-san-valentin-2027\nColección Día de Pokémon 2027;3;14,99 USD;;3 sobres, promo de Pikachu con sello del Día de Pokémon y moneda. PVP según distribuidores, no publicado por Pokémon;EN;2027-01-29;;coleccion-dia-de-pokemon-2027\nMinilata Wonderful Waters;2;9,99 USD;;2 sobres, pegatinas y carta ilustrada. Cinco diseños (Slowbro, Staryu, Dragonair, Froakie y Amaura). PVP según prensa especializada;EN;2027-01-29;;minilata-wonderful-waters\nLata apilable marzo 2027;3;14,99 USD;;3 sobres y 2 hojas de pegatinas. Diseños y PVP sin confirmar (las fuentes no coinciden);EN;2027-03-06;;lata-apilable-marzo-2027\nPlay! Pokémon Prize Pack Series Ten;1;;;Sobre de 6 cartas con el sello Play! Pokémon. No se vende: lo reparten las tiendas de juego organizado;EN;2027-01-01;;play-pokemon-prize-pack-series-ten\n",
+  "finds": [],
+  "noex": {},
+  "sealed": {},
+  "dates": {}
+}

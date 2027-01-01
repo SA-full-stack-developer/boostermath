@@ -17,7 +17,7 @@ import {
 
 test.use({ reducedMotion: 'reduce' });
 
-const POKEMON_EXPANSIONS = 10;
+const POKEMON_EXPANSIONS = 14;
 const FIRST_HEADING = 'Celebración 30';
 const gameButton = (page: Page, name: string) => gamePicker(page).getByRole('button', { name });
 const expectChosen = async (page: Page, name: string) => {
@@ -37,7 +37,8 @@ const perRow = async (page: Page) => {
   const rows = [...new Set(boxes.map(({ y }) => Math.round(y)))].map((top) =>
     boxes.filter(({ y }) => Math.round(y) === top),
   );
-  return { first: rows[0].length, last: rows[rows.length - 1] };
+  const columns = Math.max(...rows.map((row) => row.length));
+  return { columns, last: rows[rows.length - 1] };
 };
 
 test('4a-1 a new visit chooses the first game and shows one pack for each expansion', async ({
@@ -178,8 +179,8 @@ for (const language of ['es', 'en'] as const) {
       await chooseLanguage(page, language);
       await expect(page.locator('html')).toHaveAttribute('lang', language);
       await expect(packLinks(page)).toHaveCount(POKEMON_EXPANSIONS);
-      const { first, last } = await perRow(page);
-      expect(first).toBe(expected);
+      const { columns, last } = await perRow(page);
+      expect(columns).toBe(expected);
       const list = await boxOf(packList(page).last());
       expect(Math.abs(last[0].x - list.x)).toBeLessThanOrEqual(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -198,7 +199,7 @@ for (const language of ['es', 'en'] as const) {
       const main = page.getByRole('main');
       const games = gamePicker(page).getByRole('button');
       await expectFits(page, width, [games, packLinks(page)]);
-      expect((await perRow(page)).first).toBe(2);
+      expect((await perRow(page)).columns).toBe(2);
       await games.last().click();
       await expectFits(page, width, [
         games,

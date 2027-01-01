@@ -51,13 +51,13 @@ const stored = (page: Page, prefix: string) =>
 const waitUntilDone = (page: Page) =>
   expect.poll(() => page.evaluate((key) => localStorage.getItem(key), DONE)).not.toBeNull();
 
-test('AC1 publishes one game, ten expansions and 253 identified products', () => {
+test('AC1 publishes one game, fourteen expansions and 278 identified products', () => {
   const ids = catalog.flatMap((expansion) => expansion?.products.map(({ id }) => id) ?? []);
   expect(catalogGames).toHaveLength(1);
   expect(catalog).not.toContain(null);
-  expect(catalog).toHaveLength(10);
-  expect(ids).toHaveLength(253);
-  expect(new Set(ids).size).toBe(253);
+  expect(catalog).toHaveLength(14);
+  expect(ids).toHaveLength(278);
+  expect(new Set(ids).size).toBe(278);
 });
 
 test('AC7 AC10 migrates the v17 backup once, also with two tabs', async ({ page, context }) => {

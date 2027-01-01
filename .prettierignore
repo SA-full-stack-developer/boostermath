@@ -13,3 +13,4 @@ playwright-report
 test-results
 package-lock.json
 *.md
+resources/nav_backups
