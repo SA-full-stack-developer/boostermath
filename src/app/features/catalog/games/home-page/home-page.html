@@ -1,6 +1,10 @@
 <main>
   <h1 class="home-page__title">{{ 'home.page.title' | translate }}</h1>
   <p class="home-page__tagline">{{ 'home.page.tagline' | translate }}</p>
+  <div class="home-page__about">
+    <app-updated-date [date]="updated()" />
+    <p>{{ 'home.explain.intro' | translate }}</p>
+  </div>
   <app-home-guide />
   @let game = chosenGame();
   @if (game) {
@@ -53,9 +57,5 @@
       <ng-container [ngTemplateOutlet]="newGame" />
     </app-empty-state>
   }
-  <div class="home-page__about">
-    <app-updated-date [date]="updated()" />
-    <p>{{ 'home.explain.intro' | translate }}</p>
-  </div>
   <app-pack-dialog />
 </main>

@@ -30,7 +30,9 @@ import { button, dialog, field, stored } from './support/own-list';
 import { library } from './support/packs';
 
 const MEGA_EXPANSIONS = [
+  'MEGA×MEGA Parade',
   'Puños Fluidos',
+  'Mega Sky Streak',
   'Dominio Delta',
   'Oscuridad Absoluta',
   'Caos Creciente',
@@ -39,6 +41,7 @@ const MEGA_EXPANSIONS = [
   'Fuegos Fantasmales',
   'Megaevolución',
 ];
+const EX_STAR = 'ex★';
 const GAME = '/?juego=mio';
 const OWN_PAGE = '/juegos/mio/propia/';
 const NEW_COLLECTION = 'new:collection';
@@ -77,7 +80,7 @@ for (const [screen, viewport] of SCREENS) {
       await expect(page.getByRole('main').getByText(MEGA, { exact: true })).toBeVisible();
     });
 
-    test('[coleccion-expansiones] AC1 AC2b shows the eight packs under the Megaevolución logo', async ({
+    test('[coleccion-expansiones] AC1 AC2b shows the ten packs under the Megaevolución logo', async ({
       page,
     }) => {
       await open(page, '/?juego=pokemon');
@@ -85,7 +88,11 @@ for (const [screen, viewport] of SCREENS) {
       await expect(packsUnder(page, MEGA)).toHaveText(
         MEGA_EXPANSIONS.map((name) => new RegExp(name)),
       );
-      await expect(packsUnder(page, OTHER)).toHaveText([/30\.º Aniversario/, /Gem Pack/]);
+      await expect(packsUnder(page, OTHER)).toHaveText([
+        /30\.º Aniversario/,
+        /Gem Pack/,
+        /Productos especiales/,
+      ]);
     });
 
     test('[coleccion-expansiones] AC2 orders catalog collections, other expansions and own ones', async ({
@@ -104,10 +111,11 @@ for (const [screen, viewport] of SCREENS) {
           ],
         }),
       );
-      await expect(titles(page)).toHaveCount(3);
-      await expect(titles(page).nth(0)).toHaveAccessibleName(MEGA);
-      await expect(titles(page).nth(1)).toHaveAccessibleName(OTHER);
-      await expect(titles(page).nth(2)).toHaveAccessibleName(OWN_COLLECTION);
+      await expect(titles(page)).toHaveCount(4);
+      await expect(titles(page).nth(0)).toHaveAccessibleName(EX_STAR);
+      await expect(titles(page).nth(1)).toHaveAccessibleName(MEGA);
+      await expect(titles(page).nth(2)).toHaveAccessibleName(OTHER);
+      await expect(titles(page).nth(3)).toHaveAccessibleName(OWN_COLLECTION);
       await expect(packsUnder(page, MEGA).filter({ hasText: 'Extra' })).toHaveCount(1);
       await expect(packsUnder(page, OTHER).filter({ hasText: 'Suelta' })).toHaveCount(1);
       await expect(packsUnder(page, OWN_COLLECTION)).toHaveText([/Antigua/]);
@@ -323,9 +331,10 @@ for (const [screen, viewport] of SCREENS) {
     }) => {
       await openCollections(page, '/data', library({ games: [], expansions: [] }));
       const groups = await calculatorGroups(page);
-      await expect(groups).toHaveCount(2);
-      await expect(groups.first()).toHaveAccessibleName(`Pokémon · ${MEGA}`);
-      await expect(groups.first().getByRole('option')).toHaveCount(MEGA_EXPANSIONS.length);
+      await expect(groups).toHaveCount(3);
+      await expect(groups.first()).toHaveAccessibleName(`Pokémon · ${EX_STAR}`);
+      await expect(groups.nth(1)).toHaveAccessibleName(`Pokémon · ${MEGA}`);
+      await expect(groups.nth(1).getByRole('option')).toHaveCount(MEGA_EXPANSIONS.length);
       await expect(groups.last()).toHaveAccessibleName(`Pokémon · ${OTHER}`);
     });
 
@@ -396,8 +405,9 @@ test.describe('published HTML', () => {
     request,
   }) => {
     await page.goto('/');
-    await expect(titles(page)).toHaveCount(2);
-    await expect(titles(page).first()).toHaveAccessibleName(MEGA);
+    await expect(titles(page)).toHaveCount(3);
+    await expect(titles(page).first()).toHaveAccessibleName(EX_STAR);
+    await expect(titles(page).nth(1)).toHaveAccessibleName(MEGA);
     await expect(titles(page).last()).toHaveAccessibleName(OTHER);
     await expect(packsUnder(page, MEGA)).toHaveCount(MEGA_EXPANSIONS.length);
     const html = await (await request.get('/')).text();

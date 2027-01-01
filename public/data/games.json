@@ -14,7 +14,11 @@
       "oscuridad-absoluta.json",
       "30-aniversario.json",
       "dominio-delta.json",
-      "flowing-fists.json"
+      "flowing-fists.json",
+      "mega-sky-streak.json",
+      "mega-parade.json",
+      "ex-star.json",
+      "productos-especiales.json"
     ],
     "collections": [
       {
@@ -30,8 +34,15 @@
           "caos-creciente.json",
           "oscuridad-absoluta.json",
           "dominio-delta.json",
-          "flowing-fists.json"
+          "flowing-fists.json",
+          "mega-sky-streak.json",
+          "mega-parade.json"
         ]
+      },
+      {
+        "id": "ex-star",
+        "name": "ex★",
+        "expansions": ["ex-star.json"]
       }
     ]
   }

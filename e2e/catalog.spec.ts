@@ -67,13 +67,13 @@ const LIBRARY = {
 const DATA = { seedRevision: 1, seedKeys: [], findings: [], products: {}, rates: {} };
 const FIELDS = { packs: 2, pvp: null, extras: [], origin: '', language: 'ES', date: '', image: '' };
 
-test('AC1 goes from the home to the 253 products', async ({ page, errors }) => {
+test('AC1 goes from the home to the 278 products', async ({ page, errors }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
   const links = packLinks(page);
-  await expect(links).toHaveCount(10);
+  await expect(links).toHaveCount(14);
   let total = 0;
-  for (let index = 0; index < 10; index++) {
+  for (let index = 0; index < 14; index++) {
     const href = await links.nth(index).getAttribute('href');
     await links.nth(index).click();
     await expect(page).toHaveURL(`${href}`);
@@ -81,7 +81,7 @@ test('AC1 goes from the home to the 253 products', async ({ page, errors }) => {
     await page.goBack();
     await expect(chosenGame(page)).toHaveAccessibleName(/^Pokémon/);
   }
-  expect(total).toBe(253);
+  expect(total).toBe(278);
   expect(errors).toEqual([]);
 });
 
@@ -255,10 +255,10 @@ test('AC10 tells which part is missing and recovers', async ({ page }) => {
   await open(page, '/nope');
   await expect(page.getByText('Alguna expansión no se ha podido cargar.')).toBeVisible();
   await page.getByRole('banner').getByRole('link', { name: 'BoosterMath' }).click();
-  await expect(packLinks(page)).toHaveCount(9);
+  await expect(packLinks(page)).toHaveCount(13);
   await page.unroute('**/data/gem-pack.json');
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(packLinks(page)).toHaveCount(10);
+  await expect(packLinks(page)).toHaveCount(14);
   await expect(page.getByRole('button', { name: 'Reintentar' })).toHaveCount(0);
 });
 

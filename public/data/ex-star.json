@@ -1,0 +1,34 @@
+{
+  "v": 3,
+  "id": "ex-star",
+  "updated": "2027-01-01",
+  "photos": true,
+  "name": "ex★: Magma Heartbeat · Lightning Impact · Aurora Ripples",
+  "shortName": "ex★",
+  "q": "Pokemon ex star series",
+  "rel": [["Japón", "2027-05-21"]],
+  "rev": 1,
+  "ok": 6,
+  "mx": 7.5,
+  "fx": {
+    "CNY": 7.524,
+    "JPY": 177.58,
+    "KRW": 1499.01,
+    "TWD": 36.8,
+    "HKD": 8.8316
+  },
+  "fxNote": "CNY, HKD y KRW: referencia BCE del 16/10/2026. JPY y TWD: aproximados (mercado, mediados de octubre).",
+  "fxNoteEn": "CNY, HKD and KRW: ECB reference rate of 16/10/2026. JPY and TWD: approximate (market, mid-October).",
+  "noPhoto": {
+    "Sobre Magma Heartbeat JP": true,
+    "Sobre Lightning Impact JP": true,
+    "Sobre Aurora Ripples JP": true,
+    "Battle Start Deck ex★ JP (6 versiones)": true,
+    "Set de miniálbum de Johto JP": true
+  },
+  "csv": "# nombre;sobres;pvp;extras (descripcion:valor|descripcion:valor);origen;idioma;fecha(AAAA-MM-DD);foto\n# Con 0 sobres el producto es solo referencia: se compara contra su PVP en euros\nSobre Magma Heartbeat JP;1;230 JPY;;Sobre de 5 cartas. Nombre y fecha sin confirmar. PVP estimado por la subida anunciada desde mayo de 2027;JP;2027-05-21;;sobre-magma-heartbeat-jp\nSobre Lightning Impact JP;1;230 JPY;;Sobre de 5 cartas. Nombre y fecha sin confirmar. PVP estimado por la subida anunciada desde mayo de 2027;JP;2027-05-21;;sobre-lightning-impact-jp\nSobre Aurora Ripples JP;1;230 JPY;;Sobre de 5 cartas. Nombre y fecha sin confirmar. PVP estimado por la subida anunciada desde mayo de 2027;JP;2027-05-21;;sobre-aurora-ripples-jp\nBattle Start Deck ex★ JP (6 versiones);0;1800 JPY;;Mazo de 60 cartas, seis versiones. Sin confirmar;JP;2027-05-21;;battle-start-deck-ex-jp-6-versiones\nSet de miniálbum de Johto JP;0;;;Miniálbum y accesorios de Johto. Sin precio ni contenido publicado;JP;2027-05-21;;set-de-minialbum-de-johto-jp\n",
+  "finds": [],
+  "noex": {},
+  "sealed": {},
+  "dates": {}
+}

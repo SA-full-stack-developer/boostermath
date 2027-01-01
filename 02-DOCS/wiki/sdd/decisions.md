@@ -1605,3 +1605,21 @@ actualizado: 2026-12-31
 **Consecuencias:** Los archivos anteriores se siguen importando. Una versión de la app anterior a esta ve la biblioteca como más nueva y no la modifica, así que volver atrás después de publicar exige una corrección. `series` queda como dato histórico, sin campo en los formularios.
 
 **Alternativas:** Agrupar por el texto `series`: sin migración, pero sin logo ni colecciones vacías, y cambiar el nombre tocaría todas las expansiones. Declarar la colección en cada fichero de expansión: ocho ficheros en vez de uno y el logo seguiría necesitando otro sitio. Subir el archivo de copia a la versión 2: no aporta nada a los lectores actuales, que ya admiten campos opcionales.
+
+## ADR-093 — Ficha para todo producto del calendario: expansiones y colección nuevas
+
+**Estado:** propuesta (2027-01-01); la aprueba el usuario al integrar la PR.
+
+**Contexto:** El calendario anunciaba productos sin ficha en ninguna expansión. El usuario pidió crear todas, cada una en su expansión, y crear expansión o colección si no existía.
+
+**Decisión:**
+- `productos-especiales`: expansión sin colección para productos que mezclan expansiones o no pertenecen a ninguna.
+- `mega-sky-streak` (China) y `mega-parade` (M7a) entran en la colección Megaevolución.
+- `ex-star` es una colección nueva, «ex★».
+- El mazo de Liga de Mega-Greninja ex va en Caos Creciente y el blíster de Flygon en Puños Fluidos.
+- No se crea ficha para lo que son eventos (presentaciones, JCC Live) ni para una caja de sobres china cuyo número de sobres no está verificado.
+- Lo no verificado no se inventa: sin PVP o marcado como estimación o sin confirmar en `origen`.
+
+**Consecuencias:** 14 expansiones, 2 colecciones y 278 productos. Dieciséis fichas quedan sin foto. Varias fechas y precios de 2027 pueden cambiar.
+
+**Alternativas:** Meter los productos mixtos en la expansión más cercana: menos expansiones, pero el catálogo diría algo falso. Esperar a que todo esté confirmado: el usuario pidió completar ahora.
