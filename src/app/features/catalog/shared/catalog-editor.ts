@@ -29,6 +29,18 @@ import { StorageService } from '@core/storage/storage.service';
 
 const EXPANSION_PREFIX = expansionDefinition('').key;
 
+const withNewCollection = <T extends object>(
+  library: Library,
+  catalog: CatalogSource,
+  gameId: string,
+  fields: T,
+  collection?: CollectionFields,
+) => {
+  if (!collection) return { library, fields };
+  const added = createCollection(library, catalog, gameId, collection);
+  return { library: added.library, fields: { ...fields, collectionId: added.id } };
+};
+
 @Service()
 export class CatalogEditor {
   private readonly _library = inject(UserDataRepository).library;
@@ -98,25 +110,33 @@ export class CatalogEditor {
     return this._apply((library, catalog) => deleteCollection(library, catalog, gameId, id));
   }
 
-  createExpansion(gameId: string, fields: NewExpansion) {
-    const created = this.newExpansion(gameId, fields);
+  createExpansion(gameId: string, fields: NewExpansion, collection?: CollectionFields) {
+    const created = this.newExpansion(gameId, fields, collection);
     if (!created) return { result: 'blocked' as const, id: '' };
     return { result: saveAtomic(this._library, created.library), id: created.id };
   }
 
-  newExpansion(gameId: string, fields: NewExpansion) {
+  newExpansion(gameId: string, fields: NewExpansion, collection?: CollectionFields) {
     if (!this._catalog.findGame(gameId)) return null;
+    const source = this._catalog.source();
+    const joined = withNewCollection(this._library.value(), source, gameId, fields, collection);
     const stored = this._storedExpansionIds();
-    return createExpansion(this._library.value(), this._catalog.source(), gameId, fields, stored);
+    return createExpansion(joined.library, source, gameId, joined.fields, stored);
   }
 
-  editExpansion(id: string, fields: ExpansionFields) {
-    const isVisible = this._catalog
+  editExpansion(id: string, fields: ExpansionFields, collection?: CollectionFields) {
+    const current = this._catalog
       .games()
-      .some(({ expansions }) => expansions.some((expansion) => expansion.id === id));
-    if (!isVisible) return 'blocked';
+      .flatMap(({ expansions }) => expansions)
+      .find((expansion) => expansion.id === id);
+    if (!current) return 'blocked';
     if (fields.gameId !== undefined && !this._catalog.findGame(fields.gameId)) return 'blocked';
-    return this._apply((library, catalog) => editExpansion(library, catalog, id, fields));
+    return this._apply((library, catalog) => {
+      const gameId = fields.gameId ?? current.gameId;
+      const joined = withNewCollection(library, catalog, gameId, fields, collection);
+      const edited = editExpansion(joined.library, catalog, id, joined.fields);
+      return edited === joined.library ? library : edited;
+    });
   }
 
   restoreExpansion(id: string) {
