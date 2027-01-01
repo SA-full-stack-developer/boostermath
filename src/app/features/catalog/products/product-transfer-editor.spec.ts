@@ -76,8 +76,13 @@ describe('ProductTransferEditor', () => {
     const { editor, catalog } = await start();
     catalog.createGame(lorcana);
     expect(editor.destinations('base')).toEqual([
-      { id: 'pokemon', name: 'Pokémon', expansions: [{ id: 'jungle', name: 'Jungle' }] },
-      { id: 'lorcana', name: 'Lorcana', expansions: [] },
+      {
+        id: 'pokemon',
+        name: 'Pokémon',
+        collections: [],
+        expansions: [{ id: 'jungle', name: 'Jungle' }],
+      },
+      { id: 'lorcana', name: 'Lorcana', collections: [], expansions: [] },
     ]);
     catalog.hideGame('pokemon');
     expect(editor.destinations('base').map(({ id }) => id)).toEqual(['lorcana']);

@@ -34,12 +34,17 @@ export class ProductTransferEditor {
   private readonly _productEditor = inject(ProductEditor);
 
   destinations(sourceId: string) {
-    return this._catalog.games().map(({ id, name, expansions }) => ({
+    return this._catalog.games().map(({ id, name, collections, expansions }) => ({
       id,
       name,
+      collections,
       expansions: expansions
         .filter((expansion) => expansion.id !== sourceId)
-        .map((expansion) => ({ id: expansion.id, name: expansion.name })),
+        .map((expansion) => ({
+          id: expansion.id,
+          name: expansion.name,
+          collectionId: expansion.collectionId,
+        })),
     }));
   }
 

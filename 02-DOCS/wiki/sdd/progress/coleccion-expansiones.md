@@ -14,7 +14,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 ## Estado — 2027-01-01
 
 - Spec aprobada, plan aprobado en piloto automático, ADR-092 aceptada, tareas y `analyze` hechos con sus ajustes aplicados.
-- T001 a T006 hechas. Revisión de T005 aprobada y sus cuatro hallazgos corregidos. Siguiente: revisión de T006 y después T007 (selectores).
+- T001 a T007 hechas. Revisión de T005 aprobada y sus cuatro hallazgos corregidos. Siguiente: revisión de T007 y después T008 (recorridos).
 
 ## Tareas
 
@@ -24,7 +24,7 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - [x] T004 Secciones
 - [x] T005 Gestión
 - [x] T006 Formulario de expansión
-- [ ] T007 Selectores
+- [x] T007 Selectores
 - [ ] T008 Recorridos
 - [ ] T009 Cierre
 
@@ -91,3 +91,13 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 - Los campos de «Nueva colección» van en un grupo con ese título para distinguir sus dos «Nombre».
 - Dos commits por presupuesto de revisión: escritura única y formulario.
 
+
+## T007
+
+- Controles: `check:fast` (1873 unitarios), `check:i18n` y `npm run build` en verde; paquete inicial de 496,21 kB, sin cambios. AC11 citado. `playwright test` completo en verde (2167); axe del selector abierto de la calculadora sin fallos (comprobación puntual, el recorrido es de T008).
+- `shared/ui/form/option-sections.ts` reparte las opciones en grupos; lo que no está en ningún grupo queda suelto al final (`+new`, destino desaparecido).
+- La calculadora pone el juego delante del título del grupo y conserva «Juego · Expansión» en cada opción; así un juego sin colecciones se distingue aunque vaya sin título.
+- `destinations` de `ProductTransferEditor` lleva ahora `collections` y `collectionId`.
+- La lista completa de `playwright test` regenera capturas de `verifications/visual-review-forms`; se han descartado.
+- Incluye el arreglo de la revisión de T006 (`applyWhen` recibe `isNewCollection`).
+- Seguridad: sin dependencias nuevas; `check:audit` con 2 moderadas, ninguna alta.

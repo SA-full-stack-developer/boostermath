@@ -20,7 +20,15 @@ describe('ProductTransferForm', () => {
     const product = () => TestBed.inject(CatalogStore).view(EXPANSION).products[0];
     const editor = {
       destinations: () => [
-        { id: 'pokemon', name: 'Pokémon', expansions: [{ id: 'other', name: 'Other' }] },
+        {
+          id: 'pokemon',
+          name: 'Pokémon',
+          collections: [{ id: 'mega', name: 'Megaevolución', isOwn: false }],
+          expansions: [
+            { id: 'loose', name: 'Loose' },
+            { id: 'other', name: 'Other', collectionId: 'mega' },
+          ],
+        },
       ],
       snapshot: () => ({ product: product(), findings: [] }),
       transfer: vi.fn(() => ({
@@ -58,8 +66,22 @@ describe('ProductTransferForm', () => {
       element.querySelector('form')?.dispatchEvent(new Event('submit'));
       await fixture.whenStable();
     };
-    return { announce, outcome, send };
+    return { announce, element, outcome, send };
   };
+
+  it('[coleccion-expansiones] AC11 groups the destinations by collection', async () => {
+    const { element } = await render('copy');
+    const select = element.querySelectorAll('select')[1];
+    const groups = [...select.querySelectorAll('optgroup')].map((group) => [
+      group.label,
+      ...[...group.querySelectorAll('option')].map(({ value }) => value),
+    ]);
+    expect(groups).toEqual([
+      ['Megaevolución', 'other'],
+      ['Otras expansiones', 'loose'],
+    ]);
+    expect([...select.options].map(({ value }) => value)).toEqual(['', 'other', 'loose', '+new']);
+  });
 
   it.each([
     ['copy', 'catalog.transfer.copied'],

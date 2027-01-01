@@ -11,6 +11,7 @@ import {
 import { FormField, form } from '@angular/forms/signals';
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
+import { optionGroups } from '@core/data/library/collection-view';
 import { LanguageService } from '@core/i18n/language.service';
 import { translateKey } from '@core/i18n/translate-key';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -77,14 +78,19 @@ export class ProductTransferForm {
     const moved = this._destinations()
       .flatMap(({ expansions }) => expansions)
       .find(({ id }) => id === expansionId);
-    return toChoices(
-      [
-        ...(game?.expansions ?? []),
-        { id: NEW_EXPANSION, name: translateKey(this._dictionary(), 'catalog.edit.expansion.new') },
-      ],
-      expansionId,
-      moved?.name ?? this._gone(),
-    );
+    const dictionary = this._dictionary();
+    const other = translateKey(dictionary, 'catalog.game.otherExpansions');
+    return {
+      ...toChoices(
+        [
+          ...(game?.expansions ?? []),
+          { id: NEW_EXPANSION, name: translateKey(dictionary, 'catalog.edit.expansion.new') },
+        ],
+        expansionId,
+        moved?.name ?? this._gone(),
+      ),
+      groups: game ? optionGroups(game, other) : [],
+    };
   });
 
   constructor() {
