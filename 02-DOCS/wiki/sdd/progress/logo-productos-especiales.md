@@ -13,7 +13,7 @@ Rama `feature/logo-productos-especiales`, desde `develop`. [FTD](../../ftd/logo-
 
 ## Estado — 2027-01-01
 
-- **Lista para integrar** contra `develop` (cambios en el árbol de trabajo, sin commit ni push).
+- **Integrada** en `develop` (PR #101).
 - Logo del sobre en español e inglés visible en la portada, según la captura del FTD.
 - `npm run check` completo en 0 tras el último cambio de código y datos: 1884 unitarios y 1059, 722 y 51 pruebas de navegador.
 
@@ -35,7 +35,7 @@ Rama `feature/logo-productos-especiales`, desde `develop`. [FTD](../../ftd/logo-
 ## Pendiente de confirmar
 
 - Fuente de las latas apilables (diseños, contenido y PVP son filtraciones sin confirmar por Pokémon).
-- Revisión del usuario; commit, push y PR contra `develop` cuando lo pida.
+- Ninguno: integrada en `develop` (PR #101).
 
 ## Decision queue
 
@@ -66,4 +66,4 @@ Vacía.
 
 ## Siguiente paso
 
-Revisión del usuario; commit, push y PR contra `develop` cuando lo pida.
+Ninguno: integrada en `develop` (PR #101).

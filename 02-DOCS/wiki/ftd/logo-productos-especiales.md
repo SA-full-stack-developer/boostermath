@@ -1,7 +1,7 @@
 ---
 type: ftd
 title: Logo del sobre de Productos especiales
-status: in-progress
+status: done
 timestamp: 2027-01-01T00:00:00Z
 ---
 
@@ -24,7 +24,7 @@ El sobre de «Productos especiales» muestra un emblema propio, en español y en
 
 ## Siguiente paso
 
-Revisión del usuario; commit, push y PR contra `develop` cuando lo pida.
+Ninguno: integrada en `develop` (PR #101).
 
 ## Otros arreglos pedidos en la misma rama
 
