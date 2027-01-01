@@ -242,8 +242,8 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Revisión de las mejoras de arnés P1-P6](ftd/harness-revision.md) | Revisión de las mejoras de arnés P1-P6 |
 | [FTD: actualizar catálogo y calendario](ftd/actualizar-catalogo.md) | Revisión de todos los productos y del calendario hasta 2027; 6 identificadores y 2 campos nuevos (ADR-091, propuesta) |
 | [Progreso: actualizar catálogo y calendario](sdd/progress/actualizar-catalogo.md) | Integrado en `develop` (PR #93): 253 productos, 274 entradas de calendario y `npm run check` en verde; ADR-091 pendiente de aprobar |
-| [FTD: completar el catálogo](ftd/completar-catalogo.md) | Ficha para cada producto del calendario; 4 expansiones y 1 colección nuevas (ADR-093, propuesta) |
-| [Progreso: completar el catálogo](sdd/progress/completar-catalogo.md) | Lista para integrar: 278 productos, 14 expansiones y copia v17 convertida |
+| [FTD: completar el catálogo](ftd/completar-catalogo.md) | Ficha para cada producto del calendario; 4 expansiones y 1 colección nuevas (ADR-093) |
+| [Progreso: completar el catálogo](sdd/progress/completar-catalogo.md) | Integrada (PR #99): 278 productos, 14 expansiones y copia v17 convertida |
 | [Verificación: completar el catálogo](sdd/verifications/completar-catalogo-2027-01-01.md) | PASS: `npm run check` en 0; importación de la copia v17 solo simulada |
 | [FTD: fotos pendientes del catálogo](ftd/fotos-catalogo.md) | 7 fotos nuevas en cinco expansiones y retirada de sus marcas `noPhoto`; quedan 12 productos sin foto |
 | [Progreso: fotos pendientes del catálogo](sdd/progress/fotos-catalogo.md) | Integrado en `develop` (PR #94): 7 fotos añadidas y 7 marcas `noPhoto` retiradas; duda abierta del pack de Costco |
@@ -265,7 +265,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `foto-first-partners`: la foto de la serie 1 de First Partners sustituida por una que muestra solo la caja de la serie 1; las series 2 y 3 ya mostraban solo la suya; `npm run check` en verde según el FTD; integrado en `develop` (PR #95).
 - FTD `inp-inestable`: el recorrido de INP de filtrar y buscar con todo marcado pasa a `e2e/list-filters.perf.spec.ts` (proyecto `perf`, manual con `npm run check:perf`); el proyecto `e2e` ya no lo ejecuta, así que la CI deja de vigilar el límite de 200 ms en esas vistas; comprobaciones en verde según el FTD; lista para integrar.
 - `coleccion-expansiones`: expansiones agrupadas por colección, con colecciones propias (ADR-092); `npm run check` en verde y panel de cierre sin bloqueantes (correcciones en `bf72185`); lista para integrar.
-- FTD `completar-catalogo`: 25 productos nuevos para el calendario, 4 expansiones (`productos-especiales`, `mega-sky-streak`, `mega-parade` y `ex-star`), la colección «ex★» y la copia v17 convertida; `npm run check` en verde según el FTD; ADR-093 propuesta y pendiente de aprobar; lista para integrar.
+- FTD `completar-catalogo`: 25 productos nuevos para el calendario, 4 expansiones (`productos-especiales`, `mega-sky-streak`, `mega-parade` y `ex-star`), la colección «ex★» y la copia v17 convertida; `npm run check` en verde según el FTD; ADR-093 aceptada; integrada (PR #99).
 - RSC Harness 5.1.8 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.

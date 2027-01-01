@@ -1,7 +1,7 @@
 ---
 author: SA-full-stack-developer
 branch: feature/completar-catalogo
-status: in-progress
+status: done
 ---
 # Completar el catálogo con los productos del calendario
 
@@ -33,4 +33,4 @@ Fuera: cambios de código de la app, calendario y noticias, dependencias.
 
 ## Next step
 
-Revisión del usuario y de ADR-093; push y PR contra `develop` cuando lo pida.
+Integrada en `develop` (PR #99). Pendientes en el TO-DO, apartado 1.17.

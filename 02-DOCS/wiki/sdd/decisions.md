@@ -1608,7 +1608,7 @@ actualizado: 2026-12-31
 
 ## ADR-093 — Ficha para todo producto del calendario: expansiones y colección nuevas
 
-**Estado:** propuesta (2027-01-01); la aprueba el usuario al integrar la PR.
+**Estado:** aceptada (2027-01-01); aprobada al integrar la PR #99.
 
 **Contexto:** El calendario anunciaba productos sin ficha en ninguna expansión. El usuario pidió crear todas, cada una en su expansión, y crear expansión o colección si no existía.
 

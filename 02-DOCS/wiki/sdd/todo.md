@@ -4,7 +4,7 @@ tags:
   - todo
   - plan
 estado: activo
-actualizado: 2026-12-30
+actualizado: 2027-01-01
 ---
 
 # TO-DO — BoosterMath Angular 22
@@ -341,6 +341,16 @@ actualizado: 2026-12-30
 - [ ] Poner en verde `check:perf` (móvil), que ya fallaba antes de `pwa-release` (5 de 12): LCP de una expansión y de `/tools`, CLS de `/tools` (0,524; con service worker a veces 0,908), toque en un producto y logos en móvil pequeño ([verificación](verifications/pwa-release-2026-12-30.md)) `[ADAPTAR]`
 - [ ] Aprobación de paridad — la paridad funcional empieza en las specs de producto
 - [ ] Merge a `main` y corte
+
+### 1.17 Completar el catálogo (`completar-catalogo`)
+
+> Pedida el 2027-01-01. Integrada en `develop` (PR #99). Detalle en [progreso](progress/completar-catalogo.md); ADR-093.
+
+- [x] Ficha para cada producto del calendario: 25 productos nuevos, 4 expansiones y la colección «ex★» `[CREAR]`
+- [x] Copia v17 de la app antigua convertida al formato de importación nuevo, en `resources/nav_backups/` `[CREAR]`
+- [ ] Probar en el navegador la importación de `boostermath-kz-v17-nueva-app.json` `[ADAPTAR]`
+- [ ] Fotos que faltan en 16 fichas `[CREAR]`
+- [ ] Confirmar fechas y precios de 2027 `[ADAPTAR]`
 
 ## Fase 2 — Backend y contenido (futuro)
 
