@@ -49,9 +49,10 @@ Rama `feature/coleccion-expansiones`. [Spec](../specs/coleccion-expansiones.md),
 
 ## T003
 
-- Controles: tests, `check:fast` en verde (1824 unitarios); build, paquete inicial 495,55 kB (quedan 4,45 kB); seguridad, colecciones importadas validadas, sin dependencias nuevas y `check:audit` con 2 moderadas, ninguna alta; trazabilidad, AC9 y AC10 citados. `rsc risk --base HEAD`: tier 2 por `merge-data.ts`, no el 1 previsto.
+- Controles: tests, `check:fast` en verde (1827 unitarios); build, paquete inicial 495,55 kB (quedan 4,45 kB); seguridad, colecciones importadas validadas, sin dependencias nuevas y `check:audit` con 2 moderadas, ninguna alta; trazabilidad, AC9 y AC10 citados. `rsc risk --base HEAD`: tier 2 por `merge-data.ts`, no el 1 previsto.
 - `BackupFile.collections` es opcional. Exportar siempre la escribe, también vacía; si falta, la «serie» del archivo se convierte contra las colecciones locales (reutiliza por nombre y nunca pisa por id).
-- Un logo vacío del archivo no borra el local con el mismo juego e id (como la imagen de los productos). Importa sobre todo en un archivo de la app antigua, cuyos ids salen del nombre y llegan sin logo.
+- Un logo vacío del archivo no borra el local con el mismo juego e id (como la imagen de los productos).
+- Revisión de T003: un archivo de la app antigua se importa como uno anterior sin colecciones (`asOldFile` en `backup-read.ts` devuelve la «serie» y quita `collections` y `collectionId`), así que casa solo por nombre y no mueve asignaciones locales.
 - La expansión del archivo sin colección conserva la local del mismo juego antes de convertir la «serie», así que un archivo anterior no la mueve.
 - `core/data/library/collection-match.ts` reúne el emparejado por `matchName` y la reasignación; lo usan copias, migración y conversión.
 - `backupOf` de `backup.service.spec.ts` representa ya un archivo anterior, sin `collections`.

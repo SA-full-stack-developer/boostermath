@@ -666,4 +666,10 @@ describe('mergeBackup collections', () => {
     expect(valueOf<Library>(next.library).collections).toEqual([collection('a', 'Serie')]);
     expect(summary.replacedLists).toEqual(['library']);
   });
+
+  it('[coleccion-expansiones] AC10 leaves the library alone with an older file without library content', () => {
+    const current: Snapshot = { ...snapshot(), library: { status: 'damaged' } };
+
+    expect(merge(current, incoming({ rates: { JPY: 180 } })).next.library).toBe(current.library);
+  });
 });

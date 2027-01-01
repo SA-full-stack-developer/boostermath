@@ -51,10 +51,10 @@ const empty = (): Snapshot => ({
 
 const valueOf = <T>(slot: { status: string; value?: T }) => slot.value as T;
 
-const imported = (text: string) => {
+const imported = (text: string, current = empty()) => {
   const incoming = readFile(text, catalog);
   if (typeof incoming === 'string') throw new Error(incoming);
-  return mergeBackup(empty(), incoming, catalog).next;
+  return mergeBackup(current, incoming, catalog).next;
 };
 
 const migrated = () => imported(JSON.stringify(exported));
@@ -315,16 +315,48 @@ describe('export collections', () => {
     expect(exportExpansion(snapshot(), 'gem-pack', 5).file.collections).toEqual([]);
   });
 
+  const oldText = JSON.stringify({
+    all: true,
+    exps: [{ id: 'vieja', csv: '', game: 'pokemon', name: 'Vieja', serie: 'Antigua' }],
+  });
+  const collectionOf = (id: string, name: string) => ({
+    id,
+    gameId: 'pokemon',
+    name,
+    logo: '',
+  });
+
   it('[coleccion-expansiones] AC9 turns the series of an old app file into a collection', () => {
-    const text = JSON.stringify({
-      all: true,
-      exps: [{ id: 'vieja', csv: '', game: 'pokemon', name: 'Vieja', serie: 'Antigua' }],
-    });
-    const library = valueOf(imported(text).library);
+    const library = valueOf(imported(oldText).library);
+
+    expect(library.collections).toEqual([collectionOf('antigua', 'Antigua')]);
+    expect(library.expansions).toMatchObject([{ series: '', collectionId: 'antigua' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 keeps the name of a renamed collection with an old app file', () => {
+    const current = imported(oldText);
+    const renamed = { ...valueOf(current.library), collections: [collectionOf('antigua', 'Mías')] };
+    const moved = { ...renamed, expansions: [] };
+    const library = valueOf(imported(oldText, { ...current, library: valid(moved) }).library);
 
     expect(library.collections).toEqual([
-      { id: 'antigua', gameId: 'pokemon', name: 'Antigua', logo: '' },
+      collectionOf('antigua', 'Mías'),
+      collectionOf('antigua-2', 'Antigua'),
     ]);
-    expect(library.expansions).toMatchObject([{ series: '', collectionId: 'antigua' }]);
+    expect(library.expansions).toMatchObject([{ collectionId: 'antigua-2' }]);
+  });
+
+  it('[coleccion-expansiones] AC10 leaves a reassigned expansion where it is with an old app file', () => {
+    const current = imported(oldText);
+    const before = valueOf(current.library);
+    const moved = {
+      ...before,
+      collections: [collectionOf('otra', 'Otra')],
+      expansions: before.expansions.map((expansion) => ({ ...expansion, collectionId: 'otra' })),
+    };
+    const library = valueOf(imported(oldText, { ...current, library: valid(moved) }).library);
+
+    expect(library.collections).toEqual([collectionOf('otra', 'Otra')]);
+    expect(library.expansions).toMatchObject([{ collectionId: 'otra' }]);
   });
 });
