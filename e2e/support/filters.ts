@@ -18,3 +18,18 @@ export const closeFilters = async (page: Page) => {
     .click();
   await expect(filtersDialog(page)).toBeHidden();
 };
+
+export const filterGroup = (page: Page, name: string) =>
+  filtersDialog(page).getByRole('group', { name, exact: true });
+
+export const filterOption = (page: Page, groupName: string, name: string) =>
+  filterGroup(page, groupName).getByRole('button', { name, exact: true });
+
+export const productCount = (page: Page) =>
+  page
+    .getByRole('main')
+    .getByRole('status')
+    .filter({ hasText: /producto/ });
+
+export const productSearch = (page: Page) =>
+  page.getByRole('main').getByRole('searchbox', { name: 'Buscar producto' });
