@@ -95,7 +95,7 @@ Del usuario, 2027-01-02:
 - Si se confirma que «Más» se cierra solo al cargar, se corrige en la app (AC5).
 - Verde son tres pasadas seguidas sin reintentos (AC7).
 
-## Assumptions
+## Points to clarify
 
 - **suposición tomada** — La causa del tiempo agotado de `/tools` es el cierre del panel al terminar la navegación. *Base:* traza de la prueba (el botón «Cerrar» se resuelve y pasa a no visible) y `/tools` pintada en el cliente. *Riesgo:* si es otra, cambia AC5; se confirma al reproducir.
 - **suposición tomada** — Corregir una prueba que mide mal entra en la feature. *Base:* sin ello no hay verde. *Riesgo:* ninguno.
