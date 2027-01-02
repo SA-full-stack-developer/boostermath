@@ -1357,7 +1357,7 @@ actualizado: 2027-01-02
 
 ## ADR-076 — Herramientas es la página `/tools`; se retiran el panel y `/calculadora`
 
-**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`. Sustituye a ADR-058.
+**Estado:** aprobada (2026-12-29), pedida por el usuario en `visual-review-2`. Sustituye a ADR-058. Modificada en «se pinta en el cliente» por ADR-095 (2027-01-02).
 
 **Contexto:** las herramientas eran un panel sobre la página y, aparte, la página pública `/calculadora` repetía la misma calculadora. El usuario pide una página como las demás y da por sobrante `/calculadora`.
 

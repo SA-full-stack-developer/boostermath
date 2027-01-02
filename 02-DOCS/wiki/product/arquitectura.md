@@ -195,7 +195,7 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 /obtained                      privado · noindex
 /calendar                      privado · noindex
 /news                          privado · noindex
-/tools                         privado · noindex · calculadora y conversor
+/tools                         privado · noindex · servida ya pintada · calculadora y conversor
 /data                          privado · noindex · exportar, importar y restablecer
 **                             página no encontrada · noindex
 ```
@@ -203,12 +203,12 @@ Rutas estáticas con `loadComponent` / `loadChildren`, separadas en públicas y 
 - Guards funcionales en `core/guards`.
 - `title` por ruta con i18n.
 - Lazy loading por feature.
-- Las rutas públicas se prerenderizan; las privadas no.
+- Las rutas públicas se prerenderizan; las privadas no, salvo `/tools` (ADR-095).
 - Cada página tiene una sola URL para ambos idiomas (ADR-029).
 - Las rutas privadas llevan `noindex` y no entran en el sitemap.
 - El catálogo se lee en build para generar `/juegos/...`; los datos de usuario no se prerenderizan.
 - Las páginas de texto salen de `SITE_PAGES` (`core/seo/site-pages.ts`): cada entrada crea su ruta con `data: { key }`, se prerenderiza, entra en el sitemap y sale en el pie. Cargan `features/info/info-page`.
-- La calculadora y el conversor viven en la página `/tools` (`features/tools/tools-page`), sin indexar (ADR-076).
+- La calculadora y el conversor viven en la página `/tools` (`features/tools/tools-page`), sin indexar (ADR-076), servida ya pintada con valores por defecto y sin datos guardados (ADR-095).
 
 ## 7. UI
 
@@ -384,7 +384,8 @@ core/seo/
 ### 14.2 Prerender
 
 - Angular prerenderiza las rutas públicas en la build.
-- Las páginas de juego y expansión se generan desde el catálogo JSON.
+- `/tools` también se prerenderiza aunque sea privada y lleve `noindex` (ADR-095).
+- Las páginas de juego y expansión se generan desde el catálogo JSON y su logo se incrusta en el HTML tras `ng build` (`tools/inline-logos.mjs`).
 - El HTML inicial contiene H1, contenido principal, metadatos y JSON-LD.
 - La hidratación añade la interactividad; los datos del usuario se cargan después.
 - El service worker no debe servir HTML obsoleto de una ruta pública.

@@ -77,3 +77,27 @@ slug: perf-movil
 - Seguridad: lo leído del DOM pasa por `parseRate` antes de guardarse; sin dependencias nuevas.
 - Trazabilidad: la prueba nueva cita AC1.
 - Sin ejecutar: a11y completa (cierre).
+
+## Panel de cierre (779feb2, 2027-01-02)
+
+Tres refutadores (corrección, seguridad, tests), una ronda, el código en dos trozos. Sin bloqueos ni should-fix. Detalles registrados sin corregir:
+
+- Corrección, aviso (deducido sin ejecutar): `tools-rates.ts`, un tipo escrito antes del arranque se guarda, pero el evento `change` repetido probablemente quita el aviso de guardado.
+- Corrección, nit: `written-before-start.ts`, volver a escribir antes del arranque el valor ya pintado cuenta como no escrito.
+- Seguridad, nit: `tools/inline-logos.mjs`, la ruta del logo no se limita a `dist`; exige poder escribir en `public/data`.
+- Tests, nits: sin test que fije un tipo borrado o no válido antes del arranque; las pruebas de `inline-logos` usan una sola página con logo; AC6 exime los logos de título y no fija la carga "al acercarse".
+- El revisor de tests leyó la verificación antes de atacar: su revisión no fue del todo ciega.
+
+## T004: verificación PASS (2027-01-02)
+
+- Verificación en `sdd/verifications/perf-movil-2027-01-02.md`, sobre `779feb2` con el árbol limpio.
+- `npm run check` en 0: 1887 unitarias, 288 de `tools/`, 1067 e2e, 722 de a11y, 53 de hidratación, `build:site`, metadatos, sitio, secretos, identificadores y 0 clones; paquete inicial 496,41 kB.
+- `npm run check:perf` tres veces seguidas: 15/15 en cada pasada, sin reintentos ni tiempos agotados. LCP de `/tools` 488, 496 y 492 ms (límite 544); LCP de la expansión 472, 424 y 476 ms (límite 648); CLS de `/tools` 0,0002; INP dentro de límite.
+- `npm run check:traceability` en 0: AC1 a AC7 citados.
+- `npm run check:audit` en 0 con el umbral `high` (2 vulnerabilidades moderadas; sin dependencias nuevas).
+- La documentación de cierre queda puesta en `product/arquitectura.md` (rutas servidas), `index.md` y `decisions.md` (ADR-076 anotada como modificada por ADR-095).
+- Sin acta en `sdd/reviews/perf-movil.md`: el panel de cierre consta solo en este progreso (pendiente de confirmar si se archiva aparte).
+
+## Estado
+
+**Lista para integrar** en `develop`: rama `feature/perf-movil`, 6 commits sobre `origin/develop`, sin PR todavía. El merge lo hace el usuario.
