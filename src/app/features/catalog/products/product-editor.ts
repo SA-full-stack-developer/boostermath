@@ -7,6 +7,7 @@ import {
   deleteProduct,
   editProduct,
   restoreProduct,
+  setAllExtras,
   setNotes,
   setPhoto,
 } from '@core/data/product/product-edit';
@@ -67,6 +68,12 @@ export class ProductEditor {
 
   setMark(expansion: CatalogExpansion, id: string, mark: Mark, isOn: boolean) {
     return this._save(expansion, (data) => setMark(data, id, mark, isOn));
+  }
+
+  setAllExtras(expansion: CatalogExpansion, ids: readonly string[], hasExtras: boolean) {
+    const store = this._userData.expansion(expansion.id);
+    const result = store.save(setAllExtras(store.value(), ids, hasExtras));
+    return result === 'invalid' ? 'failed' : result;
   }
 
   setPriority(expansion: CatalogExpansion, id: string, priority: number | null) {

@@ -17,13 +17,15 @@ Requisito del [primer corte](../../../CONTRIBUTING.md#primer-corte) (constituci�
 - "Con e2e" significa que hay un recorrido automático del camino principal; la suite pasó entera (1067 de 1067) el 2027-01-02. No prueba que se vea o se sienta igual.
 - No se ha hecho una comparación pantalla a pantalla de las dos apps en marcha. Lo que no esté en F1 a F25 puede haberse escapado.
 
-## 1. Decisiones que faltan (la app nueva no lo hace)
+## 1. Huecos encontrados y decisión
 
 | Id | Qué falta | Efecto | Recomendación | Decisión |
 | --- | --- | --- | --- | --- |
-| D1 | Botón "Extras contados (todos)": activar o quitar los extras de toda la expansión de una vez | Hay que hacerlo producto a producto. La spec `search-filter-sort` lo dejó para la tarea de extras y esa tarea solo hizo el control por producto | Añadirlo antes del corte | [ ] añadir / [ ] renunciar |
-| D2 | Botón de café con PayPal (F23) | Hoy no se ve en la app antigua porque no tiene dirección puesta | Renunciar; añadirlo cuando haya dirección | [ ] añadir / [ ] renunciar |
-| D3 | Los enlaces antiguos `…/#<expansión>` abrían esa expansión | Un marcador o un enlace compartido así lleva a la portada | Redirigir a la página de la expansión | [ ] añadir / [ ] renunciar |
+| D1 | Botón "Extras contados (todos)": activar o quitar los extras de toda la expansión de una vez | Hay que hacerlo producto a producto. La spec `search-filter-sort` lo dejó para la tarea de extras y esa tarea solo hizo el control por producto | Añadirlo antes del corte | Añadir (2027-01-02) |
+| D2 | Botón de café con PayPal (F23) | Hoy no se ve en la app antigua porque no tiene dirección puesta | Renunciar; añadirlo cuando haya dirección | Renunciar (2027-01-02) |
+| D3 | Los enlaces antiguos `…/#<expansión>` abrían esa expansión | Un marcador o un enlace compartido así lleva a la portada | Redirigir a la página de la expansión | Añadir (2027-01-02) |
+
+D1 y D3 están hechos (rama `feature/huecos-paridad`), con e2e. Los enlaces antiguos se comprueban abriendo `/#<expansión>`.
 
 ## 2. Cambios ya decididos (confirma que siguen valiendo)
 
@@ -49,7 +51,7 @@ Requisito del [primer corte](../../../CONTRIBUTING.md#primer-corte) (constituci�
 | F3 | Catálogo de productos | Página de expansión | Sí | Que no falte ningún producto que uses | [ ] |
 | F4 | Ficha de producto | Carta de producto | Sí | Las dos caras de la carta | [ ] |
 | F5 | Precio y veredicto, límites | Carta y límites de la expansión | Sí | Comparar tres productos con la app antigua | [ ] |
-| F6 | Extras | Carta, "Descontar los extras del precio" | Sí | Ver D1 | [ ] |
+| F6 | Extras | Carta, "Descontar los extras del precio" | Sí | Quitar y poner los de toda la expansión (D1) | [ ] |
 | F7 | Hallazgos | Carta y su ventana | Sí | Editar, marcar no disponible y borrar | [ ] |
 | F8 | Alta de hallazgo | Carta de cada producto | Sí | Apuntar uno con el móvil | [ ] |
 | F9 | Favoritos | `/favorites` | Sí | Prioridad | [ ] |
@@ -66,7 +68,7 @@ Requisito del [primer corte](../../../CONTRIBUTING.md#primer-corte) (constituci�
 | F20 | Imágenes | Carta, expansión y juego | Sí | Subir una foto desde el móvil | [ ] |
 | F21 | Restablecer | `/data` y cada expansión | Sí | Restablecer una expansión | [ ] |
 | F22 | Instalar (PWA) | Botón de instalar | Sí | En el móvil real, en el paso 3 del corte | [ ] |
-| F23 | PayPal | No está | No | Ver D2 | [ ] |
+| F23 | PayPal | No está | No | Renunciado (D2) | [ ] |
 | F24 | Gestión de juegos | Portada | Sí | Crear, renombrar y borrar un juego | [ ] |
 | F25 | Exportar todo | `/data` | Sí | Prueba de datos reales (apartado 4) | [ ] |
 

@@ -434,3 +434,38 @@ for (const path of ['/', GAME, EXPANSION]) {
     });
   }
 }
+
+test('the extras of the whole expansion are removed, kept after a reload and restored', async ({
+  page,
+  errors,
+}) => {
+  await open(page, EXPANSION);
+  const all = (name: string) => page.getByRole('button', { name, exact: true });
+
+  await all('Extras contados (todos)').click();
+  await expect(extras(page, ETB)).toHaveAttribute('aria-pressed', 'false');
+
+  await page.reload();
+  await expect(extras(page, ETB)).toHaveAttribute('aria-pressed', 'false');
+
+  await all('Extras no contados (todos)').click();
+  await expect(extras(page, ETB)).toHaveAttribute('aria-pressed', 'true');
+  await expect(all('Extras contados (todos)')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+for (const path of ['/#30-aniversario', '/index.html#30-aniversario']) {
+  test(`the old link ${path} opens the page of its expansion`, async ({ page, errors }) => {
+    await page.goto(path);
+    await expect(page).toHaveURL(EXPANSION.replace(/\/$/, ''));
+    await expect(heading(page)).toContainText('30');
+    expect(errors).toEqual([]);
+  });
+}
+
+test('an old link with an unknown id stays on the home page', async ({ page, errors }) => {
+  await open(page, '/#nothing');
+  await expect(gamePicker(page)).toBeVisible();
+  await expect(page).toHaveURL('/#nothing');
+  expect(errors).toEqual([]);
+});

@@ -5,6 +5,7 @@ import {
   deleteProduct,
   editProduct,
   restoreProduct,
+  setAllExtras,
   setNotes,
   setPhoto,
 } from './product-edit';
@@ -58,6 +59,17 @@ describe('product-edit', () => {
 
     it('falls back to a generic id when the name has no letters or digits', () => {
       expect(createProduct(data(), 'base', [], fields({ name: '★' })).id).toBe('base/own-product');
+    });
+  });
+
+  describe('setAllExtras', () => {
+    it('sets the extras of every given product and keeps the rest of its data', () => {
+      const saved = data({ products: { 'base/box': { notes: 'n', hasExtras: true } } });
+      const next = setAllExtras(saved, ['base/box', 'base/own-tin'], false);
+      expect(next.products).toEqual({
+        'base/box': { notes: 'n', hasExtras: false },
+        'base/own-tin': { hasExtras: false },
+      });
     });
   });
 

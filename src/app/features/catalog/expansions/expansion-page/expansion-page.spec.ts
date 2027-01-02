@@ -116,6 +116,23 @@ describe('ExpansionPage', () => {
     expect(saved.expansion).toBe('');
   });
 
+  it('removes the extras of every product, own ones included, and then restores them', async () => {
+    const { element, click, fixture } = await render();
+    const data = TestBed.inject(UserDataRepository).expansion('base');
+    const own = { ...EXPANSION.products[0], name: 'Mine' };
+    data.save({
+      ...data.value(),
+      products: { 'base/box': { hasExtras: false }, 'base/own-mine': { own } },
+    });
+    await fixture.whenStable();
+    await click('Extras contados (todos)');
+    const saved = () => Object.values(data.value().products).map(({ hasExtras }) => hasExtras);
+    expect(saved()).toEqual([false, false]);
+    expect(element.textContent).toContain('Extras no contados (todos)');
+    await click('Extras no contados (todos)');
+    expect(saved()).toEqual([true, true]);
+  });
+
   it('declares the way to the expansion with catalog names', async () => {
     const { fixture } = await render();
     const { library } = TestBed.inject(UserDataRepository);

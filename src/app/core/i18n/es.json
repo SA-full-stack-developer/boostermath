@@ -680,6 +680,9 @@
     "expansion": {
       "export": "Exportar expansión",
       "reset": "Restablecer expansión",
+      "extrasCounted": "Extras contados (todos)",
+      "extrasNotCounted": "Extras no contados (todos)",
+      "extrasScope": "Aplica a todos los productos de la expansión",
       "resetConfirm": "Restablecer",
       "resetMessage": "En «{{name}}» se borrarán tus hallazgos, productos propios, ediciones de productos y de la expansión, marcas, observaciones, fotos y límites. Queda como la primera vez, con los hallazgos de ejemplo del catálogo. Esta acción no se puede deshacer.",
       "resetDone": "Expansión restablecida.",

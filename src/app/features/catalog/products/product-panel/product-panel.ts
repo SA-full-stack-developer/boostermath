@@ -14,7 +14,6 @@ import {
 import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { FindingTarget } from '@core/data/finding/finding-edit';
 import { Mark } from '@core/data/product/marks';
-import { UserDataRepository } from '@core/data/user/user-data.repository';
 import { PriceSettings } from '@core/domain/pricing/product-price';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LoadErrorDialog } from '@shared/ui/dialog/load-error-dialog/load-error-dialog';
@@ -64,7 +63,6 @@ export class ProductPanel {
   readonly obtainedNotices = input<{ on?: string; off: string } | null>(null);
   readonly findingsClosed = output();
 
-  private readonly _userData = inject(UserDataRepository);
   private readonly _productEditor = inject(ProductEditor);
   private readonly _findingEditor = inject(FindingEditor);
   private readonly _announcer = inject(Announcer);
@@ -89,14 +87,8 @@ export class ProductPanel {
   });
 
   protected saveExtras(hasExtras: boolean) {
-    const data = this._userData.expansion(this.expansion().id);
-    const { products } = data.value();
     const { id } = this.row().product;
-    const result = data.save({
-      ...data.value(),
-      products: { ...products, [id]: { ...products[id], hasExtras } },
-    });
-    this.outcome().settle(result === 'invalid' ? 'failed' : result);
+    this.outcome().settle(this._productEditor.setAllExtras(this.expansion(), [id], hasExtras));
   }
 
   protected changeMark({ mark, isOn }: { mark: Mark; isOn: boolean }) {

@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
+import { CatalogExpansion } from '@core/data/catalog/catalog';
 import { CatalogStore } from '@core/data/catalog/catalog.store';
 import { splitObtained } from '@core/data/product/marks';
 import { productFacts } from '@core/data/product/product-filter';
@@ -43,6 +44,7 @@ import { ExpansionForm } from '../expansion-form/expansion-form';
 import { LimitField } from '../limit-field/limit-field';
 import { ListFocus } from '../../shared/list-focus';
 import { ProductEditForm } from '../../products/product-edit-form/product-edit-form';
+import { ProductEditor } from '../../products/product-editor';
 import { ProductFilter } from '../../shared/product-filter/product-filter';
 import { ProductPanel } from '../../products/product-panel/product-panel';
 import { injectProductQuery } from '../../shared/product-query';
@@ -89,6 +91,7 @@ export class ExpansionPage {
   private readonly _router = inject(Router);
   protected readonly editor = inject(CatalogEditor);
   private readonly _productRows = inject(ProductRows);
+  private readonly _productEditor = inject(ProductEditor);
   private readonly _announcer = inject(Announcer);
   private readonly _opening = inject(PackOpening);
   private readonly _document = inject(DOCUMENT);
@@ -126,6 +129,9 @@ export class ExpansionPage {
     const found = this.found();
     return found && this._catalog.view(found);
   });
+  protected readonly areAllExtrasOff = computed(
+    () => this.view()?.products.every(({ hasExtras }) => !hasExtras) ?? false,
+  );
   private readonly _rows = computed(() => {
     const found = this.found();
     const view = this.view();
@@ -203,6 +209,12 @@ export class ExpansionPage {
     this.createdId.set(id);
     if (!this._shownRows().some(({ product }) => product.id === id))
       this.outcome().settle(this.query.clear());
+  }
+
+  protected toggleAllExtras(source: CatalogExpansion, products: readonly { id: string }[]) {
+    const ids = products.map(({ id }) => id);
+    const result = this._productEditor.setAllExtras(source, ids, this.areAllExtrasOff());
+    this.outcome().settle(result);
   }
 
   protected restore(id: string) {
