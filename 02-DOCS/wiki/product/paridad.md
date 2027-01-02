@@ -3,7 +3,7 @@ tags:
   - boostermath
   - migracion
   - paridad
-estado: pendiente de aprobación
+estado: aprobada
 actualizado: 2027-01-02
 ---
 
@@ -25,7 +25,7 @@ Requisito del [primer corte](../../../CONTRIBUTING.md#primer-corte) (constituci�
 | D2 | Botón de café con PayPal (F23) | Hoy no se ve en la app antigua porque no tiene dirección puesta | Renunciar; añadirlo cuando haya dirección | Renunciar (2027-01-02) |
 | D3 | Los enlaces antiguos `…/#<expansión>` abrían esa expansión | Un marcador o un enlace compartido así lleva a la portada | Redirigir a la página de la expansión | Añadir (2027-01-02) |
 
-D1 y D3 están hechos (rama `feature/huecos-paridad`), con e2e. Los enlaces antiguos se comprueban abriendo `/#<expansión>`.
+D1 y D3 están hechos (PR #106), con e2e. Los enlaces antiguos se comprueban abriendo `/#<expansión>`.
 
 ## 2. Cambios ya decididos (confirma que siguen valiendo)
 
@@ -79,7 +79,7 @@ D1 y D3 están hechos (rama `feature/huecos-paridad`), con e2e. Los enlaces anti
 3. Entra en `/data`, importa el archivo y lee el resumen: dice lo que no se ha podido asociar.
 4. Comprueba tus hallazgos, marcas, fotos, límites, tipos de cambio, calendario y noticias.
 
-- [ ] Los datos importados están completos.
+- [x] Los datos importados están completos.
 
 Para verlo en el móvil antes del corte: `npm start -- --host 0.0.0.0` (abre la app a tu red) y entra desde el móvil, en la misma wifi, a `http://<IP del ordenador>:4200`. Así no se puede probar la instalación ni el uso sin conexión.
 
@@ -87,4 +87,4 @@ La migración automática de los datos del navegador, sin archivo, solo ocurre e
 
 ## 5. Aprobación
 
-- [ ] Paridad aprobada por el usuario. Fecha:
+- [x] Paridad aprobada por el usuario. Fecha: 2027-01-02. Incluye la prueba de datos reales.

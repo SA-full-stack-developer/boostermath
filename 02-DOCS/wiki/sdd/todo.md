@@ -339,7 +339,7 @@ actualizado: 2027-01-01
 - [x] Revisión adversarial `[RSC]`
 - [x] Actualizar documentación y ADR `[ADAPTAR]`
 - [x] Poner en verde `check:perf` (móvil), que ya fallaba antes de `pwa-release` (5 de 12): LCP de una expansión y de `/tools`, CLS de `/tools` (0,524; con service worker a veces 0,908), toque en un producto y logos en móvil pequeño ([verificación](verifications/pwa-release-2026-12-30.md)) `[ADAPTAR]`. Integrada en `develop` (PR #104) ([verificación](verifications/perf-movil-2027-01-02.md)). Requisito previo del primer corte; va en la feature `perf-movil` ([spec](specs/flujo-produccion.md))
-- [ ] Aprobación de paridad — la paridad funcional empieza en las specs de producto. Requisito previo del primer corte, junto con `check:perf` en verde. Lista de comprobación: [paridad](../product/paridad.md)
+- [x] Aprobación de paridad (2027-01-02) — la paridad funcional empieza en las specs de producto. Requisito previo del primer corte, junto con `check:perf` en verde. Lista de comprobación: [paridad](../product/paridad.md)
 - [ ] Primer corte, con los pasos de [CONTRIBUTING.md](../../../CONTRIBUTING.md#primer-corte) (ADR-094)
 
 ### 1.17 Completar el catálogo (`completar-catalogo`)
