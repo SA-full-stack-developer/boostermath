@@ -14,7 +14,7 @@ const MAX_CLS = 0.1;
 const MAX_INP = 200;
 const MAX_HOME_LCP = 1332;
 const MAX_PACK_BYTES = 153_600;
-const PAGES = ['/', CATALOG_PAGE, '/metodologia/'];
+const PAGES = ['/', '/metodologia/'];
 const MARGIN = 100;
 const LCP_LIMITS: Record<string, number> = {
   '/': MAX_HOME_LCP,
@@ -98,6 +98,11 @@ const loadsFast =
 for (const path of PAGES) {
   test(`loads ${path} fast and without shifting on a phone`, loadsFast(path));
 }
+
+test(
+  '[perf-movil] AC3 loads an expansion fast and without shifting on a phone',
+  loadsFast(CATALOG_PAGE),
+);
 
 test('[perf-movil] AC2 loads /tools fast and without shifting on a phone', loadsFast('/tools'));
 

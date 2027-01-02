@@ -44,3 +44,20 @@ slug: perf-movil
 - Seguridad: `check:secrets` sin hallazgos; sin dependencias ni entradas nuevas; el servidor de pruebas solo escucha en localhost.
 - Trazabilidad: AC1 y AC2 citados; `check:traceability` falla solo por AC3, que llega con T003.
 - Sin ejecutar: suite a11y completa (cierre).
+
+## T003: hecha
+
+- `tools/inline-logos.mjs` corre tras `ng build` en `build:site` y `check:perf`: 11 páginas de expansión llevan su logo como `data:`; `ex-star` y `mega-parade` no tienen logo. El código de la app no cambia.
+- Si ninguna página tiene logo, falla: un cambio de marcado no puede dejar la publicación sin incrustar en silencio.
+- La prueba de LCP de la expansión sale de `PAGES` y pasa a llamarse `[perf-movil] AC3`.
+- RED: `inline-logos.test.mjs` no encontraba el módulo; perf AC3 1212 ms (límite 648). GREEN: 8/8; AC3 468 ms, CLS 0,059, INP 144; AC4 448 ms, CLS 0,059, INP 56 (una pasada).
+- Parpadeo (R2): al activarse, Angular repone el `src` del fichero. Captura con la red y CPU de `check:perf`, en es y en-US: el logo mide 256 x 182 en el mismo sitio y ningún fotograma pintado lo deja en blanco (diferencia máxima 2,2 % con el final en su recuadro, con los anillos girando detrás). Sin errores de consola.
+- Publicación: `publish.yml` ejecuta `check:release`, y su última compilación (`check:meta`, vía `build:site`) incrusta los logos; `check-release` en 0. Las páginas de expansión no están en `ngsw.json`, así que no cambia ningún hash del service worker.
+
+### Controles
+
+- Tests: `check:fast` en verde (1887 unitarias, 288 de `tools/`); perf AC3 y AC4 2/2; `check:hydration` 53/53 (compila en desarrollo, sin incrustar).
+- Build: `build:site` y `check:meta` en 0; paquete inicial 496,41 kB.
+- Seguridad: `check:secrets` sin hallazgos; sin dependencias ni entradas nuevas.
+- Trazabilidad: `check:traceability` en 0.
+- Sin ejecutar: suites e2e y a11y (cierre); el código que prueban no cambia.
