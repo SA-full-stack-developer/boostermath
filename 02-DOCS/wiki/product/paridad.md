@@ -21,9 +21,9 @@ Requisito del [primer corte](../../../CONTRIBUTING.md#primer-corte) (constituci�
 
 | Id | Qué falta | Efecto | Recomendación | Decisión |
 | --- | --- | --- | --- | --- |
-| D1 | Botón "Extras contados (todos)": activar o quitar los extras de toda la expansión de una vez | Hay que hacerlo producto a producto. La spec `search-filter-sort` lo dejó para la tarea de extras y esa tarea solo hizo el control por producto | Añadirlo antes del corte | [ ] añadir / [ ] renunciar |
-| D2 | Botón de café con PayPal (F23) | Hoy no se ve en la app antigua porque no tiene dirección puesta | Renunciar; añadirlo cuando haya dirección | [ ] añadir / [ ] renunciar |
-| D3 | Los enlaces antiguos `…/#<expansión>` abrían esa expansión | Un marcador o un enlace compartido así lleva a la portada | Redirigir a la página de la expansión | [ ] añadir / [ ] renunciar |
+| D1 | Botón "Extras contados (todos)": activar o quitar los extras de toda la expansión de una vez | Hay que hacerlo producto a producto. La spec `search-filter-sort` lo dejó para la tarea de extras y esa tarea solo hizo el control por producto | Añadirlo antes del corte | Añadir (2027-01-02) |
+| D2 | Botón de café con PayPal (F23) | Hoy no se ve en la app antigua porque no tiene dirección puesta | Renunciar; añadirlo cuando haya dirección | Renunciar (2027-01-02) |
+| D3 | Los enlaces antiguos `…/#<expansión>` abrían esa expansión | Un marcador o un enlace compartido así lleva a la portada | Redirigir a la página de la expansión | Añadir (2027-01-02) |
 
 ## 2. Cambios ya decididos (confirma que siguen valiendo)
 
