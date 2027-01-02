@@ -4,7 +4,7 @@ tags:
   - adr
   - decisiones
 estado: vivo
-actualizado: 2027-01-01
+actualizado: 2027-01-02
 ---
 
 # Decisiones de arquitectura (ADR)
@@ -112,6 +112,7 @@ actualizado: 2027-01-01
 | ADR-092 | Colecciones como entidad propia y conversión de «serie» | aceptada |
 | ADR-093 | Ficha para todo producto del calendario | aceptada |
 | ADR-094 | Publicar al integrar en `main`; `develop` integra | aprobada |
+| ADR-095 | `/tools` se sirve ya pintada; medir comprimido e incrustar el logo | aprobada |
 
 ---
 
@@ -1645,3 +1646,18 @@ actualizado: 2027-01-01
 **Consecuencias:** `main` refleja producción. Una urgencia tarda lo que tarden dos PR y la publicación. Tras el corte, devolver el origen de Pages a `main` deja de servir. Que la PR a `main` venga de `develop` es una regla escrita, no una comprobación. Cambia el art. 9 de la constitución.
 
 **Alternativas:** Seguir con la etiqueta: deja `main` con la web antigua y un paso manual por versión. Un flujo aparte para `main`: duplica pasos y permite publicar dos veces a la vez. Retirar la etiqueta ya: habría que integrar en `main` antes de que exista `gh-pages`, con la web caída. Guardar la build en `main`: mezcla código y salida.
+
+## ADR-095 — `/tools` se sirve ya pintada; medir comprimido e incrustar el logo
+
+**Estado:** aprobada por el usuario (2027-01-02). Modifica ADR-076 solo en «se pinta en el cliente».
+
+**Contexto:** `check:perf` falla en móvil. Sin contenido servido, `/tools` no cumple LCP ni CLS. El logo de la expansión se descubre tarde y el servidor de pruebas no comprimía, a diferencia de producción. Ver el [plan perf-movil](plans/perf-movil.md).
+
+**Decisión:**
+- `/tools` se sirve ya pintada y sigue sin indexarse.
+- `check:perf` mide la web comprimida, como el alojamiento real. Los límites de LCP (544 y 648 ms) no cambian.
+- El logo de cada expansión se incrusta en su página tras compilar.
+
+**Consecuencias:** la dirección directa `/tools` responde 200 tras redirigir a `/tools/`, no 404. Cada página de expansión con logo pesa unos 25 kB más. `build:site` y `check:perf` tienen un paso tras `ng build`.
+
+**Alternativas:** Seguir en el cliente: unos 3120 ms. Generar `tools.html`: exige cambiar el servidor y confiar en una conducta de GitHub Pages sin comprobar. Medir sin comprimir: 648 ms no se alcanza. Solo precargar el logo: 872 a 904 ms, obliga a subir el límite.

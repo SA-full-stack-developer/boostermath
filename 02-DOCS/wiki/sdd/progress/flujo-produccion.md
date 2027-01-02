@@ -33,5 +33,5 @@ La petición real a Pages, el entorno y los rulesets se comprueban en el corte.
 - Ese último se corrigió en `CONTRIBUTING.md` (paso 3), `tools/flow-docs.test.mjs` y `AGENTS.md`. Después solo se repitieron las pruebas de los flujos con `GITHUB_REF=refs/heads/main` (24 de 24) y `npm run check:fast` antes del commit; `npm run check` completo es anterior a los arreglos.
 - Ronda 3: `finding-verifier` dio ese hallazgo por cerrado sobre el commit de la feature, sin fallos nuevos en el arreglo. La publicación real con etiqueta no se ejecutó.
 - Quedan sin cambiar, a propósito: AC7 no detecta una regla nueva que contradiga la actual; un push directo a `main` publica hasta que el ruleset se endurezca en el paso 5 del primer corte.
-- Lista para integrar: PR de `feature/flujo-produccion` contra `develop`. El merge es del usuario. La PR 2 (quitar el disparador por etiqueta) se hace durante el primer corte.
+- Integrada en `develop` el 2027-01-02 (PR #103). La PR 2 (quitar el disparador por etiqueta) se hace durante el primer corte.
 - La verificación no autoriza el primer corte.
