@@ -68,7 +68,7 @@ Sigue el orden: integrar en `main` antes del paso 2 deja la web caída.
 1. Crea una etiqueta `v*` sobre `develop`, por ejemplo desde **Releases**. Solo publica si el commit está en `develop`. Se crea `gh-pages`; la web no cambia.
 2. En **Environments**, `github-pages`, admite la rama `gh-pages`. Después, en **Pages**, cambia el origen de Pages a la rama `gh-pages`, raíz. La app nueva pasa a ser pública.
 3. Nada más cambiar el origen, comprueba el dominio `boostermath.com.es`, la web y la instalación en un móvil real, también sobre la app antigua instalada. Si algo falla, devuelve el origen a `main`, para y no sigas con el paso 4: arréglalo y, si cambia el código, repite desde el paso 1 con una etiqueta nueva; si no, repite el paso 2.
-4. Retira el disparador por etiqueta con una PR pequeña a `develop`.
+4. Retira el disparador por etiqueta con una PR pequeña a `develop`. Desde entonces solo publica un push a `main`.
 5. Ajusta la [regla de `main`](#regla-de-main) y añade un ruleset de etiquetas que impida crear `v*`: una etiqueta sobre un commit antiguo todavía publicaría.
 6. Antes, comprueba que Pages sirve `gh-pages`: si sirve `main`, la web cae; vuelve al paso 2. Después, integra la PR de `develop` a `main`, que el agente solo abre si se la pides. Publica sola y `main` pasa a tener la app nueva.
 
