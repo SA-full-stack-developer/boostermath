@@ -61,8 +61,8 @@ const inTemp = (check) => {
   }
 };
 
-test('[flujo-produccion] AC1 AC2 [pwa-release] AC13 only main and version tags start the publication', () => {
-  assert.equal(block(read('publish.yml'), 'on'), "  push:\n    branches: [main]\n    tags: ['v*']");
+test('[flujo-produccion] AC1 AC2 [pwa-release] AC13 only main starts the publication', () => {
+  assert.equal(block(read('publish.yml'), 'on'), '  push:\n    branches: [main]');
 });
 
 test('[flujo-produccion] AC6 every pull request check runs against develop and main', () => {
@@ -171,7 +171,7 @@ test('[pwa-release] AC12 publishes the build that the whole check leaves, hidden
   assert.match(job('verify'), /path: dist\/boostermath\/browser$/m);
 });
 
-test('[pwa-release] AC14 one publication at a time for tags and main, with pinned official actions', () => {
+test('[pwa-release] AC14 one publication at a time, with pinned official actions', () => {
   const yaml = read('publish.yml');
   assert.equal(block(yaml, 'concurrency'), '  group: publish\n  cancel-in-progress: false');
   for (const [, action] of yaml.matchAll(/uses: (\S+)/g)) {
@@ -181,9 +181,9 @@ test('[pwa-release] AC14 one publication at a time for tags and main, with pinne
 
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
-const publish = (root, files, tag) => {
-  const work = join(root, `work-${tag}`);
-  const site = join(root, `site-${tag}`);
+const publish = (root, files, sha) => {
+  const work = join(root, `work-${sha}`);
+  const site = join(root, `site-${sha}`);
   git(root, 'clone', '--quiet', '--depth=1', `file://${join(root, 'origin.git')}`, work);
   write(site, files);
   execFileSync('bash', ['-e', '-c', stepScript('Publish to gh-pages')], {
@@ -192,9 +192,8 @@ const publish = (root, files, tag) => {
     env: {
       ...process.env,
       SITE: site,
-      GITHUB_REF: `refs/tags/${tag}`,
-      GITHUB_REF_NAME: tag,
-      GITHUB_SHA: `sha-${tag}`,
+      GITHUB_REF_NAME: 'main',
+      GITHUB_SHA: sha,
     },
   });
 };
@@ -216,17 +215,17 @@ test('[flujo-produccion] AC4 [pwa-release] AC12 replaces the content of gh-pages
     commit(seed, 'source');
     git(seed, 'push', '--quiet', join(root, 'origin.git'), 'develop');
 
-    publish(root, { 'index.html': 'one', '.nojekyll': '', 'data/a.json': '1' }, 'v1');
+    publish(root, { 'index.html': 'one', '.nojekyll': '', 'data/a.json': '1' }, 'sha-1');
     assert.deepEqual(published(root), ['.nojekyll', 'data/a.json', 'index.html']);
 
-    publish(root, { 'index.html': 'two', CNAME: 'domain' }, 'v2');
+    publish(root, { 'index.html': 'two', CNAME: 'domain' }, 'sha-2');
     assert.deepEqual(published(root), ['CNAME', 'index.html']);
     assert.equal(
       git(join(root, 'origin.git'), 'log', '-1', '--format=%s', 'gh-pages'),
-      'Publish v2 sha-v2',
+      'Publish main sha-2',
     );
 
-    publish(root, { 'index.html': 'two', CNAME: 'domain' }, 'v3');
+    publish(root, { 'index.html': 'two', CNAME: 'domain' }, 'sha-3');
     assert.equal(git(join(root, 'origin.git'), 'rev-list', '--count', 'gh-pages'), '2');
     assert.equal(git(join(root, 'origin.git'), 'rev-list', '--count', 'develop'), '1');
   });
@@ -240,9 +239,9 @@ test('[pwa-release] AC12 never copies a .git of the build over the repository', 
     commit(join(root, 'seed'), 'source');
     git(join(root, 'seed'), 'push', '--quiet', join(root, 'origin.git'), 'develop');
 
-    publish(root, { 'index.html': 'one', '.git/config': 'broken', 'data/.git/HEAD': 'x' }, 'v1');
+    publish(root, { 'index.html': 'one', '.git/config': 'broken', 'data/.git/HEAD': 'x' }, 'sha-1');
     assert.deepEqual(published(root), ['index.html']);
-    assert.equal(existsSync(join(root, 'work-v1/data/.git')), false);
+    assert.equal(existsSync(join(root, 'work-sha-1/data/.git')), false);
   });
 });
 
@@ -253,50 +252,12 @@ test('[flujo-produccion] AC3 [pwa-release] AC14 publishes nothing when a file of
     write(join(root, 'seed'), { 'a.txt': 'source' });
     commit(join(root, 'seed'), 'source');
     git(join(root, 'seed'), 'push', '--quiet', join(root, 'origin.git'), 'develop');
-    write(join(root, 'site-v1'), { 'locked.js': 'secret' });
-    chmodSync(join(root, 'site-v1/locked.js'), 0);
+    write(join(root, 'site-sha-1'), { 'locked.js': 'secret' });
+    chmodSync(join(root, 'site-sha-1/locked.js'), 0);
 
-    assert.throws(() => publish(root, { 'index.html': 'one' }, 'v1'), /locked\.js/);
+    assert.throws(() => publish(root, { 'index.html': 'one' }, 'sha-1'), /locked\.js/);
     assert.equal(git(join(root, 'origin.git'), 'branch', '--list', 'gh-pages'), '');
   });
-});
-
-const requireDevelop = (root, commitish, ref = 'refs/tags/v1') => {
-  git(root, 'checkout', '--quiet', '--detach', commitish);
-  execFileSync('bash', ['-eo', 'pipefail', '-c', stepScript('Require develop', 'verify')], {
-    cwd: root,
-    stdio: 'pipe',
-    env: { ...process.env, GITHUB_REF: ref },
-  });
-};
-
-test('[flujo-produccion] AC1 AC3 [pwa-release] AC14 only main publishes a commit outside develop', () => {
-  inTemp((root) => {
-    git(root, 'init', '--quiet', '--initial-branch=develop');
-    for (const text of ['one', 'two']) {
-      write(root, { 'a.txt': text });
-      commit(root, text);
-    }
-    git(root, 'update-ref', 'refs/remotes/origin/develop', 'HEAD');
-    git(root, 'switch', '--quiet', '-c', 'feature');
-    write(root, { 'a.txt': 'unreviewed' });
-    commit(root, 'unreviewed');
-
-    requireDevelop(root, 'origin/develop');
-    requireDevelop(root, 'origin/develop~1');
-    requireDevelop(root, 'feature', 'refs/heads/main');
-    for (const ref of ['refs/tags/v1', '', 'refs/heads/main-copy']) {
-      assert.throws(() => requireDevelop(root, 'feature', ref), /is not in develop/, ref);
-    }
-    git(root, 'update-ref', '-d', 'refs/remotes/origin/develop');
-    assert.throws(() => requireDevelop(root, 'develop'));
-  });
-});
-
-test('[pwa-release] AC14 checks develop before running anything of the tagged commit', () => {
-  const steps = job('verify').split(/^ {6}- /m);
-  const gate = steps.findIndex((step) => step.startsWith('name: Require develop\n'));
-  assert.ok(steps[gate - 1].startsWith('uses: actions/checkout@'));
 });
 
 test('[pwa-release] AC12 does not publish when the branch cannot be read', () => {
@@ -312,9 +273,8 @@ test('[pwa-release] AC12 does not publish when the branch cannot be read', () =>
           env: {
             ...process.env,
             SITE: root,
-            GITHUB_REF: 'refs/tags/v1',
-            GITHUB_REF_NAME: 'v1',
-            GITHUB_SHA: 'sha-v1',
+            GITHUB_REF_NAME: 'main',
+            GITHUB_SHA: 'sha-1',
           },
         }),
       /nowhere/,

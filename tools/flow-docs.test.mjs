@@ -96,6 +96,7 @@ test('[flujo-produccion] AC8 the first cut lists its requirements and its six st
     steps[2],
     /devuelve el origen a `main`, para y no sigas[^.]*repite desde el paso 1 con una etiqueta nueva/,
   );
+  assert.match(steps[3], /solo publica un push a `main`/);
   assert.match(steps[5], /comprueba que Pages sirve `gh-pages`.*integra la PR/i);
 });
 

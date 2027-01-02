@@ -2,7 +2,7 @@
 type: spec
 status: approved
 date: 2027-01-01
-branch: feature/flujo-produccion
+branch: feature/quitar-etiqueta
 ---
 
 # Spec — Flujo a producción
