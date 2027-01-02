@@ -4,7 +4,7 @@ Vía FTD. Decidido por el usuario el 2027-01-02 sobre [paridad](../../product/pa
 
 ## Estado — 2027-01-02
 
-- **Lista para integrar** en `develop` (rama `feature/huecos-paridad`, sin PR).
+- **Integrada** en `develop` (PR #106). En CI falló una vez `pwa-update` AC6 (`page.goto` abortado) y pasó al relanzarlo; causa sin investigar.
 - D1 y D3 implementados, con unitarias y e2e; `npm run check` completo en 0 y revisión de nivel 1 hecha.
 
 ## Alcance
@@ -33,7 +33,7 @@ Vía FTD. Decidido por el usuario el 2027-01-02 sobre [paridad](../../product/pa
 
 ## Pendiente de confirmar
 
-- La aprobación de [paridad](../../product/paridad.md) y la prueba de datos reales (apartado 4) siguen pendientes de la persona.
+- Paridad aprobada el 2027-01-02.
 - El aviso de `/#%` mal codificado no se ha reproducido ni se ha tocado.
 
 ## Decision queue
