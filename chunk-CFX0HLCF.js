@@ -1,0 +1,1 @@
+var t=(n,e,u,r)=>n!==void 0&&u(n)===e?n:r(e);export{t};

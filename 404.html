@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" data-beasties-container="">
+  <head>
+    <meta charset="utf-8">
+    <title>BoosterMath</title>
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <script>
+      try {
+        const stored = JSON.parse(localStorage.getItem('boostermath.v2.theme'));
+        if (stored.v === 1 && stored.data === 'light') {
+          document.documentElement.style.colorScheme = 'light';
+          const sync = () => {
+            const isDark = document.documentElement.style.colorScheme !== 'light';
+            for (const toggle of document.querySelectorAll('[data-theme-toggle]')) {
+              toggle.setAttribute('aria-pressed', String(isDark));
+            }
+          };
+          const observer = new MutationObserver(sync);
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+          document.addEventListener('DOMContentLoaded', () => {
+            sync();
+            observer.disconnect();
+          });
+        }
+      } catch {}
+      try {
+        const stored = JSON.parse(localStorage.getItem('boostermath.v2.homeGuide'));
+        if (stored.v === 1 && stored.data === false) {
+          document.documentElement.dataset.homeGuide = 'closed';
+        }
+      } catch {}
+    </script>
+    <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+  <style>:root{color-scheme:dark;--color-background:light-dark(#eef3ee, #08130c);--color-surface:light-dark(#ffffff, #0f2216);--color-text:light-dark(#0b1a10, #eef8ef);--color-muted:light-dark(#46584a, #a3bba8);--color-border:light-dark(#b9cdbc, #2a4a34);--color-control:light-dark(#5f7a65, #668a70);--color-brand:light-dark(#1c6b31, #5ed36a);--color-on-brand:light-dark(#ffffff, #04200b);--color-brand-text:light-dark(#1c6b31, #74d983);--color-focus:light-dark(#0b1a10, #d6ffdc);--color-surface-alt:light-dark(#e4ede5, #17301f);--color-on-verdict:light-dark(#ffffff, #101211);--color-backdrop:rgb(0 0 0 / 50%);--color-glow:#39e652;--color-brand-light:light-dark(var(--color-brand), #e4ffe7);--color-on-swatch:#ffffff;--gradient-any-color:conic-gradient( #ef4444, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444 );--color-scrim:rgb(0 0 0 / 94%);--color-on-scrim:#ffffff;--color-ok:light-dark(#14713c, #5ed36a);--color-ok-soft:light-dark(#bfe6cd, #133219);--color-wa:light-dark(#8a5200, #f0b04a);--color-wa-soft:light-dark(#fbdc9c, #33260c);--color-ko:light-dark(#b42323, #b48cff);--color-ko-soft:light-dark(#f5bcbc, #241a3d);--font-family:system-ui, sans-serif;--font-display:"Barlow Condensed", "Arial Narrow", sans-serif-condensed, var(--font-family);--font-size-small:.9rem;--font-size-base:1rem;--font-size-subtitle:1.1rem;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-heavy:800;--space-small:.5rem;--space-compact:.75rem;--space-medium:1rem;--space-large:2rem;--radius:.75rem;--radius-control:3px;--control-height:2.75rem;--content-width:980px;--tab-bar-height:3.5rem}*,*:before,*:after{box-sizing:border-box}@media(width>=64rem){html{scrollbar-gutter:stable}}@media(width<64rem)and (scripting:enabled){html{scroll-padding-bottom:calc(var(--tab-bar-height) + env(safe-area-inset-bottom))}}body{margin:0;background:var(--color-background);color:var(--color-text);font-family:var(--font-family);line-height:1.5}</style><link rel="stylesheet" href="styles-XMOT4WBQ.css" media="print" data-beasties-media="all"><noscript><link rel="stylesheet" href="styles-XMOT4WBQ.css"></noscript></head>
+  <body ngcm="">
+    <app-root></app-root>
+  <script src="main-3YA5DZTN.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script></body>
+</html>

@@ -1,0 +1,1 @@
+import{t as h}from"./chunk-CSV9dhfW.js";import{Fn as jr,kn as g}from"./main-3YA5DZTN.js";var s=o=>{let r=g(h);jr(()=>r.hide({texts:{title:o()}}))};export{s as t};

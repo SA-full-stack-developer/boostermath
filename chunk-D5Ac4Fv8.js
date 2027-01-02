@@ -1,0 +1,1 @@
+import{g as F,it as ny,lt as AT}from"./main-3YA5DZTN.js";var o=class a{transform(r,e){return F(r)?new Date(r).toLocaleDateString(ny[e],{day:`numeric`,month:`short`,year:`numeric`,timeZone:`UTC`}):``}static ɵfac=function(e){return new(e||a)};static ɵpipe=AT({name:`appDay`,type:a,pure:!0})};export{o as t};

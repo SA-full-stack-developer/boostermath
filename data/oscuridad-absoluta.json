@@ -1,0 +1,41 @@
+{
+  "v": 3,
+  "id": "oscuridad-absoluta",
+  "updated": "2026-12-31",
+  "photos": true,
+  "name": "Megaevolución: Oscuridad Absoluta (Pitch Black, PBL) · Abyss Eye (M5)",
+  "formerName": "Megaevolución: Oscuridad Absoluta (Pitch Black) · Abyss Eye (M5)",
+  "shortName": "Oscuridad Absoluta",
+  "q": "Pokemon Pitch Black",
+  "rel": [
+    ["Europa", "2026-07-17"],
+    ["Japón", "2026-05-22"],
+    ["Taiwán/HK", "2026-06-05"],
+    ["Corea", "2026-06-26"]
+  ],
+  "rev": 1,
+  "ok": 4.5,
+  "mx": 6.5,
+  "fx": {
+    "CNY": 7.524,
+    "JPY": 177.58,
+    "KRW": 1499.01,
+    "TWD": 36.8,
+    "HKD": 8.8316
+  },
+  "fxNote": "CNY, HKD y KRW: referencia BCE del 16/10/2026. JPY y TWD: aproximados (mercado, mediados de octubre).",
+  "fxNoteEn": "CNY, HKD and KRW: ECB reference rate of 16/10/2026. JPY and TWD: approximate (market, mid-October).",
+  "noPhoto": {
+    "Mini portafolio con 1 sobre": true
+  },
+  "csv": "# nombre;sobres;pvp;extras (descripcion:valor|descripcion:valor);origen;idioma;fecha(AAAA-MM-DD)\n# Con 0 sobres el producto es solo referencia: se compara contra su PVP en euros\n# --- Europa (ES/EN) ---\nSobre suelto;1;4,99;;PVP oficial (tcg.pokemon.com/es-es). La fecha es la del lanzamiento de la expansión (pendiente de Cardmarket);ES;2026-07-17;;sobre-suelto\nSobre suelto enfundado;1;6,1;;PVP indicado por el usuario. La fecha es la del lanzamiento de la expansión (pendiente de Cardmarket);ES;2026-07-17;;sobre-suelto-enfundado\nSobre Fun Pack (3 cartas);1;2,49;;PVP indicado por el usuario. Trae solo 3 cartas. La fecha es la del lanzamiento de la expansión (pendiente de Cardmarket);ES;2026-07-17;;sobre-fun-pack-3-cartas\nBlíster 1 sobre (Slowpoke);1;6,99;Promo Slowpoke (MEP 086):2,64|Moneda:0,2;PVP de lanzamiento en España. 1 sobre, promo Slowpoke y moneda. Valores de extras estimados;ES;2026-07-17;;blister-1-sobre-slowpoke\nBlíster 3 sobres (Binacle);3;19,99;Promo Binacle (MEP 087):0,12;PVP de lanzamiento en España. 3 sobres y promo Binacle. Valor de la promo estimado;ES;2026-07-17;;blister-3-sobres-binacle\nBlíster Premium Checklane (Gengar);1;12,9;3 promos foil (Gastly, Haunter, Gengar):0,06|Moneda:0,2;PVP de lanzamiento en España. Mismo formato que el Premium Checklane de Caos Creciente. Valores de extras estimados. Las promos son cartas de Equilibrio Perfecto;ES;2026-07-17;;blister-premium-checklane-gengar\nBlíster Premium Checklane (Luxray);1;12,9;3 promos foil (Shinx, Luxio, Luxray):0,06|Moneda:0,2;PVP de lanzamiento en España. Mismo formato que el Premium Checklane de Caos Creciente. Valores de extras estimados. Las promos son cartas de Equilibrio Perfecto;ES;2026-07-17;;blister-premium-checklane-luxray\nBlíster Premium Checklane (Tyrantrum);1;12,9;2 promos foil (Tyrunt, Tyrantrum):0,04|Moneda:0,2;PVP de lanzamiento en España. Mismo formato que el Premium Checklane de Caos Creciente. Valores de extras estimados. Las promos son cartas de Equilibrio Perfecto. En EE. UU. se anuncia como exclusivo de Target, venta en España sin verificar;ES;2026-07-17;;blister-premium-checklane-tyrantrum\nBlíster Premium Checklane (Aurorus);1;12,9;2 promos foil (Amaura, Aurorus):0,04|Moneda:0,2;PVP de lanzamiento en España. Mismo formato que el Premium Checklane de Caos Creciente. Valores de extras estimados. Las promos son cartas de Equilibrio Perfecto. En EE. UU. se anuncia como exclusivo de Target, venta en España sin verificar;ES;2026-07-17;;blister-premium-checklane-aurorus\nBooster Bundle 6 sobres;6;34,99;;PVP de lanzamiento en España. La fecha es la del lanzamiento de la expansión (pendiente de Cardmarket);ES;2026-07-17;;booster-bundle-6-sobres\nETB Pokémon Center 11 sobres;11;59,99;Promo Zarude full art:1,19|Promo Zarude full art con logo Pokémon Center:22,94|65 fundas:2|40 Energías:0,5|6 dados de daño y dado de moneda:0,5|Moneda:0,25|Caja y 6 separadores:3,5;Solo Pokémon Center de EE. UU., Canadá y Reino Unido (59,99 $). Valores de extras estimados. No se vende en España;EN;2026-07-17;;etb-pokemon-center-11-sobres\nCaja Combina y Combate 4 sobres;4;24,99;Mazo de 40 cartas jugable:3|Promo foil holo exclusiva (1 de 4):2;PVP de lanzamiento en España (solo prelanzamientos). Kit de Prelanzamiento, en tiendas de juegos desde el 4 de julio. Valores de extras estimados;ES;2026-07-04;;caja-combina-y-combate-4-sobres\nMedia caja 18 sobres;18;108;;No es producto estándar: se vende como media caja. La fecha es la del lanzamiento de la expansión (pendiente de Cardmarket);ES;2026-07-17;;media-caja-18-sobres\nCaja 36 sobres;36;199,9;;PVP de lanzamiento en España. La fecha es la del lanzamiento de la expansión (pendiente de Cardmarket);ES;2026-07-17;;caja-36-sobres\nMini portafolio con 1 sobre;1;;Mini portafolio (60 cartas):2;PVP en EE. UU. 9,99 $ según tiendas, precio en España sin verificar. Valor del portafolio estimado;EN;2026-10-02;;mini-portafolio-1-sobre\nEnhanced 2-Pack Blister – Gengar / Marshadow / Mimikyu de Team Rocket (español);2;17,99;3 promos foil:0,06|Moneda:0,25;Extras estimados;;2026-10-02;;enhanced-2-pack-blister-gengar-marshadow-mimikyu-de-team-rocket-espanol\nLata Megapotencia (Mega Forces) – Mega Dragonite ex / Mega Darkrai ex / Mega Zeraora ex;4;34,99;Promo foil ex:0,25|Lata:2;4 sobres (2 de Oscuridad Absoluta y 2 de Caos Creciente según aperturas), promo y lata. PVP GAME y El Corte Inglés. Extras estimados;ES;2026-08-28;;lata-megapotencia-mega-forces-mega-dragonite-ex-mega-darkrai-ex-mega-zeraora-ex\nBlíster 2 sobres Zarude;2;13,99;moneda:0,5;Sobres de Oscuridad Absoluta y Caos Creciente, promo foil Zarude (sin valorar) y moneda. PVP: punto medio del rango 12,99-14,99 que diste;ES;2026-08-07;;blister-2-sobres-zarude\n# --- Japón (Abyss Eye, M5) ---\nCaja 30 sobres JP;30;6000 JPY;;200 yenes por sobre (5 cartas);JP;2026-05-22;;caja-30-sobres-jp\n# --- Corea ---\nCaja 30 sobres KR;30;45000 KRW;;1.500 wones por sobre (5 cartas), 45.000 wones la caja;KO;2026-06-26;;caja-30-sobres-kr\n# --- Taiwán / Hong Kong ---\nCaja 30 sobres TW/HK;30;1620 TWD;;54 TWD por sobre. En Hong Kong 390 HKD la caja;ZH;2026-06-05;;caja-30-sobres-tw-hk\nETB Oscuridad Absoluta (Pitch Black);9;54,99;Promo full art:1,19|65 fundas:2|Energías:0,5|Dados y marcadores:0,5|Moneda:0,25|Caja y separadores:3,5;PVP oficial (tcg.pokemon.com/es-es). Extras estimados;ES;2026-07-17;;etb-oscuridad-absoluta-pitch-black\n10 sobres PLUS TW/HK;10;594 TWD;Pack extra de 3 cartas foil y 5 energías:1,5|Caja de cartón:0,3;HK$143 en Hong Kong. Valores de extras estimados;ZH;2026-06-05;;10-sobres-plus-tw-hk\nPack Compañero Mega TW/HK;40;2230 TWD;Marco de carta Mega Darkrai:2|Pack extra de cartas promocionales:1,5;HK$537 en Hong Kong. 4 cajas de 10 sobres. Valores de extras estimados;ZH;2026-06-05;;pack-companero-mega-tw-hk",
+  "finds": [],
+  "noex": {},
+  "dates": {
+    "ETB Oscuridad Absoluta (Pitch Black)": "2026-07-17"
+  },
+  "logo": "assets/expansiones/oscuridad-absoluta.webp",
+  "logoEn": "assets/expansiones/oscuridad-absoluta-en.webp",
+  "formerLogo": "https://imgs.search.brave.com/MQ5okIPdW685FPJ5tnCuiCj6ImBdAV_gH6dPlRpwVEQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/cG9rZW1vbi5jb20v/c3RhdGljLWFzc2V0/cy9jb250ZW50LWFz/c2V0cy9jbXMyLWVz/LWVzL2ltZy90cmFk/aW5nLWNhcmQtZ2Ft/ZS9zZXJpZXMvbWVf/c2VyaWVzL21lMDUv/bWUwNV9sb2dvXzE2/OV9lcy5wbmc",
+  "serie": "Megaevolución"
+}

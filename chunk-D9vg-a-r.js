@@ -1,0 +1,1 @@
+import{Bn as ke,kn as g,ot as zi,q as Es,s as r}from"./main-3YA5DZTN.js";var a=r=>{let c=g(Es).dictionary;return ke(()=>r(c()))};var l=()=>{let i=g(Es).dictionary,a=g(zi);return(s,c)=>{let t=r(i(),s);return a.interpolate(t,c)??t}};export{a as n,l as t};
