@@ -1,0 +1,13 @@
+{
+  "name": "boostermath-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test_connection.mjs"
+  },
+  "dependencies": {
+    "@playwright/mcp": "0.0.86",
+    "@upstash/context7-mcp": "4.9.1",
+    "chrome-devtools-mcp": "1.15.0"
+  }
+}

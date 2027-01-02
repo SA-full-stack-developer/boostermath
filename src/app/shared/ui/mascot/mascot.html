@@ -1,0 +1,10 @@
+@let drawing = mood();
+<img
+  class="mascot"
+  [class.mascot--wa]="tint() === 'wa'"
+  [class.mascot--ko]="tint() === 'ko'"
+  [src]="drawing === 'grin' ? '/brand-ghost.webp' : '/brand-ghost-' + drawing + '.webp'"
+  alt=""
+  width="132"
+  height="192"
+/>

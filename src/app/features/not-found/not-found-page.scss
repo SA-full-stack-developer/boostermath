@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.not-found-page {
+  text-align: center;
+}
+
+.not-found-page__signal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-small);
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1;
+}
+
+.not-found-page__rings {
+  --rings-size: 8rem;
+}

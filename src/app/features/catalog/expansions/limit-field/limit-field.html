@@ -1,0 +1,24 @@
+<label class="short-field">
+  {{ label() }}
+  <input
+    #field
+    class="short-field__input"
+    type="text"
+    appNumericInput="decimal"
+    autocomplete="off"
+    [value]="text()"
+    [readOnly]="isReadOnly()"
+    [attr.aria-invalid]="error() !== null"
+    [attr.aria-describedby]="error() ? name() : null"
+    (input)="write(field.value)"
+    (blur)="isLeft.set(true)"
+  />
+  {{ 'common.euro' | translate }}
+</label>
+<div class="limit-field__error" role="status" [id]="name()">
+  @if (error() === 'order') {
+    {{ 'catalog.limits.order' | translate }}
+  } @else if (error()) {
+    {{ 'catalog.limits.error' | translate }}
+  }
+</div>

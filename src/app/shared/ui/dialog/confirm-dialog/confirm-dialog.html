@@ -1,0 +1,11 @@
+<app-form-modal [heading]="heading()" (closed)="closed.emit()">
+  <app-confirm-content
+    [message]="message()"
+    [confirmLabel]="confirmLabel()"
+    (confirmed)="confirmed.emit()"
+    (cancelled)="closed.emit()"
+  >
+    <ng-content />
+    <ng-content select="[confirmAction]" ngProjectAs="[confirmAction]" />
+  </app-confirm-content>
+</app-form-modal>

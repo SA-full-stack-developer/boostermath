@@ -1,0 +1,37 @@
+@use 'mixins';
+
+.calendar-day__list {
+  @include mixins.plain-list;
+}
+
+.calendar-day__dot {
+  @include mixins.color-dot;
+}
+
+.calendar-day__toggle {
+  @include mixins.flex($align: center);
+
+  min-height: var(--control-height);
+  color: var(--color-brand-text);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.calendar-day__close {
+  display: none;
+}
+
+.calendar-day__more[open] {
+  .calendar-day__open {
+    display: none;
+  }
+
+  .calendar-day__close {
+    display: inline;
+  }
+}

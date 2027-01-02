@@ -1,0 +1,5 @@
+<div class="form-error" role="status" [id]="errorId()">
+  @for (error of errors(); track $index) {
+    <span [class.field-error__hidden]="error.isHidden">{{ error.text }}</span>
+  }
+</div>

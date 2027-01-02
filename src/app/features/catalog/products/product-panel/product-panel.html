@@ -1,0 +1,113 @@
+@let parent = expansion();
+@let entry = row();
+@let item = entry.product;
+<app-product-item
+  [product]="item"
+  [settings]="settings()"
+  [isEdited]="entry.isEdited"
+  [isOwn]="entry.isOwn"
+  [findings]="entry.findings"
+  [collection]="parent.name"
+  [origin]="source()"
+  [headingLevel]="headingLevel()"
+  (extrasChange)="saveExtras($event)"
+  (action)="dialog.set($event)"
+  (findingsOpened)="openFindings()"
+  (markChange)="changeMark($event)"
+  (priorityChange)="changePriority($event)"
+/>
+@defer (when isFindingsOpen(); prefetch on idle) {
+  @if (isFindingsOpen()) {
+    <app-finding-list
+      [expansion]="parent"
+      [product]="item"
+      [settings]="settings()"
+      [findings]="entry.findings"
+      [startAdding]="addFinding() || isAddingFirst()"
+      (findingAction)="changeFinding($event)"
+      (closed)="closeFindings()"
+    />
+  }
+} @error {
+  @if (isFindingsOpen()) {
+    <app-load-error-dialog (closed)="closeFindings()" />
+  }
+}
+@let isEditing = dialog() === 'edit';
+@defer (when isEditing; prefetch on idle) {
+  @if (isEditing) {
+    <app-product-edit-form [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
+  }
+} @error {
+  @if (isEditing) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@let isChangingPhoto = dialog() === 'photo';
+@defer (when isChangingPhoto; prefetch on idle) {
+  @if (isChangingPhoto) {
+    <app-product-photo [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
+  }
+} @error {
+  @if (isChangingPhoto) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@let isWritingNotes = dialog() === 'notes';
+@defer (when isWritingNotes; prefetch on idle) {
+  @if (isWritingNotes) {
+    <app-product-notes [expansion]="parent" [product]="item" (closed)="dialog.set(null)" />
+  }
+} @error {
+  @if (isWritingNotes) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@let mode = transferMode();
+@defer (when !!mode; prefetch on idle) {
+  @if (mode) {
+    <app-product-transfer-form
+      [expansion]="parent"
+      [product]="item"
+      [mode]="mode"
+      [notice]="outcome()"
+      (closed)="dialog.set(null)"
+    />
+  }
+} @error {
+  @if (mode) {
+    <app-load-error-dialog (closed)="dialog.set(null)" />
+  }
+}
+@switch (dialog()) {
+  @case ('restore') {
+    <app-confirm-dialog
+      [heading]="'catalog.edit.product.restore' | translate"
+      [message]="'catalog.edit.product.restoreMessage' | translate: { name: item.name }"
+      [confirmLabel]="'catalog.edit.expansion.restore' | translate"
+      (confirmed)="restoreProduct()"
+      (closed)="dialog.set(null)"
+    />
+  }
+  @case ('remove') {
+    <app-confirm-dialog
+      [heading]="'catalog.edit.product.delete' | translate"
+      [message]="'catalog.edit.product.deleteMessage' | translate: { name: item.name }"
+      [confirmLabel]="'catalog.edit.delete' | translate"
+      (confirmed)="removeProduct()"
+      (closed)="dialog.set(null)"
+    />
+  }
+}
+@if (findingDialog(); as target) {
+  <app-confirm-dialog
+    [heading]="'catalog.finding.delete' | translate"
+    [message]="
+      'catalog.finding.deleteMessage'
+        | translate: { shop: target.finding.shop, price: target.finding.price | appAmount }
+    "
+    [confirmLabel]="'catalog.edit.delete' | translate"
+    (confirmed)="removeFinding(target)"
+    (closed)="findingDialog.set(null)"
+  />
+}

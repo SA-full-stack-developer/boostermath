@@ -1,0 +1,94 @@
+<app-form-modal
+  [heading]="
+    product() ? ('catalog.edit.product.edit' | translate) : ('catalog.edit.product.new' | translate)
+  "
+  (closed)="closed.emit()"
+>
+  <form class="form-stack" novalidate (submit)="save($event)">
+    @let item = preview();
+    @let verdict = tone();
+    <div
+      class="product-edit-form__card"
+      data-testid="product-preview"
+      [class.product-edit-form__card--ok]="verdict === 'ok'"
+      [class.product-edit-form__card--wa]="verdict === 'wa'"
+      [class.product-edit-form__card--ko]="verdict === 'ko'"
+    >
+      <app-text-field
+        [isTitle]="true"
+        [label]="'catalog.edit.product.name' | translate"
+        [formField]="entry.name"
+      />
+      <app-image-field
+        class="product-edit-form__picture"
+        [isHero]="true"
+        [label]="'catalog.edit.product.photoField' | translate"
+        [fallbacks]="[item.asset]"
+        [formField]="entry.image"
+      />
+      <p class="product-edit-form__summary">
+        <span>
+          {{ packsLabel() }} ·
+          @if (pvp(); as euros) {
+            {{ 'catalog.product.pvp' | translate: { price: euros | appAmount } }}
+          } @else {
+            {{ 'catalog.product.pvpUnknown' | translate }}
+          }
+        </span>
+        @if (verdict) {
+          <app-status-tag [verdict]="verdict" />
+        }
+        @if (perPack(); as price) {
+          <b class="product-edit-form__per-pack">{{
+            'catalog.product.perPack' | translate: { price: price | appAmount }
+          }}</b>
+        }
+      </p>
+      <div class="product-edit-form__tiles" data-testid="product-tiles">
+        <app-text-field
+          class="product-edit-form__tile"
+          [isTile]="true"
+          [label]="'catalog.edit.product.packs' | translate"
+          numeric="integer"
+          [formField]="entry.packs"
+        />
+        <app-text-field
+          class="product-edit-form__tile"
+          [isTile]="true"
+          [label]="'catalog.edit.product.pvpAmount' | translate"
+          numeric="decimal"
+          [formField]="entry.pvpAmount"
+        />
+        <app-select-field
+          class="product-edit-form__tile"
+          [isTile]="true"
+          [label]="'catalog.edit.product.pvpCurrency' | translate"
+          [options]="currencies"
+          [formField]="entry.pvpCurrency"
+        />
+      </div>
+      <div class="product-edit-form__tiles" data-testid="product-tiles">
+        <app-select-field
+          class="product-edit-form__tile"
+          [isTile]="true"
+          [label]="'catalog.edit.product.language' | translate"
+          [options]="languages"
+          [formField]="entry.language"
+        />
+        <app-text-field
+          class="product-edit-form__tile"
+          type="date"
+          [isTile]="true"
+          [label]="'catalog.edit.product.date' | translate"
+          [formField]="entry.date"
+        />
+      </div>
+    </div>
+    <app-extras-field [field]="entry.extras" />
+    <app-form-actions
+      [hasRequiredNote]="true"
+      [result]="outcome.result()"
+      (cancelled)="closed.emit()"
+    />
+  </form>
+</app-form-modal>

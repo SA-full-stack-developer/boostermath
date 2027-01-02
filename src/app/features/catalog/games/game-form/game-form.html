@@ -1,0 +1,21 @@
+<app-form-modal
+  [heading]="
+    game() ? ('catalog.edit.game.edit' | translate) : ('catalog.edit.game.new' | translate)
+  "
+  (closed)="closed.emit()"
+>
+  <form class="form-stack" novalidate (submit)="save($event)">
+    <app-text-field [label]="'catalog.edit.game.name' | translate" [formField]="entry.name" />
+    <app-icon-picker [label]="'catalog.edit.game.icon' | translate" [formField]="entry.icon" />
+    <app-image-field
+      [label]="'catalog.edit.game.image' | translate"
+      [formField]="entry.image"
+      [isLegendHidden]="true"
+    />
+    <p class="form-note">
+      {{ 'common.form.requiredNote' | translate }}<br />
+      {{ 'catalog.edit.game.imageHint' | translate }}
+    </p>
+    <app-form-actions [result]="outcome.result()" (cancelled)="closed.emit()" />
+  </form>
+</app-form-modal>

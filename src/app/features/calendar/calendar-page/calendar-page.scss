@@ -1,0 +1,103 @@
+@use 'mixins';
+@use 'variables';
+
+$grid-width: calc(7 * (var(--control-height) + 1.5px));
+
+.calendar-page__bar {
+  @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
+}
+
+.calendar-page__step {
+  min-width: var(--control-height);
+}
+
+.calendar-page__month {
+  min-width: 11rem;
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.calendar-page__grid {
+  width: max(100%, #{$grid-width});
+  margin-block: var(--space-medium);
+  margin-inline: calc((100% - max(100%, #{$grid-width})) / 2);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar-page__weekday {
+  @include mixins.muted-small;
+}
+
+.calendar-page__cell {
+  padding: 0;
+  border: variables.$border-line;
+}
+
+.calendar-page__day {
+  @include mixins.flex($align: center, $justify: center);
+  @include mixins.hover-glow;
+
+  position: relative;
+  flex-direction: column;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &[aria-current='date'] {
+    background: var(--color-surface);
+    font-weight: var(--font-weight-bold);
+    text-decoration: underline;
+  }
+
+  &[aria-pressed='true'] {
+    padding: 0;
+    border: 2px solid var(--color-brand-text);
+  }
+}
+
+.calendar-page__chosen {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  font-size: 0.75rem;
+}
+
+.calendar-page__marks {
+  @include mixins.flex($gap: 0.15rem, $align: center, $justify: center, $wrap: true);
+
+  min-height: var(--space-small);
+}
+
+.calendar-page__badge {
+  font-size: var(--font-size-small);
+
+  min-width: 1.1em;
+  padding-inline: 0.2em;
+  border-radius: var(--radius);
+  background: var(--color-brand-text);
+  color: var(--color-background);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-align: center;
+
+  &::after {
+    content: attr(data-count);
+  }
+}
+
+.calendar-page__dot {
+  @include mixins.color-dot;
+}
+
+.calendar-page__day-title {
+  margin-block: var(--space-medium) 0;
+  font-size: var(--font-size-subtitle);
+}

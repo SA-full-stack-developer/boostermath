@@ -1,0 +1,25 @@
+@use 'mixins';
+
+.page-index {
+  @include mixins.tool-card;
+}
+
+.page-index__title {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.page-index__list {
+  @include mixins.plain-list;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  column-gap: var(--space-medium);
+}
+
+.page-index__link {
+  @include mixins.flex($align: center);
+
+  min-height: var(--control-height);
+  overflow-wrap: anywhere;
+}

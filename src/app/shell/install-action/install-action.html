@@ -1,0 +1,5 @@
+@if (installService.mode() !== 'none') {
+  <button class="button install-action" type="button" (click)="press()">
+    <app-icon class="button__icon" name="download" />{{ 'common.install.action' | translate }}
+  </button>
+}

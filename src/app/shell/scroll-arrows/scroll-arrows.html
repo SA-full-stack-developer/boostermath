@@ -1,0 +1,20 @@
+@if (isScrollable()) {
+  <button
+    type="button"
+    class="scroll-arrows__button"
+    [attr.aria-label]="'common.scrollTop' | translate"
+    [attr.aria-disabled]="isAtTop()"
+    (click)="scrollToTop()"
+  >
+    <app-icon name="chevron-up" />
+  </button>
+  <button
+    type="button"
+    class="scroll-arrows__button"
+    [attr.aria-label]="'common.scrollBottom' | translate"
+    [attr.aria-disabled]="isAtBottom()"
+    (click)="scrollToBottom()"
+  >
+    <app-icon name="chevron-down" />
+  </button>
+}

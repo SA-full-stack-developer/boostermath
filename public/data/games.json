@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pokemon",
+    "name": "Pokémon",
+    "icon": "⚡",
+    "img": "assets/juegos/pokemon.webp",
+    "expansions": [
+      "gem-pack.json",
+      "megaevolucion.json",
+      "fuegos-fantasmales.json",
+      "heroes-ascendentes.json",
+      "equilibrio-perfecto.json",
+      "caos-creciente.json",
+      "oscuridad-absoluta.json",
+      "30-aniversario.json",
+      "dominio-delta.json",
+      "flowing-fists.json",
+      "mega-parade.json",
+      "ex-star.json",
+      "productos-especiales.json"
+    ],
+    "collections": [
+      {
+        "id": "megaevolucion",
+        "name": "Megaevolución",
+        "logo": "assets/expansiones/megaevolucion.webp",
+        "logoEn": "assets/expansiones/megaevolucion-en.webp",
+        "expansions": [
+          "megaevolucion.json",
+          "fuegos-fantasmales.json",
+          "heroes-ascendentes.json",
+          "equilibrio-perfecto.json",
+          "caos-creciente.json",
+          "oscuridad-absoluta.json",
+          "dominio-delta.json",
+          "flowing-fists.json",
+          "mega-parade.json"
+        ]
+      },
+      {
+        "id": "ex-star",
+        "name": "ex★",
+        "expansions": ["ex-star.json"]
+      }
+    ]
+  }
+]

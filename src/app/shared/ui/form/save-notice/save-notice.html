@@ -1,0 +1,19 @@
+<p class="form-error" role="status">
+  @switch (result()) {
+    @case ('failed') {
+      {{ 'common.form.saveFailed' | translate }}
+    }
+    @case ('blocked') {
+      {{ 'common.form.blocked' | translate }}
+    }
+  }
+</p>
+<div role="status">
+  @if (success(); as done) {
+    <p class="notice notice--success">
+      <app-icon name="check" />
+      {{ done.message }}
+      <a [routerLink]="done.link">{{ done.linkLabel }}</a>
+    </p>
+  }
+</div>

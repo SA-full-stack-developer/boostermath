@@ -1,0 +1,11 @@
+@use 'mixins';
+
+:host {
+  display: contents;
+}
+
+.install-action {
+  @include mixins.from-large {
+    margin: var(--space-small) var(--space-small) 0;
+  }
+}

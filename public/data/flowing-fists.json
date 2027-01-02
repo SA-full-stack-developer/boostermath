@@ -1,0 +1,49 @@
+{
+  "v": 3,
+  "id": "flowing-fists",
+  "updated": "2027-01-01",
+  "photos": true,
+  "name": "Megaevolución: Puños Fluidos (Flowing Fists, FLO) · Aura Seeker (M7)",
+  "shortName": "Puños Fluidos",
+  "formerName": "Megaevolución: Flowing Fists (Aura Seeker, M7)",
+  "logo": "assets/expansiones/flowing-fists-en.webp",
+  "q": "Pokemon Flowing Fists",
+  "formerRel": [["Japón", "2026-11-27"]],
+  "rel": [
+    ["Europa", "2027-02-06"],
+    ["Japón", "2026-11-27"],
+    ["Taiwán/HK", "2026-12-04"],
+    ["Corea", "2026-12-23"]
+  ],
+  "rev": 1,
+  "ok": 6,
+  "mx": 7.5,
+  "fx": {
+    "CNY": 7.524,
+    "JPY": 177.58,
+    "KRW": 1499.01,
+    "TWD": 36.8,
+    "HKD": 8.8316
+  },
+  "fxNote": "CNY, HKD y KRW: referencia BCE del 16/10/2026. JPY y TWD: aproximados (mercado, mediados de octubre).",
+  "fxNoteEn": "CNY, HKD and KRW: ECB reference rate of 16/10/2026. JPY and TWD: approximate (market, mid-October).",
+  "noPhoto": {
+    "Sobre suelto enfundado": true,
+    "Blíster 1 sobre (Tynamo)": true,
+    "Blíster Premium Checklane (Bastiodon)": true,
+    "Blíster Premium Checklane (Primarina)": true,
+    "Media caja 18 sobres": true,
+    "Caja 36 sobres": true,
+    "Lata Heroic Charge – Pikachu ex / Eevee ex / Mega-Rayquaza ex": true,
+    "Caja 30 sobres KR": true,
+    "Caja 30 sobres TW/HK": true
+  },
+  "csv": "# nombre;sobres;pvp;extras (descripcion:valor|descripcion:valor);origen;idioma;fecha(AAAA-MM-DD)\n# Con 0 sobres el producto es solo referencia: se compara contra su PVP en euros\n# --- Japón (Aura Seeker, M7) ---\nCaja 30 sobres JP;30;6000 JPY;;200 yenes por sobre (5 cartas), caja de 30 sobres. Aura Seeker es la versión japonesa de Flowing Fists;JP;2026-11-27;;caja-30-sobres-jp\nFunda de mazo Mega-Lucario Z (64 fundas) JP;0;889 JPY;;Accesorio sin sobres, a la venta con Hadou Seeker;JP;2026-11-27;;funda-de-mazo-mega-lucario-z-64-fundas-jp\nCaja de mazo Mega-Lucario Z JP;0;500 JPY;;Accesorio sin sobres, a la venta con Hadou Seeker;JP;2026-11-27;;caja-de-mazo-mega-lucario-z-jp\nFunda de mazo premium brillo Mega-Absol Z (64 fundas) JP;0;990 JPY;;Accesorio sin sobres, a la venta con Hadou Seeker;JP;2026-11-27;;funda-de-mazo-premium-brillo-mega-absol-z-64-fundas-jp\n# --- Europa (ES/EN) ---\nSobre suelto;1;;;10 cartas. PVP en euros no publicado (EE. UU. 4,49 $);ES;2027-02-06;;sobre-suelto\nSobre suelto enfundado;1;;;Cuatro diseños (Mega-Lucario Z, Mega-Absol Z, Mega-Garchomp Z, Mega-Glimmora). PVP en euros no publicado (EE. UU. 4,49 $);ES;2027-02-06;;sobre-suelto-enfundado\nBlíster 1 sobre (Tynamo);1;8,90;Promo Tynamo:0,2|Moneda Eevee:0,2;PVP estimado, precio de preventa en tienda española, no oficial (EE. UU. 5,49 $). Composición de moneda sin confirmar;ES;2027-02-06;;blister-1-sobre-tynamo\nBlíster 3 sobres (Wimpod);3;19,99;Promo Wimpod (MEP 126):1;PVP estimado, preventa en tiendas españolas 18,90-21,95 €, no oficial (EE. UU. 13,99 $);ES;2027-02-06;;blister-3-sobres-wimpod\nBlíster Premium Checklane (Bastiodon);1;9,90;Promos foil:0,06|Moneda Eevee:0,2;PVP estimado, preventa en tienda española 9,90 € (otra tienda 14,95 €), no oficial;ES;2027-02-06;;blister-premium-checklane-bastiodon\nBlíster Premium Checklane (Primarina);1;9,90;Promos foil:0,06|Moneda Eevee:0,2;PVP estimado, preventa en tienda española 9,90 € (otra tienda 14,95 €), no oficial;ES;2027-02-06;;blister-premium-checklane-primarina\nBlíster Checklane Target (Silvally);1;;Promo Silvally:0,2;Según Darkdex y PokeGuardian, exclusivo de Target (EE. UU.). Una tienda española lo anuncia a 9,90 € como Blíster Premium;EN;2027-02-06;;blister-checklane-target-silvally\nBlíster Checklane Target (Armarouge);1;;Promo Armarouge:0,2;Según Darkdex y PokeGuardian, exclusivo de Target (EE. UU.). Una tienda española lo anuncia a 9,90 € como Blíster Premium;EN;2027-02-06;;blister-checklane-target-armarouge\nBooster Bundle 6 sobres;6;29,90;;PVP estimado, preventa en tiendas españolas 29,90-39,95 €, no oficial (EE. UU. 26,94 $);ES;2027-02-06;;booster-bundle-6-sobres\nETB Puños Fluidos;9;55,99;Promo full art Riolu (MEP 127):ES=3 EN=4|65 fundas Mega-Lucario Z:4|40 energías:0,5|Dados, moneda y marcadores:1,5|Caja y separadores:2,5;PVP estimado, precio en tiendas francesas (PokéItem), sin PVP oficial en España. Preventas españolas 64,95-79,90 €. EE. UU. 49,99 $;ES;2027-02-06;;etb-punos-fluidos\nETB Pokémon Center 11 sobres;11;59,99;Promo full art Riolu (MEP 127):4|Promo Riolu con sello Pokémon Center:10|65 fundas:4|40 energías:0,5|Dados y marcadores:1,5|Moneda grande Mega-Lucario Z:1,5|Caja y separadores:3;Solo Pokémon Center (59,99 $, mismo criterio que otras ETB PC del catálogo). En España solo por importación;EN;2027-02-06;;etb-pokemon-center-11-sobres\nCaja Combina y Combate 4 sobres;4;;Mazo de 40 cartas jugable:3|Promo foil (1 de 4 - Blastoise, Machamp, Falinks o Persian):2;Kit de Prelanzamiento, eventos del 23 al 31 de enero de 2027. Sin PVP en España (EE. UU. 21,99 $);ES;2027-01-23;;caja-combina-y-combate-4-sobres\nMedia caja 18 sobres;18;;;Display de 18 sobres anunciado en inglés. PVP sin publicar;ES;2027-02-06;;media-caja-18-sobres\nCaja 36 sobres;36;184,95;;PVP estimado, preventa en tiendas españolas 184,95-199,90 €, no oficial (EE. UU. 161,64 $);ES;2027-02-06;;caja-36-sobres\nLata Heroic Charge – Pikachu ex / Eevee ex / Mega-Rayquaza ex;4;29,90;Promo foil ex:1|Lata:2;2 sobres de Puños Fluidos, 1 de Dominio Delta y 1 de Oscuridad Absoluta. PVP estimado de preventa (29,90-34,90 €). Nombre en español sin publicar. EE. UU. 26,99 $ (no oficial);ES;2027-02-12;;lata-heroic-charge-pikachu-ex-eevee-ex-mega-rayquaza-ex\nMega-Lucario Z ex Colección Prémium;8;39,99 USD;Promo foil Mega-Lucario Z ex (arte alternativo):4|Carta gigante lenticular:1|Pegatina tecnológica:0,5;Anunciada para el 6 de marzo de 2027, 39,99 $. Expansiones de los 8 sobres sin publicar;EN;2027-03-06;;mega-lucario-z-ex-coleccion-premium\n# --- Corea ---\nCaja 30 sobres KR;30;45000 KRW;;1.500 won por sobre (5 cartas). Versión coreana (파동시커). Venta anticipada en tiendas de cartas el 18/12;KO;2026-12-23;;caja-30-sobres-kr\n# --- Taiwán / Hong Kong ---\nCaja 30 sobres TW/HK;30;1620 TWD;;54 TWD por sobre (13 HKD en Hong Kong). 波導探求者;ZH;2026-12-04;;caja-30-sobres-tw-hk\n10 sobres PLUS TW/HK;10;594 TWD;Pack extra de 8 cartas (3 promos foil y 5 energías):1,5|Caja de cartón:0,3;HK$143 en Hong Kong;ZH;2026-12-04;;10-sobres-plus-tw-hk\nPack de valor 40 sobres TW/HK;40;2230 TWD;Pack extra de 6 cartas (1 promo foil y 5 energías foil):1|Marco expositor de carta:2;加值組合. HK$537 en Hong Kong. 1 caja más 10 sobres;ZH;2026-12-04;;pack-de-valor-40-sobres-tw-hk\nBlíster mejorado 2 sobres (Flygon, Goodra y Kommo-o);2;10,99 USD;;2 sobres, promos de Flygon, Goodra y Kommo-o y moneda. Fecha y PVP sin confirmar oficialmente;EN;2027-03-06;;blister-mejorado-2-sobres-flygon-goodra-y-kommo-o\n",
+  "finds": [],
+  "noex": {},
+  "dates": {},
+  "serie": "Megaevolución",
+  "imgUrl": {
+    "Caja 30 sobres JP": "https://imgs.search.brave.com/WaR3E_rsnDNTbwq8Ur2-dlsDGe6PzwCV1rIdXfV0gDA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wb2tl/emVudHJ1bS5kZS93/cC1jb250ZW50L3Vw/bG9hZHMvUG9rZW1v/bi1BdXJhLVNlZWtl/ci1NNy1Cb29zdGVy/LUJveC1EaXNwbGF5/LUphcGFuLVRDRy0y/MDI2LU1lZ2EtTHVj/YXJpby1aLTUxNXg2/MDAuanBn"
+  }
+}

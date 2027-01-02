@@ -1,0 +1,12 @@
+{
+  "path": ["src/app", "src/styles.scss"],
+  "format": ["typescript", "markup", "scss"],
+  "ignore": ["**/*.spec.ts", "**/testing/**"],
+  "ignorePattern": ["import[^;]*;"],
+  "minLines": 5,
+  "minTokens": 50,
+  "threshold": 0,
+  "reporters": ["console"],
+  "gitignore": true,
+  "silent": false
+}

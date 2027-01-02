@@ -1,0 +1,12 @@
+@use 'mixins';
+
+.expansion-form__game {
+  @include mixins.stack(var(--space-small));
+}
+
+.expansion-form__releases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-small);
+}

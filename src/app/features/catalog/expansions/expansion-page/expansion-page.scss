@@ -1,0 +1,110 @@
+@use 'mixins';
+@use 'variables';
+
+.expansion-page__note {
+  color: var(--color-muted);
+}
+
+.expansion-page__release {
+  @include mixins.separated;
+}
+
+.expansion-page__limits {
+  @include mixins.flex($gap: var(--space-compact) var(--space-medium), $align: center, $wrap: true);
+
+  padding: var(--space-compact) var(--space-medium);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.expansion-page__intro {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.expansion-page__heading {
+  @include mixins.flex($gap: var(--space-large), $align: center, $justify: center);
+
+  min-height: 13rem;
+  padding: var(--space-large);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+
+  @include mixins.until-small {
+    flex-direction: column;
+    gap: var(--space-small);
+    padding: var(--space-medium);
+    text-align: center;
+  }
+}
+
+.expansion-page__rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  opacity: 0.3;
+
+  --rings-size: 38rem;
+}
+
+.expansion-page__logo {
+  position: relative;
+  width: 16rem;
+  max-width: 100%;
+  flex: none;
+  filter: drop-shadow(0 0 12px var(--color-backdrop));
+}
+
+.expansion-page__name {
+  position: relative;
+  min-width: 0;
+}
+
+.expansion-page__collection {
+  margin: var(--space-small) 0 0;
+  color: var(--color-muted);
+}
+
+.expansion-page__title {
+  margin: 0;
+  font-size: 2.25rem;
+
+  @include mixins.until-small {
+    font-size: 1.5rem;
+  }
+}
+
+.expansion-page__actions {
+  @include mixins.wrap-row;
+
+  margin-block: var(--space-medium);
+
+  @include mixins.until-small {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: minmax(0, 18rem);
+  }
+}
+
+.expansion-page__deck--dealing .product-list__item {
+  animation: expansion-page-deal variables.$deal-duration ease-out backwards;
+  animation-delay: calc(
+    min(var(--deal-order), #{variables.$deal-max-order}) * #{variables.$deal-step}
+  );
+}
+
+@keyframes expansion-page-deal {
+  from {
+    opacity: 0;
+    transform: translateY(-40vh) rotate(-6deg) scale(0.7);
+  }
+}
+
+.expansion-page__action {
+  flex: 1 1 auto;
+}

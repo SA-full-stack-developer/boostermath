@@ -1,0 +1,10 @@
+<nav class="page-index" aria-labelledby="page-index-title">
+  <p id="page-index-title" class="page-index__title">{{ 'common.onThisPage' | translate }}</p>
+  <ul class="page-index__list">
+    @for (entry of entries(); track entry.id) {
+      <li>
+        <a class="page-index__link" [routerLink]="[]" [fragment]="entry.id">{{ entry.heading }}</a>
+      </li>
+    }
+  </ul>
+</nav>

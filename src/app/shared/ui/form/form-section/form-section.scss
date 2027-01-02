@@ -1,0 +1,12 @@
+@use 'mixins';
+
+.form-section {
+  @include mixins.plain-fieldset;
+  @include mixins.stack;
+
+  min-width: 0;
+}
+
+.form-section__legend {
+  @include mixins.group-legend;
+}

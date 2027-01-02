@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  --color-background: light-dark(#eef3ee, #08130c);
+  --color-surface: light-dark(#ffffff, #0f2216);
+  --color-text: light-dark(#0b1a10, #eef8ef);
+  --color-muted: light-dark(#46584a, #a3bba8);
+  --color-border: light-dark(#b9cdbc, #2a4a34);
+  --color-control: light-dark(#5f7a65, #668a70);
+  --color-brand: light-dark(#1c6b31, #5ed36a);
+  --color-on-brand: light-dark(#ffffff, #04200b);
+  --color-brand-text: light-dark(#1c6b31, #74d983);
+  --color-focus: light-dark(#0b1a10, #d6ffdc);
+  --color-surface-alt: light-dark(#e4ede5, #17301f);
+  --color-on-verdict: light-dark(#ffffff, #101211);
+  --color-backdrop: rgb(0 0 0 / 50%);
+  --color-glow: #39e652;
+  --color-brand-light: light-dark(var(--color-brand), #e4ffe7);
+  --color-on-swatch: #ffffff;
+  --gradient-any-color: conic-gradient(
+    #ef4444,
+    #eab308,
+    #22c55e,
+    #06b6d4,
+    #3b82f6,
+    #a855f7,
+    #ef4444
+  );
+  --color-scrim: rgb(0 0 0 / 94%);
+  --color-on-scrim: #ffffff;
+  --color-ok: light-dark(#14713c, #5ed36a);
+  --color-ok-soft: light-dark(#bfe6cd, #133219);
+  --color-wa: light-dark(#8a5200, #f0b04a);
+  --color-wa-soft: light-dark(#fbdc9c, #33260c);
+  --color-ko: light-dark(#b42323, #b48cff);
+  --color-ko-soft: light-dark(#f5bcbc, #241a3d);
+  --font-family: system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif-condensed, var(--font-family);
+  --font-size-small: 0.9rem;
+  --font-size-base: 1rem;
+  --font-size-subtitle: 1.1rem;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+  --space-small: 0.5rem;
+  --space-compact: 0.75rem;
+  --space-medium: 1rem;
+  --space-large: 2rem;
+  --radius: 0.75rem;
+  --radius-control: 3px;
+  --control-height: 2.75rem;
+  --content-width: 980px;
+  --tab-bar-height: 3.5rem;
+}

@@ -1,0 +1,45 @@
+@use 'mixins';
+
+.icon-picker {
+  @include mixins.plain-fieldset;
+}
+
+.icon-picker__legend {
+  @include mixins.group-legend;
+}
+
+.icon-picker__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
+  gap: 0.375rem;
+}
+
+.icon-picker__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-small);
+  cursor: pointer;
+}
+
+.icon-picker__option:has(:checked) {
+  border: 2px solid var(--color-brand-text);
+  background: var(--color-surface);
+}
+
+.icon-picker__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.icon-picker__option:has(:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.icon-picker__icon {
+  font-size: 1rem;
+}

@@ -1,0 +1,46 @@
+<main class="page--cards">
+  <h1 tabindex="-1"><app-mascot class="title-mascot" />{{ texts().title }}</h1>
+  <app-save-notice [result]="outcome.result()" [notice]="outcome.notice()" />
+  <app-unsaved-notice [expansionIds]="expansionIds()">
+    {{ 'catalog.marks.notSaved' | translate }}
+  </app-unsaved-notice>
+  @if (total()) {
+    <app-product-filter
+      [query]="query"
+      [total]="total()"
+      [shown]="shownIds().length"
+      [outcome]="outcome"
+    />
+  }
+  <div [appListFocus]="shownIds()">
+    @for (section of sections(); track section.id) {
+      @if (section.heading) {
+        <h2 class="product-list__title">{{ section.heading }}</h2>
+      }
+      <ul class="product-list">
+        @for (card of section.cards; track card.row.product.id) {
+          <li class="product-list__item">
+            <app-product-panel
+              [expansion]="card.expansion"
+              [row]="card.row"
+              [settings]="card.settings"
+              [outcome]="outcome"
+              [origin]="card.origin"
+              [headingLevel]="section.heading ? 3 : 2"
+              [obtainedNotices]="
+                kind() === 'obtained' ? { off: 'catalog.marks.moved.removed' } : null
+              "
+            />
+          </li>
+        }
+      </ul>
+    }
+  </div>
+  @if (isEmpty()) {
+    <app-empty-state [message]="texts().empty" [steps]="texts().steps">
+      <a class="button button--primary" routerLink="/">
+        {{ 'catalog.marks.emptyAction' | translate }}
+      </a>
+    </app-empty-state>
+  }
+</main>

@@ -1,0 +1,60 @@
+@use 'mixins';
+
+.product-edit-form__card {
+  --card-edge: var(--color-border);
+
+  @include mixins.stack($gap: var(--space-small));
+
+  padding: var(--space-small);
+  border: 4px solid var(--card-edge);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.product-edit-form__card--ok {
+  --card-edge: var(--color-ok);
+  --title-fill: var(--color-ok);
+  --title-ink: var(--color-on-verdict);
+}
+
+.product-edit-form__card--wa {
+  --card-edge: var(--color-wa);
+  --title-fill: var(--color-wa);
+  --title-ink: var(--color-on-verdict);
+}
+
+.product-edit-form__card--ko {
+  --card-edge: var(--color-ko);
+  --title-fill: var(--color-ko);
+  --title-ink: var(--color-on-verdict);
+}
+
+.product-edit-form__picture {
+  --stage-bleed: 0;
+  --stage-direction: row;
+  --stage-padding: 0;
+  --logo-height: clamp(2.75rem, 100dvh - 40rem, 6rem);
+  --logo-width: 8rem;
+}
+
+.product-edit-form__summary {
+  @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
+
+  margin: 0;
+}
+
+.product-edit-form__per-pack {
+  margin-inline-start: auto;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.product-edit-form__tiles {
+  @include mixins.flex($gap: var(--space-small), $align: flex-start, $wrap: true);
+}
+
+.product-edit-form__tile {
+  flex: 1 1 0;
+  min-width: min-content;
+}

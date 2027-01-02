@@ -1,0 +1,90 @@
+@use 'mixins';
+
+:host {
+  display: block;
+}
+
+@include mixins.floating-field(
+  '.search-select-field',
+  '.search-select-field__label',
+  '.search-select-field__trigger'
+);
+
+.search-select-field__trigger {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  @include mixins.control-box;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.search-select-field__value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.search-select-field__menu {
+  @include mixins.menu-surface;
+
+  position: absolute;
+  top: calc(100% + var(--space-small));
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  padding: var(--space-small);
+}
+
+.search-select-field__search {
+  width: 100%;
+  min-height: var(--control-height);
+
+  &:focus-visible {
+    border-color: var(--color-brand-text);
+    outline: none;
+  }
+}
+
+.search-select-field__list {
+  @include mixins.plain-list;
+
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.search-select-field__group {
+  @include mixins.muted-small;
+
+  display: block;
+  padding: var(--space-small) var(--space-small) 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.search-select-field__option {
+  @include mixins.menu-option;
+
+  width: 100%;
+  padding-block: var(--space-small);
+  text-align: start;
+}
+
+.search-select-field__option[aria-selected='true'] {
+  color: var(--color-brand-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.search-select-field__option--active {
+  background: var(--color-surface-alt);
+}
+
+.search-select-field__empty {
+  @include mixins.muted-small;
+
+  margin: var(--space-small) 0 0;
+}

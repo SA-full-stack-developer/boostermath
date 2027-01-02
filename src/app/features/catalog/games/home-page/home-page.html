@@ -1,0 +1,61 @@
+<main>
+  <h1 class="home-page__title">{{ 'home.page.title' | translate }}</h1>
+  <p class="home-page__tagline">{{ 'home.page.tagline' | translate }}</p>
+  <div class="home-page__about">
+    <app-updated-date [date]="updated()" />
+    <p>{{ 'home.explain.intro' | translate }}</p>
+  </div>
+  <app-home-guide />
+  @let game = chosenGame();
+  @if (game) {
+    <app-game-picker
+      [games]="catalog.games()"
+      [chosen]="game.id"
+      (chosenChange)="choice.choose($event)"
+    />
+    <app-game-detail [game]="game" (removed)="focusTitle()">
+      <ng-container [ngTemplateOutlet]="catalogActions" />
+    </app-game-detail>
+  } @else {
+    <div class="home-page__actions">
+      <ng-container [ngTemplateOutlet]="catalogActions" />
+    </div>
+  }
+  <ng-template #catalogActions>
+    @if (!isEmpty()) {
+      <ng-container [ngTemplateOutlet]="newGame" />
+    }
+    @if (editor.hiddenGames().length; as count) {
+      <button type="button" class="button" (click)="showHidden()">
+        {{ 'catalog.edit.game.showHidden' | translate: { count } }}
+      </button>
+    }
+  </ng-template>
+  <app-save-notice [result]="outcome.result()" />
+  <ng-template #newGame>
+    <button
+      type="button"
+      class="button"
+      [class.button--primary]="isEmpty()"
+      (click)="dialog.set('game')"
+    >
+      {{ 'catalog.edit.game.new' | translate }}
+    </button>
+  </ng-template>
+  @let isCreating = dialog() === 'game';
+  @defer (when isCreating; prefetch on idle) {
+    @if (isCreating) {
+      <app-game-form (created)="choice.choose($event)" (closed)="dialog.set(null)" />
+    }
+  } @error {
+    @if (isCreating) {
+      <app-load-error-dialog (closed)="dialog.set(null)" />
+    }
+  }
+  @if (!game && isEmpty()) {
+    <app-empty-state [message]="'home.empty.message' | translate" [steps]="emptySteps()">
+      <ng-container [ngTemplateOutlet]="newGame" />
+    </app-empty-state>
+  }
+  <app-pack-dialog />
+</main>

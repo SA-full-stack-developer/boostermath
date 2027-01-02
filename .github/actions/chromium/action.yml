@@ -1,0 +1,17 @@
+name: Chromium de Playwright
+description: Restaura la caché de Chromium e instala el navegador y sus paquetes del sistema.
+
+runs:
+  using: composite
+  steps:
+    - id: playwright
+      shell: bash
+      run: echo "version=$(npx playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+    - shell: bash
+      run: npx playwright install-deps chromium
+    - shell: bash
+      run: npx playwright install chromium

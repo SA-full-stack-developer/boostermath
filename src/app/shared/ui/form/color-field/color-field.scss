@@ -1,0 +1,62 @@
+@use 'mixins';
+
+.color-field {
+  @include mixins.plain-fieldset;
+}
+
+.color-field__legend {
+  @include mixins.group-legend;
+}
+
+.color-field__row {
+  @include mixins.wrap-row($align: center);
+
+  padding: var(--space-small) 0.3rem;
+}
+
+.color-field__swatch {
+  @include mixins.flex($align: center, $justify: center);
+  @include mixins.hover-glow;
+
+  --button-glow: var(--swatch);
+
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+
+  &:has(:checked),
+  &.color-field__swatch--selected {
+    outline: 2px solid var(--swatch);
+    outline-offset: 3px;
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px dashed var(--color-text);
+    outline-offset: 3px;
+  }
+}
+
+.color-field__swatch--custom {
+  background: var(--gradient-any-color);
+  color: var(--color-on-swatch);
+
+  &.color-field__swatch--selected {
+    background: var(--swatch);
+  }
+}
+
+.color-field__radio {
+  @include mixins.visually-hidden;
+}
+
+.color-field__picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

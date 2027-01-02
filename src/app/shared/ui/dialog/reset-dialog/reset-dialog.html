@@ -1,0 +1,25 @@
+<app-confirm-dialog
+  [heading]="heading()"
+  [message]="message()"
+  [confirmLabel]="confirmLabel()"
+  (confirmed)="confirmed.emit()"
+  (closed)="closed.emit()"
+>
+  @if (lost().length) {
+    <p class="form-error">{{ 'common.reset.lost' | translate: { items: lost().join(', ') } }}</p>
+  }
+  @if (isLibraryBlocked()) {
+    <p class="form-message">{{ 'common.reset.library' | translate }}</p>
+  }
+  <div role="status">
+    <ng-content />
+  </div>
+  <button
+    confirmAction
+    type="button"
+    class="button button--primary"
+    (click)="exportRequested.emit()"
+  >
+    <app-icon class="button__icon" name="download" />{{ 'common.reset.export' | translate }}
+  </button>
+</app-confirm-dialog>

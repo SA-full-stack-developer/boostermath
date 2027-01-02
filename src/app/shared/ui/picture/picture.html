@@ -1,0 +1,15 @@
+@if (source(); as url) {
+  <img
+    #image
+    class="picture__image"
+    [src]="url"
+    [alt]="alt()"
+    loading="lazy"
+    referrerpolicy="no-referrer"
+    (error)="discard()"
+  />
+} @else {
+  <ng-content>
+    <span class="picture__placeholder" aria-hidden="true">{{ 'common.noImage' | translate }}</span>
+  </ng-content>
+}

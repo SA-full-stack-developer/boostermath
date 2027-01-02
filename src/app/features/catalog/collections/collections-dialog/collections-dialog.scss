@@ -1,0 +1,23 @@
+@use 'mixins';
+
+.collections-dialog__list {
+  @include mixins.plain-list;
+  @include mixins.stack($gap: var(--space-small));
+
+  margin-bottom: var(--space-medium);
+}
+
+.collections-dialog__item {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+}
+
+.collections-dialog__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.collections-dialog__action {
+  flex: none;
+  min-width: var(--control-height);
+}

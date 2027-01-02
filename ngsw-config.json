@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.csr.html",
+  "navigationRequestStrategy": "freshness",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/index.csr.html",
+          "/manifest.webmanifest",
+          "/favicon.ico",
+          "/*.js",
+          "/*.css",
+          "/fonts/**",
+          "/icons/**",
+          "/logo-header-*.png",
+          "/*.webp"
+        ]
+      }
+    },
+    {
+      "name": "catalog",
+      "installMode": "prefetch",
+      "resources": { "files": ["/data/**"] }
+    },
+    {
+      "name": "covers",
+      "installMode": "prefetch",
+      "resources": { "files": ["/assets/juegos/**", "/assets/expansiones/**"] }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "images",
+      "urls": ["/assets/**"],
+      "cacheConfig": { "strategy": "freshness", "timeout": "3s", "maxAge": "30d", "maxSize": 200 }
+    }
+  ]
+}

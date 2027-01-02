@@ -1,0 +1,7 @@
+{
+  "agentType": "developer",
+  "description": "Implement T1",
+  "model": "sonnet",
+  "pickedEffortModel": "claude-sonnet-5-5",
+  "finished": true
+}

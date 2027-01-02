@@ -1,0 +1,59 @@
+@use 'mixins';
+
+@include mixins.floating-field('.text-field', '.text-field__label', '.text-field__input');
+
+.text-field__input {
+  min-height: var(--control-height);
+}
+
+.text-field__input--multiline {
+  min-height: calc(var(--control-height) * 3);
+  resize: vertical;
+}
+
+.text-field__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+@include mixins.tile-field('.text-field--tile', '.text-field__label', '.text-field__input');
+
+.text-field--title {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-small);
+  padding: 0 var(--space-small);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--title-fill, var(--color-brand));
+  color: var(--title-ink, var(--color-on-brand));
+}
+
+.text-field--title:has([aria-required='true'])::before {
+  content: '* ' / '';
+  font-weight: var(--font-weight-heavy);
+}
+
+.text-field--title .text-field__label {
+  @include mixins.visually-hidden;
+}
+
+.text-field--title .text-field__input {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-heavy);
+  text-transform: uppercase;
+
+  &::placeholder {
+    color: inherit;
+  }
+}
+
+.text-field--title:focus-within {
+  border-color: var(--color-text);
+}

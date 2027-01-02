@@ -1,0 +1,58 @@
+<footer class="site-footer">
+  <app-mascot class="site-footer__mascot" mood="asleep" />
+  <nav class="site-footer__nav" [attr.aria-label]="'common.footer.nav' | translate">
+    @for (group of groups(); track group.key) {
+      @let isOpen = openGroups().has(group.key);
+      <div class="site-footer__group">
+        <h2 class="site-footer__heading">
+          <span class="site-footer__title site-footer__title--collapsible">{{ group.label }}</span>
+          <button
+            class="site-footer__toggle"
+            type="button"
+            [attr.aria-expanded]="isOpen"
+            [attr.aria-controls]="'site-footer-' + group.key"
+            (click)="toggle(group.key)"
+          >
+            {{ group.label }}
+            <app-icon class="site-footer__chevron" name="chevron-down" />
+          </button>
+        </h2>
+        <ul
+          class="site-footer__list"
+          [class.site-footer__list--open]="isOpen"
+          [id]="'site-footer-' + group.key"
+        >
+          @for (link of group.links; track link.path) {
+            <li>
+              <a
+                class="site-footer__link"
+                [routerLink]="link.path"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                >{{ link.label }}</a
+              >
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </nav>
+  @let about = explain();
+  <div class="site-footer__notes">
+    @for (section of about.sections; track section.heading; let first = $first) {
+      <div class="site-footer__column">
+        <h2 class="site-footer__heading">
+          <span class="site-footer__title">{{ section.heading }}</span>
+        </h2>
+        @for (paragraph of section.paragraphs; track paragraph) {
+          <p class="site-footer__note">{{ paragraph }}</p>
+        }
+        @if (first) {
+          <a class="site-footer__link site-footer__more" routerLink="/metodologia">{{
+            about.methodology
+          }}</a>
+        }
+      </div>
+    }
+  </div>
+</footer>

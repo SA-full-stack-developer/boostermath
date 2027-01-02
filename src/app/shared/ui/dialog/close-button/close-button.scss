@@ -1,0 +1,21 @@
+@use 'mixins';
+
+:host {
+  display: inline-block;
+}
+
+.close-button {
+  @include mixins.hover-glow;
+
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-brand-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+}

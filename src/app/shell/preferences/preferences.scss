@@ -1,0 +1,95 @@
+@use 'mixins';
+
+:host {
+  @include mixins.flex($gap: var(--space-small), $align: center, $wrap: true);
+}
+
+.preferences__theme,
+.preferences__motion,
+.preferences__language {
+  @include mixins.flex($gap: var(--space-small), $align: center, $justify: center);
+
+  min-width: var(--control-height);
+}
+
+.preferences__text--compact {
+  @include mixins.visually-hidden;
+}
+
+.preferences__languages {
+  anchor-scope: --languages;
+}
+
+.preferences__language {
+  anchor-name: --languages;
+}
+
+.preferences__menu {
+  @include mixins.menu-surface;
+
+  position: fixed;
+  inset: auto;
+  margin: var(--space-small) 0;
+  padding: 0.25rem 0;
+  position-anchor: --languages;
+  position-area: bottom;
+  position-try-fallbacks: flip-block;
+
+  &:popover-open {
+    @include mixins.stack($gap: 0);
+  }
+}
+
+.preferences__option {
+  @include mixins.menu-option;
+
+  min-width: 4rem;
+}
+
+.preferences__language.preferences__tip {
+  &:focus:not(:focus-visible)::after,
+  &:has(+ :popover-open)::after {
+    content: none;
+  }
+}
+
+.preferences__tip {
+  position: relative;
+
+  @include mixins.from-large {
+    &::after {
+      content: attr(data-tip) / '';
+      position: absolute;
+      top: calc(100% + var(--space-small));
+      right: 0;
+      z-index: 3;
+      width: max-content;
+      padding: var(--space-small) var(--space-compact);
+      border: 1px solid var(--color-control);
+      border-radius: var(--radius-control);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-semibold);
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity 0.15s,
+        visibility 0.15s;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0.3s;
+    }
+  }
+}
+
+@media (scripting: none) {
+  :host {
+    display: none;
+  }
+}

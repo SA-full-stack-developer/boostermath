@@ -1,0 +1,1093 @@
+{
+  "common": {
+    "euro": "€",
+    "newTab": "(se abre en una pestaña nueva)",
+    "brand": "BoosterMath",
+    "shareImageAlt": "Logotipo de BoosterMath junto a su nombre",
+    "skipToContent": "Saltar al contenido",
+    "scrollTop": "Ir al principio de la página",
+    "scrollBottom": "Ir al final de la página",
+    "done": {
+      "saved": "Guardado",
+      "deleted": "Borrado",
+      "hidden": "Oculto",
+      "restored": "Restaurado"
+    },
+    "install": {
+      "action": "Instalar",
+      "heading": "Instalar BoosterMath",
+      "share": "Abre el menú Compartir de Safari.",
+      "add": "Elige «Añadir a pantalla de inicio».",
+      "confirm": "Pulsa «Añadir»."
+    },
+    "languages": "Idioma",
+    "languageNotSaved": "No se ha podido guardar el idioma en este navegador.",
+    "languageLoadFailed": {
+      "es": "No se ha podido cargar el inglés. Comprueba tu conexión y vuelve a intentarlo.",
+      "en": "English could not be loaded. Check your connection and try again."
+    },
+    "tooltip": {
+      "toLight": "Cambiar a tema claro",
+      "toDark": "Cambiar a tema oscuro",
+      "animationsOn": "Activar animaciones",
+      "animationsOff": "Desactivar animaciones",
+      "language": "Cambiar idioma"
+    },
+    "themeDark": "Tema oscuro",
+    "motion": "Animaciones",
+    "motionNotSaved": "No se ha podido guardar tu elección de animaciones en este navegador.",
+    "themeNotSaved": "No se ha podido guardar el tema en este navegador.",
+    "marks": "Mis marcas",
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "noImage": "Sin imagen",
+    "catalogFailed": "No se ha podido cargar el catálogo.",
+    "catalogPartial": "Alguna expansión no se ha podido cargar.",
+    "migrationPostponed": "Tus datos de la versión anterior siguen a salvo, pero todavía no se han podido pasar a esta. Se volverá a intentar la próxima vez que abras BoosterMath.",
+    "tools": "Herramientas",
+    "verdict": {
+      "ok": "Compra",
+      "wa": "Aceptable",
+      "ko": "Caro"
+    },
+    "form": {
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "required": "Este campo es obligatorio.",
+      "requiredNote": "* Campos obligatorios",
+      "tooLong": "Máximo 120 caracteres.",
+      "saveFailed": "No se ha podido guardar. Revisa el espacio del navegador e inténtalo de nuevo.",
+      "blocked": "Esta acción ya no es posible. Puede que la hayas cambiado en otra pestaña.",
+      "close": "Cerrar",
+      "loadFailed": "No se ha podido cargar el formulario",
+      "reload": "Recarga la página para volver a intentarlo."
+    },
+    "image": {
+      "link": "Enlace de la imagen (http o https)",
+      "add": "Añadir imagen",
+      "change": "Cambiar imagen",
+      "upload": "Subir imagen",
+      "remove": "Quitar imagen",
+      "reading": "Leyendo la imagen…",
+      "uploaded": "Imagen subida: solo se guarda en este navegador.",
+      "invalidLink": "El enlace debe empezar por http:// o https://.",
+      "errors": {
+        "type": "Solo se admiten imágenes PNG, JPEG, WebP o GIF.",
+        "size": "La imagen supera los 5 MB.",
+        "unreadable": "No se ha podido leer la imagen."
+      }
+    },
+    "sections": "Secciones",
+    "nav": {
+      "main": "Principal",
+      "more": "Más"
+    },
+    "own": {
+      "localOnly": "Lo que añadas u ocultes se guarda solo en este navegador.",
+      "catalog": "Catálogo",
+      "own": "Propia",
+      "hide": "Ocultar",
+      "remove": "Quitar",
+      "add": "Añadir",
+      "removeTitle": "Quitar de tu lista",
+      "removeMessage": "Se quitará «{{name}}» de tu lista.",
+      "hideTitle": "Ocultar del catálogo",
+      "hideMessage": "Se ocultará «{{name}}». Podrás restaurar lo oculto cuando quieras."
+    },
+    "reset": {
+      "export": "Exportar antes",
+      "lost": "Estos datos están dañados o son de una versión más nueva y se borrarán: {{items}}.",
+      "library": "Los datos de juegos, expansiones y ediciones no se pueden leer, así que no se tocan."
+    },
+    "updated": "Actualizado el",
+    "seeAlso": "Ver también",
+    "onThisPage": "En esta página",
+    "footer": {
+      "label": "Información",
+      "nav": "Enlaces del sitio",
+      "legalGroup": "Legal",
+      "glossary": "Glosario",
+      "faq": "Preguntas frecuentes",
+      "methodology": "Metodología",
+      "about": "Sobre BoosterMath",
+      "legal": "Aviso legal",
+      "privacy": "Privacidad",
+      "cookies": "Cookies y almacenamiento",
+      "terms": "Condiciones de uso"
+    },
+    "empty": {
+      "title": "Sobre vacío"
+    },
+    "searchSelect": {
+      "search": "Buscar",
+      "empty": "Sin resultados"
+    },
+    "color": {
+      "blue": "Azul",
+      "teal": "Turquesa",
+      "green": "Verde",
+      "yellow": "Amarillo",
+      "orange": "Naranja",
+      "red": "Rojo",
+      "pink": "Rosa",
+      "purple": "Morado",
+      "custom": "Otro color"
+    },
+    "range": {
+      "from": "Desde",
+      "to": "Hasta"
+    }
+  },
+  "home": {
+    "guide": {
+      "title": "Cómo se usa",
+      "steps": [
+        {
+          "title": "Elige tu expansión",
+          "text": "Escoge el juego y abre el sobre de la expansión que te interese."
+        },
+        {
+          "title": "Pon el precio",
+          "text": "Escribe lo que cuesta en la tienda. Restamos los extras, dividimos entre los sobres y te damos el veredicto."
+        },
+        {
+          "title": "Guarda hallazgos",
+          "text": "Anota tienda, idioma, precio y enlace, y compara cómo cambian."
+        },
+        {
+          "title": "Organiza y exporta",
+          "text": "Marca favoritos, wishlist y obtenidos, y exporta una copia de tus datos."
+        }
+      ]
+    },
+    "page": {
+      "title": "BoosterMath",
+      "tagline": "Descubre el precio real de cada sobre.",
+      "games": "Elige un juego",
+      "expansions": "Expansiones"
+    },
+    "explain": {
+      "intro": "El precio por sobre es lo que te cuesta cada sobre de un producto. BoosterMath resta al precio el valor de los extras y divide el resultado entre el número de sobres.",
+      "sections": [
+        {
+          "heading": "Qué significa el veredicto",
+          "paragraphs": [
+            "«Compra»: hasta el punto medio entre Ideal y Máximo. «Aceptable»: de ahí al Máximo. «Caro»: por encima del Máximo."
+          ]
+        },
+        {
+          "heading": "Límites",
+          "paragraphs": [
+            "Precios manuales, que pueden estar desfasados, y cambios orientativos. No es asesoramiento de compra ni de inversión."
+          ]
+        }
+      ],
+      "methodology": "Cómo se calcula"
+    },
+    "meta": {
+      "title": "BoosterMath: precio real por sobre de productos TCG",
+      "description": "BoosterMath te ayuda a saber si un producto TCG está caro o barato según su precio real por sobre."
+    },
+    "picker": {
+      "expansionsNone": "Sin expansiones",
+      "expansionsOne": "1 expansión",
+      "expansionsMany": "{{count}} expansiones"
+    },
+    "empty": {
+      "message": "No hay ningún juego en la lista.",
+      "steps": [
+        "Crea un juego con el botón «Nuevo juego».",
+        "Añade su primera expansión.",
+        "Apunta sus productos y mira el precio por sobre."
+      ]
+    }
+  },
+  "seo": {
+    "dataset": {
+      "name": "Catálogo de BoosterMath",
+      "description": "Juegos, expansiones y productos de cartas coleccionables, con su PVP, sus extras y sus límites por sobre."
+    }
+  },
+  "notFound": {
+    "page": {
+      "title": "Página no encontrada",
+      "message": "El portal no lleva a ningún sitio.",
+      "homeLink": "Volver al inicio"
+    },
+    "meta": {
+      "title": "Página no encontrada | BoosterMath"
+    }
+  },
+  "pages": {
+    "glossary": {
+      "meta": {
+        "title": "Glosario: términos de BoosterMath",
+        "description": "Qué significan sobre, precio por sobre, PVP, extras, veredicto, hallazgo y los demás términos que usa BoosterMath."
+      },
+      "title": "Glosario",
+      "intro": "Los términos que usa BoosterMath y lo que significa cada uno dentro de la aplicación.",
+      "sections": [
+        {
+          "heading": "TCG (juego de cartas coleccionables)",
+          "paragraphs": [
+            "Siglas en inglés de «trading card game», juego de cartas coleccionables. El catálogo de BoosterMath se ordena por juego y, dentro de cada juego, por expansión."
+          ]
+        },
+        {
+          "heading": "Expansión",
+          "paragraphs": [
+            "Colección de un juego que agrupa sus productos. Cada expansión tiene su propia página y sus propios límites Ideal y Máximo."
+          ]
+        },
+        {
+          "heading": "Sobre",
+          "paragraphs": [
+            "Paquete de cartas que viene dentro de un producto. El número de sobres es la cifra entre la que se reparte el precio."
+          ]
+        },
+        {
+          "heading": "Precio por sobre",
+          "paragraphs": [
+            "Lo que cuesta cada sobre de un producto: su precio menos el valor de los extras, dividido entre el número de sobres."
+          ]
+        },
+        {
+          "heading": "PVP",
+          "paragraphs": [
+            "Precio de venta al público anotado en un producto. Si no escribes un precio de tienda, el cálculo de la ficha usa el PVP en euros."
+          ]
+        },
+        {
+          "heading": "Extras de un producto",
+          "paragraphs": [
+            "Lo que trae además de los sobres, como una carta promocional, fundas o una figura. Cada extra tiene un valor anotado que se puede descontar del precio."
+          ]
+        },
+        {
+          "heading": "Ideal y Máximo",
+          "paragraphs": [
+            "Los dos límites de precio por sobre de una expansión. Puedes cambiarlos en la página de la expansión y se guardan en tu navegador."
+          ]
+        },
+        {
+          "heading": "Veredicto",
+          "paragraphs": [
+            "La etiqueta «Compra», «Aceptable» o «Caro» que resulta de comparar el precio por sobre con los límites de la expansión. Un producto sin sobres se compara con su PVP."
+          ]
+        },
+        {
+          "heading": "Hallazgo",
+          "paragraphs": [
+            "Precio que has visto en una tienda y que anotas en un producto, con la tienda, el idioma y, si quieres, un enlace y observaciones. Puedes marcarlo como no disponible y, si cambias su precio, el anterior pasa a su historial."
+          ]
+        },
+        {
+          "heading": "Favorito, wishlist y obtenido",
+          "paragraphs": [
+            "Marcas que puedes poner a un producto. Cada una tiene su propia lista, a los favoritos puedes darles prioridad y los obtenidos se muestran aparte en la página de su expansión."
+          ]
+        },
+        {
+          "heading": "Tipo de cambio",
+          "paragraphs": [
+            "Unidades de una moneda que equivalen a 1 euro. Sirve para pasar a euros los precios en yuanes, yenes, wones y dólares de Taiwán o de Hong Kong."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "meta": {
+        "title": "Preguntas frecuentes sobre BoosterMath",
+        "description": "Respuestas sobre cómo escribir precios, anotar ofertas de tiendas, dónde se guardan tus datos y cómo llevarlos a otro navegador."
+      },
+      "title": "Preguntas frecuentes",
+      "intro": "Respuestas sobre lo que puedes hacer con BoosterMath y lo que ocurre con tus datos.",
+      "sections": [
+        {
+          "heading": "¿Necesito una cuenta?",
+          "paragraphs": [
+            "No. Puedes usar BoosterMath sin registrarte: lo que escribes y marcas se guarda en tu navegador."
+          ]
+        },
+        {
+          "heading": "¿De dónde salen los precios?",
+          "paragraphs": [
+            "El PVP de los productos del catálogo se publica junto con la aplicación. Los precios de tienda los escribes tú: BoosterMath no los lee de ninguna web."
+          ]
+        },
+        {
+          "heading": "¿Cómo escribo un precio?",
+          "paragraphs": [
+            "Con coma para los decimales, por ejemplo 17,99, también si usas la aplicación en inglés."
+          ]
+        },
+        {
+          "heading": "¿Qué precio se usa si no escribo ninguno?",
+          "paragraphs": [
+            "En un producto con sobres, la ficha calcula con su PVP en euros y lo indica con «al PVP». Si el producto no tiene PVP, pide que escribas un precio."
+          ]
+        },
+        {
+          "heading": "¿Cómo guardo un precio que he visto en una tienda?",
+          "paragraphs": [
+            "En la ficha del producto, abre «Hallazgos» y pulsa «Añadir hallazgo». Puedes anotar la tienda, el precio, el idioma, un enlace y observaciones."
+          ]
+        },
+        {
+          "heading": "¿Puedo añadir productos que no están en el catálogo?",
+          "paragraphs": [
+            "Sí. Puedes crear juegos, expansiones y productos propios, además de editar los del catálogo. Se guardan en tu navegador y solo se ven en él."
+          ]
+        },
+        {
+          "heading": "¿Cómo paso mis datos a otro navegador o dispositivo?",
+          "paragraphs": [
+            "En la página Datos, pulsa «Exportar todo» para descargar un archivo y, en el otro navegador, pulsa «Importar archivo». La importación combina el archivo con lo que ya haya y antes de confirmar te muestra un resumen."
+          ]
+        },
+        {
+          "heading": "¿Qué pasa si borro los datos del navegador?",
+          "paragraphs": [
+            "Se pierde lo que habías escrito y marcado. Si exportaste una copia antes, puedes importarla desde la página Datos."
+          ]
+        },
+        {
+          "heading": "¿Se actualizan solos los tipos de cambio?",
+          "paragraphs": [
+            "No. El catálogo trae unos tipos de referencia y puedes escribir los tuyos en la página Herramientas."
+          ]
+        },
+        {
+          "heading": "¿Puedo cambiar de idioma?",
+          "paragraphs": [
+            "Sí, entre español e inglés, con los botones de la cabecera. La elección se guarda en tu navegador."
+          ]
+        }
+      ]
+    },
+    "methodology": {
+      "meta": {
+        "title": "Cómo se calcula el precio por sobre | BoosterMath",
+        "description": "Fórmula del precio por sobre, criterios del veredicto, origen de los precios y de los tipos de cambio, y límites del cálculo en BoosterMath."
+      },
+      "title": "Cómo se calcula el precio por sobre",
+      "intro": "BoosterMath resta al precio de un producto el valor de sus extras y divide el resultado entre el número de sobres. Ese es el precio por sobre.",
+      "sections": [
+        {
+          "heading": "Fórmula",
+          "paragraphs": [
+            "Precio por sobre = (precio del producto − valor de los extras) ÷ número de sobres. Si los extras valen más que el precio, el resultado es 0.",
+            "Los extras son lo que trae el producto además de los sobres, como una carta promocional, fundas o una figura. Cada uno tiene un valor anotado, que puedes editar, y puedes dejar de descontarlos en cada producto.",
+            "Si un extra tiene un valor distinto según el idioma, se usa el del idioma del producto; si no lo hay, el español y, en último caso, el primero disponible.",
+            "Sin un precio escrito, el cálculo usa el PVP del producto en euros. La calculadora de la página Herramientas solo divide el precio entre los sobres: no descuenta extras."
+          ]
+        },
+        {
+          "heading": "Veredicto",
+          "paragraphs": [
+            "Cada expansión tiene dos límites por sobre, Ideal y Máximo, que puedes cambiar. El corte de «Compra» es el punto medio entre los dos, sin superar el Máximo.",
+            "«Compra»: el precio por sobre no pasa de ese corte. «Aceptable»: lo supera, pero no pasa del Máximo. «Caro»: supera el Máximo.",
+            "Un producto sin sobres se compara con su PVP: «Compra» hasta un 10 % por encima, «Aceptable» hasta un 30 % y «Caro» si lo supera. Sin PVP no hay comparación."
+          ]
+        },
+        {
+          "heading": "Origen de los datos",
+          "paragraphs": [
+            "El catálogo de juegos, expansiones y productos, con su PVP, sus extras y sus límites, se publica junto con la aplicación.",
+            "Los precios de tienda los escribes tú: BoosterMath no los lee de ninguna web. También puedes añadir productos propios o editar los del catálogo, y esos cambios se guardan en tu navegador."
+          ]
+        },
+        {
+          "heading": "Tipos de cambio",
+          "paragraphs": [
+            "Los precios en yuanes, yenes, wones, dólares de Taiwán o de Hong Kong se pasan a euros dividiendo el importe entre las unidades de esa moneda que equivalen a 1 euro.",
+            "El catálogo trae unos tipos de referencia, con una nota sobre su origen en la página Herramientas. No se actualizan solos: puedes escribir los tuyos, que valen para toda la aplicación."
+          ]
+        },
+        {
+          "heading": "Límites",
+          "paragraphs": [
+            "El resultado depende de los datos usados: los precios se introducen a mano y pueden estar desfasados o equivocados. Los tipos de cambio son orientativos y el valor de los extras es una estimación.",
+            "El veredicto solo compara precios. No valora las cartas que puedan salir en los sobres ni es un consejo de compra o de inversión."
+          ]
+        }
+      ]
+    },
+    "about": {
+      "meta": {
+        "title": "Sobre BoosterMath: qué es y para qué sirve",
+        "description": "BoosterMath es una aplicación web para saber si un producto de cartas coleccionables está caro o barato según su precio por sobre."
+      },
+      "title": "Sobre BoosterMath",
+      "intro": "BoosterMath es una aplicación web que calcula el precio por sobre de productos de juegos de cartas coleccionables (TCG) para saber si están caros o baratos.",
+      "sections": [
+        {
+          "heading": "Qué puedes hacer",
+          "paragraphs": [
+            "Consultar el catálogo por juego y expansión, con el precio por sobre y el veredicto de cada producto.",
+            "Anotar los precios que encuentres en tiendas, marcar favoritos, wishlist y obtenidos, y añadir tus propios juegos, expansiones y productos.",
+            "Calcular un precio por sobre y convertir importes a euros desde la página Herramientas, y consultar el calendario y las webs de noticias."
+          ]
+        },
+        {
+          "heading": "Dónde se guardan tus datos",
+          "paragraphs": [
+            "No hace falta una cuenta. Lo que escribes y marcas se guarda en tu navegador.",
+            "Desde la página Datos puedes exportar una copia, importarla o restablecer tus datos."
+          ]
+        }
+      ]
+    },
+    "legal": {
+      "meta": {
+        "title": "Aviso legal | BoosterMath",
+        "description": "Quién es el titular de BoosterMath, qué carácter tiene el proyecto y de quién dependen las fotos y enlaces externos."
+      },
+      "title": "Aviso legal",
+      "intro": "Datos de quien responde de esta web y carácter del proyecto.",
+      "sections": [
+        {
+          "heading": "Titular",
+          "paragraphs": [
+            "Nombre: Cristian Salcedo Rodríguez",
+            "Correo: salcedorodriguezcristian@gmail.com"
+          ]
+        },
+        {
+          "heading": "Actividad",
+          "paragraphs": ["BoosterMath es un proyecto sin actividad económica."]
+        },
+        {
+          "heading": "Contenido de terceros",
+          "paragraphs": [
+            "Algunas fotos del catálogo se cargan desde sitios de terceros y algunos enlaces llevan fuera de BoosterMath. Lo que hay en esos sitios depende de cada uno de ellos."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "meta": {
+        "title": "Privacidad | BoosterMath",
+        "description": "BoosterMath no tiene cuentas ni analítica y guarda tus datos en el navegador. Qué reciben el alojamiento y los terceros al abrir páginas, fotos y enlaces."
+      },
+      "title": "Privacidad",
+      "intro": "BoosterMath no tiene cuentas ni analítica. Lo que escribes o marcas se guarda en tu navegador, sin envío a un servidor, con una excepción: el nombre de un juego o de una expansión que creas forma parte de la dirección de su página, y el servidor que aloja la web lo recibe cuando recargas o abres esa dirección.",
+      "sections": [
+        {
+          "heading": "Qué ocurre con tus datos",
+          "paragraphs": [
+            "Lo que escribes, marcas e importas se guarda en el almacenamiento local de tu navegador. BoosterMath no recibe una copia, salvo el nombre propio que va en la dirección de su página.",
+            "La página Cookies y almacenamiento local detalla qué se guarda, para qué y cómo borrarlo."
+          ]
+        },
+        {
+          "heading": "Al abrir la web",
+          "paragraphs": [
+            "Para mostrarla, tu navegador pide las páginas y los archivos al servidor que la aloja, que recibe esas peticiones como cualquier servidor web."
+          ]
+        },
+        {
+          "heading": "Fotos de terceros",
+          "paragraphs": [
+            "Algunas fotos y logotipos del catálogo están en sitios de terceros. Al mostrarlos, tu navegador se los pide a esos sitios, que reciben la petición con datos técnicos como tu dirección IP y el navegador que usas. BoosterMath les pide las imágenes sin indicar qué página estás viendo.",
+            "Lo mismo ocurre si pones el enlace de una imagen en un juego, una expansión o un producto: la imagen se pide al sitio de ese enlace. Una imagen que subes desde tu dispositivo se guarda en tu navegador y no se envía."
+          ]
+        },
+        {
+          "heading": "Enlaces a otros sitios",
+          "paragraphs": [
+            "Las webs de noticias y los enlaces de los hallazgos se abren en una pestaña nueva. Al pulsarlos, ese sitio recibe tu visita y se aplican sus propias condiciones."
+          ]
+        },
+        {
+          "heading": "Archivos que exportas",
+          "paragraphs": [
+            "Al exportar, el archivo se crea en tu navegador y se descarga en tu dispositivo. Al importarlo, se lee en tu navegador y no se sube a ningún sitio."
+          ]
+        },
+        {
+          "heading": "Responsable",
+          "paragraphs": ["El titular figura en la página Aviso legal."]
+        }
+      ]
+    },
+    "cookies": {
+      "meta": {
+        "title": "Cookies y almacenamiento local | BoosterMath",
+        "description": "BoosterMath no crea cookies. Qué guarda en el almacenamiento local de tu navegador, para qué lo usa y cómo borrarlo."
+      },
+      "title": "Cookies y almacenamiento local",
+      "intro": "BoosterMath no crea cookies. Para recordar lo que haces usa el almacenamiento local del navegador.",
+      "sections": [
+        {
+          "heading": "Sobre las cookies",
+          "paragraphs": [
+            "La aplicación no crea cookies propias ni usa cookies de analítica o de publicidad.",
+            "Las fotos de terceros del catálogo las envía el servidor de cada tercero, que puede intentar crear sus propias cookies. Eso depende de ese sitio y de los ajustes de tu navegador."
+          ]
+        },
+        {
+          "heading": "Qué se guarda en tu navegador",
+          "paragraphs": [
+            "Tus juegos, expansiones y productos propios, tus cambios sobre el catálogo y las expansiones que has visitado.",
+            "Tus hallazgos, marcas, observaciones, fotos subidas, límites Ideal y Máximo y tipos de cambio.",
+            "Tus cambios en el calendario y en las webs de noticias, los filtros de las listas, el idioma elegido, el tema elegido, si has activado o desactivado «Animaciones», si has plegado «Cómo se usa» y ajustes internos de la aplicación.",
+            "Las claves empiezan por «boostermath.». Si usaste la aplicación anterior en este navegador, sus datos también están ahí: se copian al formato actual y no se borran."
+          ]
+        },
+        {
+          "heading": "Para qué",
+          "paragraphs": ["Para que al volver encuentres lo que habías escrito, marcado y elegido."]
+        },
+        {
+          "heading": "Cómo borrarlo",
+          "paragraphs": [
+            "En la aplicación puedes borrar lo que has creado y restablecer las expansiones del catálogo desde la página Datos. Restablecer no borra tus juegos y expansiones propios, el calendario, las noticias ni los tipos de cambio.",
+            "Para borrarlo todo, elimina los datos de este sitio desde los ajustes de tu navegador. Antes puedes exportar una copia desde la página Datos."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "meta": {
+        "title": "Condiciones de uso | BoosterMath",
+        "description": "BoosterMath es un servicio informativo y gratuito. Los precios son orientativos y no hay asesoramiento ni garantía."
+      },
+      "title": "Condiciones de uso",
+      "intro": "BoosterMath es un servicio informativo y gratuito para comparar el precio por sobre de productos de juegos de cartas coleccionables.",
+      "sections": [
+        {
+          "heading": "Precios orientativos",
+          "paragraphs": [
+            "Los precios del catálogo, los tipos de cambio y el valor de los extras son orientativos y pueden estar desfasados o equivocados. Comprueba el precio en la tienda antes de comprar."
+          ]
+        },
+        {
+          "heading": "Sin asesoramiento",
+          "paragraphs": [
+            "El veredicto solo compara precios. No es un consejo de compra ni de inversión."
+          ]
+        },
+        {
+          "heading": "Sin garantía",
+          "paragraphs": [
+            "El servicio se ofrece tal como está, sin garantía de que esté siempre disponible o libre de errores. Las decisiones que tomes con sus resultados son tuyas."
+          ]
+        },
+        {
+          "heading": "Tus datos",
+          "paragraphs": [
+            "Lo que guardas está en tu navegador y puede perderse, por ejemplo si borras sus datos. Exporta una copia desde la página Datos si quieres conservarlo."
+          ]
+        }
+      ]
+    }
+  },
+  "catalog": {
+    "opening": {
+      "open": "Abrir el sobre",
+      "hint": "Desliza por la línea de corte, toca el sobre o pulsa Intro para abrirlo."
+    },
+    "count": {
+      "one": "1 producto",
+      "many": "{{count}} productos",
+      "shownOfOne": "{{shown}} de 1 producto",
+      "shownOfMany": "{{shown}} de {{count}} productos"
+    },
+    "filter": {
+      "search": "Buscar producto",
+      "clearSearch": "Vaciar búsqueda",
+      "sort": "Ordenar",
+      "panel": "Filtros",
+      "panelActive": "Filtros: {{count}}",
+      "clear": "Quitar filtros",
+      "noResults": "Ningún producto coincide con la búsqueda o los filtros",
+      "groups": {
+        "statuses": "Estado",
+        "languages": "Idioma",
+        "packs": "Sobres",
+        "extras": "Extras",
+        "verdicts": "Veredicto",
+        "releases": "Fecha de salida"
+      },
+      "sorts": {
+        "list": "Orden de la lista",
+        "bestPerPack": "Mejor €/sobre primero",
+        "worstPerPack": "Peor €/sobre primero",
+        "pvpPerPack": "€/sobre según PVP",
+        "pvpLow": "PVP menor primero",
+        "pvpHigh": "PVP mayor primero",
+        "fewerPacks": "Menos sobres primero",
+        "morePacks": "Más sobres primero",
+        "name": "Nombre A-Z",
+        "oldest": "Salida: más antiguos primero",
+        "newest": "Salida: más recientes primero",
+        "priority": "Prioridad de favoritos"
+      },
+      "statuses": {
+        "favorite": "Favoritos",
+        "wished": "Wishlist",
+        "obtained": "Obtenidos",
+        "findings": "Con hallazgos",
+        "available": "Disponible",
+        "ideal": "Dentro del ideal"
+      },
+      "languages": {
+        "ES": "Español",
+        "EN": "Inglés",
+        "JP": "Japonés",
+        "KO": "Coreano",
+        "ZH": "Chino"
+      },
+      "extras": {
+        "coin": "Moneda",
+        "playmat": "Tapete",
+        "sleeves": "Fundas",
+        "dice": "Dados / contadores",
+        "promo": "Promo",
+        "jumbo": "Carta jumbo",
+        "figure": "Figura",
+        "poster": "Póster",
+        "stickers": "Pegatinas",
+        "album": "Álbum",
+        "box": "Lata / caja / expositor",
+        "energy": "Energías",
+        "deck": "Mazo"
+      },
+      "noPrice": "Sin precio",
+      "show": "Ver productos ({{count}})",
+      "ranges": {
+        "pvp": "Precio (PVP, €)",
+        "perPack": "Precio por sobre (€)"
+      },
+      "releases": {
+        "released": "Ya a la venta",
+        "upcoming": "Próximamente"
+      }
+    },
+    "game": {
+      "empty": "Este juego todavía no tiene expansiones.",
+      "noDate": "Sin fecha",
+      "otherExpansions": "Otras expansiones",
+      "lastVisited": "Última visitada",
+      "emptySteps": [
+        "Añade una expansión con su nombre y su logo.",
+        "Ábrela y añade sus productos.",
+        "Apunta precios y mira cuánto cuesta cada sobre."
+      ],
+      "emptyAction": "Añadir la primera expansión"
+    },
+    "expansion": {
+      "export": "Exportar expansión",
+      "reset": "Restablecer expansión",
+      "extrasCounted": "Extras contados (todos)",
+      "extrasNotCounted": "Extras no contados (todos)",
+      "extrasScope": "Aplica a todos los productos de la expansión",
+      "resetConfirm": "Restablecer",
+      "resetMessage": "En «{{name}}» se borrarán tus hallazgos, productos propios, ediciones de productos y de la expansión, marcas, observaciones, fotos y límites. Queda como la primera vez, con los hallazgos de ejemplo del catálogo. Esta acción no se puede deshacer.",
+      "resetDone": "Expansión restablecida.",
+      "release": "Salida:",
+      "empty": "Esta expansión todavía no tiene productos.",
+      "notSaved": "Tus cambios en esta expansión no se pueden guardar en este navegador.",
+      "emptySteps": [
+        "Añade un producto con su número de sobres.",
+        "Indica su PVP o el valor de sus extras.",
+        "Apunta un hallazgo para ver el precio por sobre."
+      ],
+      "emptyAction": "Añadir el primer producto"
+    },
+    "expansionMeta": {
+      "title": "{{name}} | BoosterMath",
+      "description": "Precio por sobre de los {{count}} productos de {{name}} ({{game}}), con su PVP y sus extras, para saber si compensan."
+    },
+    "unavailable": {
+      "title": "Ahora no se puede mostrar esta página"
+    },
+    "limits": {
+      "intro": "Tus límites por sobre. Se guardan para esta expansión.",
+      "ideal": "Ideal",
+      "max": "Máximo",
+      "error": "Escribe un precio mayor que cero, por ejemplo 7,50.",
+      "order": "El Ideal no puede ser mayor que el Máximo."
+    },
+    "card": {
+      "front": "Anverso de {{name}}",
+      "back": "Reverso de {{name}}",
+      "showBack": "Ver el reverso de {{name}}",
+      "showFront": "Ver el anverso de {{name}}"
+    },
+    "product": {
+      "packsNone": "Sin sobres",
+      "packsOne": "1 sobre",
+      "packsMany": "{{count}} sobres",
+      "pvp": "PVP {{price}} €",
+      "pvpUnknown": "PVP desconocido",
+      "price": "Precio en tienda (€)",
+      "perPack": "{{price}} €/sobre",
+      "atPvp": "al PVP",
+      "atShop": "tu precio",
+      "percent": "{{percent}} %",
+      "overPvp": "sobre el PVP",
+      "ask": "Escribe un precio para calcular",
+      "invalid": "Precio no válido. Ejemplo: 17,99",
+      "noComparison": "No se puede comparar",
+      "noPacks": "Sin sobres: se compara con el PVP",
+      "buyUpTo": "Compra hasta",
+      "maximum": "Máximo",
+      "onlyPacks": "No trae extras.",
+      "useExtras": "Descontar los extras del precio",
+      "notes": "Tus observaciones: {{text}}",
+      "extras": "Extras",
+      "extrasDetail": "Ver extras"
+    },
+    "finding": {
+      "empty": "Este producto todavía no tiene hallazgos.",
+      "add": "Añadir hallazgo",
+      "edit": "Editar",
+      "delete": "Borrar hallazgo",
+      "deleteMessage": "Se borrará el hallazgo de «{{shop}}» a {{price}} €. No se puede deshacer.",
+      "available": "Disponible",
+      "unavailable": "No disponible",
+      "markAvailable": "Marcar disponible",
+      "markUnavailable": "Marcar no disponible",
+      "trendDown": "Antes {{price}} €, ha bajado",
+      "trendUp": "Antes {{price}} €, ha subido",
+      "trendSame": "Antes {{price}} €",
+      "history": "Historial de precios",
+      "unknownDate": "fecha desconocida",
+      "summary": "Hallazgos · {{count}}",
+      "open": "Hallazgos · {{count}} de {{name}}",
+      "more": "+ {{count}} más…",
+      "unavailableShort": "no disp.",
+      "dialogTitle": "Hallazgos · {{name}}"
+    },
+    "edit": {
+      "delete": "Borrar",
+      "hide": "Ocultar",
+      "game": {
+        "new": "Nuevo juego",
+        "edit": "Editar juego",
+        "name": "Nombre",
+        "icon": "Icono",
+        "image": "Imagen",
+        "imageHint": "** La imagen sustituye al icono",
+        "taken": "Ya hay un juego con ese nombre.",
+        "showHidden": "Mostrar juegos ocultos ({{count}})",
+        "hide": "Ocultar juego",
+        "delete": "Borrar juego",
+        "hideMessage": "«{{name}}» dejará de verse en este navegador. Sus datos se conservan y puedes volver a mostrarlo desde la portada.",
+        "deleteMessage": "Se borrarán «{{name}}» y sus expansiones propias, con todos sus datos: {{expansions}}. No se puede deshacer.",
+        "deleteMessageEmpty": "Se borrará «{{name}}» de este navegador. No se puede deshacer.",
+        "deleteCollections": "También se borrarán sus colecciones: {{collections}}."
+      },
+      "expansion": {
+        "new": "Nueva expansión",
+        "edit": "Editar expansión",
+        "name": "Nombre",
+        "collection": "Colección",
+        "noCollection": "Sin colección",
+        "game": "Juego",
+        "releases": "Fechas de salida",
+        "invalidDate": "Escribe una fecha válida.",
+        "regions": {
+          "europe": "Europa",
+          "japan": "Japón",
+          "korea": "Corea",
+          "taiwan": "Taiwán/HK"
+        },
+        "sectionExpansion": "Expansión",
+        "sectionImage": "Imagen",
+        "restore": "Restaurar",
+        "delete": "Borrar expansión",
+        "deleteMessage": "Se borrará «{{name}}» con todos sus datos: límites, hallazgos, marcas y fotos. No se puede deshacer.",
+        "restoreMessage": "Se quitarán tus cambios en «{{name}}»: el nombre, las fechas y el logo vuelven a los del catálogo. Tus límites y los datos de los productos no cambian."
+      },
+      "product": {
+        "taken": "Ya hay un producto con ese nombre en esta expansión.",
+        "invalidPacks": "Escribe un número entero de sobres, 0 o más.",
+        "invalidPvp": "Escribe un importe mayor que 0.",
+        "invalidEuros": "Escribe un importe en euros, 0 o más.",
+        "add": "Añadir producto",
+        "firstFinding": "Añadir su primer hallazgo",
+        "firstFindingMessage": "«{{name}}» se ha creado. ¿Quieres añadir ahora su primer hallazgo?",
+        "new": "Nuevo producto",
+        "edit": "Editar producto",
+        "name": "Nombre",
+        "packs": "Sobres",
+        "pvpAmount": "PVP",
+        "pvpCurrency": "Moneda",
+        "language": "Idioma",
+        "date": "Fecha de salida",
+        "extra": "Extra {{number}}",
+        "description": "Qué incluye",
+        "anyLanguage": "Cualquier idioma",
+        "euros": "Euros",
+        "addExtra": "Añadir extra",
+        "extrasHint": "Lo que trae además de los sobres (carta promo, moneda, figura) y cuánto vale.",
+        "removeExtra": "Quitar extra {{number}}",
+        "restore": "Restaurar producto",
+        "restoreMessage": "Se quitarán tus cambios en «{{name}}»: sus datos vuelven a los del catálogo. La foto, las observaciones y los hallazgos no cambian.",
+        "delete": "Borrar producto",
+        "deleteMessage": "Se borrará «{{name}}» con su foto, sus observaciones, sus marcas y sus hallazgos. No se puede deshacer.",
+        "photo": "Cambiar foto",
+        "photoField": "Foto",
+        "notes": "Observaciones",
+        "notesField": "Observaciones",
+        "tooLongNotes": "Máximo 1000 caracteres.",
+        "editNotes": "Editar observaciones"
+      },
+      "finding": {
+        "new": "Nuevo hallazgo",
+        "edit": "Editar hallazgo",
+        "shop": "Tienda",
+        "price": "Precio (€)",
+        "language": "Idioma",
+        "url": "Enlace (opcional)",
+        "notes": "Observaciones (opcional)",
+        "sectionOffer": "Oferta",
+        "sectionDetails": "Detalles",
+        "tooLongShop": "Máximo 80 caracteres.",
+        "invalidLanguage": "Elige un idioma de la lista.",
+        "invalidUrl": "Escribe un enlace http o https válido, o déjalo vacío."
+      },
+      "collection": {
+        "title": "Colecciones",
+        "new": "Nueva colección",
+        "edit": "Editar colección",
+        "name": "Nombre",
+        "logo": "Logo (opcional)",
+        "taken": "Ya hay una colección con ese nombre.",
+        "empty": "Todavía no tienes colecciones propias en este juego.",
+        "editNamed": "Editar {{name}}",
+        "deleteNamed": "Borrar {{name}}",
+        "delete": "Borrar colección",
+        "deleteMessage": "Se borrará «{{name}}». Sus expansiones no se borran: quedan sin colección."
+      }
+    },
+    "transfer": {
+      "copy": "Copiar a…",
+      "move": "Mover a…",
+      "copyHeading": "Copiar «{{name}}»",
+      "moveHeading": "Mover «{{name}}»",
+      "carries": "Van con el producto sus datos, sus hallazgos con su historial ({{count}}), su foto, sus observaciones y sus marcas.",
+      "leaves": "El producto dejará de estar en «{{expansion}}».",
+      "game": "Juego de destino",
+      "expansion": "Expansión de destino",
+      "chooseExpansion": "Elige una expansión",
+      "newName": "Nombre de la nueva expansión",
+      "sectionDestination": "Destino",
+      "copied": "«{{name}}» se ha copiado a {{destination}}.",
+      "moved": "«{{name}}» se ha movido a {{destination}}.",
+      "go": "Ir al destino",
+      "gone": "Ya no disponible"
+    },
+    "marks": {
+      "button": {
+        "favorite": "Favorito",
+        "wished": "Wishlist",
+        "obtained": "Obtenido"
+      },
+      "priority": {
+        "label": "Prioridad",
+        "error": "Escribe un número entero igual o mayor que 1."
+      },
+      "moved": {
+        "toEnd": "«{{name}}» se ha movido al final, en Obtenidos.",
+        "back": "«{{name}}» ha vuelto a su posición original.",
+        "removed": "«{{name}}» se ha quitado de Obtenidos."
+      },
+      "obtained": {
+        "title": "Obtenidos",
+        "empty": "Todavía no tienes productos obtenidos. Pulsa «Obtenido» en la tarjeta de un producto para verlo aquí.",
+        "metaTitle": "Obtenidos | BoosterMath",
+        "steps": [
+          "Elige un juego y abre una expansión.",
+          "Pulsa «Obtenido» en los productos que ya tengas.",
+          "Vuelve aquí para ver lo que has conseguido."
+        ]
+      },
+      "favorite": {
+        "title": "Favoritos",
+        "empty": "No tienes favoritos. Pulsa «Favorito» en la tarjeta de un producto para verlo aquí.",
+        "metaTitle": "Favoritos | BoosterMath",
+        "steps": [
+          "Elige un juego y abre una expansión.",
+          "Pulsa «Favorito» en la tarjeta de un producto.",
+          "Vuelve aquí para tener a mano tus favoritos."
+        ]
+      },
+      "wished": {
+        "title": "Wishlist",
+        "empty": "No tienes productos en la wishlist. Pulsa «Wishlist» en la tarjeta de un producto para verlo aquí.",
+        "metaTitle": "Wishlist | BoosterMath",
+        "steps": [
+          "Elige un juego y abre una expansión.",
+          "Pulsa «Wishlist» en el producto que quieras comprar.",
+          "Vuelve aquí para repasar tu lista."
+        ]
+      },
+      "notSaved": "Parte de tus cambios no se pueden guardar en este navegador.",
+      "emptyAction": "Elegir una expansión"
+    }
+  },
+  "calendar": {
+    "page": {
+      "title": "Calendario",
+      "metaTitle": "Calendario | BoosterMath",
+      "failed": "No se han podido cargar las fechas del catálogo."
+    },
+    "month": {
+      "previous": "Mes anterior",
+      "next": "Mes siguiente",
+      "today": "Hoy"
+    },
+    "day": {
+      "none": "{{date}}: sin entradas",
+      "one": "{{date}}: 1 entrada",
+      "many": "{{date}}: {{count}} entradas"
+    },
+    "list": {
+      "all": "Ver todo el mes",
+      "emptyMonth": "No hay entradas este mes.",
+      "emptyDay": "No hay entradas este día.",
+      "restore": "Restaurar entradas ocultas ({{count}})",
+      "more": "Ver las {{count}} restantes",
+      "moreOne": "Ver la restante",
+      "less": "Ver menos"
+    },
+    "form": {
+      "heading": "Añadir entrada",
+      "sectionEntry": "Entrada",
+      "sectionLook": "Aspecto",
+      "date": "Fecha",
+      "title": "Título",
+      "color": "Color",
+      "invalidDate": "Escribe una fecha válida."
+    }
+  },
+  "news": {
+    "page": {
+      "title": "Noticias",
+      "metaTitle": "Noticias | BoosterMath",
+      "empty": "No hay ninguna web en la lista.",
+      "failed": "No se han podido cargar las webs del catálogo.",
+      "emptySteps": [
+        "Copia el enlace de una web de noticias.",
+        "Pégalo en «Enlace» y ponle un nombre si quieres.",
+        "Guárdala para abrirla desde esta lista."
+      ],
+      "emptyAction": "Añadir una web"
+    },
+    "list": {
+      "heading": "Webs",
+      "restore": "Restaurar webs ocultas ({{count}})"
+    },
+    "form": {
+      "heading": "Añadir web",
+      "sectionSite": "Web",
+      "url": "Enlace",
+      "name": "Nombre (opcional)",
+      "invalidLink": "Escribe un enlace completo que empiece por http:// o https://.",
+      "duplicate": "Esa web ya está en la lista."
+    }
+  },
+  "data": {
+    "page": {
+      "title": "Datos",
+      "metaTitle": "Datos | BoosterMath",
+      "intro": "Tus datos solo están en este navegador. Exporta una copia para no perderlos.",
+      "backup": "Copia de seguridad",
+      "danger": "Zona delicada"
+    },
+    "export": {
+      "all": "Exportar todo"
+    },
+    "legacy": {
+      "message": "Este navegador aún guarda datos de la app antigua. Puedes descargarlos tal como están.",
+      "download": "Descargar datos antiguos"
+    },
+    "incomplete": {
+      "heading": "Revisa la copia",
+      "message": "No se puede leer y no irá en el archivo: {{items}}.",
+      "confirm": "Exportar igualmente",
+      "rates": "Sin el catálogo completo, el archivo puede llevar tipos de cambio antiguos."
+    },
+    "missing": {
+      "library": "Juegos, expansiones y ediciones",
+      "calendar": "Calendario",
+      "news": "Noticias",
+      "rates": "Tipos de cambio"
+    },
+    "result": {
+      "downloaded": "Archivo descargado.",
+      "failed": "No se ha podido crear el archivo. No se ha cambiado nada.",
+      "imported": "Datos importados.",
+      "reset": "Expansiones restablecidas.",
+      "changed": "Los datos han cambiado. Revisa y vuelve a confirmar.",
+      "notSaved": "No hay espacio para guardar. No se ha cambiado nada.",
+      "notJson": "El archivo no es un JSON. No se ha cambiado nada.",
+      "notBoosterMath": "El archivo no es una copia de BoosterMath. No se ha cambiado nada.",
+      "invalid": "El archivo no es válido. No se ha cambiado nada.",
+      "tooLarge": "El archivo es demasiado grande. No se ha cambiado nada.",
+      "newer": "El archivo es de una versión más nueva de la web. No se ha cambiado nada.",
+      "noCatalog": "El catálogo no se ha cargado entero, así que ahora no se puede importar ni restablecer. Recarga la página."
+    },
+    "import": {
+      "file": "Importar archivo",
+      "heading": "Importar archivo",
+      "confirm": "Importar",
+      "merge": "Se van a combinar los datos del archivo con los tuyos. Esta acción no se puede deshacer.",
+      "replace": "Se van a combinar los datos del archivo con los tuyos. Los ajustes y ediciones de {{items}} se reemplazarán. Esta acción no se puede deshacer."
+    },
+    "summary": {
+      "added": "Expansiones nuevas: {{items}}.",
+      "merged": "Expansiones que se combinan: {{items}}.",
+      "replaced": "Datos dañados o de una versión más nueva que se reemplazarán: {{items}}.",
+      "currencies": "Tipos de cambio que se reemplazan: {{items}}.",
+      "findings": "Hallazgos que se añaden: {{count}}.",
+      "calendar": "Trae datos del calendario.",
+      "news": "Trae datos de noticias.",
+      "discarded": "Se descarta lo que no corresponde a ningún producto: hallazgos, {{findings}}; marcas, {{marks}}."
+    },
+    "reset": {
+      "all": "Restablecer todas las expansiones",
+      "confirm": "Restablecer",
+      "message": "En todas las expansiones del catálogo se borrarán tus hallazgos, productos propios, ediciones, marcas, observaciones, fotos y límites. Tus juegos y expansiones propios, calendario, noticias y tipos de cambio no cambian. Esta acción no se puede deshacer."
+    }
+  },
+  "tools": {
+    "metaTitle": "Herramientas | BoosterMath",
+    "page": {
+      "use": "Haz tu cálculo"
+    },
+    "calculator": {
+      "heading": "Precio por sobre",
+      "expansion": "Expansión",
+      "ideal": "Ideal",
+      "max": "Máximo",
+      "packs": "Sobres",
+      "price": "Precio €",
+      "perPack": "€/sobre",
+      "note": "El precio se divide entre los sobres, sin descontar extras. Los límites Ideal y Máximo son los de la expansión elegida.",
+      "invalidPacks": "Escribe un número entero de sobres, mayor que 0.",
+      "invalidPrice": "Escribe un precio mayor que 0, con hasta 2 decimales."
+    },
+    "ranges": {
+      "heading": "Cuánto pagar por sobre",
+      "upTo": "Hasta",
+      "over": "Más de"
+    },
+    "converter": {
+      "heading": "Conversor a euros",
+      "amount": "Importe",
+      "currency": "Moneda",
+      "invalidAmount": "Escribe un importe mayor que 0, con hasta 2 decimales."
+    },
+    "rates": {
+      "heading": "Tipos de cambio (unidades por 1 euro)",
+      "scope": "Valen para toda la app. Se guardan en este navegador.",
+      "readOnly": "El catálogo no se ha cargado: los tipos son de solo lectura y no se guardan cambios.",
+      "invalid": "Escribe un tipo mayor que 0, con hasta 4 decimales."
+    }
+  }
+}

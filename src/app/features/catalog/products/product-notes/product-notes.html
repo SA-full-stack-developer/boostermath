@@ -1,0 +1,10 @@
+<app-form-modal [heading]="'catalog.edit.product.notes' | translate" (closed)="closed.emit()">
+  <form class="form-stack" novalidate (submit)="save($event)">
+    <app-text-field
+      type="multiline"
+      [label]="'catalog.edit.product.notesField' | translate"
+      [formField]="entry.notes"
+    />
+    <app-form-actions [result]="outcome.result()" (cancelled)="closed.emit()" />
+  </form>
+</app-form-modal>

@@ -1,0 +1,58 @@
+<app-form-modal
+  [heading]="
+    expansion()
+      ? ('catalog.edit.expansion.edit' | translate)
+      : ('catalog.edit.expansion.new' | translate)
+  "
+  [isHero]="true"
+  (closed)="closed.emit()"
+>
+  <form class="form-stack" novalidate (submit)="save($event)">
+    <app-image-field
+      [label]="'catalog.edit.expansion.sectionImage' | translate"
+      [isHero]="true"
+      [formField]="entry.logo"
+    />
+    <app-text-field [label]="'catalog.edit.expansion.name' | translate" [formField]="entry.name" />
+    @if (expansion()) {
+      <label class="expansion-form__game">
+        <span>{{ 'catalog.edit.expansion.game' | translate }}</span>
+        <select [formField]="entry.gameId" (change)="changeGame()">
+          @for (game of games(); track game.id) {
+            <option [value]="game.id">{{ game.name }}</option>
+          }
+        </select>
+      </label>
+    }
+    <app-select-field
+      [label]="'catalog.edit.expansion.collection' | translate"
+      [emptyLabel]="'catalog.edit.expansion.noCollection' | translate"
+      [options]="collectionOptions()"
+      [labels]="collectionLabels()"
+      [formField]="entry.collectionId"
+    />
+    @if (isNewCollection()) {
+      <app-form-section [heading]="'catalog.edit.collection.new' | translate">
+        <app-collection-fields [fields]="entry.newCollection" />
+      </app-form-section>
+    }
+    <app-form-section [heading]="'catalog.edit.expansion.releases' | translate">
+      <div class="expansion-form__releases">
+        @for (release of entry.releases; track release) {
+          @let region = release.region().value();
+          <app-text-field
+            type="date"
+            [isTile]="true"
+            [label]="regionLabels()[region] ?? region"
+            [formField]="release.date"
+          />
+        }
+      </div>
+    </app-form-section>
+    <app-form-actions
+      [hasRequiredNote]="true"
+      [result]="outcome.result()"
+      (cancelled)="closed.emit()"
+    />
+  </form>
+</app-form-modal>

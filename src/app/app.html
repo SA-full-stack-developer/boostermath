@@ -1,0 +1,55 @@
+<a class="app__skip" [attr.href]="currentUrl()" (click)="skipToContent($event)">{{
+  'common.skipToContent' | translate
+}}</a>
+<app-site-header />
+<div class="app__notices" role="status">
+  @if (languageService.hasLoadFailed()) {
+    <p class="notice app__notice">
+      {{ 'common.languageLoadFailed.es' | translate }}
+      <span lang="en">{{ 'common.languageLoadFailed.en' | translate }}</span>
+    </p>
+  }
+  @if (languageService.hasSaveFailed()) {
+    <p class="notice app__notice">{{ 'common.languageNotSaved' | translate }}</p>
+  }
+  @if (themeService.hasSaveFailed()) {
+    <p class="notice app__notice">{{ 'common.themeNotSaved' | translate }}</p>
+  }
+  @if (motionService.hasSaveFailed()) {
+    <p class="notice app__notice">{{ 'common.motionNotSaved' | translate }}</p>
+  }
+</div>
+<div class="app__notices" role="status">
+  @if (hasPostponed()) {
+    <p class="notice app__notice">{{ 'common.migrationPostponed' | translate }}</p>
+  }
+  @if (catalog.hasFailed() || catalog.isPartial()) {
+    <p class="notice app__notice">
+      @if (catalog.hasFailed()) {
+        {{ 'common.catalogFailed' | translate }}
+      } @else {
+        {{ 'common.catalogPartial' | translate }}
+      }
+      <button class="app__link-button" type="button" (click)="retry()">
+        {{ 'common.retry' | translate }}
+      </button>
+    </p>
+  }
+  @if (catalog.isLoading()) {
+    <div class="app__loading">
+      <app-rings class="app__rings" />
+      <p class="app__loading-text">{{ 'common.loading' | translate }}</p>
+    </div>
+  }
+</div>
+<router-outlet />
+<app-site-footer />
+<app-scroll-arrows />
+<div class="app__toast" role="status">
+  @if (announcer.notice(); as notice) {
+    <p class="notice notice--success app__toast-text">
+      <app-rings class="app__toast-rings" variant="lock" />{{ notice }}
+    </p>
+  }
+</div>
+<div class="app__announcer" role="status">{{ announcer.message() }}</div>

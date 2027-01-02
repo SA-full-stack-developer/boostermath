@@ -1,0 +1,66 @@
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="site-header__brand" routerLink="/">
+      <img
+        class="site-header__logo"
+        src="logo-header-1x.png"
+        srcset="logo-header-1x.png 1x, logo-header-2x.png 2x"
+        width="31"
+        height="40"
+        alt=""
+        decoding="async"
+      />
+      {{ 'common.brand' | translate }}
+    </a>
+    <nav class="site-header__nav" [attr.aria-label]="'common.nav.main' | translate">
+      @for (mark of marks(); track mark.path) {
+        <a
+          class="tab"
+          [routerLink]="mark.path"
+          routerLinkActive
+          #markLink="routerLinkActive"
+          ariaCurrentWhenActive="page"
+        >
+          <app-icon [name]="mark.icon" [isFilled]="markLink.isActive" />
+          <span class="tab__label">{{ mark.label }}</span>
+        </a>
+      }
+      <div class="site-header__preferences">
+        <app-preferences [isCompact]="true" />
+      </div>
+      <app-nav-panel
+        #more
+        panelId="panel-more"
+        icon="ellipsis-vertical"
+        [label]="'common.nav.more' | translate"
+        [isCurrent]="section() === 'more'"
+      >
+        <h3 class="site-header__heading">{{ 'common.sections' | translate }}</h3>
+        <ul class="site-header__list">
+          @for (item of sections(); track item.path) {
+            <li>
+              <a
+                class="site-header__link"
+                [routerLink]="'/' + item.path"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+              >
+                <app-icon [name]="item.icon" />
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+        <div class="site-header__more-preferences">
+          <app-preferences />
+        </div>
+        <app-install-action (pressed)="more.close(true); isShowingSteps.set($event)" />
+      </app-nav-panel>
+    </nav>
+  </div>
+</header>
+@defer (when isShowingSteps(); prefetch on idle) {
+  @if (isShowingSteps()) {
+    <app-install-steps (closed)="isShowingSteps.set(false)" />
+  }
+}

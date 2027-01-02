@@ -1,0 +1,11 @@
+@use 'mixins';
+
+@include mixins.floating-field('.select-field', '.select-field__label', '.select-field__select');
+
+.select-field__select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+}
+
+@include mixins.tile-field('.select-field--tile', '.select-field__label', '.select-field__select');

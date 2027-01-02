@@ -1,0 +1,18 @@
+<dialog
+  #dialog
+  class="form-modal"
+  [class.form-modal--hero]="isHero()"
+  [attr.aria-label]="heading()"
+  [style.--visible-top.px]="gap().top"
+  [style.--visible-bottom.px]="gap().bottom"
+  (cancel)="cancel($event)"
+>
+  <div class="form-modal__header">
+    <h2 class="form-modal__heading">{{ heading() }}</h2>
+    <app-close-button (pressed)="closed.emit()" />
+  </div>
+  <div #content class="form-modal__content">
+    <ng-content />
+  </div>
+  <div class="form-modal__announcer" role="status">{{ announcer.message() }}</div>
+</dialog>

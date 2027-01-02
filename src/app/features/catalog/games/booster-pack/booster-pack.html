@@ -1,0 +1,10 @@
+<a class="booster-pack" [routerLink]="['/juegos', gameId(), expansion().id]">
+  <app-pack-art
+    class="booster-pack__art"
+    [expansion]="expansion()"
+    [name]="name()"
+    [isPriority]="isPriority()"
+  />
+  <b class="booster-pack__name">{{ name() }}</b>
+  <ng-content />
+</a>

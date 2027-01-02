@@ -1,0 +1,28 @@
+import { ExpansionInfo, NAME_LIMIT } from '@core/data/catalog/catalog';
+import { Library } from '@core/data/user/user-data';
+import { uniqueId } from '@core/utils/name-key';
+import { sameName } from './collection-match';
+
+export const seriesToCollections = ({
+  collections,
+  expansions,
+}: {
+  collections: Library['collections'];
+  expansions: ExpansionInfo[];
+}) => {
+  const all = [...collections];
+  const converted = expansions.map((expansion) => {
+    const { gameId, series, collectionId } = expansion;
+    const full = series.trim();
+    const name = full.slice(0, NAME_LIMIT).trim();
+    if (!name || collectionId) return expansion;
+    let id = sameName(all, { gameId, name })?.id;
+    if (!id) {
+      const ofGame = all.filter((collection) => collection.gameId === gameId);
+      id = uniqueId(name, 'coleccion', new Set(ofGame.map((collection) => collection.id)));
+      all.push({ id, gameId, name, logo: '' });
+    }
+    return { ...expansion, series: name === full ? '' : series, collectionId: id };
+  });
+  return { collections: all, expansions: converted };
+};

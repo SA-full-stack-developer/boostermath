@@ -1,0 +1,267 @@
+@let item = product();
+@let offer = result();
+@let name = item.name;
+<div
+  class="product-item__card"
+  [class.product-item__card--ok]="tone() === 'ok'"
+  [class.product-item__card--wa]="tone() === 'wa'"
+  [class.product-item__card--ko]="tone() === 'ko'"
+  [class.product-item__card--flipped]="isFlipped()"
+>
+  <div
+    class="product-item__face product-item__face--front"
+    role="group"
+    [attr.aria-label]="'catalog.card.front' | translate: { name }"
+    [inert]="isFlipped()"
+  >
+    <div class="product-item__plate">
+      @if (headingLevel() === 3) {
+        <h3
+          class="product-item__name product-item__name--line"
+          [id]="item.id"
+          [style.--name-length]="name.length"
+          [title]="name"
+        >
+          {{ name }}
+        </h3>
+      } @else {
+        <h2
+          class="product-item__name product-item__name--line"
+          [id]="item.id"
+          [style.--name-length]="name.length"
+          [title]="name"
+        >
+          {{ name }}
+        </h2>
+      }
+      <span class="product-item__seal"
+        ><img
+          class="product-item__ghost"
+          src="/brand-ghost.webp"
+          width="44"
+          height="64"
+          alt=""
+          decoding="async"
+      /></span>
+    </div>
+    <div class="product-item__bar">
+      <div class="product-item__marks">
+        @for (toggle of marks(); track toggle.mark) {
+          @let toggleId = item.id + ':' + toggle.mark;
+          <button
+            type="button"
+            class="product-item__toggle"
+            data-testid="compact-control"
+            [id]="toggleId"
+            [attr.aria-labelledby]="toggleId + ' ' + item.id"
+            [attr.aria-pressed]="toggle.isOn"
+            (click)="markChange.emit({ mark: toggle.mark, isOn: !toggle.isOn })"
+          >
+            <app-icon [name]="toggle.icon" [isFilled]="toggle.isOn" /><span
+              class="product-item__sr"
+              >{{ toggle.label }}</span
+            >
+          </button>
+        }
+        @if (item.packs > 0 && item.extras.length) {
+          @let extrasLabel = 'catalog.product.useExtras' | translate;
+          @let extrasId = item.id + ':extras';
+          <button
+            type="button"
+            class="product-item__toggle"
+            data-testid="compact-control"
+            [id]="extrasId"
+            [title]="extrasLabel"
+            [attr.aria-labelledby]="extrasId + ' ' + item.id"
+            [attr.aria-pressed]="item.hasExtras"
+            (click)="extrasChange.emit(!item.hasExtras)"
+          >
+            <app-icon name="gift" /><span class="product-item__sr">{{ extrasLabel }}</span>
+          </button>
+        }
+      </div>
+      <p class="product-item__packs">
+        <span>{{ packsLabel() }}</span>
+        <span class="product-item__dots" aria-hidden="true">
+          @for (dot of dots(); track $index) {
+            <i class="product-item__dot"></i>
+          }
+        </span>
+      </p>
+    </div>
+    <div class="product-item__window">
+      <app-picture class="product-item__picture" [sources]="[item.photo, item.image, item.asset]" />
+      <button
+        #turnFront
+        type="button"
+        class="product-item__turn product-item__turn--corner"
+        data-testid="card-turn"
+        [attr.aria-label]="'catalog.card.showBack' | translate: { name }"
+        (click)="flip()"
+      >
+        <app-icon name="rotate-cw" />
+      </button>
+    </div>
+    <p class="product-item__line">
+      {{ item.language }} ·
+      @if (pvp(); as euros) {
+        {{ 'catalog.product.pvp' | translate: { price: euros | appAmount } }}
+      } @else {
+        {{ 'catalog.product.pvpUnknown' | translate }}
+      }
+    </p>
+    <div class="product-item__offer">
+      <label class="product-item__label">
+        <span class="product-item__label-text" [id]="item.id + ':label'">{{
+          'catalog.product.price' | translate
+        }}</span>
+        <input
+          #field
+          class="product-item__price-input"
+          data-testid="compact-control"
+          type="text"
+          appNumericInput="decimal"
+          autocomplete="off"
+          [value]="text()"
+          [attr.aria-labelledby]="item.id + ':label ' + item.id"
+          [attr.aria-describedby]="item.id + ':result'"
+          [attr.aria-invalid]="offer.kind === 'invalid'"
+          (input)="text.set(field.value)"
+        />
+      </label>
+      @if (limits(); as prices) {
+        <p class="product-item__limit">
+          <span>{{ 'catalog.product.buyUpTo' | translate }}</span>
+          <b class="product-item__limit-value product-item__limit-value--ok"
+            >{{ prices.ok | appAmount }} {{ 'common.euro' | translate }}</b
+          >
+        </p>
+        <p class="product-item__limit">
+          <span>{{ 'catalog.product.maximum' | translate }}</span>
+          <b class="product-item__limit-value product-item__limit-value--ko"
+            >{{ prices.max | appAmount }} {{ 'common.euro' | translate }}</b
+          >
+        </p>
+        @let bar = scale();
+        <div class="product-item__scale" aria-hidden="true">
+          <i class="product-item__band product-item__band--ok" [style.width.%]="bar.ok"></i>
+          <i class="product-item__band" [style.width.%]="bar.wa"></i>
+          @if (bar.mark !== null) {
+            <em class="product-item__mark" [style.--mark-position.%]="bar.mark"></em>
+          }
+        </div>
+      } @else if (item.packs === 0 && pvp() !== null) {
+        <p class="product-item__limit">{{ 'catalog.product.noPacks' | translate }}</p>
+      }
+      <div class="product-item__result" role="status" [id]="item.id + ':result'">
+        @if (tone(); as verdict) {
+          @if (verdict === 'ok' && text()) {
+            @for (price of [text()]; track price) {
+              <app-rings class="product-item__rings" variant="pulse" />
+            }
+          }
+          <app-status-tag class="product-item__verdict" [verdict]="verdict" />
+        }
+        @switch (offer.kind) {
+          @case ('invalid') {
+            <span class="product-item__verdict product-item__verdict--ko">{{
+              'catalog.product.invalid' | translate
+            }}</span>
+          }
+          @case ('ask') {
+            <small class="product-item__hint">{{ 'catalog.product.ask' | translate }}</small>
+          }
+          @case ('no-comparison') {
+            <small class="product-item__hint">{{
+              'catalog.product.noComparison' | translate
+            }}</small>
+          }
+          @case ('per-pack') {
+            <b class="product-item__amount">{{
+              'catalog.product.perPack' | translate: { price: offer.pricePerPack | appAmount }
+            }}</b>
+            <small class="product-item__hint">
+              @if (offer.source === 'pvp') {
+                {{ 'catalog.product.atPvp' | translate }}
+              } @else {
+                {{ 'catalog.product.atShop' | translate }}
+              }
+            </small>
+          }
+          @case ('reference') {
+            <b class="product-item__amount">{{
+              'catalog.product.percent'
+                | translate: { percent: offer.percentOverPvp | appPercent: interfaceLanguage() }
+            }}</b>
+            <small class="product-item__hint">{{ 'catalog.product.overPvp' | translate }}</small>
+          }
+        }
+      </div>
+    </div>
+    <p class="product-item__foot">
+      <img
+        class="product-item__foot-ghost"
+        src="/brand-ghost.webp"
+        width="44"
+        height="64"
+        alt=""
+        decoding="async"
+      />
+      @if (origin(); as from) {
+        <a class="product-item__source" [routerLink]="['/juegos', from.gameId, from.expansionId]"
+          >{{ from.gameName }} · {{ from.expansionName }}</a
+        >
+      } @else {
+        <span class="product-item__source">{{ collection() }}</span>
+      }
+      @if (item.date | appDay: interfaceLanguage(); as day) {
+        <span class="product-item__date">{{ day }}</span>
+      }
+    </p>
+  </div>
+  <div
+    class="product-item__face product-item__face--back"
+    role="group"
+    [attr.aria-label]="'catalog.card.back' | translate: { name }"
+    [inert]="!isFlipped()"
+  >
+    <div class="product-item__plate">
+      <span
+        class="product-item__name product-item__name--line"
+        [style.--name-length]="name.length"
+        [title]="name"
+        >{{ name }}</span
+      >
+    </div>
+    <button
+      #turnBack
+      type="button"
+      class="product-item__turn product-item__turn--corner product-item__turn--back"
+      data-testid="card-turn"
+      [attr.aria-label]="'catalog.card.showFront' | translate: { name }"
+      (click)="flip()"
+    >
+      <app-icon name="rotate-cw" />
+    </button>
+    <div
+      class="product-item__scroll"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'catalog.card.back' | translate: { name }"
+    >
+      <app-finding-summary
+        [product]="item"
+        [settings]="settings()"
+        [findings]="findings()"
+        (opened)="findingsOpened.emit()"
+      />
+      <app-product-back
+        [product]="item"
+        [isOwn]="isOwn()"
+        [isEdited]="isEdited()"
+        (action)="action.emit($event)"
+        (priorityChange)="priorityChange.emit($event)"
+      />
+    </div>
+  </div>
+</div>

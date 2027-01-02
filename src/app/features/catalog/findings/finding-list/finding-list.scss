@@ -1,0 +1,155 @@
+@use 'mixins';
+@use 'variables';
+
+.finding-list__history-summary {
+  min-height: var(--control-height);
+  align-content: center;
+  color: var(--color-brand-text);
+  cursor: pointer;
+}
+
+.finding-list__empty {
+  color: var(--color-muted);
+}
+
+.finding-list__items {
+  @include mixins.plain-list;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+  column-gap: var(--space-small);
+}
+
+.finding-list__item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding-block: var(--space-small);
+  border-bottom: variables.$border-line;
+}
+
+.finding-list__form,
+.finding-list__history {
+  grid-column: 1 / -1;
+}
+
+.finding-list__form {
+  margin-block: var(--space-small);
+}
+
+.finding-list__main {
+  min-width: 0;
+}
+
+.finding-list__status,
+.finding-list__line,
+.finding-list__trend,
+.finding-list__notes {
+  margin: 0;
+}
+
+.finding-list__status {
+  color: var(--color-ok);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+.finding-list__status--ko {
+  color: var(--color-ko);
+}
+
+.finding-list__shop {
+  display: block;
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.finding-list__new-tab,
+.finding-list__action-label {
+  @include mixins.visually-hidden;
+}
+
+.finding-list__fact {
+  @include mixins.separated;
+}
+
+.finding-list__line,
+.finding-list__trend,
+.finding-list__notes {
+  @include mixins.muted-small;
+}
+
+.finding-list__notes {
+  overflow-wrap: anywhere;
+}
+
+.finding-list__price {
+  grid-column: 2;
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.finding-list__verdict {
+  --status-tag-size: var(--font-size-small);
+
+  grid-column: 3;
+  justify-self: start;
+}
+
+.finding-list__past {
+  @include mixins.plain-list;
+}
+
+.finding-list__past-item {
+  padding-block: 0.2rem;
+}
+
+.finding-list__actions {
+  @include mixins.flex($gap: 0.25rem);
+
+  position: relative;
+  grid-column: 4;
+}
+
+.finding-list__action {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0;
+}
+
+.finding-list__add {
+  @include mixins.flex($gap: var(--space-small), $align: center, $justify: center);
+
+  width: 100%;
+  margin-top: var(--space-compact);
+}
+
+@include mixins.until-small {
+  .finding-list__items {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .finding-list__main {
+    grid-column: 1 / -1;
+  }
+
+  .finding-list__price {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .finding-list__verdict {
+    grid-column: 2;
+  }
+
+  .finding-list__actions {
+    grid-column: 3;
+  }
+}

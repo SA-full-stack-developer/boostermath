@@ -1,0 +1,43 @@
+@if (type() === 'multiline') {
+  <label class="text-field">
+    <span class="text-field__label">{{ label() }}</span>
+    <textarea
+      #field
+      placeholder=" "
+      class="text-field__input text-field__input--multiline"
+      [name]="name()"
+      [attr.aria-required]="required()"
+      [attr.aria-invalid]="isShowingErrors()"
+      [attr.aria-describedby]="isShowingErrors() ? errorId() : null"
+      (input)="value.set(field.value)"
+      (blur)="touch.emit()"
+    ></textarea>
+  </label>
+} @else {
+  <label
+    class="text-field"
+    [class.text-field--tile]="isTile()"
+    [class.text-field--title]="isTitle()"
+  >
+    <span class="text-field__label">{{ label() }}</span>
+    <input
+      #field
+      [placeholder]="isTitle() ? label() : ' '"
+      class="text-field__input"
+      [attr.data-testid]="isTile() ? 'compact-control' : null"
+      autocomplete="off"
+      [type]="type()"
+      [appNumericInput]="numeric()"
+      [name]="name()"
+      [attr.aria-required]="required()"
+      [attr.aria-invalid]="isShowingErrors()"
+      [attr.aria-describedby]="isShowingErrors() ? errorId() : null"
+      (input)="value.set(field.value)"
+      (blur)="touch.emit()"
+    />
+    @if (isTitle()) {
+      <app-icon name="pencil" />
+    }
+  </label>
+}
+<app-field-error [errorId]="errorId()" [messages]="messages()" />

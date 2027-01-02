@@ -1,0 +1,62 @@
+@use 'mixins';
+
+.form-modal {
+  width: min(32rem, calc(100vw - 2 * var(--space-medium)));
+  inset-block: var(--visible-top) var(--visible-bottom);
+  max-height: calc(100dvh - 2 * var(--space-medium) - var(--visible-top) - var(--visible-bottom));
+  scroll-padding-block-end: calc(var(--control-height) + 3 * var(--space-medium));
+  padding: var(--space-medium) var(--space-medium) 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+}
+
+.form-modal--hero {
+  padding-block-start: 0;
+  border: 1px solid var(--color-control);
+}
+
+.form-modal::backdrop {
+  background: var(--color-backdrop);
+}
+
+.form-modal__announcer {
+  @include mixins.visually-hidden;
+
+  top: 0;
+}
+
+.form-modal__content {
+  min-width: 0;
+  padding-block-end: var(--space-medium);
+}
+
+.form-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-small);
+  margin-bottom: var(--space-small);
+}
+
+.form-modal__heading {
+  margin: 0;
+  font-size: var(--font-size-subtitle);
+}
+
+.form-modal--hero .form-modal__header {
+  position: absolute;
+  top: var(--space-small);
+  right: var(--space-small);
+  z-index: 1;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--color-background);
+}
+
+.form-modal--hero .form-modal__heading {
+  @include mixins.visually-hidden;
+}

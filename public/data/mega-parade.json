@@ -1,0 +1,31 @@
+{
+  "v": 3,
+  "id": "mega-parade",
+  "updated": "2027-01-01",
+  "photos": true,
+  "name": "Megaevolución: MEGA×MEGA Parade (M7a)",
+  "shortName": "MEGA×MEGA Parade",
+  "q": "Pokemon MEGA x MEGA Parade",
+  "rel": [["Japón", "2027-02-19"]],
+  "rev": 1,
+  "ok": 6,
+  "mx": 7.5,
+  "fx": {
+    "CNY": 7.524,
+    "JPY": 177.58,
+    "KRW": 1499.01,
+    "TWD": 36.8,
+    "HKD": 8.8316
+  },
+  "fxNote": "CNY, HKD y KRW: referencia BCE del 16/10/2026. JPY y TWD: aproximados (mercado, mediados de octubre).",
+  "fxNoteEn": "CNY, HKD and KRW: ECB reference rate of 16/10/2026. JPY and TWD: approximate (market, mid-October).",
+  "noPhoto": {
+    "Sobre MEGA×MEGA Parade JP": true,
+    "Special Set MEGA Attack JP": true
+  },
+  "csv": "# nombre;sobres;pvp;extras (descripcion:valor|descripcion:valor);origen;idioma;fecha(AAAA-MM-DD);foto\n# Con 0 sobres el producto es solo referencia: se compara contra su PVP en euros\nSobre MEGA×MEGA Parade JP;1;550 JPY;;Sobre de alta rareza de 10 cartas. Sin confirmar oficialmente;JP;2027-02-19;;sobre-megamega-parade-jp\nSpecial Set MEGA Attack JP;0;3960 JPY;;Producto en caja de contenido desconocido. Rumor sin confirmación oficial;JP;2027-03-19;;special-set-mega-attack-jp\n",
+  "finds": [],
+  "noex": {},
+  "sealed": {},
+  "dates": {}
+}

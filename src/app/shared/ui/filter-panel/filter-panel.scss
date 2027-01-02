@@ -1,0 +1,143 @@
+@use 'mixins';
+
+.filter-panel__toggle {
+  @include mixins.round-button;
+
+  position: fixed;
+  right: var(--space-medium);
+  bottom: var(--space-large);
+  z-index: 2;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: 1.5rem;
+  box-shadow: 0 0 1.1rem var(--color-glow);
+
+  @include mixins.until-large {
+    bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-medium));
+  }
+}
+
+.filter-panel__count {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  min-width: 1.4rem;
+  border-radius: 1rem;
+  background: var(--color-ko);
+  color: var(--color-background);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4rem;
+  text-align: center;
+}
+
+.filter-panel__dialog {
+  inset: 0 0 0 auto;
+  width: min(23.75rem, 92vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: var(--color-backdrop);
+  }
+}
+
+.filter-panel__drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.filter-panel__header {
+  @include mixins.flex($gap: var(--space-small), $align: center, $justify: space-between);
+
+  padding: var(--space-small) var(--space-medium);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filter-panel__heading {
+  margin: 0;
+  font-size: var(--font-size-subtitle);
+}
+
+.filter-panel__body {
+  @include mixins.stack;
+
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-medium);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.filter-panel__section {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filter-panel__summary {
+  @include mixins.flex($gap: var(--space-small), $align: center);
+
+  min-height: var(--control-height);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+
+  &::after {
+    content: '+' / '';
+    color: var(--color-brand-text);
+  }
+}
+
+.filter-panel__section[open] .filter-panel__summary::after {
+  content: '−' / '';
+}
+
+.filter-panel__chosen {
+  @include mixins.muted-small;
+
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-panel__options {
+  @include mixins.flex($gap: 0.375rem, $wrap: true);
+
+  padding-block: var(--space-small) var(--space-medium);
+}
+
+.filter-panel__chip {
+  min-height: 2rem;
+  padding: 0 var(--space-compact);
+  border-radius: 2rem;
+  font-size: var(--font-size-small);
+}
+
+.filter-panel__tick {
+  margin-inline-end: 0.25rem;
+  vertical-align: middle;
+}
+
+.filter-panel__footer {
+  @include mixins.flex($gap: var(--space-small));
+
+  padding: var(--space-small) var(--space-medium);
+  padding-bottom: calc(var(--space-small) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-border);
+}
+
+.filter-panel__action {
+  flex: 1 1 auto;
+}
