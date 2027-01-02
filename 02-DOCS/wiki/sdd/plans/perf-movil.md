@@ -167,7 +167,7 @@ Quien tenga guardados otros límites o tipos verá primero los de fábrica y lue
 | AC7 | unitario de `tools/` | El proyecto `perf` tiene un worker y cero reintentos. Las tres pasadas se adjuntan en la verificación | Nada |
 
 - La retención de AC5 usa los trozos que `index.csr.html` no nombra, sin depender de nombres con hash ni de esperas fijas.
-- AC6 distingue el logo del sobre del logo del título por su lugar en la página, no por el fichero. Hoy exige al menos un logo al cargar: a 360 x 740 no hay ningún sobre cerca, así que se comprueban cero al cargar y los del primero al acercarse.
+- AC6 distingue el logo del sobre del logo del título por su lugar en la página, no por el fichero. Hoy exige al menos un logo al cargar: a 360 x 740 no hay ningún sobre cerca, así que se comprueban cero al cargar y todos al acercarse, cada uno en su sobre.
 - Debe romperse a propósito: con el filtro de navegación quitado cae AC5; con los sobres pidiendo siempre su logo cae AC6.
 - `pwa-routes.spec.ts` espera 404 en `/tools`; pasa a 200. En la copia fue el único fallo entre los 75 e2e de `tools`, `pwa-routes`, `calculator`, `focus` y `theme`. El resto de la suite no se ha ejecutado.
 - `check:meta`, `check:site` y `check-bundle` pasaron con `/tools` ya pintada.
@@ -220,13 +220,14 @@ En serie: las tareas comparten `e2e/performance.perf.spec.ts`. El riesgo es el d
 | ID | [P] | Task | Done-check | Depends-on | Trace | Risk |
 | --- | --- | --- | --- | --- | --- | --- |
 | T001 |  | Corregir las pruebas de toque y de logos, fijar un worker sin reintentos y evitar que «Más» se cierre al cargar (bloques 1 y 2) | `npm run check:fast` en verde; `npm run check:perf -- -g '\[perf-movil\] AC(4\|6)'` pasa y `test-results/perf.json` trae LCP, CLS e INP de `#tap`; `npm run check:e2e -- -g '\[perf-movil\] AC5'` pasa (fallaba antes del arreglo) | — | AC4, AC5, AC6, AC7 | 1 |
-| T002 |  | Comprimir en el servidor de pruebas y servir `/tools` ya pintada (bloque 3) | `npm run check:fast` en verde; `node --test tools/preview-server.test.mjs` pasa; `npm run check:e2e -- -g '\[perf-movil\] AC(1\|2)\|\[pwa-release\]'` pasa; `npm run check:perf -- -g '\[perf-movil\] AC(1\|2)'` pasa (LCP <= 544, CLS <= 0,1, INP <= 200); las cabeceras de HTML, CSS y JS de boostermath.com.es traen `content-encoding: gzip` | T001 | AC1, AC2 | 1 |
+| T002 |  | Comprimir en el servidor de pruebas y servir `/tools` ya pintada (bloque 3) | `npm run check:fast` en verde; `node --test tools/preview-server.test.mjs` pasa; `npm run check:e2e -- -g '\[perf-movil\] AC(1\|2)\|\[pwa-release\]'` pasa; `npm run check:perf -- -g '\[perf-movil\] AC(1\|2)'` pasa (LCP <= 544, CLS <= 0,1, INP <= 200); `e2e/hydration.hydration.spec.ts` deja de excluir `tools` y `npm run check:hydration` pasa (es quien detecta los errores de hidratación); las cabeceras de HTML, CSS y JS de boostermath.com.es traen `content-encoding: gzip` | T001 | AC1, AC2 | 1 |
 | T003 |  | Incrustar tras compilar el logo de cada expansión, en `build:site` y `check:perf` (bloque 4) | `npm run check:fast` en verde; `node --test tools/inline-logos.test.mjs` pasa; `npm run check:perf -- -g '\[perf-movil\] AC3'` pasa (LCP <= 648); `npm run build:site` termina en 0; captura tras cargar sin parpadeo ni salto del logo | T002 | AC3 | 1 |
 | T004 |  | Cierre (fase `verify`, sin `developer` propio) | `npm run check` en verde; `npm run check:perf` tres veces seguidas en verde, sin reintentos ni tiempos agotados, con sus cifras en la verificación; `npm run check:traceability` en 0 | T003 | AC7 (y AC1–AC6) | — |
 
 **T001 — Interfaces**
 - Produce: filtro «navegación posterior a la inicial» (§3), usado por `PageFocus` (`shared/services/page-focus/`) y `NavPanel`; `tools/perf-config.test.mjs` con AC7 (proyecto `perf`: un worker, cero reintentos).
-- AC6: cero logos de sobre al cargar a 360 x 740 y los del primero al acercarse; el logo del título se distingue por su lugar, no por el fichero. AC4: nombre del producto recortado.
+- AC6: cero logos de sobre al cargar a 360 x 740 y al acercarse se piden todos, comprobados en cada sobre de la página; el logo del título se distingue por su lugar, no por el fichero. AC4: nombre del producto recortado.
+- AC4: el límite de LCP del toque es el de la expansión, 648 ms. AC5: la prueba usa una ruta pintada en el cliente que siga siéndolo tras T002, no `/tools`.
 - Romper a propósito: sin el filtro cae AC5; con los sobres pidiendo siempre su logo cae AC6. El caso `/juegos/pokemon` decide R5.
 
 **T002 — Interfaces**

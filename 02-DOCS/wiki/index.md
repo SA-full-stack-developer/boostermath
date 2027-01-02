@@ -234,6 +234,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Verificación: flujo a producción](sdd/verifications/flujo-produccion-2027-01-01.md) | PASS con límites: `check` y trazabilidad en 0; AC2 y AC6 parciales; no autoriza el corte |
 | [Spec: rendimiento en móvil](sdd/specs/perf-movil.md) | `check:perf` en verde: `/tools`, «Más», logo de la ficha y pruebas que miden (aprobada) |
 | [Plan: rendimiento en móvil](sdd/plans/perf-movil.md) | `/tools` ya pintada, medida comprimida y logo incrustado (ADR-095); cuatro tareas |
+| [Análisis: rendimiento en móvil](sdd/analysis/perf-movil.md) | Contraste de constitución, spec, plan, tareas y ADR (GATE: BLOCKED; 1 HIGH) |
 | [Plan — colecciones de expansiones](sdd/plans/coleccion-expansiones.md) | Colecciones en `games.json` y en la biblioteca (versión 2), conversión de «serie», sobres en secciones y selectores agrupados; ocho trozos (aprobado en piloto automático; ADR-092 aceptada) |
 | [Plan — PWA y entrega](sdd/plans/pwa-release.md) | Service worker oficial, datos frescos, botón Instalar y publicación manual, en cinco entregas (aprobado; ADR-088 y ADR-089 aprobadas) |
 | [Análisis: PWA y entrega](sdd/analysis/pwa-release.md) | Contraste de constitución, spec, plan, tareas y ADR (GATE: PASS en la segunda pasada) |
