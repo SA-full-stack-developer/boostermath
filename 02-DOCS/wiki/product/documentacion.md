@@ -6,7 +6,7 @@ tags:
   - angular
 estado: activo
 version: 1.3
-actualizado: 2026-12-30
+actualizado: 2027-01-01
 autor: preparado para el agente SDD
 ---
 
@@ -39,7 +39,7 @@ Antes de escribir código:
 3. No implementes nada sin una **spec aprobada** y un **plan** con criterios de aceptación.
 4. Si detectas una contradicción, para y pregunta; no la resuelvas por tu cuenta.
 5. Sigue el flujo de §12 y registra el avance en `02-DOCS/wiki/sdd/`.
-6. No toques `main`. No introduzcas secretos. No borres datos del usuario sin confirmación.
+6. No integres ni empujes a `main` (§14). No introduzcas secretos. No borres datos del usuario sin confirmación.
 7. El agente oficial es **Claude Code** con RSC; OpenCode se usa solo como terminal auxiliar de documentación, revisión y git (ADR-028).
 
 ## 1. Resumen ejecutivo
@@ -63,7 +63,7 @@ Reescribir la app en **Angular 22** con:
 ### 1.3 Restricciones clave
 
 - Fase 1 **sin backend**: catálogo JSON y datos en `localStorage`, detrás de repositorios.
-- `develop` es la rama de trabajo; `main` conserva la web actual hasta el corte.
+- `develop` es la rama de integración y prueba; `main` es producción e integrar en `main` publica (ADR-094). Hasta el primer corte, `main` conserva la web antigua.
 - La app antigua se conserva en `old/` como referencia, **fuera de la build** y sin publicar.
 - La base de datos de la fase 2 **no está decidida**.
 - El harness oficial es **Claude Code**; OpenCode queda como terminal auxiliar de documentación y git, y el remoto también queda fuera.
@@ -82,7 +82,7 @@ Documentación completa y un TO-DO por fases para que un agente SDD pueda empeza
 | Alcance fase 1 | Paridad + mejoras UX, sin backend |
 | Datos fase 1 | JSON + `localStorage` con repositorios |
 | Datos fase 2 | Abierta |
-| Ramas | `develop` nueva app; `main` intacta hasta el corte |
+| Ramas | `develop` integración; `main` producción |
 | App antigua | `old/` en `develop` |
 | Idioma | Código en inglés, UI en español e inglés |
 | i18n | Español + inglés |
@@ -135,7 +135,7 @@ Inventario detallado y modelo de datos: [App actual](app-actual.md).
 ### 3.3 Estado del repositorio
 
 - Repo: `https://github.com/SA-full-stack-developer/boostermath.git`.
-- Rama actual de trabajo: `develop`. `main` publica la web actual.
+- Rama de integración: `develop`. Hasta el primer corte, la web pública sale de `main`.
 - Con `.gitignore`, CI en GitHub Actions y comprobaciones propias (`npm run check`).
 - Sin backend.
 
@@ -170,7 +170,7 @@ Fuera del alcance actual. Incluirá base de datos, autenticación, sincronizaci�
 - Pagos o suscripciones.
 - Funciones sociales o comentarios.
 - Base de datos en fase 1.
-- Cambios en `main` antes del corte.
+- Integrar en `main` antes del paso 6 del primer corte.
 - OpenCode como harness, el proveedor `Claude Agent` y el trabajo remoto. OpenCode solo se usa como terminal auxiliar de documentación y git.
 - Contenido SEO editorial extenso (guías, artículos); solo se prepara la base técnica.
 
@@ -489,15 +489,15 @@ Detalle: [RSC Harness](rsc-harness.md).
 
 | Rama | Uso |
 | --- | --- |
-| `main` | Web actual; no se toca hasta el corte |
-| `develop` | Nueva app Angular; integración |
+| `main` | Producción; hasta el primer corte, la web antigua |
+| `develop` | Nueva app Angular; integración y prueba |
 | `feat/*`, `fix/*`, `chore/*` | Trabajo por tarea |
 | `gh-pages` | Salida de despliegue |
 
 - Commits pequeños y atómicos.
 - PR hacia `develop` con CI en verde.
-- Merge a `main` solo tras paridad verificada y aprobación.
-- Despliegue con Actions a `gh-pages`.
+- A `main` solo va una PR desde `develop`, que integra el usuario; la primera exige paridad verificada y aprobada.
+- Integrar en `main` publica con Actions a `gh-pages`; los pasos están en `CONTRIBUTING.md`, «Publicar».
 - La app antigua en `old/` queda fuera de build, lint, tests y publicación.
 
 ## 15. Documentación y Obsidian
@@ -574,7 +574,7 @@ Reglas:
 - Código en inglés, UI en español e inglés.
 - Angular 22, signals, componentes propios (ADR-034), signals y servicios (NgRx aplazado, ADR-027), Vitest, Playwright.
 - SEO/GEO: prerender, metadatos, JSON-LD, sitemap y robots.
-- No toques main. No introduzcas secretos. No borres datos del usuario sin confirmación.
+- No integres ni empujes a main. No introduzcas secretos. No borres datos del usuario sin confirmación.
 - Si hay ambigüedad o contradicción, para y pregunta.
 
 Empieza proponiendo la primera spec de la fase 1 y su plan, sin escribir código.

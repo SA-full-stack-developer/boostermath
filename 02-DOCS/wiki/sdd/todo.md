@@ -322,7 +322,7 @@ actualizado: 2027-01-01
 - [ ] Funcionamiento offline de datos cargados `[CREAR]`
 - [ ] Botón instalar condicional `[CREAR]`
 - [ ] Workflow de deploy a `gh-pages` `[CREAR]`
-- [ ] Preview desde `develop` `[CREAR]`
+- Preview desde `develop`: fuera de alcance ([spec](specs/flujo-produccion.md))
 - [ ] Verificación de paridad contra `old/` `[CREAR]`
 
 ### 1.16 Calidad y cierre
@@ -338,9 +338,9 @@ actualizado: 2027-01-01
 - [x] La prueba de hidratación (O12) no depende de webs de terceros `[ADAPTAR]` — PR #80
 - [x] Revisión adversarial `[RSC]`
 - [x] Actualizar documentación y ADR `[ADAPTAR]`
-- [ ] Poner en verde `check:perf` (móvil), que ya fallaba antes de `pwa-release` (5 de 12): LCP de una expansión y de `/tools`, CLS de `/tools` (0,524; con service worker a veces 0,908), toque en un producto y logos en móvil pequeño ([verificación](verifications/pwa-release-2026-12-30.md)) `[ADAPTAR]`
-- [ ] Aprobación de paridad — la paridad funcional empieza en las specs de producto
-- [ ] Merge a `main` y corte
+- [ ] Poner en verde `check:perf` (móvil), que ya fallaba antes de `pwa-release` (5 de 12): LCP de una expansión y de `/tools`, CLS de `/tools` (0,524; con service worker a veces 0,908), toque en un producto y logos en móvil pequeño ([verificación](verifications/pwa-release-2026-12-30.md)) `[ADAPTAR]`. Requisito previo del primer corte; va en la feature `perf-movil` ([spec](specs/flujo-produccion.md))
+- [ ] Aprobación de paridad — la paridad funcional empieza en las specs de producto. Requisito previo del primer corte, junto con `check:perf` en verde
+- [ ] Primer corte, con los pasos de [CONTRIBUTING.md](../../../CONTRIBUTING.md#primer-corte) (ADR-094)
 
 ### 1.17 Completar el catálogo (`completar-catalogo`)
 
@@ -385,7 +385,7 @@ actualizado: 2027-01-01
 - [ ] Instalar RSC o MCPs sin autorización.
 - [ ] Usar OpenCode como harness, para implementar o para ejecutar comandos RSC.
 - [ ] Activar trabajo remoto.
-- [ ] Tocar `main`.
+- [ ] Integrar en `main` antes del paso 6 del primer corte.
 - [ ] Elegir base de datos.
 - [ ] Implementar funciones fuera del inventario o de una spec aprobada.
 - [ ] Añadir dependencias sin justificar.

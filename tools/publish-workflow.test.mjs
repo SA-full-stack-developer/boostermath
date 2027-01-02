@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import {
   chmodSync,
   existsSync,
@@ -61,11 +61,36 @@ const inTemp = (check) => {
   }
 };
 
-test('[pwa-release] AC13 only a version tag starts the publication', () => {
-  assert.equal(block(read('publish.yml'), 'on'), "  push:\n    tags: ['v*']");
+test('[flujo-produccion] AC1 AC2 [pwa-release] AC13 only main and version tags start the publication', () => {
+  assert.equal(block(read('publish.yml'), 'on'), "  push:\n    branches: [main]\n    tags: ['v*']");
 });
 
-test('[pwa-release] AC13 no other workflow can write or publish', () => {
+test('[flujo-produccion] AC6 every pull request check runs against develop and main', () => {
+  for (const file of [
+    'checks.yml',
+    'trial-audit.yml',
+    'trial-cost.yml',
+    'trial-traceability.yml',
+  ]) {
+    assert.equal(block(read(file), 'on'), '  pull_request:\n    branches: [develop, main]', file);
+  }
+});
+
+test('[flujo-produccion] AC6 no check is skipped because of the target branch', () => {
+  const conditions = (file) => read(file).match(/^ *(- )?if:.*$/gm) ?? [];
+  assert.deepEqual(conditions('checks.yml'), [
+    '      - if: matrix.browser',
+    '      - if: failure()',
+    '      - if: failure()',
+    '    if: always()',
+    '    if: always()',
+  ]);
+  for (const file of ['trial-audit.yml', 'trial-cost.yml', 'trial-traceability.yml']) {
+    assert.deepEqual(conditions(file), [], file);
+  }
+});
+
+test('[flujo-produccion] AC2 [pwa-release] AC13 no other workflow can write or publish', () => {
   for (const file of readdirSync(WORKFLOWS).filter((name) => name !== 'publish.yml')) {
     const yaml = read(file);
     assert.equal(block(yaml, 'permissions'), '  contents: read', file);
@@ -84,7 +109,7 @@ test('[pwa-release] AC13 only the publish job gets to write', () => {
   assert.doesNotMatch(yaml, /secrets\.|write-all|--force-with-lease|push .*(-f\b|--force)/);
 });
 
-test('[pwa-release] AC14 nothing is published unless the release check passes', () => {
+test('[flujo-produccion] AC3 [pwa-release] AC14 nothing is published unless the release check passes', () => {
   const yaml = read('publish.yml');
   assert.match(job('publish'), /^ {4}needs: verify$/m);
   assert.match(job('verify'), /^ {6}- run: npm run check:release$/m);
@@ -100,7 +125,7 @@ test('[pwa-release] AC14 the secrets check of the release reads the whole histor
   assert.match(checkout, /^ {10}fetch-depth: 0$/m);
 });
 
-test('[pwa-release] AC14 check-release stops a release with pending texts', () => {
+test('[flujo-produccion] AC3 [pwa-release] AC14 check-release stops a release with pending texts', () => {
   inTemp((root) => {
     write(root, {
       'i18n/es.json': '{ "title": "[PENDIENTE: nombre]" }',
@@ -117,6 +142,24 @@ test('[pwa-release] AC14 check-release stops a release with pending texts', () =
   });
 });
 
+test('[flujo-produccion] AC3 [pwa-release] AC14 the release check command fails on pending texts', () => {
+  inTemp((root) => {
+    const check = (title) => {
+      write(root, {
+        'src/app/core/i18n/es.json': `{ "title": "${title}" }`,
+        'src/app/core/i18n/en.json': '{ "title": "Legal notice" }',
+        'dist/boostermath/browser/index.html': '<p>Ana</p>',
+      });
+      return spawnSync(process.execPath, [join(root, 'tools/check-release.mjs')]).status;
+    };
+    write(root, {
+      'tools/check-release.mjs': readFileSync(new URL('check-release.mjs', import.meta.url)),
+    });
+    assert.equal(check('Aviso legal'), 0);
+    assert.equal(check('[PENDIENTE: nombre]'), 1);
+  });
+});
+
 test('[pwa-release] AC12 publishes the build that the whole check leaves, hidden files too', () => {
   const builds = scripts.check
     .split(' && ')
@@ -128,9 +171,9 @@ test('[pwa-release] AC12 publishes the build that the whole check leaves, hidden
   assert.match(job('verify'), /path: dist\/boostermath\/browser$/m);
 });
 
-test('[pwa-release] AC14 one publication at a time, with pinned official actions', () => {
+test('[pwa-release] AC14 one publication at a time for tags and main, with pinned official actions', () => {
   const yaml = read('publish.yml');
-  assert.match(block(yaml, 'concurrency'), /cancel-in-progress: false/);
+  assert.equal(block(yaml, 'concurrency'), '  group: publish\n  cancel-in-progress: false');
   for (const [, action] of yaml.matchAll(/uses: (\S+)/g)) {
     assert.match(action, /^(\.\/|actions\/[\w-]+@[0-9a-f]{40}$)/);
   }
@@ -146,7 +189,13 @@ const publish = (root, files, tag) => {
   execFileSync('bash', ['-e', '-c', stepScript('Publish to gh-pages')], {
     cwd: work,
     stdio: 'pipe',
-    env: { ...process.env, SITE: site, GITHUB_REF_NAME: tag },
+    env: {
+      ...process.env,
+      SITE: site,
+      GITHUB_REF: `refs/tags/${tag}`,
+      GITHUB_REF_NAME: tag,
+      GITHUB_SHA: `sha-${tag}`,
+    },
   });
 };
 
@@ -158,7 +207,7 @@ const commit = (cwd, message) => {
 const published = (root) =>
   git(join(root, 'origin.git'), 'ls-tree', '-r', '--name-only', 'gh-pages').split('\n');
 
-test('[pwa-release] AC12 replaces the content of gh-pages and keeps its history', () => {
+test('[flujo-produccion] AC4 [pwa-release] AC12 replaces the content of gh-pages and keeps its history', () => {
   inTemp((root) => {
     const seed = join(root, 'seed');
     git(root, 'init', '--quiet', '--bare', '--initial-branch=develop', 'origin.git');
@@ -172,6 +221,10 @@ test('[pwa-release] AC12 replaces the content of gh-pages and keeps its history'
 
     publish(root, { 'index.html': 'two', CNAME: 'domain' }, 'v2');
     assert.deepEqual(published(root), ['CNAME', 'index.html']);
+    assert.equal(
+      git(join(root, 'origin.git'), 'log', '-1', '--format=%s', 'gh-pages'),
+      'Publish v2 sha-v2',
+    );
 
     publish(root, { 'index.html': 'two', CNAME: 'domain' }, 'v3');
     assert.equal(git(join(root, 'origin.git'), 'rev-list', '--count', 'gh-pages'), '2');
@@ -193,7 +246,7 @@ test('[pwa-release] AC12 never copies a .git of the build over the repository', 
   });
 });
 
-test('[pwa-release] AC14 publishes nothing when a file of the build cannot be read', () => {
+test('[flujo-produccion] AC3 [pwa-release] AC14 publishes nothing when a file of the build cannot be read', () => {
   inTemp((root) => {
     git(root, 'init', '--quiet', '--bare', '--initial-branch=develop', 'origin.git');
     git(root, 'init', '--quiet', '--initial-branch=develop', 'seed');
@@ -208,15 +261,16 @@ test('[pwa-release] AC14 publishes nothing when a file of the build cannot be re
   });
 });
 
-const tagged = (root, ref) => {
-  git(root, 'checkout', '--quiet', '--detach', ref);
+const requireDevelop = (root, commitish, ref = 'refs/tags/v1') => {
+  git(root, 'checkout', '--quiet', '--detach', commitish);
   execFileSync('bash', ['-eo', 'pipefail', '-c', stepScript('Require develop', 'verify')], {
     cwd: root,
     stdio: 'pipe',
+    env: { ...process.env, GITHUB_REF: ref },
   });
 };
 
-test('[pwa-release] AC14 only publishes a commit that is already in develop', () => {
+test('[flujo-produccion] AC1 AC3 [pwa-release] AC14 only main publishes a commit outside develop', () => {
   inTemp((root) => {
     git(root, 'init', '--quiet', '--initial-branch=develop');
     for (const text of ['one', 'two']) {
@@ -228,11 +282,14 @@ test('[pwa-release] AC14 only publishes a commit that is already in develop', ()
     write(root, { 'a.txt': 'unreviewed' });
     commit(root, 'unreviewed');
 
-    tagged(root, 'origin/develop');
-    tagged(root, 'origin/develop~1');
-    assert.throws(() => tagged(root, 'feature'), /is not in develop/);
+    requireDevelop(root, 'origin/develop');
+    requireDevelop(root, 'origin/develop~1');
+    requireDevelop(root, 'feature', 'refs/heads/main');
+    for (const ref of ['refs/tags/v1', '', 'refs/heads/main-copy']) {
+      assert.throws(() => requireDevelop(root, 'feature', ref), /is not in develop/, ref);
+    }
     git(root, 'update-ref', '-d', 'refs/remotes/origin/develop');
-    assert.throws(() => tagged(root, 'develop'));
+    assert.throws(() => requireDevelop(root, 'develop'));
   });
 });
 
@@ -252,7 +309,13 @@ test('[pwa-release] AC12 does not publish when the branch cannot be read', () =>
         execFileSync('bash', ['-eo', 'pipefail', '-c', script], {
           cwd: join(root, 'work'),
           stdio: 'pipe',
-          env: { ...process.env, SITE: root, GITHUB_REF_NAME: 'v1' },
+          env: {
+            ...process.env,
+            SITE: root,
+            GITHUB_REF: 'refs/tags/v1',
+            GITHUB_REF_NAME: 'v1',
+            GITHUB_SHA: 'sha-v1',
+          },
         }),
       /nowhere/,
     );
@@ -276,8 +339,11 @@ const requestBuild = (root, source) => {
   return existsSync(calls) ? readFileSync(calls, 'utf8') : '';
 };
 
-test('[pwa-release] AC13 asks Pages to build only when it serves gh-pages', () => {
+test('[flujo-produccion] AC5 [pwa-release] AC13 asks Pages to build only when it serves gh-pages', () => {
   const build = /--method POST repos\/owner\/site\/pages\/builds/;
+  const steps = job('publish').split(/^ {6}- /m);
+  const position = (name) => steps.findIndex((step) => step.startsWith(`name: ${name}\n`));
+  assert.ok(position('Publish to gh-pages') < position('Ask Pages to build'));
   inTemp((root) => assert.match(requestBuild(root, 'echo gh-pages'), build));
   inTemp((root) => assert.doesNotMatch(requestBuild(root, 'echo main'), build));
   inTemp((root) => assert.throws(() => requestBuild(root, 'exit 1')));

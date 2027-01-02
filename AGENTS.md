@@ -28,7 +28,7 @@ La constitución manda (arts. 2, 3, 5-9 y 12). En este repo, además:
 - No se edita `old/` salvo para extraer comportamiento o datos.
 - No se añaden dependencias sin justificarlas y aprobarlas.
 - No se hardcodea texto visible: español e inglés.
-- No se hace commit ni push salvo petición explícita o piloto automático. Nunca merge, push forzado ni nada contra `main`.
+- No se hace commit ni push salvo petición explícita o piloto automático. Nunca merge, push forzado ni push a `main`. La PR de `develop` a `main` solo si el usuario la pide y, durante el primer corte, no antes del paso 6, tras comprobar que Pages sirve `gh-pages` ([guía](CONTRIBUTING.md#primer-corte)).
 - No se escriben secretos en el repositorio; van en `01-TOOLS/` o en variables de entorno.
 
 ## Reglas de código
@@ -41,7 +41,7 @@ Antes de escribir código o un plan, lee enteros `02-DOCS/wiki/product/arquitect
 
 ## Flujo de trabajo
 
-- Las ramas salen de `develop` y las PR van contra `develop`; ninguna contra `main`.
+- Las ramas salen de `develop` y las PR de feature van contra `develop`. A `main` solo va la PR desde `develop`, y al integrarla se publica ([guía](CONTRIBUTING.md#publicar)). El merge es siempre del usuario.
 - Feature o cambio sustancial: `specify` → `clarify` → `plan` → `tasks` → `analyze` → `implement` → `verify` + `review` → `ship`. Cambio pequeño ya autorizado: `ftd`.
 - Se actualiza `02-DOCS/wiki/` cuando cambien alcance, arquitectura o decisiones. El vault de Obsidian es espejo, no fuente de verdad.
 - Piloto automático: no se pregunta si es manual ni se pide permiso para pasar de fase. Autoriza crear `feature/<slug>` desde `develop` (worktree si hay otra sesión), commit, push y PR contra `develop`. El merge es del usuario.

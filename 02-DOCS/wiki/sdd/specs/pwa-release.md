@@ -13,6 +13,7 @@ branch: feature/pwa-release
 # Spec — PWA y entrega
 
 > Slug: `pwa-release` · Status: approved (2026-12-30) · Creada: 2026-12-30
+> AC13 y AC14 quedan sustituidos por [flujo-produccion](flujo-produccion.md) (ADR-094).
 > Hereda: [constitución](../constitution.md) · Origen: TO-DO §1.15, ADR-003, ADR-014, ADR-024, RF-120 a RF-123, RNF-005, RNF-013
 
 ## Problem & why

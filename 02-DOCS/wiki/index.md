@@ -228,6 +228,10 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Spec — Revisión de código de la migración](sdd/specs/revision-codigo.md) | Revisión pedida por la persona sobre el código ya hecho: estructura por temas, sin código repetido, tests donde hay lógica propia y arquitectura escrita como el código. |
 | [Spec — PWA y entrega](sdd/specs/pwa-release.md) | Instalar, usar sin conexión, actualizar y publicar la nueva app |
 | [Spec — colecciones de expansiones](sdd/specs/coleccion-expansiones.md) | Agrupar expansiones por colección con logo (aprobada) |
+| [Spec: flujo a producción](sdd/specs/flujo-produccion.md) | Features a `develop`, publicación al integrar en `main` y primer corte (aprobada) |
+| [Plan: flujo a producción](sdd/plans/flujo-produccion.md) | Un solo flujo `Publish`, dos PR y primer corte sin caída (ADR-094 aprobada) |
+| [Progreso: flujo a producción](sdd/progress/flujo-produccion.md) | T001 y T002 con arreglos; verificación PASS con límites y revisión de cierre hecha; lista para integrar |
+| [Verificación: flujo a producción](sdd/verifications/flujo-produccion-2027-01-01.md) | PASS con límites: `check` y trazabilidad en 0; AC2 y AC6 parciales; no autoriza el corte |
 | [Plan — colecciones de expansiones](sdd/plans/coleccion-expansiones.md) | Colecciones en `games.json` y en la biblioteca (versión 2), conversión de «serie», sobres en secciones y selectores agrupados; ocho trozos (aprobado en piloto automático; ADR-092 aceptada) |
 | [Plan — PWA y entrega](sdd/plans/pwa-release.md) | Service worker oficial, datos frescos, botón Instalar y publicación manual, en cinco entregas (aprobado; ADR-088 y ADR-089 aprobadas) |
 | [Análisis: PWA y entrega](sdd/analysis/pwa-release.md) | Contraste de constitución, spec, plan, tareas y ADR (GATE: PASS en la segunda pasada) |
@@ -269,6 +273,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - `coleccion-expansiones`: expansiones agrupadas por colección, con colecciones propias (ADR-092); `npm run check` en verde y panel de cierre sin bloqueantes (correcciones en `bf72185`); lista para integrar.
 - FTD `completar-catalogo`: 25 productos nuevos para el calendario, 4 expansiones (`productos-especiales`, `mega-sky-streak`, `mega-parade` y `ex-star`), la colección «ex★» y la copia v17 convertida; `npm run check` en verde según el FTD; ADR-093 aceptada; integrada (PR #99).
 - FTD `logo-productos-especiales`: emblema propio del sobre de «Productos especiales» en español e inglés, lata apilable renombrada a «Latas apilables Mega Evolución» y `mega-sky-streak` integrada en «Megaevolución» (13 expansiones, 278 productos; ADR-093 enmendada); `npm run check` completo en 0; integrada (PR #101).
+- `flujo-produccion`: `Publish` publica al integrar en `main` y por etiqueta `v*` solo hasta el paso 4 del primer corte; las PR a `main` pasan las mismas comprobaciones que las de `develop`; ADR-094 aprobada y constitución 1.7; verificación PASS con límites y revisión de cierre hecha, lista para integrar; no autoriza el primer corte.
 - RSC Harness 5.1.8 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.
 - `AGENTS.md` y `CLAUDE.md` creados en la raíz.

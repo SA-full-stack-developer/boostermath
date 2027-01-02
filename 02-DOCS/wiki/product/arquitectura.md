@@ -5,7 +5,7 @@ tags:
   - angular
   - sdd
 estado: aprobada
-actualizado: 2026-12-30
+actualizado: 2027-01-01
 basado_en:
   - "Template Sanitas / Angular 22 Starter Kit"
   - "ui-catalog-master (docs/arquitectura.md)"
@@ -173,7 +173,7 @@ Sin DOM, sin `localStorage`, con parámetros explícitos. Test unitario obligato
 - Service worker oficial de Angular, solo fuera de desarrollo (ADR-088). `ngsw-config.json` precarga la app, los datos (`/data/**`) y las portadas; las páginas van red primero.
 - `core/data/catalog/fresh-data.interceptor.ts`: con el service worker al mando, `data/` se pide a la red (4 s de espera) y, si falla, a la copia guardada.
 - `core/install/InstallService` expone `mode` (`none`, `prompt`, `steps`) e `install()`. `shell/install-action` es el botón del panel «Más»; `shell/install-steps`, el diálogo de pasos para Safari en iPhone (ADR-090).
-- La publicación es por etiqueta `v*` desde `develop` (ADR-089); los pasos están en `CONTRIBUTING.md`, «Publicar».
+- Integrar en `main` publica la web (ADR-094); los pasos, también los del primer corte, están en `CONTRIBUTING.md`, «Publicar».
 
 ## 6. Rutas
 
