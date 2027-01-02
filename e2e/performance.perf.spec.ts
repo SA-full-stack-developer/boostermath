@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { CATALOG_PAGE, open, test } from './support/backup';
 import { flipCard, unflipCard } from './support/card';
 import { packLink, packLinks } from './support/home';
+import { recordShifts, shiftScore } from './support/layout-shift';
 import { closeMore, openMore } from './support/nav';
 import { cardAnimations, deals, packButton, recordAnimations } from './support/opening';
 import { heading } from './support/own-list';
@@ -44,18 +45,13 @@ const measure = async (page: Page, path: string, interact = openAndCloseMore) =>
     downloadThroughput: 1_600_000 / 8,
     uploadThroughput: 750_000 / 8,
   });
+  await recordShifts(page);
   await page.addInitScript(() => {
-    const vitals = { lcp: 0, cls: 0, inp: 0 };
+    const vitals = { lcp: 0, inp: 0 };
     Object.assign(window, { vitals });
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) vitals.lcp = entry.startTime;
     }).observe({ type: 'largest-contentful-paint', buffered: true });
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) {
-        const shift = entry as PerformanceEntry & { value: number; hadRecentInput: boolean };
-        if (!shift.hadRecentInput) vitals.cls += shift.value;
-      }
-    }).observe({ type: 'layout-shift', buffered: true });
     const options: PerformanceObserverInit & { durationThreshold: number } = {
       type: 'event',
       durationThreshold: 16,
@@ -72,10 +68,11 @@ const measure = async (page: Page, path: string, interact = openAndCloseMore) =>
   await page.waitForTimeout(1000);
   await interact(page);
   await page.waitForTimeout(500);
-  return page.evaluate(() => ({
-    ...(window as unknown as { vitals: { lcp: number; cls: number; inp: number } }).vitals,
+  const timings = await page.evaluate(() => ({
+    ...(window as unknown as { vitals: { lcp: number; inp: number } }).vitals,
     load: performance.getEntriesByType('navigation')[0].duration,
   }));
+  return { ...timings, cls: await shiftScore(page) };
 };
 
 const report = (path: string, vitals: object) => {

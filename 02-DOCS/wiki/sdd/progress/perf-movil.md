@@ -61,3 +61,19 @@ slug: perf-movil
 - Seguridad: `check:secrets` sin hallazgos; sin dependencias ni entradas nuevas.
 - Trazabilidad: `check:traceability` en 0.
 - Sin ejecutar: suites e2e y a11y (cierre); el código que prueban no cambia.
+
+## T002: hallazgos de la revisión
+
+- Confirmado con e2e (JS retenido): los cinco tipos se perdían al arrancar la app. Sobres, precio, importe y moneda ya se conservaban (`FieldControl`), y el clic en la expansión se repite y abre la lista.
+- `ToolsRates` lee lo escrito antes de arrancar, lo repone y lo guarda. La lectura se comparte con `FieldControl` (`shared/ui/form/written-before-start.ts`).
+- El observador de saltos está en `e2e/support/layout-shift.ts`, usado por perf y por AC1.
+- RED: `[perf-movil] AC1 keeps what is written before the app starts` fallaba en los cinco tipos. GREEN: `tools-served` 4/4.
+- `marks.spec.ts` AC5b (foco con puntero) falló una vez en la suite completa (1066/1067); solo, 80/80 con cinco repeticiones.
+
+### Controles
+
+- Tests: `check:fast` en verde (1887 unitarias, 288 de `tools/`); hidratación 53/53; e2e completa 1066/1067 (la de arriba); perf AC1, AC2 y AC4 en verde, LCP de `/tools` 484 ms.
+- Build: en verde; paquete inicial 496,41 kB.
+- Seguridad: lo leído del DOM pasa por `parseRate` antes de guardarse; sin dependencias nuevas.
+- Trazabilidad: la prueba nueva cita AC1.
+- Sin ejecutar: a11y completa (cierre).
