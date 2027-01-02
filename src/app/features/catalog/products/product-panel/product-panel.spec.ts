@@ -40,6 +40,8 @@ describe('ProductPanel', () => {
       setMark: vi.fn(() => 'saved' as const),
       deleteProduct: vi.fn(() => 'saved' as const),
       restoreProduct: vi.fn(() => 'saved' as const),
+      setAllExtras: (...change: Parameters<ProductEditor['setAllExtras']>) =>
+        TestBed.runInInjectionContext(() => new ProductEditor()).setAllExtras(...change),
     };
     const findingEditor = {
       setAvailable: vi.fn(() => 'saved' as const),

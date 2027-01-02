@@ -236,7 +236,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Plan: rendimiento en móvil](sdd/plans/perf-movil.md) | `/tools` ya pintada, medida comprimida y logo incrustado (ADR-095); cuatro tareas |
 | [Análisis: rendimiento en móvil](sdd/analysis/perf-movil.md) | Contraste de constitución, spec, plan, tareas y ADR (GATE bloqueado al principio por 1 HIGH; resuelto en las tareas del plan) |
 | [Verificación: rendimiento en móvil](sdd/verifications/perf-movil-2027-01-02.md) | Cierre de AC1 a AC7, tres pasadas de `check:perf` (PASS) |
-| [Paridad: lista de comprobación](product/paridad.md) | F1 a F25 frente a la app antigua, tres huecos por decidir y prueba de datos reales; pendiente de aprobación |
+| [Paridad: lista de comprobación](product/paridad.md) | F1 a F25 frente a la app antigua; D1 y D3 añadidos, D2 (PayPal) renunciado; prueba de datos reales y aprobación pendientes |
 | [Progreso: rendimiento en móvil](sdd/progress/perf-movil.md) | T001 a T004 hechas, verificación PASS y panel de cierre sin bloqueos; integrada (PR #104) |
 | [Plan — colecciones de expansiones](sdd/plans/coleccion-expansiones.md) | Colecciones en `games.json` y en la biblioteca (versión 2), conversión de «serie», sobres en secciones y selectores agrupados; ocho trozos (aprobado en piloto automático; ADR-092 aceptada) |
 | [Plan — PWA y entrega](sdd/plans/pwa-release.md) | Service worker oficial, datos frescos, botón Instalar y publicación manual, en cinco entregas (aprobado; ADR-088 y ADR-089 aprobadas) |
@@ -264,6 +264,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 | [Progreso: colecciones de expansiones](sdd/progress/coleccion-expansiones.md) | Lista para integrar: T001–T009; panel de cierre sin bloqueantes y correcciones en `bf72185` |
 | [FTD: logo del sobre de Productos especiales](ftd/logo-productos-especiales.md) | Emblema propio en español e inglés, lata apilable renombrada y Mega Sky Streak integrada en Megaevolución |
 | [Progreso: logo del sobre de Productos especiales](sdd/progress/logo-productos-especiales.md) | Integrada (PR #101): logo en español e inglés, lata apilable renombrada y 13 expansiones |
+| [Progreso: huecos de paridad](sdd/progress/huecos-paridad.md) | D1 y D3 hechos, con e2e; D2 renunciado; revisión y `npm run check` completos; lista para integrar |
 
 ## Estado
 
@@ -280,6 +281,7 @@ Migración de BoosterMath a Angular 22 con paridad funcional, mejor UX y base t�
 - FTD `completar-catalogo`: 25 productos nuevos para el calendario, 4 expansiones (`productos-especiales`, `mega-sky-streak`, `mega-parade` y `ex-star`), la colección «ex★» y la copia v17 convertida; `npm run check` en verde según el FTD; ADR-093 aceptada; integrada (PR #99).
 - FTD `logo-productos-especiales`: emblema propio del sobre de «Productos especiales» en español e inglés, lata apilable renombrada a «Latas apilables Mega Evolución» y `mega-sky-streak` integrada en «Megaevolución» (13 expansiones, 278 productos; ADR-093 enmendada); `npm run check` completo en 0; integrada (PR #101).
 - `flujo-produccion`: `Publish` publica al integrar en `main` y por etiqueta `v*` solo hasta el paso 4 del primer corte; las PR a `main` pasan las mismas comprobaciones que las de `develop`; ADR-094 aprobada y constitución 1.7; verificación PASS con límites y revisión de cierre hecha, integrada (PR #103); no autoriza el primer corte.
+- `huecos-paridad` (FTD): D1, control en la página de expansión para quitar o poner los extras de todos sus productos; D3, redirección de `/#<expansión>` y `/index.html#<expansión>` a la página de la expansión; D2 (PayPal) renunciado; `npm run check` completo en 0 (1892 unitarios, 1071 e2e, 722 a11y y 53 de hidratación) y revisión de nivel 1 sin fallos de comportamiento; lista para integrar en `develop`.
 - `perf-movil`: `check:perf` en verde en tres pasadas seguidas (15/15, sin reintentos ni tiempos agotados); `/tools` se sirve ya pintada (ADR-095) y sin indexar, el servidor de pruebas comprime como el alojamiento, el logo de cada expansión se incrusta tras compilar y «Más» no se cierra al cargar; `npm run check` en 0 y trazabilidad en 0; verificación PASS y panel de cierre sin bloqueos; integrada (PR #104).
 - RSC Harness 5.1.8 instalado: 48 skills (43 de RSC y 5 externas), 7 agentes (los 6 instalados más el subagente `architect`) y hooks activos.
 - Plan aceptado: software complejo, ramas + PR, emoji desactivado.

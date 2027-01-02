@@ -2,15 +2,18 @@ import { Routes } from '@angular/router';
 import { MARK_VIEWS } from '@core/data/product/marks';
 import { catalogGuard } from '@core/guards/catalog.guard';
 import { gameRedirect } from '@core/guards/game-redirect.guard';
+import { legacyLink } from '@core/guards/legacy-link.guard';
 import { SITE_PAGES } from '@core/seo/site-pages';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
+    canActivate: [legacyLink],
     loadComponent: () =>
       import('@features/catalog/games/home-page/home-page').then((module) => module.HomePage),
   },
+  { path: 'index.html', redirectTo: '' },
   {
     path: 'juegos/:game',
     pathMatch: 'full',

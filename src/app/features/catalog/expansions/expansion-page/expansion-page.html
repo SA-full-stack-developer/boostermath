@@ -40,6 +40,23 @@
       <button type="button" class="expansion-page__action button" (click)="addProduct()">
         <app-icon class="button__icon" name="plus" />{{ 'catalog.edit.product.add' | translate }}
       </button>
+      @if (found(); as source) {
+        @if (expansion.products.length) {
+          <button
+            type="button"
+            class="expansion-page__action button"
+            [title]="'catalog.expansion.extrasScope' | translate"
+            [disabled]="isBlocked()"
+            (click)="toggleAllExtras(source, expansion.products)"
+          >
+            <app-icon class="button__icon" [name]="areAllExtrasOff() ? 'ban' : 'check'" />{{
+              areAllExtrasOff()
+                ? ('catalog.expansion.extrasNotCounted' | translate)
+                : ('catalog.expansion.extrasCounted' | translate)
+            }}
+          </button>
+        }
+      }
       <button type="button" class="expansion-page__action button" (click)="backup.export()">
         {{ 'catalog.expansion.export' | translate }}
       </button>

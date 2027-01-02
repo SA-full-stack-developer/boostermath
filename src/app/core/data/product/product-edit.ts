@@ -14,6 +14,14 @@ export const withProduct = (data: ExpansionData, id: string, product: ProductDat
   return { ...data, products };
 };
 
+export const setAllExtras = (data: ExpansionData, ids: readonly string[], hasExtras: boolean) => ({
+  ...data,
+  products: {
+    ...data.products,
+    ...Object.fromEntries(ids.map((id) => [id, { ...data.products[id], hasExtras }])),
+  },
+});
+
 export const createProduct = (
   data: ExpansionData,
   expansionId: string,

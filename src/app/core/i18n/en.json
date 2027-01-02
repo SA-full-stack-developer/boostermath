@@ -680,6 +680,9 @@
     "expansion": {
       "export": "Export expansion",
       "reset": "Reset expansion",
+      "extrasCounted": "Extras counted (all)",
+      "extrasNotCounted": "Extras not counted (all)",
+      "extrasScope": "Applies to every product in the expansion",
       "resetConfirm": "Reset",
       "resetMessage": "Your findings, own products, product and expansion edits, marks, notes, photos and limits in “{{name}}” will be deleted. It goes back to how it was the first time, with the catalogue sample findings. This cannot be undone.",
       "resetDone": "Expansion reset.",
