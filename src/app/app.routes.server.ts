@@ -33,6 +33,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'calendar', renderMode: RenderMode.Client },
   { path: 'news', renderMode: RenderMode.Client },
   { path: 'data', renderMode: RenderMode.Client },
-  { path: 'tools', renderMode: RenderMode.Client },
+  { path: 'tools', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Client },
 ];

@@ -14,7 +14,7 @@ const MAX_CLS = 0.1;
 const MAX_INP = 200;
 const MAX_HOME_LCP = 1332;
 const MAX_PACK_BYTES = 153_600;
-const PAGES = ['/', CATALOG_PAGE, '/tools', '/metodologia/'];
+const PAGES = ['/', CATALOG_PAGE, '/metodologia/'];
 const MARGIN = 100;
 const LCP_LIMITS: Record<string, number> = {
   '/': MAX_HOME_LCP,
@@ -84,16 +84,22 @@ const report = (path: string, vitals: object) => {
   writeFileSync(REPORT, JSON.stringify({ ...previous, [path]: vitals }, null, 2));
 };
 
-for (const path of PAGES) {
-  test(`loads ${path} fast and without shifting on a phone`, async ({ page }) => {
+const loadsFast =
+  (path: string) =>
+  async ({ page }: { page: Page }) => {
     const vitals = await measure(page, path);
     report(path, vitals);
     expect(vitals.lcp).toBeGreaterThan(0);
     expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(LCP_LIMITS[path] ?? MAX_LCP);
     expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
     expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
-  });
+  };
+
+for (const path of PAGES) {
+  test(`loads ${path} fast and without shifting on a phone`, loadsFast(path));
 }
+
+test('[perf-movil] AC2 loads /tools fast and without shifting on a phone', loadsFast('/tools'));
 
 const typeInto = async (page: Page, name: string, text: string) => {
   const field = page.getByRole('textbox', { name, exact: true });
@@ -116,7 +122,9 @@ test('answers typing in the new product window on a phone', async ({ page }) => 
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
 });
 
-test('answers typing in the calculator and in its rates on a phone', async ({ page }) => {
+test('[perf-movil] AC1 answers typing in the calculator and in its rates on a phone', async ({
+  page,
+}) => {
   const vitals = await measure(page, '/tools', async (target) => {
     await typeInto(target, 'Sobres', '9');
     await typeInto(target, 'Precio €', '67,50');

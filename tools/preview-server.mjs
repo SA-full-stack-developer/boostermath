@@ -1,7 +1,8 @@
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const BUILD = fileURLToPath(new URL('../dist/boostermath/browser', import.meta.url));
 const CONTENT_TYPES = {
@@ -18,17 +19,28 @@ const CONTENT_TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
+const COMPRESSED = new Set(['.css', '.html', '.js', '.json', '.webmanifest']);
+
 const kindOf = (path) => {
   const stats = statSync(path, { throwIfNoEntry: false });
   if (stats?.isFile()) return 'file';
   return stats?.isDirectory() ? 'directory' : 'missing';
 };
 
-const send = (response, status, path) => {
-  response.writeHead(status, {
-    'content-type': CONTENT_TYPES[extname(path)] ?? 'application/octet-stream',
-    'content-length': statSync(path).size,
-  });
+const send = (request, response, status, path) => {
+  const type = extname(path);
+  const headers = { 'content-type': CONTENT_TYPES[type] ?? 'application/octet-stream' };
+  if (COMPRESSED.has(type) && /\bgzip\b/.test(request.headers['accept-encoding'] ?? '')) {
+    const body = gzipSync(readFileSync(path));
+    response.writeHead(status, {
+      ...headers,
+      'content-encoding': 'gzip',
+      'content-length': body.length,
+    });
+    response.end(body);
+    return;
+  }
+  response.writeHead(status, { ...headers, 'content-length': statSync(path).size });
   createReadStream(path).pipe(response);
 };
 
@@ -52,16 +64,16 @@ export const createPreviewServer = ({ root = BUILD, fallback = 'index.csr.html' 
     }
     if (path.endsWith('/')) {
       const index = join(target, 'index.html');
-      if (kindOf(index) === 'file') return send(response, 200, index);
+      if (kindOf(index) === 'file') return send(request, response, 200, index);
     } else if (kindOf(target) === 'file') {
-      return send(response, 200, target);
+      return send(request, response, 200, target);
     } else if (kindOf(join(target, 'index.html')) === 'file') {
       const location = encodeURI(`/${relative(current, target).split(sep).join('/')}/`);
       response.writeHead(301, { location }).end();
       return;
     }
     const page = join(current, fallback);
-    if (kindOf(page) === 'file') return send(response, 404, page);
+    if (kindOf(page) === 'file') return send(request, response, 404, page);
     response.writeHead(404).end();
   });
   return Object.assign(server, {
