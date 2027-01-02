@@ -9,6 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { FormValueControl, ValidationError, WithOptionalFieldTree } from '@angular/forms/signals';
+import { writtenBeforeStart } from '../written-before-start';
 
 @Directive()
 export abstract class FieldControl implements FormValueControl<string> {
@@ -31,12 +32,7 @@ export abstract class FieldControl implements FormValueControl<string> {
     const published = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.querySelector<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >('input, textarea, select');
-    if (!published) return;
-    const isWritten =
-      'defaultValue' in published
-        ? published.value !== published.defaultValue
-        : published.selectedIndex > 0;
-    const written = published.value;
-    if (isWritten) afterNextRender(() => this.value.set(written));
+    const written = published && writtenBeforeStart(published);
+    if (written !== null) afterNextRender(() => this.value.set(written));
   }
 }

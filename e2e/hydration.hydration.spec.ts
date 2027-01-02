@@ -16,7 +16,8 @@ test.describe('hydration of the prerendered pages', () => {
     expect(routes).toContain('/');
     expect(routes.length).toBeGreaterThanOrEqual(10);
     expect(routes).toContain('/juegos/pokemon/30-aniversario/');
-    expect(routes.filter((route) => /^\/(calculadora|tools)\//.test(route))).toEqual([]);
+    expect(routes).toContain('/tools/');
+    expect(routes.filter((route) => /^\/calculadora\//.test(route))).toEqual([]);
   });
 
   for (const language of LANGUAGES) {

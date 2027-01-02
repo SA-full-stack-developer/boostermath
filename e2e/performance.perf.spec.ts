@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { CATALOG_PAGE, open, test } from './support/backup';
 import { flipCard, unflipCard } from './support/card';
 import { packLink, packLinks } from './support/home';
+import { recordShifts, shiftScore } from './support/layout-shift';
 import { closeMore, openMore } from './support/nav';
 import { cardAnimations, deals, packButton, recordAnimations } from './support/opening';
 import { heading } from './support/own-list';
@@ -14,8 +15,7 @@ const MAX_CLS = 0.1;
 const MAX_INP = 200;
 const MAX_HOME_LCP = 1332;
 const MAX_PACK_BYTES = 153_600;
-const LOGOS = 9;
-const PAGES = ['/', CATALOG_PAGE, '/tools', '/metodologia/'];
+const PAGES = ['/', '/metodologia/'];
 const MARGIN = 100;
 const LCP_LIMITS: Record<string, number> = {
   '/': MAX_HOME_LCP,
@@ -45,18 +45,13 @@ const measure = async (page: Page, path: string, interact = openAndCloseMore) =>
     downloadThroughput: 1_600_000 / 8,
     uploadThroughput: 750_000 / 8,
   });
+  await recordShifts(page);
   await page.addInitScript(() => {
-    const vitals = { lcp: 0, cls: 0, inp: 0 };
+    const vitals = { lcp: 0, inp: 0 };
     Object.assign(window, { vitals });
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) vitals.lcp = entry.startTime;
     }).observe({ type: 'largest-contentful-paint', buffered: true });
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) {
-        const shift = entry as PerformanceEntry & { value: number; hadRecentInput: boolean };
-        if (!shift.hadRecentInput) vitals.cls += shift.value;
-      }
-    }).observe({ type: 'layout-shift', buffered: true });
     const options: PerformanceObserverInit & { durationThreshold: number } = {
       type: 'event',
       durationThreshold: 16,
@@ -73,10 +68,11 @@ const measure = async (page: Page, path: string, interact = openAndCloseMore) =>
   await page.waitForTimeout(1000);
   await interact(page);
   await page.waitForTimeout(500);
-  return page.evaluate(() => ({
-    ...(window as unknown as { vitals: { lcp: number; cls: number; inp: number } }).vitals,
+  const timings = await page.evaluate(() => ({
+    ...(window as unknown as { vitals: { lcp: number; inp: number } }).vitals,
     load: performance.getEntriesByType('navigation')[0].duration,
   }));
+  return { ...timings, cls: await shiftScore(page) };
 };
 
 const report = (path: string, vitals: object) => {
@@ -85,16 +81,27 @@ const report = (path: string, vitals: object) => {
   writeFileSync(REPORT, JSON.stringify({ ...previous, [path]: vitals }, null, 2));
 };
 
-for (const path of PAGES) {
-  test(`loads ${path} fast and without shifting on a phone`, async ({ page }) => {
+const loadsFast =
+  (path: string) =>
+  async ({ page }: { page: Page }) => {
     const vitals = await measure(page, path);
     report(path, vitals);
     expect(vitals.lcp).toBeGreaterThan(0);
     expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(LCP_LIMITS[path] ?? MAX_LCP);
     expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
     expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
-  });
+  };
+
+for (const path of PAGES) {
+  test(`loads ${path} fast and without shifting on a phone`, loadsFast(path));
 }
+
+test(
+  '[perf-movil] AC3 loads an expansion fast and without shifting on a phone',
+  loadsFast(CATALOG_PAGE),
+);
+
+test('[perf-movil] AC2 loads /tools fast and without shifting on a phone', loadsFast('/tools'));
 
 const typeInto = async (page: Page, name: string, text: string) => {
   const field = page.getByRole('textbox', { name, exact: true });
@@ -117,7 +124,9 @@ test('answers typing in the new product window on a phone', async ({ page }) => 
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
 });
 
-test('answers typing in the calculator and in its rates on a phone', async ({ page }) => {
+test('[perf-movil] AC1 answers typing in the calculator and in its rates on a phone', async ({
+  page,
+}) => {
   const vitals = await measure(page, '/tools', async (target) => {
     await typeInto(target, 'Sobres', '9');
     await typeInto(target, 'Precio €', '67,50');
@@ -131,15 +140,17 @@ test('answers typing in the calculator and in its rates on a phone', async ({ pa
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
 });
 
-test('answers a tap on a product on a phone', async ({ page }) => {
+test('[perf-movil] AC4 answers a tap on a product on a phone', async ({ page }) => {
   const vitals = await measure(page, CATALOG_PAGE, async (target) => {
-    const name = (await target.getByRole('heading', { level: 2 }).first().textContent()) ?? '';
+    const title = await target.getByRole('heading', { level: 2 }).first().textContent();
+    const name = title?.trim() ?? '';
     await flipCard(target, name);
     await unflipCard(target, name);
   });
   report(`${CATALOG_PAGE}#tap`, vitals);
   expect(vitals.lcp).toBeGreaterThan(0);
-  expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(MAX_LCP);
+  expect(vitals.inp).toBeGreaterThan(0);
+  expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(LCP_LIMITS[CATALOG_PAGE]);
   expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
 });
@@ -207,25 +218,45 @@ test('serves a light pack picture', async ({ page }) => {
 test.describe('on a small phone', () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  test('asks only for the logos of the packs near the screen', async ({ page }) => {
+  test('[perf-movil] AC6 asks only for the logos of the packs near the screen', async ({
+    page,
+  }) => {
     const requested = new Set<string>();
     page.on('request', (request) => {
-      const logo = /\/assets\/expansiones\/(.+)\.webp$/.exec(request.url());
-      if (logo) requested.add(logo[1]);
+      const { pathname } = new URL(request.url());
+      if (/^\/assets\/expansiones\/.+\.webp$/.test(pathname)) requested.add(pathname);
     });
     await open(page, '/');
-    const packs = await packLinks(page).evaluateAll((links) =>
-      links.map((link) => ({
-        id: (link.getAttribute('href') ?? '').replace(/^.*\//, ''),
-        top: link.getBoundingClientRect().top + window.scrollY,
-      })),
+    const packLogos = () =>
+      packLinks(page).evaluateAll((links) =>
+        links.map(
+          (link) =>
+            link.querySelector('img[src*="assets/expansiones/"]')?.getAttribute('src') ?? null,
+        ),
+      );
+    const titleLogos = await page
+      .getByRole('main')
+      .getByRole('heading', { level: 3 })
+      .getByRole('img')
+      .evaluateAll((images) =>
+        images.map((image) => new URL((image as HTMLImageElement).src).pathname),
+      );
+    const expected = await packLinks(page).evaluateAll((links) =>
+      Promise.all(
+        links.map(async (link) => {
+          const id = (link.getAttribute('href') ?? '').split('/').pop();
+          const data = await (await fetch(`/data/${id}.json`)).json();
+          return (data.logo as string) || null;
+        }),
+      ),
     );
-    const near = packs.filter(({ top }) => top < 740 * 1.25).map(({ id }) => id);
-    const atLoad = [...requested];
-    expect(atLoad.length).toBeGreaterThan(0);
-    expect(atLoad.length).toBeLessThan(LOGOS);
-    expect(atLoad.filter((id) => !near.includes(id))).toEqual([]);
+    expect(expected.filter(Boolean).length).toBeGreaterThan(0);
+    expect(await packLogos()).toEqual(expected.map(() => null));
+    expect([...requested].filter((path) => !titleLogos.includes(path))).toEqual([]);
     for (const link of await packLinks(page).all()) await link.scrollIntoViewIfNeeded();
-    await expect.poll(() => requested.size).toBe(LOGOS);
+    await expect.poll(packLogos).toEqual(expected);
+    await expect
+      .poll(() => expected.filter((logo) => logo && !requested.has(`/${logo}`)))
+      .toEqual([]);
   });
 });

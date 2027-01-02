@@ -1,6 +1,6 @@
 import { ApplicationRef, Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { RedirectCommand, Router, provideRouter } from '@angular/router';
 import { NEVER } from 'rxjs';
 import { PageFocus } from './page-focus';
 
@@ -19,6 +19,11 @@ describe('PageFocus', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([
+          {
+            path: 'old',
+            component: Blank,
+            canActivate: [() => new RedirectCommand(TestBed.inject(Router).parseUrl('/a'))],
+          },
           { path: 'slow', component: Blank, canMatch: [() => NEVER] },
           { path: '**', component: Blank },
         ]),
@@ -85,6 +90,17 @@ describe('PageFocus', () => {
     void router.navigateByUrl('/slow');
     await go('/b');
     expect(document.activeElement).toBe(document.querySelector('h1'));
+  });
+
+  it('[perf-movil] AC5 treats the redirect of the first load as part of it', async () => {
+    add('<main><h1>Página</h1></main>');
+    const { pageFocus, go } = setup();
+    pageFocus.watchNavigation();
+    const focus = vi.spyOn(pageFocus, 'focusTitle');
+    await go('/old');
+    expect(focus).not.toHaveBeenCalled();
+    await go('/b');
+    expect(focus).toHaveBeenCalledOnce();
   });
 
   it('AC4 retries once when the title is not there yet', async () => {

@@ -1,4 +1,12 @@
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+} from '@angular/core';
 import { FormField, form, readonly } from '@angular/forms/signals';
 import { RATE_CURRENCIES, RateCurrency, parseRate } from '@core/data/rates/rates';
 import { formatRate } from '@core/domain/pricing/price-format';
@@ -10,6 +18,7 @@ import { SaveNotice, SaveResult } from '@shared/ui/form/save-notice/save-notice'
 import { ToolsEditor } from '../tools-editor';
 import { rateRules } from '../tools.types';
 import { NumericInput } from '@shared/ui/form/numeric-input/numeric-input';
+import { writtenBeforeStart } from '@shared/ui/form/written-before-start';
 
 @Component({
   selector: 'app-tools-rates',
@@ -56,6 +65,21 @@ export class ToolsRates {
     }),
   );
   protected readonly saveResult = signal<SaveResult | null>(null);
+
+  constructor() {
+    const published =
+      inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.querySelectorAll('input');
+    const written = Array.from(published, writtenBeforeStart);
+    afterNextRender(() => {
+      RATE_CURRENCIES.forEach((currency, index) => {
+        const text = written[index];
+        if (typeof text !== 'string') return;
+        this._rateForm[currency]().value.set(text);
+        this.writeRate(currency, text);
+      });
+    });
+  }
+
   protected writeRate(currency: RateCurrency, text: string) {
     const value = parseRate(text);
     if (value === null) return;

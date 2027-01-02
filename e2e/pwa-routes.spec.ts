@@ -35,6 +35,7 @@ const PRERENDERED = [
   ['/privacidad', 'Privacidad'],
   ['/cookies', 'Cookies y almacenamiento local'],
   ['/condiciones', 'Condiciones de uso'],
+  ['/tools', 'Herramientas'],
 ] as const;
 
 const CLIENT = [
@@ -44,7 +45,6 @@ const CLIENT = [
   ['/calendar', 'Calendario'],
   ['/news', 'Noticias'],
   ['/data', 'Datos'],
-  ['/tools', 'Herramientas'],
   ['/direccion-inexistente', 'Página no encontrada'],
 ] as const;
 
