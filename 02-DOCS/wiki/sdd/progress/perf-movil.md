@@ -101,3 +101,5 @@ Tres refutadores (corrección, seguridad, tests), una ronda, el código en dos t
 ## Estado
 
 **Lista para integrar** en `develop`: rama `feature/perf-movil`, 6 commits sobre `origin/develop`, sin PR todavía. El merge lo hace el usuario.
+
+Integrada en `develop` el 2027-01-02 (PR #104).
