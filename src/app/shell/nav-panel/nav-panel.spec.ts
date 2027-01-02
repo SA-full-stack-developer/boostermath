@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { RedirectCommand, Router, provideRouter } from '@angular/router';
 import { provideTestTranslate } from '@testing/translate';
 import { stubShowModal } from '@testing/dialog';
 import { DESKTOP_QUERY, NavPanel } from './nav-panel';
@@ -27,7 +27,16 @@ describe('NavPanel', () => {
     stubShowModal();
     query = new FakeQuery();
     vi.stubGlobal('matchMedia', () => query);
-    TestBed.configureTestingModule({ providers: [provideRouter([]), provideTestTranslate()] });
+    const toHome = () => new RedirectCommand(TestBed.inject(Router).parseUrl('/'));
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'old', component: Host, canActivate: [toHome] },
+          { path: '**', component: Host },
+        ]),
+        provideTestTranslate(),
+      ],
+    });
   });
 
   afterEach(() => vi.unstubAllGlobals());
@@ -84,4 +93,19 @@ describe('NavPanel', () => {
     await fixture.whenStable();
     expect(tab.getAttribute('aria-expanded')).toBe('false');
   });
+
+  it.each(['/a', '/old'])(
+    '[perf-movil] AC5 stays open when the load of %s ends and closes on the next navigation',
+    async (load) => {
+      const { fixture, tab } = await render();
+      const router = TestBed.inject(Router);
+      tab.click();
+      await router.navigateByUrl(load);
+      await fixture.whenStable();
+      expect(tab.getAttribute('aria-expanded')).toBe('true');
+      await router.navigateByUrl('/b');
+      await fixture.whenStable();
+      expect(tab.getAttribute('aria-expanded')).toBe('false');
+    },
+  );
 });

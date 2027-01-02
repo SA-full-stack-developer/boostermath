@@ -14,7 +14,6 @@ const MAX_CLS = 0.1;
 const MAX_INP = 200;
 const MAX_HOME_LCP = 1332;
 const MAX_PACK_BYTES = 153_600;
-const LOGOS = 9;
 const PAGES = ['/', CATALOG_PAGE, '/tools', '/metodologia/'];
 const MARGIN = 100;
 const LCP_LIMITS: Record<string, number> = {
@@ -131,15 +130,17 @@ test('answers typing in the calculator and in its rates on a phone', async ({ pa
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
 });
 
-test('answers a tap on a product on a phone', async ({ page }) => {
+test('[perf-movil] AC4 answers a tap on a product on a phone', async ({ page }) => {
   const vitals = await measure(page, CATALOG_PAGE, async (target) => {
-    const name = (await target.getByRole('heading', { level: 2 }).first().textContent()) ?? '';
+    const title = await target.getByRole('heading', { level: 2 }).first().textContent();
+    const name = title?.trim() ?? '';
     await flipCard(target, name);
     await unflipCard(target, name);
   });
   report(`${CATALOG_PAGE}#tap`, vitals);
   expect(vitals.lcp).toBeGreaterThan(0);
-  expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(MAX_LCP);
+  expect(vitals.inp).toBeGreaterThan(0);
+  expect.soft(vitals.lcp, 'LCP in ms').toBeLessThanOrEqual(LCP_LIMITS[CATALOG_PAGE]);
   expect.soft(vitals.cls, 'CLS').toBeLessThanOrEqual(MAX_CLS);
   expect.soft(vitals.inp, 'INP in ms').toBeLessThanOrEqual(MAX_INP);
 });
@@ -207,25 +208,45 @@ test('serves a light pack picture', async ({ page }) => {
 test.describe('on a small phone', () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  test('asks only for the logos of the packs near the screen', async ({ page }) => {
+  test('[perf-movil] AC6 asks only for the logos of the packs near the screen', async ({
+    page,
+  }) => {
     const requested = new Set<string>();
     page.on('request', (request) => {
-      const logo = /\/assets\/expansiones\/(.+)\.webp$/.exec(request.url());
-      if (logo) requested.add(logo[1]);
+      const { pathname } = new URL(request.url());
+      if (/^\/assets\/expansiones\/.+\.webp$/.test(pathname)) requested.add(pathname);
     });
     await open(page, '/');
-    const packs = await packLinks(page).evaluateAll((links) =>
-      links.map((link) => ({
-        id: (link.getAttribute('href') ?? '').replace(/^.*\//, ''),
-        top: link.getBoundingClientRect().top + window.scrollY,
-      })),
+    const packLogos = () =>
+      packLinks(page).evaluateAll((links) =>
+        links.map(
+          (link) =>
+            link.querySelector('img[src*="assets/expansiones/"]')?.getAttribute('src') ?? null,
+        ),
+      );
+    const titleLogos = await page
+      .getByRole('main')
+      .getByRole('heading', { level: 3 })
+      .getByRole('img')
+      .evaluateAll((images) =>
+        images.map((image) => new URL((image as HTMLImageElement).src).pathname),
+      );
+    const expected = await packLinks(page).evaluateAll((links) =>
+      Promise.all(
+        links.map(async (link) => {
+          const id = (link.getAttribute('href') ?? '').split('/').pop();
+          const data = await (await fetch(`/data/${id}.json`)).json();
+          return (data.logo as string) || null;
+        }),
+      ),
     );
-    const near = packs.filter(({ top }) => top < 740 * 1.25).map(({ id }) => id);
-    const atLoad = [...requested];
-    expect(atLoad.length).toBeGreaterThan(0);
-    expect(atLoad.length).toBeLessThan(LOGOS);
-    expect(atLoad.filter((id) => !near.includes(id))).toEqual([]);
+    expect(expected.filter(Boolean).length).toBeGreaterThan(0);
+    expect(await packLogos()).toEqual(expected.map(() => null));
+    expect([...requested].filter((path) => !titleLogos.includes(path))).toEqual([]);
     for (const link of await packLinks(page).all()) await link.scrollIntoViewIfNeeded();
-    await expect.poll(() => requested.size).toBe(LOGOS);
+    await expect.poll(packLogos).toEqual(expected);
+    await expect
+      .poll(() => expected.filter((logo) => logo && !requested.has(`/${logo}`)))
+      .toEqual([]);
   });
 });

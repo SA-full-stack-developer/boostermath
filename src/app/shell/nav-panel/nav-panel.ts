@@ -9,8 +9,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { InputModality } from '@shared/services/input-modality/input-modality';
+import { navigationEnds } from '@shared/services/navigation-ends/navigation-ends';
 import { CloseButton } from '@shared/ui/dialog/close-button/close-button';
 import { veilPress } from '@shared/ui/dialog/veil-press';
 import { Icon, IconName } from '@shared/ui/icon/icon';
@@ -48,9 +49,9 @@ export class NavPanel {
   protected readonly veil = veilPress(({ target }) => target === this._dialog().nativeElement);
 
   constructor() {
-    inject(Router)
-      .events.pipe(
-        filter((event) => event instanceof NavigationEnd),
+    navigationEnds(inject(Router).events)
+      .pipe(
+        filter(({ isLater }) => isLater),
         takeUntilDestroyed(),
       )
       .subscribe(() => this.close(false));
